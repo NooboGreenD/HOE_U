@@ -12,6 +12,7 @@ class UHoeCombatComponent;
 class UHoeInventoryComponent;
 class UHoeTaintComponent;
 class UHoeHealthComponent;
+class UHoeFactionComponent;
 class UHoeMetricsLogger;
 class UHoeStaminaComponent;
 class UInputAction;
@@ -57,6 +58,10 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Metrics")
 	TObjectPtr<UHoeMetricsLogger> Metrics;
+
+	/** Репутация фракций (спринт 10, docs/04 §3: 25 ступеней). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Factions")
+	TObjectPtr<UHoeFactionComponent> Factions;
 
 	/** Инвентарь крафта (спринт 8): ресурсы + предметы, реплицируется. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
@@ -107,6 +112,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBotSwarm;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnZones;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnStress;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnContractBoard;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -142,6 +148,7 @@ private:
 	void OnDebugSpawnBotSwarm(const FInputActionValue& Value);
 	void OnDebugSpawnZones(const FInputActionValue& Value);
 	void OnDebugSpawnStress(const FInputActionValue& Value);
+	void OnDebugSpawnContractBoard(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
