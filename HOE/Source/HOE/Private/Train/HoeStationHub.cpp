@@ -70,11 +70,11 @@ AHoeStationHub::AHoeStationHub()
 	RailSpline->AddSplinePoint(FVector(-950.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false);  // Вагон 1 (таверна)
 	RailSpline->AddSplinePoint(FVector(0.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false);     // Вагон 0 (касса — точка стыковки #3)
 	RailSpline->AddSplinePoint(FVector(1100.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false);
-	RailSpline->AddSplinePoint(FVector(2800.0f, 1400.0f, 80.0f), ESplineCoordinateSpace::Local, false);  // Подзона 1: Лес Осколков
-	RailSpline->AddSplinePoint(FVector(2800.0f, 3800.0f, 160.0f), ESplineCoordinateSpace::Local, false); // Подзона 2: Смолокуренная вырубка
-	RailSpline->AddSplinePoint(FVector(-900.0f, 4400.0f, 160.0f), ESplineCoordinateSpace::Local, false); // Подзона 3: Капище-озеро
-	RailSpline->AddSplinePoint(FVector(-3200.0f, 3200.0f, 90.0f), ESplineCoordinateSpace::Local, false);
-	RailSpline->AddSplinePoint(FVector(-3600.0f, 1100.0f, 20.0f), ESplineCoordinateSpace::Local, false);
+	RailSpline->AddSplinePoint(FVector(2800.0f, 1400.0f, 0.0f), ESplineCoordinateSpace::Local, false);  // Подзона 1: Лес Осколков
+	RailSpline->AddSplinePoint(FVector(2800.0f, 3800.0f, 0.0f), ESplineCoordinateSpace::Local, false); // Подзона 2: Смолокуренная вырубка
+	RailSpline->AddSplinePoint(FVector(-900.0f, 4400.0f, 0.0f), ESplineCoordinateSpace::Local, false); // Подзона 3: Капище-озеро
+	RailSpline->AddSplinePoint(FVector(-3200.0f, 3200.0f, 0.0f), ESplineCoordinateSpace::Local, false);
+	RailSpline->AddSplinePoint(FVector(-3600.0f, 1100.0f, 0.0f), ESplineCoordinateSpace::Local, false);
 	RailSpline->SetClosedLoop(true, false);
 	RailSpline->UpdateSpline();
 

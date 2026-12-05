@@ -29,4 +29,4 @@
 
 ## Тьюны (`Project Settings -> Game -> HOE Combat -> Train`)
 
-- `TrainCruiseSpeedCm = 650` (6.5 м/с), `TrainAccelCmPerSecSq = 350`, `bTrainAutoLoop = false` (если включить — авторейсы с паузой `TrainStationDwellSeconds = 8 с`), `InfirmaryBrassCost = 1`, `InfirmaryTaintCleanse = 10`.
+- `TrainCruiseSpeedCm = 650` (6.5 м/с), `TrainAccelCmPerSecSq = 350`, `bTrainAutoLoop = false` (если включить — авторейсы с паузой `TrainStationDwellSeconds = 8 с`), `InfirmaryBrassCost = 1`, `InfirmaryTaintCleanse = 10`, `TrainCowcatcherDamage = 120` (скотосбрасыватель в носу Вагона 1 сбивает врагов с путей вбок на `TrainCowcatcherLaunchSpeed = 850` и наносит 120 урона, не пуская их внутрь корпуса).

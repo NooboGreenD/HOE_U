@@ -22,6 +22,8 @@
 #include "Components/HoeFactionComponent.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Train/HoeStationHub.h"
+#include "Train/HoeTrainCar.h"
+#include "Train/HoeTrainSegment.h"
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeStressTest.h"
 #include "Zone/HoeZonePairTest.h"
@@ -119,6 +121,42 @@ void AHoeCharacter::BeginPlay()
 	Health->OnHealthChanged.AddDynamic(this, &AHoeCharacter::HandleHealthChanged);
 
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f, HP %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax(), Health->GetCurrent(), Health->GetMax());
+}
+
+void AHoeCharacter::BaseChange()
+{
+	Super::BaseChange();
+
+	AActor* BaseActor = APawn::GetMovementBaseActor(this);
+	if (AHoeTrainCar* TrainCar = Cast<AHoeTrainCar>(BaseActor))
+	{
+		// На 24-ядерном CPU без явной зависимости тиков TrainSegment и CMC тикают вразнобой -> рывки против хода.
+		if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+		{
+			MoveComp->AddTickPrerequisiteActor(TrainCar);
+			if (AHoeTrainSegment* Segment = TrainCar->GetTrainSegment())
+			{
+				MoveComp->AddTickPrerequisiteActor(Segment);
+			}
+			if (CameraBoom)
+			{
+				CameraBoom->AddTickPrerequisiteComponent(MoveComp);
+			}
+		}
+		if (CameraBoom)
+		{
+			// World-space CameraLag на подвижном составе даёт асимметрию по/против хода (+54..-54 см).
+			CameraBoom->bEnableCameraLag = false;
+		}
+	}
+	else if (BaseActor != nullptr)
+	{
+		// Вернулись на твёрдую землю / перрон (в прыжке внутри вагона BaseActor == nullptr — флаг не мигает).
+		if (CameraBoom)
+		{
+			CameraBoom->bEnableCameraLag = true;
+		}
+	}
 }
 
 void AHoeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

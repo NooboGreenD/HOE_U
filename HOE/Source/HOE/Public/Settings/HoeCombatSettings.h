@@ -126,6 +126,8 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainStationDwellSeconds = 8.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Train") int32 InfirmaryBrassCost = 1;
 	UPROPERTY(EditAnywhere, Config, Category = "Train") int32 InfirmaryTaintCleanse = 10;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCowcatcherDamage = 120.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCowcatcherLaunchSpeed = 850.0f;
 
 	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;

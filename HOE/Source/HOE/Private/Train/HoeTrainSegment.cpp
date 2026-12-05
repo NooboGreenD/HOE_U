@@ -4,14 +4,18 @@
 #include "Train/HoeTavernCounter.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainControlLever.h"
+#include "Enemy/HoeDummyEnemy.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Components/SceneComponent.h"
 #include "Components/SplineComponent.h"
+#include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/Pawn.h"
 #include "Net/UnrealNetwork.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeTrain, Log, All);
@@ -20,6 +24,7 @@ AHoeTrainSegment::AHoeTrainSegment()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = true;
+	PrimaryActorTick.TickGroup = TG_PrePhysics;
 	bReplicates = true;
 	bAlwaysRelevant = true;
 
@@ -59,7 +64,7 @@ void AHoeTrainSegment::BeginPlay()
 		{
 			LocalDistanceCm = ReplicatedDistanceCm;
 			bClientDistanceInitialized = true;
-			UpdateCarsAlongSpline(LocalDistanceCm);
+			UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
 		}
 		return;
 	}
@@ -88,13 +93,14 @@ void AHoeTrainSegment::BeginPlay()
 		{
 			Car->SetFlags(RF_Transient);
 			Car->InitCarRole(Index);
+			Car->SetOwningSegment(this);
 			Car->FinishSpawning(GetActorTransform());
 			Cars.Add(Car);
 		}
 	}
 
 	// Выставляем все 3 вагона вдоль перрона «Бор-Пассаж» до прикрепления интерактивов.
-	UpdateCarsAlongSpline(LocalDistanceCm);
+	UpdateCarsAlongSpline(LocalDistanceCm, 0.0f);
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
@@ -322,7 +328,11 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		}
 		}
 
-		UpdateCarsAlongSpline(LocalDistanceCm);
+		UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
+		if (ReplicatedSpeedCmPerSec > 30.0f)
+		{
+			SweepAndClearTrackObstacles();
+		}
 		return;
 	}
 
@@ -347,14 +357,14 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		}
 		else
 		{
-			LocalDistanceCm = WrapSplineDistance(LocalDistanceCm + Drift * FMath::Min(1.0f, DeltaTime * 6.0f), LoopLen);
+			LocalDistanceCm = WrapSplineDistance(LocalDistanceCm + Drift * FMath::Min(1.0f, DeltaTime * 2.5f), LoopLen);
 		}
 	}
 
-	UpdateCarsAlongSpline(LocalDistanceCm);
+	UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
 }
 
-void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm)
+void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec)
 {
 	if (!StationHub || !StationHub->GetRailSpline())
 	{
@@ -379,7 +389,148 @@ void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm)
 		const float CarDist = WrapSplineDistance(HeadSplineDistanceCm - Index * CarSpacingCm, LoopLen);
 		const FVector WorldLoc = Spline->GetLocationAtDistanceAlongSpline(CarDist, ESplineCoordinateSpace::World);
 		const FRotator WorldRot = Spline->GetRotationAtDistanceAlongSpline(CarDist, ESplineCoordinateSpace::World);
-		Car->SetActorLocationAndRotation(WorldLoc, WorldRot, false, nullptr, ETeleportType::None);
+		const FVector WorldVel = WorldRot.Vector() * SpeedCmPerSec;
+		Car->MoveCarAlongTrack(WorldLoc, WorldRot, WorldVel);
+	}
+}
+
+void AHoeTrainSegment::SweepAndClearTrackObstacles()
+{
+	UWorld* World = GetWorld();
+	if (!World || Cars.Num() == 0)
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const double Now = World->GetTimeSeconds();
+
+	FCollisionQueryParams Params(TEXT("HoeTrainCowcatcher"), false, this);
+	for (const AHoeTrainCar* Car : Cars)
+	{
+		if (Car)
+		{
+			Params.AddIgnoredActor(Car);
+		}
+	}
+
+	auto HandleHitCharacter = [this, &S, Now](ACharacter* HitChar, const AHoeTrainCar* Car, bool bIsNoseSweep)
+	{
+		if (!HitChar || !Car)
+		{
+			return;
+		}
+
+		// Пассажиры, стоящие на любом вагоне состава, неприкосновенны.
+		if (Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(HitChar)) != nullptr)
+		{
+			return;
+		}
+
+		AHoeDummyEnemy* Enemy = Cast<AHoeDummyEnemy>(HitChar);
+		// Для живых игроков реагируем только строго перед носовым скотосбрасывателем снаружи вагона (прыжок внутри вагона безопасен!).
+		if (!Enemy)
+		{
+			if (!bIsNoseSweep)
+			{
+				return;
+			}
+			const FVector LocalPos = Car->GetActorTransform().InverseTransformPosition(HitChar->GetActorLocation());
+			if (LocalPos.X < 405.0f)
+			{
+				return;
+			}
+		}
+
+		if (const double* PrevHit = LastCowcatcherHitTime.Find(HitChar))
+		{
+			if (Now - *PrevHit < 0.6)
+			{
+				return;
+			}
+		}
+		LastCowcatcherHitTime.Add(HitChar, Now);
+
+		// Мгновенно выталкиваем капсулу с рельсового габарита вбок, чтобы враг никогда не прошил вагон и не толкнул пассажира.
+		const FTransform CarXf = Car->GetActorTransform();
+		const FVector LocalHit = CarXf.InverseTransformPosition(HitChar->GetActorLocation());
+		const float SideSign = (LocalHit.Y >= 0.0f) ? 1.0f : -1.0f;
+		const FVector CarRight = Car->GetActorRightVector();
+		const FVector CarForward = Car->GetActorForwardVector();
+
+		FVector SafeWorldPos = Car->GetActorLocation()
+			+ CarForward * FMath::Clamp(LocalHit.X, -420.0f, 480.0f)
+			+ CarRight * (SideSign * 275.0f)
+			+ FVector(0.0f, 0.0f, 115.0f);
+		HitChar->SetActorLocation(SafeWorldPos, false, nullptr, ETeleportType::TeleportPhysics);
+
+		const FVector LaunchDir = (CarRight * SideSign * 0.85f + CarForward * 0.50f).GetSafeNormal();
+		HitChar->LaunchCharacter(LaunchDir * S.TrainCowcatcherLaunchSpeed + FVector(0.0f, 0.0f, 340.0f), true, true);
+
+		const float ImpactDamage = Enemy ? S.TrainCowcatcherDamage : 35.0f;
+		HitChar->TakeDamage(ImpactDamage, FDamageEvent(), nullptr, this);
+
+		UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Скотосбрасыватель Вечного Состава сбил с путей: %s (%.0f урона)"),
+			*GetNameSafe(HitChar), ImpactDamage);
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(165, 2.5f, FColor::Orange,
+				FString::Printf(TEXT("Скотосбрасыватель состава сбил с путей: %s (-%.0f HP)"), *HitChar->GetName(), ImpactDamage));
+		}
+	};
+
+	// 1) Носовой скотосбрасыватель перед головным вагоном (X = +350..+550 см — ловит любую цель заранее до входа в корпус).
+	if (const AHoeTrainCar* HeadCar = Cars[0])
+	{
+		const FVector NoseCenter = HeadCar->GetActorTransform().TransformPosition(FVector(450.0f, 0.0f, 110.0f));
+		const FQuat NoseRot = HeadCar->GetActorQuat();
+		TArray<FHitResult> NoseHits;
+		if (World->SweepMultiByChannel(
+				NoseHits,
+				NoseCenter,
+				NoseCenter,
+				NoseRot,
+				ECC_Pawn,
+				FCollisionShape::MakeBox(FVector(100.0f, 195.0f, 115.0f)),
+				Params))
+		{
+			for (const FHitResult& Hit : NoseHits)
+			{
+				if (ACharacter* HitChar = Cast<ACharacter>(Hit.GetActor()))
+				{
+					HandleHitCharacter(HitChar, HeadCar, true);
+				}
+			}
+		}
+	}
+
+	// 2) Габарит всех 3 вагонов (на случай спавна/входа AI-врага сбоку или между вагонами на ходу).
+	for (const AHoeTrainCar* Car : Cars)
+	{
+		if (!Car)
+		{
+			continue;
+		}
+
+		const FVector HullCenter = Car->GetActorTransform().TransformPosition(FVector(0.0f, 0.0f, 110.0f));
+		TArray<FHitResult> HullHits;
+		if (World->SweepMultiByChannel(
+				HullHits,
+				HullCenter,
+				HullCenter,
+				Car->GetActorQuat(),
+				ECC_Pawn,
+				FCollisionShape::MakeBox(FVector(410.0f, 185.0f, 115.0f)),
+				Params))
+		{
+			for (const FHitResult& Hit : HullHits)
+			{
+				if (ACharacter* HitChar = Cast<ACharacter>(Hit.GetActor()))
+				{
+					HandleHitCharacter(HitChar, Car, false);
+				}
+			}
+		}
 	}
 }
 
@@ -442,7 +593,22 @@ void AHoeTrainSegment::OnRep_StationHub()
 	{
 		LocalDistanceCm = ReplicatedDistanceCm;
 		bClientDistanceInitialized = true;
-		UpdateCarsAlongSpline(LocalDistanceCm);
+		UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
+	}
+}
+
+void AHoeTrainSegment::OnRep_Cars()
+{
+	for (AHoeTrainCar* Car : Cars)
+	{
+		if (Car)
+		{
+			Car->SetOwningSegment(this);
+		}
+	}
+	if (StationHub)
+	{
+		UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
 	}
 }
 
