@@ -58,6 +58,8 @@ public:
 	virtual void Interact(APawn* Interactor) override;
 
 private:
+	/** Рут — паттерн верстака: CreateDefaultSubobject прямо в RootComponent (у базы члена Root нет). */
+	UPROPERTY(VisibleAnywhere, Category = "HOE")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;
 
 	/** Каталог контрактов доски (DA-миграция — эпик слайса). */

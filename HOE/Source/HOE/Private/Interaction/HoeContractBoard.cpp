@@ -18,13 +18,13 @@ AHoeContractBoard::AHoeContractBoard()
 	// Сеть: доска — реплицируемый интерактив прототипа (рут обязателен — IsNetRelevantFor).
 	bReplicates = true;
 
-	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
-	RootComponent = Root;
+	// Root обязателен для реплицируемого актора (паттерн верстака: у базы члена Root нет).
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 
 	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
-	BodyMesh->SetupAttachment(Root);
+	BodyMesh->SetupAttachment(RootComponent);
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
-	if (CubeMesh.Succeeded)
+	if (CubeMesh.Succeeded())
 	{
 		BodyMesh->SetStaticMesh(CubeMesh.Object);
 		BodyMesh->SetRelativeScale3D(FVector(0.6f, 1.2f, 0.9f));
@@ -58,6 +58,8 @@ AHoeContractBoard::AHoeContractBoard()
 
 void AHoeContractBoard::Interact(APawn* Interactor)
 {
+	Super::Interact(Interactor);
+
 	// Сеть: логика контрактов — сервер (E-контур персонажа роутит через ServerInteract).
 	if (!Interactor || !Interactor->HasAuthority() || Contracts.Num() == 0)
 	{
