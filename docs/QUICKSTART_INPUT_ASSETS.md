@@ -48,6 +48,10 @@
 | 3 | IA_DebugSpawnPressurer | — |
 | 4 | IA_DebugSpawnShieldbearer | — |
 | 5 | IA_DebugSpawnCrowd | — |
+| 0 | IA_DebugCycleState | — |
+| B | IA_DebugSpawnBotSwarm | — |
+| V | IA_DebugSpawnZones | — |
+| T | IA_DebugSpawnStress | — |
 | 6 | IA_DebugSpawnCliff | — |
 | 7 | IA_DebugSpawnFire | — |
 | 8 | IA_DebugSpawnBarrel | — |

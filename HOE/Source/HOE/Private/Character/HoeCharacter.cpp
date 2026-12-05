@@ -20,6 +20,7 @@
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "Zone/HoeBotSwarm.h"
+#include "Zone/HoeStressTest.h"
 #include "Zone/HoeZonePairTest.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeResourceNodeVein.h"
@@ -178,6 +179,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnNodeVein = MakeAxis1D(TEXT("IA_DebugSpawnNodeVein"));
 	IA_DebugSpawnBotSwarm = MakeAxis1D(TEXT("IA_DebugSpawnBotSwarm"));
 	IA_DebugSpawnZones = MakeAxis1D(TEXT("IA_DebugSpawnZones"));
+	IA_DebugSpawnStress = MakeAxis1D(TEXT("IA_DebugSpawnStress"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -235,6 +237,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnNodeVein, EKeys::M);
 	ProtoIMC->MapKey(IA_DebugSpawnBotSwarm, EKeys::B);
 	ProtoIMC->MapKey(IA_DebugSpawnZones, EKeys::V);
+	ProtoIMC->MapKey(IA_DebugSpawnStress, EKeys::T);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -269,6 +272,7 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnNodeVein, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnNodeVein);
 	Input->BindAction(IA_DebugSpawnBotSwarm, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBotSwarm);
 	Input->BindAction(IA_DebugSpawnZones, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnZones);
+	Input->BindAction(IA_DebugSpawnStress, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnStress);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -519,6 +523,12 @@ void AHoeCharacter::ServerDebugAddTaint_Implementation()
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	Taint->AddTaint(S.DebugTaintStep);
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Debug: Тлен +%d"), S.DebugTaintStep);
+}
+
+void AHoeCharacter::OnDebugSpawnStress(const FInputActionValue& Value)
+{
+	// Сеть: стресс-конфигурация ставится сервером (спринт 9, QUICKSTART_IRIS).
+	SpawnDebugActorOrServer(AHoeStressTest::StaticClass(), 1400.0f, false);
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

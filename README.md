@@ -40,6 +40,7 @@ docs/QUICKSTART_NETWORK.md — сетевой прототип: 2 клиента
 docs/QUICKSTART_WEATHER.md — резонанс-погода: Покой/Тревога/Явь + метасервер-мок
 docs/QUICKSTART_ZONES.md — зонный handoff: 2 зоны, 100 ботов, бюджет зоны
 docs/QUICKSTART_CRAFT.md — крафт «латунь+жила»: 12 предметов, Тлен-шкала
+docs/QUICKSTART_IRIS.md — Iris-сравнение и масштаб 60 игроков (спринт 9)
 ```
 
 > Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).
