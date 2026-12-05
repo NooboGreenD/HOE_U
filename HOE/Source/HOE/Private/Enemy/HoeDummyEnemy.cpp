@@ -15,7 +15,7 @@ AHoeDummyEnemy::AHoeDummyEnemy()
 
 	// Сеть (спринт 4): враги спавнятся на сервере и реплицируются клиентам.
 	bReplicates = true;
-	bReplicateMovement = true;
+	SetReplicateMovement(true);
 
 	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
 	BodyMesh->SetupAttachment(GetCapsuleComponent());
