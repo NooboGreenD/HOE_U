@@ -97,6 +97,9 @@ Content/
     Audio/  UI/  Localization/
 Source/
   HOE/                    ← Game module (runtime) — проект HOE
+    Public/               ← .h-файлы (include-пути; без Public/Private UBT не экспортирует пути → C1083)
+      Character/  Components/  Settings/
+    Private/              ← .cpp (зеркальная структура)
   HOEEditor/              ← Editor module (тулзы, валидаторы)
   HOECore/                ← общие подсистемы (без геймплейных зависимостей)
   HOEServer/              ← серверные подсистемы (метасервер-клиент)
