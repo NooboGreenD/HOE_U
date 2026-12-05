@@ -1,12 +1,14 @@
 #pragma once
 
 #include "GameFramework/Actor.h"
-#include "HoeWeatherDirector.generated.h"
 
 // NB: сигнатура HTTP-коллбэка использует FHttpRequestPtr/FHttpResponsePtr —
 // это typedef'ы из модуля HTTP, декларация метода требует этих заголовков.
+// (Инклуды строго ДО .generated.h — UHT требует его последним.)
 #include "Interfaces/IHttpRequest.h"
 #include "Interfaces/IHttpResponse.h"
+
+#include "HoeWeatherDirector.generated.h"
 
 /** Состояние зоны Резонанса (docs/02 §73 — «сердцебиение мира»). */
 UENUM(BlueprintType)
