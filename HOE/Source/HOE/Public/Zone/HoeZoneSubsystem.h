@@ -42,6 +42,6 @@ private:
 	double LastSnapshotRealTime = 0.0;
 	uint64 LastSnapshotFrame = 0;
 
-	/** Последний превышенный счётчик по зоне — дедуп бюджет-предупреждений. */
+	/** Последний счётчик ботов по зоне — edge-trigger дедуп бюджет-предупреждений. */
 	TMap<FName, int32> LastBudgetWarnCount;
 };

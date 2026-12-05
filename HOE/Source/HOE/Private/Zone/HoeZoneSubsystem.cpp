@@ -171,16 +171,19 @@ void UHoeZoneSubsystem::LogLoadSnapshot()
 			}
 		}
 
-		if (BotCount > MaxWarn && LastBudgetWarnCount.FindRef(Zone->GetZoneName()) != BotCount)
+		// Дедуп спама (профиль #5): предупреждение — при входе зоны в превышение
+		// (edge-trigger), а не каждый снапшот; при возврате в бюджет — строка Log.
+		const bool bIsOverBudget = BotCount > MaxWarn;
+		const bool bWasOverBudget = LastBudgetWarnCount.FindRef(Zone->GetZoneName()) > MaxWarn;
+		LastBudgetWarnCount.Add(Zone->GetZoneName(), BotCount);
+
+		if (bIsOverBudget && !bWasOverBudget)
 		{
 			UE_LOG(LogHoeZones, Warning, TEXT("[HOE] Зона %s: ботов %d > бюджета %d (docs/06 §6)"), *Zone->GetZoneName().ToString(), BotCount, MaxWarn);
 		}
-		// Дедуп спама: предупреждение только при изменении счётчика (стресс: 1500 ботов
-		// забивали лог одинаковыми строками каждый снапшот).
-		LastBudgetWarnCount.Add(Zone->GetZoneName(), BotCount);
-		else
+		else if (!bIsOverBudget && bWasOverBudget)
 		{
-			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Зона %s: ботов %d (бюджет %d)"), *Zone->GetZoneName().ToString(), BotCount, MaxWarn);
+			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Зона %s: ботов %d — снова в бюджете %d"), *Zone->GetZoneName().ToString(), BotCount, MaxWarn);
 		}
 	}
 
