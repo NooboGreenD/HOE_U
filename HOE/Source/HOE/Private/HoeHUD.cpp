@@ -1,0 +1,85 @@
+#include "HoeHUD.h"
+#include "Components/HoeCombatComponent.h"
+#include "Components/HoeHealthComponent.h"
+#include "Components/HoeStaminaComponent.h"
+
+#include "Engine/Canvas.h"
+#include "GameFramework/Pawn.h"
+
+namespace
+{
+	const TCHAR* StateToString(EHoeCombatState State)
+	{
+		switch (State)
+		{
+			case EHoeCombatState::Idle:     return TEXT("Свободен");
+			case EHoeCombatState::WindUp:   return TEXT("Замах");
+			case EHoeCombatState::Active:   return TEXT("Удар");
+			case EHoeCombatState::Recovery: return TEXT("Возврат");
+			case EHoeCombatState::Blocking: return TEXT("Блок");
+			case EHoeCombatState::Parrying: return TEXT("ПАРИРОВАНИЕ");
+			case EHoeCombatState::Dodging:  return TEXT("Рывок");
+			default:                        return TEXT("—");
+		}
+	}
+}
+
+void AHoeHUD::DrawHUD()
+{
+	Super::DrawHUD();
+
+	const APawn* Pawn = GetOwningPlayerPawn();
+	if (!Pawn || !Canvas)
+	{
+		return;
+	}
+
+	const UHoeHealthComponent* Health = Pawn->FindComponentByClass<UHoeHealthComponent>();
+	const UHoeStaminaComponent* Stamina = Pawn->FindComponentByClass<UHoeStaminaComponent>();
+	const UHoeCombatComponent* Combat = Pawn->FindComponentByClass<UHoeCombatComponent>();
+
+	constexpr float Margin = 20.0f;
+	constexpr float BarWidth = 320.0f;
+	constexpr float BarHeight = 18.0f;
+	constexpr float BarGap = 6.0f;
+
+	float Y = Margin;
+
+	if (Health)
+	{
+		const float Ratio = Health->GetMax() > 0.0f ? Health->GetCurrent() / Health->GetMax() : 0.0f;
+		DrawBar(Margin, Y, BarWidth, BarHeight, Ratio, FLinearColor(0.15f, 0.85f, 0.20f, 0.9f), FLinearColor(0.0f, 0.0f, 0.0f, 0.55f));
+		DrawText(FString::Printf(TEXT("HP %.0f/%.0f"), Health->GetCurrent(), Health->GetMax()), FLinearColor::White, Margin + 8.0f, Y + 2.0f);
+		Y += BarHeight + BarGap;
+	}
+
+	if (Stamina)
+	{
+		const float Ratio = Stamina->GetMax() > 0.0f ? Stamina->GetCurrent() / Stamina->GetMax() : 0.0f;
+		DrawBar(Margin, Y, BarWidth, BarHeight, Ratio, FLinearColor(0.95f, 0.85f, 0.20f, 0.9f), FLinearColor(0.0f, 0.0f, 0.0f, 0.55f));
+		DrawText(FString::Printf(TEXT("Стамина %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax()), FLinearColor::White, Margin + 8.0f, Y + 2.0f);
+		Y += BarHeight + BarGap;
+	}
+
+	if (Combat)
+	{
+		const EHoeCombatState State = Combat->GetState();
+		FLinearColor StateColor = FLinearColor::White;
+		if (State == EHoeCombatState::Blocking) { StateColor = FLinearColor(0.75f, 0.75f, 0.75f); }
+		else if (State == EHoeCombatState::Parrying) { StateColor = FLinearColor(1.0f, 0.9f, 0.2f); }
+		else if (State == EHoeCombatState::Dodging) { StateColor = FLinearColor(0.2f, 0.9f, 0.9f); }
+
+		DrawText(FString::Printf(TEXT("Состояние: %s"), StateToString(State)), StateColor, Margin, Y + 2.0f);
+	}
+
+	// Прицел-точка в центре экрана.
+	const float CenterX = Canvas->SizeX * 0.5f;
+	const float CenterY = Canvas->SizeY * 0.5f;
+	DrawRect(FLinearColor(1.0f, 1.0f, 1.0f, 0.8f), CenterX - 2.0f, CenterY - 2.0f, 4.0f, 4.0f);
+}
+
+void AHoeHUD::DrawBar(float X, float Y, float Width, float Height, float Ratio, const FLinearColor& Fill, const FLinearColor& Background)
+{
+	DrawRect(Background, X, Y, Width, Height);
+	DrawRect(Fill, X, Y, Width * FMath::Clamp(Ratio, 0.0f, 1.0f), Height);
+}
