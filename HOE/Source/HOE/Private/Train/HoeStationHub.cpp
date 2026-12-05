@@ -21,17 +21,18 @@ AHoeStationHub::AHoeStationHub()
 	RootComponent->SetMobility(EComponentMobility::Movable);
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	UStaticMesh* MeshAsset = CubeMesh.Succeeded() ? CubeMesh.Object : nullptr;
 
-	auto CreatePart = [this, &CubeMesh](const TCHAR* Name, const FVector& Loc, const FVector& Scale, bool bWalkable) -> UStaticMeshComponent*
+	auto CreatePart = [this, MeshAsset](const TCHAR* Name, const FVector& Loc, const FVector& Scale, bool bWalkable) -> UStaticMeshComponent*
 	{
 		UStaticMeshComponent* Comp = CreateDefaultSubobject<UStaticMeshComponent>(Name);
 		Comp->SetupAttachment(RootComponent);
 		Comp->SetMobility(EComponentMobility::Movable);
 		Comp->SetRelativeLocation(Loc);
 		Comp->SetRelativeScale3D(Scale);
-		if (CubeMesh.Succeeded())
+		if (MeshAsset)
 		{
-			Comp->SetStaticMesh(CubeMesh.Object);
+			Comp->SetStaticMesh(MeshAsset);
 		}
 		if (bWalkable)
 		{

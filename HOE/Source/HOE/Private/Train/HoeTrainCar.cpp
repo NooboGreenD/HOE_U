@@ -17,17 +17,18 @@ AHoeTrainCar::AHoeTrainCar()
 	RootComponent->SetMobility(EComponentMobility::Movable);
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	UStaticMesh* MeshAsset = CubeMesh.Succeeded() ? CubeMesh.Object : nullptr;
 
-	auto CreateCarMesh = [this, &CubeMesh](const TCHAR* Name, const FVector& Loc, const FVector& Scale, bool bBlocking) -> UStaticMeshComponent*
+	auto CreateCarMesh = [this, MeshAsset](const TCHAR* Name, const FVector& Loc, const FVector& Scale, bool bBlocking) -> UStaticMeshComponent*
 	{
 		UStaticMeshComponent* Comp = CreateDefaultSubobject<UStaticMeshComponent>(Name);
 		Comp->SetupAttachment(RootComponent);
 		Comp->SetMobility(EComponentMobility::Movable);
 		Comp->SetRelativeLocation(Loc);
 		Comp->SetRelativeScale3D(Scale);
-		if (CubeMesh.Succeeded())
+		if (MeshAsset)
 		{
-			Comp->SetStaticMesh(CubeMesh.Object);
+			Comp->SetStaticMesh(MeshAsset);
 		}
 		if (bBlocking)
 		{
