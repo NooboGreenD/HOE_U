@@ -49,4 +49,18 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Defense") float DodgeInvulnerableSeconds = 0.20f;
 	UPROPERTY(EditAnywhere, Config, Category = "Defense") float DodgeRecoverySeconds = 0.80f;
 	UPROPERTY(EditAnywhere, Config, Category = "Defense") float DodgeLaunchSpeed = 600.0f;
+
+	// --- Health (спринт 1) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Health") float HealthMax = 100.0f;
+
+	// --- Hit-stop (спринт 1): глобальное замедление времени при успешном хите ---
+	UPROPERTY(EditAnywhere, Config, Category = "HitStop") float HitStopSecondsHeavy = 0.09f;
+	UPROPERTY(EditAnywhere, Config, Category = "HitStop") float HitStopTimeScale = 0.05f;
+
+	// --- Walker (спринт 1): эталонный замах с телеграфом ---
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerAttackInterval = 2.5f;
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerWindUpSeconds = 0.8f;
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerDamage = 25.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerAttackRangeCm = 200.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerHitRadiusCm = 40.0f;
 };

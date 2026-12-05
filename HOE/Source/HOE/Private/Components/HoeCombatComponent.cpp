@@ -3,10 +3,12 @@
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/DamageEvents.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
+#include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 
 #if ENABLE_DRAW_DEBUG
@@ -17,7 +19,25 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeCombat, Log, All);
 
 UHoeCombatComponent::UHoeCombatComponent()
 {
-	PrimaryComponentTick.bCanEverTick = false;
+	// Тик включается только на время hit-stop (реальное время).
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
+}
+
+void UHoeCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	if (HitStopEndTimeReal > 0.0 && FPlatformTime::Seconds() >= HitStopEndTimeReal)
+	{
+		HitStopEndTimeReal = 0.0;
+		if (UWorld* World = GetWorld())
+		{
+			UGameplayStatics::SetGlobalTimeDilation(World, 1.0f);
+		}
+		SetComponentTickEnabled(false);
+		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Hit-stop завершён (время 1.0)"));
+	}
 }
 
 void UHoeCombatComponent::BeginPlay()
@@ -39,6 +59,28 @@ void UHoeCombatComponent::BeginPlay()
 bool UHoeCombatComponent::SpendStamina(float Amount)
 {
 	return Stamina.IsValid() ? Stamina->TrySpend(Amount) : true;
+}
+
+void UHoeCombatComponent::ApplyHitStop(bool bHeavy)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	UGameplayStatics::SetGlobalTimeDilation(World, S.HitStopTimeScale);
+	HitStopEndTimeReal = FPlatformTime::Seconds() + (bHeavy ? S.HitStopSecondsHeavy : S.HitStopSeconds);
+	SetComponentTickEnabled(true);
+}
+
+void UHoeCombatComponent::ScreenMsg(int32 Key, const FColor& Color, const FString& Text)
+{
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(Key, 2.0f, Color, Text);
+	}
 }
 
 void UHoeCombatComponent::TryLightAttack()
@@ -153,6 +195,12 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 #if ENABLE_DRAW_DEBUG
 	DrawDebugSphere(World, End, S.AttackRadiusCm, 12, FColor::Orange, false, 0.5f, 0, 1.0f);
 #endif
+
+	if (HitCount > 0)
+	{
+		ApplyHitStop(bHeavyAttack);
+		ScreenMsg(101, FColor::Orange, FString::Printf(TEXT("Хитов: %d — hit-stop %.0f мс"), HitCount, (bHeavyAttack ? S.HitStopSecondsHeavy : S.HitStopSeconds) * 1000.0f));
+	}
 
 	OnAttackPerformed.Broadcast(bHeavyAttack, HitCount);
 }
@@ -312,6 +360,7 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	if (bInvulnerable)
 	{
 		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака пропущена: i-frames"));
+		ScreenMsg(102, FColor::Cyan, TEXT("Уклонение: атака пропущена"));
 		return;
 	}
 
@@ -321,6 +370,7 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	if (State == EHoeCombatState::Parrying)
 	{
 		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] ПАРИРОВАНИЕ! Оглушение цели 1 с, доступен рипост"));
+		ScreenMsg(103, FColor::Gold, TEXT("ПАРИРОВАНИЕ!"));
 		OnParryResult.Broadcast(true);
 		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
 		FinishToIdle();
@@ -338,15 +388,18 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 			if (!SpendStamina(S.CostBlockHit))
 			{
 				BreakBlock();
+				ScreenMsg(102, FColor::Red, TEXT("Блок ПРОБИТ!"));
 				Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
 				return;
 			}
 			UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака заблокирована (-%.0f стамины)"), S.CostBlockHit);
+			ScreenMsg(102, FColor::Silver, FString::Printf(TEXT("Блок: -%.0f стамины"), S.CostBlockHit));
 			return;
 		}
 	}
 
-	// 4) Чистый урон (прототип: лог + TakeDamage; пул здоровья — спринт 2).
+	// 4) Чистый урон (проходит в пул здоровья владельца).
 	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Урон получен: %.1f"), Damage);
+	ScreenMsg(102, FColor::Red, FString::Printf(TEXT("Урон: %.0f"), Damage));
 	Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
 }
