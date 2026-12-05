@@ -1,4 +1,5 @@
 #include "Interaction/HoeContractBoard.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Economy/HoeSocialEconomyComponent.h"
@@ -95,8 +96,10 @@ void AHoeContractBoard::Interact(APawn* Interactor)
 		return;
 	}
 
-	const APlayerState* PlayerState = Interactor->GetPlayerState();
-	const FString PlayerKey = PlayerState ? PlayerState->GetPlayerName() : FString(TEXT("Unknown"));
+	const UHoeSocialEconomyComponent* Econ = Interactor->FindComponentByClass<UHoeSocialEconomyComponent>();
+	const FString PlayerKey = (Econ && !Econ->GetCallsign().IsEmpty())
+		? Econ->GetCallsign()
+		: FString::Printf(TEXT("Pawn_%u"), Interactor->GetUniqueID());
 	FHoeContractState& State = States.FindOrAdd(PlayerKey);
 
 	// 1) Ничего не принято — принять следующий контракт по кругу.
@@ -106,13 +109,15 @@ void AHoeContractBoard::Interact(APawn* Interactor)
 		const int32 Chosen = (State.LastCompletedIndex + 1) % Contracts.Num();
 		State.ContractIndex = Chosen;
 		const FHoeContractDef& Contract = Contracts[Chosen];
-		UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Принят контракт %s (фракция %s)"), *Contract.Id, *UHoeFactionComponent::GetFactionDisplayName(Contract.FactionId).ToString());
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(159, 4.0f, FColor::Yellow,
-				FString::Printf(TEXT("Принято: %s — сдать: латунь %d / жила %d (E на кассе)"),
-					*Contract.Title.ToString(), Contract.RequireBrass, Contract.RequireVein));
-		}
+		UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Принят контракт %s (%s, фракция %s)"),
+			*Contract.Id, *PlayerKey, *UHoeFactionComponent::GetFactionDisplayName(Contract.FactionId).ToString());
+		AHoeCharacter::NotifyActorToast(
+			Interactor,
+			159,
+			4.0f,
+			FColor::Yellow,
+			FString::Printf(TEXT("Принято: %s — сдать: латунь %d / жила %d (E на кассе)"),
+				*Contract.Title.ToString(), Contract.RequireBrass, Contract.RequireVein));
 		return;
 	}
 
@@ -123,13 +128,14 @@ void AHoeContractBoard::Interact(APawn* Interactor)
 
 	if (!bHasBrass || !bHasVein)
 	{
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(160, 4.0f, FColor::Red,
-				FString::Printf(TEXT("Не хватает: латунь %d/%d, жила %d/%d"),
-					FMath::Min(Inventory->CountOf(TEXT("BrassScrap")), Contract.RequireBrass), Contract.RequireBrass,
-					FMath::Min(Inventory->CountOf(TEXT("VeinLiving")), Contract.RequireVein), Contract.RequireVein));
-		}
+		AHoeCharacter::NotifyActorToast(
+			Interactor,
+			160,
+			4.0f,
+			FColor::Red,
+			FString::Printf(TEXT("Не хватает: латунь %d/%d, жила %d/%d"),
+				FMath::Min(Inventory->CountOf(TEXT("BrassScrap")), Contract.RequireBrass), Contract.RequireBrass,
+				FMath::Min(Inventory->CountOf(TEXT("VeinLiving")), Contract.RequireVein), Contract.RequireVein));
 		return;
 	}
 
@@ -140,22 +146,23 @@ void AHoeContractBoard::Interact(APawn* Interactor)
 	if (Contract.RewardVein > 0) Inventory->AddItem(TEXT("VeinLiving"), Contract.RewardVein);
 	if (Contract.RewardWheels > 0)
 	{
-		if (UHoeSocialEconomyComponent* Econ = Interactor->FindComponentByClass<UHoeSocialEconomyComponent>())
+		if (UHoeSocialEconomyComponent* MutableEcon = Interactor->FindComponentByClass<UHoeSocialEconomyComponent>())
 		{
-			Econ->AddWheels(Contract.RewardWheels, TEXT("Сдача контракта кассы"));
+			MutableEcon->AddWheels(Contract.RewardWheels, TEXT("Сдача контракта кассы"));
 		}
 	}
 	Factions->AddRep(Contract.FactionId, Contract.RepGain);
 	State.LastCompletedIndex = State.ContractIndex;
 	State.ContractIndex = INDEX_NONE;
 
-	UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Сдан контракт %s: репутация +%d, колёс +%d"),
-		*Contract.Id, Contract.RepGain, Contract.RewardWheels);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(159, 4.0f, FColor::Green,
-			FString::Printf(TEXT("Сдано: %s — награда: латунь %d / жила %d / колёс +%d, репутация %s +%d"),
-				*Contract.Title.ToString(), Contract.RewardBrass, Contract.RewardVein, Contract.RewardWheels,
-				*UHoeFactionComponent::GetFactionDisplayName(Contract.FactionId).ToString(), Contract.RepGain));
-	}
+	UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Сдан контракт %s (%s): репутация +%d, колёс +%d"),
+		*Contract.Id, *PlayerKey, Contract.RepGain, Contract.RewardWheels);
+	AHoeCharacter::NotifyActorToast(
+		Interactor,
+		159,
+		4.0f,
+		FColor::Green,
+		FString::Printf(TEXT("Сдано: %s — награда: латунь %d / жила %d / колёс +%d, репутация %s +%d"),
+			*Contract.Title.ToString(), Contract.RewardBrass, Contract.RewardVein, Contract.RewardWheels,
+			*UHoeFactionComponent::GetFactionDisplayName(Contract.FactionId).ToString(), Contract.RepGain));
 }

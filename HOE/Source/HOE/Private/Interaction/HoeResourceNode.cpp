@@ -1,4 +1,5 @@
 #include "Interaction/HoeResourceNode.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -53,12 +54,12 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 			Inventory->AddItem(ResourceId, 1);
 			UE_LOG(LogHoeNode, Log, TEXT("[HOE] Нода %s: добыто +1 (осталось зарядов %d)"), *ResourceId.ToString(), Charges);
 
-			// Фидбек на экран (в PIE виден сразу; в сети — серверное окно).
-			if (GEngine)
-			{
-				GEngine->AddOnScreenDebugMessage(154, 1.5f, FColor::Green,
-					FString::Printf(TEXT("Добыто: %s +1 (осталось %d)"), *GetResourceDisplayName(), Charges));
-			}
+			AHoeCharacter::NotifyActorToast(
+				InstigatorPawn,
+				154,
+				1.8f,
+				FColor::Green,
+				FString::Printf(TEXT("Добыто: %s +1 (осталось %d)"), *GetResourceDisplayName(), Charges));
 		}
 	}
 
@@ -67,10 +68,7 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 		bActive = false;
 		SetLifeSpan(0.2f);
 		UE_LOG(LogHoeNode, Log, TEXT("[HOE] Нода %s истощена"), *ResourceId.ToString());
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(154, 1.5f, FColor::Silver, TEXT("Нода истощена"));
-		}
+		AHoeCharacter::NotifyActorToast(InstigatorPawn, 154, 1.8f, FColor::Silver, TEXT("Нода истощена"));
 	}
 }
 

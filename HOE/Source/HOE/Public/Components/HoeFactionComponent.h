@@ -49,7 +49,8 @@ public:
 
 	static FText GetFactionDisplayName(FName FactionId);
 
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	/** Строка репутации для локального Canvas-HUD конкретного игрока (изолирована по вьюпортам в PIE). */
+	FString BuildHudSummaryLine() const;
 
 protected:
 	UPROPERTY(ReplicatedUsing = OnRep_Factions)
@@ -60,5 +61,4 @@ protected:
 
 private:
 	void EnsureEntry(FName FactionId);
-	void DrawDebugHud() const;
 };

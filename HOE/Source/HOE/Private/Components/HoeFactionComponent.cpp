@@ -12,8 +12,7 @@ const FName UHoeFactionComponent::EternalTrainFactionId = TEXT("EternalTrain");
 
 UHoeFactionComponent::UHoeFactionComponent()
 {
-	PrimaryComponentTick.bCanEverTick = true;
-	PrimaryComponentTick.TickInterval = 0.5f; // debug-строка репутации раз в 0.5 с
+	PrimaryComponentTick.bCanEverTick = false;
 	SetIsReplicatedByDefault(true);
 }
 
@@ -97,32 +96,31 @@ FText UHoeFactionComponent::GetFactionDisplayName(FName FactionId)
 
 void UHoeFactionComponent::OnRep_Factions()
 {
-	DrawDebugHud();
 }
 
-void UHoeFactionComponent::DrawDebugHud() const
+FString UHoeFactionComponent::BuildHudSummaryLine() const
 {
-	// Временный debug-вывод до HUD-эпика слайса: строка только локального игрока.
-	const APawn* Pawn = Cast<APawn>(GetOwner());
-	if (!Pawn || !Pawn->IsLocallyControlled() || !GEngine)
+	auto FormatFaction = [this](FName Id) -> FString
 	{
-		return;
-	}
+		const int32 RepVal = GetRep(Id);
+		const int32 Step = GetStepIndex(Id);
+		return FString::Printf(TEXT("%s %+d [%s, ст.%d]"),
+			*GetFactionDisplayName(Id).ToString(),
+			RepVal,
+			*GetStepName(Step).ToString(),
+			Step);
+	};
 
-	FString Line = TEXT("Репутация: ");
+	FString Line = FString::Printf(TEXT("Репутация: %s · %s"),
+		*FormatFaction(TinkersFactionId),
+		*FormatFaction(SynodFactionId));
+
 	for (const FFactionRep& Entry : Factions)
 	{
-		Line += FString::Printf(TEXT("%s %+d [%s, ст.%d]  "),
-			*GetFactionDisplayName(Entry.FactionId).ToString(),
-			Entry.Rep,
-			*GetStepName(GetStepIndex(Entry.FactionId)).ToString(),
-			GetStepIndex(Entry.FactionId));
+		if (Entry.FactionId != TinkersFactionId && Entry.FactionId != SynodFactionId && !Entry.FactionId.IsNone())
+		{
+			Line += FString::Printf(TEXT(" · %s"), *FormatFaction(Entry.FactionId));
+		}
 	}
-	GEngine->AddOnScreenDebugMessage(158, 1.0f, FColor::Silver, Line);
-}
-
-void UHoeFactionComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	DrawDebugHud();
+	return Line;
 }

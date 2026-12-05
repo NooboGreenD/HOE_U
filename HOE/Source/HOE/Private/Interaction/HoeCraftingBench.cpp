@@ -65,7 +65,6 @@ void AHoeCraftingBench::Interact(APawn* Interactor)
 		return;
 	}
 
-	AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Interactor);
 	FString FailureReason;
 
 	if (Inventory->TryCraft(TargetRecipeId, &FailureReason))
@@ -83,24 +82,10 @@ void AHoeCraftingBench::Interact(APawn* Interactor)
 				FHoeCraftLibrary::GetGradeName(Def->Grade),
 				Def->TaintGain);
 
-		if (HoeChar)
-		{
-			HoeChar->ClientNotifyCraftMessage(SuccessMsg, FColor::Green);
-		}
-		else if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(155, 3.5f, FColor::Green, SuccessMsg);
-		}
+		AHoeCharacter::NotifyActorToast(Interactor, 155, 3.5f, FColor::Green, SuccessMsg);
 	}
 	else
 	{
-		if (HoeChar)
-		{
-			HoeChar->ClientNotifyCraftMessage(FailureReason, FColor::Red);
-		}
-		else if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(156, 3.5f, FColor::Red, FailureReason);
-		}
+		AHoeCharacter::NotifyActorToast(Interactor, 156, 3.5f, FColor::Red, FailureReason);
 	}
 }

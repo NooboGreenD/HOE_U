@@ -1,4 +1,5 @@
 #include "Train/HoeInfirmaryTable.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -62,11 +63,12 @@ void AHoeInfirmaryTable::Interact(APawn* Interactor)
 
 	if (!bNeedsHeal && !bNeedsCleanse)
 	{
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(163, 4.0f, FColor::Silver,
-				TEXT("Лазарет (Агра): «Швы целы, жила тихая — зря стол не занимай» (HP 100/100, Тлен 0)"));
-		}
+		AHoeCharacter::NotifyActorToast(
+			Interactor,
+			163,
+			4.0f,
+			FColor::Silver,
+			TEXT("Лазарет (Агра): «Швы целы, жила тихая — зря стол не занимай» (HP 100/100, Тлен 0)"));
 		return;
 	}
 
@@ -74,11 +76,12 @@ void AHoeInfirmaryTable::Interact(APawn* Interactor)
 	const int32 BrassCost = FMath::Max(1, S.InfirmaryBrassCost);
 	if (!Inventory->TryConsume(TEXT("BrassScrap"), BrassCost))
 	{
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(163, 4.0f, FColor::Red,
-				FString::Printf(TEXT("Лазарет: нужна %d латунь за скобы и обряд очистки (C — debug-ресурсы)"), BrassCost));
-		}
+		AHoeCharacter::NotifyActorToast(
+			Interactor,
+			163,
+			4.0f,
+			FColor::Red,
+			FString::Printf(TEXT("Лазарет: нужна %d латунь за скобы и обряд очистки (C — debug-ресурсы)"), BrassCost));
 		return;
 	}
 
@@ -93,8 +96,5 @@ void AHoeInfirmaryTable::Interact(APawn* Interactor)
 		TEXT("Лазарет (Агра и Отец Медь): швы запаяны, HP %.0f/%.0f, Тлен %d -> %d (-%d латунь, Жестянщики +1)"),
 		Health->GetCurrent(), Health->GetMax(), OldTaint, Taint->GetTaint(), BrassCost);
 	UE_LOG(LogHoeInfirmary, Log, TEXT("[HOE] %s"), *Msg);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(163, 4.5f, FColor::Green, Msg);
-	}
+	AHoeCharacter::NotifyActorToast(Interactor, 163, 4.5f, FColor::Green, Msg);
 }

@@ -73,12 +73,5 @@ void AHoeTelegraphPost::Interact(APawn* Interactor)
 		: Manager->TryClaimPlayerMail(Interactor, Feedback);
 
 	const FColor MsgColor = bSuccess ? FColor::Cyan : FColor::Orange;
-	if (AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Interactor))
-	{
-		HoeChar->ClientNotifyEconomyMessage(Feedback, MsgColor);
-	}
-	else if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(170, 4.5f, MsgColor, Feedback);
-	}
+	AHoeCharacter::NotifyActorToast(Interactor, 170, 5.0f, MsgColor, Feedback);
 }
