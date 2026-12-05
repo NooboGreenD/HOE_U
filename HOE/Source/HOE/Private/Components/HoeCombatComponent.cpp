@@ -370,7 +370,7 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	if (State == EHoeCombatState::Parrying)
 	{
 		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] ПАРИРОВАНИЕ! Оглушение цели 1 с, доступен рипост"));
-		ScreenMsg(103, FColor::Gold, TEXT("ПАРИРОВАНИЕ!"));
+		ScreenMsg(103, FColor::Yellow, TEXT("ПАРИРОВАНИЕ!"));
 		OnParryResult.Broadcast(true);
 		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
 		FinishToIdle();

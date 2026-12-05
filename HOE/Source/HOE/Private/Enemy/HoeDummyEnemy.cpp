@@ -19,13 +19,13 @@ AHoeDummyEnemy::AHoeDummyEnemy()
 	BodyMesh->SetRelativeScale3D(FVector(0.9f, 0.9f, 1.8f));
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
-	if (CubeMesh.Succeeded)
+	if (CubeMesh.Succeeded())
 	{
 		BodyMesh->SetStaticMesh(CubeMesh.Object);
 	}
 
 	static ConstructorHelpers::FObjectFinder<UMaterialInterface> BaseMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
-	if (BaseMat.Succeeded)
+	if (BaseMat.Succeeded())
 	{
 		BodyMesh->SetMaterial(0, BaseMat.Object);
 	}

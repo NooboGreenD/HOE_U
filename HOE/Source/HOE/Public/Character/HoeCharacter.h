@@ -88,6 +88,8 @@ private:
 	void OnSprintStop(const FInputActionValue& Value);
 	void OnDebugSpawnDummy(const FInputActionValue& Value);
 	void OnDebugSpawnWalker(const FInputActionValue& Value);
+	/** UFUNCTION обязателен: биндится через Health->OnDied.AddDynamic. */
+	UFUNCTION()
 	void HandleDied();
 	void Respawn();
 
