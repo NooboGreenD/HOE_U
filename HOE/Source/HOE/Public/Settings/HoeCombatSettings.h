@@ -63,4 +63,11 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerDamage = 25.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerAttackRangeCm = 200.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerHitRadiusCm = 40.0f;
+
+	// --- Crowd (спринт 2): токены толпы ---
+	UPROPERTY(EditAnywhere, Config, Category = "Crowd") int32 CrowdSize = 6;
+	UPROPERTY(EditAnywhere, Config, Category = "Crowd") int32 CrowdMaxAttackers = 3;
+
+	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
 };

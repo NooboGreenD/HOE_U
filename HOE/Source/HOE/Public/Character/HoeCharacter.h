@@ -8,6 +8,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class UHoeCombatComponent;
 class UHoeHealthComponent;
+class UHoeMetricsLogger;
 class UHoeStaminaComponent;
 class UInputAction;
 class UInputMappingContext;
@@ -42,6 +43,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Health")
 	TObjectPtr<UHoeHealthComponent> Health;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Metrics")
+	TObjectPtr<UHoeMetricsLogger> Metrics;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -70,6 +74,9 @@ private:
 
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnDummy;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnWalker;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnPressurer;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnShieldbearer;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCrowd;
 
 	void EnsureProtoInputAssets();
 	void SetupProtoBindings(UEnhancedInputComponent* EnhancedInputComponent);
@@ -88,6 +95,9 @@ private:
 	void OnSprintStop(const FInputActionValue& Value);
 	void OnDebugSpawnDummy(const FInputActionValue& Value);
 	void OnDebugSpawnWalker(const FInputActionValue& Value);
+	void OnDebugSpawnPressurer(const FInputActionValue& Value);
+	void OnDebugSpawnShieldbearer(const FInputActionValue& Value);
+	void OnDebugSpawnCrowd(const FInputActionValue& Value);
 	/** UFUNCTION обязателен: биндится через Health->OnDied.AddDynamic. */
 	UFUNCTION()
 	void HandleDied();
