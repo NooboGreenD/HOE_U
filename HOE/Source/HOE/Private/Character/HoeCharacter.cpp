@@ -2,8 +2,11 @@
 
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Components/HoeTaintComponent.h"
+#include "Craft/HoeCraftLibrary.h"
 #include "Enemy/HoeCrowdManager.h"
 #include "Enemy/HoeDummyEnemy.h"
 #include "Enemy/HoePressurerEnemy.h"
@@ -18,6 +21,8 @@
 #include "Weather/HoeWeatherDirector.h"
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeZonePairTest.h"
+#include "Interaction/HoeResourceNode.h"
+#include "Interaction/HoeResourceNodeVein.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -95,6 +100,8 @@ AHoeCharacter::AHoeCharacter()
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
 	Health = CreateDefaultSubobject<UHoeHealthComponent>(TEXT("Health"));
 	Metrics = CreateDefaultSubobject<UHoeMetricsLogger>(TEXT("Metrics"));
+	Inventory = CreateDefaultSubobject<UHoeInventoryComponent>(TEXT("Inventory"));
+	Taint = CreateDefaultSubobject<UHoeTaintComponent>(TEXT("Taint"));
 }
 
 void AHoeCharacter::BeginPlay()
@@ -165,6 +172,10 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_Interact = MakeAxis1D(TEXT("IA_Interact"));
 	IA_Shove = MakeAxis1D(TEXT("IA_Shove"));
 	IA_DebugCycleState = MakeAxis1D(TEXT("IA_DebugCycleState"));
+	IA_DebugGrantResources = MakeAxis1D(TEXT("IA_DebugGrantResources"));
+	IA_DebugAddTaint = MakeAxis1D(TEXT("IA_DebugAddTaint"));
+	IA_DebugSpawnNodeBrass = MakeAxis1D(TEXT("IA_DebugSpawnNodeBrass"));
+	IA_DebugSpawnNodeVein = MakeAxis1D(TEXT("IA_DebugSpawnNodeVein"));
 	IA_DebugSpawnBotSwarm = MakeAxis1D(TEXT("IA_DebugSpawnBotSwarm"));
 	IA_DebugSpawnZones = MakeAxis1D(TEXT("IA_DebugSpawnZones"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
@@ -218,6 +229,10 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_Interact, EKeys::E);
 	ProtoIMC->MapKey(IA_Shove, EKeys::G);
 	ProtoIMC->MapKey(IA_DebugCycleState, EKeys::Zero);
+	ProtoIMC->MapKey(IA_DebugGrantResources, EKeys::C);
+	ProtoIMC->MapKey(IA_DebugAddTaint, EKeys::X);
+	ProtoIMC->MapKey(IA_DebugSpawnNodeBrass, EKeys::N);
+	ProtoIMC->MapKey(IA_DebugSpawnNodeVein, EKeys::M);
 	ProtoIMC->MapKey(IA_DebugSpawnBotSwarm, EKeys::B);
 	ProtoIMC->MapKey(IA_DebugSpawnZones, EKeys::V);
 }
@@ -248,6 +263,10 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_Interact, ETriggerEvent::Started, this, &AHoeCharacter::OnInteract);
 	Input->BindAction(IA_Shove, ETriggerEvent::Started, this, &AHoeCharacter::OnShove);
 	Input->BindAction(IA_DebugCycleState, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugCycleState);
+	Input->BindAction(IA_DebugGrantResources, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugGrantResources);
+	Input->BindAction(IA_DebugAddTaint, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugAddTaint);
+	Input->BindAction(IA_DebugSpawnNodeBrass, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnNodeBrass);
+	Input->BindAction(IA_DebugSpawnNodeVein, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnNodeVein);
 	Input->BindAction(IA_DebugSpawnBotSwarm, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBotSwarm);
 	Input->BindAction(IA_DebugSpawnZones, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnZones);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
@@ -449,6 +468,57 @@ void AHoeCharacter::OnDebugSpawnBotSwarm(const FInputActionValue& Value)
 {
 	// Сеть: спавн роя ботов — сервер (нагрузочный тест зон, docs/05 §3).
 	SpawnDebugActorOrServer(AHoeBotSwarm::StaticClass(), 1400.0f, false);
+}
+
+void AHoeCharacter::OnDebugSpawnNodeBrass(const FInputActionValue& Value)
+{
+	// Сеть: ноды спавнит сервер (добыча — серверный инвентарь).
+	SpawnDebugActorOrServer(AHoeResourceNode::StaticClass(), 250.0f, false);
+}
+
+void AHoeCharacter::OnDebugSpawnNodeVein(const FInputActionValue& Value)
+{
+	SpawnDebugActorOrServer(AHoeResourceNodeVein::StaticClass(), 250.0f, false);
+}
+
+void AHoeCharacter::OnDebugGrantResources(const FInputActionValue& Value)
+{
+	// Сеть: ресурсы выдаёт сервер (инвентарь реплицируется).
+	if (HasAuthority())
+	{
+		ServerDebugGrantResources_Implementation();
+	}
+	else
+	{
+		ServerDebugGrantResources();
+	}
+}
+
+void AHoeCharacter::ServerDebugGrantResources_Implementation()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	Inventory->AddItem(FHoeCraftLibrary::BrassId(), S.CraftDebugBrassAmount);
+	Inventory->AddItem(FHoeCraftLibrary::VeinId(), S.CraftDebugVeinAmount);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Debug: ресурсы +%d латунь, +%d жила"), S.CraftDebugBrassAmount, S.CraftDebugVeinAmount);
+}
+
+void AHoeCharacter::OnDebugAddTaint(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerDebugAddTaint_Implementation();
+	}
+	else
+	{
+		ServerDebugAddTaint();
+	}
+}
+
+void AHoeCharacter::ServerDebugAddTaint_Implementation()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	Taint->AddTaint(S.DebugTaintStep);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Debug: Тлен +%d"), S.DebugTaintStep);
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

@@ -52,6 +52,10 @@
 | 7 | IA_DebugSpawnFire | — |
 | 8 | IA_DebugSpawnBarrel | — |
 | 9 | IA_DebugSpawnVent | — |
+| C | IA_DebugGrantResources | — |
+| X | IA_DebugAddTaint | — |
+| N | IA_DebugSpawnNodeBrass | — |
+| M | IA_DebugSpawnNodeVein | — |
 
 > NB: debug-спавны — на **цифрах 1–9**: F-клавиши перехватываются редактором в PIE (F1 — справка, F8 — консоль).
 

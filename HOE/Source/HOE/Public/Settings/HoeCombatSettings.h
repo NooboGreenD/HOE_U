@@ -110,6 +110,11 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bSpawnEnemyOnAlarm = true;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bOpenVentsOnManifest = true;
 
+	// --- Крафт (docs/07 §2, спринт 8): латунь+жила, Тлен ---
+	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 CraftDebugBrassAmount = 5;
+	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 CraftDebugVeinAmount = 2;
+	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 DebugTaintStep = 5;
+
 	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
 };

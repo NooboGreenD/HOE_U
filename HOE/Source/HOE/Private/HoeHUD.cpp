@@ -1,7 +1,10 @@
 #include "HoeHUD.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeInventoryComponent.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Components/HoeTaintComponent.h"
+#include "Craft/HoeCraftLibrary.h"
 #include "Weather/HoeWeatherDirector.h"
 
 #include "Engine/Canvas.h"
@@ -84,6 +87,29 @@ void AHoeHUD::DrawHUD()
 		else if (Resonance == EHoeResonanceState::Manifest) { WeatherColor = FLinearColor(0.6f, 0.4f, 0.95f); }
 
 		DrawText(FString::Printf(TEXT("Резонанс: %s"), AHoeWeatherDirector::GetStateName(Resonance)), WeatherColor, Margin, Y + 26.0f);
+	}
+
+	// Крафт (спринт 8): ресурсы инвентаря.
+	if (const UHoeInventoryComponent* Inventory = Pawn->FindComponentByClass<UHoeInventoryComponent>())
+	{
+		DrawText(
+			FString::Printf(TEXT("Латунь %d · жила %d · предметов %d"),
+				Inventory->CountOf(FHoeCraftLibrary::BrassId()),
+				Inventory->CountOf(FHoeCraftLibrary::VeinId()),
+				Inventory->GetDistinctItemCount()),
+			FLinearColor(0.85f, 0.75f, 0.45f), Margin, Y + 50.0f);
+	}
+
+	// Тлен-шкала (спринт 8): влияет на билд (цвет по порогу).
+	if (const UHoeTaintComponent* Taint = Pawn->FindComponentByClass<UHoeTaintComponent>())
+	{
+		const int32 Value = Taint->GetTaint();
+		FLinearColor TaintColor = FLinearColor::White;
+		if (Value >= 75) { TaintColor = FLinearColor(0.9f, 0.2f, 0.2f); }
+		else if (Value >= 50) { TaintColor = FLinearColor(0.7f, 0.3f, 0.8f); }
+		else if (Value >= 25) { TaintColor = FLinearColor(0.9f, 0.6f, 0.2f); }
+
+		DrawText(FString::Printf(TEXT("Тлен: %d/100"), Value), TaintColor, Margin, Y + 74.0f);
 	}
 
 	// Прицел-точка в центре экрана.

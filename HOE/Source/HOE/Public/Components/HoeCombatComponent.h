@@ -5,7 +5,9 @@
 #include "HoeCombatComponent.generated.h"
 
 class UHoeHealthComponent;
+class UHoeInventoryComponent;
 class UHoeStaminaComponent;
+class UHoeTaintComponent;
 
 /** Состояния боевой машины (docs/10 §3 — окна анимации). */
 UENUM(BlueprintType)
@@ -125,6 +127,8 @@ private:
 	TWeakObjectPtr<APawn> OwnerPawn;
 	TWeakObjectPtr<UHoeStaminaComponent> Stamina;
 	TWeakObjectPtr<UHoeHealthComponent> Health;
+	TWeakObjectPtr<UHoeTaintComponent> Taint;
+	TWeakObjectPtr<UHoeInventoryComponent> Inventory;
 
 	EHoeCombatState State = EHoeCombatState::Idle;
 	bool bHeavyAttack = false;
