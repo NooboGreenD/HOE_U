@@ -2,6 +2,7 @@
 
 **Версия v0.2.** Владельцы: Art Director + Environment Lead.
 **Канон v0.2:** non-target бой, 3PP-основной вид, интерактивность окружения — влияние на картинку ниже ([04 §1–3](04_gameplay_systems.md)).
+**Строительные киты по биомам** (состав конструкций, палитры, ландмарки, тримы) — [13_biome_visual_construction.md](13_biome_visual_construction.md).
 Все референсы лежат в [`assets/references/`](assets/references/README.md) с каталожными именами `ref-01…ref-10` (оригиналы из брифа пользователя).
 
 ---

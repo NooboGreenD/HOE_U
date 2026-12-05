@@ -2,6 +2,7 @@
 
 **Версия v0.2.** Владельцы: Environment Lead + Lead Designer.
 Географический канон: [02 §4](02_world_bible.md). Карта: [`ref-04-world-map-two-continents.png`](assets/references/ref-04-world-map-two-continents.png).
+**Визуальные конструкции каждого биома** (киты, палитры, ландмарки, проявления Жил) — [13_biome_visual_construction.md](13_biome_visual_construction.md).
 
 ---
 
