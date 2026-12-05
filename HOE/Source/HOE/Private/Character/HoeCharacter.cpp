@@ -16,6 +16,8 @@
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
+#include "Zone/HoeBotSwarm.h"
+#include "Zone/HoeZonePairTest.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -163,6 +165,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_Interact = MakeAxis1D(TEXT("IA_Interact"));
 	IA_Shove = MakeAxis1D(TEXT("IA_Shove"));
 	IA_DebugCycleState = MakeAxis1D(TEXT("IA_DebugCycleState"));
+	IA_DebugSpawnBotSwarm = MakeAxis1D(TEXT("IA_DebugSpawnBotSwarm"));
+	IA_DebugSpawnZones = MakeAxis1D(TEXT("IA_DebugSpawnZones"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -214,6 +218,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_Interact, EKeys::E);
 	ProtoIMC->MapKey(IA_Shove, EKeys::G);
 	ProtoIMC->MapKey(IA_DebugCycleState, EKeys::Zero);
+	ProtoIMC->MapKey(IA_DebugSpawnBotSwarm, EKeys::B);
+	ProtoIMC->MapKey(IA_DebugSpawnZones, EKeys::V);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -242,6 +248,8 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_Interact, ETriggerEvent::Started, this, &AHoeCharacter::OnInteract);
 	Input->BindAction(IA_Shove, ETriggerEvent::Started, this, &AHoeCharacter::OnShove);
 	Input->BindAction(IA_DebugCycleState, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugCycleState);
+	Input->BindAction(IA_DebugSpawnBotSwarm, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBotSwarm);
+	Input->BindAction(IA_DebugSpawnZones, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnZones);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -435,6 +443,18 @@ void AHoeCharacter::ServerCycleWeatherState_Implementation()
 	{
 		Director->AdvanceState();
 	}
+}
+
+void AHoeCharacter::OnDebugSpawnBotSwarm(const FInputActionValue& Value)
+{
+	// Сеть: спавн роя ботов — сервер (нагрузочный тест зон, docs/05 §3).
+	SpawnDebugActorOrServer(AHoeBotSwarm::StaticClass(), 1400.0f, false);
+}
+
+void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)
+{
+	// Сеть: спавн пары зон — сервер; пройти из зоны в зону = handoff.
+	SpawnDebugActorOrServer(AHoeZonePairTest::StaticClass(), 450.0f, false);
 }
 
 void AHoeCharacter::OnDebugSpawnCliff(const FInputActionValue& Value)
