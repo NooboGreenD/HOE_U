@@ -1,4 +1,6 @@
 #include "Components/HoeStaminaComponent.h"
+#include "Components/HoeInventoryComponent.h"
+#include "Components/HoeTaintComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Net/UnrealNetwork.h"
@@ -20,6 +22,13 @@ void UHoeStaminaComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
 void UHoeStaminaComponent::BeginPlay()
 {
 	Super::BeginPlay();
+
+	const AActor* OwnerActor = GetOwner();
+	if (OwnerActor)
+	{
+		Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>();
+		Inventory = OwnerActor->FindComponentByClass<UHoeInventoryComponent>();
+	}
 
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	Max = S.StaminaMax;
@@ -55,7 +64,18 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 		return;
 	}
 
-	Current = FMath::Min(Current + S.StaminaRegenPerSecond * DeltaTime, Max);
+	// Спринт 8: множители билда — Тлен (излом: -50%) и импланты (+/- % регена).
+	float Multiplier = 1.0f;
+	if (const UHoeTaintComponent* TaintComp = Taint.Get())
+	{
+		Multiplier *= TaintComp->GetRegenMultiplier();
+	}
+	if (const UHoeInventoryComponent* InvComp = Inventory.Get())
+	{
+		Multiplier *= 1.0f + InvComp->GetTotalRegenBonusPct() / 100.0f;
+	}
+
+	Current = FMath::Min(Current + S.StaminaRegenPerSecond * Multiplier * DeltaTime, Max);
 	Broadcast();
 }
 

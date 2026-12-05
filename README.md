@@ -39,6 +39,7 @@ docs/QUICKSTART_INPUT_ASSETS.md — перевод ввода в ассеты IM
 docs/QUICKSTART_NETWORK.md — сетевой прототип: 2 клиента + dedicated server
 docs/QUICKSTART_WEATHER.md — резонанс-погода: Покой/Тревога/Явь + метасервер-мок
 docs/QUICKSTART_ZONES.md — зонный handoff: 2 зоны, 100 ботов, бюджет зоны
+docs/QUICKSTART_CRAFT.md — крафт «латунь+жила»: 12 предметов, Тлен-шкала
 ```
 
 > Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).

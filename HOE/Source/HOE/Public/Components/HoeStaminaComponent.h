@@ -3,6 +3,9 @@
 #include "Components/ActorComponent.h"
 #include "HoeStaminaComponent.generated.h"
 
+class UHoeInventoryComponent;
+class UHoeTaintComponent;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHoeOnStaminaChanged, float, Current, float, Max);
 
 /**
@@ -54,4 +57,8 @@ private:
 	void OnRep_Current();
 
 	void Broadcast();
+
+	/** Спринт 8: множители билда (Тлен + импланты), кэш с BeginPlay. */
+	TWeakObjectPtr<const UHoeTaintComponent> Taint;
+	TWeakObjectPtr<const UHoeInventoryComponent> Inventory;
 };

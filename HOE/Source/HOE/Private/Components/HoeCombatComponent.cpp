@@ -1,7 +1,10 @@
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Components/HoeTaintComponent.h"
+#include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Settings/HoeCombatSettings.h"
 
@@ -53,6 +56,8 @@ void UHoeCombatComponent::BeginPlay()
 	{
 		Stamina = OwnerPawn->FindComponentByClass<UHoeStaminaComponent>();
 		Health = OwnerPawn->FindComponentByClass<UHoeHealthComponent>();
+		Taint = OwnerPawn->FindComponentByClass<UHoeTaintComponent>();
+		Inventory = OwnerPawn->FindComponentByClass<UHoeInventoryComponent>();
 	}
 
 	if (!Stamina.IsValid())
@@ -212,6 +217,18 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 	}
 
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+
+	// Спринт 8: Тлен и импланты влияют на билд (docs/07 §2).
+	float EffectiveDamage = Damage;
+	if (UHoeTaintComponent* TaintComp = Taint.Get())
+	{
+		EffectiveDamage *= TaintComp->GetDamageMultiplier();
+	}
+	if (UHoeInventoryComponent* InvComp = Inventory.Get())
+	{
+		EffectiveDamage *= 1.0f + InvComp->GetTotalDamageBonusPct() / 100.0f;
+	}
+
 	const FVector Forward = Pawn->GetActorForwardVector();
 	const FVector Start = Pawn->GetActorLocation() + Forward * S.AttackStartOffsetCm;
 	const FVector End = Start + Forward * S.AttackRangeCm;
@@ -230,13 +247,13 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 			if (Target && Target != Pawn)
 			{
 				++HitCount;
-				Target->TakeDamage(Damage, FDamageEvent(), InstigatorController, Pawn);
-				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Хит: %s за %.1f урона"), *Target->GetName(), Damage);
+				Target->TakeDamage(EffectiveDamage, FDamageEvent(), InstigatorController, Pawn);
+				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Хит: %s за %.1f урона"), *Target->GetName(), EffectiveDamage);
 			}
 		}
 	}
 
-	// Сбить котёл: удар оружием взводит интерактивы (паровые бочки) на траектории (docs/10 §5).
+	// Сбить котёл / добыть ресурс: удар оружием взводит интерактивы (docs/10 §5, спринт 8).
 	TArray<FHitResult> BarrelHits;
 	if (World->SweepMultiByChannel(BarrelHits, Start, End, FQuat::Identity, ECC_WorldDynamic, Shape, Params))
 	{
@@ -245,6 +262,10 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 			if (AHoeSteamBarrel* Barrel = Cast<AHoeSteamBarrel>(Hit.GetActor()))
 			{
 				Barrel->OnWeaponHit(Pawn);
+			}
+			else if (AHoeResourceNode* Node = Cast<AHoeResourceNode>(Hit.GetActor()))
+			{
+				Node->OnWeaponHit(Pawn);
 			}
 		}
 	}

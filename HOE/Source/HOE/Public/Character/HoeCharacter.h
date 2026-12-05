@@ -9,6 +9,8 @@ class UCameraComponent;
 class UStaticMeshComponent;
 class AHoeInteractable;
 class UHoeCombatComponent;
+class UHoeInventoryComponent;
+class UHoeTaintComponent;
 class UHoeHealthComponent;
 class UHoeMetricsLogger;
 class UHoeStaminaComponent;
@@ -56,6 +58,14 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Metrics")
 	TObjectPtr<UHoeMetricsLogger> Metrics;
 
+	/** Инвентарь крафта (спринт 8): ресурсы + предметы, реплицируется. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
+	TObjectPtr<UHoeInventoryComponent> Inventory;
+
+	/** Тлен-шкала (спринт 8): влияет на билд. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
+	TObjectPtr<UHoeTaintComponent> Taint;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -90,6 +100,10 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Interact;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Shove;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugCycleState;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugGrantResources;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugAddTaint;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnNodeBrass;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnNodeVein;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBotSwarm;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnZones;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
@@ -120,6 +134,10 @@ private:
 	void OnInteract(const FInputActionValue& Value);
 	void OnShove(const FInputActionValue& Value);
 	void OnDebugCycleState(const FInputActionValue& Value);
+	void OnDebugGrantResources(const FInputActionValue& Value);
+	void OnDebugAddTaint(const FInputActionValue& Value);
+	void OnDebugSpawnNodeBrass(const FInputActionValue& Value);
+	void OnDebugSpawnNodeVein(const FInputActionValue& Value);
 	void OnDebugSpawnBotSwarm(const FInputActionValue& Value);
 	void OnDebugSpawnZones(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
@@ -134,6 +152,12 @@ private:
 	/** Ручной цикл резонанс-погоды (клавиша 0). */
 	UFUNCTION(Server, Reliable)
 	void ServerCycleWeatherState();
+	/** Debug: выдать ресурсы крафта (клавиша C). */
+	UFUNCTION(Server, Reliable)
+	void ServerDebugGrantResources();
+	/** Debug: прибавить Тлен (клавиша X). */
+	UFUNCTION(Server, Reliable)
+	void ServerDebugAddTaint();
 	/** Спавны 1-9: класс уходит серверу, реплицируется всем клиентам. */
 	UFUNCTION(Server, Reliable)
 	void ServerDebugSpawn(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);

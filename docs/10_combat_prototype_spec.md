@@ -148,3 +148,4 @@
 Вывод для Iris-решения: ~144 Б/с на бота, каналы близки к числу акторов — при масштабе 60 игроков простая репликация дойдёт до тысяч каналов; сравнить с Iris-батчингом в следующей итерации.
 
 Найденный плейтестом дефект: `has no root component in Actor::IsNetRelevantFor` у WeatherDirector/BotSwarm/ZonePairTest/FireGrid — исправлен (SceneComponent-рут всем реплицируемым невидимым акторам).
+| #17 | Спринт 8: крафт «латунь+жила» — FHoeCraftLibrary (12 предметов), UHoeInventoryComponent (Replicated TArray), UHoeTaintComponent (пороги 25/50/75: урон ×1.10/1.15/1.25; излом ≥75: реген ×0.5), AHoeCraftingBench (E), AHoeResourceNode(+Vein) (удар/E, 5 зарядов), множители в Combat/Stamina, HUD «Латунь/жила/предметы» + «Тлен», клавиши C/X/N/M | 🔍 на плейтесте |
