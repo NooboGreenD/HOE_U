@@ -32,7 +32,8 @@
 ```
 docs/                  — весь концепт-пакет документации (Markdown)
 docs/assets/references — визуальные референсы (10 шт., каталожные имена ref-01…ref-10)
+docs/assets/concepts   — концепт-арт биомов (8 образов)
+docs/QUICKSTART_UE_GIT.md — быстрое подключение UE-проекта к Git
 ```
 
-> Примечание: этот репозиторий используется для документов и дизайна.
-> Сам проект UE (контент, исходники) ведётся в Perforce — см. [05 — MMO-архитектура, §9](docs/05_mmo_architecture.md).
+> Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).

@@ -24,6 +24,7 @@
 ## 2. Контроль версий: Git + LFS (строго)
 
 **Решение D4:** UE-проект живёт в Git этого репозитория. Рекомендуемый layout — **monorepo: корень проекта = корень репозитория** (`HOE.uproject` рядом с `docs/`); допустима альтернатива — подкаталог `game/` (правила `.gitignore`/`.gitattributes` в корне не-якорные, работают на любой глубине).
+**Пошаговое подключение** — [`QUICKSTART_UE_GIT.md`](QUICKSTART_UE_GIT.md).
 
 - **Первый шаг на машине — `git lfs install`** (установленный git-lfs). `.gitattributes` уже настроен: `.uasset/.umap` → LFS + **lockable**, текстуры/аудио/модели/шрифты → LFS, текстовые исходники — обычные.
 - **Не коммитить** (уже в `.gitignore`): `Binaries/`, `Intermediate/`, `Saved/`, `DerivedDataCache/`, `.vs/`, `*.sln`. **Коммитить обязательно:** `Config/`, `Source/`, `Content/`, `Build/` (иконки), `*.uproject`, `*.uplugin`.
