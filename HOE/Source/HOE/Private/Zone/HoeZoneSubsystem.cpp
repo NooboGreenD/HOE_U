@@ -10,6 +10,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "GenericPlatform/GenericPlatformTime.h"
 #include "Math/NumericLimits.h"
 #include "TimerManager.h"
 
@@ -119,6 +120,20 @@ void UHoeZoneSubsystem::PollPlayerZones()
 
 void UHoeZoneSubsystem::LogLoadSnapshot()
 {
+	// Спринт 9: оценка FPS сервера — реальная дельта между снапшотами (интервал 5 с игрового
+	// времени; при медленных кадрах таймер срабатывает с опозданием -> FPS ниже). Это оценка,
+	// точная цифра — stat fps в консоли отдельного сервера (QUICKSTART_IRIS).
+	const double NowReal = FPlatformTime::Seconds();
+	if (LastSnapshotRealTime > 0.0)
+	{
+		const double SnapshotDelta = NowReal - LastSnapshotRealTime;
+		if (SnapshotDelta > KINDA_SMALL_NUMBER)
+		{
+			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Сервер: ~%.0f FPS (снапшоты отстают на %.2f с от 5.0 с)"), 5.0 / SnapshotDelta, SnapshotDelta - 5.0);
+		}
+	}
+	LastSnapshotRealTime = NowReal;
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
