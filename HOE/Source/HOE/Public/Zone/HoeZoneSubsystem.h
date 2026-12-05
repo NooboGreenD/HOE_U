@@ -38,6 +38,7 @@ private:
 	FTimerHandle LoadTimerHandle;
 	bool bTimersRunning = false;
 
-	/** Реальное время прошлого снапшота — для оценки FPS сервера (спринт 9). */
+	/** Реальное время и кадр прошлого снапшота — для оценки FPS сервера (спринт 9). */
 	double LastSnapshotRealTime = 0.0;
+	uint64 LastSnapshotFrame = 0;
 };
