@@ -41,6 +41,8 @@ docs/QUICKSTART_WEATHER.md — резонанс-погода: Покой/Тре�
 docs/QUICKSTART_ZONES.md — зонный handoff: 2 зоны, 100 ботов, бюджет зоны
 docs/QUICKSTART_CRAFT.md — крафт «латунь+жила»: 12 предметов, Тлен-шкала
 docs/QUICKSTART_IRIS.md — Iris-сравнение и масштаб 60 игроков (спринт 9)
+docs/14_vertical_slice_plan.md — план вертикал-слайса «Пепельный бор» (F2)
+docs/QUICKSTART_SLICE.md — фракции и контракты (спринт 10)
 ```
 
 > Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).
