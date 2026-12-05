@@ -49,11 +49,21 @@ void AHoeStressTest::BeginPlay()
 	World->SpawnActor<AHoeZonePairTest>(GetActorLocation(), GetActorRotation(), Params);
 
 	// Рой с переопределённым размером — в центр зазора, чтобы боты накрыли обе зоны.
-	AHoeBotSwarm* Swarm = World->SpawnActor<AHoeBotSwarm>(
-		GetActorLocation() + GetActorForwardVector() * S.ZoneGapCm * 0.5f, FRotator::ZeroRotator, Params);
+	// ВАЖНО (профиль #4/#5): обычный SpawnActor выполняет BeginPlay роя синхронно,
+	// ДО SetSpawnCountOverride — рой заспавнил бы ZoneBotCount (100) вместо BotCount.
+	// SpawnActorDeferred (5.8: UWorld::SpawnActorDeferred + FinishSpawning) даёт окно
+	// для setup до BeginPlay.
+	const FTransform SwarmTransform(FRotator::ZeroRotator, GetActorLocation() + GetActorForwardVector() * S.ZoneGapCm * 0.5f);
+	AHoeBotSwarm* Swarm = World->SpawnActorDeferred<AHoeBotSwarm>(
+		AHoeBotSwarm::StaticClass(),
+		SwarmTransform,
+		nullptr,
+		nullptr,
+		Params.SpawnCollisionHandlingOverride);
 	if (Swarm)
 	{
 		Swarm->SetSpawnCountOverride(BotCount);
+		Swarm->FinishSpawning(SwarmTransform);
 	}
 
 	UE_LOG(LogHoeStress, Log, TEXT("[HOE] STRESS: %d ботов (~60 игроков эквивалент) — замеры: stat fps / stat net / stat unit; протокол — QUICKSTART_IRIS"), BotCount);
