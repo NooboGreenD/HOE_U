@@ -233,11 +233,12 @@ void AHoeWeatherDirector::OnMetaServerResponse(FHttpRequestPtr Request, FHttpRes
 	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
 	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
 	{
-		double StateNumber = 0.0;
-		if (JsonObject->TryGetNumberField(TEXT("state"), StateNumber))
-		{
-			const int32 Clamped = FMath::Clamp(FMath::TruncateToInt32(StateNumber), 0, 2);
-			SetState(static_cast<EHoeResonanceState>(Clamped));
-		}
+				double StateNumber = 0.0;
+				if (JsonObject->TryGetNumberField(TEXT("state"), StateNumber))
+				{
+					// NB: FMath::TruncateToInt32 не существует; усечение double->int32 — static_cast.
+					const int32 Clamped = FMath::Clamp(static_cast<int32>(StateNumber), 0, 2);
+					SetState(static_cast<EHoeResonanceState>(Clamped));
+				}
 	}
 }

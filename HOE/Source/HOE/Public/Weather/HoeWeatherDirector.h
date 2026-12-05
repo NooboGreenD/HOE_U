@@ -3,6 +3,11 @@
 #include "GameFramework/Actor.h"
 #include "HoeWeatherDirector.generated.h"
 
+// NB: сигнатура HTTP-коллбэка использует FHttpRequestPtr/FHttpResponsePtr —
+// это typedef'ы из модуля HTTP, декларация метода требует этих заголовков.
+#include "Interfaces/IHttpRequest.h"
+#include "Interfaces/IHttpResponse.h"
+
 /** Состояние зоны Резонанса (docs/02 §73 — «сердцебиение мира»). */
 UENUM(BlueprintType)
 enum class EHoeResonanceState : uint8
