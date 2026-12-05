@@ -1,6 +1,7 @@
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Interaction/HoeSteamBarrel.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/DamageEvents.h"
@@ -193,6 +194,19 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 		}
 	}
 
+	// Сбить котёл: удар оружием взводит интерактивы (паровые бочки) на траектории (docs/10 §5).
+	TArray<FHitResult> BarrelHits;
+	if (World->SweepMultiByChannel(BarrelHits, Start, End, FQuat::Identity, ECC_WorldDynamic, Shape, Params))
+	{
+		for (const FHitResult& Hit : BarrelHits)
+		{
+			if (AHoeSteamBarrel* Barrel = Cast<AHoeSteamBarrel>(Hit.GetActor()))
+			{
+				Barrel->OnWeaponHit(Pawn);
+			}
+		}
+	}
+
 #if ENABLE_DRAW_DEBUG
 	DrawDebugSphere(World, End, S.AttackRadiusCm, 12, FColor::Orange, false, 0.5f, 0, 1.0f);
 #endif
@@ -320,6 +334,43 @@ void UHoeCombatComponent::TryDodge(const FVector& Direction)
 	}
 
 	EnterDodge(Direction);
+}
+
+void UHoeCombatComponent::TryShove(const FVector& Direction)
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	APawn* Pawn = OwnerPawn.Get();
+	UWorld* World = GetWorld();
+	if (!Pawn || !World || State != EHoeCombatState::Idle)
+	{
+		return;
+	}
+
+	if (!SpendStamina(S.CostShove))
+	{
+		return;
+	}
+
+	const FVector Forward = Direction.GetSafeNormal2D();
+	const FVector Start = Pawn->GetActorLocation() + Forward * S.ShoveStartOffsetCm;
+	const FVector End = Start + Forward * S.ShoveRangeCm;
+
+	TArray<FHitResult> Hits;
+	FCollisionQueryParams Params(TEXT("HoeShove"), false, Pawn);
+	if (World->SweepMultiByChannel(Hits, Start, End, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(S.ShoveRadiusCm), Params))
+	{
+		for (const FHitResult& Hit : Hits)
+		{
+			ACharacter* Target = Cast<ACharacter>(Hit.GetActor());
+			if (Target && Target != Pawn)
+			{
+				Target->LaunchCharacter(Forward * S.ShoveLaunchHorizontal + FVector(0.0f, 0.0f, S.ShoveLaunchVertical), true, false);
+				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Толчок: %s (фатален у обрыва)"), *Target->GetName());
+				ScreenMsg(131, FColor::Turquoise, TEXT("Толчок!"));
+				break;
+			}
+		}
+	}
 }
 
 void UHoeCombatComponent::EnterDodge(const FVector& Direction)

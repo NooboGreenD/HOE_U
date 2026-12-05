@@ -9,6 +9,11 @@
 #include "Enemy/HoePressurerEnemy.h"
 #include "Enemy/HoeShieldbearerEnemy.h"
 #include "Enemy/HoeWalkerEnemy.h"
+#include "Interaction/HoeCliffArena.h"
+#include "Interaction/HoeFireGrid.h"
+#include "Interaction/HoeInteractableRegistry.h"
+#include "Interaction/HoeSteamBarrel.h"
+#include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Camera/CameraComponent.h"
@@ -129,6 +134,12 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnPressurer = MakeAxis1D(TEXT("IA_DebugSpawnPressurer"));
 	IA_DebugSpawnShieldbearer = MakeAxis1D(TEXT("IA_DebugSpawnShieldbearer"));
 	IA_DebugSpawnCrowd = MakeAxis1D(TEXT("IA_DebugSpawnCrowd"));
+	IA_Interact = MakeAxis1D(TEXT("IA_Interact"));
+	IA_Shove = MakeAxis1D(TEXT("IA_Shove"));
+	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
+	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
+	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
+	IA_DebugSpawnVent = MakeAxis1D(TEXT("IA_DebugSpawnVent"));
 
 	ProtoIMC = NewObject<UInputMappingContext>(this, TEXT("IMC_Proto"));
 
@@ -166,6 +177,14 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnPressurer, EKeys::F3);
 	ProtoIMC->MapKey(IA_DebugSpawnShieldbearer, EKeys::F4);
 	ProtoIMC->MapKey(IA_DebugSpawnCrowd, EKeys::F5);
+	ProtoIMC->MapKey(IA_DebugSpawnCliff, EKeys::F6);
+	ProtoIMC->MapKey(IA_DebugSpawnFire, EKeys::F7);
+	ProtoIMC->MapKey(IA_DebugSpawnBarrel, EKeys::F8);
+	ProtoIMC->MapKey(IA_DebugSpawnVent, EKeys::F9);
+
+	// Интерактивное кольцо (docs/04 §1) и толчок (docs/10 §5).
+	ProtoIMC->MapKey(IA_Interact, EKeys::E);
+	ProtoIMC->MapKey(IA_Shove, EKeys::G);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -191,6 +210,12 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnPressurer, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnPressurer);
 	Input->BindAction(IA_DebugSpawnShieldbearer, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnShieldbearer);
 	Input->BindAction(IA_DebugSpawnCrowd, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCrowd);
+	Input->BindAction(IA_Interact, ETriggerEvent::Started, this, &AHoeCharacter::OnInteract);
+	Input->BindAction(IA_Shove, ETriggerEvent::Started, this, &AHoeCharacter::OnShove);
+	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
+	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
+	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
+	Input->BindAction(IA_DebugSpawnVent, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnVent);
 
 	Input->BindAction(IA_Jump, ETriggerEvent::Started, this, &ACharacter::Jump);
 	Input->BindAction(IA_Jump, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
@@ -331,6 +356,101 @@ void AHoeCharacter::OnDebugSpawnCrowd(const FInputActionValue& Value)
 	const FVector Location = GetActorLocation() + GetActorForwardVector() * 300.0f;
 	AHoeCrowdManager* Crowd = World->SpawnActor<AHoeCrowdManager>(Location, FRotator::ZeroRotator, Params);
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Crowd x%d: %s"), UHoeCombatSettings::Get().CrowdSize, *GetNameSafe(Crowd));
+}
+
+void AHoeCharacter::OnInteract(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	// Контекстное кольцо: ближайший интерактив в 3 м (диегетика без этикеток — docs/03 §9).
+	const UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>();
+	AHoeInteractable* Target = Registry ? Registry->FindNearest(GetActorLocation(), 300.0f) : nullptr;
+	if (Target && Target->CanInteract(this))
+	{
+		Target->Interact(this);
+	}
+	else
+	{
+		UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Интеракт: рядом нет интерактивов"));
+	}
+}
+
+void AHoeCharacter::OnShove(const FInputActionValue& Value)
+{
+	Combat->TryShove(GetActorForwardVector());
+}
+
+void AHoeCharacter::OnDebugSpawnCliff(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	// Арена обрыва: платформа начинается в 50 см перед игроком.
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 450.0f;
+	World->SpawnActor<AHoeCliffArena>(Location, FRotator::ZeroRotator, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн арены обрыва — поставь Dummy (F1) на платформу и толкай (G)"));
+}
+
+void AHoeCharacter::OnDebugSpawnFire(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 300.0f;
+	World->SpawnActor<AHoeFireGrid>(Location, FRotator::ZeroRotator, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн огня — отойди, распространение идёт само"));
+}
+
+void AHoeCharacter::OnDebugSpawnBarrel(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 250.0f;
+	World->SpawnActor<AHoeSteamBarrel>(Location, FRotator::ZeroRotator, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн паровой бочки — ударь ЛКМ или E"));
+}
+
+void AHoeCharacter::OnDebugSpawnVent(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 250.0f;
+	World->SpawnActor<AHoeSteamVent>(Location, FRotator::ZeroRotator, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн пар-шлюза — открой (E), замани врага в пар"));
 }
 
 void AHoeCharacter::HandleDied()

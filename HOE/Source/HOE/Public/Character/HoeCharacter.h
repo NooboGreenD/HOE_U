@@ -77,6 +77,12 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnPressurer;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnShieldbearer;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCrowd;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Interact;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Shove;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnVent;
 
 	void EnsureProtoInputAssets();
 	void SetupProtoBindings(UEnhancedInputComponent* EnhancedInputComponent);
@@ -98,6 +104,12 @@ private:
 	void OnDebugSpawnPressurer(const FInputActionValue& Value);
 	void OnDebugSpawnShieldbearer(const FInputActionValue& Value);
 	void OnDebugSpawnCrowd(const FInputActionValue& Value);
+	void OnInteract(const FInputActionValue& Value);
+	void OnShove(const FInputActionValue& Value);
+	void OnDebugSpawnCliff(const FInputActionValue& Value);
+	void OnDebugSpawnFire(const FInputActionValue& Value);
+	void OnDebugSpawnBarrel(const FInputActionValue& Value);
+	void OnDebugSpawnVent(const FInputActionValue& Value);
 	/** UFUNCTION обязателен: биндится через Health->OnDied.AddDynamic. */
 	UFUNCTION()
 	void HandleDied();

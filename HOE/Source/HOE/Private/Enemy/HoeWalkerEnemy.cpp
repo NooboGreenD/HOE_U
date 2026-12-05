@@ -39,8 +39,20 @@ void AHoeWalkerEnemy::StartLoop()
 	GetWorldTimerManager().SetTimer(LoopTimerHandle, this, &AHoeWalkerEnemy::AttackCycle, UHoeCombatSettings::Get().WalkerAttackInterval, true, 1.0f);
 }
 
+void AHoeWalkerEnemy::SetAttacksPaused(float Seconds)
+{
+	bAttacksPaused = true;
+	GetWorldTimerManager().SetTimer(BlindTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]() { bAttacksPaused = false; }), Seconds, false);
+}
+
 void AHoeWalkerEnemy::AttackCycle()
 {
+	if (bAttacksPaused)
+	{
+		UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s: слеп (пар) — атака пропущена"), *GetName());
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World || !Health->IsAlive())
 	{

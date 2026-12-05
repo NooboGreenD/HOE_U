@@ -73,6 +73,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryDodge(const FVector& Direction);
 
+	/** Толчок/пинок (-18 стамины; фатален у обрыва — docs/10 §5). */
+	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
+	void TryShove(const FVector& Direction);
+
 	/**
 	 * Входящая атака по владельцу (прототип: вызывается вручную из лога/теста).
 	 * Учитывает i-frames, окно парирования и конус блока 120°.
