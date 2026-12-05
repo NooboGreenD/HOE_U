@@ -26,4 +26,6 @@ private:
 	bool bNextCycleIsFake = false;
 	bool bAwaitingSecondStrike = false;
 	FTimerHandle FakeTimerHandle;
+	/** Собственный таймер цепочки: родительский StrikeTimerHandle приватен. */
+	FTimerHandle ChainTimerHandle;
 };

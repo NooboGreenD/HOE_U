@@ -9,6 +9,7 @@
 #include "Enemy/HoePressurerEnemy.h"
 #include "Enemy/HoeShieldbearerEnemy.h"
 #include "Enemy/HoeWalkerEnemy.h"
+#include "Settings/HoeCombatSettings.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"

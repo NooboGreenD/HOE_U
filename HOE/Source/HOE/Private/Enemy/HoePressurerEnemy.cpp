@@ -1,6 +1,8 @@
 #include "Enemy/HoePressurerEnemy.h"
+#include "Components/HoeHealthComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Engine/DamageEvents.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 
@@ -55,7 +57,7 @@ void AHoePressurerEnemy::ExecuteStrike()
 	if (!bAwaitingSecondStrike)
 	{
 		bAwaitingSecondStrike = true;
-		GetWorldTimerManager().SetTimer(StrikeTimerHandle, this, &AHoePressurerEnemy::ChainSecondStrike, 0.35f, false);
+		GetWorldTimerManager().SetTimer(ChainTimerHandle, this, &AHoePressurerEnemy::ChainSecondStrike, 0.35f, false);
 	}
 	else
 	{
