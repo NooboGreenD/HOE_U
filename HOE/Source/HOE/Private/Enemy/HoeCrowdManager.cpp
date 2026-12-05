@@ -89,10 +89,11 @@ void AHoeCrowdManager::TickCrowd()
 		}
 	}
 
-	AliveMembers.Sort([Player](const AHoeWalkerEnemy* A, const AHoeWalkerEnemy* B)
+	AliveMembers.Sort([Player](const AHoeWalkerEnemy& A, const AHoeWalkerEnemy& B)
 	{
-		const float DA = FVector::Dist2D(A->GetActorLocation(), Player->GetActorLocation());
-		const float DB = FVector::Dist2D(B->GetActorLocation(), Player->GetActorLocation());
+		// NB: TArray<T*>::Sort передаёт предикату ссылки (dereference-wrapper), не указатели.
+		const float DA = FVector::Dist2D(A.GetActorLocation(), Player->GetActorLocation());
+		const float DB = FVector::Dist2D(B.GetActorLocation(), Player->GetActorLocation());
 		return DA < DB;
 	});
 
