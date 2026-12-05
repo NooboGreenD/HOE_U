@@ -21,6 +21,9 @@ public:
 
 	virtual void Interact(APawn* Interactor) override;
 
+	/** Имя ресурса для фидбека (Латунь/Жила). */
+	FString GetResourceDisplayName() const;
+
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "HOE")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;
