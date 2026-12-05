@@ -119,6 +119,14 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 CraftDebugVeinAmount = 2;
 	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 DebugTaintStep = 5;
 
+	// --- Поезд и станция «Бор-Пассаж» (docs/07 §3, docs/14 E4, спринт 11) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCruiseSpeedCm = 650.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainAccelCmPerSecSq = 350.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") bool bTrainAutoLoop = false;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainStationDwellSeconds = 8.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") int32 InfirmaryBrassCost = 1;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") int32 InfirmaryTaintCleanse = 10;
+
 	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
 };

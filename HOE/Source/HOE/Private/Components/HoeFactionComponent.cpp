@@ -8,6 +8,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeFactions, Log, All);
 
 const FName UHoeFactionComponent::TinkersFactionId = TEXT("TinkersGuild");
 const FName UHoeFactionComponent::SynodFactionId = TEXT("LatunSynod");
+const FName UHoeFactionComponent::EternalTrainFactionId = TEXT("EternalTrain");
 
 UHoeFactionComponent::UHoeFactionComponent()
 {
@@ -88,8 +89,9 @@ FText UHoeFactionComponent::GetStepName(int32 StepIndex)
 
 FText UHoeFactionComponent::GetFactionDisplayName(FName FactionId)
 {
-	if (FactionId == TinkersFactionId) return FText::FromString(TEXT("Жестянщики"));
-	if (FactionId == SynodFactionId)  return FText::FromString(TEXT("Латунный Синод"));
+	if (FactionId == TinkersFactionId)      return FText::FromString(TEXT("Жестянщики"));
+	if (FactionId == SynodFactionId)        return FText::FromString(TEXT("Латунный Синод"));
+	if (FactionId == EternalTrainFactionId) return FText::FromString(TEXT("Вечный Состав"));
 	return FText::FromString(FactionId.ToString());
 }
 

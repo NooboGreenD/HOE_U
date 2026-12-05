@@ -102,6 +102,18 @@ void UHoeStaminaComponent::SetRegenPaused(bool bPaused)
 	bRegenPaused = bPaused;
 }
 
+void UHoeStaminaComponent::RestoreFull()
+{
+	const AActor* OwnerActor = GetOwner();
+	if (OwnerActor && !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	Current = Max;
+	Broadcast();
+}
+
 void UHoeStaminaComponent::OnRep_Current()
 {
 	Broadcast();

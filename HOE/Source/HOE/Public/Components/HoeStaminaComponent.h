@@ -35,6 +35,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Stamina")
 	void SetRegenPaused(bool bPaused);
 
+	/** Полное восстановление стамины (привал/сбитень в вагоне-таверне; только сервер). */
+	UFUNCTION(BlueprintCallable, Category = "HOE|Stamina")
+	void RestoreFull();
+
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;

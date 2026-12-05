@@ -30,9 +30,10 @@ class HOE_API UHoeFactionComponent : public UActorComponent
 public:
 	UHoeFactionComponent();
 
-	/** Канон docs/02 §6/§6.2: идентификаторы фракций слайса. */
-	static const FName TinkersFactionId; // «Жестянщики»
-	static const FName SynodFactionId;   // «Латунный Синод»
+	/** Канон docs/02 §6/§6.2/§6.7: идентификаторы фракций слайса и хаба. */
+	static const FName TinkersFactionId;      // «Жестянщики»
+	static const FName SynodFactionId;        // «Латунный Синод»
+	static const FName EternalTrainFactionId; // «Вечный Состав» (дорожная артель хаба)
 
 	/** Сервер: изменить репутацию фракции (кламп −100..+100). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Factions")

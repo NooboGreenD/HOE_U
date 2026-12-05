@@ -53,6 +53,7 @@
 | V | IA_DebugSpawnZones | — |
 | T | IA_DebugSpawnStress | — |
 | Y | IA_DebugSpawnContractBoard | — |
+| U | IA_DebugSpawnStation | — |
 | 6 | IA_DebugSpawnCliff | — |
 | 7 | IA_DebugSpawnFire | — |
 | 8 | IA_DebugSpawnBarrel | — |
