@@ -2,6 +2,7 @@
 #include "Zone/HoeZoneSubsystem.h"
 
 #include "Components/SphereComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
@@ -20,10 +21,15 @@ AHoeZoneVolume::AHoeZoneVolume()
 	Bounds->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	RootComponent = Bounds;
 
+	// Визуальный меш — отдельный ребёнок (коллизионные шейпы меша не имеют).
+	VisualMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VisualMesh"));
+	VisualMesh->SetupAttachment(Bounds);
+	VisualMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	if (SphereMesh.Succeeded())
 	{
-		Bounds->SetStaticMesh(SphereMesh.Object);
+		VisualMesh->SetStaticMesh(SphereMesh.Object);
 	}
 }
 
@@ -37,6 +43,9 @@ void AHoeZoneVolume::BeginPlay()
 	Super::BeginPlay();
 
 	Bounds->SetSphereRadius(ZoneRadiusCm);
+
+	// Юнит-сфера движка 100 см в диаметре -> масштаб = диаметр/100.
+	VisualMesh->SetRelativeScale3D(FVector(ZoneRadiusCm / 50.0f));
 
 	if (HasAuthority())
 	{

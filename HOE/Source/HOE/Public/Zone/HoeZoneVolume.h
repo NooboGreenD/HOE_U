@@ -32,6 +32,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "HOE")
 	TObjectPtr<USphereComponent> Bounds;
 
+	/** Визуализация границы зоны (SetStaticMesh есть только у StaticMeshComponent). */
+	UPROPERTY(VisibleAnywhere, Category = "HOE")
+	TObjectPtr<UStaticMeshComponent> VisualMesh;
+
 	/** Имя зоны для логов handoff (ASCII: ZoneAlpha/ZoneBeta). */
 	UPROPERTY(EditDefaultsOnly, Category = "HOE|Zones")
 	FName ZoneName = TEXT("ZoneAlpha");
