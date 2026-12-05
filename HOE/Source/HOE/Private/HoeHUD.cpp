@@ -28,7 +28,8 @@ void AHoeHUD::DrawHUD()
 {
 	Super::DrawHUD();
 
-	const APawn* Pawn = GetOwningPlayerPawn();
+	// NB: GetOwningPlayerPawn не существует — канонический путь у AHUD это GetOwningPawn() (docs UE 5.8 AHUD).
+	const APawn* Pawn = GetOwningPawn();
 	if (!Pawn || !Canvas)
 	{
 		return;
