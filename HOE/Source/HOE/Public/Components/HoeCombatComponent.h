@@ -1,8 +1,10 @@
 #pragma once
 
 #include "Components/ActorComponent.h"
+#include "Engine/NetSerialization.h"
 #include "HoeCombatComponent.generated.h"
 
+class UHoeHealthComponent;
 class UHoeStaminaComponent;
 
 /** Состояния боевой машины (docs/10 §3 — окна анимации). */
@@ -88,6 +90,23 @@ protected:
 	virtual void BeginPlay() override;
 
 private:
+	// --- Сеть (спринт 4): сервер-авторитетный бой ---
+	/** true на сервере/standalone: боевая FSM и урон живут только здесь. */
+	bool IsServerPath() const;
+	/** Владелец жив (без Health-компоненты считаем живым). */
+	bool IsOwnerAlive() const;
+
+	UFUNCTION(Server, Reliable) void ServerLightAttack();
+	UFUNCTION(Server, Reliable) void ServerHeavyAttack();
+	UFUNCTION(Server, Reliable) void ServerPressBlock();
+	UFUNCTION(Server, Reliable) void ServerReleaseBlock();
+	UFUNCTION(Server, Reliable) void ServerParry();
+	UFUNCTION(Server, Reliable) void ServerDodge(FVector_NetQuantizeNormal Direction);
+	UFUNCTION(Server, Reliable) void ServerShove(FVector_NetQuantizeNormal Direction);
+	/** Ощущение парирования на клиенте владельца (в standalone — локально). */
+	UFUNCTION(Client, Unreliable) void ClientParryFeedback();
+	UFUNCTION(Client, Unreliable) void ClientHitStop(float Seconds);
+
 	void EnterWindUp(bool bHeavy);
 	void EnterActive();
 	void EnterRecovery();
@@ -105,6 +124,7 @@ private:
 
 	TWeakObjectPtr<APawn> OwnerPawn;
 	TWeakObjectPtr<UHoeStaminaComponent> Stamina;
+	TWeakObjectPtr<UHoeHealthComponent> Health;
 
 	EHoeCombatState State = EHoeCombatState::Idle;
 	bool bHeavyAttack = false;

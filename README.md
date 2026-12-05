@@ -36,6 +36,7 @@ docs/assets/concepts   — концепт-арт биомов (8 образов)
 HOE/                   — UE-проект HOE (Source C++ + Config; Content — в Git LFS)
 docs/QUICKSTART_UE_GIT.md — подключение UE-проекта к Git
 docs/QUICKSTART_INPUT_ASSETS.md — перевод ввода в ассеты IMC/IA
+docs/QUICKSTART_NETWORK.md — сетевой прототип: 2 клиента + dedicated server
 ```
 
 > Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).

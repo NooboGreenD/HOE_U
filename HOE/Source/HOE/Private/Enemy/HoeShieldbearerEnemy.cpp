@@ -23,6 +23,12 @@ void AHoeShieldbearerEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 
+	// Сеть: подписка на атаки игрока только на сервере (там стреляет OnAttackPerformed).
+	if (!HasAuthority())
+	{
+		return;
+	}
+
 	// Слушаем атаки игрока: каждый хит сжирает стамину щита.
 	if (const APawn* Player = UGameplayStatics::GetPlayerPawn(GetWorld(), 0))
 	{

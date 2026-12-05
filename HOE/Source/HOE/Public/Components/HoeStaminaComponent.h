@@ -34,10 +34,12 @@ public:
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 protected:
 	virtual void BeginPlay() override;
 
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Stamina")
+	UPROPERTY(VisibleAnywhere, ReplicatedUsing = OnRep_Current, Category = "HOE|Stamina")
 	float Current = 100.0f;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Stamina")
@@ -45,6 +47,11 @@ protected:
 
 	double LastSpendTime = -1000.0;
 	bool bRegenPaused = false;
+
+private:
+	/** Клиент: стамина обновилась с сервера. */
+	UFUNCTION()
+	void OnRep_Current();
 
 	void Broadcast();
 };

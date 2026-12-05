@@ -1,10 +1,20 @@
 #include "Components/HoeStaminaComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Net/UnrealNetwork.h"
+
 UHoeStaminaComponent::UHoeStaminaComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.bStartWithTickEnabled = true;
+	SetIsReplicatedByDefault(true);
+}
+
+void UHoeStaminaComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(UHoeStaminaComponent, Current);
 }
 
 void UHoeStaminaComponent::BeginPlay()
@@ -20,6 +30,13 @@ void UHoeStaminaComponent::BeginPlay()
 void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	// Сеть (спринт 4): регенерация только на сервере; клиент видит реплицированное значение.
+	const AActor* OwnerActor = GetOwner();
+	if (OwnerActor && !OwnerActor->HasAuthority())
+	{
+		return;
+	}
 
 	if (bRegenPaused || Current >= Max)
 	{
@@ -63,6 +80,11 @@ bool UHoeStaminaComponent::TrySpend(float Amount)
 void UHoeStaminaComponent::SetRegenPaused(bool bPaused)
 {
 	bRegenPaused = bPaused;
+}
+
+void UHoeStaminaComponent::OnRep_Current()
+{
+	Broadcast();
 }
 
 void UHoeStaminaComponent::Broadcast()

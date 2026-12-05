@@ -22,6 +22,9 @@ AHoeFireCell::AHoeFireCell()
 {
 	PrimaryActorTick.bCanEverTick = false;
 
+	// Сеть (спринт 4): клетки огня спавнит сервер, клиентам реплицируются.
+	bReplicates = true;
+
 	ZoneSphere = CreateDefaultSubobject<USphereComponent>(TEXT("ZoneSphere"));
 	ZoneSphere->InitSphereRadius(120.0f);
 	ZoneSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -84,11 +87,19 @@ void AHoeFireCell::BurnTick()
 AHoeFireGrid::AHoeFireGrid()
 {
 	PrimaryActorTick.bCanEverTick = false;
+
+	bReplicates = true;
 }
 
 void AHoeFireGrid::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Сеть: распространение огня — только на сервере (клетки реплицируются).
+	if (!HasAuthority())
+	{
+		return;
+	}
 
 	SpawnCell(GetActorLocation());
 	GetWorldTimerManager().SetTimer(SpreadTimerHandle, this, &AHoeFireGrid::SpreadStep, UHoeCombatSettings::Get().FireSpreadIntervalSeconds, true);

@@ -14,6 +14,9 @@ AHoeCliffArena::AHoeCliffArena()
 {
 	PrimaryActorTick.bCanEverTick = false;
 
+	// Сеть (спринт 4): арена реплицируется всем клиентам.
+	bReplicates = true;
+
 	// Платформа 8x4x0.5 м: верх на +25 см относительно центра арены.
 	Platform = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Platform"));
 	Platform->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);

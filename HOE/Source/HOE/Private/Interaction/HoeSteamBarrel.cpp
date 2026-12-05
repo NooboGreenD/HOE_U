@@ -20,6 +20,9 @@ AHoeSteamBarrel::AHoeSteamBarrel()
 	PrimaryActorTick.bCanEverTick = false;
 	InteractableTag = TEXT("SteamBarrel");
 
+	// Сеть (спринт 4): интерактивы реплицируются с сервера.
+	bReplicates = true;
+
 	BlastSphere = CreateDefaultSubobject<USphereComponent>(TEXT("BlastSphere"));
 	BlastSphere->InitSphereRadius(40.0f);
 	BlastSphere->SetCollisionObjectType(ECC_WorldDynamic);

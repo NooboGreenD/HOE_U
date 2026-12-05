@@ -1,4 +1,5 @@
 #include "Components/HoeCombatComponent.h"
+#include "Components/HoeHealthComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Interaction/HoeSteamBarrel.h"
@@ -6,6 +7,7 @@
 
 #include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
+#include "Engine/NetSerialization.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -50,12 +52,24 @@ void UHoeCombatComponent::BeginPlay()
 	if (OwnerPawn.IsValid())
 	{
 		Stamina = OwnerPawn->FindComponentByClass<UHoeStaminaComponent>();
+		Health = OwnerPawn->FindComponentByClass<UHoeHealthComponent>();
 	}
 
 	if (!Stamina.IsValid())
 	{
 		UE_LOG(LogHoeCombat, Warning, TEXT("[HOE] %s: стамина-компонента не найдена у владельца — траты игнорируются."), *GetNameSafe(GetOwner()));
 	}
+}
+
+bool UHoeCombatComponent::IsServerPath() const
+{
+	const AActor* OwnerActor = GetOwner();
+	return !OwnerActor || OwnerActor->HasAuthority();
+}
+
+bool UHoeCombatComponent::IsOwnerAlive() const
+{
+	return !Health.IsValid() || Health->IsAlive();
 }
 
 bool UHoeCombatComponent::SpendStamina(float Amount)
@@ -72,8 +86,13 @@ void UHoeCombatComponent::ApplyHitStop(bool bHeavy)
 	}
 
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const float Seconds = bHeavy ? S.HitStopSecondsHeavy : S.HitStopSeconds;
+
+	// Сеть: клиенту владельца — RPC (в standalone выполнится локально, идемпотентно).
+	ClientHitStop(Seconds);
+
 	UGameplayStatics::SetGlobalTimeDilation(World, S.HitStopTimeScale);
-	HitStopEndTimeReal = FPlatformTime::Seconds() + (bHeavy ? S.HitStopSecondsHeavy : S.HitStopSeconds);
+	HitStopEndTimeReal = FPlatformTime::Seconds() + Seconds;
 	SetComponentTickEnabled(true);
 }
 
@@ -87,8 +106,15 @@ void UHoeCombatComponent::ScreenMsg(int32 Key, const FColor& Color, const FStrin
 
 void UHoeCombatComponent::TryLightAttack()
 {
+	// Сеть: ввод клиента уходит серверу; FSM и урон живут на сервере (docs/05 §2).
+	if (!IsServerPath())
+	{
+		ServerLightAttack();
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	if (State != EHoeCombatState::Idle)
+	if (!IsOwnerAlive() || State != EHoeCombatState::Idle)
 	{
 		return;
 	}
@@ -101,10 +127,21 @@ void UHoeCombatComponent::TryLightAttack()
 	EnterWindUp(false);
 }
 
+void UHoeCombatComponent::ServerLightAttack_Implementation()
+{
+	TryLightAttack();
+}
+
 void UHoeCombatComponent::TryHeavyAttack()
 {
+	if (!IsServerPath())
+	{
+		ServerHeavyAttack();
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	if (State != EHoeCombatState::Idle)
+	if (!IsOwnerAlive() || State != EHoeCombatState::Idle)
 	{
 		return;
 	}
@@ -115,6 +152,11 @@ void UHoeCombatComponent::TryHeavyAttack()
 	}
 
 	EnterWindUp(true);
+}
+
+void UHoeCombatComponent::ServerHeavyAttack_Implementation()
+{
+	TryHeavyAttack();
 }
 
 void UHoeCombatComponent::EnterWindUp(bool bHeavy)
@@ -230,7 +272,13 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 
 void UHoeCombatComponent::PressBlock()
 {
-	if (State == EHoeCombatState::Blocking)
+	if (!IsServerPath())
+	{
+		ServerPressBlock();
+		return;
+	}
+
+	if (!IsOwnerAlive() || State == EHoeCombatState::Blocking)
 	{
 		return;
 	}
@@ -250,8 +298,19 @@ void UHoeCombatComponent::PressBlock()
 	}
 }
 
+void UHoeCombatComponent::ServerPressBlock_Implementation()
+{
+	PressBlock();
+}
+
 void UHoeCombatComponent::ReleaseBlock()
 {
+	if (!IsServerPath())
+	{
+		ServerReleaseBlock();
+		return;
+	}
+
 	bBlockHeld = false;
 
 	if (State == EHoeCombatState::Blocking)
@@ -262,6 +321,11 @@ void UHoeCombatComponent::ReleaseBlock()
 			Stamina->SetRegenPaused(false);
 		}
 	}
+}
+
+void UHoeCombatComponent::ServerReleaseBlock_Implementation()
+{
+	ReleaseBlock();
 }
 
 void UHoeCombatComponent::BreakBlock()
@@ -277,8 +341,14 @@ void UHoeCombatComponent::BreakBlock()
 
 void UHoeCombatComponent::TryParry()
 {
+	if (!IsServerPath())
+	{
+		ServerParry();
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	if (State != EHoeCombatState::Idle && State != EHoeCombatState::Blocking)
+	if (!IsOwnerAlive() || (State != EHoeCombatState::Idle && State != EHoeCombatState::Blocking))
 	{
 		return;
 	}
@@ -294,6 +364,11 @@ void UHoeCombatComponent::TryParry()
 	}
 
 	EnterParry();
+}
+
+void UHoeCombatComponent::ServerParry_Implementation()
+{
+	TryParry();
 }
 
 void UHoeCombatComponent::EnterParry()
@@ -322,8 +397,14 @@ void UHoeCombatComponent::EndParry()
 
 void UHoeCombatComponent::TryDodge(const FVector& Direction)
 {
+	if (!IsServerPath())
+	{
+		ServerDodge(Direction.GetSafeNormal2D());
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	if (State != EHoeCombatState::Idle && State != EHoeCombatState::Recovery)
+	if (!IsOwnerAlive() || (State != EHoeCombatState::Idle && State != EHoeCombatState::Recovery))
 	{
 		return;
 	}
@@ -336,12 +417,23 @@ void UHoeCombatComponent::TryDodge(const FVector& Direction)
 	EnterDodge(Direction);
 }
 
+void UHoeCombatComponent::ServerDodge_Implementation(FVector_NetQuantizeNormal Direction)
+{
+	TryDodge(Direction);
+}
+
 void UHoeCombatComponent::TryShove(const FVector& Direction)
 {
+	if (!IsServerPath())
+	{
+		ServerShove(Direction.GetSafeNormal2D());
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	APawn* Pawn = OwnerPawn.Get();
 	UWorld* World = GetWorld();
-	if (!Pawn || !World || State != EHoeCombatState::Idle)
+	if (!Pawn || !World || !IsOwnerAlive() || State != EHoeCombatState::Idle)
 	{
 		return;
 	}
@@ -371,6 +463,30 @@ void UHoeCombatComponent::TryShove(const FVector& Direction)
 			}
 		}
 	}
+}
+
+void UHoeCombatComponent::ServerShove_Implementation(FVector_NetQuantizeNormal Direction)
+{
+	TryShove(Direction);
+}
+
+void UHoeCombatComponent::ClientParryFeedback_Implementation()
+{
+	ScreenMsg(103, FColor::Yellow, TEXT("ПАРИРОВАНИЕ!"));
+}
+
+void UHoeCombatComponent::ClientHitStop_Implementation(float Seconds)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	UGameplayStatics::SetGlobalTimeDilation(World, S.HitStopTimeScale);
+	HitStopEndTimeReal = FPlatformTime::Seconds() + Seconds;
+	SetComponentTickEnabled(true);
 }
 
 void UHoeCombatComponent::EnterDodge(const FVector& Direction)
@@ -437,7 +553,7 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	if (State == EHoeCombatState::Parrying)
 	{
 		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] ПАРИРОВАНИЕ! Оглушение цели 1 с, доступен рипост"));
-		ScreenMsg(103, FColor::Yellow, TEXT("ПАРИРОВАНИЕ!"));
+		ClientParryFeedback(); // клиенту владельца (в standalone — локально)
 		if (APawn* PawnPtr = OwnerPawn.Get())
 		{
 			if (UHoeMetricsLogger* Metrics = PawnPtr->FindComponentByClass<UHoeMetricsLogger>())

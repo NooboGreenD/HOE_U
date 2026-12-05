@@ -23,6 +23,13 @@ AHoeWalkerEnemy::AHoeWalkerEnemy()
 void AHoeWalkerEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Сеть: AI-цикл только на сервере (клиент видит реплицированные трансформы).
+	if (!HasAuthority())
+	{
+		return;
+	}
+
 	StartLoop();
 }
 

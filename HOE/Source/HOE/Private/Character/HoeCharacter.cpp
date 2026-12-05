@@ -99,6 +99,7 @@ void AHoeCharacter::BeginPlay()
 
 	CachedSpawnLocation = GetActorLocation();
 	Health->OnDied.AddDynamic(this, &AHoeCharacter::HandleDied);
+	Health->OnHealthChanged.AddDynamic(this, &AHoeCharacter::HandleHealthChanged);
 
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f, HP %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax(), Health->GetCurrent(), Health->GetMax());
 }
@@ -297,89 +298,32 @@ void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 
 void AHoeCharacter::OnDebugSpawnDummy(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
-	const FRotator Rotation = (-GetActorForwardVector()).Rotation(); // лицом к игроку
-	AHoeDummyEnemy* Enemy = World->SpawnActor<AHoeDummyEnemy>(Location, Rotation, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Dummy: %s"), *GetNameSafe(Enemy));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeDummyEnemy::StaticClass(), 300.0f, true);
 }
 
 void AHoeCharacter::OnDebugSpawnWalker(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
-	const FRotator Rotation = (-GetActorForwardVector()).Rotation();
-	AHoeWalkerEnemy* Enemy = World->SpawnActor<AHoeWalkerEnemy>(Location, Rotation, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Walker: %s"), *GetNameSafe(Enemy));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeWalkerEnemy::StaticClass(), 300.0f, true);
 }
 
 void AHoeCharacter::OnDebugSpawnPressurer(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
-	AHoePressurerEnemy* Enemy = World->SpawnActor<AHoePressurerEnemy>(Location, (-GetActorForwardVector()).Rotation(), Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Pressurer: %s"), *GetNameSafe(Enemy));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoePressurerEnemy::StaticClass(), 300.0f, true);
 }
 
 void AHoeCharacter::OnDebugSpawnShieldbearer(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
-	AHoeShieldbearerEnemy* Enemy = World->SpawnActor<AHoeShieldbearerEnemy>(Location, (-GetActorForwardVector()).Rotation(), Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Shieldbearer: %s"), *GetNameSafe(Enemy));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeShieldbearerEnemy::StaticClass(), 300.0f, true);
 }
 
 void AHoeCharacter::OnDebugSpawnCrowd(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 300.0f;
-	AHoeCrowdManager* Crowd = World->SpawnActor<AHoeCrowdManager>(Location, FRotator::ZeroRotator, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Crowd x%d: %s"), UHoeCombatSettings::Get().CrowdSize, *GetNameSafe(Crowd));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeCrowdManager::StaticClass(), 300.0f, false);
 }
 
 void AHoeCharacter::OnInteract(const FInputActionValue& Value)
@@ -395,12 +339,66 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 	AHoeInteractable* Target = Registry ? Registry->FindNearest(GetActorLocation(), 300.0f) : nullptr;
 	if (Target && Target->CanInteract(this))
 	{
-		Target->Interact(this);
+		// Сеть: действие интерактива выполняет сервер (взрывы/пар/урон живут там).
+		if (HasAuthority())
+		{
+			Target->Interact(this);
+		}
+		else
+		{
+			ServerInteract(Target);
+		}
 	}
 	else
 	{
 		UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Интеракт: рядом нет интерактивов"));
 	}
+}
+
+void AHoeCharacter::ServerInteract_Implementation(AHoeInteractable* Target)
+{
+	// Валидация на сервере: цель существует и активна.
+	if (Target && Target->CanInteract(this))
+	{
+		Target->Interact(this);
+	}
+}
+
+void AHoeCharacter::SpawnDebugActor(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer)
+{
+	UWorld* World = GetWorld();
+	if (!World || !ActorClass)
+	{
+		return;
+	}
+
+	const FVector Forward = GetActorForwardVector().GetSafeNormal2D();
+	const FVector Location = GetActorLocation() + Forward * ForwardOffsetCm;
+	const FRotator Rotation = bFacePlayer ? (-Forward).Rotation() : FRotator::ZeroRotator;
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	AActor* Spawned = World->SpawnActor<AActor>(ActorClass, Location, Rotation, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Сервер-спавн %s: %s"), *ActorClass->GetName(), *GetNameSafe(Spawned));
+}
+
+void AHoeCharacter::SpawnDebugActorOrServer(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer)
+{
+	if (HasAuthority())
+	{
+		SpawnDebugActor(ActorClass, ForwardOffsetCm, bFacePlayer);
+	}
+	else
+	{
+		ServerDebugSpawn(ActorClass, ForwardOffsetCm, bFacePlayer);
+	}
+}
+
+void AHoeCharacter::ServerDebugSpawn_Implementation(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer)
+{
+	SpawnDebugActor(ActorClass, ForwardOffsetCm, bFacePlayer);
 }
 
 void AHoeCharacter::OnShove(const FInputActionValue& Value)
@@ -410,75 +408,60 @@ void AHoeCharacter::OnShove(const FInputActionValue& Value)
 
 void AHoeCharacter::OnDebugSpawnCliff(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	// Арена обрыва: платформа начинается в 50 см перед игроком.
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 450.0f;
-	World->SpawnActor<AHoeCliffArena>(Location, FRotator::ZeroRotator, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн арены обрыва — поставь Dummy (клавиша 1) на платформу и толкай (G)"));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeCliffArena::StaticClass(), 450.0f, false);
 }
 
 void AHoeCharacter::OnDebugSpawnFire(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 300.0f;
-	World->SpawnActor<AHoeFireGrid>(Location, FRotator::ZeroRotator, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн огня — отойди, распространение идёт само"));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeFireGrid::StaticClass(), 300.0f, false);
 }
 
 void AHoeCharacter::OnDebugSpawnBarrel(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
-	{
-		return;
-	}
-
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
-
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 250.0f;
-	World->SpawnActor<AHoeSteamBarrel>(Location, FRotator::ZeroRotator, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн паровой бочки — ударь ЛКМ или E"));
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeSteamBarrel::StaticClass(), 250.0f, false);
 }
 
 void AHoeCharacter::OnDebugSpawnVent(const FInputActionValue& Value)
 {
-	UWorld* World = GetWorld();
-	if (!World)
+	// Сеть (спринт 4): спавн уходит серверу и реплицируется всем клиентам.
+	SpawnDebugActorOrServer(AHoeSteamVent::StaticClass(), 250.0f, false);
+}
+
+void AHoeCharacter::HandleHealthChanged(float Current, float Max)
+{
+	// Сеть: HP реплицируется с сервера; локальный игрок отключает/включает ввод сам.
+	if (!IsLocallyControlled())
 	{
 		return;
 	}
 
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-	Params.ObjectFlags |= RF_Transient;
+	APlayerController* PC = Cast<APlayerController>(Controller);
+	if (!PC)
+	{
+		return;
+	}
 
-	const FVector Location = GetActorLocation() + GetActorForwardVector() * 250.0f;
-	World->SpawnActor<AHoeSteamVent>(Location, FRotator::ZeroRotator, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн пар-шлюза — открой (E), замани врага в пар"));
+	if (Current <= 0.0f)
+	{
+		DisableInput(PC);
+	}
+	else if (Current >= Max - 1.0f)
+	{
+		EnableInput(PC);
+	}
 }
 
 void AHoeCharacter::HandleDied()
 {
+	// Сеть: смерть и респавн — только на сервере (OnDied стреляет серверно).
+	if (!HasAuthority())
+	{
+		return;
+	}
+
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор погиб — респавн через 3 с"));
 	Metrics->LogDeath(Stamina->GetCurrent());
 	if (GEngine)
@@ -486,10 +469,6 @@ void AHoeCharacter::HandleDied()
 		GEngine->AddOnScreenDebugMessage(105, 3.0f, FColor::Red, TEXT("Погиб — респавн через 3 с"));
 	}
 
-	if (APlayerController* PC = Cast<APlayerController>(Controller))
-	{
-		DisableInput(PC);
-	}
 	GetWorldTimerManager().SetTimer(RespawnTimerHandle, this, &AHoeCharacter::Respawn, 3.0f, false);
 }
 
