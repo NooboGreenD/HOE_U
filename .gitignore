@@ -1,0 +1,36 @@
+# ==========================================================================
+# HOE_U — Unreal Engine project (HOE) + docs. Rules are non-anchored:
+# they work whether the UE project lives at repo root or in a subfolder.
+# ==========================================================================
+
+# --- UE generated files (never commit) ---
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/Receipts/
+Build/StampVersion*
+.utmp/
+.packman/
+*.ucontainer
+*.ubi
+
+# --- IDE ---
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.code-workspace
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Node/tooling for editor scripts ---
+node_modules/
+
+# NOTE: Config/, Source/, Content/, Build/ (icons), *.uproject, *.uplugin
+#       MUST be committed. Binary assets go through Git LFS (.gitattributes).
