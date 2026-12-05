@@ -41,6 +41,19 @@
 | Left Ctrl | IA_Dodge | — |
 | Left Shift | IA_Sprint | — |
 | Space | IA_Jump | — |
+| E | IA_Interact | — |
+| G | IA_Shove | — |
+| 1 | IA_DebugSpawnDummy | — |
+| 2 | IA_DebugSpawnWalker | — |
+| 3 | IA_DebugSpawnPressurer | — |
+| 4 | IA_DebugSpawnShieldbearer | — |
+| 5 | IA_DebugSpawnCrowd | — |
+| 6 | IA_DebugSpawnCliff | — |
+| 7 | IA_DebugSpawnFire | — |
+| 8 | IA_DebugSpawnBarrel | — |
+| 9 | IA_DebugSpawnVent | — |
+
+> NB: debug-спавны — на **цифрах 1–9**: F-клавиши перехватываются редактором в PIE (F1 — справка, F8 — консоль).
 
 ## Шаг 2 — BP-наследник персонажа
 

@@ -172,15 +172,16 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	// Спринт Shift, прыжок Space, дебаг-спавн F1/F2 (спринт 1).
 	ProtoIMC->MapKey(IA_Sprint, EKeys::LeftShift);
 	ProtoIMC->MapKey(IA_Jump, EKeys::SpaceBar);
-	ProtoIMC->MapKey(IA_DebugSpawnDummy, EKeys::F1);
-	ProtoIMC->MapKey(IA_DebugSpawnWalker, EKeys::F2);
-	ProtoIMC->MapKey(IA_DebugSpawnPressurer, EKeys::F3);
-	ProtoIMC->MapKey(IA_DebugSpawnShieldbearer, EKeys::F4);
-	ProtoIMC->MapKey(IA_DebugSpawnCrowd, EKeys::F5);
-	ProtoIMC->MapKey(IA_DebugSpawnCliff, EKeys::F6);
-	ProtoIMC->MapKey(IA_DebugSpawnFire, EKeys::F7);
-	ProtoIMC->MapKey(IA_DebugSpawnBarrel, EKeys::F8);
-	ProtoIMC->MapKey(IA_DebugSpawnVent, EKeys::F9);
+	// NB: цифры, а не F1-F9 — F-клавиши перехватываются редактором (F1 справка, F8 консоль).
+	ProtoIMC->MapKey(IA_DebugSpawnDummy, EKeys::Digit1);
+	ProtoIMC->MapKey(IA_DebugSpawnWalker, EKeys::Digit2);
+	ProtoIMC->MapKey(IA_DebugSpawnPressurer, EKeys::Digit3);
+	ProtoIMC->MapKey(IA_DebugSpawnShieldbearer, EKeys::Digit4);
+	ProtoIMC->MapKey(IA_DebugSpawnCrowd, EKeys::Digit5);
+	ProtoIMC->MapKey(IA_DebugSpawnCliff, EKeys::Digit6);
+	ProtoIMC->MapKey(IA_DebugSpawnFire, EKeys::Digit7);
+	ProtoIMC->MapKey(IA_DebugSpawnBarrel, EKeys::Digit8);
+	ProtoIMC->MapKey(IA_DebugSpawnVent, EKeys::Digit9);
 
 	// Интерактивное кольцо (docs/04 §1) и толчок (docs/10 §5).
 	ProtoIMC->MapKey(IA_Interact, EKeys::E);
@@ -399,7 +400,7 @@ void AHoeCharacter::OnDebugSpawnCliff(const FInputActionValue& Value)
 	// Арена обрыва: платформа начинается в 50 см перед игроком.
 	const FVector Location = GetActorLocation() + GetActorForwardVector() * 450.0f;
 	World->SpawnActor<AHoeCliffArena>(Location, FRotator::ZeroRotator, Params);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн арены обрыва — поставь Dummy (F1) на платформу и толкай (G)"));
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн арены обрыва — поставь Dummy (клавиша 1) на платформу и толкай (G)"));
 }
 
 void AHoeCharacter::OnDebugSpawnFire(const FInputActionValue& Value)
