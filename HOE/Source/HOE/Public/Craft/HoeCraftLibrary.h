@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Containers/Array.h"
-#include "GameFramework/NameTypes.h"
+#include "UObject/NameTypes.h"
 
 /**
  * Определение предмета прототипа крафта (спринт 8, docs/07 §2: «латунь+жила»,
