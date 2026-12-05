@@ -20,6 +20,11 @@
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
+#include "Economy/HoeAuctionKiosk.h"
+#include "Economy/HoeGuildChest.h"
+#include "Economy/HoeRegionEconomyManager.h"
+#include "Economy/HoeSocialEconomyComponent.h"
+#include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Train/HoeStationHub.h"
@@ -111,6 +116,7 @@ AHoeCharacter::AHoeCharacter()
 	Factions = CreateDefaultSubobject<UHoeFactionComponent>(TEXT("Factions"));
 	Inventory = CreateDefaultSubobject<UHoeInventoryComponent>(TEXT("Inventory"));
 	Taint = CreateDefaultSubobject<UHoeTaintComponent>(TEXT("Taint"));
+	Economy = CreateDefaultSubobject<UHoeSocialEconomyComponent>(TEXT("Economy"));
 }
 
 void AHoeCharacter::BeginPlay()
@@ -229,6 +235,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_CycleCraftCategory = MakeAxis1D(TEXT("IA_CycleCraftCategory"));
 	IA_CycleCraftRecipe = MakeAxis1D(TEXT("IA_CycleCraftRecipe"));
 	IA_DebugSpawnBench = MakeAxis1D(TEXT("IA_DebugSpawnBench"));
+	IA_DebugSpawnEconomyHub = MakeAxis1D(TEXT("IA_DebugSpawnEconomyHub"));
+	IA_ToggleEconomyMode = MakeAxis1D(TEXT("IA_ToggleEconomyMode"));
+	IA_CycleEconomySlot = MakeAxis1D(TEXT("IA_CycleEconomySlot"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -292,6 +301,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_CycleCraftCategory, EKeys::Z);
 	ProtoIMC->MapKey(IA_CycleCraftRecipe, EKeys::R);
 	ProtoIMC->MapKey(IA_DebugSpawnBench, EKeys::K);
+	ProtoIMC->MapKey(IA_DebugSpawnEconomyHub, EKeys::J);
+	ProtoIMC->MapKey(IA_ToggleEconomyMode, EKeys::H);
+	ProtoIMC->MapKey(IA_CycleEconomySlot, EKeys::P);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -332,6 +344,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_CycleCraftCategory, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleCraftCategory);
 	Input->BindAction(IA_CycleCraftRecipe, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleCraftRecipe);
 	Input->BindAction(IA_DebugSpawnBench, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBench);
+	Input->BindAction(IA_DebugSpawnEconomyHub, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnEconomyHub);
+	Input->BindAction(IA_ToggleEconomyMode, ETriggerEvent::Started, this, &AHoeCharacter::OnToggleEconomyMode);
+	Input->BindAction(IA_CycleEconomySlot, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleEconomySlot);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -562,7 +577,12 @@ void AHoeCharacter::ServerDebugGrantResources_Implementation()
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	Inventory->AddItem(FHoeCraftLibrary::BrassId(), S.CraftDebugBrassAmount);
 	Inventory->AddItem(FHoeCraftLibrary::VeinId(), S.CraftDebugVeinAmount);
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Debug: ресурсы +%d латунь, +%d жила"), S.CraftDebugBrassAmount, S.CraftDebugVeinAmount);
+	if (Economy)
+	{
+		Economy->AddWheels(S.DebugWheelsAmount, TEXT("Debug C"));
+	}
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Debug: ресурсы +%d латунь, +%d жила, +%d колёс"),
+		S.CraftDebugBrassAmount, S.CraftDebugVeinAmount, S.DebugWheelsAmount);
 }
 
 void AHoeCharacter::OnDebugAddTaint(const FInputActionValue& Value)
@@ -757,6 +777,156 @@ void AHoeCharacter::ClientNotifyCraftMessage_Implementation(const FString& Messa
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(155, 3.5f, Color, Message);
+	}
+}
+
+void AHoeCharacter::ClientNotifyEconomyMessage_Implementation(const FString& Message, FColor Color)
+{
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(170, 5.0f, Color, Message);
+	}
+}
+
+void AHoeCharacter::OnDebugSpawnEconomyHub(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerDebugSpawnEconomyHub_Implementation();
+	}
+	else
+	{
+		ServerDebugSpawnEconomyHub();
+	}
+}
+
+void AHoeCharacter::ServerDebugSpawnEconomyHub_Implementation()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	AHoeRegionEconomyManager::GetOrSpawn(World);
+
+	const FVector Forward = GetActorForwardVector().GetSafeNormal2D();
+	const FVector Right = GetActorRightVector().GetSafeNormal2D();
+	const FRotator FacePlayer = (-Forward).Rotation();
+
+	auto SpawnKioskAt = [this, World, FacePlayer](TSubclassOf<AActor> KioskClass, const FVector& DesiredXY, float HeightOffsetCm)
+	{
+		FVector Pos = DesiredXY;
+		FHitResult GroundHit;
+		FCollisionQueryParams QueryParams(TEXT("HoeEconGround"), false, this);
+		if (World->LineTraceSingleByChannel(
+				GroundHit,
+				Pos + FVector(0.0f, 0.0f, 300.0f),
+				Pos - FVector(0.0f, 0.0f, 1200.0f),
+				ECC_WorldStatic,
+				QueryParams))
+		{
+			Pos.Z = GroundHit.ImpactPoint.Z + HeightOffsetCm;
+		}
+		else
+		{
+			Pos.Z = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + HeightOffsetCm;
+		}
+
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Params.ObjectFlags |= RF_Transient;
+		World->SpawnActor<AActor>(KioskClass, Pos, FacePlayer, Params);
+	};
+
+	const FVector BaseCenter = GetActorLocation() + Forward * 280.0f;
+	// Шаг 3.4 м между стойками (> радиуса E 3.0 м — нет случайного перехвата соседнего киоска).
+	SpawnKioskAt(AHoeGuildChest::StaticClass(), BaseCenter - Right * 340.0f, 45.0f);
+	SpawnKioskAt(AHoeAuctionKiosk::StaticClass(), BaseCenter, 48.0f);
+	SpawnKioskAt(AHoeTelegraphPost::StaticClass(), BaseCenter + Right * 340.0f, 48.0f);
+
+	ClientNotifyEconomyMessage(
+		TEXT("Развёрнут полевой узел MMO-экономики: [Слева: Сундук Цеха] · [Центр: Аукцион] · [Справа: Почта-телеграф] (H — режим, P — витрина, E — действие)"),
+		FColor::Cyan);
+}
+
+void AHoeCharacter::OnToggleEconomyMode(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerToggleEconomyMode_Implementation();
+	}
+	else
+	{
+		ServerToggleEconomyMode();
+	}
+}
+
+void AHoeCharacter::ServerToggleEconomyMode_Implementation()
+{
+	if (!Economy)
+	{
+		return;
+	}
+
+	Economy->ToggleOpMode();
+	const EHoeEconomyOpMode Mode = Economy->GetOpMode();
+
+	if (Mode == EHoeEconomyOpMode::Contribute)
+	{
+		FName ItemId = NAME_None;
+		int32 Count = 0;
+		FString ItemName;
+		int32 EstPrice = 0;
+		if (Economy->PickContributableItem(Inventory, ItemId, Count, ItemName, EstPrice))
+		{
+			ClientNotifyEconomyMessage(
+				FString::Printf(TEXT("Режим [H]: %s — к передаче выбран «%s» ×%d (оценка ~%d колёс)"),
+					UHoeSocialEconomyComponent::GetOpModeLabel(Mode), *ItemName, Count, EstPrice),
+				FColor::Yellow);
+		}
+		else
+		{
+			ClientNotifyEconomyMessage(
+				FString::Printf(TEXT("Режим [H]: %s — в сумке пока нет свободных предметов/сырья (нажми C или скрафть предмет)"),
+					UHoeSocialEconomyComponent::GetOpModeLabel(Mode)),
+				FColor::Yellow);
+		}
+	}
+	else
+	{
+		ClientNotifyEconomyMessage(
+			FString::Printf(TEXT("Режим [H]: %s — E у стоек: купить лот / забрать со склада цеха / получить почту"),
+				UHoeSocialEconomyComponent::GetOpModeLabel(Mode)),
+			FColor::Cyan);
+	}
+}
+
+void AHoeCharacter::OnCycleEconomySlot(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerCycleEconomySlot_Implementation();
+	}
+	else
+	{
+		ServerCycleEconomySlot();
+	}
+}
+
+void AHoeCharacter::ServerCycleEconomySlot_Implementation()
+{
+	if (!Economy)
+	{
+		return;
+	}
+
+	AHoeRegionEconomyManager* Manager = AHoeRegionEconomyManager::GetOrSpawn(GetWorld());
+	Economy->SetSelectedIndex(Economy->GetSelectedIndex() + 1);
+
+	if (Manager)
+	{
+		ClientNotifyEconomyMessage(Manager->BuildShowcaseSummaryFor(Economy), FColor::Yellow);
 	}
 }
 

@@ -13,6 +13,7 @@ class UHoeInventoryComponent;
 class UHoeTaintComponent;
 class UHoeHealthComponent;
 class UHoeFactionComponent;
+class UHoeSocialEconomyComponent;
 class UHoeMetricsLogger;
 class UHoeStaminaComponent;
 class UInputAction;
@@ -71,11 +72,19 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
 	TObjectPtr<UHoeTaintComponent> Taint;
 
+	/** MMO-экономика слайса (спринт 13, эпик E7): колёсы, цех и почта-телеграф. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Economy")
+	TObjectPtr<UHoeSocialEconomyComponent> Economy;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 
 	/** Фидбек крафта/прошивки на экран конкретного игрока (работает и в сетевом PIE на 2+ окна). */
 	UFUNCTION(Client, Reliable)
 	void ClientNotifyCraftMessage(const FString& Message, FColor Color);
+
+	/** Фидбек киосков MMO-экономики (аукцион, цех, почта-телеграф). */
+	UFUNCTION(Client, Reliable)
+	void ClientNotifyEconomyMessage(const FString& Message, FColor Color);
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
@@ -122,6 +131,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleCraftCategory;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleCraftRecipe;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBench;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnEconomyHub;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ToggleEconomyMode;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleEconomySlot;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -163,6 +175,9 @@ private:
 	void OnCycleCraftRecipe(const FInputActionValue& Value);
 	void OnDebugSpawnBench(const FInputActionValue& Value);
 	void ApplySelectedCraftRecipe();
+	void OnDebugSpawnEconomyHub(const FInputActionValue& Value);
+	void OnToggleEconomyMode(const FInputActionValue& Value);
+	void OnCycleEconomySlot(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -190,6 +205,15 @@ private:
 	/** Спринт 12: серверный выбор активного чертежа из каталога 60 предметов / 20 имплантов (Z/R). */
 	UFUNCTION(Server, Reliable)
 	void ServerSelectCraftRecipe(FName NewRecipeId);
+	/** Спринт 13: спавн полевого ряда киосков MMO-экономики (Аукцион · Цех · Почта-телеграф, J). */
+	UFUNCTION(Server, Reliable)
+	void ServerDebugSpawnEconomyHub();
+	/** Спринт 13: переключение режима киосков экономики Покупка/Выдача <-> Выставить/Вложить/Отправить (H). */
+	UFUNCTION(Server, Reliable)
+	void ServerToggleEconomyMode();
+	/** Спринт 13: перелистывание выбранного лота аукциона и слота склада цеха (P). */
+	UFUNCTION(Server, Reliable)
+	void ServerCycleEconomySlot();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 

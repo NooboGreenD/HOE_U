@@ -124,3 +124,15 @@ void UHoeMetricsLogger::LogItemCrafted(FName ItemId, const FString& DisplayName,
 		}
 	}
 }
+
+void UHoeMetricsLogger::LogEconomyEvent(const TCHAR* EventKind, int32 WheelsDelta)
+{
+	++EconomyEventsCount;
+	if (!UHoeCombatSettings::Get().bEnableMetricsLog)
+	{
+		return;
+	}
+
+	UE_LOG(LogHoeMetrics, Log, TEXT("[METRIC] Экономика #%d (%s): дельта колёс %+d"),
+		EconomyEventsCount, EventKind ? EventKind : TEXT("OP"), WheelsDelta);
+}

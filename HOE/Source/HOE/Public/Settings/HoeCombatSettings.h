@@ -138,6 +138,16 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCowcatcherDamage = 120.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCowcatcherLaunchSpeed = 850.0f;
 
+	// --- MMO-экономика: региональный аукцион, цеха, почта-телеграф (docs/04 §9-11, docs/07 §3, спринт 13) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 StartingWheels = 40;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 DebugWheelsAmount = 50;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0", ClampMax = "50")) int32 AuctionTaxPct = 10;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 GuildCreationCostWheels = 20;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "4", ClampMax = "100")) int32 GuildStorageMaxStacks = 24;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 TelegraphPostageWheels = 2;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "1.0")) float TelegraphWireDelaySeconds = 4.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "1.0")) float RailParcelDelaySeconds = 12.0f;
+
 	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
 };

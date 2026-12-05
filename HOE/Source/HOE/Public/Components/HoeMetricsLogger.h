@@ -23,8 +23,12 @@ public:
 	/** Метрика крафта и KPI слайса (docs/07 §3: «40% игроков ≥ 3 импланта за 3 ч»). */
 	void LogItemCrafted(FName ItemId, const FString& DisplayName, bool bImplant, int32 EquippedImplants, int32 TotalVeinWeight);
 
+	/** Метрика экономических операций слайса (аукцион, цех, почта-телеграф, спринт 13). */
+	void LogEconomyEvent(const TCHAR* EventKind, int32 WheelsDelta);
+
 	int32 GetCraftedItemsCount() const { return CraftedItemsCount; }
 	int32 GetCraftedImplantsCount() const { return CraftedImplantsCount; }
+	int32 GetEconomyEventsCount() const { return EconomyEventsCount; }
 	bool IsSliceImplantKpiReached() const { return bSliceImplantKpiReached; }
 
 protected:
@@ -45,6 +49,7 @@ private:
 	int32 DeathsAtZeroStamina = 0;
 	int32 CraftedItemsCount = 0;
 	int32 CraftedImplantsCount = 0;
+	int32 EconomyEventsCount = 0;
 	bool bSliceImplantKpiReached = false;
 	double SessionStartRealSeconds = 0.0;
 

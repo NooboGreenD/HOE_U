@@ -1,0 +1,117 @@
+#pragma once
+
+#include "Components/ActorComponent.h"
+#include "Economy/HoeEconomyTypes.h"
+#include "HoeSocialEconomyComponent.generated.h"
+
+class UHoeInventoryComponent;
+
+/**
+ * Персональный контур MMO-экономики и социальности игрока (спринт 13, эпик E7):
+ * - кошелёк монет Державы («колёсы», docs/04 §9);
+ * - членство в ремесленном цехе (docs/04 §10-11);
+ * - входящий ящик «Почты-телеграфа» с реальным временем пути по рельсам (docs/04 §11, docs/05 §3);
+ * - выбранный режим операции киосков (H) и курсор витрины аукциона/склада (P).
+ * Все изменения строго сервер-авторитетны.
+ */
+UCLASS(ClassGroup = (HOE), meta = (BlueprintSpawnableComponent))
+class HOE_API UHoeSocialEconomyComponent : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:
+	UHoeSocialEconomyComponent();
+
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	int32 GetWheels() const { return Wheels; }
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	const FString& GetCallsign() const { return Callsign; }
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	int32 GetGuildId() const { return GuildId; }
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	const FString& GetGuildName() const { return GuildName; }
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	EHoeEconomyOpMode GetOpMode() const { return OpMode; }
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	int32 GetSelectedIndex() const { return SelectedIndex; }
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	int32 GetReadyMailCount() const;
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	int32 GetInTransitMailCount() const;
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
+	float GetMinRemainingTransitSeconds() const;
+
+	static const TCHAR* GetOpModeLabel(EHoeEconomyOpMode Mode);
+
+	// --- Серверные транзакционные операции ---
+	void AddWheels(int32 Amount, const TCHAR* Reason);
+	bool TrySpendWheels(int32 Amount, const TCHAR* Reason);
+	void SetGuildMembership(int32 InGuildId, const FString& InGuildName);
+	void ToggleOpMode();
+	void SetSelectedIndex(int32 NewIndex);
+
+	/** Поставить входящую телеграмму или рельсовую посылку в доставку (сервер). */
+	void EnqueueIncomingMail(const FHoeMailMessage& Mail);
+
+	/** Забрать все прибывшие отправления со стойки телеграфа (сервер). */
+	int32 ClaimReadyMail(UHoeInventoryComponent* Inventory, int32& OutClaimedWheels, int32& OutClaimedItems, FString& OutSummary);
+
+	/** Выбрать предмет/сырьё из сумки игрока для выставления на торги / вклада в цех / посылки (без вживлённых имплантов). */
+	bool PickContributableItem(
+		const UHoeInventoryComponent* Inventory,
+		FName& OutItemId,
+		int32& OutCount,
+		FString& OutDisplayName,
+		int32& OutSuggestedPriceWheels) const;
+
+protected:
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
+private:
+	void TickMailTransit();
+	void StartTransitTimerIfNeeded();
+
+	UFUNCTION()
+	void OnRep_Wheels();
+
+	UFUNCTION()
+	void OnRep_Guild();
+
+	UFUNCTION()
+	void OnRep_Inbox();
+
+	UPROPERTY(Replicated)
+	FString Callsign;
+
+	UPROPERTY(ReplicatedUsing = OnRep_Wheels)
+	int32 Wheels = 0;
+
+	UPROPERTY(ReplicatedUsing = OnRep_Guild)
+	int32 GuildId = 0;
+
+	UPROPERTY(ReplicatedUsing = OnRep_Guild)
+	FString GuildName;
+
+	UPROPERTY(Replicated)
+	EHoeEconomyOpMode OpMode = EHoeEconomyOpMode::Acquire;
+
+	UPROPERTY(Replicated)
+	int32 SelectedIndex = 0;
+
+	UPROPERTY(ReplicatedUsing = OnRep_Inbox)
+	TArray<FHoeMailMessage> Inbox;
+
+	int32 LastNotifiedDeliveredCount = 0;
+	FTimerHandle MailTransitTimerHandle;
+};
