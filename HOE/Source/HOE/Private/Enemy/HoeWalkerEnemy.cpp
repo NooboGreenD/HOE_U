@@ -63,12 +63,12 @@ void AHoeWalkerEnemy::AttackCycle()
 	}
 
 	// Повернуться к игроку и начать замах с телеграфом.
-	SetActorRotation(FRotator(0.0f, FRotator(ToPlayer).Yaw, 0.0f));
+	SetActorRotation(FRotator(0.0f, ToPlayer.Rotation().Yaw, 0.0f));
 	const FVector Forward = GetActorForwardVector();
 
 	UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s: ЗАМАХ %.1f с (телеграф красный куб)"), *GetName(), S.WalkerWindUpSeconds);
 #if ENABLE_DRAW_DEBUG
-	DrawDebugBox(World, GetActorLocation() + Forward * 80.0f, FVector(35.0f, 35.0f, 35.0f), GetActorRotation(), FColor::Red, false, S.WalkerWindUpSeconds, 0, 3.0f);
+	DrawDebugBox(World, GetActorLocation() + Forward * 80.0f, FVector(35.0f, 35.0f, 35.0f), GetActorRotation().Quaternion(), FColor::Red, false, S.WalkerWindUpSeconds, 0, 3.0f);
 #endif
 
 	GetWorldTimerManager().SetTimer(StrikeTimerHandle, this, &AHoeWalkerEnemy::ExecuteStrike, S.WalkerWindUpSeconds, false);

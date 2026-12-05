@@ -88,7 +88,7 @@ void AHoeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
 		{
 			// Миграция в ассеты: ImportedIMC (BP-наследник) имеет приоритет над программным IMC.
-			const UInputMappingContext* ContextToUse = ImportedIMC ? ImportedIMC.Get() : ProtoIMC;
+			const UInputMappingContext* ContextToUse = ImportedIMC ? ImportedIMC.Get() : ProtoIMC.Get();
 			Subsystem->AddMappingContext(ContextToUse, 0);
 		}
 	}

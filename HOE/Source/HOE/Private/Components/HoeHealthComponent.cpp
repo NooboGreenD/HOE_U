@@ -15,7 +15,8 @@ void UHoeHealthComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
-	const AActor* OwnerActor = GetOwner();
+	// NB: GetOwner() не const — OnTakeAnyDamage это мутабельный sparse-delegate владельца.
+	AActor* OwnerActor = GetOwner();
 	if (OwnerActor)
 	{
 		OwnerActor->OnTakeAnyDamage.AddDynamic(this, &UHoeHealthComponent::HandleAnyDamage);
