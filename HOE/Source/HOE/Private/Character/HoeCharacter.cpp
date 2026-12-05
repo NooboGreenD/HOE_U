@@ -416,7 +416,7 @@ void AHoeCharacter::OnDebugCycleState(const FInputActionValue& Value)
 	// Сеть: переключение состояния погоды — сервер (эффекты живут там).
 	if (HasAuthority())
 	{
-		AHoeWeatherDirector* Director = UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(GetWorld());
+		AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass()));
 		if (Director)
 		{
 			Director->AdvanceState();
@@ -430,7 +430,7 @@ void AHoeCharacter::OnDebugCycleState(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerCycleWeatherState_Implementation()
 {
-	AHoeWeatherDirector* Director = UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(GetWorld());
+	AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass()));
 	if (Director)
 	{
 		Director->AdvanceState();
