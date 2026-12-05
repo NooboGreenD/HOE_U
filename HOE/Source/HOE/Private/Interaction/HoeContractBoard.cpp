@@ -1,6 +1,7 @@
 #include "Interaction/HoeContractBoard.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Economy/HoeSocialEconomyComponent.h"
 
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -53,6 +54,7 @@ AHoeContractBoard::AHoeContractBoard()
 	Ledger.RepGain = 3;
 	Ledger.RequireVein = 2;
 	Ledger.RewardBrass = 2;
+	Ledger.RewardWheels = 30;
 	Contracts.Add(Ledger);
 }
 
@@ -131,21 +133,29 @@ void AHoeContractBoard::Interact(APawn* Interactor)
 		return;
 	}
 
-	// Сдача: списание, награда, репутация (сервер-авторитет).
+	// Сдача: списание, награда, колёсы и репутация (сервер-авторитет).
 	if (Contract.RequireBrass > 0) Inventory->TryConsume(TEXT("BrassScrap"), Contract.RequireBrass);
 	if (Contract.RequireVein > 0) Inventory->TryConsume(TEXT("VeinLiving"), Contract.RequireVein);
 	if (Contract.RewardBrass > 0) Inventory->AddItem(TEXT("BrassScrap"), Contract.RewardBrass);
 	if (Contract.RewardVein > 0) Inventory->AddItem(TEXT("VeinLiving"), Contract.RewardVein);
+	if (Contract.RewardWheels > 0)
+	{
+		if (UHoeSocialEconomyComponent* Econ = Interactor->FindComponentByClass<UHoeSocialEconomyComponent>())
+		{
+			Econ->AddWheels(Contract.RewardWheels, TEXT("Сдача контракта кассы"));
+		}
+	}
 	Factions->AddRep(Contract.FactionId, Contract.RepGain);
 	State.LastCompletedIndex = State.ContractIndex;
 	State.ContractIndex = INDEX_NONE;
 
-	UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Сдан контракт %s: репутация +%d"), *Contract.Id, Contract.RepGain);
+	UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Сдан контракт %s: репутация +%d, колёс +%d"),
+		*Contract.Id, Contract.RepGain, Contract.RewardWheels);
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(159, 4.0f, FColor::Green,
-			FString::Printf(TEXT("Сдано: %s — награда: латунь %d / жила %d, репутация %s +%d"),
-				*Contract.Title.ToString(), Contract.RewardBrass, Contract.RewardVein,
+			FString::Printf(TEXT("Сдано: %s — награда: латунь %d / жила %d / колёс +%d, репутация %s +%d"),
+				*Contract.Title.ToString(), Contract.RewardBrass, Contract.RewardVein, Contract.RewardWheels,
 				*UHoeFactionComponent::GetFactionDisplayName(Contract.FactionId).ToString(), Contract.RepGain));
 	}
 }

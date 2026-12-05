@@ -5,6 +5,7 @@
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Economy/HoeSocialEconomyComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -130,6 +131,27 @@ void AHoeHUD::DrawHUD()
 		DrawText(
 			FString::Printf(TEXT("Тлен: %d/%d (%s)"), Value, MaxVal, Taint->GetThresholdLabel()),
 			TaintColor, Margin, Y + 94.0f);
+	}
+
+	// MMO-экономика слайса (спринт 13, эпик E7): колёсы, цех, почта-телеграф и режим стоек [H].
+	if (const UHoeSocialEconomyComponent* Econ = Pawn->FindComponentByClass<UHoeSocialEconomyComponent>())
+	{
+		const FString GuildStr = Econ->GetGuildId() > 0 ? Econ->GetGuildName() : TEXT("нет");
+		const int32 ReadyMail = Econ->GetReadyMailCount();
+		const int32 TransitMail = Econ->GetInTransitMailCount();
+		const FString TransitStr = TransitMail > 0
+			? FString::Printf(TEXT(" (+%d в пути, ~%.0fс)"), TransitMail, Econ->GetMinRemainingTransitSeconds())
+			: TEXT("");
+
+		DrawText(
+			FString::Printf(TEXT("Колёсы: %d · Цех: %s · Почта: %d гот.%s | [H] %s"),
+				Econ->GetWheels(),
+				*GuildStr,
+				ReadyMail,
+				*TransitStr,
+				UHoeSocialEconomyComponent::GetOpModeLabel(Econ->GetOpMode())),
+			ReadyMail > 0 ? FLinearColor(0.35f, 1.0f, 0.55f) : FLinearColor(0.95f, 0.82f, 0.40f),
+			Margin, Y + 116.0f);
 	}
 
 	// Прицел-точка в центре экрана.

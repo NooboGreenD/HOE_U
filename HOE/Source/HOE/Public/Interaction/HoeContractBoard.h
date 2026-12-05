@@ -27,6 +27,8 @@ struct HOE_API FHoeContractDef
 	UPROPERTY(EditDefaultsOnly, meta = (ClampMin = "0")) int32 RepGain = 3;
 	UPROPERTY(EditDefaultsOnly, meta = (ClampMin = "0")) int32 RewardBrass = 0;
 	UPROPERTY(EditDefaultsOnly, meta = (ClampMin = "0")) int32 RewardVein = 0;
+	/** Денежная выплата в монетах Державы («колёсы», docs/04 §9, спринт 13). */
+	UPROPERTY(EditDefaultsOnly, meta = (ClampMin = "0")) int32 RewardWheels = 25;
 	UPROPERTY(EditDefaultsOnly, meta = (ClampMin = "0")) int32 RequireBrass = 0;
 	UPROPERTY(EditDefaultsOnly, meta = (ClampMin = "0")) int32 RequireVein = 0;
 };

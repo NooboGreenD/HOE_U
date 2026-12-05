@@ -1,4 +1,8 @@
 #include "Train/HoeStationHub.h"
+#include "Economy/HoeAuctionKiosk.h"
+#include "Economy/HoeGuildChest.h"
+#include "Economy/HoeRegionEconomyManager.h"
+#include "Economy/HoeTelegraphPost.h"
 #include "Train/HoeStationSignal.h"
 #include "Train/HoeTrainSegment.h"
 
@@ -139,7 +143,27 @@ void AHoeStationHub::BeginPlay()
 		Signal->SetTrainSegment(Train);
 	}
 
-	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см"),
+	// MMO-контур станции «Бор-Пассаж» (спринт 13, эпик E7): региональный аукцион, сундук цеха и почта-телеграф под навесом перрона.
+	AHoeRegionEconomyManager::GetOrSpawn(World);
+
+	const FRotator FacingPlatform(0.0f, 90.0f, 0.0f);
+	if (AHoeGuildChest* GuildChest = World->SpawnActor<AHoeGuildChest>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+	{
+		GuildChest->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		GuildChest->SetActorRelativeLocationAndRotation(FVector(-1200.0f, -145.0f, 75.0f), FacingPlatform);
+	}
+	if (AHoeAuctionKiosk* AuctionKiosk = World->SpawnActor<AHoeAuctionKiosk>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+	{
+		AuctionKiosk->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		AuctionKiosk->SetActorRelativeLocationAndRotation(FVector(-320.0f, -145.0f, 84.0f), FacingPlatform);
+	}
+	if (AHoeTelegraphPost* TelegraphPost = World->SpawnActor<AHoeTelegraphPost>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+	{
+		TelegraphPost->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		TelegraphPost->SetActorRelativeLocationAndRotation(FVector(80.0f, -145.0f, 84.0f), FacingPlatform);
+	}
+
+	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф развёрнуты)"),
 		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm());
 }
 
