@@ -150,17 +150,20 @@ void AHoeStationHub::BeginPlay()
 	if (AHoeGuildChest* GuildChest = World->SpawnActor<AHoeGuildChest>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
 	{
 		GuildChest->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-		GuildChest->SetActorRelativeLocationAndRotation(FVector(-1200.0f, -145.0f, 75.0f), FacingPlatform);
+		GuildChest->SetActorRelativeLocation(FVector(-1200.0f, -145.0f, 75.0f));
+		GuildChest->SetActorRelativeRotation(FacingPlatform);
 	}
 	if (AHoeAuctionKiosk* AuctionKiosk = World->SpawnActor<AHoeAuctionKiosk>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
 	{
 		AuctionKiosk->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-		AuctionKiosk->SetActorRelativeLocationAndRotation(FVector(-320.0f, -145.0f, 84.0f), FacingPlatform);
+		AuctionKiosk->SetActorRelativeLocation(FVector(-320.0f, -145.0f, 84.0f));
+		AuctionKiosk->SetActorRelativeRotation(FacingPlatform);
 	}
 	if (AHoeTelegraphPost* TelegraphPost = World->SpawnActor<AHoeTelegraphPost>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
 	{
 		TelegraphPost->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-		TelegraphPost->SetActorRelativeLocationAndRotation(FVector(80.0f, -145.0f, 84.0f), FacingPlatform);
+		TelegraphPost->SetActorRelativeLocation(FVector(80.0f, -145.0f, 84.0f));
+		TelegraphPost->SetActorRelativeRotation(FacingPlatform);
 	}
 
 	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф развёрнуты)"),
