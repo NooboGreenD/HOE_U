@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Components/ActorComponent.h"
+#include "Craft/HoeCraftLibrary.h"
 #include "HoeInventoryComponent.generated.h"
 
 /** Стопка предметов прототипа (реплицируется сервером). */
@@ -16,9 +17,9 @@ struct FHoeItemStack
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FHoeOnInventoryChanged);
 
 /**
- * Инвентарь прототипа (спринт 8): ресурсы (латунь/жила) + скрафченные предметы.
- * Сервер-авторитет: добавления/траты на сервере, клиентам — реплика TArray.
- * Импланты суммируются в бонус билда (docs/07 §2: Тлен-шкала влияет на билд).
+ * Инвентарь и контур сборки имплантов (спринты 8, 12 — эпик E5):
+ * ресурсы (латунь/жила), 60 рецептов каталога, 8 слотов тела и софт-потолок «веса жилы» (20).
+ * Сервер-авторитет: добавления/траты/прошивка на сервере, клиентам — реплика TArray + активного чертежа.
  */
 UCLASS(ClassGroup = (HOE), meta = (BlueprintSpawnableComponent))
 class HOE_API UHoeInventoryComponent : public UActorComponent
@@ -39,21 +40,46 @@ public:
 	/** Списать, если хватает (сервер). */
 	bool TryConsume(FName Id, int32 Amount);
 
-	/** Скрафтить по рецепту (сервер): списать ресурсы, выдать предмет, Тлен +N. */
-	bool TryCraft(FName RecipeId);
+	/** Проверить все условия крафта/прошивки (ресурсы, слот тела, вес жилы ≤20, порог Тлена слайса, лицензия фракции). */
+	bool CanCraftRecipe(FName RecipeId, FString& OutFailureReason) const;
+
+	/** Скрафтить по рецепту (сервер): списать ресурсы, выдать предмет/имплант, Тлен +N, лог метрик KPI. */
+	bool TryCraft(FName RecipeId, FString* OutFailureReason = nullptr);
+
+	/** Выбрать активный чертёж для крафта на верстаке (клавиши Z/R). */
+	void SetSelectedRecipeId(FName NewRecipeId);
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
+	FName GetSelectedRecipeId() const { return SelectedRecipeId; }
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
 	int32 CountOf(FName Id) const;
 
 	bool HasAtLeast(FName Id, int32 Amount) const;
 
-	/** Суммарный бонус имплантов: % урона. */
+	/** Суммарный бонус билда (импланты + лучшее ремесленное оружие): % урона. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
 	float GetTotalDamageBonusPct() const;
-	/** Суммарный бонус имплантов: % регена стамины. */
+
+	/** Суммарный бонус билда (импланты + лучшая оснастка/фонарь): % регена стамины. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
 	float GetTotalRegenBonusPct() const;
 
+	/** Число вживлённых нейро-имплантов (макс. 8 по слотам тела, docs/04 §5). */
 	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
-	int32 GetDistinctItemCount() const { return Items.Num(); }
+	int32 GetEquippedImplantCount() const;
+
+	/** Число вживлённых имплантов в конкретной анатомической группе. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
+	int32 GetImplantCountInSlot(EHoeImplantSlot Slot) const;
+
+	/** Суммарный «вес жилы» установленных имплантов (софт-потолок Синода = 20, docs/04 §5). */
+	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
+	int32 GetTotalVeinWeight() const;
+
+	/** Число скрафченных видов предметов в инвентаре (без базового сырья латунь/жила). */
+	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
+	int32 GetDistinctItemCount() const;
 
 protected:
 	virtual void BeginPlay() override;
@@ -62,8 +88,14 @@ private:
 	UFUNCTION()
 	void OnRep_Items();
 
+	UFUNCTION()
+	void OnRep_SelectedRecipe();
+
 	void Broadcast();
 
 	UPROPERTY(ReplicatedUsing = OnRep_Items)
 	TArray<FHoeItemStack> Items;
+
+	UPROPERTY(ReplicatedUsing = OnRep_SelectedRecipe)
+	FName SelectedRecipeId = TEXT("BrassRivets");
 };

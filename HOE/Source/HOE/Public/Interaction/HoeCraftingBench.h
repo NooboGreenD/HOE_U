@@ -6,8 +6,9 @@
 class UStaticMeshComponent;
 
 /**
- * Верстак крафта (спринт 8, серый бокс): E — попытка крафта RecipeId
- * из инвентаря интерактора (списание ресурсов + Тлен за ритуал).
+ * Верстак крафта и хирургической прошивки (спринты 8, 12 — эпик E5):
+ * E — крафтит выбранный чертёж игрока из UHoeInventoryComponent (переключение Z/R по 60 предметам / 20 имплантам),
+ * либо фиксированный RecipeId при включённом bUseFixedRecipeOverride.
  */
 UCLASS()
 class HOE_API AHoeCraftingBench : public AHoeInteractable
@@ -23,6 +24,13 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "HOE")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;
 
-	UPROPERTY(EditDefaultsOnly, Category = "HOE|Craft")
+	UPROPERTY(VisibleAnywhere, Category = "HOE")
+	TObjectPtr<UStaticMeshComponent> AnvilTopMesh;
+
+	/** Если включено в деталях актора, верстак жёстко крафтит RecipeId вместо выбранного игроком чертежа (Z/R). */
+	UPROPERTY(EditAnywhere, Category = "HOE|Craft")
+	bool bUseFixedRecipeOverride = false;
+
+	UPROPERTY(EditAnywhere, Category = "HOE|Craft", meta = (EditCondition = "bUseFixedRecipeOverride"))
 	FName RecipeId = TEXT("BrassRivets");
 };

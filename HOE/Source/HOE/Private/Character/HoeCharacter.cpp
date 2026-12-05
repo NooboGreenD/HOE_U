@@ -21,6 +21,7 @@
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
 #include "Interaction/HoeContractBoard.h"
+#include "Interaction/HoeCraftingBench.h"
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
@@ -225,6 +226,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnStress = MakeAxis1D(TEXT("IA_DebugSpawnStress"));
 	IA_DebugSpawnContractBoard = MakeAxis1D(TEXT("IA_DebugSpawnContractBoard"));
 	IA_DebugSpawnStation = MakeAxis1D(TEXT("IA_DebugSpawnStation"));
+	IA_CycleCraftCategory = MakeAxis1D(TEXT("IA_CycleCraftCategory"));
+	IA_CycleCraftRecipe = MakeAxis1D(TEXT("IA_CycleCraftRecipe"));
+	IA_DebugSpawnBench = MakeAxis1D(TEXT("IA_DebugSpawnBench"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -285,6 +289,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnStress, EKeys::T);
 	ProtoIMC->MapKey(IA_DebugSpawnContractBoard, EKeys::Y);
 	ProtoIMC->MapKey(IA_DebugSpawnStation, EKeys::U);
+	ProtoIMC->MapKey(IA_CycleCraftCategory, EKeys::Z);
+	ProtoIMC->MapKey(IA_CycleCraftRecipe, EKeys::R);
+	ProtoIMC->MapKey(IA_DebugSpawnBench, EKeys::K);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -322,6 +329,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnStress, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnStress);
 	Input->BindAction(IA_DebugSpawnContractBoard, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnContractBoard);
 	Input->BindAction(IA_DebugSpawnStation, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnStation);
+	Input->BindAction(IA_CycleCraftCategory, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleCraftCategory);
+	Input->BindAction(IA_CycleCraftRecipe, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleCraftRecipe);
+	Input->BindAction(IA_DebugSpawnBench, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBench);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -646,6 +656,108 @@ void AHoeCharacter::ServerDebugSpawnStation_Implementation()
 	Params.ObjectFlags |= RF_Transient;
 
 	World->SpawnActor<AHoeStationHub>(SpawnPos, SpawnRot, Params);
+}
+
+void AHoeCharacter::OnCycleCraftCategory(const FInputActionValue& Value)
+{
+	CurrentCraftCategoryIndex = (CurrentCraftCategoryIndex + 1) % FHoeCraftLibrary::CategoryCount;
+	CurrentCraftRecipeIndex = 0;
+	ApplySelectedCraftRecipe();
+}
+
+void AHoeCharacter::OnCycleCraftRecipe(const FInputActionValue& Value)
+{
+	const EHoeCraftCategory Cat = static_cast<EHoeCraftCategory>(CurrentCraftCategoryIndex);
+	TArray<const FHoeItemDef*> RecipesInCat;
+	FHoeCraftLibrary::GetRecipesByCategory(Cat, RecipesInCat);
+	if (RecipesInCat.Num() <= 0)
+	{
+		return;
+	}
+
+	CurrentCraftRecipeIndex = (CurrentCraftRecipeIndex + 1) % RecipesInCat.Num();
+	ApplySelectedCraftRecipe();
+}
+
+void AHoeCharacter::ApplySelectedCraftRecipe()
+{
+	const EHoeCraftCategory Cat = static_cast<EHoeCraftCategory>(CurrentCraftCategoryIndex);
+	TArray<const FHoeItemDef*> RecipesInCat;
+	FHoeCraftLibrary::GetRecipesByCategory(Cat, RecipesInCat);
+	if (RecipesInCat.Num() <= 0)
+	{
+		return;
+	}
+
+	CurrentCraftRecipeIndex = FMath::Clamp(CurrentCraftRecipeIndex, 0, RecipesInCat.Num() - 1);
+	const FHoeItemDef* Chosen = RecipesInCat[CurrentCraftRecipeIndex];
+	if (!Chosen || !Inventory)
+	{
+		return;
+	}
+
+	Inventory->SetSelectedRecipeId(Chosen->Id);
+	if (!HasAuthority())
+	{
+		ServerSelectCraftRecipe(Chosen->Id);
+	}
+
+	if (GEngine)
+	{
+		const FString SlotInfo = Chosen->bImplant
+			? FString::Printf(TEXT(" [Слот: %s %d/%d, вес +%d]"),
+				FHoeCraftLibrary::GetSlotName(Chosen->ImplantSlot),
+				Inventory->GetImplantCountInSlot(Chosen->ImplantSlot),
+				FHoeCraftLibrary::GetSlotMaxCount(Chosen->ImplantSlot),
+				Chosen->VeinWeight)
+			: TEXT("");
+
+		FString BonusInfo;
+		if (!FMath::IsNearlyZero(Chosen->DamageBonusPct) || !FMath::IsNearlyZero(Chosen->RegenBonusPct))
+		{
+			BonusInfo = FString::Printf(TEXT(" | урон %+.0f%%, реген %+.0f%%"), Chosen->DamageBonusPct, Chosen->RegenBonusPct);
+		}
+
+		const FString Card = FString::Printf(
+			TEXT("[Раздел %d/%d: %s | %d/%d] %s (%s)%s — латунь %d, жила %d, Тлен +%d%s | %s"),
+			CurrentCraftCategoryIndex + 1,
+			FHoeCraftLibrary::CategoryCount,
+			FHoeCraftLibrary::GetCategoryName(Cat),
+			CurrentCraftRecipeIndex + 1,
+			RecipesInCat.Num(),
+			*Chosen->DisplayName,
+			FHoeCraftLibrary::GetGradeName(Chosen->Grade),
+			*SlotInfo,
+			Chosen->BrassCost,
+			Chosen->VeinCost,
+			Chosen->TaintGain,
+			*BonusInfo,
+			*Chosen->MasterNote);
+
+		GEngine->AddOnScreenDebugMessage(166, 6.0f, Chosen->bImplant ? FColor::Cyan : FColor::Yellow, Card);
+	}
+}
+
+void AHoeCharacter::ServerSelectCraftRecipe_Implementation(FName NewRecipeId)
+{
+	if (Inventory)
+	{
+		Inventory->SetSelectedRecipeId(NewRecipeId);
+	}
+}
+
+void AHoeCharacter::OnDebugSpawnBench(const FInputActionValue& Value)
+{
+	// Спринт 12: быстрый полевой верстак (E — крафт выбранного Z/R чертежа).
+	SpawnDebugActorOrServer(AHoeCraftingBench::StaticClass(), 240.0f, false);
+}
+
+void AHoeCharacter::ClientNotifyCraftMessage_Implementation(const FString& Message, FColor Color)
+{
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(155, 3.5f, Color, Message);
+	}
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

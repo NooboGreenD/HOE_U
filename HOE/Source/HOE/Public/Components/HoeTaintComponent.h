@@ -4,9 +4,10 @@
 #include "HoeTaintComponent.generated.h"
 
 /**
- * Тлен-шкала (docs/02 §66, docs/12): коррупция резонансом, влияет на билд.
- * Пороги прототипа: >=25 «Эхо» +10% урона; >=50 «Тлен» +15% урона;
- * >=75 «излом» +25% урона, но реген стамины -50% (отказ имплантов).
+ * Тлен-шкала (docs/02 §66, docs/04 §7, docs/07 §3): коррупция резонансом, влияет на билд.
+ * В вертикал-слайсе «Пепельный бор» активен кап SliceTaintCap = 50 (два порога: >=25 «Эхо» +10% урона,
+ * >=50 «Тлен» +15% урона + отторжение новых тлен-имплантов до очистки в лазарете Вагона 3).
+ * Полный контур (при bEnforceSliceTaintCap = false): >=75 «Излом» +25% урона, реген стамины -50%.
  */
 UCLASS(ClassGroup = (HOE), meta = (BlueprintSpawnableComponent))
 class HOE_API UHoeTaintComponent : public UActorComponent
@@ -21,7 +22,11 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Taint")
 	int32 GetTaint() const { return Taint; }
 
-	/** Прирост Тлена (сервер; кап 100). */
+	/** Верхний предел Тлена текущего режима (50 в слайсе F2 по умолчанию, либо 100 в полном режиме). */
+	UFUNCTION(BlueprintPure, Category = "HOE|Taint")
+	int32 GetMaxTaint() const;
+
+	/** Прирост Тлена (сервер; кламп до GetMaxTaint()). */
 	void AddTaint(int32 Amount);
 
 	/** Снятие Тлена (лазарет поезда: обряд Отца Меди / Жестянщицы Агры; только сервер). */
@@ -29,6 +34,7 @@ public:
 
 	float GetDamageMultiplier() const;
 	float GetRegenMultiplier() const;
+	const TCHAR* GetThresholdLabel() const;
 
 private:
 	UFUNCTION()

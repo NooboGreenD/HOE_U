@@ -73,6 +73,10 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 
+	/** Фидбек крафта/прошивки на экран конкретного игрока (работает и в сетевом PIE на 2+ окна). */
+	UFUNCTION(Client, Reliable)
+	void ClientNotifyCraftMessage(const FString& Message, FColor Color);
+
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 protected:
@@ -115,6 +119,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnStress;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnContractBoard;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnStation;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleCraftCategory;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleCraftRecipe;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBench;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -152,6 +159,10 @@ private:
 	void OnDebugSpawnStress(const FInputActionValue& Value);
 	void OnDebugSpawnContractBoard(const FInputActionValue& Value);
 	void OnDebugSpawnStation(const FInputActionValue& Value);
+	void OnCycleCraftCategory(const FInputActionValue& Value);
+	void OnCycleCraftRecipe(const FInputActionValue& Value);
+	void OnDebugSpawnBench(const FInputActionValue& Value);
+	void ApplySelectedCraftRecipe();
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -176,6 +187,9 @@ private:
 	/** Спринт 11: серверный спавн станции «Бор-Пассаж» и 3-вагонного поезда с привязкой к земле (U). */
 	UFUNCTION(Server, Reliable)
 	void ServerDebugSpawnStation();
+	/** Спринт 12: серверный выбор активного чертежа из каталога 60 предметов / 20 имплантов (Z/R). */
+	UFUNCTION(Server, Reliable)
+	void ServerSelectCraftRecipe(FName NewRecipeId);
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 
@@ -193,4 +207,6 @@ private:
 	static constexpr float WalkSpeed = 420.0f;
 	static constexpr float SprintSpeed = 600.0f;
 	bool bSprinting = false;
+	int32 CurrentCraftCategoryIndex = 0;
+	int32 CurrentCraftRecipeIndex = 0;
 };
