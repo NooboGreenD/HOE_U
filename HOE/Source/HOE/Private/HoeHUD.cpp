@@ -2,9 +2,11 @@
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Weather/HoeWeatherDirector.h"
 
 #include "Engine/Canvas.h"
 #include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
 
 namespace
 {
@@ -71,6 +73,17 @@ void AHoeHUD::DrawHUD()
 		else if (State == EHoeCombatState::Dodging) { StateColor = FLinearColor(0.2f, 0.9f, 0.9f); }
 
 		DrawText(FString::Printf(TEXT("Состояние: %s"), StateToString(State)), StateColor, Margin, Y + 2.0f);
+	}
+
+	// Резонанс-погода (спринт 6): текущее состояние зоны.
+	if (const AHoeWeatherDirector* Weather = UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(GetWorld()))
+	{
+		const EHoeResonanceState Resonance = Weather->GetState();
+		FLinearColor WeatherColor = FLinearColor::White;
+		if (Resonance == EHoeResonanceState::Alarm) { WeatherColor = FLinearColor(1.0f, 0.55f, 0.1f); }
+		else if (Resonance == EHoeResonanceState::Manifest) { WeatherColor = FLinearColor(0.6f, 0.4f, 0.95f); }
+
+		DrawText(FString::Printf(TEXT("Резонанс: %s"), AHoeWeatherDirector::GetStateName(Resonance)), WeatherColor, Margin, Y + 26.0f);
 	}
 
 	// Прицел-точка в центре экрана.

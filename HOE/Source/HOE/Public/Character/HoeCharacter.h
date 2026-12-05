@@ -89,6 +89,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCrowd;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Interact;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Shove;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugCycleState;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -116,6 +117,7 @@ private:
 	void OnDebugSpawnCrowd(const FInputActionValue& Value);
 	void OnInteract(const FInputActionValue& Value);
 	void OnShove(const FInputActionValue& Value);
+	void OnDebugCycleState(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -125,6 +127,9 @@ private:
 	/** E: интеракт уходит серверу (взрывы/шлюзы живут там). */
 	UFUNCTION(Server, Reliable)
 	void ServerInteract(AHoeInteractable* Target);
+	/** Ручной цикл резонанс-погоды (клавиша 0). */
+	UFUNCTION(Server, Reliable)
+	void ServerCycleWeatherState();
 	/** Спавны 1-9: класс уходит серверу, реплицируется всем клиентам. */
 	UFUNCTION(Server, Reliable)
 	void ServerDebugSpawn(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);

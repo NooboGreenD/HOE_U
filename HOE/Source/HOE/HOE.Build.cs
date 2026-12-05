@@ -11,7 +11,8 @@ public class HOE : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput" });
 
 		// UHoeCombatSettings (UDeveloperSettings): модуль DeveloperSettings обязателен для линковки базового класса.
-		PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperSettings" });
+		// Спринт 6: HTTP — опрос метасервера погоды; Json — разбор ответа {"state": N}.
+		PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperSettings", "HTTP", "Json" });
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

@@ -23,6 +23,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Interaction")
 	AHoeInteractable* FindNearest(const FVector& From, float MaxDistanceCm) const;
 
+	/** Все активные интерактивы (резонанс-погода: массовые эффекты по зоне). */
+	TArray<AHoeInteractable*> GetAllActive() const;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Interaction")
 	int32 GetActiveCount() const;
 

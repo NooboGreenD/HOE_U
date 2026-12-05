@@ -93,6 +93,16 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Fire") int32 FireMaxCells = 8;
 	UPROPERTY(EditAnywhere, Config, Category = "Fire") float FireCellLifetimeSeconds = 15.0f;
 
+	// --- Резонанс-погода (docs/02 §73, спринт 6): Покой/Тревога/Явь ---
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bWeatherAutoCycle = true;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") float CalmSeconds = 20.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") float AlarmSeconds = 15.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") float ManifestSeconds = 10.0f;
+	/** Пусто = авто-цикл; URL мока (http://127.0.0.1:8080/weather) = HTTP-опрос 1 Гц. */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") FString MetaServerUrl;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bSpawnEnemyOnAlarm = true;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bOpenVentsOnManifest = true;
+
 	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
 };
