@@ -74,7 +74,7 @@
 - **Virtual Shadow Maps:** вкл.; для Super-LoD дальних планов — HLOD-материалы.
 - **Tick:** `bCanEverTick=false` по умолчанию во всех C++-акторах; таймеры/фреймы апдейта — через `FTimerManager`/Timeline.
 - **Net:** `NetUpdateFrequency` акторов по классам (игрок 30, мир 2–5 — [05 §4](05_mmo_architecture.md)); `NetDormancy=DORM_Never` только у interactables-реестра.
-- **Глобальные грейд-зависимости:** `r.DamageMap`-подобных консолей не плодить — все tuned-параметры через **Developer Settings** (UDeveloperSettings) — данные правятся без билда.
+- **Глобальные грейд-зависимости:** `r.DamageMap`-подобных консолей не плодить — все tuned-параметры через **Developer Settings** (UDeveloperSettings) — данные правятся без билда. Урок сборки: класс настроек требует модуль **DeveloperSettings** в `Build.cs` (`PrivateDependencyModuleNames`), иначе — LNK2019 по всем символам базового класса.
 - **Локализация:** RU/EN с первого дня (`L10N` gather от текстов); никаких строк-конкатенаций для UI.
 
 ## 6. Структура каталогов
