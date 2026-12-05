@@ -171,10 +171,13 @@ void UHoeZoneSubsystem::LogLoadSnapshot()
 			}
 		}
 
-		if (BotCount > MaxWarn)
+		if (BotCount > MaxWarn && LastBudgetWarnCount.FindRef(Zone->GetZoneName()) != BotCount)
 		{
 			UE_LOG(LogHoeZones, Warning, TEXT("[HOE] Зона %s: ботов %d > бюджета %d (docs/06 §6)"), *Zone->GetZoneName().ToString(), BotCount, MaxWarn);
 		}
+		// Дедуп спама: предупреждение только при изменении счётчика (стресс: 1500 ботов
+		// забивали лог одинаковыми строками каждый снапшот).
+		LastBudgetWarnCount.Add(Zone->GetZoneName(), BotCount);
 		else
 		{
 			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Зона %s: ботов %d (бюджет %d)"), *Zone->GetZoneName().ToString(), BotCount, MaxWarn);
