@@ -173,15 +173,15 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_Sprint, EKeys::LeftShift);
 	ProtoIMC->MapKey(IA_Jump, EKeys::SpaceBar);
 	// NB: цифры, а не F1-F9 — F-клавиши перехватываются редактором (F1 справка, F8 консоль).
-	ProtoIMC->MapKey(IA_DebugSpawnDummy, EKeys::Digit1);
-	ProtoIMC->MapKey(IA_DebugSpawnWalker, EKeys::Digit2);
-	ProtoIMC->MapKey(IA_DebugSpawnPressurer, EKeys::Digit3);
-	ProtoIMC->MapKey(IA_DebugSpawnShieldbearer, EKeys::Digit4);
-	ProtoIMC->MapKey(IA_DebugSpawnCrowd, EKeys::Digit5);
-	ProtoIMC->MapKey(IA_DebugSpawnCliff, EKeys::Digit6);
-	ProtoIMC->MapKey(IA_DebugSpawnFire, EKeys::Digit7);
-	ProtoIMC->MapKey(IA_DebugSpawnBarrel, EKeys::Digit8);
-	ProtoIMC->MapKey(IA_DebugSpawnVent, EKeys::Digit9);
+	ProtoIMC->MapKey(IA_DebugSpawnDummy, EKeys::One);
+	ProtoIMC->MapKey(IA_DebugSpawnWalker, EKeys::Two);
+	ProtoIMC->MapKey(IA_DebugSpawnPressurer, EKeys::Three);
+	ProtoIMC->MapKey(IA_DebugSpawnShieldbearer, EKeys::Four);
+	ProtoIMC->MapKey(IA_DebugSpawnCrowd, EKeys::Five);
+	ProtoIMC->MapKey(IA_DebugSpawnCliff, EKeys::Six);
+	ProtoIMC->MapKey(IA_DebugSpawnFire, EKeys::Seven);
+	ProtoIMC->MapKey(IA_DebugSpawnBarrel, EKeys::Eight);
+	ProtoIMC->MapKey(IA_DebugSpawnVent, EKeys::Nine);
 
 	// Интерактивное кольцо (docs/04 §1) и толчок (docs/10 §5).
 	ProtoIMC->MapKey(IA_Interact, EKeys::E);
