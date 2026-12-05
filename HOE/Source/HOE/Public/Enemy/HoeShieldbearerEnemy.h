@@ -21,6 +21,8 @@ protected:
 private:
 	void AttackCycle() override;
 	void ExecuteStrike() override;
+	/** UFUNCTION обязателен: биндится через Combat->OnAttackPerformed.AddDynamic. */
+	UFUNCTION()
 	void OnPlayerLightAttack(bool bHeavy, int32 Hits);
 
 	bool bShieldUp = false;

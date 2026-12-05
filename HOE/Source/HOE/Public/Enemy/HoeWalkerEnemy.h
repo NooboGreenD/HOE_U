@@ -15,6 +15,10 @@ class HOE_API AHoeWalkerEnemy : public AHoeDummyEnemy
 public:
 	AHoeWalkerEnemy();
 
+public:
+	/** «Слепота» от пара (docs/10 §5): пауза цикла атак на N секунд. */
+	void SetAttacksPaused(float Seconds);
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void HandleDied() override;
@@ -28,4 +32,6 @@ private:
 
 	FTimerHandle LoopTimerHandle;
 	FTimerHandle StrikeTimerHandle;
+	FTimerHandle BlindTimerHandle;
+	bool bAttacksPaused = false;
 };

@@ -68,6 +68,31 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Crowd") int32 CrowdSize = 6;
 	UPROPERTY(EditAnywhere, Config, Category = "Crowd") int32 CrowdMaxAttackers = 3;
 
+	// --- Толчок (docs/10 §2, спринт 3): фатален у обрыва ---
+	UPROPERTY(EditAnywhere, Config, Category = "Shove") float CostShove = 18.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Shove") float ShoveStartOffsetCm = 50.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Shove") float ShoveRangeCm = 130.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Shove") float ShoveRadiusCm = 30.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Shove") float ShoveLaunchHorizontal = 600.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Shove") float ShoveLaunchVertical = 300.0f;
+
+	// --- Пар-шлюз (docs/10 §5) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Interaction") float VentDurationSeconds = 1.5f;
+	UPROPERTY(EditAnywhere, Config, Category = "Interaction") float VentDamagePerSecond = 15.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Interaction") float VentRadiusCm = 150.0f;
+
+	// --- Паровая бочка (docs/10 §5) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Interaction") float BarrelExplodeRadiusCm = 400.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Interaction") float BarrelDamage = 80.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Interaction") float BarrelChainDelaySeconds = 0.15f;
+
+	// --- Огонь (docs/10 §5) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Fire") float FireDamagePerSecond = 5.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Fire") float FireCellRadiusCm = 120.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Fire") float FireSpreadIntervalSeconds = 3.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Fire") int32 FireMaxCells = 8;
+	UPROPERTY(EditAnywhere, Config, Category = "Fire") float FireCellLifetimeSeconds = 15.0f;
+
 	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
 };
