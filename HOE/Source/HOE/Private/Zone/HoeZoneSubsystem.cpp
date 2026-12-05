@@ -12,6 +12,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GenericPlatform/GenericPlatformTime.h"
 #include "Math/NumericLimits.h"
+#include "Misc/CoreGlobals.h"
 #include "TimerManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeZones, Log, All);
@@ -120,19 +121,25 @@ void UHoeZoneSubsystem::PollPlayerZones()
 
 void UHoeZoneSubsystem::LogLoadSnapshot()
 {
-	// Спринт 9: оценка FPS сервера — реальная дельта между снапшотами (интервал 5 с игрового
-	// времени; при медленных кадрах таймер срабатывает с опозданием -> FPS ниже). Это оценка,
-	// точная цифра — stat fps в консоли отдельного сервера (QUICKSTART_IRIS).
+	// Спринт 9: оценка FPS сервера = кадров за реальную секунду между снапшотами.
+	// Игровой таймер течёт со скоростью реального времени, поэтому дельта секунд не
+	// информативна (первая версия всегда давала ~1 FPS) — считаем кадры (GFrameCounter).
+	// Граница: в PIE это FPS всего процесса (миры тикают в одном цикле); точный сервер —
+	// Run Under One Process OFF / отдельный -server процесс (QUICKSTART_IRIS).
 	const double NowReal = FPlatformTime::Seconds();
-	if (LastSnapshotRealTime > 0.0)
+	const uint64 NowFrame = GFrameCounter;
+	if (LastSnapshotRealTime > 0.0 && LastSnapshotFrame > 0)
 	{
 		const double SnapshotDelta = NowReal - LastSnapshotRealTime;
-		if (SnapshotDelta > KINDA_SMALL_NUMBER)
+		const uint64 FrameDelta = NowFrame - LastSnapshotFrame;
+		if (SnapshotDelta > KINDA_SMALL_NUMBER && FrameDelta > 0)
 		{
-			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Сервер: ~%.0f FPS (снапшоты отстают на %.2f с от 5.0 с)"), 5.0 / SnapshotDelta, SnapshotDelta - 5.0);
+			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Сервер: ~%.0f FPS (кадров %llu за %.1f с; в PIE это FPS процесса — точный сервер: Run Under One Process OFF)"),
+				static_cast<double>(FrameDelta) / SnapshotDelta, FrameDelta, SnapshotDelta);
 		}
 	}
 	LastSnapshotRealTime = NowReal;
+	LastSnapshotFrame = NowFrame;
 
 	UWorld* World = GetWorld();
 	if (!World)
