@@ -6,6 +6,7 @@
 class UEnhancedInputComponent;
 class USpringArmComponent;
 class UCameraComponent;
+class UStaticMeshComponent;
 class UHoeCombatComponent;
 class UHoeHealthComponent;
 class UHoeMetricsLogger;
@@ -33,6 +34,14 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Camera")
 	TObjectPtr<UCameraComponent> FollowCamera;
+
+	/** Грейбокс-корпус: у кодового персонажа нет меша — без него «себя не видно» (фидбек плейтеста). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
+	TObjectPtr<UStaticMeshComponent> BodyMesh;
+
+	/** «Нос» — индикатор направления (блок 120° и парирование решают ориентацией). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
+	TObjectPtr<UStaticMeshComponent> NoseMesh;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
 	TObjectPtr<UHoeStaminaComponent> Stamina;
