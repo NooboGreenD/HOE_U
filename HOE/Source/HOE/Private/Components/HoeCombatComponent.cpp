@@ -1,4 +1,5 @@
 #include "Components/HoeCombatComponent.h"
+#include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
@@ -200,6 +201,14 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 	{
 		ApplyHitStop(bHeavyAttack);
 		ScreenMsg(101, FColor::Orange, FString::Printf(TEXT("Хитов: %d — hit-stop %.0f мс"), HitCount, (bHeavyAttack ? S.HitStopSecondsHeavy : S.HitStopSeconds) * 1000.0f));
+
+		if (APawn* PawnPtr = OwnerPawn.Get())
+		{
+			if (UHoeMetricsLogger* Metrics = PawnPtr->FindComponentByClass<UHoeMetricsLogger>())
+			{
+				Metrics->LogAttackPerformed(bHeavyAttack, HitCount);
+			}
+		}
 	}
 
 	OnAttackPerformed.Broadcast(bHeavyAttack, HitCount);
@@ -286,6 +295,13 @@ void UHoeCombatComponent::EnterParry()
 void UHoeCombatComponent::EndParry()
 {
 	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Парирование не удалось"));
+	if (APawn* PawnPtr = OwnerPawn.Get())
+	{
+		if (UHoeMetricsLogger* Metrics = PawnPtr->FindComponentByClass<UHoeMetricsLogger>())
+		{
+			Metrics->LogParryAttempt(false);
+		}
+	}
 	OnParryResult.Broadcast(false);
 	FinishToIdle();
 }
@@ -371,6 +387,13 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	{
 		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] ПАРИРОВАНИЕ! Оглушение цели 1 с, доступен рипост"));
 		ScreenMsg(103, FColor::Yellow, TEXT("ПАРИРОВАНИЕ!"));
+		if (APawn* PawnPtr = OwnerPawn.Get())
+		{
+			if (UHoeMetricsLogger* Metrics = PawnPtr->FindComponentByClass<UHoeMetricsLogger>())
+			{
+				Metrics->LogParryAttempt(true);
+			}
+		}
 		OnParryResult.Broadcast(true);
 		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
 		FinishToIdle();

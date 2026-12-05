@@ -2,8 +2,12 @@
 
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Enemy/HoeCrowdManager.h"
 #include "Enemy/HoeDummyEnemy.h"
+#include "Enemy/HoePressurerEnemy.h"
+#include "Enemy/HoeShieldbearerEnemy.h"
 #include "Enemy/HoeWalkerEnemy.h"
 
 #include "Camera/CameraComponent.h"
@@ -57,6 +61,7 @@ AHoeCharacter::AHoeCharacter()
 	Stamina = CreateDefaultSubobject<UHoeStaminaComponent>(TEXT("Stamina"));
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
 	Health = CreateDefaultSubobject<UHoeHealthComponent>(TEXT("Health"));
+	Metrics = CreateDefaultSubobject<UHoeMetricsLogger>(TEXT("Metrics"));
 }
 
 void AHoeCharacter::BeginPlay()
@@ -120,6 +125,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_Jump = MakeAxis1D(TEXT("IA_Jump"));
 	IA_DebugSpawnDummy = MakeAxis1D(TEXT("IA_DebugSpawnDummy"));
 	IA_DebugSpawnWalker = MakeAxis1D(TEXT("IA_DebugSpawnWalker"));
+	IA_DebugSpawnPressurer = MakeAxis1D(TEXT("IA_DebugSpawnPressurer"));
+	IA_DebugSpawnShieldbearer = MakeAxis1D(TEXT("IA_DebugSpawnShieldbearer"));
+	IA_DebugSpawnCrowd = MakeAxis1D(TEXT("IA_DebugSpawnCrowd"));
 
 	ProtoIMC = NewObject<UInputMappingContext>(this, TEXT("IMC_Proto"));
 
@@ -154,6 +162,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_Jump, EKeys::SpaceBar);
 	ProtoIMC->MapKey(IA_DebugSpawnDummy, EKeys::F1);
 	ProtoIMC->MapKey(IA_DebugSpawnWalker, EKeys::F2);
+	ProtoIMC->MapKey(IA_DebugSpawnPressurer, EKeys::F3);
+	ProtoIMC->MapKey(IA_DebugSpawnShieldbearer, EKeys::F4);
+	ProtoIMC->MapKey(IA_DebugSpawnCrowd, EKeys::F5);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -176,6 +187,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 
 	Input->BindAction(IA_DebugSpawnDummy, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnDummy);
 	Input->BindAction(IA_DebugSpawnWalker, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnWalker);
+	Input->BindAction(IA_DebugSpawnPressurer, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnPressurer);
+	Input->BindAction(IA_DebugSpawnShieldbearer, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnShieldbearer);
+	Input->BindAction(IA_DebugSpawnCrowd, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCrowd);
 
 	Input->BindAction(IA_Jump, ETriggerEvent::Started, this, &ACharacter::Jump);
 	Input->BindAction(IA_Jump, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
@@ -267,9 +281,61 @@ void AHoeCharacter::OnDebugSpawnWalker(const FInputActionValue& Value)
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Walker: %s"), *GetNameSafe(Enemy));
 }
 
+void AHoeCharacter::OnDebugSpawnPressurer(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
+	AHoePressurerEnemy* Enemy = World->SpawnActor<AHoePressurerEnemy>(Location, (-GetActorForwardVector()).Rotation(), Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Pressurer: %s"), *GetNameSafe(Enemy));
+}
+
+void AHoeCharacter::OnDebugSpawnShieldbearer(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
+	AHoeShieldbearerEnemy* Enemy = World->SpawnActor<AHoeShieldbearerEnemy>(Location, (-GetActorForwardVector()).Rotation(), Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Shieldbearer: %s"), *GetNameSafe(Enemy));
+}
+
+void AHoeCharacter::OnDebugSpawnCrowd(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 300.0f;
+	AHoeCrowdManager* Crowd = World->SpawnActor<AHoeCrowdManager>(Location, FRotator::ZeroRotator, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Crowd x%d: %s"), UHoeCombatSettings::Get().CrowdSize, *GetNameSafe(Crowd));
+}
+
 void AHoeCharacter::HandleDied()
 {
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор погиб — респавн через 3 с"));
+	Metrics->LogDeath(Stamina->GetCurrent());
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(105, 3.0f, FColor::Red, TEXT("Погиб — респавн через 3 с"));

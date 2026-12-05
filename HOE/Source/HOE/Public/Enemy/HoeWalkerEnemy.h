@@ -18,11 +18,13 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void HandleDied() override;
+	/** Переопределяется наследниками (Pressurer: финты; Shieldbearer: двойной износ блока). */
+	virtual void AttackCycle();
+	virtual void ExecuteStrike();
 
 private:
 	void StartLoop();
-	void AttackCycle();
-	void ExecuteStrike();
+	friend class AHoeCrowdManager;
 
 	FTimerHandle LoopTimerHandle;
 	FTimerHandle StrikeTimerHandle;
