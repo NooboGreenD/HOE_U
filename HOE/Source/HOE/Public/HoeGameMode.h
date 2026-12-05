@@ -14,4 +14,6 @@ class HOE_API AHoeGameMode : public AGameModeBase
 
 public:
 	AHoeGameMode();
+
+	virtual void StartPlay() override;
 };

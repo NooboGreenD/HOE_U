@@ -15,6 +15,7 @@
 #include "Interaction/HoeSteamBarrel.h"
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Weather/HoeWeatherDirector.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -24,6 +25,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 #include "InputAction.h"
 #include "InputModifiers.h"
@@ -160,6 +162,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnCrowd = MakeAxis1D(TEXT("IA_DebugSpawnCrowd"));
 	IA_Interact = MakeAxis1D(TEXT("IA_Interact"));
 	IA_Shove = MakeAxis1D(TEXT("IA_Shove"));
+	IA_DebugCycleState = MakeAxis1D(TEXT("IA_DebugCycleState"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -207,9 +210,10 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnBarrel, EKeys::Eight);
 	ProtoIMC->MapKey(IA_DebugSpawnVent, EKeys::Nine);
 
-	// Интерактивное кольцо (docs/04 §1) и толчок (docs/10 §5).
+	// Интерактивное кольцо (docs/04 §1), толчок (docs/10 §5) и цикл погоды (спринт 6).
 	ProtoIMC->MapKey(IA_Interact, EKeys::E);
 	ProtoIMC->MapKey(IA_Shove, EKeys::G);
+	ProtoIMC->MapKey(IA_DebugCycleState, EKeys::Zero);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -237,6 +241,7 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnCrowd, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCrowd);
 	Input->BindAction(IA_Interact, ETriggerEvent::Started, this, &AHoeCharacter::OnInteract);
 	Input->BindAction(IA_Shove, ETriggerEvent::Started, this, &AHoeCharacter::OnShove);
+	Input->BindAction(IA_DebugCycleState, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugCycleState);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -404,6 +409,32 @@ void AHoeCharacter::ServerDebugSpawn_Implementation(TSubclassOf<AActor> ActorCla
 void AHoeCharacter::OnShove(const FInputActionValue& Value)
 {
 	Combat->TryShove(GetActorForwardVector());
+}
+
+void AHoeCharacter::OnDebugCycleState(const FInputActionValue& Value)
+{
+	// Сеть: переключение состояния погоды — сервер (эффекты живут там).
+	if (HasAuthority())
+	{
+		AHoeWeatherDirector* Director = UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(GetWorld());
+		if (Director)
+		{
+			Director->AdvanceState();
+		}
+	}
+	else
+	{
+		ServerCycleWeatherState();
+	}
+}
+
+void AHoeCharacter::ServerCycleWeatherState_Implementation()
+{
+	AHoeWeatherDirector* Director = UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(GetWorld());
+	if (Director)
+	{
+		Director->AdvanceState();
+	}
 }
 
 void AHoeCharacter::OnDebugSpawnCliff(const FInputActionValue& Value)

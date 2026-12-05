@@ -119,6 +119,22 @@ AHoeInteractable* UHoeInteractableRegistry::FindNearest(const FVector& From, flo
 	return Best;
 }
 
+TArray<AHoeInteractable*> UHoeInteractableRegistry::GetAllActive() const
+{
+	TArray<AHoeInteractable*> Result;
+	for (const TWeakObjectPtr<AHoeInteractable>& Entry : Entries)
+	{
+		if (AHoeInteractable* Interactable = Entry.Get())
+		{
+			if (Interactable->IsActive())
+			{
+				Result.Add(Interactable);
+			}
+		}
+	}
+	return Result;
+}
+
 int32 UHoeInteractableRegistry::GetActiveCount() const
 {
 	int32 Count = 0;
