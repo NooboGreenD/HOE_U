@@ -59,11 +59,6 @@ void AHoeCharacter::BeginPlay()
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax());
 }
 
-void AHoeCharacter::Tick(float DeltaSeconds)
-{
-	Super::Tick(DeltaSeconds);
-}
-
 void AHoeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);

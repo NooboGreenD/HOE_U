@@ -3,6 +3,8 @@
 #include "GameFramework/Character.h"
 #include "HoeCharacter.generated.h"
 
+class UEnhancedInputComponent;
+class USpringArmComponent;
 class UCameraComponent;
 class UHoeCombatComponent;
 class UHoeStaminaComponent;
@@ -39,25 +41,24 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
-	virtual void Tick(float DeltaSeconds) override;
 
 protected:
 	virtual void BeginPlay() override;
 
 private:
-	// --- ввод (прототип: программные IA_/IMC_) ---
-	TObjectPtr<UInputMappingContext> ProtoIMC;
-	TObjectPtr<UInputAction> IA_MoveForward;
-	TObjectPtr<UInputAction> IA_MoveRight;
-	TObjectPtr<UInputAction> IA_LookYaw;
-	TObjectPtr<UInputAction> IA_LookPitch;
-	TObjectPtr<UInputAction> IA_AttackLight;
-	TObjectPtr<UInputAction> IA_AttackHeavy;
-	TObjectPtr<UInputAction> IA_Block;
-	TObjectPtr<UInputAction> IA_Parry;
-	TObjectPtr<UInputAction> IA_Dodge;
-	TObjectPtr<UInputAction> IA_Sprint;
-	TObjectPtr<UInputAction> IA_Jump;
+	// --- ввод (прототип: программные IA_/IMC_; UPROPERTY = видимы GC) ---
+	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> ProtoIMC;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveForward;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveRight;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_LookYaw;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_LookPitch;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_AttackLight;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_AttackHeavy;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Block;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Parry;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Dodge;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Sprint;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Jump;
 
 	void EnsureProtoInputAssets();
 	void SetupProtoBindings(UEnhancedInputComponent* EnhancedInputComponent);
