@@ -1,4 +1,5 @@
 #include "Train/HoeTavernCounter.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeStaminaComponent.h"
 
@@ -136,8 +137,5 @@ void AHoeTavernCounter::Interact(APawn* Interactor)
 		Hops, *Rumor.SourceName, *Rumor.RumorText, *Suffix);
 
 	UE_LOG(LogHoeTavern, Log, TEXT("[HOE] %s"), *Line);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(162, 5.0f, bAddedNewContract ? FColor::Yellow : FColor::Silver, Line);
-	}
+	AHoeCharacter::NotifyActorToast(Interactor, 162, 5.0f, bAddedNewContract ? FColor::Yellow : FColor::Silver, Line);
 }

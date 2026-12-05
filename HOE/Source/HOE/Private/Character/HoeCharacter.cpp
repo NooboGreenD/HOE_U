@@ -639,11 +639,7 @@ void AHoeCharacter::ServerDebugSpawnStation_Implementation()
 
 	if (UGameplayStatics::GetActorOfClass(World, AHoeStationHub::StaticClass()) != nullptr)
 	{
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(161, 3.0f, FColor::Silver,
-				TEXT("Станция «Бор-Пассаж» уже развёрнута в мире"));
-		}
+		NotifyActorToast(this, 161, 3.0f, FColor::Silver, TEXT("Станция «Бор-Пассаж» уже развёрнута в мире"));
 		return;
 	}
 
@@ -754,7 +750,7 @@ void AHoeCharacter::ApplySelectedCraftRecipe()
 			*BonusInfo,
 			*Chosen->MasterNote);
 
-		GEngine->AddOnScreenDebugMessage(166, 6.0f, Chosen->bImplant ? FColor::Cyan : FColor::Yellow, Card);
+		PushLocalHudToast(166, 6.0f, Chosen->bImplant ? FColor::Cyan : FColor::Yellow, Card);
 	}
 }
 
@@ -774,18 +770,82 @@ void AHoeCharacter::OnDebugSpawnBench(const FInputActionValue& Value)
 
 void AHoeCharacter::ClientNotifyCraftMessage_Implementation(const FString& Message, FColor Color)
 {
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(155, 3.5f, Color, Message);
-	}
+	PushLocalHudToast(155, 3.5f, Color, Message);
 }
 
 void AHoeCharacter::ClientNotifyEconomyMessage_Implementation(const FString& Message, FColor Color)
 {
-	if (GEngine)
+	PushLocalHudToast(170, 5.0f, Color, Message);
+}
+
+void AHoeCharacter::ClientPushHudToast_Implementation(int32 Key, float DurationSeconds, FColor Color, const FString& Message)
+{
+	PushLocalHudToast(Key, DurationSeconds, Color, Message);
+}
+
+void AHoeCharacter::NotifyActorToast(AActor* TargetActor, int32 Key, float DurationSeconds, FColor Color, const FString& Message)
+{
+	AHoeCharacter* HoeChar = Cast<AHoeCharacter>(TargetActor);
+	if (!HoeChar || Message.IsEmpty())
 	{
-		GEngine->AddOnScreenDebugMessage(170, 5.0f, Color, Message);
+		return;
 	}
+
+	if (HoeChar->IsLocallyControlled())
+	{
+		HoeChar->PushLocalHudToast(Key, DurationSeconds, Color, Message);
+	}
+	else if (HoeChar->HasAuthority())
+	{
+		HoeChar->ClientPushHudToast(Key, DurationSeconds, Color, Message);
+	}
+}
+
+void AHoeCharacter::PushLocalHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message)
+{
+	if (!IsLocallyControlled() || Message.IsEmpty())
+	{
+		return;
+	}
+
+	const double ExpireAt = FPlatformTime::Seconds() + FMath::Max(0.5f, DurationSeconds);
+	const FLinearColor LinearCol(Color);
+
+	for (FHoeHudToast& Existing : LocalHudToasts)
+	{
+		if (Existing.Key == Key)
+		{
+			Existing.Text = Message;
+			Existing.Color = LinearCol;
+			Existing.ExpireRealTime = ExpireAt;
+			return;
+		}
+	}
+
+	FHoeHudToast NewToast;
+	NewToast.Key = Key;
+	NewToast.Text = Message;
+	NewToast.Color = LinearCol;
+	NewToast.ExpireRealTime = ExpireAt;
+	LocalHudToasts.Insert(NewToast, 0);
+
+	if (LocalHudToasts.Num() > 6)
+	{
+		LocalHudToasts.SetNum(6);
+	}
+}
+
+void AHoeCharacter::GatherActiveHudToasts(TArray<FHoeHudToast>& OutToasts)
+{
+	const double Now = FPlatformTime::Seconds();
+	for (int32 i = LocalHudToasts.Num() - 1; i >= 0; --i)
+	{
+		if (Now >= LocalHudToasts[i].ExpireRealTime)
+		{
+			LocalHudToasts.RemoveAt(i);
+		}
+	}
+	OutToasts = LocalHudToasts;
 }
 
 void AHoeCharacter::OnDebugSpawnEconomyHub(const FInputActionValue& Value)
@@ -994,10 +1054,7 @@ void AHoeCharacter::HandleDied()
 
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор погиб — респавн через 3 с"));
 	Metrics->LogDeath(Stamina->GetCurrent());
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(105, 3.0f, FColor::Red, TEXT("Погиб — респавн через 3 с"));
-	}
+	NotifyActorToast(this, 105, 3.0f, FColor::Red, TEXT("Погиб — респавн через 3 с"));
 
 	GetWorldTimerManager().SetTimer(RespawnTimerHandle, this, &AHoeCharacter::Respawn, 3.0f, false);
 }
@@ -1013,10 +1070,7 @@ void AHoeCharacter::Respawn()
 		EnableInput(PC);
 	}
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Респавн: HP %.0f/%.0f"), Health->GetCurrent(), Health->GetMax());
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(105, 2.0f, FColor::Green, TEXT("Респавн"));
-	}
+	NotifyActorToast(this, 105, 2.0f, FColor::Green, TEXT("Респавн"));
 }
 
 void AHoeCharacter::OnSprintStart(const FInputActionValue& Value)

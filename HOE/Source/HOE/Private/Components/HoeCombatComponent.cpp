@@ -1,4 +1,5 @@
 #include "Components/HoeCombatComponent.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
@@ -103,10 +104,7 @@ void UHoeCombatComponent::ApplyHitStop(bool bHeavy)
 
 void UHoeCombatComponent::ScreenMsg(int32 Key, const FColor& Color, const FString& Text)
 {
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(Key, 2.0f, Color, Text);
-	}
+	AHoeCharacter::NotifyActorToast(GetOwner(), Key, 2.0f, Color, Text);
 }
 
 void UHoeCombatComponent::TryLightAttack()

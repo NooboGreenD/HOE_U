@@ -1,5 +1,7 @@
 #include "HoeHUD.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
+#include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeStaminaComponent.h"
@@ -36,7 +38,7 @@ void AHoeHUD::DrawHUD()
 	Super::DrawHUD();
 
 	// NB: GetOwningPlayerPawn не существует — канонический путь у AHUD это GetOwningPawn() (docs UE 5.8 AHUD).
-	const APawn* Pawn = GetOwningPawn();
+	APawn* Pawn = GetOwningPawn();
 	if (!Pawn || !Canvas)
 	{
 		return;
@@ -152,6 +154,33 @@ void AHoeHUD::DrawHUD()
 				UHoeSocialEconomyComponent::GetOpModeLabel(Econ->GetOpMode())),
 			ReadyMail > 0 ? FLinearColor(0.35f, 1.0f, 0.55f) : FLinearColor(0.95f, 0.82f, 0.40f),
 			Margin, Y + 116.0f);
+	}
+
+	// Репутация фракций (спринт 10): рисуется строго на Canvas локального игрока (без общего GEngine в PIE).
+	if (const UHoeFactionComponent* Factions = Pawn->FindComponentByClass<UHoeFactionComponent>())
+	{
+		DrawText(Factions->BuildHudSummaryLine(), FLinearColor(0.78f, 0.82f, 0.90f), Margin, Y + 138.0f);
+	}
+
+	// Персональная лента уведомлений игрока (крафт, Z/R чертёж, аукцион, цех, почта, контракты, бой):
+	// изолирована внутри конкретного вьюпорта клиента — действия Игрока 1 не дублируются на экране Игрока 2.
+	if (AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Pawn))
+	{
+		TArray<FHoeHudToast> ActiveToasts;
+		HoeChar->GatherActiveHudToasts(ActiveToasts);
+
+		float ToastY = Y + 168.0f;
+		constexpr float ToastHeight = 20.0f;
+		constexpr float ToastGap = 4.0f;
+		const float MaxToastWidth = FMath::Max(260.0f, Canvas->SizeX - Margin * 2.0f);
+
+		for (const FHoeHudToast& Toast : ActiveToasts)
+		{
+			const float EstWidth = FMath::Clamp(static_cast<float>(Toast.Text.Len()) * 8.2f + 20.0f, 240.0f, MaxToastWidth);
+			DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.62f), Margin - 4.0f, ToastY - 2.0f, EstWidth, ToastHeight);
+			DrawText(Toast.Text, Toast.Color, Margin + 4.0f, ToastY);
+			ToastY += ToastHeight + ToastGap;
+		}
 	}
 
 	// Прицел-точка в центре экрана.

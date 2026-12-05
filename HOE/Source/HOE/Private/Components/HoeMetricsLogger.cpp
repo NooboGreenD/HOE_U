@@ -1,4 +1,5 @@
 #include "Components/HoeMetricsLogger.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
@@ -73,13 +74,14 @@ void UHoeMetricsLogger::LogDeath(float StaminaAtDeath)
 	UE_LOG(LogHoeMetrics, Log, TEXT("[METRIC] Смерть #%d (стамина %.0f); всего смертей на нулевой стамине: %d/%d | скрафчено %d (имплантов %d)"),
 		DeathsCount, StaminaAtDeath, DeathsAtZeroStamina, DeathsCount, CraftedItemsCount, CraftedImplantsCount);
 
-	if (GEngine)
-	{
-		const float ParryRate = ParryAttempts > 0 ? 100.0f * ParrySuccesses / ParryAttempts : 0.0f;
-		GEngine->AddOnScreenDebugMessage(120, 10.0f, FColor::White,
-			FString::Printf(TEXT("Сессия: киллов %d | парирования %.0f%% (%d/%d) | смертей %d (нулевая стамина %d) | крафт %d (имплантов %d)"),
-				KillCount, ParryRate, ParrySuccesses, ParryAttempts, DeathsCount, DeathsAtZeroStamina, CraftedItemsCount, CraftedImplantsCount));
-	}
+	const float ParryRate = ParryAttempts > 0 ? 100.0f * ParrySuccesses / ParryAttempts : 0.0f;
+	AHoeCharacter::NotifyActorToast(
+		GetOwner(),
+		120,
+		8.0f,
+		FColor::White,
+		FString::Printf(TEXT("Сессия: киллов %d | парирования %.0f%% (%d/%d) | смертей %d (нулевая стамина %d) | крафт %d (имплантов %d)"),
+			KillCount, ParryRate, ParrySuccesses, ParryAttempts, DeathsCount, DeathsAtZeroStamina, CraftedItemsCount, CraftedImplantsCount));
 }
 
 void UHoeMetricsLogger::LogItemCrafted(FName ItemId, const FString& DisplayName, bool bImplant, int32 EquippedImplants, int32 TotalVeinWeight)
@@ -116,12 +118,13 @@ void UHoeMetricsLogger::LogItemCrafted(FName ItemId, const FString& DisplayName,
 			TEXT("[METRIC] KPI СЛАЙСА ВЫПОЛНЕН (docs/07 §3): установлено %d импланта за %.1f мин сессии (вес жилы %d/%d)!"),
 			EquippedImplants, ElapsedMin, TotalVeinWeight, MaxWeight);
 
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(168, 6.0f, FColor::Yellow,
-				FString::Printf(TEXT("[KPI СЛАЙСА] Вживлено %d импланта за %.1f мин (вес жилы %d/%d)!"),
-					EquippedImplants, ElapsedMin, TotalVeinWeight, MaxWeight));
-		}
+		AHoeCharacter::NotifyActorToast(
+			GetOwner(),
+			168,
+			6.0f,
+			FColor::Yellow,
+			FString::Printf(TEXT("[KPI СЛАЙСА] Вживлено %d импланта за %.1f мин (вес жилы %d/%d)!"),
+				EquippedImplants, ElapsedMin, TotalVeinWeight, MaxWeight));
 	}
 }
 

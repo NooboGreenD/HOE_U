@@ -20,6 +20,15 @@ class UInputAction;
 class UInputMappingContext;
 struct FInputActionValue;
 
+/** Локальное уведомление HUD конкретного игрока (рисуется на его Canvas, не дублируется в других окнах PIE). */
+struct FHoeHudToast
+{
+	int32 Key = 0;
+	FString Text;
+	FLinearColor Color = FLinearColor::White;
+	double ExpireRealTime = 0.0;
+};
+
 /**
  * Игрок-резонатор (прототип, спринты 0-2).
  * Камера: 3PP овер-плечо 2.2 м, смещение 0.4 м, FOV 70 (docs/04 §1, решение D2).
@@ -85,6 +94,14 @@ public:
 	/** Фидбек киосков MMO-экономики (аукцион, цех, почта-телеграф). */
 	UFUNCTION(Client, Reliable)
 	void ClientNotifyEconomyMessage(const FString& Message, FColor Color);
+
+	/** Универсальная отправка персонального тоста в Canvas-HUD конкретного игрока (изолировано между окнами PIE). */
+	UFUNCTION(Client, Reliable)
+	void ClientPushHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message);
+
+	static void NotifyActorToast(AActor* TargetActor, int32 Key, float DurationSeconds, FColor Color, const FString& Message);
+	void PushLocalHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message);
+	void GatherActiveHudToasts(TArray<FHoeHudToast>& OutToasts);
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
@@ -233,4 +250,5 @@ private:
 	bool bSprinting = false;
 	int32 CurrentCraftCategoryIndex = 0;
 	int32 CurrentCraftRecipeIndex = 0;
+	TArray<FHoeHudToast> LocalHudToasts;
 };

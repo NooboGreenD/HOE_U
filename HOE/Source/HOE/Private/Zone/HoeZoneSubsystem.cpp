@@ -1,4 +1,5 @@
 #include "Zone/HoeZoneSubsystem.h"
+#include "Character/HoeCharacter.h"
 #include "Zone/HoeZoneBot.h"
 #include "Zone/HoeZoneVolume.h"
 #include "Settings/HoeCombatSettings.h"
@@ -108,10 +109,7 @@ void UHoeZoneSubsystem::PollPlayerZones()
 			const FString To = Found == NAME_None ? TEXT("вне зон") : Found.ToString();
 
 			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Handoff: игрок %d: %s -> %s (t=%.1f с)"), i, *From, *To, World->GetTimeSeconds());
-			if (GEngine)
-			{
-				GEngine->AddOnScreenDebugMessage(152, 2.0f, FColor::Turquoise, FString::Printf(TEXT("Зона: %s"), *To));
-			}
+			AHoeCharacter::NotifyActorToast(Pawn, 152, 2.0f, FColor::Turquoise, FString::Printf(TEXT("Зона: %s"), *To));
 
 			Current = Found;
 		}

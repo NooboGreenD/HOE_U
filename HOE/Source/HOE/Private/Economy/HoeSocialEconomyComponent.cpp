@@ -1,4 +1,5 @@
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Craft/HoeCraftLibrary.h"
@@ -425,12 +426,12 @@ void UHoeSocialEconomyComponent::OnRep_Inbox()
 	const int32 ReadyNow = GetReadyMailCount();
 	if (ReadyNow > LastNotifiedDeliveredCount)
 	{
-		const APawn* Pawn = Cast<APawn>(GetOwner());
-		if (Pawn && Pawn->IsLocallyControlled() && GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(172, 5.0f, FColor::Cyan,
-				FString::Printf(TEXT("[ПОЧТА-ТЕЛЕГРАФ] Доставлено отправлений: %d — забери на телеграфе (E)!"), ReadyNow));
-		}
+		AHoeCharacter::NotifyActorToast(
+			GetOwner(),
+			172,
+			5.0f,
+			FColor::Cyan,
+			FString::Printf(TEXT("[ПОЧТА-ТЕЛЕГРАФ] Доставлено отправлений: %d — забери на телеграфе (E)!"), ReadyNow));
 	}
 	LastNotifiedDeliveredCount = ReadyNow;
 }

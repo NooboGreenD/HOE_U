@@ -1,4 +1,5 @@
 #include "Train/HoeTrainControlLever.h"
+#include "Character/HoeCharacter.h"
 #include "Train/HoeTrainSegment.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -80,10 +81,7 @@ void AHoeTrainControlLever::Interact(APawn* Interactor)
 	}
 
 	UE_LOG(LogHoeBarometer, Log, TEXT("[HOE] %s"), *Forecast);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(164, 4.5f, FColor::Orange, Forecast);
-	}
+	AHoeCharacter::NotifyActorToast(Interactor, 164, 4.5f, FColor::Orange, Forecast);
 
 	// 2) Переключение хода состава (отправление с игроком на борту / стоп-кран / возврат к станции).
 	if (AHoeTrainSegment* Train = TrainSegment.Get())
