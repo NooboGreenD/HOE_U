@@ -77,6 +77,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void BaseChange() override;
 
 private:
 	// --- ввод (прототип: программные IA_/IMC_; UPROPERTY = видимы GC) ---

@@ -19,7 +19,7 @@ enum class EHoeTrainState : uint8
 
 /**
  * Поезд-сегмент «Вечного Состава» из 3 вагонов (docs/07 §3, docs/02 §6.7, docs/04 §12).
- * Вагон 0: касса контрактов + барометр Резонанса / рычаг хода.
+ * Вагон 0: касса контрактов + барометр Резонанса / рычаг хода + скотосбрасыватель.
  * Вагон 1: вагон-таверна (rumor-движок -> процедурные контракты в кассу + сбитень).
  * Вагон 2: вагон-лазарет (Агра и Отец Медь: HP + очистка Тлена) + верстак цеха.
  */
@@ -53,19 +53,23 @@ private:
 	void OnRep_StationHub();
 
 	UFUNCTION()
+	void OnRep_Cars();
+
+	UFUNCTION()
 	void OnRep_TrainState();
 
 	UFUNCTION()
 	void OnRep_SubzoneIndex();
 
-	void UpdateCarsAlongSpline(float HeadSplineDistanceCm);
+	void UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec);
+	void SweepAndClearTrackObstacles();
 	static float WrapSplineDistance(float DistanceCm, float LoopLengthCm);
 	static float ShortestLoopDelta(float FromCm, float ToCm, float LoopLengthCm);
 
 	UPROPERTY(ReplicatedUsing = OnRep_StationHub)
 	TObjectPtr<AHoeStationHub> StationHub;
 
-	UPROPERTY(Replicated)
+	UPROPERTY(ReplicatedUsing = OnRep_Cars)
 	TArray<TObjectPtr<AHoeTrainCar>> Cars;
 
 	UPROPERTY(ReplicatedUsing = OnRep_TrainState)
@@ -79,6 +83,9 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_SubzoneIndex)
 	int32 CurrentSubzoneIndex = 0;
+
+	/** Защита от повторного удара скотосбрасывателя в соседнем кадре (сервер). */
+	TMap<TWeakObjectPtr<AActor>, double> LastCowcatcherHitTime;
 
 	float LocalDistanceCm = 0.0f;
 	float ServerLapTravelledCm = 0.0f;

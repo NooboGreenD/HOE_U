@@ -3,6 +3,7 @@
 #include "Interaction/HoeInteractableRegistry.h"
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeTrainCar.h"
 
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -158,12 +159,17 @@ void AHoeWeatherDirector::ApplyServerEffects()
 				continue;
 			}
 
-			const FVector Location = Player->GetActorLocation() + Player->GetActorForwardVector() * 600.0f;
+			// Если игрок едет на борту «Вечного Состава», спавним гончую сбоку от насыпи, а не в коридоре вагона.
+			const bool bOnTrain = (Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(Player)) != nullptr);
+			const FVector Offset = bOnTrain
+				? (Player->GetActorRightVector() * 520.0f)
+				: (Player->GetActorForwardVector() * 600.0f);
+			const FVector Location = Player->GetActorLocation() + Offset;
 			FActorSpawnParameters Params;
 			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
 			Params.ObjectFlags |= RF_Transient;
 
-			if (World->SpawnActor<AHoeWalkerEnemy>(Location, (-Player->GetActorForwardVector()).Rotation(), Params))
+			if (World->SpawnActor<AHoeWalkerEnemy>(Location, (Player->GetActorLocation() - Location).GetSafeNormal2D().Rotation(), Params))
 			{
 				++Spawned;
 			}
