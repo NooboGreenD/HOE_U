@@ -31,8 +31,8 @@ public:
 	UHoeFactionComponent();
 
 	/** Канон docs/02 §6/§6.2: идентификаторы фракций слайса. */
-	static FName TinkersFactionId; // «Жестянщики»
-	static FName SynodFactionId;   // «Латунный Синод»
+	static const FName TinkersFactionId; // «Жестянщики»
+	static const FName SynodFactionId;   // «Латунный Синод»
 
 	/** Сервер: изменить репутацию фракции (кламп −100..+100). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Factions")
