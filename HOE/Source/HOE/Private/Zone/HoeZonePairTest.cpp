@@ -3,6 +3,7 @@
 #include "Zone/HoeZoneVolumeBeta.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Components/SceneComponent.h"
 #include "Engine/World.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeZonePair, Log, All);
@@ -10,6 +11,9 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeZonePair, Log, All);
 AHoeZonePairTest::AHoeZonePairTest()
 {
 	PrimaryActorTick.bCanEverTick = false;
+
+	// Root обязателен для реплицируемого актора (IsNetRelevantFor).
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
 void AHoeZonePairTest::BeginPlay()

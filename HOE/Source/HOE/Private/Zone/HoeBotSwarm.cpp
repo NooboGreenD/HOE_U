@@ -2,6 +2,7 @@
 #include "Zone/HoeZoneBot.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Components/SceneComponent.h"
 #include "Engine/World.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeSwarm, Log, All);
@@ -9,6 +10,9 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeSwarm, Log, All);
 AHoeBotSwarm::AHoeBotSwarm()
 {
 	PrimaryActorTick.bCanEverTick = false;
+
+	// Root обязателен для реплицируемого актора (IsNetRelevantFor).
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
 void AHoeBotSwarm::BeginPlay()

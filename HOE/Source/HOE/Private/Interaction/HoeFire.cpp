@@ -3,6 +3,7 @@
 #include "Settings/HoeCombatSettings.h"
 
 #include "Components/SphereComponent.h"
+#include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/World.h"
@@ -87,6 +88,9 @@ void AHoeFireCell::BurnTick()
 AHoeFireGrid::AHoeFireGrid()
 {
 	PrimaryActorTick.bCanEverTick = false;
+
+	// Root обязателен для реплицируемого актора (IsNetRelevantFor).
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 
 	bReplicates = true;
 }
