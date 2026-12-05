@@ -57,6 +57,11 @@ public:
 
 	virtual void Interact(APawn* Interactor) override;
 
+	/** Rumor-движок вагона-таверны (спринт 11, docs/11 §4.5): добавить контракт по слуху, если его ещё нет. */
+	bool AddContractIfNew(const FHoeContractDef& NewContract);
+
+	int32 GetContractCount() const { return Contracts.Num(); }
+
 private:
 	/** Рут — паттерн верстака: CreateDefaultSubobject прямо в RootComponent (у базы члена Root нет). */
 	UPROPERTY(VisibleAnywhere, Category = "HOE")

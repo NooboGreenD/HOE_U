@@ -113,6 +113,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnZones;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnStress;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnContractBoard;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnStation;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -149,6 +150,7 @@ private:
 	void OnDebugSpawnZones(const FInputActionValue& Value);
 	void OnDebugSpawnStress(const FInputActionValue& Value);
 	void OnDebugSpawnContractBoard(const FInputActionValue& Value);
+	void OnDebugSpawnStation(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -170,6 +172,9 @@ private:
 	/** Спавны 1-9: класс уходит серверу, реплицируется всем клиентам. */
 	UFUNCTION(Server, Reliable)
 	void ServerDebugSpawn(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
+	/** Спринт 11: серверный спавн станции «Бор-Пассаж» и 3-вагонного поезда с привязкой к земле (U). */
+	UFUNCTION(Server, Reliable)
+	void ServerDebugSpawnStation();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 

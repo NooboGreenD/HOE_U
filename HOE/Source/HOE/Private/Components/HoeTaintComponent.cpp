@@ -29,6 +29,18 @@ void UHoeTaintComponent::AddTaint(int32 Amount)
 	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен: %d/100"), Taint);
 }
 
+void UHoeTaintComponent::ReduceTaint(int32 Amount)
+{
+	const AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority() || Amount <= 0)
+	{
+		return;
+	}
+
+	Taint = FMath::Clamp(Taint - Amount, 0, 100);
+	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен очищен (-%d): %d/100"), Amount, Taint);
+}
+
 float UHoeTaintComponent::GetDamageMultiplier() const
 {
 	if (Taint >= 75)

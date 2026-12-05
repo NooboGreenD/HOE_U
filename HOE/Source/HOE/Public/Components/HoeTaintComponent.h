@@ -24,6 +24,9 @@ public:
 	/** Прирост Тлена (сервер; кап 100). */
 	void AddTaint(int32 Amount);
 
+	/** Снятие Тлена (лазарет поезда: обряд Отца Меди / Жестянщицы Агры; только сервер). */
+	void ReduceTaint(int32 Amount);
+
 	float GetDamageMultiplier() const;
 	float GetRegenMultiplier() const;
 

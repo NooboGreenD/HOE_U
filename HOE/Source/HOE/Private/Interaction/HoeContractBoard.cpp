@@ -56,6 +56,26 @@ AHoeContractBoard::AHoeContractBoard()
 	Contracts.Add(Ledger);
 }
 
+bool AHoeContractBoard::AddContractIfNew(const FHoeContractDef& NewContract)
+{
+	if (!HasAuthority() || NewContract.Id.IsEmpty())
+	{
+		return false;
+	}
+
+	for (const FHoeContractDef& Existing : Contracts)
+	{
+		if (Existing.Id == NewContract.Id)
+		{
+			return false;
+		}
+	}
+
+	Contracts.Add(NewContract);
+	UE_LOG(LogHoeContracts, Log, TEXT("[HOE] Касса пополнилась слуховым контрактом %s (всего %d)"), *NewContract.Id, Contracts.Num());
+	return true;
+}
+
 void AHoeContractBoard::Interact(APawn* Interactor)
 {
 	Super::Interact(Interactor);

@@ -21,6 +21,7 @@
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
 #include "Interaction/HoeContractBoard.h"
+#include "Train/HoeStationHub.h"
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeStressTest.h"
 #include "Zone/HoeZonePairTest.h"
@@ -31,6 +32,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
+#include "Engine/World.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -184,6 +186,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnZones = MakeAxis1D(TEXT("IA_DebugSpawnZones"));
 	IA_DebugSpawnStress = MakeAxis1D(TEXT("IA_DebugSpawnStress"));
 	IA_DebugSpawnContractBoard = MakeAxis1D(TEXT("IA_DebugSpawnContractBoard"));
+	IA_DebugSpawnStation = MakeAxis1D(TEXT("IA_DebugSpawnStation"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -243,6 +246,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnZones, EKeys::V);
 	ProtoIMC->MapKey(IA_DebugSpawnStress, EKeys::T);
 	ProtoIMC->MapKey(IA_DebugSpawnContractBoard, EKeys::Y);
+	ProtoIMC->MapKey(IA_DebugSpawnStation, EKeys::U);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -279,6 +283,7 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnZones, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnZones);
 	Input->BindAction(IA_DebugSpawnStress, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnStress);
 	Input->BindAction(IA_DebugSpawnContractBoard, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnContractBoard);
+	Input->BindAction(IA_DebugSpawnStation, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnStation);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -541,6 +546,68 @@ void AHoeCharacter::OnDebugSpawnContractBoard(const FInputActionValue& Value)
 {
 	// Спринт 10: касса контрактов (E — принять/сдать, QUICKSTART_SLICE).
 	SpawnDebugActorOrServer(AHoeContractBoard::StaticClass(), 300.0f, false);
+}
+
+void AHoeCharacter::OnDebugSpawnStation(const FInputActionValue& Value)
+{
+	// Спринт 11: станция «Бор-Пассаж» + 3-вагонный Вечный Состав (QUICKSTART_TRAIN).
+	if (HasAuthority())
+	{
+		ServerDebugSpawnStation_Implementation();
+	}
+	else
+	{
+		ServerDebugSpawnStation();
+	}
+}
+
+void AHoeCharacter::ServerDebugSpawnStation_Implementation()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	if (UGameplayStatics::GetActorOfClass(World, AHoeStationHub::StaticClass()) != nullptr)
+	{
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(161, 3.0f, FColor::Silver,
+				TEXT("Станция «Бор-Пассаж» уже развёрнута в мире"));
+		}
+		return;
+	}
+
+	const FVector Forward = GetActorForwardVector().GetSafeNormal2D();
+	const FVector Right = GetActorRightVector().GetSafeNormal2D();
+	FVector SpawnPos = GetActorLocation() + Forward * 500.0f - Right * 700.0f;
+
+	// Снап перрона ровно на уровень земли (капсула персонажа на +90 см над полом).
+	FHitResult GroundHit;
+	FCollisionQueryParams QueryParams(TEXT("HoeStationGround"), false, this);
+	if (World->LineTraceSingleByChannel(
+			GroundHit,
+			SpawnPos + FVector(0.0f, 0.0f, 300.0f),
+			SpawnPos - FVector(0.0f, 0.0f, 1200.0f),
+			ECC_WorldStatic,
+			QueryParams))
+	{
+		SpawnPos.Z = GroundHit.ImpactPoint.Z;
+	}
+	else
+	{
+		SpawnPos.Z = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	}
+
+	// Поворот -90° от взгляда игрока: перрон и все 3 вагона панорамно перед лицом, петля рельс уходит вперёд.
+	const FRotator SpawnRot(0.0f, Forward.Rotation().Yaw - 90.0f, 0.0f);
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	World->SpawnActor<AHoeStationHub>(SpawnPos, SpawnRot, Params);
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

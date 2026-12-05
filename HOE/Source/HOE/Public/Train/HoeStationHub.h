@@ -1,0 +1,58 @@
+#pragma once
+
+#include "GameFramework/Actor.h"
+#include "HoeStationHub.generated.h"
+
+class UInstancedStaticMeshComponent;
+class USplineComponent;
+class UStaticMeshComponent;
+
+/**
+ * Станция «Бор-Пассаж» (спринт 11, docs/07 §3, docs/13 §5-6, docs/14 E1/E4).
+ * Собирает грейбокс перрона с навесом, замкнутую узкоколейную ветку USplineComponent
+ * через 3 подзоны Пепельного бора (Лес Осколков -> Вырубка -> Капище-озеро)
+ * и на сервере спавнит семафор-колокол + 3-вагонный сегмент «Вечного Состава».
+ */
+UCLASS()
+class HOE_API AHoeStationHub : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AHoeStationHub();
+
+	USplineComponent* GetRailSpline() const { return RailSpline; }
+
+	/** Дистанция вдоль сплайна, где головной вагон стыкуется с перроном «Бор-Пассаж». */
+	float GetDockDistanceCm() const;
+
+protected:
+	virtual void BeginPlay() override;
+
+private:
+	void BuildRailTrackInstances();
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UStaticMeshComponent> PlatformMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UStaticMeshComponent> StepRampMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UStaticMeshComponent> CanopyRoofMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UStaticMeshComponent> PillarLeft;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UStaticMeshComponent> PillarCenter;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UStaticMeshComponent> PillarRight;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<USplineComponent> RailSpline;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UInstancedStaticMeshComponent> RailTrackISM;
+};

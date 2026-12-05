@@ -1,0 +1,73 @@
+#pragma once
+
+#include "GameFramework/Actor.h"
+#include "HoeTrainCar.generated.h"
+
+class UStaticMeshComponent;
+
+/**
+ * Отдельный вагон сегмента «Вечного Состава» (8.0 x 3.2 м, реализм масштаба docs/03 §1).
+ * Роли: 0 = Вагон-касса и пост хода, 1 = Вагон-таверна (слухи), 2 = Вагон-лазарет и цех.
+ * Движение кинематически ведёт AHoeTrainSegment по сплайну на сервере и клиентах (60+ FPS без рывков).
+ */
+UCLASS()
+class HOE_API AHoeTrainCar : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AHoeTrainCar();
+
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+	void InitCarRole(int32 InRoleIndex);
+	int32 GetCarRoleIndex() const { return CarRoleIndex; }
+
+protected:
+	virtual void BeginPlay() override;
+
+private:
+	UFUNCTION()
+	void OnRep_CarRoleIndex();
+
+	void ApplyCarRoleConfig();
+
+	UPROPERTY(ReplicatedUsing = OnRep_CarRoleIndex)
+	int32 CarRoleIndex = 0;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> FloorMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> GangwayMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> FarWallMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> DoorFrontWallMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> DoorRearWallMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> FrontGuardMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> RearGuardMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> RoofMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> PostFL;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> PostFR;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> PostRL;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> PostRR;
+};
