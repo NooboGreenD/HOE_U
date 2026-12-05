@@ -103,7 +103,7 @@ AHoeInteractable* UHoeInteractableRegistry::FindNearest(const FVector& From, flo
 	for (const TWeakObjectPtr<AHoeInteractable>& Entry : Entries)
 	{
 		AHoeInteractable* Interactable = Entry.Get();
-		if (!Interactable || !Interactable->bActive)
+		if (!Interactable || !Interactable->IsActive())
 		{
 			continue;
 		}
