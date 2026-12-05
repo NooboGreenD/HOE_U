@@ -18,11 +18,13 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "UObject/ConstructorHelpers.h"
 #include "InputAction.h"
 #include "InputModifiers.h"
 #include "InputMappingContext.h"
@@ -63,6 +65,27 @@ AHoeCharacter::AHoeCharacter()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 	FollowCamera->SetFieldOfView(70.0f);
+
+	// Грейбокс-тело (фидбек плейтеста: «персонажа самого не видно»): капсула + нос-указатель.
+	// Клетка 100 см: корпус 70x50x120 см на уровне -80..+40, нос спереди на высоте груди.
+	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
+	BodyMesh->SetupAttachment(GetCapsuleComponent());
+	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	BodyMesh->SetRelativeLocation(FVector(0.0f, 0.0f, -20.0f));
+	BodyMesh->SetRelativeScale3D(FVector(0.7f, 0.5f, 1.2f));
+
+	NoseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("NoseMesh"));
+	NoseMesh->SetupAttachment(BodyMesh);
+	NoseMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	NoseMesh->SetRelativeLocation(FVector(45.0f, 0.0f, 25.0f));
+	NoseMesh->SetRelativeScale3D(FVector(0.18f, 0.18f, 0.18f));
+
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (CubeMesh.Succeeded())
+	{
+		BodyMesh->SetStaticMesh(CubeMesh.Object);
+		NoseMesh->SetStaticMesh(CubeMesh.Object);
+	}
 
 	Stamina = CreateDefaultSubobject<UHoeStaminaComponent>(TEXT("Stamina"));
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
