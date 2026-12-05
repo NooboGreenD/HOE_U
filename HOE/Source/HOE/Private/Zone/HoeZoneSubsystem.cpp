@@ -75,8 +75,8 @@ void UHoeZoneSubsystem::PollPlayerZones()
 
 	for (int32 i = 0; i < UGameplayStatics::GetNumPlayerControllers(World); ++i)
 	{
-		const APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
-		const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+		APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
+		APawn* Pawn = PC ? PC->GetPawn() : nullptr;
 		if (!Pawn)
 		{
 			continue;
