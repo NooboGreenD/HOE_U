@@ -25,7 +25,7 @@
 12. **[12_bestiary.md](12_bestiary.md) — Бестиарий.** Правила существ, классы угрозы, релизный сет по 9 зонам, правила encounters, открытые вопросы.
 13. **[13_biome_visual_construction.md](13_biome_visual_construction.md) — Визуальные конструкции биомов.** Кит-составы на базе референсов: общий словарь, плотность техники, стандарт станций с биомными скинами, кит-карты 9 зон, производственные правила UE.
 
-**Шпаргалки:** [QUICKSTART_UE_GIT](QUICKSTART_UE_GIT.md) (подключение проекта к Git) · [QUICKSTART_INPUT_ASSETS](QUICKSTART_INPUT_ASSETS.md) (ввод в ассеты IMC/IA) · [QUICKSTART_NETWORK](QUICKSTART_NETWORK.md) (сетевой прототип) · [QUICKSTART_WEATHER](QUICKSTART_WEATHER.md) (резонанс-погода + метасервер-мок).
+**Шпаргалки:** [QUICKSTART_UE_GIT](QUICKSTART_UE_GIT.md) (подключение проекта к Git) · [QUICKSTART_INPUT_ASSETS](QUICKSTART_INPUT_ASSETS.md) (ввод в ассеты IMC/IA) · [QUICKSTART_NETWORK](QUICKSTART_NETWORK.md) (сетевой прототип) · [QUICKSTART_WEATHER](QUICKSTART_WEATHER.md) (резонанс-погода) · [QUICKSTART_ZONES](QUICKSTART_ZONES.md) (зонный handoff: 2 зоны, 100 ботов).
 
 ## Планируемые документы (следующие итерации)
 

@@ -93,6 +93,13 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Fire") int32 FireMaxCells = 8;
 	UPROPERTY(EditAnywhere, Config, Category = "Fire") float FireCellLifetimeSeconds = 15.0f;
 
+	// --- Зоны/handoff (docs/05 §3, спринт 7): серый бокс 2 зоны + 100 ботов ---
+	UPROPERTY(EditAnywhere, Config, Category = "Zones") int32 ZoneBotCount = 100;
+	UPROPERTY(EditAnywhere, Config, Category = "Zones") float ZoneRadiusCm = 800.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Zones") float ZoneGapCm = 2000.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Zones") float BotSpeedCm = 120.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Zones") int32 MaxActorsPerZoneWarn = 120;
+
 	// --- Резонанс-погода (docs/02 §73, спринт 6): Покой/Тревога/Явь ---
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bWeatherAutoCycle = true;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") float CalmSeconds = 20.0f;
