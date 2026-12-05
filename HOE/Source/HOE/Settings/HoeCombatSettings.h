@@ -1,0 +1,52 @@
+// HOE — Combat tuning via DeveloperSettings (docs/09 §5): all numbers editable
+// in Project Settings without recompilation. Source of truth: docs/10 §2-4.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DeveloperSettings.h"
+#include "HoeCombatSettings.generated.h"
+
+/**
+ * Стартовые хайпиводы боевого прототипа (спринты 0-2).
+ * Project Settings -> Game -> HOE Combat.
+ */
+UCLASS(Config = Game, meta = (DisplayName = "HOE Combat"))
+class HOE_API UHoeCombatSettings : public UDeveloperSettings
+{
+	GENERATED_BODY()
+
+public:
+	static const UHoeCombatSettings& Get() { return *GetDefault<UHoeCombatSettings>(); }
+
+	// --- Stamina (docs/10 §2) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Stamina") float StaminaMax = 100.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Stamina") float StaminaRegenPerSecond = 25.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Stamina") float StaminaRegenDelay = 0.8f;
+	UPROPERTY(EditAnywhere, Config, Category = "Stamina") bool bPauseRegenWhileBlocking = true;
+
+	// --- Attacks (docs/10 §3-4): меч по умолчанию ---
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float CostLightAttack = 12.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float CostHeavyAttack = 28.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float WindUpLight = 0.25f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float ActiveLight = 0.10f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float RecoveryLight = 0.55f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float WindUpHeavy = 0.60f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float ActiveHeavy = 0.15f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float RecoveryHeavy = 0.90f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float HitStopSeconds = 0.07f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float DamageLight = 24.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float DamageHeavy = 46.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float AttackStartOffsetCm = 60.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float AttackRangeCm = 160.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Attack") float AttackRadiusCm = 20.0f;
+
+	// --- Defense (docs/04 §2.3, docs/10 §2) ---
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float CostBlockHit = 15.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float CostParryAttempt = 5.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float ParryWindowSeconds = 0.15f;
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float BlockConeHalfAngleDeg = 60.0f; // 120-градусный конус
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float CostDodge = 22.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float DodgeInvulnerableSeconds = 0.20f;
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float DodgeRecoverySeconds = 0.80f;
+	UPROPERTY(EditAnywhere, Config, Category = "Defense") float DodgeLaunchSpeed = 600.0f;
+};

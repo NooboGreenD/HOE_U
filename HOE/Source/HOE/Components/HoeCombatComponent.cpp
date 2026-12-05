@@ -1,0 +1,352 @@
+#include "Components/HoeCombatComponent.h"
+#include "Components/HoeStaminaComponent.h"
+#include "Settings/HoeCombatSettings.h"
+
+#include "Engine/DamageEvents.h"
+#include "Engine/World.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/Controller.h"
+#include "TimerManager.h"
+
+#if ENABLE_DRAW_DEBUG
+#include "DrawDebugHelpers.h"
+#endif
+
+DEFINE_LOG_CATEGORY_STATIC(LogHoeCombat, Log, All);
+
+UHoeCombatComponent::UHoeCombatComponent()
+{
+	PrimaryComponentTick.bCanEverTick = false;
+}
+
+void UHoeCombatComponent::BeginPlay()
+{
+	Super::BeginPlay();
+
+	OwnerPawn = Cast<APawn>(GetOwner());
+	if (OwnerPawn.IsValid())
+	{
+		Stamina = OwnerPawn->FindComponentByClass<UHoeStaminaComponent>();
+	}
+
+	if (!Stamina.IsValid())
+	{
+		UE_LOG(LogHoeCombat, Warning, TEXT("[HOE] %s: стамина-компонента не найдена у владельца — траты игнорируются."), *GetNameSafe(GetOwner()));
+	}
+}
+
+bool UHoeCombatComponent::SpendStamina(float Amount)
+{
+	return Stamina.IsValid() ? Stamina->TrySpend(Amount) : true;
+}
+
+void UHoeCombatComponent::TryLightAttack()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	if (State != EHoeCombatState::Idle)
+	{
+		return;
+	}
+
+	if (!SpendStamina(S.CostLightAttack))
+	{
+		return;
+	}
+
+	EnterWindUp(false);
+}
+
+void UHoeCombatComponent::TryHeavyAttack()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	if (State != EHoeCombatState::Idle)
+	{
+		return;
+	}
+
+	if (!SpendStamina(S.CostHeavyAttack))
+	{
+		return;
+	}
+
+	EnterWindUp(true);
+}
+
+void UHoeCombatComponent::EnterWindUp(bool bHeavy)
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	bHeavyAttack = bHeavy;
+	State = EHoeCombatState::WindUp;
+
+	const float WindUp = bHeavy ? S.WindUpHeavy : S.WindUpLight;
+	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EnterActive), WindUp, false);
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] WindUp (%s) %.2f c"), bHeavy ? TEXT("тяжёлый") : TEXT("лёгкий"), WindUp);
+}
+
+void UHoeCombatComponent::EnterActive()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	State = EHoeCombatState::Active;
+
+	const float Damage = bHeavyAttack ? S.DamageHeavy : S.DamageLight;
+	PerformHitSweep(Damage);
+
+	const float Active = bHeavyAttack ? S.ActiveHeavy : S.ActiveLight;
+	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EnterRecovery), Active, false);
+}
+
+void UHoeCombatComponent::EnterRecovery()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	State = EHoeCombatState::Recovery;
+
+	const float Recovery = bHeavyAttack ? S.RecoveryHeavy : S.RecoveryLight;
+	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::FinishToIdle), Recovery, false);
+}
+
+void UHoeCombatComponent::FinishToIdle()
+{
+	State = EHoeCombatState::Idle;
+
+	// Блок, зажатый во время рекавери, продолжает держаться.
+	if (bBlockHeld)
+	{
+		State = EHoeCombatState::Blocking;
+	}
+}
+
+void UHoeCombatComponent::PerformHitSweep(float Damage)
+{
+	APawn* Pawn = OwnerPawn.Get();
+	UWorld* World = GetWorld();
+	if (!Pawn || !World)
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const FVector Forward = Pawn->GetActorForwardVector();
+	const FVector Start = Pawn->GetActorLocation() + Forward * S.AttackStartOffsetCm;
+	const FVector End = Start + Forward * S.AttackRangeCm;
+
+	FCollisionShape Shape = FCollisionShape::MakeSphere(S.AttackRadiusCm);
+	FCollisionQueryParams Params(TEXT("HoeAttackSweep"), false, Pawn);
+
+	TArray<FHitResult> Hits;
+	int32 HitCount = 0;
+	if (World->SweepMultiByChannel(Hits, Start, End, FQuat::Identity, ECC_Pawn, Shape, Params))
+	{
+		AController* InstigatorController = Pawn->GetController();
+		for (const FHitResult& Hit : Hits)
+		{
+			AActor* Target = Hit.GetActor();
+			if (Target && Target != Pawn)
+			{
+				++HitCount;
+				Target->TakeDamage(Damage, FDamageEvent(), InstigatorController, Pawn);
+				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Хит: %s за %.1f урона"), *Target->GetName(), Damage);
+			}
+		}
+	}
+
+#if ENABLE_DRAW_DEBUG
+	DrawDebugSphere(World, End, S.AttackRadiusCm, 12, FColor::Orange, false, 0.5f, 0, 1.0f);
+#endif
+
+	OnAttackPerformed.Broadcast(bHeavyAttack, HitCount);
+}
+
+void UHoeCombatComponent::PressBlock()
+{
+	if (State == EHoeCombatState::Blocking)
+	{
+		return;
+	}
+
+	if (State == EHoeCombatState::Idle || State == EHoeCombatState::Recovery)
+	{
+		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
+		bBlockHeld = true;
+		State = EHoeCombatState::Blocking;
+
+		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+		if (Stamina.IsValid() && S.bPauseRegenWhileBlocking)
+		{
+			Stamina->SetRegenPaused(true);
+		}
+		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Блок: конус %.0f°"), S.BlockConeHalfAngleDeg * 2.0f);
+	}
+}
+
+void UHoeCombatComponent::ReleaseBlock()
+{
+	bBlockHeld = false;
+
+	if (State == EHoeCombatState::Blocking)
+	{
+		State = EHoeCombatState::Idle;
+		if (Stamina.IsValid())
+		{
+			Stamina->SetRegenPaused(false);
+		}
+	}
+}
+
+void UHoeCombatComponent::BreakBlock()
+{
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Блок пробит!"));
+	bBlockHeld = false;
+	State = EHoeCombatState::Idle;
+	if (Stamina.IsValid())
+	{
+		Stamina->SetRegenPaused(false);
+	}
+}
+
+void UHoeCombatComponent::TryParry()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	if (State != EHoeCombatState::Idle && State != EHoeCombatState::Blocking)
+	{
+		return;
+	}
+
+	if (!SpendStamina(S.CostParryAttempt))
+	{
+		return;
+	}
+
+	if (State == EHoeCombatState::Blocking && Stamina.IsValid())
+	{
+		Stamina->SetRegenPaused(false);
+	}
+
+	EnterParry();
+}
+
+void UHoeCombatComponent::EnterParry()
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	State = EHoeCombatState::Parrying;
+	OnParryWindowOpened.Broadcast();
+
+	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EndParry), S.ParryWindowSeconds, false);
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Окно парирования открыто (%.2f с)"), S.ParryWindowSeconds);
+}
+
+void UHoeCombatComponent::EndParry()
+{
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Парирование не удалось"));
+	OnParryResult.Broadcast(false);
+	FinishToIdle();
+}
+
+void UHoeCombatComponent::TryDodge(const FVector& Direction)
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	if (State != EHoeCombatState::Idle && State != EHoeCombatState::Recovery)
+	{
+		return;
+	}
+
+	if (!SpendStamina(S.CostDodge))
+	{
+		return;
+	}
+
+	EnterDodge(Direction);
+}
+
+void UHoeCombatComponent::EnterDodge(const FVector& Direction)
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	ACharacter* Character = Cast<ACharacter>(OwnerPawn.Get());
+
+	FVector Dir = Direction.GetSafeNormal2D();
+	if (Character)
+	{
+		if (Dir.IsNearlyZero())
+		{
+			Dir = Character->GetLastMovementInputVector().GetSafeNormal2D();
+		}
+		if (Dir.IsNearlyZero())
+		{
+			Dir = Character->GetActorForwardVector().GetSafeNormal2D();
+		}
+
+		Character->LaunchCharacter(Dir * S.DodgeLaunchSpeed, true, false);
+	}
+
+	GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
+	State = EHoeCombatState::Dodging;
+	bInvulnerable = true;
+
+	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EndInvulnerable), S.DodgeInvulnerableSeconds, false);
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Рывок (i-frames %.2f с, восстановление %.2f с)"), S.DodgeInvulnerableSeconds, S.DodgeRecoverySeconds);
+}
+
+void UHoeCombatComponent::EndInvulnerable()
+{
+	bInvulnerable = false;
+
+	// Рывок продолжается до конца восстановления.
+	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EndDodge),
+		FMath::Max(UHoeCombatSettings::Get().DodgeRecoverySeconds - UHoeCombatSettings::Get().DodgeInvulnerableSeconds, 0.0f), false);
+}
+
+void UHoeCombatComponent::EndDodge()
+{
+	FinishToIdle();
+}
+
+void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float Damage)
+{
+	APawn* Pawn = OwnerPawn.Get();
+	if (!Pawn)
+	{
+		return;
+	}
+
+	// 1) i-frames уклонения — полный промах.
+	if (bInvulnerable)
+	{
+		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака пропущена: i-frames"));
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+
+	// 2) Окно парирования — успех.
+	if (State == EHoeCombatState::Parrying)
+	{
+		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] ПАРИРОВАНИЕ! Оглушение цели 1 с, доступен рипост"));
+		OnParryResult.Broadcast(true);
+		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
+		FinishToIdle();
+		return;
+	}
+
+	// 3) Блок в конусе 120°.
+	if (State == EHoeCombatState::Blocking)
+	{
+		const FVector Forward = Pawn->GetActorForwardVector().GetSafeNormal2D();
+		const FVector ToAttacker = (-FromDirection).GetSafeNormal2D();
+		const float Dot = FVector::DotProduct(Forward, ToAttacker);
+		if (Dot >= FMath::Cos(FMath::DegreesToRadians(S.BlockConeHalfAngleDeg)))
+		{
+			if (!SpendStamina(S.CostBlockHit))
+			{
+				BreakBlock();
+				Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
+				return;
+			}
+			UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака заблокирована (-%.0f стамины)"), S.CostBlockHit);
+			return;
+		}
+	}
+
+	// 4) Чистый урон (прототип: лог + TakeDamage; пул здоровья — спринт 2).
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Урон получен: %.1f"), Damage);
+	Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
+}
