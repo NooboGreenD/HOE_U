@@ -10,9 +10,8 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
-#include "GenericPlatform/GenericPlatformTime.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "Math/NumericLimits.h"
-#include "Misc/CoreGlobals.h"
 #include "TimerManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeZones, Log, All);
@@ -123,11 +122,13 @@ void UHoeZoneSubsystem::LogLoadSnapshot()
 {
 	// Спринт 9: оценка FPS сервера = кадров за реальную секунду между снапшотами.
 	// Игровой таймер течёт со скоростью реального времени, поэтому дельта секунд не
-	// информативна (первая версия всегда давала ~1 FPS) — считаем кадры (GFrameCounter).
+	// информативна (первая версия всегда давала ~1 FPS) — считаем кадры.
+	// GetFrameCount возвращает GFrameCounter (верифицировано в 5.8 доках); прямой
+	// include Misc/CoreGlobals.h в 5.8 НЕ существует (C1083) — только через Kismet.
 	// Граница: в PIE это FPS всего процесса (миры тикают в одном цикле); точный сервер —
 	// Run Under One Process OFF / отдельный -server процесс (QUICKSTART_IRIS).
 	const double NowReal = FPlatformTime::Seconds();
-	const uint64 NowFrame = GFrameCounter;
+	const uint64 NowFrame = static_cast<uint64>(FMath::Max(UKismetSystemLibrary::GetFrameCount(), 0));
 	if (LastSnapshotRealTime > 0.0 && LastSnapshotFrame > 0)
 	{
 		const double SnapshotDelta = NowReal - LastSnapshotRealTime;
