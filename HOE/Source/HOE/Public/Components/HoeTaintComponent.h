@@ -27,9 +27,6 @@ public:
 	float GetDamageMultiplier() const;
 	float GetRegenMultiplier() const;
 
-protected:
-	virtual void BeginPlay() override;
-
 private:
 	UFUNCTION()
 	void OnRep_Taint();
