@@ -31,7 +31,10 @@ void AHoeBotSwarm::BeginPlay()
 		return;
 	}
 
-	const int32 Count = FMath::Max(UHoeCombatSettings::Get().ZoneBotCount, 1);
+	int32 Count = SpawnCountOverride > 0
+		? SpawnCountOverride
+		: FMath::Max(UHoeCombatSettings::Get().ZoneBotCount, 1);
+	Count = FMath::Min(Count, UHoeCombatSettings::Get().StressMaxBots);
 
 	for (int32 i = 0; i < Count; ++i)
 	{

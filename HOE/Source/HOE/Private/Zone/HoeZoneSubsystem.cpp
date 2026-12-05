@@ -4,6 +4,8 @@
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/Engine.h"
+#include "Engine/NetConnection.h"
+#include "Engine/NetDriver.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -157,4 +159,23 @@ void UHoeZoneSubsystem::LogLoadSnapshot()
 	}
 
 	UE_LOG(LogHoeZones, Log, TEXT("[HOE] Снапшот: зон %d, ботов %d, игроков %d"), Zones.Num(), Bots.Num(), UGameplayStatics::GetNumPlayerControllers(World));
+
+	// Спринт 9: программный счётчик каналов (метрика Iris-сравнения, QUICKSTART_IRIS).
+	if (UNetDriver* NetDriver = World->GetNetDriver())
+	{
+		const int32 ConnectionCount = NetDriver->ClientConnections.Num();
+		if (ConnectionCount > 0)
+		{
+			int32 TotalChannels = 0;
+			for (UNetConnection* Connection : NetDriver->ClientConnections)
+			{
+				if (Connection)
+				{
+					TotalChannels += Connection->OpenChannels.Num();
+				}
+			}
+			UE_LOG(LogHoeZones, Log, TEXT("[HOE] Сеть: подключений %d, каналов всего %d (в среднем %d на клиента)"),
+				ConnectionCount, TotalChannels, TotalChannels / ConnectionCount);
+		}
+	}
 }

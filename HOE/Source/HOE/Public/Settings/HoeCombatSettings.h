@@ -100,6 +100,10 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Zones") float BotSpeedCm = 120.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Zones") int32 MaxActorsPerZoneWarn = 120;
 
+	// --- Стресс-тест 60 игроков (спринт 9): нагрузка и Iris-сравнение ---
+	UPROPERTY(EditAnywhere, Config, Category = "Stress") int32 StressBotMultiplier = 6;
+	UPROPERTY(EditAnywhere, Config, Category = "Stress") int32 StressMaxBots = 1000;
+
 	// --- Резонанс-погода (docs/02 §73, спринт 6): Покой/Тревога/Явь ---
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bWeatherAutoCycle = true;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") float CalmSeconds = 20.0f;

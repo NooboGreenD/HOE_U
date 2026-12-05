@@ -106,6 +106,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnNodeVein;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBotSwarm;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnZones;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnStress;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -140,6 +141,7 @@ private:
 	void OnDebugSpawnNodeVein(const FInputActionValue& Value);
 	void OnDebugSpawnBotSwarm(const FInputActionValue& Value);
 	void OnDebugSpawnZones(const FInputActionValue& Value);
+	void OnDebugSpawnStress(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
