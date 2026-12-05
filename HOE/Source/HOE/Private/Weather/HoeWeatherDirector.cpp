@@ -6,6 +6,7 @@
 
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "Components/SceneComponent.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HttpModule.h"
@@ -23,6 +24,9 @@ AHoeWeatherDirector::AHoeWeatherDirector()
 {
 	PrimaryActorTick.bCanEverTick = false;
 	bReplicates = true;
+
+	// Root обязателен: без него репликация спамит 'has no root component in Actor::IsNetRelevantFor'.
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
 void AHoeWeatherDirector::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
