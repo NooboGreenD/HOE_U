@@ -28,6 +28,41 @@ git lfs install
 - **Проект ещё не создан (лучший случай):** в UE создать проект **HOE** прямо в корне клона — чтобы `HOE.uproject` лежал рядом с `docs/`.
 - **Проект уже создан где-то:** скопировать в корень репо **только**: `HOE.uproject`, `Config/`, `Content/`, `Source/`, `Build/` (иконки). **НЕ копировать:** `Binaries/`, `Intermediate/`, `Saved/`, `DerivedDataCache/`, `.vs/`, `*.sln` — они игнорируются и не нужны.
 
+### Шаг 3-бис — проект уже лежит в `E:\HOE_5\HOE`
+
+**Вариант A (рекомендуемый): репозиторий = `E:\HOE_5\HOE_U`, проект внутри как `HOE\`**
+```bat
+cd /d E:\HOE_5
+git clone https://github.com/NooboGreenD/HOE_U.git
+cd HOE_U
+git lfs install
+move E:\HOE_5\HOE E:\HOE_5\HOE_U\HOE
+git status
+git checkout -b feat/ue-project-hoe
+git add .
+git commit -m "feat: UE project HOE 5.8 (layout: repo root + HOE)"
+git push -u origin feat/ue-project-hoe
+```
+После `move` открывай проект по новому пути `E:\HOE_5\HOE_U\HOE\HOE.uproject` (правый клик → Generate Visual Studio project files — путь сменился).
+
+**Вариант B: оставить путь `E:\HOE_5\HOE` как корень репозитория** (docs/ окажутся внутри папки проекта)
+```bat
+cd /d E:\HOE_5\HOE
+git clone https://github.com/NooboGreenD/HOE_U.git _tmp_repo
+move _tmp_repo\.git .git
+copy /Y _tmp_repo\.gitignore .
+copy /Y _tmp_repo\.gitattributes .
+xcopy _tmp_repo\docs docs\ /E /I /Y
+rmdir /s /q _tmp_repo
+git lfs install
+git status
+git checkout -b feat/ue-project-hoe
+git add .
+git commit -m "feat: UE project HOE 5.8 (layout: project root = repo root)"
+git push -u origin feat/ue-project-hoe
+```
+⚠️ Вариант B: если в папке проекта уже есть свой `.git` (кто-то делал `git init`) — сначала удали его (`rmdir /s /q .git`), иначе два репозитория конфликтуют. Правила `.gitignore`/`.gitattributes` не-якорные — работают на любой глубине, оба варианта легальны ([09 §2](09_ue_project_setup.md)).
+
 ## Шаг 4 — проверить, что правила работают
 ```
 git status
