@@ -76,7 +76,7 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// Резонанс-погода (спринт 6): текущее состояние зоны.
-	if (const AHoeWeatherDirector* Weather = UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(GetWorld()))
+	if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 	{
 		const EHoeResonanceState Resonance = Weather->GetState();
 		FLinearColor WeatherColor = FLinearColor::White;

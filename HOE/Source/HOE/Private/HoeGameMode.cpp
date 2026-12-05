@@ -20,7 +20,7 @@ void AHoeGameMode::StartPlay()
 
 	// Резонанс-погода (спринт 6): режиссёр один на мир, спавнится сервером.
 	UWorld* World = GetWorld();
-	if (World && !UGameplayStatics::GetActorOfClass<AHoeWeatherDirector>(World))
+	if (World && !UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()))
 	{
 		FActorSpawnParameters Params;
 		Params.ObjectFlags |= RF_Transient;
