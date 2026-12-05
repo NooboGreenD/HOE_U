@@ -5,6 +5,7 @@
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 
 #include "Engine/Canvas.h"
@@ -89,27 +90,46 @@ void AHoeHUD::DrawHUD()
 		DrawText(FString::Printf(TEXT("Резонанс: %s"), AHoeWeatherDirector::GetStateName(Resonance)), WeatherColor, Margin, Y + 26.0f);
 	}
 
-	// Крафт (спринт 8): ресурсы инвентаря.
+	// Крафт и контур имплантов (спринты 8, 12 — эпик E5): ресурсы, выбранный чертёж (Z/R), слоты тела и вес жилы.
 	if (const UHoeInventoryComponent* Inventory = Pawn->FindComponentByClass<UHoeInventoryComponent>())
 	{
+		const FHoeItemDef* Selected = FHoeCraftLibrary::Find(Inventory->GetSelectedRecipeId());
+		const FString RecipeStr = Selected
+			? FString::Printf(TEXT("%s (%dл/%dж)"), *Selected->DisplayName, Selected->BrassCost, Selected->VeinCost)
+			: TEXT("—");
+
 		DrawText(
-			FString::Printf(TEXT("Латунь %d · жила %d · предметов %d"),
+			FString::Printf(TEXT("Латунь %d · жила %d · предм. %d | Чертёж [Z/R]: %s"),
 				Inventory->CountOf(FHoeCraftLibrary::BrassId()),
 				Inventory->CountOf(FHoeCraftLibrary::VeinId()),
-				Inventory->GetDistinctItemCount()),
+				Inventory->GetDistinctItemCount(),
+				*RecipeStr),
 			FLinearColor(0.85f, 0.75f, 0.45f), Margin, Y + 50.0f);
+
+		DrawText(
+			FString::Printf(TEXT("Импланты %d/%d · вес жилы %d/%d · билд: урон %+.0f%%, реген %+.0f%%"),
+				Inventory->GetEquippedImplantCount(),
+				FHoeCraftLibrary::TotalBodySlots,
+				Inventory->GetTotalVeinWeight(),
+				UHoeCombatSettings::Get().MaxVeinWeight,
+				Inventory->GetTotalDamageBonusPct(),
+				Inventory->GetTotalRegenBonusPct()),
+			FLinearColor(0.45f, 0.88f, 0.90f), Margin, Y + 72.0f);
 	}
 
-	// Тлен-шкала (спринт 8): влияет на билд (цвет по порогу).
+	// Тлен-шкала (спринты 8, 12): в вертикал-слайсе до порога 50 (docs/07 §3), с очисткой в лазарете Вагона 3.
 	if (const UHoeTaintComponent* Taint = Pawn->FindComponentByClass<UHoeTaintComponent>())
 	{
 		const int32 Value = Taint->GetTaint();
+		const int32 MaxVal = Taint->GetMaxTaint();
 		FLinearColor TaintColor = FLinearColor::White;
 		if (Value >= 75) { TaintColor = FLinearColor(0.9f, 0.2f, 0.2f); }
 		else if (Value >= 50) { TaintColor = FLinearColor(0.7f, 0.3f, 0.8f); }
 		else if (Value >= 25) { TaintColor = FLinearColor(0.9f, 0.6f, 0.2f); }
 
-		DrawText(FString::Printf(TEXT("Тлен: %d/100"), Value), TaintColor, Margin, Y + 74.0f);
+		DrawText(
+			FString::Printf(TEXT("Тлен: %d/%d (%s)"), Value, MaxVal, Taint->GetThresholdLabel()),
+			TaintColor, Margin, Y + 94.0f);
 	}
 
 	// Прицел-точка в центре экрана.

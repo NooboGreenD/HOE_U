@@ -14,6 +14,12 @@ UHoeMetricsLogger::UHoeMetricsLogger()
 	PrimaryComponentTick.bCanEverTick = false;
 }
 
+void UHoeMetricsLogger::BeginPlay()
+{
+	Super::BeginPlay();
+	SessionStartRealSeconds = FPlatformTime::Seconds();
+}
+
 void UHoeMetricsLogger::LogAttackPerformed(bool bHeavy, int32 Hits)
 {
 	if (!UHoeCombatSettings::Get().bEnableMetricsLog || Hits <= 0)
@@ -64,13 +70,57 @@ void UHoeMetricsLogger::LogDeath(float StaminaAtDeath)
 	{
 		++DeathsAtZeroStamina;
 	}
-	UE_LOG(LogHoeMetrics, Log, TEXT("[METRIC] Смерть #%d (стамина %.0f); всего смертей на нулевой стамине: %d/%d"), DeathsCount, StaminaAtDeath, DeathsAtZeroStamina, DeathsCount);
+	UE_LOG(LogHoeMetrics, Log, TEXT("[METRIC] Смерть #%d (стамина %.0f); всего смертей на нулевой стамине: %d/%d | скрафчено %d (имплантов %d)"),
+		DeathsCount, StaminaAtDeath, DeathsAtZeroStamina, DeathsCount, CraftedItemsCount, CraftedImplantsCount);
 
 	if (GEngine)
 	{
 		const float ParryRate = ParryAttempts > 0 ? 100.0f * ParrySuccesses / ParryAttempts : 0.0f;
 		GEngine->AddOnScreenDebugMessage(120, 10.0f, FColor::White,
-			FString::Printf(TEXT("Сессия: киллов %d | парирования %.0f%% (%d/%d) | смертей %d (из них на нулевой стамине %d)"),
-				KillCount, ParryRate, ParrySuccesses, ParryAttempts, DeathsCount, DeathsAtZeroStamina));
+			FString::Printf(TEXT("Сессия: киллов %d | парирования %.0f%% (%d/%d) | смертей %d (нулевая стамина %d) | крафт %d (имплантов %d)"),
+				KillCount, ParryRate, ParrySuccesses, ParryAttempts, DeathsCount, DeathsAtZeroStamina, CraftedItemsCount, CraftedImplantsCount));
+	}
+}
+
+void UHoeMetricsLogger::LogItemCrafted(FName ItemId, const FString& DisplayName, bool bImplant, int32 EquippedImplants, int32 TotalVeinWeight)
+{
+	++CraftedItemsCount;
+	if (bImplant)
+	{
+		++CraftedImplantsCount;
+	}
+
+	if (!UHoeCombatSettings::Get().bEnableMetricsLog)
+	{
+		return;
+	}
+
+	const int32 MaxWeight = UHoeCombatSettings::Get().MaxVeinWeight;
+	UE_LOG(LogHoeMetrics, Log, TEXT("[METRIC] Крафт #%d (%s): %s [%s] | имплантов в теле: %d/8 (вес жилы %d/%d)"),
+		CraftedItemsCount,
+		bImplant ? TEXT("имплант") : TEXT("ремесло"),
+		*DisplayName,
+		*ItemId.ToString(),
+		EquippedImplants,
+		TotalVeinWeight,
+		MaxWeight);
+
+	if (EquippedImplants >= 3 && !bSliceImplantKpiReached)
+	{
+		bSliceImplantKpiReached = true;
+		const double ElapsedMin = SessionStartRealSeconds > 0.0
+			? FMath::Max(0.0, (FPlatformTime::Seconds() - SessionStartRealSeconds) / 60.0)
+			: 0.0;
+
+		UE_LOG(LogHoeMetrics, Log,
+			TEXT("[METRIC] KPI СЛАЙСА ВЫПОЛНЕН (docs/07 §3): установлено %d импланта за %.1f мин сессии (вес жилы %d/%d)!"),
+			EquippedImplants, ElapsedMin, TotalVeinWeight, MaxWeight);
+
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(168, 6.0f, FColor::Yellow,
+				FString::Printf(TEXT("[KPI СЛАЙСА] Вживлено %d импланта за %.1f мин (вес жилы %d/%d)!"),
+					EquippedImplants, ElapsedMin, TotalVeinWeight, MaxWeight));
+		}
 	}
 }

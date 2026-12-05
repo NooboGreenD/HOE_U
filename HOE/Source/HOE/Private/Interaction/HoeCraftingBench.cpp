@@ -1,8 +1,10 @@
 #include "Interaction/HoeCraftingBench.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Settings/HoeCombatSettings.h"
 
 #include "Engine/Engine.h"
 #include "GameFramework/Pawn.h"
@@ -24,12 +26,19 @@ AHoeCraftingBench::AHoeCraftingBench()
 	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
 	BodyMesh->SetupAttachment(RootComponent);
 	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	BodyMesh->SetRelativeScale3D(FVector(0.8f, 1.0f, 1.2f));
+	BodyMesh->SetRelativeScale3D(FVector(0.8f, 1.15f, 1.0f));
+
+	AnvilTopMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("AnvilTopMesh"));
+	AnvilTopMesh->SetupAttachment(RootComponent);
+	AnvilTopMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	AnvilTopMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 56.0f));
+	AnvilTopMesh->SetRelativeScale3D(FVector(0.92f, 1.28f, 0.12f));
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
 	if (CubeMesh.Succeeded())
 	{
 		BodyMesh->SetStaticMesh(CubeMesh.Object);
+		AnvilTopMesh->SetStaticMesh(CubeMesh.Object);
 	}
 }
 
@@ -48,28 +57,50 @@ void AHoeCraftingBench::Interact(APawn* Interactor)
 		return;
 	}
 
-	const FHoeItemDef* Def = FHoeCraftLibrary::Find(RecipeId);
+	const FName TargetRecipeId = bUseFixedRecipeOverride ? RecipeId : Inventory->GetSelectedRecipeId();
+	const FHoeItemDef* Def = FHoeCraftLibrary::Find(TargetRecipeId);
 	if (!Def)
 	{
-		UE_LOG(LogHoeBench, Warning, TEXT("[HOE] Верстак: рецепт %s не найден"), *RecipeId.ToString());
+		UE_LOG(LogHoeBench, Warning, TEXT("[HOE] Верстак: рецепт %s не найден"), *TargetRecipeId.ToString());
 		return;
 	}
 
-	// Фидбек крафта на экран: успех зелёным, нехватка ресурсов красным.
-	if (Inventory->TryCraft(RecipeId))
+	AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Interactor);
+	FString FailureReason;
+
+	if (Inventory->TryCraft(TargetRecipeId, &FailureReason))
 	{
-		if (GEngine)
+		const FString SuccessMsg = Def->bImplant
+			? FString::Printf(TEXT("Вживлено: %s [%s, вес жилы %d/%d, имплантов %d/8, Тлен +%d]"),
+				*Def->DisplayName,
+				FHoeCraftLibrary::GetSlotName(Def->ImplantSlot),
+				Inventory->GetTotalVeinWeight(),
+				UHoeCombatSettings::Get().MaxVeinWeight,
+				Inventory->GetEquippedImplantCount(),
+				Def->TaintGain)
+			: FString::Printf(TEXT("Скрафчено: %s (%s, Тлен +%d)"),
+				*Def->DisplayName,
+				FHoeCraftLibrary::GetGradeName(Def->Grade),
+				Def->TaintGain);
+
+		if (HoeChar)
 		{
-			GEngine->AddOnScreenDebugMessage(155, 2.0f, FColor::Green,
-				FString::Printf(TEXT("Скрафчено: %s"), *Def->DisplayName));
+			HoeChar->ClientNotifyCraftMessage(SuccessMsg, FColor::Green);
+		}
+		else if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(155, 3.5f, FColor::Green, SuccessMsg);
 		}
 	}
-	else if (GEngine)
+	else
 	{
-		GEngine->AddOnScreenDebugMessage(156, 2.0f, FColor::Red,
-			FString::Printf(TEXT("Не хватает: латунь %d/%d, жила %d/%d (нужно для «%s»)"),
-				Inventory->CountOf(FHoeCraftLibrary::BrassId()), Def->BrassCost,
-				Inventory->CountOf(FHoeCraftLibrary::VeinId()), Def->VeinCost,
-				*Def->DisplayName));
+		if (HoeChar)
+		{
+			HoeChar->ClientNotifyCraftMessage(FailureReason, FColor::Red);
+		}
+		else if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(156, 3.5f, FColor::Red, FailureReason);
+		}
 	}
 }

@@ -1,4 +1,5 @@
 #include "Components/HoeTaintComponent.h"
+#include "Settings/HoeCombatSettings.h"
 
 #include "Net/UnrealNetwork.h"
 
@@ -17,6 +18,12 @@ void UHoeTaintComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
 	DOREPLIFETIME(UHoeTaintComponent, Taint);
 }
 
+int32 UHoeTaintComponent::GetMaxTaint() const
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	return S.bEnforceSliceTaintCap ? FMath::Clamp(S.SliceTaintCap, 25, 100) : 100;
+}
+
 void UHoeTaintComponent::AddTaint(int32 Amount)
 {
 	const AActor* OwnerActor = GetOwner();
@@ -25,8 +32,9 @@ void UHoeTaintComponent::AddTaint(int32 Amount)
 		return;
 	}
 
-	Taint = FMath::Clamp(Taint + Amount, 0, 100);
-	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен: %d/100"), Taint);
+	const int32 MaxVal = GetMaxTaint();
+	Taint = FMath::Clamp(Taint + Amount, 0, MaxVal);
+	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен: %d/%d"), Taint, MaxVal);
 }
 
 void UHoeTaintComponent::ReduceTaint(int32 Amount)
@@ -37,15 +45,16 @@ void UHoeTaintComponent::ReduceTaint(int32 Amount)
 		return;
 	}
 
-	Taint = FMath::Clamp(Taint - Amount, 0, 100);
-	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен очищен (-%d): %d/100"), Amount, Taint);
+	const int32 MaxVal = GetMaxTaint();
+	Taint = FMath::Clamp(Taint - Amount, 0, MaxVal);
+	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен очищен (-%d): %d/%d"), Amount, Taint, MaxVal);
 }
 
 float UHoeTaintComponent::GetDamageMultiplier() const
 {
 	if (Taint >= 75)
 	{
-		return 1.25f; // излом
+		return 1.25f; // Излом
 	}
 	if (Taint >= 50)
 	{
@@ -60,11 +69,28 @@ float UHoeTaintComponent::GetDamageMultiplier() const
 
 float UHoeTaintComponent::GetRegenMultiplier() const
 {
-	// Отказ имплантов на глубоком Тлене (docs/02 §73).
+	// Отказ имплантов на глубоком Тлене (docs/02 §73, docs/04 §7).
 	return Taint >= 75 ? 0.5f : 1.0f;
+}
+
+const TCHAR* UHoeTaintComponent::GetThresholdLabel() const
+{
+	if (Taint >= 75)
+	{
+		return TEXT("Излом ×1.25 · реген ×0.5");
+	}
+	if (Taint >= 50)
+	{
+		return TEXT("Тлен ×1.15");
+	}
+	if (Taint >= 25)
+	{
+		return TEXT("Эхо ×1.10");
+	}
+	return TEXT("Чист");
 }
 
 void UHoeTaintComponent::OnRep_Taint()
 {
-	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен (реплика): %d/100"), Taint);
+	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен (реплика): %d/%d"), Taint, GetMaxTaint());
 }
