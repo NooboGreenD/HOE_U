@@ -1,0 +1,48 @@
+#include "Enemy/HoeDummyEnemy.h"
+#include "Components/HoeHealthComponent.h"
+
+#include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInterface.h"
+#include "UObject/ConstructorHelpers.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogHoeEnemy, Log, All);
+
+AHoeDummyEnemy::AHoeDummyEnemy()
+{
+	PrimaryActorTick.bCanEverTick = false;
+	bUseControllerRotationYaw = false;
+
+	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
+	BodyMesh->SetupAttachment(GetCapsuleComponent());
+	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	BodyMesh->SetRelativeScale3D(FVector(0.9f, 0.9f, 1.8f));
+
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (CubeMesh.Succeeded)
+	{
+		BodyMesh->SetStaticMesh(CubeMesh.Object);
+	}
+
+	static ConstructorHelpers::FObjectFinder<UMaterialInterface> BaseMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
+	if (BaseMat.Succeeded)
+	{
+		BodyMesh->SetMaterial(0, BaseMat.Object);
+	}
+
+	Health = CreateDefaultSubobject<UHoeHealthComponent>(TEXT("Health"));
+}
+
+void AHoeDummyEnemy::BeginPlay()
+{
+	Super::BeginPlay();
+
+	Health->OnDied.AddDynamic(this, &AHoeDummyEnemy::HandleDied);
+	UE_LOG(LogHoeEnemy, Log, TEXT("[HOE] Манекен готов: %s (HP %.0f)"), *GetName(), Health->GetMax());
+}
+
+void AHoeDummyEnemy::HandleDied()
+{
+	UE_LOG(LogHoeEnemy, Log, TEXT("[HOE] Манекен %s уничтожен"), *GetName());
+	Destroy();
+}

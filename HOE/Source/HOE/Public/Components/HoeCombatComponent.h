@@ -49,6 +49,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsInParryWindow() const { return State == EHoeCombatState::Parrying; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsInvulnerable() const { return bInvulnerable; }
 
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
 	/** Лёгкий удар (ЛКМ): WindUp 0.25 -> Active 0.10 -> Recovery 0.55. */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryLightAttack();
@@ -94,6 +96,8 @@ private:
 	void BreakBlock();
 	void PerformHitSweep(float Damage);
 	bool SpendStamina(float Amount);
+	void ApplyHitStop(bool bHeavy);
+	void ScreenMsg(int32 Key, const FColor& Color, const FString& Text);
 
 	TWeakObjectPtr<APawn> OwnerPawn;
 	TWeakObjectPtr<UHoeStaminaComponent> Stamina;
@@ -102,5 +106,6 @@ private:
 	bool bHeavyAttack = false;
 	bool bInvulnerable = false;
 	bool bBlockHeld = false;
+	double HitStopEndTimeReal = 0.0;
 	FTimerHandle StateTimerHandle;
 };

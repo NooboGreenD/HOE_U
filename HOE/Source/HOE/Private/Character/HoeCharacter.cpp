@@ -1,10 +1,14 @@
 #include "Character/HoeCharacter.h"
 
 #include "Components/HoeCombatComponent.h"
+#include "Components/HoeHealthComponent.h"
 #include "Components/HoeStaminaComponent.h"
+#include "Enemy/HoeDummyEnemy.h"
+#include "Enemy/HoeWalkerEnemy.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Engine/Engine.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -12,6 +16,7 @@
 #include "InputAction.h"
 #include "InputModifiers.h"
 #include "InputMappingContext.h"
+#include "TimerManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeCharacter, Log, All);
 
@@ -51,12 +56,17 @@ AHoeCharacter::AHoeCharacter()
 
 	Stamina = CreateDefaultSubobject<UHoeStaminaComponent>(TEXT("Stamina"));
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
+	Health = CreateDefaultSubobject<UHoeHealthComponent>(TEXT("Health"));
 }
 
 void AHoeCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax());
+
+	CachedSpawnLocation = GetActorLocation();
+	Health->OnDied.AddDynamic(this, &AHoeCharacter::HandleDied);
+
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f, HP %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax(), Health->GetCurrent(), Health->GetMax());
 }
 
 void AHoeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -77,7 +87,9 @@ void AHoeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
 		{
-			Subsystem->AddMappingContext(ProtoIMC, 0);
+			// Миграция в ассеты: ImportedIMC (BP-наследник) имеет приоритет над программным IMC.
+			const UInputMappingContext* ContextToUse = ImportedIMC ? ImportedIMC.Get() : ProtoIMC;
+			Subsystem->AddMappingContext(ContextToUse, 0);
 		}
 	}
 }
@@ -106,6 +118,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_Dodge = MakeAxis1D(TEXT("IA_Dodge"));
 	IA_Sprint = MakeAxis1D(TEXT("IA_Sprint"));
 	IA_Jump = MakeAxis1D(TEXT("IA_Jump"));
+	IA_DebugSpawnDummy = MakeAxis1D(TEXT("IA_DebugSpawnDummy"));
+	IA_DebugSpawnWalker = MakeAxis1D(TEXT("IA_DebugSpawnWalker"));
 
 	ProtoIMC = NewObject<UInputMappingContext>(this, TEXT("IMC_Proto"));
 
@@ -135,9 +149,11 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_Parry, EKeys::Q);
 	ProtoIMC->MapKey(IA_Dodge, EKeys::LeftControl);
 
-	// Спринт Shift, прыжок Space.
+	// Спринт Shift, прыжок Space, дебаг-спавн F1/F2 (спринт 1).
 	ProtoIMC->MapKey(IA_Sprint, EKeys::LeftShift);
 	ProtoIMC->MapKey(IA_Jump, EKeys::SpaceBar);
+	ProtoIMC->MapKey(IA_DebugSpawnDummy, EKeys::F1);
+	ProtoIMC->MapKey(IA_DebugSpawnWalker, EKeys::F2);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -157,6 +173,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 
 	Input->BindAction(IA_Sprint, ETriggerEvent::Started, this, &AHoeCharacter::OnSprintStart);
 	Input->BindAction(IA_Sprint, ETriggerEvent::Completed, this, &AHoeCharacter::OnSprintStop);
+
+	Input->BindAction(IA_DebugSpawnDummy, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnDummy);
+	Input->BindAction(IA_DebugSpawnWalker, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnWalker);
 
 	Input->BindAction(IA_Jump, ETriggerEvent::Started, this, &ACharacter::Jump);
 	Input->BindAction(IA_Jump, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
@@ -210,6 +229,74 @@ void AHoeCharacter::OnParry(const FInputActionValue& Value)
 void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 {
 	Combat->TryDodge(GetLastMovementInputVector());
+}
+
+void AHoeCharacter::OnDebugSpawnDummy(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
+	const FRotator Rotation = (-GetActorForwardVector()).Rotation(); // лицом к игроку
+	AHoeDummyEnemy* Enemy = World->SpawnActor<AHoeDummyEnemy>(Location, Rotation, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Dummy: %s"), *GetNameSafe(Enemy));
+}
+
+void AHoeCharacter::OnDebugSpawnWalker(const FInputActionValue& Value)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	const FVector Location = GetActorLocation() + GetActorForwardVector() * 200.0f;
+	const FRotator Rotation = (-GetActorForwardVector()).Rotation();
+	AHoeWalkerEnemy* Enemy = World->SpawnActor<AHoeWalkerEnemy>(Location, Rotation, Params);
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Спавн Walker: %s"), *GetNameSafe(Enemy));
+}
+
+void AHoeCharacter::HandleDied()
+{
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор погиб — респавн через 3 с"));
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(105, 3.0f, FColor::Red, TEXT("Погиб — респавн через 3 с"));
+	}
+
+	if (APlayerController* PC = Cast<APlayerController>(Controller))
+	{
+		DisableInput(PC);
+	}
+	GetWorldTimerManager().SetTimer(RespawnTimerHandle, this, &AHoeCharacter::Respawn, 3.0f, false);
+}
+
+void AHoeCharacter::Respawn()
+{
+	Health->ResetHealth();
+	Combat->ReleaseBlock();
+	SetActorLocation(CachedSpawnLocation);
+
+	if (APlayerController* PC = Cast<APlayerController>(Controller))
+	{
+		EnableInput(PC);
+	}
+	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Респавн: HP %.0f/%.0f"), Health->GetCurrent(), Health->GetMax());
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(105, 2.0f, FColor::Green, TEXT("Респавн"));
+	}
 }
 
 void AHoeCharacter::OnSprintStart(const FInputActionValue& Value)

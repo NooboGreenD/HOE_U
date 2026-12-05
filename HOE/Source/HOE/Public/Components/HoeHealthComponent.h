@@ -1,0 +1,50 @@
+#pragma once
+
+#include "Components/ActorComponent.h"
+#include "HoeHealthComponent.generated.h"
+
+class AController;
+class UDamageType;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHoeOnHealthChanged, float, Current, float, Max);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FHoeOnDied);
+
+/**
+ * Пул здоровья (docs/10 спринт 1): 100 HP, слушает OnTakeAnyDamage владельца.
+ * Урон приходит через AHoeCombatComponent::NotifyIncomingHit -> Pawn::TakeDamage.
+ */
+UCLASS(ClassGroup = (HOE), meta = (BlueprintSpawnableComponent))
+class HOE_API UHoeHealthComponent : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:
+	UHoeHealthComponent();
+
+	UPROPERTY(BlueprintAssignable, Category = "HOE|Health")
+	FHoeOnHealthChanged OnHealthChanged;
+
+	UPROPERTY(BlueprintAssignable, Category = "HOE|Health")
+	FHoeOnDied OnDied;
+
+	UFUNCTION(BlueprintPure, Category = "HOE|Health") float GetCurrent() const { return Current; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Health") float GetMax() const { return Max; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Health") bool IsAlive() const { return !bDead && Current > 0.0f; }
+
+	/** Полное восстановление (respawn игрока). */
+	UFUNCTION(BlueprintCallable, Category = "HOE|Health")
+	void ResetHealth();
+
+protected:
+	virtual void BeginPlay() override;
+
+private:
+	UFUNCTION()
+	void HandleAnyDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser);
+
+	void Broadcast();
+
+	float Current = 100.0f;
+	float Max = 100.0f;
+	bool bDead = false;
+};

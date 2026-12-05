@@ -1,0 +1,114 @@
+#include "Enemy/HoeWalkerEnemy.h"
+#include "Components/HoeCombatComponent.h"
+#include "Components/HoeHealthComponent.h"
+#include "Settings/HoeCombatSettings.h"
+
+#include "Engine/DamageEvents.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
+#include "TimerManager.h"
+
+#if ENABLE_DRAW_DEBUG
+#include "DrawDebugHelpers.h"
+#endif
+
+DEFINE_LOG_CATEGORY_STATIC(LogHoeWalker, Log, All);
+
+AHoeWalkerEnemy::AHoeWalkerEnemy()
+{
+	PrimaryActorTick.bCanEverTick = false;
+}
+
+void AHoeWalkerEnemy::BeginPlay()
+{
+	Super::BeginPlay();
+	StartLoop();
+}
+
+void AHoeWalkerEnemy::HandleDied()
+{
+	GetWorldTimerManager().ClearTimer(LoopTimerHandle);
+	GetWorldTimerManager().ClearTimer(StrikeTimerHandle);
+	UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s уничтожен (таймеры сброшены)"), *GetName());
+	Super::HandleDied();
+}
+
+void AHoeWalkerEnemy::StartLoop()
+{
+	GetWorldTimerManager().SetTimer(LoopTimerHandle, this, &AHoeWalkerEnemy::AttackCycle, UHoeCombatSettings::Get().WalkerAttackInterval, true, 1.0f);
+}
+
+void AHoeWalkerEnemy::AttackCycle()
+{
+	UWorld* World = GetWorld();
+	if (!World || !Health->IsAlive())
+	{
+		return;
+	}
+
+	const APawn* Player = UGameplayStatics::GetPlayerPawn(World, 0);
+	if (!Player)
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
+
+	if (FVector::Dist2D(ToPlayer, FVector::ZeroVector) > S.WalkerAttackRangeCm)
+	{
+		UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s: игрок вне досягаемости (%.0f см)"), *GetName(), FVector::Dist2D(ToPlayer, FVector::ZeroVector));
+		return;
+	}
+
+	// Повернуться к игроку и начать замах с телеграфом.
+	SetActorRotation(FRotator(0.0f, FRotator(ToPlayer).Yaw, 0.0f));
+	const FVector Forward = GetActorForwardVector();
+
+	UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s: ЗАМАХ %.1f с (телеграф красный куб)"), *GetName(), S.WalkerWindUpSeconds);
+#if ENABLE_DRAW_DEBUG
+	DrawDebugBox(World, GetActorLocation() + Forward * 80.0f, FVector(35.0f, 35.0f, 35.0f), GetActorRotation(), FColor::Red, false, S.WalkerWindUpSeconds, 0, 3.0f);
+#endif
+
+	GetWorldTimerManager().SetTimer(StrikeTimerHandle, this, &AHoeWalkerEnemy::ExecuteStrike, S.WalkerWindUpSeconds, false);
+}
+
+void AHoeWalkerEnemy::ExecuteStrike()
+{
+	UWorld* World = GetWorld();
+	if (!World || !Health->IsAlive())
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const FVector Center = GetActorLocation() + GetActorForwardVector() * 100.0f;
+
+	FCollisionShape Shape = FCollisionShape::MakeSphere(S.WalkerHitRadiusCm);
+	FCollisionQueryParams Params(TEXT("HoeWalkerStrike"), false, this);
+
+	TArray<FHitResult> Hits;
+	if (World->SweepMultiByChannel(Hits, Center, Center, FQuat::Identity, ECC_Pawn, Shape, Params))
+	{
+		for (const FHitResult& Hit : Hits)
+		{
+			AActor* HitActor = Hit.GetActor();
+			if (!HitActor || HitActor == this)
+			{
+				continue;
+			}
+
+			if (UHoeCombatComponent* PlayerCombat = HitActor->FindComponentByClass<UHoeCombatComponent>())
+			{
+				const FVector Direction = (HitActor->GetActorLocation() - GetActorLocation()).GetSafeNormal();
+				PlayerCombat->NotifyIncomingHit(Direction, S.WalkerDamage);
+				UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s: удар по %s (%.0f урона)"), *GetName(), *HitActor->GetName(), S.WalkerDamage);
+			}
+			else
+			{
+				HitActor->TakeDamage(S.WalkerDamage, FDamageEvent(), nullptr, this);
+			}
+		}
+	}
+}

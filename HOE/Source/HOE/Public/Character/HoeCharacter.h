@@ -7,6 +7,7 @@ class UEnhancedInputComponent;
 class USpringArmComponent;
 class UCameraComponent;
 class UHoeCombatComponent;
+class UHoeHealthComponent;
 class UHoeStaminaComponent;
 class UInputAction;
 class UInputMappingContext;
@@ -38,6 +39,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
 	TObjectPtr<UHoeCombatComponent> Combat;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Health")
+	TObjectPtr<UHoeHealthComponent> Health;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -60,6 +64,13 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Sprint;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Jump;
 
+	/** Миграция ввода в ассеты: если задан (BP-наследник), используется вместо программного IMC. См. docs/QUICKSTART_INPUT_ASSETS.md. */
+	UPROPERTY(EditDefaultsOnly, Category = "HOE|Input")
+	TObjectPtr<UInputMappingContext> ImportedIMC;
+
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnDummy;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnWalker;
+
 	void EnsureProtoInputAssets();
 	void SetupProtoBindings(UEnhancedInputComponent* EnhancedInputComponent);
 
@@ -75,6 +86,13 @@ private:
 	void OnDodge(const FInputActionValue& Value);
 	void OnSprintStart(const FInputActionValue& Value);
 	void OnSprintStop(const FInputActionValue& Value);
+	void OnDebugSpawnDummy(const FInputActionValue& Value);
+	void OnDebugSpawnWalker(const FInputActionValue& Value);
+	void HandleDied();
+	void Respawn();
+
+	FVector CachedSpawnLocation = FVector::ZeroVector;
+	FTimerHandle RespawnTimerHandle;
 
 	// Скорости: шаг 1.6 / бег 4.2 / спринт 6.0 м/с (docs/04 §1).
 	static constexpr float WalkSpeed = 420.0f;
