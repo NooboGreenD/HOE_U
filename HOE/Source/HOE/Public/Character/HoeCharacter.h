@@ -7,6 +7,7 @@ class UEnhancedInputComponent;
 class USpringArmComponent;
 class UCameraComponent;
 class UStaticMeshComponent;
+class AHoeInteractable;
 class UHoeCombatComponent;
 class UHoeHealthComponent;
 class UHoeMetricsLogger;
@@ -119,6 +120,19 @@ private:
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
 	void OnDebugSpawnVent(const FInputActionValue& Value);
+
+	// --- Сеть (спринт 4): сервер-авторитетные действия ---
+	/** E: интеракт уходит серверу (взрывы/шлюзы живут там). */
+	UFUNCTION(Server, Reliable)
+	void ServerInteract(AHoeInteractable* Target);
+	/** Спавны 1-9: класс уходит серверу, реплицируется всем клиентам. */
+	UFUNCTION(Server, Reliable)
+	void ServerDebugSpawn(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
+	UFUNCTION()
+	void HandleHealthChanged(float Current, float Max);
+
+	void SpawnDebugActorOrServer(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
+	void SpawnDebugActor(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
 	/** UFUNCTION обязателен: биндится через Health->OnDied.AddDynamic. */
 	UFUNCTION()
 	void HandleDied();

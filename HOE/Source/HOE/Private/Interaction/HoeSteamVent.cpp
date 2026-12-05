@@ -29,6 +29,9 @@ AHoeSteamVent::AHoeSteamVent()
 	PrimaryActorTick.bCanEverTick = false;
 	InteractableTag = TEXT("SteamVent");
 
+	// Сеть (спринт 4): интерактивы реплицируются с сервера.
+	bReplicates = true;
+
 	ValveMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ValveMesh"));
 	ValveMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	ValveMesh->SetRelativeScale3D(FVector(0.6f, 0.6f, 0.4f));

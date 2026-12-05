@@ -27,6 +27,12 @@ void AHoeCrowdManager::BeginPlay()
 {
 	Super::BeginPlay();
 
+	// Сеть: менеджер и спавн толпы — только на сервере.
+	if (!HasAuthority())
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	APawn* Player = UGameplayStatics::GetPlayerPawn(World, 0);
 	if (!World || !Player)

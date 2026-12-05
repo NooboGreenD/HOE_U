@@ -13,6 +13,10 @@ AHoeDummyEnemy::AHoeDummyEnemy()
 	PrimaryActorTick.bCanEverTick = false;
 	bUseControllerRotationYaw = false;
 
+	// Сеть (спринт 4): враги спавнятся на сервере и реплицируются клиентам.
+	bReplicates = true;
+	bReplicateMovement = true;
+
 	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
 	BodyMesh->SetupAttachment(GetCapsuleComponent());
 	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);

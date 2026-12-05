@@ -21,6 +21,12 @@ void AHoePressurerEnemy::BeginPlay()
 {
 	Super::BeginPlay();
 
+	// Сеть: AI только на сервере.
+	if (!HasAuthority())
+	{
+		return;
+	}
+
 	// Каждый 4-й цикл (25%) — финт. Объектно-привязанный таймер (безопасен при смерти актора).
 	GetWorldTimerManager().SetTimer(FakeTimerHandle, this, &AHoePressurerEnemy::ArmFakeCycle, UHoeCombatSettings::Get().WalkerAttackInterval * 3.0f, true);
 }
