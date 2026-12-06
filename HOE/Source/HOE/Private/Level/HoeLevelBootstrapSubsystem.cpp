@@ -154,11 +154,19 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevelInCurrentWorld()
 	{
 		for (const FWorldContext& Ctx : GEngine->GetWorldContexts())
 		{
-			if (Ctx.WorldType == EWorldType::PIE || Ctx.WorldType == EWorldType::Game)
+			if (Ctx.WorldType != EWorldType::PIE && Ctx.WorldType != EWorldType::Game)
 			{
-				World = Ctx.World;
-				break;
+				continue;
 			}
+			// FWorldContext::World() — метод (не поле); мир может быть ещё не создан.
+			UWorld* CtxWorld = Ctx.World();
+			if (!CtxWorld || CtxWorld->GetNetMode() == NM_Client)
+			{
+				// Спавн авторитарен: в PIE с несколькими клиентами берём серверный/standalone мир.
+				continue;
+			}
+			World = CtxWorld;
+			break;
 		}
 	}
 	if (!World)
