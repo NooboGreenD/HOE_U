@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Топология шарда (Спринт 30 / F4.5): метасервер + 2 dedicated-зоны (West/East) + безголовые клиенты с handoff.
 .DESCRIPTION

@@ -131,7 +131,7 @@
 
 - **Спринт 26 ✅** (F4.1 — шард-стенд, `#74`, подтверждён пользователем): **UHoeServerTelemetrySubsystem** (кадр сервера p50/p95/p99 и хитчи против бюджета тикрейта, подключения, каналы, трафик, память → `Saved/ShardTelemetry/*.json`), маркеры сессий для метрики **крэш-фри сессий** (вход G4), серверный рой ботов `-HoeBots=N` / `hoe.Shard.SpawnBots`, штатный выход `-HoeExitAfterMin`, лаунчер `tools/shard-test/launch_shard_test.ps1` (K зон + M клиентов `-nullrhi`) и агрегатор с вердиктом `aggregate_shard_telemetry.py`. Тест: [QUICKSTART_SHARD_TELEMETRY](QUICKSTART_SHARD_TELEMETRY.md).
 - **Спринт 27 ✅** (F4.2 — эконом-калибровка, `#75`, подтверждён пользователем): **UHoeEconomyLedgerSubsystem** — машиночитаемый журнал экономики `Saved/EconomyLedger/<session>.jsonl` (`hoe-econ-ledger/1`: каждое движение «колёс» с разметкой кран/сток/перенос, каждая `[ECON TX #N]`, почта), идемпотентные `TxId`/`MailId` (повтор отклоняется, коллизия счётчика = FAIL), анти-повтор экономических RPC (`EconOpMinIntervalSeconds`), аудит дрейфа кошельков и почты, консоль `hoe.Econ.Report` / `hoe.Econ.Audit` / `hoe.Econ.DupeTest`, ручки баланса в `UHoeCombatSettings` (config), офлайн-симулятор `tools/economy/economy_sim.py` и агрегатор с вердиктом `aggregate_econ_ledger.py`. Тест: [QUICKSTART_ECONOMY_LEDGER](QUICKSTART_ECONOMY_LEDGER.md).
-- **Спринт 28** (F4.3 — контент-фазы, код готов, ждёт плейтеста). Сезон S1 «Пепел» вынесен в **Game Feature-плагин** `GF_Season1_Ashes` (модуль `HoeSeasonAshes`):
+- **Спринт 28** (F4.3 — контент-фазы, подтверждён прогоном 2026-12-07). Сезон S1 «Пепел» вынесен в **Game Feature-плагин** `GF_Season1_Ashes` (модуль `HoeSeasonAshes`):
   - ядро видит его только через `IHoeSeasonProvider` и фасад `UHoeSeasonSubsystem`;
   - вне сезона: «межсезонье», no-op, прогресс сохраняется в `region_ashwood.json`;
   - расписание контент-волн альфы/беты и kill-switch — `UHoeLiveOpsSettings` (ini, без сборки);
@@ -140,14 +140,14 @@
   - `GameFeatureData` создаёт editor-Python.
 
   Тест: [QUICKSTART_GAME_FEATURE_S1](QUICKSTART_GAME_FEATURE_S1.md).
-- **Спринт 29** (F4.4 — серверная валидация и анти-чит контур 1, код готов, ждёт плейтеста). **UHoeAntiCheatSubsystem** (только авторитет):
+- **Спринт 29** (F4.4 — серверная валидация и анти-чит контур 1, подтверждён прогоном 2026-12-07). **UHoeAntiCheatSubsystem** (только авторитет):
   - движение игроков: скорость в окне 2 с, телепорт, флай; поезд (смещение опоры), респавн и импульсы `LaunchCharacter` — легальны;
     коррекция — возврат в последнюю валидную точку; спринт теперь серверный (`ServerSetSprinting`), движковый `MovementTimeDiscrepancy` включён;
   - добыча: токен-бакет и дальность в `AHoeResourceNode::OnWeaponHit`; RPC: бакеты `Interact`/`Ui`/`Debug`, дальность интеракта,
     санитизация точки прицела; debug-RPC под флагом `AntiCheat.DebugRpcs` (Shipping — выкл);
   - аномалии: `Saved/AntiCheat/<session>.jsonl` (`hoe-anticheat/1`), секция `anticheat` в шард-телеметрии, поля `anticheat_*` в G3,
     агрегатор `tools/anticheat/aggregate_anticheat.py`; консоль `hoe.AC.Status` / `Report` / `Cheat`; флаги `AntiCheat.*`.
-- **Спринт 30** (F4.5 — топология шарда, код готов, ждёт плейтеста). **UHoeShardSubsystem** (сервер с `-HoeShardZone=`):
+- **Спринт 30** (F4.5 — топология шарда, подтверждён прогоном 2026-12-07). **UHoeShardSubsystem** (сервер с `-HoeShardZone=`):
   - статическое зонирование по оси X (`+Zones=` в `HoeShardSettings`): «Бор-Пассаж» = West `X < 1500` (владелец региона) + East;
   - межпроцессный handoff: снапшот `hoe_character_v1` → одноразовый токен метасервера → `ClientTravel` → claim и применение у соседа;
     стабильный `?HoePlayerId` → слот `Player_<id>`; «граница закрыта» при недоступном соседе; пассажиров поезда не передают;

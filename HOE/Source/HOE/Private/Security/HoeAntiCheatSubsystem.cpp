@@ -666,6 +666,12 @@ void UHoeAntiCheatSubsystem::CheckCharacter(ACharacter* Char, FHoeAcPlayerTrack&
 				Track.SpeedStrikes = 0;
 			}
 		}
+		else if (WinDt > KINDA_SMALL_NUMBER)
+		{
+			// Окно ещё не набрано (после коррекции или импульса): аномалию не пишем, но и точку возврата
+			// не двигаем на превышении, иначе она уезжает вперёд вместе со спидхаком.
+			bClean = WinHorizontal / WinDt <= Allowed && WinRise / WinDt <= S.MaxRiseSpeedCm;
+		}
 		if (bClean && Track.SpeedStrikes == 0)
 		{
 			Track.LastGoodLoc = Loc;
