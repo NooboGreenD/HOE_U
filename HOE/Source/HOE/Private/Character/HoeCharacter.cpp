@@ -1516,6 +1516,13 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 		return;
 	}
 
+	// Спринт 25: на постоянной карте «Бор-Пассаж» полигон уже расставлен — не дублируем актёров.
+	if (World->GetMapName().Contains(TEXT("BorPassazh")) && UGameplayStatics::GetActorOfClass(World, AHoeCraftingBench::StaticClass()))
+	{
+		NotifyActorToast(this, 180, 4.0f, FColor::Silver, TEXT("[БОР-ПАССАЖ] Полигон уже стоит на карте — повторный спавн пропущен"));
+		return;
+	}
+
 	// 1) Региональный менеджер экономики, контроллер 9 биомов и режиссёр погоды.
 	AHoeRegionEconomyManager::GetOrSpawn(World);
 	AHoeBiomeManager::GetOrSpawn(World);
