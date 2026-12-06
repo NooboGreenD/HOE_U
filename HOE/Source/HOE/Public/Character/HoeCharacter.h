@@ -11,6 +11,7 @@ class UStaticMeshComponent;
 class AHoeInteractable;
 class UHoeCombatComponent;
 class UHoeInventoryComponent;
+class UHoeResonanceToolComponent;
 class UHoeTaintComponent;
 class UHoeHealthComponent;
 class UHoeFactionComponent;
@@ -58,11 +59,19 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
 	TObjectPtr<UStaticMeshComponent> NoseMesh;
 
+	/** Визуальный силуэт активного оружия из 5 классов арсенала (спринт 19, F3.1 — docs/04 §2.1). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
+	TObjectPtr<UStaticMeshComponent> WeaponMesh;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
 	TObjectPtr<UHoeStaminaComponent> Stamina;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
 	TObjectPtr<UHoeCombatComponent> Combat;
+
+	/** Четыре физических Резонанс-инструмента на шкале перегрева (спринт 19, F3.1 — docs/04 §2.4). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
+	TObjectPtr<UHoeResonanceToolComponent> ResonanceTools;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Health")
 	TObjectPtr<UHoeHealthComponent> Health;
@@ -87,6 +96,7 @@ public:
 	TObjectPtr<UHoeSocialEconomyComponent> Economy;
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleAiming() const { return bRifleAiming; }
 
 	/** Фидбек крафта/прошивки на экран конкретного игрока (работает и в сетевом PIE на 2+ окна). */
 	UFUNCTION(Client, Reliable)
@@ -173,6 +183,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleBestiarySpecies;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SpawnBestiarySpecies;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarricade;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleWeapon;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleResonanceTool;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_UseResonanceTool;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -228,6 +241,9 @@ private:
 	void OnCycleBestiarySpecies(const FInputActionValue& Value);
 	void OnSpawnBestiarySpecies(const FInputActionValue& Value);
 	void OnDebugSpawnBarricade(const FInputActionValue& Value);
+	void OnCycleWeapon(const FInputActionValue& Value);
+	void OnCycleResonanceTool(const FInputActionValue& Value);
+	void OnUseResonanceTool(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -298,6 +314,8 @@ private:
 	void HandleHealthChanged(float Current, float Max);
 
 	void TickTactileCameraSpring();
+	void GetDesiredCameraBase(FVector& OutOffset, float& OutFov) const;
+	void ApplyCameraAimState();
 
 	void SpawnDebugActorOrServer(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
 	void SpawnDebugActor(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
@@ -313,6 +331,7 @@ private:
 	static constexpr float WalkSpeed = 420.0f;
 	static constexpr float SprintSpeed = 600.0f;
 	bool bSprinting = false;
+	bool bRifleAiming = false;
 	bool bOnTrainDeck = false;
 	int32 CurrentCraftCategoryIndex = 0;
 	int32 CurrentCraftRecipeIndex = 0;

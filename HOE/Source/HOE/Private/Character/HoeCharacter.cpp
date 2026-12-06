@@ -10,6 +10,7 @@
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
+#include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
@@ -51,6 +52,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -103,25 +105,37 @@ AHoeCharacter::AHoeCharacter()
 	// Клетка 100 см: корпус 70x50x120 см на уровне -80..+40, нос спереди на высоте груди.
 	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
 	BodyMesh->SetupAttachment(GetCapsuleComponent());
+	BodyMesh->SetMobility(EComponentMobility::Movable);
 	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	BodyMesh->SetRelativeLocation(FVector(0.0f, 0.0f, -20.0f));
 	BodyMesh->SetRelativeScale3D(FVector(0.7f, 0.5f, 1.2f));
 
 	NoseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("NoseMesh"));
 	NoseMesh->SetupAttachment(BodyMesh);
+	NoseMesh->SetMobility(EComponentMobility::Movable);
 	NoseMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	NoseMesh->SetRelativeLocation(FVector(45.0f, 0.0f, 25.0f));
 	NoseMesh->SetRelativeScale3D(FVector(0.18f, 0.18f, 0.18f));
+
+	WeaponMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WeaponMesh"));
+	WeaponMesh->SetupAttachment(GetCapsuleComponent());
+	WeaponMesh->SetMobility(EComponentMobility::Movable);
+	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	WeaponMesh->SetRelativeLocation(FVector(42.0f, 34.0f, 8.0f));
+	WeaponMesh->SetRelativeRotation(FRotator(38.0f, -8.0f, 12.0f));
+	WeaponMesh->SetRelativeScale3D(FVector(0.08f, 0.08f, 0.92f));
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
 	if (CubeMesh.Succeeded())
 	{
 		BodyMesh->SetStaticMesh(CubeMesh.Object);
 		NoseMesh->SetStaticMesh(CubeMesh.Object);
+		WeaponMesh->SetStaticMesh(CubeMesh.Object);
 	}
 
 	Stamina = CreateDefaultSubobject<UHoeStaminaComponent>(TEXT("Stamina"));
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
+	ResonanceTools = CreateDefaultSubobject<UHoeResonanceToolComponent>(TEXT("ResonanceTools"));
 	Health = CreateDefaultSubobject<UHoeHealthComponent>(TEXT("Health"));
 	Metrics = CreateDefaultSubobject<UHoeMetricsLogger>(TEXT("Metrics"));
 	Factions = CreateDefaultSubobject<UHoeFactionComponent>(TEXT("Factions"));
@@ -214,6 +228,50 @@ void AHoeCharacter::RefreshBodyVisuals()
 		? FLinearColor(1.15f, 0.68f, 0.18f, 1.0f)
 		: FLinearColor(0.480f, 0.285f, 0.075f, 1.0f);
 	FHoePaletteHelper::ApplyCustomColor(NoseMesh, VisorColor, (Implants >= 3) ? 0.18f : 0.28f);
+
+	// Силуэт оружия правой руки по 5 каноническим классам арсенала (спринт 19, docs/04 §2.1).
+	if (WeaponMesh)
+	{
+		const EHoeWeaponClass WClass = Combat ? Combat->GetWeaponClass() : EHoeWeaponClass::SwordAndShield;
+		switch (WClass)
+		{
+			case EHoeWeaponClass::Polearm:
+				WeaponMesh->SetRelativeLocation(FVector(58.0f, 36.0f, 24.0f));
+				WeaponMesh->SetRelativeRotation(FRotator(54.0f, -6.0f, 8.0f));
+				WeaponMesh->SetRelativeScale3D(FVector(0.06f, 0.06f, 2.05f));
+				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::TarredTimber);
+				break;
+
+			case EHoeWeaponClass::HeavyTwoHander:
+				WeaponMesh->SetRelativeLocation(FVector(48.0f, 34.0f, 20.0f));
+				WeaponMesh->SetRelativeRotation(FRotator(34.0f, -14.0f, 18.0f));
+				WeaponMesh->SetRelativeScale3D(FVector(0.24f, 0.10f, 1.48f));
+				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::RailSteel);
+				break;
+
+			case EHoeWeaponClass::SteamRifle:
+				WeaponMesh->SetRelativeLocation(FVector(62.0f, 32.0f, 24.0f));
+				WeaponMesh->SetRelativeRotation(FRotator(88.0f, 0.0f, 0.0f));
+				WeaponMesh->SetRelativeScale3D(FVector(0.09f, 0.09f, 1.38f));
+				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::WornBrass);
+				break;
+
+			case EHoeWeaponClass::ResonatorBlade:
+				WeaponMesh->SetRelativeLocation(FVector(46.0f, 34.0f, 10.0f));
+				WeaponMesh->SetRelativeRotation(FRotator(44.0f, -8.0f, 10.0f));
+				WeaponMesh->SetRelativeScale3D(FVector(0.07f, 0.04f, 1.05f));
+				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::ColdVeinPulse);
+				break;
+
+			case EHoeWeaponClass::SwordAndShield:
+			default:
+				WeaponMesh->SetRelativeLocation(FVector(42.0f, 34.0f, 8.0f));
+				WeaponMesh->SetRelativeRotation(FRotator(38.0f, -8.0f, 12.0f));
+				WeaponMesh->SetRelativeScale3D(FVector(0.08f, 0.05f, 0.92f));
+				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::RailSteel);
+				break;
+		}
+	}
 }
 
 void AHoeCharacter::BaseChange()
@@ -344,6 +402,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_CycleBestiarySpecies = MakeAxis1D(TEXT("IA_CycleBestiarySpecies"));
 	IA_SpawnBestiarySpecies = MakeAxis1D(TEXT("IA_SpawnBestiarySpecies"));
 	IA_DebugSpawnBarricade = MakeAxis1D(TEXT("IA_DebugSpawnBarricade"));
+	IA_CycleWeapon = MakeAxis1D(TEXT("IA_CycleWeapon"));
+	IA_CycleResonanceTool = MakeAxis1D(TEXT("IA_CycleResonanceTool"));
+	IA_UseResonanceTool = MakeAxis1D(TEXT("IA_UseResonanceTool"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -421,6 +482,10 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_CycleBestiarySpecies, EKeys::RightBracket);
 	ProtoIMC->MapKey(IA_SpawnBestiarySpecies, EKeys::LeftBracket);
 	ProtoIMC->MapKey(IA_DebugSpawnBarricade, EKeys::Backslash);
+	ProtoIMC->MapKey(IA_CycleWeapon, EKeys::Tab);
+	ProtoIMC->MapKey(IA_CycleResonanceTool, EKeys::Equals);
+	ProtoIMC->MapKey(IA_UseResonanceTool, EKeys::MiddleMouseButton);
+	ProtoIMC->MapKey(IA_UseResonanceTool, EKeys::Hyphen);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -475,6 +540,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_CycleBestiarySpecies, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleBestiarySpecies);
 	Input->BindAction(IA_SpawnBestiarySpecies, ETriggerEvent::Started, this, &AHoeCharacter::OnSpawnBestiarySpecies);
 	Input->BindAction(IA_DebugSpawnBarricade, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarricade);
+	Input->BindAction(IA_CycleWeapon, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleWeapon);
+	Input->BindAction(IA_CycleResonanceTool, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleResonanceTool);
+	Input->BindAction(IA_UseResonanceTool, ETriggerEvent::Started, this, &AHoeCharacter::OnUseResonanceTool);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -516,12 +584,52 @@ void AHoeCharacter::OnAttackHeavy(const FInputActionValue& Value)
 
 void AHoeCharacter::OnBlockStart(const FInputActionValue& Value)
 {
+	if (Combat && Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
+	{
+		bRifleAiming = true;
+		ApplyCameraAimState();
+		return;
+	}
 	Combat->PressBlock();
 }
 
 void AHoeCharacter::OnBlockStop(const FInputActionValue& Value)
 {
+	if (bRifleAiming)
+	{
+		bRifleAiming = false;
+		ApplyCameraAimState();
+	}
 	Combat->ReleaseBlock();
+}
+
+void AHoeCharacter::OnCycleWeapon(const FInputActionValue& Value)
+{
+	if (bRifleAiming)
+	{
+		bRifleAiming = false;
+		ApplyCameraAimState();
+	}
+	if (Combat)
+	{
+		Combat->CycleWeaponClass();
+	}
+}
+
+void AHoeCharacter::OnCycleResonanceTool(const FInputActionValue& Value)
+{
+	if (ResonanceTools)
+	{
+		ResonanceTools->CycleActiveTool();
+	}
+}
+
+void AHoeCharacter::OnUseResonanceTool(const FInputActionValue& Value)
+{
+	if (ResonanceTools)
+	{
+		ResonanceTools->TryUseActiveTool();
+	}
 }
 
 void AHoeCharacter::OnParry(const FInputActionValue& Value)
@@ -1694,10 +1802,46 @@ void AHoeCharacter::ApplyLocalTactileImpulse(EHoeTactileImpulse Impulse, float I
 		true);
 }
 
+void AHoeCharacter::GetDesiredCameraBase(FVector& OutOffset, float& OutFov) const
+{
+	if (bRifleAiming && Combat && Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
+	{
+		// Стрелковый зум ×2.2 от третьего лица (овер-плечо FOV 32°, без 1PP — docs/04 §1).
+		OutOffset = FVector(45.0f, 52.0f, 36.0f);
+		OutFov = 32.0f;
+	}
+	else
+	{
+		OutOffset = FVector(0.0f, 40.0f, 30.0f);
+		OutFov = 70.0f;
+	}
+}
+
+void AHoeCharacter::ApplyCameraAimState()
+{
+	FVector BaseOffset;
+	float BaseFov = 70.0f;
+	GetDesiredCameraBase(BaseOffset, BaseFov);
+
+	if (CameraBoom)
+	{
+		CameraBoom->SocketOffset = BaseOffset;
+	}
+	if (FollowCamera)
+	{
+		FollowCamera->SetFieldOfView(BaseFov);
+	}
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->MaxWalkSpeed = bRifleAiming ? 240.0f : (bSprinting ? SprintSpeed : WalkSpeed);
+	}
+}
+
 void AHoeCharacter::TickTactileCameraSpring()
 {
-	const FVector BaseOffset(0.0f, 40.0f, 30.0f);
-	constexpr float BaseFov = 70.0f;
+	FVector BaseOffset;
+	float BaseFov = 70.0f;
+	GetDesiredCameraBase(BaseOffset, BaseFov);
 
 	TactileElapsedSec += 0.016f;
 	if (TactileElapsedSec >= TactileDurationSec || !CameraBoom || !FollowCamera)
@@ -1831,6 +1975,8 @@ void AHoeCharacter::HandleDied()
 
 void AHoeCharacter::Respawn()
 {
+	bRifleAiming = false;
+	ApplyCameraAimState();
 	Health->ResetHealth();
 	Combat->ReleaseBlock();
 	SetActorLocation(CachedSpawnLocation);
@@ -1846,11 +1992,11 @@ void AHoeCharacter::Respawn()
 void AHoeCharacter::OnSprintStart(const FInputActionValue& Value)
 {
 	bSprinting = true;
-	GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+	ApplyCameraAimState();
 }
 
 void AHoeCharacter::OnSprintStop(const FInputActionValue& Value)
 {
 	bSprinting = false;
-	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+	ApplyCameraAimState();
 }

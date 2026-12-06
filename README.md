@@ -25,6 +25,8 @@
 | [11 — Нарративный дизайн](docs/11_narrative_design.md) | Арка Садовника по битам, квест-контейнеры, NPC-ансамбль поезда | v0.4 |
 | [12 — Бестиарий](docs/12_bestiary.md) | Классы угрозы, релизный сет по 9 зонам, правила encounters | v0.4 |
 | [13 — Визуальные конструкции](docs/13_biome_visual_construction.md) | Кит-составы биомов на базе референсов, стандарт станций, тримы, концепт-арт | v0.6 |
+| [14 — Вертикал-слайс F2](docs/14_vertical_slice_plan.md) | Отчёт по слайсу «Пепельный бор» (спринты 10–18, закрыт ✅) | v1.0 |
+| [15 — План производства F3](docs/15_f3_production_plan.md) | Полный системный контур и 9 зон релиза (спринты 19–24) | v0.1 |
 | [Референсы](docs/assets/references/README.md) | Маппинг визуальных референсов | v0.1 |
 
 ## Быстрая навигация по репозиторию
@@ -50,6 +52,8 @@ docs/QUICKSTART_G2_PLAYTEST.md — сквозной прогон слайса «
 docs/QUICKSTART_PERSISTENCE_VISUALS.md — Persistence, 3-слойная палитра/ландмарки и Editor-пайплайн (спринт 16)
 docs/QUICKSTART_BESTIARY.md — экология и бестиарий «Пепельного бора»: 5 видов и обряд пощады (спринт 17)
 docs/QUICKSTART_AUDIO_PLAYTEST.md — аудио-контур/MetaSounds, баррикады и Standalone-запуск G2 (спринт 18)
+docs/15_f3_production_plan.md — инженерный план фазы F3 (спринты 19–24)
+docs/QUICKSTART_ARSENAL_TOOLS.md — 5 классов оружия, слабые точки/финты и 4 Резонанс-инструмента (спринт 19)
 tools/playtest-kpi/aggregate_g2_kpis.py — агрегатор отчётов когорты закрытого теста (100 игроков)
 tools/playtest-kpi/launch_dedicated_server.ps1 — запуск Dedicated-сервера слайса UE 5.8
 tools/playtest-kpi/launch_closed_playtest.ps1 — запуск Standalone-клиентов закрытого теста (-game)
