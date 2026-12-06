@@ -405,7 +405,7 @@ void UHoeResonanceToolComponent::ExecuteVeinSense()
 
 	struct FSensePing
 	{
-		float DistCm = 0.0f;
+		double DistCm = 0.0;
 		FString Label;
 	};
 	TArray<FSensePing> Pings;
