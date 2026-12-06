@@ -15,7 +15,7 @@
 | **Спринт 21** | **F3.3** | **Территориальные правила PvP, Риск-зона «Шов», Страхование и Караваны снабжения:** Покровительство PvE -> Флаг Пограничья `[←]` / Кровяные за голову -> «Шов» `AHoeSeamRiftZone` (`SeamFullLoot`, жила `×3`, походный тюк павшего `AHoeLootSatchel`, страховка Жестянщиков + 1 защищённый слот «Узла» `[PgDn]`) + паровой караван `AHoeSupplyCaravan` `[PgUp]` (конвой vs саботаж пломбы) | `docs/04 §9, §10` | ✅ закрыт (`#30`) |
 | **Спринт 22** | **F3.4** | **Расширение мира до всех 9 провинций канона (часть I — Колыбель и Оковье Tier I–III) + дипломатия и контракты всех 7 фракций:** `EHoeBiomeId` / `UHoeBiomeCatalogAsset` / `AHoeBiomeManager` (`[Insert]`), 9 станционных кож `AHoeStationHub::ApplyBiomeSkin`, 44 контракта всех 7 сил и дипломатическое трение соперников | `docs/02 §4, §6`, `docs/06 §2–3`, `docs/13 §5` | ✅ закрыт (`#31`) |
 | **Спринт 23** | **F3.5** | **Высокоуровневый фронтир Дикобережья и Полосы Шва (Tier IV–VI) + Хранитель Класса IV:** системные профили *Каймы ржавых дюн*, *Грибных низин* (вечная Тревога, Тлен `×2`), *Капища Углей* (осада PvP) и *Полосы Шва* (вечная Явь, `SeamFullLoot`) + кооперативный рейд-флагман **`AHoeNodeGuardianBoss` («Узел-Хранитель», `[Delete]`)** с 3 пилонами `AHoeGuardianConduitPylon` и гашением выброса «Стынью»/паром | `docs/06 §2, §3.6–3.9`, `docs/12 §2, §5` | ✅ закрыт (`#31`) |
-| **Спринт 24** | **F3.6** | **Личные купе и цеховые платформы «Вечного Состава» (`VWS`) + кампания сезона S1 «Пепел» -> Gate G3:** 4-вагонный «Вечный Состав» (`AHoeTrainCar`, перрон `36 м`), купе `UHoeVwsCompartmentComponent` + `AHoeCompartmentRack` + `AHoeVwsPavilion` (`[Backspace]`), цеховая наковальня `AHoeGuildPlatformAnvil` (`Tier I–III`), кампания `AHoeSeasonCampaignManager` + `AHoeCampaignChronicleBoard` + `AHoeWorldSeasonScar` (`[Enter]`) и экспорт **Альфа-гейта G3** (`[.]`) | `docs/04 §11`, `docs/07 §8`, `docs/11 §2` | 🔍 на плейтесте (`#32`) |
+| **Спринт 24** | **F3.6** | **Личные купе и цеховые платформы «Вечного Состава» (`VWS`) + кампания сезона S1 «Пепел» -> Gate G3:** 4-вагонный «Вечный Состав» (`AHoeTrainCar`, перрон `36 м`), купе `UHoeVwsCompartmentComponent` + `AHoeCompartmentRack` + `AHoeVwsPavilion` (`[Backspace]`), цеховая наковальня `AHoeGuildPlatformAnvil` (`Tier I–III`), кампания `AHoeSeasonCampaignManager` + `AHoeCampaignChronicleBoard` + `AHoeWorldSeasonScar` (`[Enter]`) и экспорт **Альфа-гейта G3** (`[.]`) | `docs/04 §11`, `docs/07 §8`, `docs/11 §2` | ✅ подтверждён плейтестом, G3 пройден (`#32`) |
 
 ---
 
@@ -116,7 +116,7 @@
 
 ---
 
-## 5. Спринт 24 (F3.6 + Альфа-гейт G3) — поставка `#32` (на плейтесте 🔍, закрывает Фазу F3)
+## 5. Спринт 24 (F3.6 + Альфа-гейт G3) — поставка `#32` (✅ подтверждён, закрывает Фазу F3)
 
 ### 5.1. 4-вагонный «Вечный Состав», личное купе `VWS` и цеховые платформы (`UHoeVwsCompartmentComponent`, `AHoeCompartmentRack`, `AHoeGuildPlatformAnvil`, `AHoeVwsPavilion`)
 

@@ -7,6 +7,7 @@
 #include "Components/HoeMetricsLogger.h"
 #include "Contracts/HoeContractLibrary.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Economy/HoeEconomyLedgerSubsystem.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "PvP/HoePvpTerritoryComponent.h"
@@ -148,6 +149,12 @@ void UHoeSocialEconomyComponent::BeginPlay()
 			Wheels = FMath::Max(0, UHoeCombatSettings::Get().StartingWheels);
 		}
 
+		// Журнал экономики (Спринт 27): стартовый паёк — база кошелька, не кран.
+		if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+		{
+			Ledger->RecordWalletBaseline(this, TEXT("start"));
+		}
+
 		if (UWorld* World = GetWorld())
 		{
 			AHoeRegionEconomyManager::GetOrSpawn(World);
@@ -157,6 +164,15 @@ void UHoeSocialEconomyComponent::BeginPlay()
 
 void UHoeSocialEconomyComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	const AActor* OwnerActor = GetOwner();
+	if (OwnerActor && OwnerActor->HasAuthority())
+	{
+		if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+		{
+			Ledger->RecordWalletDetached(this);
+		}
+	}
+
 	if (UWorld* World = GetWorld())
 	{
 		World->GetTimerManager().ClearTimer(MailTransitTimerHandle);
@@ -200,6 +216,19 @@ int32 UHoeSocialEconomyComponent::GetInTransitMailCount() const
 	return Transit;
 }
 
+int32 UHoeSocialEconomyComponent::GetPendingMailWheels(bool bDeliveredOnly) const
+{
+	int32 Total = 0;
+	for (const FHoeMailMessage& Msg : Inbox)
+	{
+		if (!bDeliveredOnly || Msg.bDelivered)
+		{
+			Total += FMath::Max(0, Msg.AttachedWheels);
+		}
+	}
+	return Total;
+}
+
 float UHoeSocialEconomyComponent::GetMinRemainingTransitSeconds() const
 {
 	float Best = 0.0f;
@@ -229,6 +258,11 @@ void UHoeSocialEconomyComponent::AddWheels(int32 Amount, const TCHAR* Reason)
 	Wheels += Amount;
 	UE_LOG(LogHoePlayerEcon, Log, TEXT("[HOE] %s: +%d колёс (%s) -> баланс %d"),
 		*Callsign, Amount, Reason ? Reason : TEXT("начисление"), Wheels);
+
+	if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		Ledger->RecordWalletDelta(this, Amount, Reason ? Reason : TEXT(""));
+	}
 }
 
 bool UHoeSocialEconomyComponent::TrySpendWheels(int32 Amount, const TCHAR* Reason)
@@ -247,6 +281,11 @@ bool UHoeSocialEconomyComponent::TrySpendWheels(int32 Amount, const TCHAR* Reaso
 	Wheels -= Amount;
 	UE_LOG(LogHoePlayerEcon, Log, TEXT("[HOE] %s: -%d колёс (%s) -> баланс %d"),
 		*Callsign, Amount, Reason ? Reason : TEXT("списание"), Wheels);
+
+	if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		Ledger->RecordWalletDelta(this, -Amount, Reason ? Reason : TEXT(""));
+	}
 	return true;
 }
 
@@ -292,6 +331,15 @@ void UHoeSocialEconomyComponent::EnqueueIncomingMail(const FHoeMailMessage& Mail
 	if (!OwnerActor || !OwnerActor->HasAuthority())
 	{
 		return;
+	}
+
+	// Идемпотентность MailId (Спринт 27): повтор того же письма в ящик не кладётся.
+	if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		if (!Ledger->AdmitMailEnqueue(this, Mail))
+		{
+			return;
+		}
 	}
 
 	FHoeMailMessage Copy = Mail;
@@ -385,6 +433,7 @@ int32 UHoeSocialEconomyComponent::ClaimReadyMail(
 
 	int32 ClaimedMessages = 0;
 	FString LastSubject;
+	UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this);
 
 	for (int32 i = Inbox.Num() - 1; i >= 0; --i)
 	{
@@ -396,6 +445,12 @@ int32 UHoeSocialEconomyComponent::ClaimReadyMail(
 		// Атомарно изымаем запись из ящика ДО выдачи наград (защита от повторного чтения / дюпа, docs/05 §10).
 		const FHoeMailMessage Msg = Inbox[i];
 		Inbox.RemoveAt(i);
+
+		// Письмо выдаётся не более одного раза за сессию (повтор после отката/гонки только изымается).
+		if (Ledger && !Ledger->TryConsumeMailClaim(this, Msg))
+		{
+			continue;
+		}
 		++ClaimedMessages;
 		LastSubject = Msg.Subject;
 
@@ -934,4 +989,10 @@ void UHoeSocialEconomyComponent::RestoreSnapshot(
 	Inbox = InInbox;
 	LastNotifiedDeliveredCount = GetReadyMailCount();
 	StartTransitTimerIfNeeded();
+
+	// Восстановление снапшота — новая база кошелька и почты в журнале (не кран и не дюп).
+	if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		Ledger->RecordWalletBaseline(this, TEXT("restore"));
+	}
 }

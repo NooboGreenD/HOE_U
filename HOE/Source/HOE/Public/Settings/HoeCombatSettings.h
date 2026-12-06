@@ -170,6 +170,11 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 TelegraphPostageWheels = 2;
 	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "1.0")) float TelegraphWireDelaySeconds = 4.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "1.0")) float RailParcelDelaySeconds = 12.0f;
+	// --- Эконом-калибровка F4.2 (Спринт 27, docs/16 §3): ручки баланса и журнал транзакций ---
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 GuildTreasuryContributionWheels = 10;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0")) int32 GuildPlatformUpgradeCostPerTier = 25;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "0.0", ClampMax = "5.0")) float EconOpMinIntervalSeconds = 0.25f;
+	UPROPERTY(EditAnywhere, Config, Category = "Economy") bool bEnableEconomyLedger = true;
 
 	// --- Метрики плейтеста и KPI вертикал-слайса G2 (docs/10 §7, docs/07 §3, docs/14 E8, спринт 15) ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;

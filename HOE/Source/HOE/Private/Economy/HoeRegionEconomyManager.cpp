@@ -3,6 +3,7 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Economy/HoeEconomyLedgerSubsystem.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
@@ -17,6 +18,39 @@
 #include "Net/UnrealNetwork.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeEconomy, Log, All);
+
+namespace
+{
+	/** Строка JSONL-журнала для [ECON TX #N] (Спринт 27, docs/16 §3). */
+	void LedgerTx(const UObject* WorldContext, const FHoeLedgerTx& Tx)
+	{
+		if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(WorldContext))
+		{
+			Ledger->RecordTx(Tx);
+		}
+	}
+
+	/** RAII-охрана экономической операции: анти-повтор RPC на входе, выход на любом return. */
+	struct FHoeEconOpGuard
+	{
+		AHoeRegionEconomyManager* Manager = nullptr;
+		bool bAdmitted = false;
+
+		FHoeEconOpGuard(AHoeRegionEconomyManager* InManager, const UHoeSocialEconomyComponent* Econ, const TCHAR* Op, FString& OutMessage)
+			: Manager(InManager)
+		{
+			bAdmitted = Manager && Manager->BeginEconOp(Econ, Op, OutMessage);
+		}
+
+		~FHoeEconOpGuard()
+		{
+			if (bAdmitted && Manager)
+			{
+				Manager->EndEconOp();
+			}
+		}
+	};
+}
 
 AHoeRegionEconomyManager::AHoeRegionEconomyManager()
 {
@@ -288,6 +322,12 @@ bool AHoeRegionEconomyManager::TryBuyOrReclaimLot(APawn* BuyerPawn, FString& Out
 		return false;
 	}
 
+	FHoeEconOpGuard OpGuard(this, BuyerEcon, TEXT("AUCTION_BUY"), OutMessage);
+	if (!OpGuard.bAdmitted)
+	{
+		return false;
+	}
+
 	if (AuctionLots.Num() == 0)
 	{
 		OutMessage = TEXT("Аукцион «Пепельный бор»: витрина пуста — выстави свой лот (режим H -> E)");
@@ -303,9 +343,19 @@ bool AHoeRegionEconomyManager::TryBuyOrReclaimLot(APawn* BuyerPawn, FString& Out
 		AuctionLots.RemoveAt(Idx);
 		BuyerInv->AddItem(Lot.ItemId, Lot.Count);
 
-		const int32 TxId = ++NextTransactionId;
+		const int32 TxId = AllocateTxId();
 		UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] AUCTION_RECLAIM | Owner=%s | Lot=#%d | Item=%s x%d"),
 			TxId, *BuyerEcon->GetCallsign(), Lot.LotId, *Lot.ItemId.ToString(), Lot.Count);
+		{
+			FHoeLedgerTx Tx;
+			Tx.TxId = TxId;
+			Tx.Type = TEXT("AUCTION_RECLAIM");
+			Tx.Actor = BuyerEcon->GetCallsign();
+			Tx.LotId = Lot.LotId;
+			Tx.ItemId = Lot.ItemId;
+			Tx.ItemCount = Lot.Count;
+			LedgerTx(this, Tx);
+		}
 
 		OutMessage = FString::Printf(TEXT("Аукцион: снят собственный лот #%d «%s» ×%d (возвращён в сумку)"),
 			Lot.LotId, *Lot.ItemDisplayName, Lot.Count);
@@ -326,13 +376,14 @@ bool AHoeRegionEconomyManager::TryBuyOrReclaimLot(APawn* BuyerPawn, FString& Out
 	const int32 TaxPct = FMath::Clamp(UHoeCombatSettings::Get().AuctionTaxPct, 0, 50);
 	const int32 TaxWheels = FMath::Max(1, FMath::RoundToInt(static_cast<float>(Lot.PriceWheels * TaxPct) / 100.0f));
 	const int32 SellerNet = FMath::Max(0, Lot.PriceWheels - TaxWheels);
+	int32 PayoutMailId = 0;
 
 	if (!Lot.bStationSupply)
 	{
 		if (UHoeSocialEconomyComponent* SellerEcon = FindPlayerByCallsign(Lot.SellerCallsign))
 		{
 			FHoeMailMessage PayoutMail;
-			PayoutMail.MailId = NextMailId++;
+			PayoutMail.MailId = AllocateMailId();
 			PayoutMail.Kind = EHoeMailKind::TelegraphWire;
 			PayoutMail.SenderCallsign = TEXT("Биржа Бор-Пассажа");
 			PayoutMail.Subject = FString::Printf(TEXT("Выручка за лот #%d «%s» (налог Синода %d к.)"),
@@ -341,14 +392,45 @@ bool AHoeRegionEconomyManager::TryBuyOrReclaimLot(APawn* BuyerPawn, FString& Out
 			PayoutMail.RemainingTransitSeconds = ComputeTransitDelaySeconds(false);
 			PayoutMail.bDelivered = false;
 			SellerEcon->EnqueueIncomingMail(PayoutMail);
+			PayoutMailId = PayoutMail.MailId;
 		}
 	}
 
-	const int32 TxId = ++NextTransactionId;
+	const int32 TxId = AllocateTxId();
 	UE_LOG(LogHoeEconomy, Log,
 		TEXT("[ECON TX #%d] AUCTION_BUY | Region=%s | Buyer=%s | Seller=%s | Item=%s x%d | Gross=%d | Tax=%d | Net=%d"),
 		TxId, *Lot.RegionId.ToString(), *BuyerEcon->GetCallsign(), *Lot.SellerCallsign,
 		*Lot.ItemId.ToString(), Lot.Count, Lot.PriceWheels, TaxWheels, SellerNet);
+	{
+		// Деньги покупателя (перенос из кошелька) расходятся так: станционный лот — целиком в сток;
+		// лот игрока — налог Синода в сток, выручка в почту продавцу (или в сток, если продавца нет в мире).
+		FHoeLedgerTx Tx;
+		Tx.TxId = TxId;
+		Tx.Type = TEXT("AUCTION_BUY");
+		Tx.Actor = BuyerEcon->GetCallsign();
+		Tx.Counterparty = Lot.SellerCallsign;
+		Tx.LotId = Lot.LotId;
+		Tx.ItemId = Lot.ItemId;
+		Tx.ItemCount = Lot.Count;
+		Tx.MailId = PayoutMailId;
+		Tx.WheelsGross = Lot.PriceWheels;
+		if (Lot.bStationSupply)
+		{
+			Tx.SinkWheels = Lot.PriceWheels;
+			Tx.Note = TEXT("station_supply");
+		}
+		else if (PayoutMailId > 0)
+		{
+			Tx.SinkWheels = Lot.PriceWheels - SellerNet;
+			Tx.EscrowWheels = SellerNet;
+		}
+		else
+		{
+			Tx.SinkWheels = Lot.PriceWheels;
+			Tx.Note = TEXT("payout_lost_seller_offline");
+		}
+		LedgerTx(this, Tx);
+	}
 
 	if (UHoeMetricsLogger* Metrics = BuyerPawn->FindComponentByClass<UHoeMetricsLogger>())
 	{
@@ -371,6 +453,12 @@ bool AHoeRegionEconomyManager::TryListPlayerItem(APawn* SellerPawn, FString& Out
 	UHoeSocialEconomyComponent* SellerEcon = SellerPawn->FindComponentByClass<UHoeSocialEconomyComponent>();
 	UHoeInventoryComponent* SellerInv = SellerPawn->FindComponentByClass<UHoeInventoryComponent>();
 	if (!SellerEcon || !SellerInv)
+	{
+		return false;
+	}
+
+	FHoeEconOpGuard OpGuard(this, SellerEcon, TEXT("AUCTION_LIST"), OutMessage);
+	if (!OpGuard.bAdmitted)
 	{
 		return false;
 	}
@@ -410,10 +498,21 @@ bool AHoeRegionEconomyManager::TryListPlayerItem(APawn* SellerPawn, FString& Out
 
 	SellerEcon->SetSelectedIndex(AuctionLots.Num() - 1);
 
-	const int32 TxId = ++NextTransactionId;
+	const int32 TxId = AllocateTxId();
 	UE_LOG(LogHoeEconomy, Log,
 		TEXT("[ECON TX #%d] AUCTION_LIST | Region=AshPine | Seller=%s | Lot=#%d | Item=%s x%d | Price=%d"),
 		TxId, *SellerEcon->GetCallsign(), NewLot.LotId, *ItemId.ToString(), Count, PriceWheels);
+	{
+		FHoeLedgerTx Tx;
+		Tx.TxId = TxId;
+		Tx.Type = TEXT("AUCTION_LIST");
+		Tx.Actor = SellerEcon->GetCallsign();
+		Tx.LotId = NewLot.LotId;
+		Tx.ItemId = ItemId;
+		Tx.ItemCount = Count;
+		Tx.WheelsGross = PriceWheels;
+		LedgerTx(this, Tx);
+	}
 
 	if (UHoeMetricsLogger* Metrics = SellerPawn->FindComponentByClass<UHoeMetricsLogger>())
 	{
@@ -439,6 +538,12 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 		return false;
 	}
 
+	FHoeEconOpGuard OpGuard(this, Econ, TEXT("GUILD_JOIN_OR_FOUND"), OutMessage);
+	if (!OpGuard.bAdmitted)
+	{
+		return false;
+	}
+
 	if (Econ->GetGuildId() > 0)
 	{
 		OutMessage = FString::Printf(TEXT("Ты уже состоишь в цехе «%s»"), *Econ->GetGuildName());
@@ -452,9 +557,17 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 		++Existing.MemberCount;
 		Econ->SetGuildMembership(Existing.GuildId, Existing.GuildName);
 
-		const int32 TxId = ++NextTransactionId;
+		const int32 TxId = AllocateTxId();
 		UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_JOIN | Player=%s | Guild=%s (#%d) | Members=%d"),
 			TxId, *Econ->GetCallsign(), *Existing.GuildName, Existing.GuildId, Existing.MemberCount);
+		{
+			FHoeLedgerTx Tx;
+			Tx.TxId = TxId;
+			Tx.Type = TEXT("GUILD_JOIN");
+			Tx.Actor = Econ->GetCallsign();
+			Tx.Guild = Existing.GuildName;
+			LedgerTx(this, Tx);
+		}
 
 		OutMessage = FString::Printf(TEXT("Цех: ты принят в «%s» (участников: %d, склад ячеек: %d)"),
 			*Existing.GuildName, Existing.MemberCount, Existing.Storage.Num());
@@ -498,9 +611,20 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 		Factions->AddRep(UHoeFactionComponent::TinkersFactionId, 2);
 	}
 
-	const int32 TxId = ++NextTransactionId;
+	const int32 TxId = AllocateTxId();
 	UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_FOUND | Founder=%s | Guild=%s (#%d) | Fee=%d"),
 		TxId, *Econ->GetCallsign(), *NewGuild.GuildName, NewGuild.GuildId, CreationFee);
+	{
+		FHoeLedgerTx Tx;
+		Tx.TxId = TxId;
+		Tx.Type = TEXT("GUILD_FOUND");
+		Tx.Actor = Econ->GetCallsign();
+		Tx.Guild = NewGuild.GuildName;
+		Tx.ItemId = FHoeCraftLibrary::BrassId();
+		Tx.ItemCount = 2;  // стартовый паёк склада — кран предметов
+		Tx.WheelsGross = CreationFee;
+		LedgerTx(this, Tx);
+	}
 
 	if (UHoeMetricsLogger* Metrics = ActorPawn->FindComponentByClass<UHoeMetricsLogger>())
 	{
@@ -526,6 +650,12 @@ bool AHoeRegionEconomyManager::TryUpgradeGuildPlatform(APawn* MemberPawn, FStrin
 		return false;
 	}
 
+	FHoeEconOpGuard OpGuard(this, Econ, TEXT("GUILD_PLATFORM_UPGRADE"), OutMessage);
+	if (!OpGuard.bAdmitted)
+	{
+		return false;
+	}
+
 	if (Econ->GetGuildId() <= 0)
 	{
 		return TryJoinOrFoundGuild(MemberPawn, OutMessage);
@@ -544,7 +674,7 @@ bool AHoeRegionEconomyManager::TryUpgradeGuildPlatform(APawn* MemberPawn, FStrin
 		return true;
 	}
 
-	const int32 UpgradeCost = 25 * Guild->PlatformTier;
+	const int32 UpgradeCost = FMath::Max(0, UHoeCombatSettings::Get().GuildPlatformUpgradeCostPerTier) * Guild->PlatformTier;
 	if (!Econ->TrySpendWheels(UpgradeCost, TEXT("GuildPlatformUpgrade")))
 	{
 		OutMessage = FString::Printf(TEXT("Цеховая платформа: для Тира %d нужно %d колёс (у тебя %d)"),
@@ -555,9 +685,19 @@ bool AHoeRegionEconomyManager::TryUpgradeGuildPlatform(APawn* MemberPawn, FStrin
 	Guild->TreasuryWheels += UpgradeCost;
 	++Guild->PlatformTier;
 
-	const int32 TxId = ++NextTransactionId;
+	const int32 TxId = AllocateTxId();
 	UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_PLATFORM_UPGRADE | Player=%s | Guild=%s | NewTier=%d | Cost=%d"),
 		TxId, *Econ->GetCallsign(), *Guild->GuildName, Guild->PlatformTier, UpgradeCost);
+	{
+		FHoeLedgerTx Tx;
+		Tx.TxId = TxId;
+		Tx.Type = TEXT("GUILD_PLATFORM_UPGRADE");
+		Tx.Actor = Econ->GetCallsign();
+		Tx.Guild = Guild->GuildName;
+		Tx.WheelsGross = UpgradeCost;
+		Tx.Note = FString::Printf(TEXT("tier=%d"), Guild->PlatformTier);
+		LedgerTx(this, Tx);
+	}
 
 	if (UHoeMetricsLogger* Metrics = MemberPawn->FindComponentByClass<UHoeMetricsLogger>())
 	{
@@ -580,6 +720,12 @@ bool AHoeRegionEconomyManager::TryGuildDeposit(APawn* MemberPawn, FString& OutMe
 	UHoeSocialEconomyComponent* Econ = MemberPawn->FindComponentByClass<UHoeSocialEconomyComponent>();
 	UHoeInventoryComponent* Inv = MemberPawn->FindComponentByClass<UHoeInventoryComponent>();
 	if (!Econ || !Inv)
+	{
+		return false;
+	}
+
+	FHoeEconOpGuard OpGuard(this, Econ, TEXT("GUILD_DEPOSIT"), OutMessage);
+	if (!OpGuard.bAdmitted)
 	{
 		return false;
 	}
@@ -644,9 +790,19 @@ bool AHoeRegionEconomyManager::TryGuildDeposit(APawn* MemberPawn, FString& OutMe
 			Guild->Storage.Add(NewStack);
 		}
 
-		const int32 TxId = ++NextTransactionId;
+		const int32 TxId = AllocateTxId();
 		UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_DEPOSIT_ITEM | Member=%s | Guild=%s | Item=%s x%d"),
 			TxId, *Econ->GetCallsign(), *Guild->GuildName, *ItemId.ToString(), Count);
+		{
+			FHoeLedgerTx Tx;
+			Tx.TxId = TxId;
+			Tx.Type = TEXT("GUILD_DEPOSIT_ITEM");
+			Tx.Actor = Econ->GetCallsign();
+			Tx.Guild = Guild->GuildName;
+			Tx.ItemId = ItemId;
+			Tx.ItemCount = Count;
+			LedgerTx(this, Tx);
+		}
 
 		if (UHoeMetricsLogger* Metrics = MemberPawn->FindComponentByClass<UHoeMetricsLogger>())
 		{
@@ -659,14 +815,24 @@ bool AHoeRegionEconomyManager::TryGuildDeposit(APawn* MemberPawn, FString& OutMe
 	}
 
 	// Если в сумке пусто, но есть монеты — взнос 10 колёс в общую казну цеха.
-	constexpr int32 TreasuryContribution = 10;
+	const int32 TreasuryContribution = FMath::Max(1, UHoeCombatSettings::Get().GuildTreasuryContributionWheels);
 	if (Econ->TrySpendWheels(TreasuryContribution, TEXT("Взнос в казну цеха")))
 	{
 		Guild->TreasuryWheels += TreasuryContribution;
 
-		const int32 TxId = ++NextTransactionId;
+		const int32 TxId = AllocateTxId();
 		UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_DEPOSIT_WHEELS | Member=%s | Guild=%s | Amount=%d | Treasury=%d"),
 			TxId, *Econ->GetCallsign(), *Guild->GuildName, TreasuryContribution, Guild->TreasuryWheels);
+		{
+			FHoeLedgerTx Tx;
+			Tx.TxId = TxId;
+			Tx.Type = TEXT("GUILD_DEPOSIT_WHEELS");
+			Tx.Actor = Econ->GetCallsign();
+			Tx.Guild = Guild->GuildName;
+			Tx.WheelsGross = TreasuryContribution;
+			Tx.Note = FString::Printf(TEXT("treasury=%d"), Guild->TreasuryWheels);
+			LedgerTx(this, Tx);
+		}
 
 		OutMessage = FString::Printf(TEXT("Казна «%s»: внесено +%d колёс (всего в казне %d к.)"),
 			*Guild->GuildName, TreasuryContribution, Guild->TreasuryWheels);
@@ -687,6 +853,12 @@ bool AHoeRegionEconomyManager::TryGuildWithdraw(APawn* MemberPawn, FString& OutM
 	UHoeSocialEconomyComponent* Econ = MemberPawn->FindComponentByClass<UHoeSocialEconomyComponent>();
 	UHoeInventoryComponent* Inv = MemberPawn->FindComponentByClass<UHoeInventoryComponent>();
 	if (!Econ || !Inv)
+	{
+		return false;
+	}
+
+	FHoeEconOpGuard OpGuard(this, Econ, TEXT("GUILD_WITHDRAW"), OutMessage);
+	if (!OpGuard.bAdmitted)
 	{
 		return false;
 	}
@@ -724,9 +896,19 @@ bool AHoeRegionEconomyManager::TryGuildWithdraw(APawn* MemberPawn, FString& OutM
 
 	Inv->AddItem(ItemId, 1);
 
-	const int32 TxId = ++NextTransactionId;
+	const int32 TxId = AllocateTxId();
 	UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_WITHDRAW | Member=%s | Guild=%s | Item=%s x1"),
 		TxId, *Econ->GetCallsign(), *Guild->GuildName, *ItemId.ToString());
+	{
+		FHoeLedgerTx Tx;
+		Tx.TxId = TxId;
+		Tx.Type = TEXT("GUILD_WITHDRAW");
+		Tx.Actor = Econ->GetCallsign();
+		Tx.Guild = Guild->GuildName;
+		Tx.ItemId = ItemId;
+		Tx.ItemCount = 1;
+		LedgerTx(this, Tx);
+	}
 
 	if (UHoeMetricsLogger* Metrics = MemberPawn->FindComponentByClass<UHoeMetricsLogger>())
 	{
@@ -748,6 +930,12 @@ bool AHoeRegionEconomyManager::TrySendRailParcel(APawn* SenderPawn, FString& Out
 	UHoeSocialEconomyComponent* SenderEcon = SenderPawn->FindComponentByClass<UHoeSocialEconomyComponent>();
 	UHoeInventoryComponent* SenderInv = SenderPawn->FindComponentByClass<UHoeInventoryComponent>();
 	if (!SenderEcon || !SenderInv)
+	{
+		return false;
+	}
+
+	FHoeEconOpGuard OpGuard(this, SenderEcon, TEXT("MAIL_SEND"), OutMessage);
+	if (!OpGuard.bAdmitted)
 	{
 		return false;
 	}
@@ -783,7 +971,7 @@ bool AHoeRegionEconomyManager::TrySendRailParcel(APawn* SenderPawn, FString& Out
 	if (OtherRecipient)
 	{
 		FHoeMailMessage Parcel;
-		Parcel.MailId = NextMailId++;
+		Parcel.MailId = AllocateMailId();
 		Parcel.Kind = EHoeMailKind::RailParcel;
 		Parcel.SenderCallsign = SenderEcon->GetCallsign();
 		Parcel.Subject = FString::Printf(TEXT("Рельсовая посылка от %s: «%s» ×%d"),
@@ -796,10 +984,22 @@ bool AHoeRegionEconomyManager::TrySendRailParcel(APawn* SenderPawn, FString& Out
 		Parcel.bDelivered = false;
 		OtherRecipient->EnqueueIncomingMail(Parcel);
 
-		const int32 TxId = ++NextTransactionId;
+		const int32 TxId = AllocateTxId();
 		UE_LOG(LogHoeEconomy, Log,
 			TEXT("[ECON TX #%d] MAIL_PARCEL_P2P | From=%s | To=%s | Item=%s x%d | Postage=%d | Transit=%.1fs"),
 			TxId, *SenderEcon->GetCallsign(), *OtherRecipient->GetCallsign(), *ItemId.ToString(), Count, Postage, TransitSec);
+		{
+			FHoeLedgerTx Tx;
+			Tx.TxId = TxId;
+			Tx.Type = TEXT("MAIL_PARCEL_P2P");
+			Tx.Actor = SenderEcon->GetCallsign();
+			Tx.Counterparty = OtherRecipient->GetCallsign();
+			Tx.MailId = Parcel.MailId;
+			Tx.ItemId = ItemId;
+			Tx.ItemCount = Count;
+			Tx.WheelsGross = Postage;
+			LedgerTx(this, Tx);
+		}
 
 		if (UHoeMetricsLogger* Metrics = SenderPawn->FindComponentByClass<UHoeMetricsLogger>())
 		{
@@ -817,7 +1017,7 @@ bool AHoeRegionEconomyManager::TrySendRailParcel(APawn* SenderPawn, FString& Out
 	const bool bPerishableVein = (ItemId == FHoeCraftLibrary::VeinId() || ItemId == FName(TEXT("CryoVeinPhial")));
 
 	FHoeMailMessage SelfParcel;
-	SelfParcel.MailId = NextMailId++;
+	SelfParcel.MailId = AllocateMailId();
 	SelfParcel.Kind = EHoeMailKind::RailParcel;
 	SelfParcel.RemainingTransitSeconds = TransitSec;
 	SelfParcel.bDelivered = false;
@@ -839,10 +1039,28 @@ bool AHoeRegionEconomyManager::TrySendRailParcel(APawn* SenderPawn, FString& Out
 
 	SenderEcon->EnqueueIncomingMail(SelfParcel);
 
-	const int32 TxId = ++NextTransactionId;
+	const int32 TxId = AllocateTxId();
 	UE_LOG(LogHoeEconomy, Log,
 		TEXT("[ECON TX #%d] MAIL_PARCEL_RAIL | Sender=%s | Perishable=%d | Item=%s x%d | Postage=%d | Transit=%.1fs"),
 		TxId, *SenderEcon->GetCallsign(), bPerishableVein ? 1 : 0, *ItemId.ToString(), Count, Postage, TransitSec);
+	{
+		// Скоропорт продаётся интенданту: предмет сгорает, а расчёт в колёсах рождается в почте — это кран.
+		FHoeLedgerTx Tx;
+		Tx.TxId = TxId;
+		Tx.Type = TEXT("MAIL_PARCEL_RAIL");
+		Tx.Actor = SenderEcon->GetCallsign();
+		Tx.MailId = SelfParcel.MailId;
+		Tx.ItemId = ItemId;
+		Tx.ItemCount = Count;
+		Tx.WheelsGross = Postage;
+		if (bPerishableVein)
+		{
+			Tx.FaucetWheels = SelfParcel.AttachedWheels;
+			Tx.EscrowWheels = SelfParcel.AttachedWheels;
+			Tx.Note = TEXT("perishable_courier_sale");
+		}
+		LedgerTx(this, Tx);
+	}
 
 	if (UHoeMetricsLogger* Metrics = SenderPawn->FindComponentByClass<UHoeMetricsLogger>())
 	{
@@ -871,14 +1089,30 @@ bool AHoeRegionEconomyManager::TryClaimPlayerMail(APawn* RecipientPawn, FString&
 		return false;
 	}
 
+	FHoeEconOpGuard OpGuard(this, Econ, TEXT("MAIL_CLAIM"), OutMessage);
+	if (!OpGuard.bAdmitted)
+	{
+		return false;
+	}
+
 	int32 ClaimedWheels = 0;
 	int32 ClaimedItems = 0;
 	const int32 ClaimedCount = Econ->ClaimReadyMail(Inv, ClaimedWheels, ClaimedItems, OutMessage);
 	if (ClaimedCount > 0)
 	{
-		const int32 TxId = ++NextTransactionId;
+		const int32 TxId = AllocateTxId();
 		UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] MAIL_CLAIM | Recipient=%s | Count=%d | Wheels=+%d | Items=+%d"),
 			TxId, *Econ->GetCallsign(), ClaimedCount, ClaimedWheels, ClaimedItems);
+		{
+			FHoeLedgerTx Tx;
+			Tx.TxId = TxId;
+			Tx.Type = TEXT("MAIL_CLAIM");
+			Tx.Actor = Econ->GetCallsign();
+			Tx.ItemCount = ClaimedItems;
+			Tx.WheelsGross = ClaimedWheels;
+			Tx.Note = FString::Printf(TEXT("messages=%d"), ClaimedCount);
+			LedgerTx(this, Tx);
+		}
 		return true;
 	}
 
@@ -928,6 +1162,50 @@ FString AHoeRegionEconomyManager::BuildShowcaseSummaryFor(const UHoeSocialEconom
 	}
 
 	return FString::Printf(TEXT("[Витрина P] %s | %s"), *AuctionPart, *GuildPart);
+}
+
+int32 AHoeRegionEconomyManager::AllocateTxId()
+{
+	if (const UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		NextTransactionId = FMath::Max(NextTransactionId, Ledger->GetMaxSeenTxId());
+	}
+	return ++NextTransactionId;
+}
+
+int32 AHoeRegionEconomyManager::AllocateMailId()
+{
+	if (const UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		NextMailId = FMath::Max(NextMailId, Ledger->GetMaxSeenMailId() + 1);
+	}
+	return NextMailId++;
+}
+
+bool AHoeRegionEconomyManager::BeginEconOp(const UHoeSocialEconomyComponent* Econ, const TCHAR* Op, FString& OutMessage)
+{
+	if (EconOpDepth > 0)
+	{
+		++EconOpDepth;  // вложенный шаг той же серверной операции
+		return true;
+	}
+
+	if (UHoeEconomyLedgerSubsystem* Ledger = UHoeEconomyLedgerSubsystem::Get(this))
+	{
+		if (!Ledger->AdmitEconOp(Econ, Op))
+		{
+			OutMessage = TEXT("Экономика: повтор операции отклонён — слишком частые запросы, подожди мгновение");
+			return false;
+		}
+	}
+
+	++EconOpDepth;
+	return true;
+}
+
+void AHoeRegionEconomyManager::EndEconOp()
+{
+	EconOpDepth = FMath::Max(0, EconOpDepth - 1);
 }
 
 void AHoeRegionEconomyManager::GetCountersSnapshot(
