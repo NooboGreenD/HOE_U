@@ -1,4 +1,5 @@
 #include "Train/HoeStationSignal.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Train/HoeTrainSegment.h"
 
 #include "Components/SceneComponent.h"
@@ -55,6 +56,12 @@ void AHoeStationSignal::Interact(APawn* Interactor)
 	{
 		return;
 	}
+
+	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+		GetWorld(),
+		EHoeSoundCue::StationBell,
+		GetActorLocation() + FVector(0.0f, 0.0f, 145.0f),
+		1.05f);
 
 	if (AHoeTrainSegment* Train = TrainSegment.Get())
 	{

@@ -1,4 +1,5 @@
 #include "Bestiary/HoeBrassStagEnemy.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
@@ -137,6 +138,13 @@ float AHoeBrassStagEnemy::ModifyIncomingDamage(float RawDamage, AController* Ins
 		{
 			bAntlerMemoryCharged = false;
 			RefreshAntlerVisuals();
+			UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+				GetWorld(),
+				EHoeSoundCue::BrassAntlerRing,
+				GetActorLocation() + FVector(0.0f, 0.0f, 90.0f),
+				1.15f,
+				EHoeTactileImpulse::GuardBreak,
+				450.0f);
 
 			if (UHoeCombatComponent* PlayerCombat = AttackerPawn->FindComponentByClass<UHoeCombatComponent>())
 			{
@@ -158,6 +166,11 @@ float AHoeBrassStagEnemy::ModifyIncomingDamage(float RawDamage, AController* Ins
 
 		bAntlerMemoryCharged = true;
 		RefreshAntlerVisuals();
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			GetWorld(),
+			EHoeSoundCue::BrassAntlerRing,
+			GetActorLocation() + FVector(0.0f, 0.0f, 90.0f),
+			0.75f);
 		AHoeCharacter::NotifyActorToast(
 			AttackerPawn,
 			195,

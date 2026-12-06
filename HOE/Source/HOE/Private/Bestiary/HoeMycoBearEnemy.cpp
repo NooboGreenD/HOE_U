@@ -5,6 +5,7 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeFireCell.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Interaction/HoeSteamVent.h"
@@ -133,6 +134,24 @@ void AHoeMycoBearEnemy::ExecuteStrike()
 	if (!Health || !Health->IsAlive() || IsAttacksPaused())
 	{
 		return;
+	}
+
+	// Лапа медведя крушит любую смолёную баррикаду на пути к игроку (docs/04 §3).
+	if (UWorld* World = GetWorld())
+	{
+		TArray<FHitResult> BarricadeHits;
+		FCollisionQueryParams BParams(TEXT("HoeBearBarricadeSmash"), false, this);
+		const FVector SwipeCenter = GetActorLocation() + GetActorForwardVector() * 125.0f;
+		if (World->SweepMultiByChannel(BarricadeHits, SwipeCenter, SwipeCenter, FQuat::Identity, ECC_WorldDynamic, FCollisionShape::MakeSphere(135.0f), BParams))
+		{
+			for (const FHitResult& BHit : BarricadeHits)
+			{
+				if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(BHit.GetActor()))
+				{
+					Barricade->OnShovedOrRammed(this);
+				}
+			}
+		}
 	}
 
 	APawn* Player = FindNearestPlayerPawn();

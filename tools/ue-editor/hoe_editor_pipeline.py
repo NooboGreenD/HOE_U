@@ -62,7 +62,7 @@ CLASS_PREFIX_RULES: Dict[str, Tuple[str, ...]] = {
     "MaterialFunction": ("MF_",),
     "Texture2D": ("T_",),
     "NiagaraSystem": ("NS_",),
-    "MetaSoundSource": ("MS_",),
+    "MetaSoundSource": ("MS_", "MSS_"),
     "Blueprint": ("BP_", "ABP_"),
     "WidgetBlueprint": ("W_",),
     "AnimSequence": ("A_",),
@@ -72,6 +72,7 @@ CLASS_PREFIX_RULES: Dict[str, Tuple[str, ...]] = {
     "DataAsset": ("DA_",),
     "HoeCraftCatalogAsset": ("DA_",),
     "HoeContractCatalogAsset": ("DA_",),
+    "HoeAudioCatalogAsset": ("DA_",),
     "CurveFloat": ("CV_",),
     "CurveLinearColor": ("CV_",),
     "World": ("L_", "LI_"),
@@ -216,10 +217,11 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
             eal.make_directory(directory)
             report.created_items.append(directory)
 
-    # 2. Генерация и автозаполнение Data Assets каталогов (60 предметов / 30 контрактов)
+    # 2. Генерация и автозаполнение Data Assets каталогов (60 предметов / 30 контрактов / 13 аудио-слотов MetaSounds)
     da_specs = (
         ("/Game/HOE/Gameplay/Economy", "DA_CraftCatalog_Ashwood", "HoeCraftCatalogAsset"),
         ("/Game/HOE/Gameplay/Contracts", "DA_ContractCatalog_Ashwood", "HoeContractCatalogAsset"),
+        ("/Game/HOE/Audio", "DA_AudioCatalog_Ashwood", "HoeAudioCatalogAsset"),
     )
     for pkg_dir, asset_name, cpp_class_name in da_specs:
         full_path = f"{pkg_dir}/{asset_name}"
@@ -235,9 +237,13 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
             else:
                 report.warnings.append(f"C++ класс `{cpp_class_name}` не найден в отражении — соберите модуль HOE")
 
-        if asset_obj is not None and hasattr(asset_obj, "populate_from_default_catalog"):
-            asset_obj.populate_from_default_catalog()
-            eal.save_loaded_asset(asset_obj, False)
+        if asset_obj is not None:
+            if hasattr(asset_obj, "populate_from_default_catalog"):
+                asset_obj.populate_from_default_catalog()
+                eal.save_loaded_asset(asset_obj, False)
+            elif hasattr(asset_obj, "populate_default_slots"):
+                asset_obj.populate_default_slots()
+                eal.save_loaded_asset(asset_obj, False)
 
     # 3. Генерация 9 канонических MI_* выкрасок по 5 трим-листам (docs/13 §3.4, §6)
     parent_mat = eal.load_asset("/Engine/BasicShapes/BasicShapeMaterial")

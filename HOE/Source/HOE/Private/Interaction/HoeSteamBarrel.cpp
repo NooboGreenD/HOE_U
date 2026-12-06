@@ -1,5 +1,7 @@
 #include "Interaction/HoeSteamBarrel.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Components/HoeCombatComponent.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Components/SphereComponent.h"
@@ -70,6 +72,14 @@ void AHoeSteamBarrel::Explode(APawn* TriggerPawn)
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	const FVector Center = GetActorLocation();
 
+	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+		World,
+		EHoeSoundCue::SteamBurst,
+		Center,
+		1.25f,
+		EHoeTactileImpulse::ResonanceTremor,
+		S.BarrelExplodeRadiusCm * 1.4f);
+
 	UE_LOG(LogHoeBarrel, Log, TEXT("[HOE] ВЗРЫВ бочки %s (радиус %.0f см, %.0f урона)"), *GetName(), S.BarrelExplodeRadiusCm, S.BarrelDamage);
 #if ENABLE_DRAW_DEBUG
 	DrawDebugSphere(World, Center, S.BarrelExplodeRadiusCm, 16, FColor::Orange, false, 1.5f, 0, 4.0f);
@@ -120,6 +130,10 @@ void AHoeSteamBarrel::Explode(APawn* TriggerPawn)
 			if (Other && Other != this && !Other->bExploded)
 			{
 				Other->GetWorldTimerManager().SetTimer(Other->ChainTimerHandle, Other, &AHoeSteamBarrel::ExplodeChainDelayed, S.BarrelChainDelaySeconds, false);
+			}
+			else if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(Hit.GetActor()))
+			{
+				Barricade->TakeDamage(S.BarrelDamage, FDamageEvent(), nullptr, this);
 			}
 		}
 	}

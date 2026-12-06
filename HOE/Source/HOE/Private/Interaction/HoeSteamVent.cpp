@@ -1,4 +1,5 @@
 #include "Interaction/HoeSteamVent.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Components/HoeCombatComponent.h"
 #include "Enemy/HoeWalkerEnemy.h"
 #include "Settings/HoeCombatSettings.h"
@@ -54,6 +55,13 @@ void AHoeSteamVent::Interact(APawn* Interactor)
 	}
 
 	bVentOpen = true;
+	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+		GetWorld(),
+		EHoeSoundCue::SteamBurst,
+		GetActorLocation() + FVector(0.0f, 0.0f, 80.0f),
+		1.0f,
+		EHoeTactileImpulse::ResonanceTremor,
+		500.0f);
 	UE_LOG(LogHoeVent, Log, TEXT("[HOE] Шлюз открыт: пар %.1f с (урон %.0f/с, слепота AI %.1f с)"),
 		UHoeCombatSettings::Get().VentDurationSeconds, UHoeCombatSettings::Get().VentDamagePerSecond, EnemyBlindSeconds);
 	if (GEngine)

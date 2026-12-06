@@ -9,6 +9,7 @@
 #include "Economy/HoeGuildChest.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeTelegraphPost.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeSteamVent.h"
 #include "Train/HoeStationSignal.h"
 #include "Train/HoeTrainSegment.h"
@@ -300,7 +301,25 @@ void AHoeStationHub::BeginPlay()
 		GetActorRotation() + FRotator(0.0f, -90.0f, 0.0f),
 		FaunaParams);
 
-	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи подзон + 5 видов фауны развёрнуты)"),
+	// Предфрактурируемые смолёные баррикады с жильными тайниками (спринт 18, docs/04 §3, docs/13 §6):
+	// 1) у схода с перрона «Бор-Пассажа» (сразу перед глазами на плейтесте),
+	// 2) на тропе «Леса Осколков»,
+	// 3) у печей «Смолокуренной вырубки».
+	auto SpawnSubzoneBarricade = [this, World, &ResolveHabitatSpawnPos, &FaunaParams](const FVector& LocalOffset, float LocalYaw)
+	{
+		if (AHoeBreakableBarricade* Barricade = World->SpawnActor<AHoeBreakableBarricade>(
+				ResolveHabitatSpawnPos(LocalOffset, 0.0f),
+				GetActorRotation() + FRotator(0.0f, LocalYaw, 0.0f),
+				FaunaParams))
+		{
+			Barricade->SetContainsHiddenCache(true);
+		}
+	};
+	SpawnSubzoneBarricade(FVector(920.0f, 210.0f, 0.0f), 15.0f);
+	SpawnSubzoneBarricade(FVector(2840.0f, 1180.0f, 0.0f), -40.0f);
+	SpawnSubzoneBarricade(FVector(2860.0f, 3640.0f, 0.0f), 65.0f);
+
+	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи + 5 видов фауны + 3 баррикады развёрнуты)"),
 		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm());
 }
 

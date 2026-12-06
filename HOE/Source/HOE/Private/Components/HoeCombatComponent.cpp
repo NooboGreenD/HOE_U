@@ -1,4 +1,5 @@
 #include "Components/HoeCombatComponent.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -6,6 +7,7 @@
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Enemy/HoeDummyEnemy.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Settings/HoeCombatSettings.h"
@@ -253,23 +255,40 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 		}
 	}
 
-	// Сбить котёл / добыть ресурс: удар оружием взводит интерактивы (docs/10 §5, спринт 8).
+	// Сбить котёл / добыть ресурс / проломить переборку: удар оружием взводит интерактивы (docs/10 §5, спринт 8, 18).
 	TArray<FHitResult> BarrelHits;
 	if (World->SweepMultiByChannel(BarrelHits, Start, End, FQuat::Identity, ECC_WorldDynamic, Shape, Params))
 	{
+		AController* InstigatorController = Pawn->GetController();
+		TSet<AActor*> ProcessedDynamicActors;
 		for (const FHitResult& Hit : BarrelHits)
 		{
-			if (AHoeSteamBarrel* Barrel = Cast<AHoeSteamBarrel>(Hit.GetActor()))
+			AActor* DynActor = Hit.GetActor();
+			if (!DynActor || ProcessedDynamicActors.Contains(DynActor))
+			{
+				continue;
+			}
+			ProcessedDynamicActors.Add(DynActor);
+
+			if (AHoeSteamBarrel* Barrel = Cast<AHoeSteamBarrel>(DynActor))
 			{
 				Barrel->OnWeaponHit(Pawn);
 			}
-			else if (AHoeResourceNode* Node = Cast<AHoeResourceNode>(Hit.GetActor()))
+			else if (AHoeResourceNode* Node = Cast<AHoeResourceNode>(DynActor))
 			{
 				Node->OnWeaponHit(Pawn);
 			}
-			else if (AHoeManifestationSite* Site = Cast<AHoeManifestationSite>(Hit.GetActor()))
+			else if (AHoeManifestationSite* Site = Cast<AHoeManifestationSite>(DynActor))
 			{
 				Site->OnWeaponHit(Pawn);
+			}
+			else if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(DynActor))
+			{
+				if (!Barricade->IsShattered())
+				{
+					Barricade->TakeDamage(EffectiveDamage, FDamageEvent(), InstigatorController, Pawn);
+					++HitCount;
+				}
 			}
 		}
 	}
@@ -281,6 +300,13 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 	if (HitCount > 0)
 	{
 		ApplyHitStop(bHeavyAttack);
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			World,
+			EHoeSoundCue::HeavyImpact,
+			End,
+			bHeavyAttack ? 1.05f : 0.72f,
+			bHeavyAttack ? EHoeTactileImpulse::HeavyStrike : EHoeTactileImpulse::None,
+			380.0f);
 		ScreenMsg(101, FColor::Orange, FString::Printf(TEXT("Хитов: %d — hit-stop %.0f мс"), HitCount, (bHeavyAttack ? S.HitStopSecondsHeavy : S.HitStopSeconds) * 1000.0f));
 
 		if (APawn* PawnPtr = OwnerPawn.Get())
@@ -490,9 +516,27 @@ void UHoeCombatComponent::TryShove(const FVector& Direction)
 					DummyTarget->OnShovedByPlayer(Pawn);
 				}
 				Target->LaunchCharacter(Forward * S.ShoveLaunchHorizontal + FVector(0.0f, 0.0f, S.ShoveLaunchVertical), true, false);
+				UHoeAudioTactileSubsystem::NotifyActorFeedback(Pawn, EHoeSoundCue::HeavyImpact, EHoeTactileImpulse::HeavyStrike, 0.75f);
 				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Толчок: %s (фатален у обрыва)"), *Target->GetName());
 				ScreenMsg(131, FColor::Turquoise, TEXT("Толчок!"));
 				break;
+			}
+		}
+	}
+
+	// Системный пролом смолёной переборки плечевым толчком [G] (docs/04 §3, спринт 18).
+	TArray<FHitResult> DynamicShoveHits;
+	if (World->SweepMultiByChannel(DynamicShoveHits, Start, End, FQuat::Identity, ECC_WorldDynamic, FCollisionShape::MakeSphere(S.ShoveRadiusCm), Params))
+	{
+		for (const FHitResult& Hit : DynamicShoveHits)
+		{
+			if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(Hit.GetActor()))
+			{
+				if (!Barricade->IsShattered())
+				{
+					Barricade->OnShovedOrRammed(Pawn);
+					break;
+				}
 			}
 		}
 	}
@@ -587,6 +631,13 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	{
 		UE_LOG(LogHoeCombat, Log, TEXT("[HOE] ПАРИРОВАНИЕ! Оглушение цели 1 с, доступен рипост"));
 		ClientParryFeedback(); // клиенту владельца (в standalone — локально)
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			GetWorld(),
+			EHoeSoundCue::ParryClang,
+			Pawn->GetActorLocation() + FVector(0.0f, 0.0f, 55.0f),
+			1.10f,
+			EHoeTactileImpulse::ParrySpark,
+			420.0f);
 		if (APawn* PawnPtr = OwnerPawn.Get())
 		{
 			if (UHoeMetricsLogger* Metrics = PawnPtr->FindComponentByClass<UHoeMetricsLogger>())
@@ -611,10 +662,18 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 			if (!SpendStamina(S.CostBlockHit))
 			{
 				BreakBlock();
+				UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+					GetWorld(),
+					EHoeSoundCue::GuardBreak,
+					Pawn->GetActorLocation(),
+					1.15f,
+					EHoeTactileImpulse::GuardBreak,
+					360.0f);
 				ScreenMsg(102, FColor::Red, TEXT("Блок ПРОБИТ!"));
 				Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
 				return;
 			}
+			UHoeAudioTactileSubsystem::NotifyActorFeedback(Pawn, EHoeSoundCue::ParryClang, EHoeTactileImpulse::HeavyStrike, 0.55f);
 			UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака заблокирована (-%.0f стамины)"), S.CostBlockHit);
 			ScreenMsg(102, FColor::Silver, FString::Printf(TEXT("Блок: -%.0f стамины"), S.CostBlockHit));
 			return;
@@ -622,6 +681,11 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 	}
 
 	// 4) Чистый урон (проходит в пул здоровья владельца).
+	UHoeAudioTactileSubsystem::NotifyActorFeedback(
+		Pawn,
+		EHoeSoundCue::HeavyImpact,
+		Damage >= 18.0f ? EHoeTactileImpulse::GuardBreak : EHoeTactileImpulse::HeavyStrike,
+		FMath::Clamp(Damage / 25.0f, 0.55f, 1.25f));
 	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Урон получен: %.1f"), Damage);
 	ScreenMsg(102, FColor::Red, FString::Printf(TEXT("Урон: %.0f"), Damage));
 	Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);

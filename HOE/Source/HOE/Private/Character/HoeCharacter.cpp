@@ -1,5 +1,6 @@
 #include "Character/HoeCharacter.h"
 
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeBellbirdPerch.h"
 #include "Bestiary/HoeBrassStagEnemy.h"
 #include "Bestiary/HoeBurrowerEnemy.h"
@@ -17,6 +18,7 @@
 #include "Enemy/HoePressurerEnemy.h"
 #include "Enemy/HoeShieldbearerEnemy.h"
 #include "Enemy/HoeWalkerEnemy.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeCliffArena.h"
 #include "Interaction/HoeFireGrid.h"
 #include "Interaction/HoeInteractableRegistry.h"
@@ -168,9 +170,10 @@ void AHoeCharacter::BeginPlay()
 
 void AHoeCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence)
+	if (UWorld* World = GetWorld())
 	{
-		if (UWorld* World = GetWorld())
+		World->GetTimerManager().ClearTimer(TactileSpringTimerHandle);
+		if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence)
 		{
 			if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
 			{
@@ -340,6 +343,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_WipePersistenceProfile = MakeAxis1D(TEXT("IA_WipePersistenceProfile"));
 	IA_CycleBestiarySpecies = MakeAxis1D(TEXT("IA_CycleBestiarySpecies"));
 	IA_SpawnBestiarySpecies = MakeAxis1D(TEXT("IA_SpawnBestiarySpecies"));
+	IA_DebugSpawnBarricade = MakeAxis1D(TEXT("IA_DebugSpawnBarricade"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -416,6 +420,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_WipePersistenceProfile, EKeys::Apostrophe);
 	ProtoIMC->MapKey(IA_CycleBestiarySpecies, EKeys::RightBracket);
 	ProtoIMC->MapKey(IA_SpawnBestiarySpecies, EKeys::LeftBracket);
+	ProtoIMC->MapKey(IA_DebugSpawnBarricade, EKeys::Backslash);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -469,6 +474,7 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_WipePersistenceProfile, ETriggerEvent::Started, this, &AHoeCharacter::OnWipePersistenceProfile);
 	Input->BindAction(IA_CycleBestiarySpecies, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleBestiarySpecies);
 	Input->BindAction(IA_SpawnBestiarySpecies, ETriggerEvent::Started, this, &AHoeCharacter::OnSpawnBestiarySpecies);
+	Input->BindAction(IA_DebugSpawnBarricade, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarricade);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -1571,6 +1577,187 @@ void AHoeCharacter::ServerSpawnBestiarySpecies_Implementation(int32 SpeciesIndex
 			FColor::Green,
 			FString::Printf(TEXT("[БЕСТИАРИЙ СПАВН] %s"), DescribeBestiarySelection(SafeIndex)));
 	}
+}
+
+void AHoeCharacter::OnDebugSpawnBarricade(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerSpawnBarricade_Implementation();
+	}
+	else
+	{
+		ServerSpawnBarricade();
+	}
+}
+
+void AHoeCharacter::ServerSpawnBarricade_Implementation()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	FVector SpawnLoc = GetActorLocation() + GetActorForwardVector() * 270.0f;
+	FHitResult GroundHit;
+	FCollisionQueryParams QueryParams(TEXT("HoeBarricadeFieldSpawn"), false, this);
+	if (World->LineTraceSingleByChannel(
+			GroundHit,
+			SpawnLoc + FVector(0.0f, 0.0f, 350.0f),
+			SpawnLoc - FVector(0.0f, 0.0f, 800.0f),
+			ECC_WorldStatic,
+			QueryParams))
+	{
+		SpawnLoc.Z = GroundHit.ImpactPoint.Z;
+	}
+	else
+	{
+		SpawnLoc.Z = GetActorLocation().Z - 88.0f;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	if (AHoeBreakableBarricade* Barricade = World->SpawnActor<AHoeBreakableBarricade>(SpawnLoc, GetActorRotation(), Params))
+	{
+		Barricade->SetContainsHiddenCache(true);
+		NotifyActorToast(
+			this,
+			191,
+			4.5f,
+			FColor::Yellow,
+			TEXT("[БАРРИКАДА «\\»] Смолёная переборка с тайником Жилы — ломай [ПКМ], толчком [G], паром [8] или зверем!"));
+	}
+}
+
+void AHoeCharacter::ClientPlayTactileAndSound_Implementation(
+	EHoeSoundCue Cue,
+	EHoeTactileImpulse Impulse,
+	FVector WorldLocation,
+	bool bSpatial3D,
+	float Intensity)
+{
+	UWorld* World = GetWorld();
+	if (!World || World->GetNetMode() == NM_DedicatedServer || !IsLocallyControlled())
+	{
+		return;
+	}
+
+	if (Cue != EHoeSoundCue::None)
+	{
+		if (UHoeAudioTactileSubsystem* AudioSub = World->GetSubsystem<UHoeAudioTactileSubsystem>())
+		{
+			AudioSub->PlayLocalCue(Cue, WorldLocation, bSpatial3D, Intensity);
+		}
+	}
+
+	if (Impulse != EHoeTactileImpulse::None)
+	{
+		ApplyLocalTactileImpulse(Impulse, Intensity);
+	}
+}
+
+void AHoeCharacter::ApplyLocalTactileImpulse(EHoeTactileImpulse Impulse, float Intensity)
+{
+	UWorld* World = GetWorld();
+	if (!World || World->GetNetMode() == NM_DedicatedServer || !IsLocallyControlled())
+	{
+		return;
+	}
+
+	const float Scale = UHoeCombatSettings::Get().TactileCameraScale;
+	if (Scale <= 0.01f || Impulse == EHoeTactileImpulse::None)
+	{
+		return;
+	}
+
+	ActiveTactileImpulse = Impulse;
+	TactileElapsedSec = 0.0f;
+	TactileIntensity = FMath::Clamp(Intensity * Scale, 0.15f, 2.0f);
+
+	switch (Impulse)
+	{
+		case EHoeTactileImpulse::ParrySpark:      TactileDurationSec = 0.22f; break;
+		case EHoeTactileImpulse::HeavyStrike:     TactileDurationSec = 0.24f; break;
+		case EHoeTactileImpulse::GuardBreak:      TactileDurationSec = 0.32f; break;
+		case EHoeTactileImpulse::ResonanceTremor: TactileDurationSec = 0.52f; break;
+		default:                                  TactileDurationSec = 0.20f; break;
+	}
+
+	World->GetTimerManager().SetTimer(
+		TactileSpringTimerHandle,
+		this,
+		&AHoeCharacter::TickTactileCameraSpring,
+		0.016f,
+		true);
+}
+
+void AHoeCharacter::TickTactileCameraSpring()
+{
+	const FVector BaseOffset(0.0f, 40.0f, 30.0f);
+	constexpr float BaseFov = 70.0f;
+
+	TactileElapsedSec += 0.016f;
+	if (TactileElapsedSec >= TactileDurationSec || !CameraBoom || !FollowCamera)
+	{
+		if (CameraBoom) CameraBoom->SocketOffset = BaseOffset;
+		if (FollowCamera)
+		{
+			FollowCamera->SetFieldOfView(BaseFov);
+			FollowCamera->SetRelativeRotation(FRotator::ZeroRotator);
+		}
+		if (UWorld* World = GetWorld())
+		{
+			World->GetTimerManager().ClearTimer(TactileSpringTimerHandle);
+		}
+		ActiveTactileImpulse = EHoeTactileImpulse::None;
+		return;
+	}
+
+	const float Alpha = FMath::Clamp(TactileElapsedSec / FMath::Max(0.05f, TactileDurationSec), 0.0f, 1.0f);
+	const float Decay = FMath::Square(1.0f - Alpha);
+	const float K = TactileIntensity * Decay;
+
+	FVector OffsetDelta = FVector::ZeroVector;
+	float FovDelta = 0.0f;
+	FRotator CamRotDelta = FRotator::ZeroRotator;
+
+	switch (ActiveTactileImpulse)
+	{
+		case EHoeTactileImpulse::ParrySpark:
+			// Контур «замах-миг»: упругое поджатие FOV и короткий звонкий крен клинка.
+			FovDelta = -2.8f * K;
+			OffsetDelta = FVector(6.0f * K, -3.5f * K, 2.5f * K);
+			CamRotDelta.Roll = 1.6f * K * FMath::Cos(TactileElapsedSec * 52.0f);
+			break;
+
+		case EHoeTactileImpulse::HeavyStrike:
+			FovDelta = -1.5f * K;
+			OffsetDelta = FVector(12.0f * K, 0.0f, -3.0f * K);
+			CamRotDelta.Pitch = -0.85f * K;
+			break;
+
+		case EHoeTactileImpulse::GuardBreak:
+			FovDelta = 2.6f * K;
+			OffsetDelta = FVector(-16.0f * K, 5.0f * K * FMath::Sin(TactileElapsedSec * 38.0f), -6.0f * K);
+			CamRotDelta.Roll = -2.2f * K * FMath::Cos(TactileElapsedSec * 34.0f);
+			break;
+
+		case EHoeTactileImpulse::ResonanceTremor:
+		default:
+			OffsetDelta = FVector(
+				0.0f,
+				4.2f * K * FMath::Sin(TactileElapsedSec * 68.0f),
+				4.8f * K * FMath::Cos(TactileElapsedSec * 82.0f));
+			CamRotDelta.Roll = 0.9f * K * FMath::Sin(TactileElapsedSec * 46.0f);
+			break;
+	}
+
+	CameraBoom->SocketOffset = BaseOffset + OffsetDelta;
+	FollowCamera->SetFieldOfView(BaseFov + FovDelta);
+	FollowCamera->SetRelativeRotation(CamRotDelta);
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

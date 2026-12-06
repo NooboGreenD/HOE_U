@@ -1,4 +1,5 @@
 #include "Weather/HoeManifestationSite.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeBrassStagEnemy.h"
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Character/HoeCharacter.h"
@@ -173,6 +174,13 @@ void AHoeManifestationSite::BeginPlay()
 	}
 
 	SpawnManifestationEntourage();
+	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+		GetWorld(),
+		EHoeSoundCue::FogChimeManifest,
+		GetActorLocation(),
+		1.05f,
+		EHoeTactileImpulse::ResonanceTremor,
+		1600.0f);
 
 	const float Lifetime = FMath::Max(20.0f, UHoeCombatSettings::Get().ManifestationDurationSeconds);
 	if (UWorld* World = GetWorld())

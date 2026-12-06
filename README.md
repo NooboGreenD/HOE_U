@@ -49,7 +49,10 @@ docs/QUICKSTART_CONTRACTS_MANIFESTATIONS.md — 30 контрактов и 6 п�
 docs/QUICKSTART_G2_PLAYTEST.md — сквозной прогон слайса «Пепельный бор» и KPI гейта G2 (спринт 15)
 docs/QUICKSTART_PERSISTENCE_VISUALS.md — Persistence, 3-слойная палитра/ландмарки и Editor-пайплайн (спринт 16)
 docs/QUICKSTART_BESTIARY.md — экология и бестиарий «Пепельного бора»: 5 видов и обряд пощады (спринт 17)
+docs/QUICKSTART_AUDIO_PLAYTEST.md — аудио-контур/MetaSounds, баррикады и Standalone-запуск G2 (спринт 18)
 tools/playtest-kpi/aggregate_g2_kpis.py — агрегатор отчётов когорты закрытого теста (100 игроков)
+tools/playtest-kpi/launch_dedicated_server.ps1 — запуск Dedicated-сервера слайса UE 5.8
+tools/playtest-kpi/launch_closed_playtest.ps1 — запуск Standalone-клиентов закрытого теста (-game)
 tools/ue-editor/hoe_editor_pipeline.py — генератор DA/MI и валидатор нейминга/сетки UE 5.8
 ```
 
