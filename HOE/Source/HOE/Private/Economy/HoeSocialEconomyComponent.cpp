@@ -120,6 +120,10 @@ void UHoeSocialEconomyComponent::EnsureWorldCallsignAssigned()
 
 FString UHoeSocialEconomyComponent::GetSlotSlug() const
 {
+	if (!PersistentSlotOverride.IsEmpty())
+	{
+		return PersistentSlotOverride;
+	}
 	FString Digits;
 	for (TCHAR Ch : Callsign)
 	{

@@ -12,6 +12,7 @@
 #include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Interaction/HoeCraftingBench.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Components/SceneComponent.h"
@@ -512,6 +513,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 			+ CarRight * (SideSign * 275.0f)
 			+ FVector(0.0f, 0.0f, 115.0f);
 		HitChar->SetActorLocation(SafeWorldPos, false, nullptr, ETeleportType::TeleportPhysics);
+		UHoeAntiCheatSubsystem::NotifyLegalTeleport(HitChar, TEXT("Cowcatcher"));  // Спринт 30: хвост F4.4 — отбойник не даёт ложный teleport
 
 		const FVector LaunchDir = (CarRight * SideSign * 0.85f + CarForward * 0.50f).GetSafeNormal();
 		HitChar->LaunchCharacter(LaunchDir * S.TrainCowcatcherLaunchSpeed + FVector(0.0f, 0.0f, 340.0f), true, true);

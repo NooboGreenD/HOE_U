@@ -3,6 +3,7 @@
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Zone/HoeShardSubsystem.h"
 
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -445,6 +446,9 @@ void UHoeEconomyLedgerSubsystem::RecordWalletDelta(const UHoeSocialEconomyCompon
 	Line->SetNumberField(TEXT("balance"), Wallet->GetWheels());
 	Line->SetNumberField(TEXT("expected"), static_cast<double>(Track.ExpectedWheels));
 	WriteLine(Line);
+
+	// Спринт 30 / F4.5: сводка потоков колёс региона по всем процессам шарда (GET /economy метасервера).
+	UHoeShardSubsystem::ReportWheelFlow(GetWorld(), FlowName(Flow), Delta);
 }
 
 void UHoeEconomyLedgerSubsystem::RecordWalletDetached(const UHoeSocialEconomyComponent* Wallet)
