@@ -928,6 +928,12 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 				MedTtk,
 				ParryPct));
 
+		// Спринт 28 / F4.3: очки и шрам сезона берём из полей, которые заполнил UHoeSeasonSubsystem::FillMetrics.
+		double SeasonPoints = 0.0;
+		bool bSeasonScar = false;
+		G3Json->TryGetNumberField(TEXT("season_s1_points"), SeasonPoints);
+		G3Json->TryGetBoolField(TEXT("season_s1_world_scar_active"), bSeasonScar);
+
 		AHoeCharacter::NotifyActorToast(
 			OwnerActor,
 			184,
@@ -937,8 +943,8 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 				VisitedBiomesCount,
 				MasteryComp ? MasteryComp->GetTotalTiersSum() : 0,
 				VwsComp ? VwsComp->GetUnlockedTrophyCount() : 0,
-				CampMgr ? CampMgr->GetTotalPoints() : 0,
-				(CampMgr && CampMgr->IsWorldScarActive()) ? TEXT(" [ШРАМ✓]") : TEXT(""),
+				static_cast<int32>(SeasonPoints),
+				bSeasonScar ? TEXT(" [ШРАМ✓]") : TEXT(""),
 				TotalWheelsGenerated,
 				TotalWheelsSunk,
 				AvgFps));
