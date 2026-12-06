@@ -5,10 +5,15 @@ Compares three sources of truth that must stay identical:
   1. C++   HOE/Source/HOE/Private/Level/HoeLevelBootstrapSubsystem.cpp  (runtime bootstrap)
   2. Python tools/ue-editor/build_borpassazh_level.py LAYOUT          (editor .umap builder)
   3. Docs  docs/LEVEL_BORPASSAZH_PROTOTYPE.md section 2 table          (spec)
+  4. Map   docs/borpassazh_layout.json (optional; written in the editor by
+           tools/ue-editor/export_borpassazh_layout.py) - the real hand-tuned .umap
 
-Usage:  python3 tools/ue-editor/check_borpassazh_layout.py      (exit code 0 = OK)
+Usage:
+  python3 tools/ue-editor/check_borpassazh_layout.py            # exit code 0 = OK
+  python3 tools/ue-editor/check_borpassazh_layout.py --suggest  # print LAYOUT rows taken from the map export
 """
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -19,6 +24,9 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 CPP = os.path.join(ROOT, "HOE", "Source", "HOE", "Private", "Level", "HoeLevelBootstrapSubsystem.cpp")
 PY = os.path.join(ROOT, "tools", "ue-editor", "build_borpassazh_level.py")
 DOC = os.path.join(ROOT, "docs", "LEVEL_BORPASSAZH_PROTOTYPE.md")
+MAP_JSON = os.path.join(ROOT, "docs", "borpassazh_layout.json")
+TOL_CM = 1.0
+TOL_DEG = 1.0
 
 YAW_BY_ROT = {"FacePlayer": 180.0, "Forward.Rotation()": 0.0, "FRotator::ZeroRotator": 0.0}
 
@@ -97,7 +105,69 @@ def _cmp_doc(reference, doc):
     return errors
 
 
+def _yaw_delta(a, b):
+    return abs((a - b + 180.0) % 360.0 - 180.0)
+
+
+def from_map_json():
+    """HOE actors from the editor export: (class, x, y, z, yaw, pitch, roll, label)."""
+    if not os.path.isfile(MAP_JSON):
+        return None
+    data = json.load(open(MAP_JSON, encoding="utf-8"))
+    out = []
+    for a in data.get("actors", []):
+        if not a.get("is_hoe"):
+            continue
+        x, y, z = a["location"]
+        r = a["rotation"]
+        out.append((a["class"], x, y, z, r["yaw"], r["pitch"], r["roll"], a.get("label", "")))
+    return out
+
+
+def _cmp_map(py_rows, map_rows):
+    """Greedy nearest same-class matching; report drift beyond tolerance."""
+    errors = []
+    layout_classes = {r[0] for r in py_rows}
+    pool = [m for m in map_rows if m[0] in layout_classes]
+    for cls, x, y, z, yaw in py_rows:
+        cands = [m for m in pool if m[0] == cls]
+        if not cands:
+            errors.append("map has no %s (layout expects it at (%.0f, %.0f))" % (cls, x, y))
+            continue
+        m = min(cands, key=lambda c: (c[1] - x) ** 2 + (c[2] - y) ** 2)
+        pool.remove(m)
+        d_xy = ((m[1] - x) ** 2 + (m[2] - y) ** 2) ** 0.5
+        d_z = abs(m[3] - z)
+        d_yaw = _yaw_delta(m[4], yaw)
+        tilt = max(abs(m[5]), abs(m[6]))
+        if d_xy > TOL_CM or d_z > TOL_CM or d_yaw > TOL_DEG or tilt > TOL_DEG:
+            errors.append(
+                "map drift %-26s '%s': layout (%.0f, %.0f, %.0f) yaw %.0f -> map (%.1f, %.1f, %.1f) yaw %.1f"
+                " pitch %.1f roll %.1f  [dXY %.1f cm, dZ %.1f cm, dYaw %.1f deg]"
+                % (cls, m[7], x, y, z, (yaw + 180.0) % 360.0 - 180.0, m[1], m[2], m[3], m[4], m[5], m[6], d_xy, d_z, d_yaw))
+    errors += ["map has extra %s '%s' at (%.1f, %.1f, %.1f) - not in layout" % (m[0], m[7], m[1], m[2], m[3]) for m in pool]
+    others = sorted({m[0] for m in map_rows if m[0] not in layout_classes})
+    if others:
+        print("note: map also contains HOE classes outside the layout: %s" % ", ".join(others))
+    return errors
+
+
+def suggest():
+    rows = from_map_json()
+    if rows is None:
+        print("no %s - run export_borpassazh_layout.py in the editor first" % os.path.relpath(MAP_JSON, ROOT))
+        return 1
+    print("LAYOUT = [  # from %s" % os.path.relpath(MAP_JSON, ROOT))
+    for cls, x, y, z, yaw, pitch, roll, label in rows:
+        extra = "" if max(abs(pitch), abs(roll)) <= TOL_DEG else "  # pitch %.1f roll %.1f" % (pitch, roll)
+        print('    (%-28s %7.1f, %7.1f, %6.1f, %6.1f),  # %s%s' % ('"%s",' % cls, x, y, z, yaw, label, extra))
+    print("]")
+    return 0
+
+
 def main():
+    if "--suggest" in sys.argv:
+        return suggest()
     cpp, py, doc = from_cpp(), from_python(), from_doc()
     errors = []
     if not cpp:
@@ -108,13 +178,18 @@ def main():
     errors += ["Python LAYOUT extra   (vs C++): %s" % (k,) for k in extra_py.elements()]
     errors += _cmp_doc(cpp, doc)
 
-    print("C++ actors: %d | Python LAYOUT: %d | doc rows: %d" % (len(cpp), len(py), len(doc)))
+    map_rows = from_map_json()
+    if map_rows is not None:
+        errors += _cmp_map(py, map_rows)
+
+    print("C++ actors: %d | Python LAYOUT: %d | doc rows: %d | map export: %s"
+          % (len(cpp), len(py), len(doc), "absent" if map_rows is None else "%d HOE actors" % len(map_rows)))
     if errors:
         print("LAYOUT MISMATCH:")
         for e in errors:
             print("  - " + e)
         return 1
-    print("OK: C++ bootstrap, editor builder and spec are identical.")
+    print("OK: C++ bootstrap, editor builder, spec%s are identical." % ("" if map_rows is None else " and the real map"))
     return 0
 
 
