@@ -34,3 +34,7 @@ node_modules/
 
 # NOTE: Config/, Source/, Content/, Build/ (icons), *.uproject, *.uplugin
 #       MUST be committed. Binary assets go through Git LFS (.gitattributes).
+
+# Python caches (editor scripts under tools/)
+__pycache__/
+*.pyc
