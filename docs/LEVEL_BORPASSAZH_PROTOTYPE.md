@@ -30,12 +30,12 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 | Паровой вентиль | `AHoeSteamVent` | `(80, 740, 0)` | — | 0 |
 | Враг-ходок | `AHoeWalkerEnemy` | `(340, 660, 0)` | смотрит на «вход» | 92 |
 | Враг-щитоносец | `AHoeShieldbearerEnemy` | `(280, 840, 0)` | смотрит на «вход» | 92 |
-| Молельня Синода | `AHoeSynodShrine` | `(0, -380, -220)` | смотрит на «вход» | 0 |
+| Молельня Синода | `AHoeSynodShrine` | `(-220, -380, 0)` | смотрит на «вход» | 0 |
 | Стенд Летописца S1 «Пепел» | `AHoeCampaignChronicleBoard` | `(220, -220, 0)` | смотрит на «вход» | 65 |
 | Паровой караван | `AHoeSupplyCaravan` | `(-280, 1080, 0)` | `0°` | 0 |
 | Разлом «Шва» (Full-Loot) | `AHoeSeamRiftZone` | `(2800, 900, 0)` | — | 0 |
 
-Директора мира (спавнятся сами, не размещаются вручную): `AHoeRegionEconomyManager`,
+Директора мира (не размещаются вручную; на карте `BorPassazh` их поднимает `UHoeLevelBootstrapSubsystem` на `BeginPlay`): `AHoeRegionEconomyManager`,
 `AHoeBiomeManager`, `AHoeWeatherDirector`, `AHoeSeasonCampaignManager`.
 
 ## 3. Геометрия станции (внутри `AHoeStationHub`)
