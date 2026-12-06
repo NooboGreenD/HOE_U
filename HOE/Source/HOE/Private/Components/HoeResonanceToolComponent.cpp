@@ -1,4 +1,5 @@
 #include "Components/HoeResonanceToolComponent.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Bestiary/HoeNodeGuardianBoss.h"
@@ -173,6 +174,8 @@ void UHoeResonanceToolComponent::ServerUseActiveTool_Implementation(FVector View
 	}
 
 	const FVector SafeDir = ViewDir.IsNearlyZero() ? OwnerActor->GetActorForwardVector() : ViewDir.GetSafeNormal();
+	// Спринт 29 / F4.4: клиентская точка обзора дальше AimOriginMaxOffsetCm от пешки заменяется сервером.
+	ViewOrigin = UHoeAntiCheatSubsystem::SanitizeAimOrigin(Cast<APawn>(OwnerActor), ViewOrigin, TEXT("ServerUseActiveTool"));
 
 	switch (ActiveTool)
 	{

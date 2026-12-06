@@ -1,6 +1,6 @@
 # 16 — Инженерный план фазы F4 («Альфа → Бета»)
 
-**Версия v0.3 (2026-12-06).** Владельцы: Technical Director + Lead Backend + Economy Designer.
+**Версия v0.4 (2026-12-06).** Владельцы: Technical Director + Lead Backend + Economy Designer.
 Цель фазы по [07 §1](07_roadmap_milestones.md): **шард-тесты 1–3k CCU, эконом-калибровка, контент-фазы**.
 Вход: Альфа-гейт **G3** (Спринт 24, `latest_g3_alpha_gate.json`). Выход: бета-гейт **G4** — «крэш-фри сессии > 99%» ([07 §8](07_roadmap_milestones.md)).
 
@@ -18,7 +18,7 @@
 | **26** | F4.1 | **Шард-стенд и телеметрия зоны:** серверная подсистема телеметрии (кадр сервера p50/p95/p99 и хитчи против бюджета тикрейта, подключения, каналы, трафик, память), метрика **крэш-фри сессий** (маркеры сессий → вход гейта G4), безголовый запуск N зон + M клиентов + серверный рой ботов, агрегатор с вердиктом | [05 §2, §4, §9](05_mmo_architecture.md), хвост F1 «dedicated-замер + тьюн тикрейта» ([07 §2.1](07_roadmap_milestones.md)) | ✅ (`#74`) |
 | **27** | F4.2 | **Эконом-калибровка:** журнал `[ECON TX]` → машиночитаемый JSONL, идемпотентные ID транзакций, тест дюп-атак (повтор RPC / гонка), офлайн-симулятор кранов и стоков «колёс» на когорте, ручки баланса в конфиге (`UHoeCombatSettings`, вместо бинарного `UDataAsset` — протокол [09 §10](09_ue_project_setup.md)) | [05 §4, §10](05_mmo_architecture.md) «экономика инъекций дюпов», вопрос Q6 ([08](08_open_questions.md)) | ✅ (`#75`, подтверждён плейтестом) |
 | 28 | F4.3 | **Контент-фазы:** сезон S1 «Пепел» как Game Feature-плагин (вкл/выкл без мажорной сборки), расписание контент-волн альфы/беты, флаги фич на сервере | [05 §1, §5](05_mmo_architecture.md), [09 §7](09_ue_project_setup.md) (`GF_`) | код готов, ждёт плейтеста ([§4](#4-спринт-28-f43--контент-фазы)) |
-| 29 | F4.4 | **Серверная валидация и анти-чит контур 1:** проверка скорости/телепорта движения, частоты добычи и экономических RPC, аномалии в телеметрию | [05 §4, §8](05_mmo_architecture.md) | план |
+| 29 | F4.4 | **Серверная валидация и анти-чит контур 1:** проверка скорости/телепорта движения, частоты добычи и экономических RPC, аномалии в телеметрию | [05 §4, §8](05_mmo_architecture.md) | код готов, ждёт плейтеста ([§5](#5-спринт-29-f44--серверная-валидация-и-анти-чит-контур-1)) |
 | 30 | F4.5 | **Топология шарда:** статическое зонирование 2+ процессов с handoff, метасервер-мок (Go, на базе `tools/weather-mock`) для кампании и экономики, пересмотр Iris при 20+ реальных клиентах | [05 §2–3](05_mmo_architecture.md), [QUICKSTART_IRIS](QUICKSTART_IRIS.md) | план |
 | 31 | F4.6 | **Стенд ЗБТ и гейт G4:** сводный `latest_g4_beta_gate.json` (крэш-фри, удержание, тик-бюджет, эконом-инфляция), протокол шард-теста 1–3k CCU | [07 §8](07_roadmap_milestones.md) | план |
 
@@ -269,3 +269,77 @@ API `UHoeSeasonSubsystem::IsFeatureEnabled(Name, Default)` — общий для
    префикс `GF_`, `ExplicitlyLoaded`, зависимость `GameFeatures`, запись в `.uproject`, заголовки `Hoe*`.
 
 Тест: [QUICKSTART_GAME_FEATURE_S1](QUICKSTART_GAME_FEATURE_S1.md).
+
+---
+
+## 5. Спринт 29 (F4.4) — серверная валидация и анти-чит контур 1
+
+### 5.1. Зачем
+[05 §4](05_mmo_architecture.md): сервер — авторитет движения и добычи, клиент присылает только «мнение».
+Контур 1 — серверный: он ловит то, что движок не проверяет сам (телепорт, флай, частота добычи и RPC, подмена
+точки прицела), и пишет аномалии в телеметрию. Второй контур (BattlEye/EAC) и графовый детект RMT ([05 §8](05_mmo_architecture.md))
+сюда не входят — это бета и метасервер.
+
+### 5.2. `UHoeAntiCheatSubsystem` (`UWorldSubsystem`, `Security/`)
+Создаётся в `Game`/`PIE`-мирах, **работает только на авторитете** (dedicated / listen / standalone), клиентам ничего не реплицирует.
+Проверяются только пешки игроков (`IsPlayerControlled`); боты роя `AHoeZoneBot` и NPC — нет.
+
+| Проверка | Где | Логика | Действие при `AntiCheat.Enforce` |
+|---|---|---|---|
+| **Скорость** | сэмплер каждые 0.25 с | средняя горизонтальная скорость в окне 2 с > `600 × 1.35` см/с (+ скорость опоры после схода с поезда, + скорость импульса) | после 3 подряд — возврат в последнюю валидную точку |
+| **Телепорт** | сэмплер | скачок за сэмпл > `max(1500 см, порог × (dt + простой ≤ 1 с))`; падение вниз не считается | возврат в последнюю валидную точку |
+| **Флай** | сэмплер | средний подъём в окне > 900 см/с вне импульса | как скорость |
+| **Частота добычи** | `AHoeResourceNode::OnWeaponHit` | токен-бакет 3/с, пачка 6 на игрока | удар не засчитывается |
+| **Дальность добычи** | там же | игрок → нода > 5200 см (штуцер 45 м + запас) | удар не засчитывается |
+| **Частота RPC** | `AHoeCharacter::Server*` | бакеты: `Interact` 6/с (пачка 10), `Ui` 8/с (12), `Debug` 3/с (6) | RPC отклонён |
+| **Дальность интеракта** | `ServerInteract` | игрок → цель > 500 см (клиентский поиск 300) | RPC отклонён |
+| **Точка прицела** | `ServerLightAttack`, `ServerUseActiveTool` | клиентская точка дальше 650 см от глаз пешки | заменяется глазами пешки |
+| **Повтор эконом-операции** | `UHoeEconomyLedgerSubsystem::AdmitEconOp` | уже был (Спринт 27, все 8 операций региона под `FHoeEconOpGuard`) | отказ дублируется как `econ_rate` |
+| **Debug-RPC** | 12 debug-`Server*` (C, X, 1–9, U, J, O, L, `,`, `[`, `\`, Insert, 0) | флаг `AntiCheat.DebugRpcs`: по умолчанию разрешены в Development, запрещены в Shipping | при выключенном флаге — отказ (нарушение); иначе пометка `info` |
+
+**Легальные телепорты и импульсы** (без ложных срабатываний):
+- респавн → `NotifyLegalTeleport` (окно тишины 1 с);
+- `AHoeCharacter::LaunchCharacter` переопределён: рывок, толчок, крюк «Тяга», отбойник поезда сообщают импульс,
+  порог поднимается до скорости импульса × 1.35, пока персонаж в воздухе (не дольше 6 с);
+- поезд: смещение опоры (`GetMovementBase()->GetOwner()`) вычитается; после схода её скорость ещё 2 с прибавляется к порогу.
+
+**Спринт (`Shift`) теперь на сервере:** `ServerSetSprinting`. Раньше сервер не знал о спринте, держал CMC на 420 см/с
+и в сети тянул спринтующего игрока назад (резинка). Теперь порог 600 совпадает с легальной скоростью.
+
+**Движковый контур скорости:** в `DefaultGame.ini` включён `[/Script/Engine.GameNetworkManager] bMovementTimeDiscrepancyDetection/Resolution`.
+Он ловит клиентов, у которых время ходов бежит быстрее серверного (классический спидхак).
+
+### 5.3. Флаги и настройки (без сборки)
+- Флаги фич (`hoe.Flag.Set` / `-HoeFlag=`): `AntiCheat.Movement`, `AntiCheat.Harvest`, `AntiCheat.RpcRate`, `AntiCheat.AimOrigin`,
+  `AntiCheat.Enforce` (False = только детект и запись), `AntiCheat.DebugRpcs` (не задан в ini → умолчание сборки; для ЗБТ — `False`).
+- Пороги: `[/Script/HOE.HoeAntiCheatSettings]` в `DefaultGame.ini` (Project Settings → Game → **HOE AntiCheat**), рубильник `bEnabled`.
+
+### 5.4. Телеметрия
+- `Saved/AntiCheat/<session>.jsonl`, формат `hoe-anticheat/1`:
+  - `session` — заголовок с порогами;
+  - `anomaly` — `player`, `kind`, `severity` (`hard` / `soft` / `info`), `action` (`logged` / `corrected` / `rejected` / `clamped` / `allowed`),
+    `value`, `limit`, координаты, `count` (с учётом подавленных: не чаще строки в 1 с на игрока и тип), `synthetic`;
+  - `summary` — кумулятивные счётчики: каждые 60 с, при закрытии мира, по `hoe.AC.Report`.
+- `hard`: `speed`, `teleport`, `fly`, `harvest_range`, `interact_range`, `aim_origin`, отклонённый `debug_rpc`.
+  `soft`: `harvest_rate`, `rpc_rate`, `econ_rate` (может набрать и живой игрок, долбящий `E`).
+- Секция `anticheat` в отчёте `Saved/ShardTelemetry/<session>.json` (Спринт 26).
+- Поля G3 (`latest_g3_alpha_gate.json`): `anticheat_active`, `anticheat_hard_violations`, `anticheat_soft_events`,
+  `anticheat_debug_rpc_events`, `anticheat_corrections`, `anticheat_rejections`.
+- Агрегатор: `python3 tools/anticheat/aggregate_anticheat.py HOE/Saved/AntiCheat [--expect-synthetic] [--json out.json]`, `--self-test`.
+  Вердикт: органические (не синтетические) `hard` ≤ 1 на игроко-час; с `--expect-synthetic` все 5 синтетических читов пойманы.
+- Консоль: `hoe.AC.Status`, `hoe.AC.Report`, `hoe.AC.Cheat <speed|teleport|harvest|rpc|aim|all>` (синтетический чит на сервере, не Shipping).
+
+### 5.5. Критерии приёмки
+1. `Development_Editor` собирается. В логе PIE: `[HOE AC] Контур 1 активен: сессия …`.
+2. **Чистая игра без ложных срабатываний** (PIE, `Play As Client`, 2 игрока, ≥ 15 мин на игрока):
+   спринт, прыжки, рывки, толчки, крюк «Тяга», поездка на «Вечном Составе» и сход с него, смерть и респавн, добыча, киоски.
+   `aggregate_anticheat.py` → `hard` = 0 (вердикт PASS), коррекций нет. Спринт клиента не дёргает назад.
+3. **Синтетика:** `hoe.AC.Cheat all` (и держать `W` 3 с) → игрока возвращает назад после скачка 30 м, затем после разгона;
+   в логе `[HOE AC] … teleport/hard: corrected`, `speed`, `harvest_rate`, `rpc_rate`, `aim_origin`.
+   `aggregate_anticheat.py --expect-synthetic` → PASS; органических нарушений по-прежнему 0.
+4. `hoe.Flag.Set AntiCheat.Enforce 0` + `hoe.AC.Cheat teleport` → аномалия `logged`, игрока **не** возвращает.
+5. `hoe.Flag.Set AntiCheat.DebugRpcs 0` + клавиша `C` → ресурсы не выданы, аномалия `debug_rpc/hard: rejected`.
+6. Отчёт `Saved/ShardTelemetry/<session>.json` содержит секцию `anticheat`; `latest_g3_alpha_gate.json` — поля `anticheat_*`.
+7. `--audit-repo` → PASS, `check_reason_rules.py` → PASS, `aggregate_anticheat.py --self-test` → PASS.
+
+Тест: [QUICKSTART_ANTICHEAT](QUICKSTART_ANTICHEAT.md).

@@ -1,4 +1,5 @@
 #include "Interaction/HoeResourceNode.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMasteryComponent.h"
@@ -48,6 +49,12 @@ AHoeResourceNode::AHoeResourceNode()
 void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 {
 	if (!HasAuthority() || Charges <= 0)
+	{
+		return;
+	}
+
+	// Спринт 29 / F4.4: частота и дистанция добычи на игрока (токен-бакет, docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitHarvest(InstigatorPawn, this))
 	{
 		return;
 	}

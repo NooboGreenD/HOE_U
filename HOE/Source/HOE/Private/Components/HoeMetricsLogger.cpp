@@ -1,5 +1,6 @@
 #include "Components/HoeMetricsLogger.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
@@ -825,6 +826,8 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	G3Json->SetNumberField(TEXT("vws_guild_platform_tier"), GuildPlatformTier);
 	// Спринт 28 / F4.3: поля сезона даёт активный Game Feature-плагин; вне сезона — season_s1_stage="inactive".
 	UHoeSeasonSubsystem::FillMetrics(RepWorld, *G3Json);
+	// Спринт 29 / F4.4: счётчики анти-чита контура 1 (на клиенте — нули, проверка живёт на сервере).
+	UHoeAntiCheatSubsystem::FillMetrics(RepWorld, *G3Json);
 	G3Json->SetBoolField(TEXT("g3_all_f3_systems_online"), bPassBugs && bPassFps);
 	Root->SetObjectField(TEXT("f3_g3_alpha_gate"), G3Json);
 

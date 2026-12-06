@@ -1,5 +1,6 @@
 #include "Zone/HoeServerTelemetrySubsystem.h"
 #include "Zone/HoeBotSwarm.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -383,6 +384,20 @@ void UHoeServerTelemetrySubsystem::WriteReport(const TCHAR* Reason)
 	Summary->SetNumberField(TEXT("peak_out_kbps"), PeakOutKBps);
 	Summary->SetNumberField(TEXT("peak_memory_mb"), PeakMemoryMB);
 	Root->SetObjectField(TEXT("summary"), Summary);
+
+	// Спринт 29 / F4.4: аномалии анти-чита контура 1 рядом с перф-сводкой (docs/16 §5).
+	TSharedRef<FJsonObject> AntiCheat = MakeShared<FJsonObject>();
+	// Без Get(): при закрытии мира порядок Deinitialize подсистем не задан — счётчики сессии нужны и после неё.
+	const UHoeAntiCheatSubsystem* AC = GetWorld() ? GetWorld()->GetSubsystem<UHoeAntiCheatSubsystem>() : nullptr;
+	if (AC && AC->HasSession())
+	{
+		AC->FillReport(*AntiCheat);
+	}
+	else
+	{
+		AntiCheat->SetBoolField(TEXT("active"), false);
+	}
+	Root->SetObjectField(TEXT("anticheat"), AntiCheat);
 
 	TArray<TSharedPtr<FJsonValue>> SampleValues;
 	SampleValues.Reserve(Samples.Num());
