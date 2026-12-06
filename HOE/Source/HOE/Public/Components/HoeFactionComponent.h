@@ -52,6 +52,10 @@ public:
 	/** Строка репутации для локального Canvas-HUD конкретного игрока (изолирована по вьюпортам в PIE). */
 	FString BuildHudSummaryLine() const;
 
+	// --- Снапшоты Persistence (спринт 16, docs/05 §5) ---
+	const TArray<FFactionRep>& GetFactionsSnapshot() const { return Factions; }
+	void RestoreSnapshot(const TArray<FFactionRep>& InFactions);
+
 protected:
 	UPROPERTY(ReplicatedUsing = OnRep_Factions)
 	TArray<FFactionRep> Factions;

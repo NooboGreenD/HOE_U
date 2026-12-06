@@ -3,6 +3,7 @@
 #include "Interaction/HoeInteractable.h"
 #include "HoeManifestationSite.generated.h"
 
+class UPointLightComponent;
 class UStaticMeshComponent;
 
 /**
@@ -75,6 +76,9 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Weather")
 	TObjectPtr<UStaticMeshComponent> CrownMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Weather")
+	TObjectPtr<UPointLightComponent> SiteAccentLight;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Manifestation, EditAnywhere, Category = "HOE|Weather")
 	EHoeManifestationType ManifestationType = EHoeManifestationType::FogChime;

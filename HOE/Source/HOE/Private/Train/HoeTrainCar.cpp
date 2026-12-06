@@ -1,6 +1,8 @@
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
+#include "Visual/HoePaletteHelper.h"
 
+#include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Net/UnrealNetwork.h"
@@ -72,6 +74,15 @@ AHoeTrainCar::AHoeTrainCar()
 	PostFR = CreateCarMesh(TEXT("PostFR"), FVector(380.0f, 148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
 	PostRL = CreateCarMesh(TEXT("PostRL"), FVector(-380.0f, -148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
 	PostRR = CreateCarMesh(TEXT("PostRR"), FVector(-380.0f, 148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
+
+	CabinLantern = CreateDefaultSubobject<UPointLightComponent>(TEXT("CabinLantern"));
+	CabinLantern->SetupAttachment(RootComponent);
+	CabinLantern->SetMobility(EComponentMobility::Movable);
+	CabinLantern->SetRelativeLocation(FVector(0.0f, 0.0f, 265.0f));
+	CabinLantern->SetLightColor(FLinearColor(1.0f, 0.56f, 0.18f));
+	CabinLantern->SetIntensity(4200.0f);
+	CabinLantern->SetAttenuationRadius(680.0f);
+	CabinLantern->SetCastShadows(false);
 }
 
 void AHoeTrainCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -158,4 +169,39 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 	SetPartActive(CowcatcherMesh, CarRoleIndex == 0, false);
 	SetPartActive(RearGuardMesh, CarRoleIndex == 2, true);
 	SetPartActive(GangwayMesh, CarRoleIndex < 2, true);
+
+	// 3-слойный скин вагонов «Вечного Состава» (docs/03 §5, docs/13 §16):
+	// Вагон 0 (пост хода и касса) — сталь и латунь; Вагон 1 (таверна) — кирпич-жжёнка и тёплый янтарь; Вагон 2 (лазарет) — медная патина.
+	if (GetWorld() && GetWorld()->GetNetMode() != NM_DedicatedServer && !HasAnyFlags(RF_ClassDefaultObject))
+	{
+		const EHoePaletteSwatch WallSwatch =
+			(CarRoleIndex == 0) ? EHoePaletteSwatch::TarredTimber :
+			(CarRoleIndex == 1) ? EHoePaletteSwatch::KilnBrick :
+			                      EHoePaletteSwatch::BrassPatina;
+
+		const EHoePaletteSwatch RoofSwatch =
+			(CarRoleIndex == 0) ? EHoePaletteSwatch::WornBrass : EHoePaletteSwatch::TarredTimber;
+
+		FHoePaletteHelper::ApplySwatch(FloorMesh, EHoePaletteSwatch::RailSteel);
+		FHoePaletteHelper::ApplySwatch(GangwayMesh, EHoePaletteSwatch::WaxedCanvas);
+		FHoePaletteHelper::ApplySwatch(CowcatcherMesh, EHoePaletteSwatch::RailSteel);
+		FHoePaletteHelper::ApplySwatch(FarWallMesh, WallSwatch);
+		FHoePaletteHelper::ApplySwatch(DoorFrontWallMesh, WallSwatch);
+		FHoePaletteHelper::ApplySwatch(DoorRearWallMesh, WallSwatch);
+		FHoePaletteHelper::ApplySwatch(FrontGuardMesh, EHoePaletteSwatch::WornBrass);
+		FHoePaletteHelper::ApplySwatch(RearGuardMesh, EHoePaletteSwatch::WornBrass);
+		FHoePaletteHelper::ApplySwatch(RoofMesh, RoofSwatch);
+		FHoePaletteHelper::ApplySwatch(PostFL, EHoePaletteSwatch::WornBrass);
+		FHoePaletteHelper::ApplySwatch(PostFR, EHoePaletteSwatch::WornBrass);
+		FHoePaletteHelper::ApplySwatch(PostRL, EHoePaletteSwatch::WornBrass);
+		FHoePaletteHelper::ApplySwatch(PostRR, EHoePaletteSwatch::WornBrass);
+
+		if (CabinLantern)
+		{
+			CabinLantern->SetLightColor(
+				CarRoleIndex == 1
+					? FLinearColor(1.0f, 0.48f, 0.14f)
+					: FLinearColor(1.0f, 0.64f, 0.24f));
+		}
+	}
 }

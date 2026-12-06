@@ -14,8 +14,10 @@
 #include "Interaction/HoeResourceNodeVein.h"
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Visual/HoePaletteHelper.h"
 #include "Weather/HoeWeatherDirector.h"
 
+#include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
@@ -81,6 +83,15 @@ AHoeManifestationSite::AHoeManifestationSite()
 	{
 		CrownMesh->SetStaticMesh(SphereMesh.Object);
 	}
+
+	SiteAccentLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("SiteAccentLight"));
+	SiteAccentLight->SetupAttachment(RootComponent);
+	SiteAccentLight->SetMobility(EComponentMobility::Movable);
+	SiteAccentLight->SetRelativeLocation(FVector(0.0f, 0.0f, 210.0f));
+	SiteAccentLight->SetLightColor(FLinearColor(0.12f, 0.92f, 0.95f));
+	SiteAccentLight->SetIntensity(14000.0f);
+	SiteAccentLight->SetAttenuationRadius(1350.0f);
+	SiteAccentLight->SetCastShadows(false);
 }
 
 void AHoeManifestationSite::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -202,11 +213,20 @@ void AHoeManifestationSite::UpdateVisualLayout()
 		CoreMesh->SetVisibility(false);
 		CrownMesh->SetVisibility(false);
 		PedestalMesh->SetRelativeScale3D(FVector(1.20f, 1.20f, 0.22f));
+		FHoePaletteHelper::ApplySwatch(PedestalMesh, EHoePaletteSwatch::Fieldstone);
+		if (SiteAccentLight)
+		{
+			SiteAccentLight->SetVisibility(false);
+		}
 		return;
 	}
 
 	CoreMesh->SetVisibility(true);
 	CrownMesh->SetVisibility(true);
+	if (SiteAccentLight)
+	{
+		SiteAccentLight->SetVisibility(true);
+	}
 
 	switch (ManifestationType)
 	{
@@ -270,6 +290,42 @@ void AHoeManifestationSite::UpdateVisualLayout()
 			CrownMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 255.0f));
 			CrownMesh->SetRelativeScale3D(FVector(0.60f, 0.60f, 0.60f));
 			break;
+	}
+
+	// Закон контраста (docs/03 §2, §8): пьедестал из антрацитовой Жилы, ядро и венец — по природе Явления.
+	if (GetWorld() && GetWorld()->GetNetMode() != NM_DedicatedServer && !HasAnyFlags(RF_ClassDefaultObject))
+	{
+		FHoePaletteHelper::ApplySwatch(PedestalMesh, EHoePaletteSwatch::VeinFlesh);
+
+		EHoePaletteSwatch CoreSwatch = EHoePaletteSwatch::ShrineBlackMetal;
+		EHoePaletteSwatch CrownSwatch = EHoePaletteSwatch::ColdVeinPulse;
+		FLinearColor LightColor(0.12f, 0.92f, 0.95f);
+
+		if (ManifestationType == EHoeManifestationType::CrownDrop)
+		{
+			CoreSwatch = EHoePaletteSwatch::KilnBrick;
+			CrownSwatch = EHoePaletteSwatch::WarmLanternGlow;
+			LightColor = FLinearColor(1.0f, 0.45f, 0.12f);
+		}
+		else if (ManifestationType == EHoeManifestationType::VeinRift)
+		{
+			CoreSwatch = EHoePaletteSwatch::VeinFlesh;
+			CrownSwatch = EHoePaletteSwatch::CorruptedViolet;
+			LightColor = FLinearColor(0.62f, 0.20f, 1.0f);
+		}
+		else if (ManifestationType == EHoeManifestationType::ColonyStack)
+		{
+			CoreSwatch = EHoePaletteSwatch::AshwoodLarchFoliage;
+			CrownSwatch = EHoePaletteSwatch::ColdVeinPulse;
+			LightColor = FLinearColor(0.25f, 0.85f, 0.68f);
+		}
+
+		FHoePaletteHelper::ApplySwatch(CoreMesh, CoreSwatch);
+		FHoePaletteHelper::ApplySwatch(CrownMesh, CrownSwatch);
+		if (SiteAccentLight)
+		{
+			SiteAccentLight->SetLightColor(LightColor);
+		}
 	}
 }
 

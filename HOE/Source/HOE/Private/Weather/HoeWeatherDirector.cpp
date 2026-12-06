@@ -5,6 +5,7 @@
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeTrainCar.h"
+#include "Visual/HoeAshwoodAtmosphere.h"
 
 #include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
@@ -106,6 +107,11 @@ void AHoeWeatherDirector::BeginPlay()
 	Super::BeginPlay();
 
 	RefreshCharacterGravity(GetWorld());
+	if (HasAuthority())
+	{
+		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld(), FTransform::Identity, false);
+	}
+	AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(GetWorld());
 
 	if (!HasAuthority())
 	{
@@ -180,6 +186,7 @@ void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
 void AHoeWeatherDirector::ApplyState()
 {
 	RefreshCharacterGravity(GetWorld());
+	AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(GetWorld());
 	OnResonanceChanged.Broadcast(CurrentState);
 
 	if (GEngine)

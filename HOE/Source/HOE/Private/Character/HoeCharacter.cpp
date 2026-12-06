@@ -37,6 +37,8 @@
 #include "Zone/HoeZonePairTest.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeResourceNodeVein.h"
+#include "Persistence/HoePersistenceSubsystem.h"
+#include "Visual/HoePaletteHelper.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -129,7 +131,81 @@ void AHoeCharacter::BeginPlay()
 	Health->OnDied.AddDynamic(this, &AHoeCharacter::HandleDied);
 	Health->OnHealthChanged.AddDynamic(this, &AHoeCharacter::HandleHealthChanged);
 
+	if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence)
+	{
+		if (UWorld* World = GetWorld())
+		{
+			if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+			{
+				if (Persist->LoadCharacterSnapshot(this))
+				{
+					NotifyActorToast(
+						this,
+						191,
+						4.8f,
+						FColor::Cyan,
+						FString::Printf(
+							TEXT("[PERSISTENCE] Профиль %s загружен: колёсы %d · импл. %d/8 · Тлен %d · контр. %d ([;] сохр. · ['] сброс)"),
+							Economy ? *Economy->GetSlotSlug() : TEXT("Resonator"),
+							Economy ? Economy->GetWheels() : 0,
+							Inventory ? Inventory->GetEquippedImplantCount() : 0,
+							Taint ? Taint->GetTaint() : 0,
+							Economy ? Economy->GetCompletedContractsTotal() : 0));
+				}
+			}
+		}
+	}
+
+	RefreshBodyVisuals();
+
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f, HP %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax(), Health->GetCurrent(), Health->GetMax());
+}
+
+void AHoeCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence)
+	{
+		if (UWorld* World = GetWorld())
+		{
+			if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+			{
+				Persist->SaveCharacterSnapshot(this, TEXT("CharacterEndPlay"));
+			}
+		}
+	}
+	Super::EndPlay(EndPlayReason);
+}
+
+void AHoeCharacter::RefreshBodyVisuals()
+{
+	if (!GetWorld() || GetWorld()->GetNetMode() == NM_DedicatedServer || HasAnyFlags(RF_ClassDefaultObject))
+	{
+		return;
+	}
+
+	const int32 CurTaint = Taint ? Taint->GetTaint() : 0;
+	const int32 Implants = Inventory ? Inventory->GetEquippedImplantCount() : 0;
+
+	// Слой 1/3 на корпусе резонатора (docs/03 §7-8): вощёный холст -> венозный налёт «Эхо» (>=25) -> глубокий «Тлен» (>=50).
+	FLinearColor CoatColor(0.145f, 0.118f, 0.078f, 1.0f);
+	float CoatRoughness = 0.78f;
+	if (CurTaint >= 50)
+	{
+		CoatColor = FLinearColor(0.155f, 0.048f, 0.245f, 1.0f);
+		CoatRoughness = 0.38f;
+	}
+	else if (CurTaint >= 25)
+	{
+		CoatColor = FLinearColor(0.045f, 0.135f, 0.165f, 1.0f);
+		CoatRoughness = 0.52f;
+	}
+	FHoePaletteHelper::ApplyCustomColor(BodyMesh, CoatColor, CoatRoughness);
+
+	// Визор/накладки направления: тёплая латунь -> полированная лигатурная латунь при >=3 имплантах.
+	const FLinearColor VisorColor = (Implants >= 3)
+		? FLinearColor(1.15f, 0.68f, 0.18f, 1.0f)
+		: FLinearColor(0.480f, 0.285f, 0.075f, 1.0f);
+	FHoePaletteHelper::ApplyCustomColor(NoseMesh, VisorColor, (Implants >= 3) ? 0.18f : 0.28f);
 }
 
 void AHoeCharacter::BaseChange()
@@ -255,6 +331,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DeploySliceShowcase = MakeAxis1D(TEXT("IA_DeploySliceShowcase"));
 	IA_ExportG2Report = MakeAxis1D(TEXT("IA_ExportG2Report"));
 	IA_FileBugMarker = MakeAxis1D(TEXT("IA_FileBugMarker"));
+	IA_SavePersistenceSnapshot = MakeAxis1D(TEXT("IA_SavePersistenceSnapshot"));
+	IA_WipePersistenceProfile = MakeAxis1D(TEXT("IA_WipePersistenceProfile"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -327,6 +405,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DeploySliceShowcase, EKeys::Comma);
 	ProtoIMC->MapKey(IA_ExportG2Report, EKeys::Period);
 	ProtoIMC->MapKey(IA_FileBugMarker, EKeys::Slash);
+	ProtoIMC->MapKey(IA_SavePersistenceSnapshot, EKeys::Semicolon);
+	ProtoIMC->MapKey(IA_WipePersistenceProfile, EKeys::Apostrophe);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -376,6 +456,8 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DeploySliceShowcase, ETriggerEvent::Started, this, &AHoeCharacter::OnDeploySliceShowcase);
 	Input->BindAction(IA_ExportG2Report, ETriggerEvent::Started, this, &AHoeCharacter::OnExportG2Report);
 	Input->BindAction(IA_FileBugMarker, ETriggerEvent::Started, this, &AHoeCharacter::OnFileBugMarker);
+	Input->BindAction(IA_SavePersistenceSnapshot, ETriggerEvent::Started, this, &AHoeCharacter::OnSavePersistenceSnapshot);
+	Input->BindAction(IA_WipePersistenceProfile, ETriggerEvent::Started, this, &AHoeCharacter::OnWipePersistenceProfile);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -1271,6 +1353,100 @@ void AHoeCharacter::ServerFileBugMarker_Implementation()
 	{
 		Metrics->FilePlaytestBugMarker();
 	}
+}
+
+void AHoeCharacter::OnSavePersistenceSnapshot(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerSavePersistenceSnapshot_Implementation();
+	}
+	else
+	{
+		ServerSavePersistenceSnapshot();
+	}
+}
+
+void AHoeCharacter::ServerSavePersistenceSnapshot_Implementation()
+{
+	UWorld* World = GetWorld();
+	UHoePersistenceSubsystem* Persist = World ? World->GetSubsystem<UHoePersistenceSubsystem>() : nullptr;
+	if (!Persist)
+	{
+		return;
+	}
+
+	const bool bCharOk = Persist->SaveCharacterSnapshot(this, TEXT("HotkeySemicolon"));
+	if (const AHoeRegionEconomyManager* RegionMgr = AHoeRegionEconomyManager::Find(World))
+	{
+		Persist->SaveRegionSnapshot(RegionMgr, TEXT("HotkeySemicolon"));
+	}
+
+	NotifyActorToast(
+		this,
+		191,
+		4.8f,
+		bCharOk ? FColor::Green : FColor::Orange,
+		FString::Printf(
+			TEXT("[PERSISTENCE %s] %s: колёсы %d · импл. %d/8 · Тлен %d/%d · контр. %d -> Saved/Persistence/"),
+			bCharOk ? TEXT("✅ СОХРАНЕНО") : TEXT("ОШИБКА"),
+			Economy ? *Economy->GetSlotSlug() : TEXT("Resonator"),
+			Economy ? Economy->GetWheels() : 0,
+			Inventory ? Inventory->GetEquippedImplantCount() : 0,
+			Taint ? Taint->GetTaint() : 0,
+			Taint ? Taint->GetMaxTaint() : 50,
+			Economy ? Economy->GetCompletedContractsTotal() : 0));
+}
+
+void AHoeCharacter::OnWipePersistenceProfile(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerWipePersistenceProfile_Implementation();
+	}
+	else
+	{
+		ServerWipePersistenceProfile();
+	}
+}
+
+void AHoeCharacter::ServerWipePersistenceProfile_Implementation()
+{
+	const double NowSec = FPlatformTime::Seconds();
+	const FString Slug = Economy ? Economy->GetSlotSlug() : TEXT("Resonator_1");
+
+	if (NowSec - LastWipeArmRealTime > 5.0)
+	{
+		LastWipeArmRealTime = NowSec;
+		NotifyActorToast(
+			this,
+			192,
+			5.0f,
+			FColor::Orange,
+			FString::Printf(
+				TEXT("[PERSISTENCE ⚠️] Повторно нажми ['] за 5 с для СБРОСА профиля %s (импланты, инвентарь, Тлен, реп, колёсы)"),
+				*Slug));
+		return;
+	}
+
+	LastWipeArmRealTime = -100.0;
+	if (UWorld* World = GetWorld())
+	{
+		if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+		{
+			Persist->WipeCharacterSnapshot(this);
+		}
+	}
+
+	NotifyActorToast(
+		this,
+		192,
+		5.0f,
+		FColor::Yellow,
+		FString::Printf(
+			TEXT("[PERSISTENCE ♻️] Профиль %s очищен для нового прогона (колёсы %d · импл. 0/8 · Тлен 0)"),
+			*Slug,
+			Economy ? Economy->GetWheels() : 0));
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

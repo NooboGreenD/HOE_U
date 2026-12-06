@@ -23,6 +23,7 @@ public:
 
 	/** Имя ресурса для фидбека (Латунь/Жила). */
 	FString GetResourceDisplayName() const;
+	FName GetResourceId() const { return ResourceId; }
 
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "HOE")

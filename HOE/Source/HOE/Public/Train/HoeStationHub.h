@@ -4,6 +4,7 @@
 #include "HoeStationHub.generated.h"
 
 class UInstancedStaticMeshComponent;
+class UPointLightComponent;
 class USplineComponent;
 class UStaticMeshComponent;
 
@@ -55,4 +56,16 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
 	TObjectPtr<UInstancedStaticMeshComponent> RailTrackISM;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UInstancedStaticMeshComponent> SleeperTrackISM;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UPointLightComponent> CanopyLanternLeft;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UPointLightComponent> CanopyLanternCenter;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UPointLightComponent> CanopyLanternRight;
 };

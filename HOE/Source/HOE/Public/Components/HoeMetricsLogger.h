@@ -48,6 +48,9 @@ public:
 	/** Компактная строка статуса G2 для локального Canvas-HUD. */
 	FString BuildG2HudLine() const;
 
+	/** Синхронизировать пиковое число имплантов при загрузке/сбросе снапшота Persistence (сервер). */
+	void SyncRestoredProgression(int32 EquippedImplants);
+
 	// --- Геттеры ---
 	int32 GetCraftedItemsCount() const { return CraftedItemsCount; }
 	int32 GetCraftedImplantsCount() const { return CraftedImplantsCount; }

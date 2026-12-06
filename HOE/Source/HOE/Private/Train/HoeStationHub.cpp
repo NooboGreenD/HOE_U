@@ -6,8 +6,11 @@
 #include "Economy/HoeTelegraphPost.h"
 #include "Train/HoeStationSignal.h"
 #include "Train/HoeTrainSegment.h"
+#include "Visual/HoeAshwoodAtmosphere.h"
+#include "Visual/HoePaletteHelper.h"
 
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/SplineComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -83,15 +86,39 @@ AHoeStationHub::AHoeStationHub()
 	RailSpline->SetClosedLoop(true, false);
 	RailSpline->UpdateSpline();
 
-	// Инстансированные шпалы и рельсы вдоль всего кольца (1 draw call).
+	// Инстансированные шпалы (смолёный тёс) и стальные рельсы вдоль всего кольца (2 draw calls).
 	RailTrackISM = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("RailTrackISM"));
 	RailTrackISM->SetupAttachment(RootComponent);
 	RailTrackISM->SetMobility(EComponentMobility::Movable);
 	RailTrackISM->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	SleeperTrackISM = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("SleeperTrackISM"));
+	SleeperTrackISM->SetupAttachment(RootComponent);
+	SleeperTrackISM->SetMobility(EComponentMobility::Movable);
+	SleeperTrackISM->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
 	if (CubeMesh.Succeeded())
 	{
 		RailTrackISM->SetStaticMesh(CubeMesh.Object);
+		SleeperTrackISM->SetStaticMesh(CubeMesh.Object);
 	}
+
+	auto CreatePlatformLantern = [this](const TCHAR* Name, const FVector& RelLoc) -> UPointLightComponent*
+	{
+		UPointLightComponent* Light = CreateDefaultSubobject<UPointLightComponent>(Name);
+		Light->SetupAttachment(RootComponent);
+		Light->SetMobility(EComponentMobility::Movable);
+		Light->SetRelativeLocation(RelLoc);
+		Light->SetLightColor(FLinearColor(1.0f, 0.58f, 0.18f));
+		Light->SetIntensity(5800.0f);
+		Light->SetAttenuationRadius(950.0f);
+		Light->SetCastShadows(false);
+		return Light;
+	};
+
+	CanopyLanternLeft = CreatePlatformLantern(TEXT("CanopyLanternLeft"), FVector(-1550.0f, -65.0f, 295.0f));
+	CanopyLanternCenter = CreatePlatformLantern(TEXT("CanopyLanternCenter"), FVector(-700.0f, -65.0f, 295.0f));
+	CanopyLanternRight = CreatePlatformLantern(TEXT("CanopyLanternRight"), FVector(180.0f, -65.0f, 295.0f));
 }
 
 float AHoeStationHub::GetDockDistanceCm() const
@@ -103,8 +130,16 @@ void AHoeStationHub::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// Визуальное рельсовое полотно строится детерминированно и на сервере, и на клиентах.
+	// Визуальное рельсовое полотно и канонический тёсовый скин станции (docs/13 §5-6) строятся и на сервере, и на клиентах.
 	BuildRailTrackInstances();
+	FHoePaletteHelper::ApplySwatch(PlatformMesh, EHoePaletteSwatch::Fieldstone);
+	FHoePaletteHelper::ApplySwatch(StepRampMesh, EHoePaletteSwatch::Fieldstone);
+	FHoePaletteHelper::ApplySwatch(CanopyRoofMesh, EHoePaletteSwatch::TarredTimber);
+	FHoePaletteHelper::ApplySwatch(PillarLeft, EHoePaletteSwatch::WornBrass);
+	FHoePaletteHelper::ApplySwatch(PillarCenter, EHoePaletteSwatch::WornBrass);
+	FHoePaletteHelper::ApplySwatch(PillarRight, EHoePaletteSwatch::WornBrass);
+	FHoePaletteHelper::ApplySwatch(RailTrackISM, EHoePaletteSwatch::RailSteel);
+	FHoePaletteHelper::ApplySwatch(SleeperTrackISM, EHoePaletteSwatch::TarredTimber);
 
 	if (!HasAuthority())
 	{
@@ -194,6 +229,9 @@ void AHoeStationHub::BeginPlay()
 		TEXT("Веха «Капище-озеро»"),
 		TEXT("Металл влажный и зеркальный: со дна поднимается тихий звон старого капища"));
 
+	// Атмосферный контур фаз Резонанса + 3D-диорама ландмарков 3 подзон «Пепельного бора» (спринт 16, docs/13 §6).
+	AHoeAshwoodAtmosphere::GetOrSpawn(World, GetActorTransform(), true);
+
 	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи подзон развёрнуты)"),
 		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm());
 }
@@ -212,10 +250,13 @@ void AHoeStationHub::BuildRailTrackInstances()
 		const FRotator LocalRot = RailSpline->GetRotationAtDistanceAlongSpline(Dist, ESplineCoordinateSpace::Local);
 		const FVector RightAxis = FRotationMatrix(LocalRot).GetScaledAxis(EAxis::Y);
 
-		// Шпала (2.1 м шириной).
-		RailTrackISM->AddInstance(FTransform(LocalRot, LocalPos + FVector(0.0f, 0.0f, 3.0f), FVector(0.28f, 2.10f, 0.06f)), false);
+		// Деревянная шпала (2.1 м шириной, смолёный тёс).
+		if (SleeperTrackISM)
+		{
+			SleeperTrackISM->AddInstance(FTransform(LocalRot, LocalPos + FVector(0.0f, 0.0f, 3.0f), FVector(0.28f, 2.10f, 0.06f)), false);
+		}
 
-		// Левая и правая рельсовые нитки (колея 1.5 м).
+		// Левая и правая стальные рельсовые нитки (колея 1.5 м).
 		RailTrackISM->AddInstance(FTransform(LocalRot, LocalPos - RightAxis * 75.0f + FVector(0.0f, 0.0f, 9.0f), FVector(1.24f, 0.08f, 0.08f)), false);
 		RailTrackISM->AddInstance(FTransform(LocalRot, LocalPos + RightAxis * 75.0f + FVector(0.0f, 0.0f, 9.0f), FVector(1.24f, 0.08f, 0.08f)), false);
 	}

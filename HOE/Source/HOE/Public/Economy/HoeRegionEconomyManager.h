@@ -54,6 +54,16 @@ public:
 	/** Сформировать сводку витрины аукциона и склада цеха для экранной карточки (клавиша P). */
 	FString BuildShowcaseSummaryFor(const UHoeSocialEconomyComponent* PlayerEcon) const;
 
+	// --- Снапшоты Persistence провинции (спринт 16, docs/05 §5) ---
+	void GetCountersSnapshot(int32& OutNextLotId, int32& OutNextGuildId, int32& OutNextMailId, int32& OutNextTxId) const;
+	void RestoreRegionSnapshot(
+		const TArray<FHoeAuctionLot>& InLots,
+		const TArray<FHoeGuildRecord>& InGuilds,
+		int32 InNextLotId,
+		int32 InNextGuildId,
+		int32 InNextMailId,
+		int32 InNextTxId);
+
 protected:
 	virtual void BeginPlay() override;
 
