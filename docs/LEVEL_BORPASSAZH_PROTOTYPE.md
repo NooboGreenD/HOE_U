@@ -1,0 +1,64 @@
+# Прототип уровня «Бор-Пассаж» (Спринт 25 / Фаза F4)
+
+Справочная раскладка уровня «Бор-Пассаж» для сборки настоящего `BorPassazh.umap` в редакторе
+UE 5.8. Координаты **идентичны** процедурному `UHoeLevelBootstrapSubsystem`
+(`tools/ue-editor/build_borpassazh_level.py` их же использует), чтобы ручная карта и рантайм-спавн
+совпадали до сантиметра.
+
+> Текущий статус: в репозитории **нет ни одного `.umap`**. Всё окружение спавнится акторами
+> (хоткеи `U` / `,` в `AHoeCharacter`, либо процедурный `LevelBootstrap`). Этот документ — спецификация
+> для hand-authored карты, которую собирает `build_borpassazh_level.py` в редакторе.
+
+## 1. Каноническая система координат
+
+- Якорь уровня `Origin = (0, 0, 0)`, «вход» смотрит на **+X**, «вправо» = **+Y** (совпадает с `FTransform::Identity`).
+- Станция ставится со смещением и поворотом `-90°` по Yaw, чтобы перрон и 3 вагона были панорамно
+  перед «входом», а петля рельс уходила вперёд (+X).
+- Любые акторы снапятся к земле через line-trace сверху (как в `SpawnGroundedAt`).
+
+## 2. Раскладка акторов (мировые координаты)
+
+| Актор | Класс (C++) | Локация (X, Y, Z=земля) | Yaw | Высота, см |
+|---|---|---|---|---|
+| Станция + «Вечный Состав» (4 вагона, купе VWS) + перрон 36 м + 3 вехи кольца | `AHoeStationHub` | `(500, -700, 0)` | `-90°` | 0 |
+| Ремесленный верстак | `AHoeCraftingBench` | `(120, -380, 0)` | смотрит на «вход» | 0 |
+| Рудная нора | `AHoeResourceNode` | `(40, -560, 0)` | — | 30 |
+| Рудная нора | `AHoeResourceNode` | `(210, -560, 0)` | — | 30 |
+| Нора Жилы | `AHoeResourceNodeVein` | `(40, -720, 0)` | — | 30 |
+| Нора Жилы | `AHoeResourceNodeVein` | `(210, -720, 0)` | — | 30 |
+| Паровая бочка | `AHoeSteamBarrel` | `(180, 560, 0)` | смотрит на «вход» | 45 |
+| Паровой вентиль | `AHoeSteamVent` | `(80, 740, 0)` | — | 0 |
+| Враг-ходок | `AHoeWalkerEnemy` | `(340, 660, 0)` | смотрит на «вход» | 92 |
+| Враг-щитоносец | `AHoeShieldbearerEnemy` | `(280, 840, 0)` | смотрит на «вход» | 92 |
+| Молельня Синода | `AHoeSynodShrine` | `(0, -380, -220)` | смотрит на «вход» | 0 |
+| Стенд Летописца S1 «Пепел» | `AHoeCampaignChronicleBoard` | `(220, -220, 0)` | смотрит на «вход» | 65 |
+| Паровой караван | `AHoeSupplyCaravan` | `(-280, 1080, 0)` | `0°` | 0 |
+| Разлом «Шва» (Full-Loot) | `AHoeSeamRiftZone` | `(2800, 900, 0)` | — | 0 |
+
+Директора мира (спавнятся сами, не размещаются вручную): `AHoeRegionEconomyManager`,
+`AHoeBiomeManager`, `AHoeWeatherDirector`, `AHoeSeasonCampaignManager`.
+
+## 3. Геометрия станции (внутри `AHoeStationHub`)
+
+- 4-вагонный «Вечный Состав»; **вагон 3 = VWS** (купе `UHoeVwsCompartmentComponent`).
+- Перрон расширен до **36 м** (`9 × 400 см`, центр `X = -1150` локально), стык с вагоном VWS.
+- Сплайн петли рельс: `SplinePoint(0) = (-3250, 260, 0)` (прямой участок у перрона).
+- На перроне: `AHoeAuctionKiosk`, `AHoeGuildChest`, `AHoeTelegraphPost` (экономика Спринта 13).
+
+## 4. Рекомендации по ручной карте `BorPassazh.umap`
+
+- **Террейн:** плоский грунт (`Landscape` или `Floor` 200×200 м) под локации из §2; снап Z по line-trace.
+- **Свет/атмосфера:** `DirectionalLight` (закат «Пепельного бора»), `SkyLight`, `ExponentialHeightFog`,
+  `PostProcessVolume` с 3-слойной палитрой `FHoePaletteHelper` (Покой/Тревога/Явь).
+- **Навигация:** `NavMeshBoundsVolume` вокруг станции, верстака и боевой поляны.
+- **Погода как DataLayers:** 3 слоя (`Weather_Calm` / `Weather_Alarm` / `Weather_Weft`) с ISM-ландмарками
+  подзон (см. `AHoeAshwoodAtmosphere`), переключаются `AHoeWeatherDirector`.
+- **GameMode:** `AHoeGameMode`; опционально включить `hoe.AutoBuildBorPassazh 1` в `DefaultEngine.ini`
+  (`[/Script/Engine.GameEngine]` / консоль) для авто-развёртывания при старте.
+- **World Partition:** для прототипа не нужен — одиночный `.umap` с sublevel-слоями погоды.
+
+## 5. Как собрать
+
+См. `tools/ue-editor/build_borpassazh_level.py` и `docs/QUICKSTART_LEVEL_BORPASSAZH.md`.
+Процедурный путь (без редактора): в PIE ввести `hoe.BuildBorPassazhLevel` или `hoe.AutoBuildBorPassazh 1`
+перед загрузкой карты.
