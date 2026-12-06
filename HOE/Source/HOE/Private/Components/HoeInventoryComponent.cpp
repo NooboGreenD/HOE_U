@@ -1,6 +1,7 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeTaintComponent.h"
 #include "Persistence/HoePersistenceSubsystem.h"
@@ -132,10 +133,14 @@ bool UHoeInventoryComponent::CanCraftRecipe(FName RecipeId, FString& OutFailureR
 		}
 
 		const int32 CurWeight = GetTotalVeinWeight();
-		if (CurWeight + Def->VeinWeight > S.MaxVeinWeight)
+		const UHoeMasteryComponent* Mastery = OwnerActor ? OwnerActor->FindComponentByClass<UHoeMasteryComponent>() : nullptr;
+		const int32 EffectiveMaxWeight = (Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::CarverPact))
+			? (S.MaxVeinWeight + 8)
+			: S.MaxVeinWeight;
+		if (CurWeight + Def->VeinWeight > EffectiveMaxWeight)
 		{
-			OutFailureReason = FString::Printf(TEXT("Превышен вес жилы (%d + %d > %d): запрет Латунного Синода!"),
-				CurWeight, Def->VeinWeight, S.MaxVeinWeight);
+			OutFailureReason = FString::Printf(TEXT("Превышен вес жилы (%d + %d > %d): запрет Синода (техника «Клеймо Резчика» даёт до %d)!"),
+				CurWeight, Def->VeinWeight, EffectiveMaxWeight, S.MaxVeinWeight + 8);
 			return false;
 		}
 
@@ -211,12 +216,22 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 	TryConsume(FHoeCraftLibrary::VeinId(), Def->VeinCost);
 	AddItem(Def->Id, 1);
 
+	UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
 	if (Def->TaintGain > 0)
 	{
-		if (UHoeTaintComponent* Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>())
+		const bool bSurgicalSeam = Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::SurgicalSeam);
+		const int32 ActualTaintGain = FMath::Max(0, Def->TaintGain - (bSurgicalSeam ? 1 : 0));
+		if (ActualTaintGain > 0)
 		{
-			Taint->AddTaint(Def->TaintGain);
+			if (UHoeTaintComponent* Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>())
+			{
+				Taint->AddTaint(ActualTaintGain);
+			}
 		}
+	}
+	if (Mastery)
+	{
+		Mastery->GrantProfessionXp(Def->bImplant ? EHoeProfessionId::TinkerSurgeon : EHoeProfessionId::Blacksmith, Def->bImplant ? 15 : 10);
 	}
 
 	const int32 EquippedImplants = GetEquippedImplantCount();

@@ -1,6 +1,8 @@
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -88,6 +90,23 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 			}
 		}
 		Multiplier *= 1.0f + ImplantRegenPct / 100.0f;
+	}
+	if (OwnerActor)
+	{
+		if (const UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+		{
+			if (Mastery->HasActiveTechnique(EHoeMasteryTechnique::SporeFilter))
+			{
+				Multiplier *= 1.20f;
+			}
+		}
+		if (const UHoePvpTerritoryComponent* Pvp = OwnerActor->FindComponentByClass<UHoePvpTerritoryComponent>())
+		{
+			if (Pvp->HasDefeatTremor())
+			{
+				Multiplier *= 0.80f;
+			}
+		}
 	}
 
 	Current = FMath::Min(Current + S.StaminaRegenPerSecond * Multiplier * DeltaTime, Max);

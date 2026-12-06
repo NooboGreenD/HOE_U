@@ -9,6 +9,10 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeFactions, Log, All);
 const FName UHoeFactionComponent::TinkersFactionId = TEXT("TinkersGuild");
 const FName UHoeFactionComponent::SynodFactionId = TEXT("LatunSynod");
 const FName UHoeFactionComponent::EternalTrainFactionId = TEXT("EternalTrain");
+const FName UHoeFactionComponent::WheelEmpireFactionId = TEXT("WheelEmpire");
+const FName UHoeFactionComponent::CarversFactionId = TEXT("Carvers");
+const FName UHoeFactionComponent::FreeBaroniesFactionId = TEXT("FreeBaronies");
+const FName UHoeFactionComponent::EchoBrethrenFactionId = TEXT("EchoBrethren");
 
 UHoeFactionComponent::UHoeFactionComponent()
 {
@@ -117,6 +121,10 @@ FText UHoeFactionComponent::GetFactionDisplayName(FName FactionId)
 	if (FactionId == TinkersFactionId)      return FText::FromString(TEXT("Жестянщики"));
 	if (FactionId == SynodFactionId)        return FText::FromString(TEXT("Латунный Синод"));
 	if (FactionId == EternalTrainFactionId) return FText::FromString(TEXT("Вечный Состав"));
+	if (FactionId == WheelEmpireFactionId)  return FText::FromString(TEXT("Держава Колёс"));
+	if (FactionId == CarversFactionId)      return FText::FromString(TEXT("Резчики"));
+	if (FactionId == FreeBaroniesFactionId) return FText::FromString(TEXT("Вольные Баронства"));
+	if (FactionId == EchoBrethrenFactionId) return FText::FromString(TEXT("Эхо-братства"));
 	return FText::FromString(FactionId.ToString());
 }
 

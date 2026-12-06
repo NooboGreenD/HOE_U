@@ -3,7 +3,9 @@
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Components/SceneComponent.h"
@@ -57,9 +59,10 @@ void AHoeInfirmaryTable::Interact(APawn* Interactor)
 		return;
 	}
 
+	UHoePvpTerritoryComponent* Pvp = Interactor->FindComponentByClass<UHoePvpTerritoryComponent>();
 	const bool bNeedsHeal = Health->GetCurrent() < Health->GetMax();
 	const int32 OldTaint = Taint->GetTaint();
-	const bool bNeedsCleanse = OldTaint > 0;
+	const bool bNeedsCleanse = OldTaint > 0 || (Pvp && Pvp->HasDefeatTremor());
 
 	if (!bNeedsHeal && !bNeedsCleanse)
 	{
@@ -87,6 +90,14 @@ void AHoeInfirmaryTable::Interact(APawn* Interactor)
 
 	Health->ResetHealth();
 	Taint->ReduceTaint(FMath::Max(1, S.InfirmaryTaintCleanse));
+	if (Pvp && Pvp->GetBloodBountyWheels() == 0)
+	{
+		Pvp->ClearBloodBountyAndTremor();
+	}
+	if (UHoeMasteryComponent* Mastery = Interactor->FindComponentByClass<UHoeMasteryComponent>())
+	{
+		Mastery->GrantProfessionXp(EHoeProfessionId::Apothecary, 12);
+	}
 	if (UHoeFactionComponent* Factions = Interactor->FindComponentByClass<UHoeFactionComponent>())
 	{
 		Factions->AddRep(UHoeFactionComponent::TinkersFactionId, 1);

@@ -4,12 +4,14 @@
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -156,29 +158,34 @@ void AHoeHUD::DrawHUD()
 				*RecipeStr),
 			FLinearColor(0.85f, 0.75f, 0.45f), Margin, Y + 50.0f);
 
+		const UHoeMasteryComponent* InvMastery = Pawn->FindComponentByClass<UHoeMasteryComponent>();
+		const int32 EffMaxWeight = UHoeCombatSettings::Get().MaxVeinWeight
+			+ ((InvMastery && InvMastery->HasActiveTechnique(EHoeMasteryTechnique::CarverPact)) ? 8 : 0);
 		DrawText(
 			FString::Printf(TEXT("Импланты %d/%d · вес жилы %d/%d · билд: урон %+.0f%%, реген %+.0f%%"),
 				Inventory->GetEquippedImplantCount(),
 				FHoeCraftLibrary::TotalBodySlots,
 				Inventory->GetTotalVeinWeight(),
-				UHoeCombatSettings::Get().MaxVeinWeight,
+				EffMaxWeight,
 				Inventory->GetTotalDamageBonusPct(),
 				Inventory->GetTotalRegenBonusPct()),
 			FLinearColor(0.45f, 0.88f, 0.90f), Margin, Y + 72.0f);
 	}
 
-	// Тлен-шкала (спринты 8, 12): в вертикал-слайсе до порога 50 (docs/07 §3), с очисткой в лазарете Вагона 3.
+	// Тлен-шкала 0..100 и Путь Эхо (спринты 8, 12, 20: молельня Синода [E] / обряд [↓] при >=100).
 	if (const UHoeTaintComponent* Taint = Pawn->FindComponentByClass<UHoeTaintComponent>())
 	{
 		const int32 Value = Taint->GetTaint();
 		const int32 MaxVal = Taint->GetMaxTaint();
 		FLinearColor TaintColor = FLinearColor::White;
-		if (Value >= 75) { TaintColor = FLinearColor(0.9f, 0.2f, 0.2f); }
-		else if (Value >= 50) { TaintColor = FLinearColor(0.7f, 0.3f, 0.8f); }
-		else if (Value >= 25) { TaintColor = FLinearColor(0.9f, 0.6f, 0.2f); }
+		if (Taint->IsEchoPathActive()) { TaintColor = FLinearColor(0.25f, 0.98f, 0.92f); }
+		else if (Value >= 75) { TaintColor = FLinearColor(0.95f, 0.25f, 0.30f); }
+		else if (Value >= 50) { TaintColor = FLinearColor(0.75f, 0.35f, 0.88f); }
+		else if (Value >= 25) { TaintColor = FLinearColor(0.92f, 0.62f, 0.22f); }
 
+		const FString EchoHint = (Value >= MaxVal || Taint->IsEchoPathActive()) ? TEXT(" · [↓] Путь Эхо") : TEXT("");
 		DrawText(
-			FString::Printf(TEXT("Тлен: %d/%d (%s)"), Value, MaxVal, Taint->GetThresholdLabel()),
+			FString::Printf(TEXT("Тлен: %d/%d (%s)%s"), Value, MaxVal, Taint->GetThresholdLabel(), *EchoHint),
 			TaintColor, Margin, Y + 94.0f);
 	}
 
@@ -230,6 +237,27 @@ void AHoeHUD::DrawHUD()
 		DrawText(Metrics->BuildG2HudLine(), KpiColor, Margin, Y + 182.0f);
 	}
 
+	// Горизонтальное Мастерство 12 промыслов × 100 тиров и 3 слота техник (спринт 20, F3.2).
+	if (const UHoeMasteryComponent* Mastery = Pawn->FindComponentByClass<UHoeMasteryComponent>())
+	{
+		DrawText(Mastery->BuildHudSummaryLine(), FLinearColor(0.88f, 0.82f, 0.56f), Margin, Y + 204.0f);
+	}
+
+	// Территориальное PvP, Риск-зона «Шов» и Страхование экспедиций (спринт 21, F3.3).
+	if (const UHoePvpTerritoryComponent* Pvp = Pawn->FindComponentByClass<UHoePvpTerritoryComponent>())
+	{
+		FLinearColor PvpColor(0.62f, 0.86f, 0.96f);
+		if (Pvp->IsInSeamFullLoot())
+		{
+			PvpColor = FLinearColor(1.0f, 0.32f, 0.36f);
+		}
+		else if (Pvp->IsPvpFlagged() || Pvp->GetBloodBountyWheels() > 0)
+		{
+			PvpColor = FLinearColor(1.0f, 0.68f, 0.25f);
+		}
+		DrawText(Pvp->BuildHudSummaryLine(), PvpColor, Margin, Y + 226.0f);
+	}
+
 	// Персональная лента уведомлений игрока (крафт, Z/R чертёж, аукцион, цех, почта, контракты, бой):
 	// изолирована внутри конкретного вьюпорта клиента — действия Игрока 1 не дублируются на экране Игрока 2.
 	if (AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Pawn))
@@ -237,7 +265,7 @@ void AHoeHUD::DrawHUD()
 		TArray<FHoeHudToast> ActiveToasts;
 		HoeChar->GatherActiveHudToasts(ActiveToasts);
 
-		float ToastY = Y + 212.0f;
+		float ToastY = Y + 254.0f;
 		constexpr float ToastHeight = 20.0f;
 		constexpr float ToastGap = 4.0f;
 		const float MaxToastWidth = FMath::Max(260.0f, Canvas->SizeX - Margin * 2.0f);

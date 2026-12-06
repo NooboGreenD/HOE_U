@@ -1,9 +1,11 @@
 #include "Components/HoeHealthComponent.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeTaintComponent.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Enemy/HoeDummyEnemy.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/DamageEvents.h"
@@ -62,13 +64,33 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 		return;
 	}
 
-	if (APawn* InstigatorPawn = InstigatedBy ? InstigatedBy->GetPawn() : nullptr)
+	APawn* AttackerPawn = nullptr;
+	if (InstigatedBy)
 	{
-		RecordAttacker(InstigatorPawn);
+		AttackerPawn = InstigatedBy->GetPawn();
 	}
-	else if (APawn* CauserPawn = Cast<APawn>(DamageCauser))
+	if (!AttackerPawn)
 	{
-		RecordAttacker(CauserPawn);
+		AttackerPawn = Cast<APawn>(DamageCauser);
+	}
+
+	// Территориальная фильтрация PvP (docs/04 §10, спринт 21): Покровительство / Флаг / Кровяные / Шов.
+	AHoeCharacter* DamagedChar = Cast<AHoeCharacter>(DamagedActor);
+	AHoeCharacter* AttackerChar = Cast<AHoeCharacter>(AttackerPawn);
+	if (DamagedChar && AttackerChar && DamagedChar != AttackerChar)
+	{
+		if (UHoePvpTerritoryComponent* VictimPvp = DamagedChar->FindComponentByClass<UHoePvpTerritoryComponent>())
+		{
+			if (!VictimPvp->AllowIncomingPlayerDamage(AttackerChar))
+			{
+				return;
+			}
+		}
+	}
+
+	if (AttackerPawn)
+	{
+		RecordAttacker(AttackerPawn);
 	}
 
 	if (FirstHitRealTime <= 0.0)
@@ -140,6 +162,10 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 				if (UHoeSocialEconomyComponent* Econ = KillerPawn->FindComponentByClass<UHoeSocialEconomyComponent>())
 				{
 					Econ->NotifyEnemyKilled(DamagedActor);
+				}
+				if (UHoeMasteryComponent* KillerMastery = KillerPawn->FindComponentByClass<UHoeMasteryComponent>())
+				{
+					KillerMastery->GrantProfessionXp(EHoeProfessionId::BeastHunter, 10);
 				}
 
 				DummyOwner->GrantBestiaryDrops(KillerPawn);
