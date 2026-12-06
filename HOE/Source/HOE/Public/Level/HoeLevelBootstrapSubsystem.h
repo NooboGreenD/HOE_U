@@ -39,6 +39,6 @@ public:
 	static void EnsureWorldDirectors(UWorld* World);
 
 private:
-	/** Спавн актора с привязкой к земле (line-trace сверху) и высотной поправкой. */
-	static void SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm);
+	/** Спавн актора с привязкой к земле (line-trace сверху), высотной поправкой и (опционально) масштабом. */
+	static void SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm, const FVector& Scale = FVector::OneVector);
 };

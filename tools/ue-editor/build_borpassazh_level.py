@@ -30,16 +30,16 @@ import unreal  # type: ignore
 MAP_PATH = "/Game/HOE/Maps/BorPassazh"
 TAG = "[BOR-PASSAZH]"
 
-# (C++ class, X, Y, Z_cm, Yaw_degrees)
+# (C++ class, X, Y, Z_cm, Yaw_degrees[, (scale_x, scale_y, scale_z)])
 LAYOUT = [
-    ("HoeStationHub",            500.0, -700.0,  0.0, -90.0),
+    ("HoeStationHub",            800.0, -700.0,  0.0, -90.0),
     ("HoeCraftingBench",         120.0, -380.0,  0.0, 180.0),
     ("HoeResourceNode",           40.0, -560.0, 30.0, 180.0),
     ("HoeResourceNode",          210.0, -560.0, 30.0, 180.0),
     ("HoeResourceNodeVein",       40.0, -720.0, 30.0, 180.0),
     ("HoeResourceNodeVein",      210.0, -720.0, 30.0, 180.0),
     ("HoeSteamBarrel",           180.0,  560.0, 45.0, 180.0),
-    ("HoeSteamVent",              80.0,  740.0,  0.0, 180.0),
+    ("HoeSteamVent",              80.0,  740.0,  0.0, 180.0, (0.6, 0.6, 0.4)),
     ("HoeWalkerEnemy",           340.0,  660.0, 92.0, 180.0),
     ("HoeShieldbearerEnemy",     280.0,  840.0, 92.0, 180.0),
     ("HoeSynodShrine",          -220.0, -380.0,  0.0, 180.0),
@@ -172,7 +172,7 @@ def _open_or_create(map_path):
         raise RuntimeError("could not open/create %s (see Output Log above)" % map_path)
 
 
-def _place(existing, class_name, x, y, z, yaw, label=None):
+def _place(existing, class_name, x, y, z, yaw, label=None, scale=None):
     loc = unreal.Vector(x, y, z)
     if _already_placed(existing, class_name, loc):
         unreal.log("%s = %s already at (%.0f, %.0f) - skipped" % (TAG, class_name, x, y))
@@ -182,6 +182,8 @@ def _place(existing, class_name, x, y, z, yaw, label=None):
     if actor is None:
         unreal.log_warning("%s failed to spawn %s" % (TAG, class_name))
         return None
+    if scale is not None:
+        actor.set_actor_scale3d(unreal.Vector(*scale))
     if label:
         try:
             actor.set_actor_label(label)
@@ -233,9 +235,11 @@ def build(map_path=MAP_PATH):
         unreal.log_warning("%s environment step failed: %s" % (TAG, exc))
 
     spawned = 0
-    for class_name, x, y, z, yaw in LAYOUT:
+    for row in LAYOUT:
+        class_name, x, y, z, yaw = row[:5]
+        scale = row[5] if len(row) > 5 else None
         try:
-            if _place(existing, class_name, x, y, z, yaw) is not None:
+            if _place(existing, class_name, x, y, z, yaw, scale=scale) is not None:
                 spawned += 1
         except Exception as exc:  # noqa: BLE001
             unreal.log_error("%s %s: %s" % (TAG, class_name, exc))

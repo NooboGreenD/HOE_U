@@ -72,7 +72,7 @@ void UHoeLevelBootstrapSubsystem::EnsureWorldDirectors(UWorld* World)
 	AHoeSeasonCampaignManager::GetOrSpawn(World);
 }
 
-void UHoeLevelBootstrapSubsystem::SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm)
+void UHoeLevelBootstrapSubsystem::SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm, const FVector& Scale)
 {
 	if (!World || !Class)
 	{
@@ -98,7 +98,11 @@ void UHoeLevelBootstrapSubsystem::SpawnGroundedAt(UWorld* World, TSubclassOf<AAc
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
 	Params.ObjectFlags |= RF_Transient;
-	World->SpawnActor<AActor>(Class, Pos, Rot, Params);
+	AActor* Spawned = World->SpawnActor<AActor>(Class, Pos, Rot, Params);
+	if (Spawned && !Scale.Equals(FVector::OneVector))
+	{
+		Spawned->SetActorScale3D(Scale);
+	}
 }
 
 void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTransform& InOrigin)
@@ -123,7 +127,8 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTra
 	// 2) Станция «Бор-Пассаж» + «Вечный Состав» (4 вагона, купе VWS) + перрон 36 м + 3 вехи кольца.
 	if (!UGameplayStatics::GetActorOfClass(World, AHoeStationHub::StaticClass()))
 	{
-		FVector StationPos = Origin + Forward * 500.0f - Right * 700.0f;
+		// X = 800: выставлено вручную на BorPassazh.umap (docs/borpassazh_layout.json, 2026-12-06).
+		FVector StationPos = Origin + Forward * 800.0f - Right * 700.0f;
 		FHitResult GroundHit;
 		FCollisionQueryParams QueryParams(TEXT("HoeLevelBootstrapStation"), false, nullptr);
 		if (World->LineTraceSingleByChannel(
@@ -152,7 +157,7 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTra
 	SpawnGroundedAt(World, AHoeResourceNodeVein::StaticClass(), Origin - Right * 720.0f + Forward * 210.0f, FacePlayer, 30.0f);
 
 	SpawnGroundedAt(World, AHoeSteamBarrel::StaticClass(), Origin + Right * 560.0f + Forward * 180.0f, FacePlayer, 45.0f);
-	SpawnGroundedAt(World, AHoeSteamVent::StaticClass(), Origin + Right * 740.0f + Forward * 80.0f, FacePlayer, 0.0f);
+	SpawnGroundedAt(World, AHoeSteamVent::StaticClass(), Origin + Right * 740.0f + Forward * 80.0f, FacePlayer, 0.0f, FVector(0.6f, 0.6f, 0.4f));
 	SpawnGroundedAt(World, AHoeWalkerEnemy::StaticClass(), Origin + Right * 660.0f + Forward * 340.0f, FacePlayer, 92.0f);
 	SpawnGroundedAt(World, AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 840.0f + Forward * 280.0f, FacePlayer, 92.0f);
 
