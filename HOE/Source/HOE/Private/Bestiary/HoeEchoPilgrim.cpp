@@ -263,7 +263,7 @@ void AHoeEchoPilgrim::PerformMercyRite(APawn* SaviorPawn)
 	}
 	if (UHoeSocialEconomyComponent* Econ = SaviorPawn->FindComponentByClass<UHoeSocialEconomyComponent>())
 	{
-		Econ->AddWheels(15);
+		Econ->AddWheels(15, TEXT("Пощада Паломника-Эхо"));
 		// Пощада засчитывает упокоение носителя по контракту без накопления Тлена!
 		Econ->NotifyEnemyKilled(this);
 	}

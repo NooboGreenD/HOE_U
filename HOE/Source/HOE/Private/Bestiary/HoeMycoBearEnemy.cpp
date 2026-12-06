@@ -196,7 +196,15 @@ float AHoeMycoBearEnemy::ModifyIncomingDamage(float RawDamage, AController* Inst
 	{
 		bEnraged = true;
 		RefreshSymbioteVisuals();
-		APawn* AttackerPawn = InstigatedBy ? InstigatedBy->GetPawn() : FindNearestPlayerPawn();
+		APawn* AttackerPawn = nullptr;
+		if (InstigatedBy)
+		{
+			AttackerPawn = InstigatedBy->GetPawn();
+		}
+		if (!AttackerPawn)
+		{
+			AttackerPawn = FindNearestPlayerPawn();
+		}
 		AHoeCharacter::NotifyActorToast(
 			AttackerPawn,
 			198,

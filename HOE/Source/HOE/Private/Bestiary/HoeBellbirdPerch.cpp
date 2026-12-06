@@ -46,7 +46,8 @@ AHoeBellbirdPerch::AHoeBellbirdPerch()
 	PerchBarMesh->SetRelativeScale3D(FVector(0.10f, 1.15f, 0.08f));
 	PerchBarMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
-	auto CreateBird = [this, &ConeMesh](const TCHAR* Name, const FVector& RelLoc, float Yaw) -> UStaticMeshComponent*
+	UStaticMesh* BirdShape = ConeMesh.Succeeded() ? ConeMesh.Object : nullptr;
+	auto CreateBird = [this, BirdShape](const TCHAR* Name, const FVector& RelLoc, float Yaw) -> UStaticMeshComponent*
 	{
 		UStaticMeshComponent* Comp = CreateDefaultSubobject<UStaticMeshComponent>(Name);
 		Comp->SetupAttachment(RootComponent);
@@ -55,9 +56,9 @@ AHoeBellbirdPerch::AHoeBellbirdPerch()
 		Comp->SetRelativeRotation(FRotator(18.0f, Yaw, 0.0f));
 		Comp->SetRelativeScale3D(FVector(0.22f, 0.16f, 0.34f));
 		Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		if (ConeMesh.Succeeded())
+		if (BirdShape)
 		{
-			Comp->SetStaticMesh(ConeMesh.Object);
+			Comp->SetStaticMesh(BirdShape);
 		}
 		return Comp;
 	};
