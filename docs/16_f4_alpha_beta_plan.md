@@ -1,6 +1,6 @@
 # 16 — Инженерный план фазы F4 («Альфа → Бета»)
 
-**Версия v0.2 (2026-12-06).** Владельцы: Technical Director + Lead Backend + Economy Designer.
+**Версия v0.3 (2026-12-06).** Владельцы: Technical Director + Lead Backend + Economy Designer.
 Цель фазы по [07 §1](07_roadmap_milestones.md): **шард-тесты 1–3k CCU, эконом-калибровка, контент-фазы**.
 Вход: Альфа-гейт **G3** (Спринт 24, `latest_g3_alpha_gate.json`). Выход: бета-гейт **G4** — «крэш-фри сессии > 99%» ([07 §8](07_roadmap_milestones.md)).
 
@@ -17,7 +17,7 @@
 | **25** | F4.0 | Постоянный уровень «Бор-Пассаж»: процедурный bootstrap + спека + editor-Python, автосборка `BorPassazh.umap`, мост «карта → репо» (экспорт раскладки, сверка 4 источников) | [07 §9.1](07_roadmap_milestones.md) | ✅ (`#67–#73`) |
 | **26** | F4.1 | **Шард-стенд и телеметрия зоны:** серверная подсистема телеметрии (кадр сервера p50/p95/p99 и хитчи против бюджета тикрейта, подключения, каналы, трафик, память), метрика **крэш-фри сессий** (маркеры сессий → вход гейта G4), безголовый запуск N зон + M клиентов + серверный рой ботов, агрегатор с вердиктом | [05 §2, §4, §9](05_mmo_architecture.md), хвост F1 «dedicated-замер + тьюн тикрейта» ([07 §2.1](07_roadmap_milestones.md)) | ✅ (`#74`) |
 | **27** | F4.2 | **Эконом-калибровка:** журнал `[ECON TX]` → машиночитаемый JSONL, идемпотентные ID транзакций, тест дюп-атак (повтор RPC / гонка), офлайн-симулятор кранов и стоков «колёс» на когорте, ручки баланса в конфиге (`UHoeCombatSettings`, вместо бинарного `UDataAsset` — протокол [09 §10](09_ue_project_setup.md)) | [05 §4, §10](05_mmo_architecture.md) «экономика инъекций дюпов», вопрос Q6 ([08](08_open_questions.md)) | ✅ (`#75`, подтверждён плейтестом) |
-| 28 | F4.3 | **Контент-фазы:** сезон S1 «Пепел» как Game Feature-плагин (вкл/выкл без мажорной сборки), расписание контент-волн альфы/беты, флаги фич на сервере | [05 §1, §5](05_mmo_architecture.md) | план |
+| 28 | F4.3 | **Контент-фазы:** сезон S1 «Пепел» как Game Feature-плагин (вкл/выкл без мажорной сборки), расписание контент-волн альфы/беты, флаги фич на сервере | [05 §1, §5](05_mmo_architecture.md), [09 §7](09_ue_project_setup.md) (`GF_`) | код готов, ждёт плейтеста ([§4](#4-спринт-28-f43--контент-фазы)) |
 | 29 | F4.4 | **Серверная валидация и анти-чит контур 1:** проверка скорости/телепорта движения, частоты добычи и экономических RPC, аномалии в телеметрию | [05 §4, §8](05_mmo_architecture.md) | план |
 | 30 | F4.5 | **Топология шарда:** статическое зонирование 2+ процессов с handoff, метасервер-мок (Go, на базе `tools/weather-mock`) для кампании и экономики, пересмотр Iris при 20+ реальных клиентах | [05 §2–3](05_mmo_architecture.md), [QUICKSTART_IRIS](QUICKSTART_IRIS.md) | план |
 | 31 | F4.6 | **Стенд ЗБТ и гейт G4:** сводный `latest_g4_beta_gate.json` (крэш-фри, удержание, тик-бюджет, эконом-инфляция), протокол шард-теста 1–3k CCU | [07 §8](07_roadmap_milestones.md) | план |
@@ -164,3 +164,108 @@
 5. `check_reason_rules.py`, `economy_sim.py --self-test`, `aggregate_econ_ledger.py --self-test` → PASS.
 
 Тест: [QUICKSTART_ECONOMY_LEDGER](QUICKSTART_ECONOMY_LEDGER.md).
+
+---
+
+## 4. Спринт 28 (F4.3) — контент-фазы
+
+### 4.1. Зачем
+Live-ops каденс ([07 §5, риск 10](07_roadmap_milestones.md)) держится на «дешёвом» сезонном контенте: сезон должен
+включаться и выключаться **без мажорной сборки клиента и сервера** ([05 §1, §5](05_mmo_architecture.md)).
+До Спринта 28 кампания S1 «Пепел» (Спринт 24) была вшита в ядро: 12 мест модуля `HOE` напрямую звали
+`AHoeSeasonCampaignManager`. Теперь сезон — **Game Feature-плагин**, а ядро знает только нейтральный интерфейс.
+
+### 4.2. Архитектура: ядро ↔ плагин
+```
+HOE (ядро)                                         GF_Season1_Ashes (Game Feature-плагин, модуль HoeSeasonAshes)
+  LiveOps/HoeSeasonTypes.h      EHoeCampaignRoleTrack, FHoeContentWave, FHoeFeatureFlag
+  LiveOps/HoeSeasonProvider.h   IHoeSeasonProvider  <───────── FHoeSeasonAshesProvider (адаптер)
+  LiveOps/HoeSeasonSubsystem.h  реестр + фасад + волны + флаги  ▲   AHoeSeasonCampaignManager / AHoeWorldSeasonScar
+  LiveOps/HoeLiveOpsSettings.h  [/Script/HOE.HoeLiveOpsSettings]│   UHoeSeasonCampaignCatalogAsset, EHoeCampaignStage
+  Campaign/HoeCampaignChronicleBoard.h  стенд (всегда в мире)   └── UHoeGameFeatureAction_RegisterSeason
+                                                                     (Actions в GameFeatureData: Register / Unregister)
+```
+- **Зависимость односторонняя:** плагин зависит от `HOE`, ядро — только от движкового `GameFeatures`.
+- **Точки ядра → фасад `UHoeSeasonSubsystem`:**
+  - 5 начислений вклада: Босс IV +120, крафт +15, контракт +25, платформа цеха +60, Явление +45;
+  - `[Enter]` и стенд — `SubmitDirectSupply`;
+  - HUD — `BuildHudSnippet`;
+  - KPI G3 — `FillMetrics`;
+  - сейв и загрузка региона — `Write/ReadRegionSnapshot`;
+  - bootstrap и вагон-таверна — `EnsureSeasonDirectors`.
+- **Без провайдера** всё перечисленное — no-op: HUD пишет «Сезон: межсезонье», стенд и `[Enter]` отвечают «контент-волна не активна».
+- **Прогресс не теряется.** Блоки `season_*` из `Saved/Persistence/region_ashwood.json` кэширует подсистема мира:
+  - при деактивации снимок сезона уходит в кэш, акторы сезона (менеджер, шрам и его 2 жилы) удаляются, регион сохраняется;
+  - при повторной активации снимок восстанавливается.
+
+  Ключ `season_s1_campaign` прежний: старые сейвы читаются без миграции.
+- **Совместимость ассетов:**
+  - Стенд `AHoeCampaignChronicleBoard` остался в `/Script/HOE`: экземпляры, уже стоящие в `BorPassazh.umap`, не ломаются.
+  - Для переехавших типов в `DefaultEngine.ini [CoreRedirects]` добавлены редиректы `/Script/HOE.*` → `/Script/HoeSeasonAshes.*`:
+    менеджер, шрам, каталог, `FHoeCampaignChapterDef`, `EHoeCampaignStage`.
+- **Плагин** `HOE/Plugins/GameFeatures/GF_Season1_Ashes/`:
+  - `.uplugin`: `ExplicitlyLoaded`, `BuiltInInitialFeatureState: Registered` — при старте плагин не активен, его включает расписание;
+  - включён в `HOE.uproject` вместе с `GameFeatures` и `ModularGameplay`;
+  - `GameFeatureData` (`/GF_Season1_Ashes/GF_Season1_Ashes`) и каталог глав
+    (`/GF_Season1_Ashes/Data/DA_SeasonCampaign_S1_Ashes`) создаёт `tools/ue-editor/create_season_game_feature_data.py`.
+    Его автоматически запускает `init_unreal.py`, если ассета нет. Коммит — пользователь через LFS.
+
+### 4.3. Контент-волны (расписание)
+`[/Script/HOE.HoeLiveOpsSettings]` в `DefaultGame.ini` (Project Settings → Game → HOE LiveOps):
+
+| Волна | Плагин | Окно UTC | Назначение |
+|---|---|---|---|
+| `Alpha_S1_Ashes` | `GF_Season1_Ashes` | 2026-12-01 → 2027-03-01 | альфа: кампания S1 открыта |
+| `Beta_S1_Ashes` | `GF_Season1_Ashes` | 2027-03-01 → ∞ | ЗБТ (G4): повтор S1 |
+
+- Активна **первая открытая** волна списка; пустые `StartUtc`/`EndUtc` = окно без границы.
+- Сервер пересчитывает расписание каждые `ScheduleCheckIntervalSeconds` (60 с), поэтому волна открывается и закрывается без перезапуска.
+- `bSeasonsEnabled=False` — **kill-switch**: ни одна волна не активируется.
+- Приоритет режимов: консоль / командная строка > kill-switch > расписание.
+  - `-HoeSeason=off` или `hoe.Season.Deactivate` — принудительно выключить;
+  - `-HoeSeason=GF_Season1_Ashes` или `hoe.Season.Activate [Plugin]` — принудительно включить;
+  - `hoe.Season.Schedule` — вернуть управление расписанию.
+- `hoe.Season.Status` — режим, решение (`wave:<id>` / `kill_switch` / `no_open_wave` / `forced_*`), состояние плагина и флаги.
+- **Ограничение альфы:** активация Game Feature действует на процесс. Отдельный процесс клиента сам применяет
+  то же расписание (тот же ini), поэтому классы сезона на нём есть. Консольное переключение на сервере
+  удалённым клиентам не передаётся. Доставка состояния волн с метасервера — Спринт 30 (метасервер-мок).
+
+### 4.4. Серверные флаги фич
+`FeatureFlags` в том же разделе ini. Переопределение — `-HoeFlag=Season.DirectSupply:0,Season.FinaleRewards:1`
+или `hoe.Flag.Set <Name> <0|1|reset>`; список — `hoe.Flag.List`.
+
+| Флаг | Где проверяется | Выключен → |
+|---|---|---|
+| `Season.Contributions` | ядро, `AddContribution` | системные действия не дают очков сезона |
+| `Season.DirectSupply` | ядро, `SubmitDirectSupply` | стенд и `[Enter]`: «поставки временно закрыты» |
+| `Season.FinaleRewards` | плагин, финал | шрам и Резонанс +1 есть, трофей / +60 колёс / репутация не выдаются |
+
+API `UHoeSeasonSubsystem::IsFeatureEnabled(Name, Default)` — общий для будущих фич (анти-чит Спринта 29 и т.д.).
+
+### 4.5. KPI и телеметрия
+`latest_g3_alpha_gate.json`:
+- поля `season_s1_points`, `season_s1_stage`, `season_s1_world_scar_active` сохранены. Вне сезона: `0`, `"inactive"`, `false`;
+- новые поля: `season_active_id` (`S1_Ashes` / `none`), `season_control_mode`, `season_wave_reason`.
+
+### 4.6. Критерии приёмки
+1. `Development_Editor` собирается вместе с модулем `HoeSeasonAshes`. В редакторе есть `/GF_Season1_Ashes/GF_Season1_Ashes`
+   с действием «HOE: Register Season (S1 Ashes)». Ассет создан скриптом или автозапуском и закоммичен через LFS.
+2. PIE без аргументов:
+   - `hoe.Season.Status` → `активен: S1_Ashes`, решение `wave:Alpha_S1_Ashes`;
+   - HUD показывает строку S1;
+   - `[Enter]` и стенд принимают поставки, как в Спринте 24.
+3. `hoe.Season.Deactivate`:
+   - тост «Сезон 1 «Пепел» закрыт», HUD «межсезонье», `[Enter]` → «межсезонье»;
+   - в `Saved/Persistence/region_ashwood.json` блок `season_s1_campaign` сохранил очки.
+4. `hoe.Season.Schedule`, или `hoe.Season.Activate`: сезон вернулся с **теми же очками**; если финал был пройден, шрам на месте.
+5. **Без пересборки:**
+   - `bSeasonsEnabled=False` в `DefaultGame.ini` или `-HoeSeason=off` → после перезапуска PIE сезон не активен;
+   - `StartUtc` первой волны в будущем → `no_open_wave`.
+6. Флаги:
+   - `hoe.Flag.Set Season.DirectSupply 0` → стенд «временно закрыты»;
+   - `hoe.Flag.Set Season.FinaleRewards 0` + `hoe.Season.AddPoints combat 400` → финал со шрамом, без наград.
+7. `latest_g3_alpha_gate.json` содержит `season_active_id` и `season_wave_reason`.
+8. `python3 tools/ue-editor/hoe_editor_pipeline.py --audit-repo` → PASS. Аудит проверяет и Game Feature-плагины:
+   префикс `GF_`, `ExplicitlyLoaded`, зависимость `GameFeatures`, запись в `.uproject`, заголовки `Hoe*`.
+
+Тест: [QUICKSTART_GAME_FEATURE_S1](QUICKSTART_GAME_FEATURE_S1.md).

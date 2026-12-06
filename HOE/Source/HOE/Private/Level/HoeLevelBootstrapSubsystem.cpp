@@ -10,7 +10,8 @@
 #include "Economy/HoeRegionEconomyManager.h"
 #include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "Campaign/HoeCampaignChronicleBoard.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeResourceNodeVein.h"
@@ -69,7 +70,7 @@ void UHoeLevelBootstrapSubsystem::EnsureWorldDirectors(UWorld* World)
 		DirParams.ObjectFlags |= RF_Transient;
 		World->SpawnActor<AHoeWeatherDirector>(FVector::ZeroVector, FRotator::ZeroRotator, DirParams);
 	}
-	AHoeSeasonCampaignManager::GetOrSpawn(World);
+	UHoeSeasonSubsystem::EnsureSeasonDirectors(World);
 }
 
 void UHoeLevelBootstrapSubsystem::SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm, const FVector& Scale)
@@ -149,7 +150,7 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTra
 	}
 
 	// 3) Пристанционная ремесленная площадка (слева), боевой дозор (справа), ветки S1, караван, «Шов».
-	AHoeSeasonCampaignManager::GetOrSpawn(World);
+	UHoeSeasonSubsystem::EnsureSeasonDirectors(World);
 	SpawnGroundedAt(World, AHoeCraftingBench::StaticClass(), Origin - Right * 380.0f + Forward * 120.0f, FacePlayer, 0.0f);
 	SpawnGroundedAt(World, AHoeResourceNode::StaticClass(), Origin - Right * 560.0f + Forward * 40.0f, FacePlayer, 30.0f);
 	SpawnGroundedAt(World, AHoeResourceNode::StaticClass(), Origin - Right * 560.0f + Forward * 210.0f, FacePlayer, 30.0f);

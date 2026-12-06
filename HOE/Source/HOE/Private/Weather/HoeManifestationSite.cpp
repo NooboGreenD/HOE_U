@@ -2,7 +2,7 @@
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeBrassStagEnemy.h"
 #include "Bestiary/HoeEchoPilgrim.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -578,10 +578,7 @@ void AHoeManifestationSite::ResolveSite(APawn* Resolver)
 	// Кооперативное участие MMO (docs/04 §8): все прочие резонаторы в радиусе 22 м получают долю за содействие + вклад в кампанию S1.
 	if (World)
 	{
-		if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(World))
-		{
-			CampMgr->AddRoleContribution(Resolver, EHoeCampaignRoleTrack::CombatAndSeam, 45, TEXT("Укрощение публичного Явления"), true);
-		}
+		UHoeSeasonSubsystem::AddContribution(World, Resolver, EHoeCampaignRoleTrack::CombatAndSeam, 45, TEXT("Укрощение публичного Явления"), true);
 		constexpr float AssistRadiusSq = 2200.0f * 2200.0f;
 		for (int32 i = 0; i < UGameplayStatics::GetNumPlayerControllers(World); ++i)
 		{

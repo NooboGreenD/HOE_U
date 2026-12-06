@@ -1,6 +1,6 @@
 #include "Train/HoeCompartmentRack.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMasteryComponent.h"
@@ -356,15 +356,13 @@ void AHoeGuildPlatformAnvil::Interact(APawn* Interactor)
 
 		if (bOk)
 		{
-			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(AnvilWorld))
-			{
-				CampMgr->AddRoleContribution(
-					Interactor,
-					EHoeCampaignRoleTrack::CraftAndLine,
-					60,
-					TEXT("Модернизация цеховой платформы VWS"),
-					false);
-			}
+			UHoeSeasonSubsystem::AddContribution(
+				AnvilWorld,
+				Interactor,
+				EHoeCampaignRoleTrack::CraftAndLine,
+				60,
+				TEXT("Модернизация цеховой платформы VWS"),
+				false);
 			if (MasteryComp)
 			{
 				MasteryComp->GrantProfessionXp(EHoeProfessionId::Blacksmith, 18);

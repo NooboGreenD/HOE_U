@@ -3,7 +3,8 @@
 
 Parses ReasonRules in HoeEconomyLedgerSubsystem.cpp and every
   X->AddWheels(<n>, TEXT("Reason")) / X->TrySpendWheels(<n>, TEXT("Reason"))
-call in HOE/Source. A reason missing from the table would show up as "unclassified" in the
+call in HOE/Source and in the Game Feature plugins HOE/Plugins/GameFeatures/*/Source
+(Sprint 28: season S1 wheels live in GF_Season1_Ashes). A reason missing from the table would show up as "unclassified" in the
 ledger and FAIL the aggregator, so catch it before a playtest.
 
 Usage:
@@ -18,6 +19,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SOURCE = os.path.join(ROOT, "HOE", "Source", "HOE")
 LEDGER_CPP = os.path.join(SOURCE, "Private", "Economy", "HoeEconomyLedgerSubsystem.cpp")
+GAME_FEATURES = os.path.join(ROOT, "HOE", "Plugins", "GameFeatures")
 
 RULE_RE = re.compile(r'\{\s*TEXT\("((?:[^"\\]|\\.)*)"\)\s*,\s*EHoeWheelFlow::(\w+)\s*,\s*TEXT\("(\w+)"\)\s*\}')
 CALL_RE = re.compile(r'\b(AddWheels|TrySpendWheels)\s*\([^;]*?TEXT\("((?:[^"\\]|\\.)*)"\)\s*\)', re.S)
@@ -29,7 +31,24 @@ def load_rules(path=LEDGER_CPP):
     return {m.group(1): (m.group(2), m.group(3)) for m in RULE_RE.finditer(text)}
 
 
-def find_calls(source=SOURCE):
+def source_roots():
+    roots = [SOURCE]
+    if os.path.isdir(GAME_FEATURES):
+        for plugin in sorted(os.listdir(GAME_FEATURES)):
+            plugin_src = os.path.join(GAME_FEATURES, plugin, "Source")
+            if os.path.isdir(plugin_src):
+                roots.append(plugin_src)
+    return roots
+
+
+def find_calls(source=None):
+    calls = []
+    for root in ([source] if source else source_roots()):
+        calls.extend(_find_calls_in(root))
+    return calls
+
+
+def _find_calls_in(source):
     calls = []
     for dirpath, _, files in os.walk(source):
         for name in files:

@@ -3,12 +3,17 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "GameFramework/Actor.h"
-#include "Interaction/HoeInteractable.h"
+#include "LiveOps/HoeSeasonTypes.h"
 #include "HoeSeasonCampaignManager.generated.h"
+
+/*
+ * Game Feature-плагин GF_Season1_Ashes (Спринт 28 / F4.3, docs/16 §4): весь код сезона S1 «Пепел»
+ * живёт здесь, ядро HOE видит его только через IHoeSeasonProvider (LiveOps/HoeSeasonProvider.h).
+ * Классы переехали из модуля HOE — CoreRedirects /Script/HOE.* -> /Script/HoeSeasonAshes.* в DefaultEngine.ini.
+ */
 
 class APawn;
 class UPointLightComponent;
-class USphereComponent;
 class UStaticMeshComponent;
 
 /** 4 этапа провинциальной кампании Сезона 1 «Пепел» (docs/02 §11, docs/11 §3 S1, §4.3, спринт 24 / F3.6). */
@@ -21,18 +26,9 @@ enum class EHoeCampaignStage : uint8
 	FirstBreathFinale UMETA(DisplayName = "IV. Исход — «Первый Вдох Осколка» (B1.3 Финал S1)")
 };
 
-/** 3 ролевых потока вклада игроков в провинциальную кампанию (docs/11 §4.3: кузнецы чинят, резчики ведут, бойцы держат). */
-UENUM(BlueprintType)
-enum class EHoeCampaignRoleTrack : uint8
-{
-	CraftAndLine    UMETA(DisplayName = "Кузнецы и Жестянщики (ремонт линии и крафт)"),
-	ReconAndCaravan UMETA(DisplayName = "Резчики и Проводники (контракты, вехи и караваны)"),
-	CombatAndSeam   UMETA(DisplayName = "Бойцы и Хранители (Явления и Узел-Хранитель)")
-};
-
 /** Паспорт одной главы сезонной кампании S1 «Пепел» для DataAsset-каталога. */
 USTRUCT(BlueprintType)
-struct HOE_API FHoeCampaignChapterDef
+struct HOESEASONASHES_API FHoeCampaignChapterDef
 {
 	GENERATED_BODY()
 
@@ -52,9 +48,9 @@ struct HOE_API FHoeCampaignChapterDef
 	FString ChroniclerSummary;
 };
 
-/** DataAsset-каталог кампании Сезона 1 «Пепел» (/Game/HOE/Gameplay/Resonance/DA_SeasonCampaign_S1_Ashes). */
+/** DataAsset-каталог кампании Сезона 1 «Пепел» (/GF_Season1_Ashes/Data/DA_SeasonCampaign_S1_Ashes). */
 UCLASS(BlueprintType)
-class HOE_API UHoeSeasonCampaignCatalogAsset : public UDataAsset
+class HOESEASONASHES_API UHoeSeasonCampaignCatalogAsset : public UDataAsset
 {
 	GENERATED_BODY()
 
@@ -68,7 +64,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Campaign")
 	TArray<FHoeCampaignChapterDef> Chapters;
 
-	UFUNCTION(CallInEditor, Category = "HOE|Campaign")
+	UFUNCTION(CallInEditor, BlueprintCallable, Category = "HOE|Campaign")
 	void PopulateCanonicalSeasonS1Ashes();
 };
 
@@ -78,7 +74,7 @@ public:
  * пробудившимся шпилем Осколка и двумя вскрытыми живыми жилами) и сохраняется в region_ashwood.json.
  */
 UCLASS()
-class HOE_API AHoeWorldSeasonScar : public AActor
+class HOESEASONASHES_API AHoeWorldSeasonScar : public AActor
 {
 	GENERATED_BODY()
 
@@ -87,8 +83,12 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+	/** Две живые жилы по краям шрама: убираются вместе со шрамом при деактивации сезона. */
+	TArray<TWeakObjectPtr<AActor>> SpawnedVeins;
+
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Campaign")
 	TObjectPtr<UStaticMeshComponent> SunkenRoadSlabMesh;
 
@@ -109,46 +109,12 @@ private:
 };
 
 /**
- * Диегетический «Стенд Летописца S1 „Пепел“» (docs/11 §4.3 — сводки в вагоне-таверне и на перроне):
- * показывает хронику этапов B1.0->B1.3 и принимает прямые поставки в фонд восстановления линии «Бор—Пристань».
- */
-UCLASS()
-class HOE_API AHoeCampaignChronicleBoard : public AHoeInteractable
-{
-	GENERATED_BODY()
-
-public:
-	AHoeCampaignChronicleBoard();
-
-	virtual void Interact(APawn* Interactor) override;
-
-protected:
-	virtual void ApplyGreyboxPalette() override;
-
-private:
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Campaign")
-	TObjectPtr<USphereComponent> InteractSphere;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Campaign")
-	TObjectPtr<UStaticMeshComponent> StandPostMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Campaign")
-	TObjectPtr<UStaticMeshComponent> BrassPlaqueMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Campaign")
-	TObjectPtr<UStaticMeshComponent> ShardGaugeCrystalMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Campaign")
-	TObjectPtr<UPointLightComponent> ChronicleLamp;
-};
-
-/**
  * Серверный координатор провинциальной кампании Сезона 1 «Пепел» (спринт 24 / F3.6 — docs/11 §2–4.3):
  * аккумулирует системный вклад игроков по 3 ролям, переключает главы B1.0 -> B1.3 и в финале
  * запускает публичное пробуждение «Первого Вдоха Осколка» с постоянным шрамом мира.
  */
 UCLASS()
-class HOE_API AHoeSeasonCampaignManager : public AActor
+class HOESEASONASHES_API AHoeSeasonCampaignManager : public AActor
 {
 	GENERATED_BODY()
 
@@ -191,6 +157,9 @@ public:
 	static const TCHAR* GetStageShortTitle(EHoeCampaignStage Stage);
 	FString BuildChroniclerDispatch() const;
 	FString BuildHudSnippet() const;
+
+	/** Деактивация Game Feature: убрать менеджер и шрам из мира (прогресс уже в снимке). */
+	static void TeardownWorld(UWorld* World);
 
 	// --- Снапшоты Persistence провинции (region_ashwood.json) ---
 	void RestoreCampaignSnapshot(int32 InCraftPts, int32 InReconPts, int32 InCombatPts, bool bInScarSpawned, const FVector& InScarLoc);

@@ -1,4 +1,5 @@
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
@@ -15,7 +16,6 @@
 
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
-#include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -180,101 +180,26 @@ void AHoeWorldSeasonScar::BeginPlay()
 		VeinParams.ObjectFlags |= RF_Transient;
 
 		const FVector BaseLoc = GetActorLocation();
-		ScarWorld->SpawnActor<AHoeResourceNodeVein>(BaseLoc + FVector(220.0f, -150.0f, 32.0f), FRotator::ZeroRotator, VeinParams);
-		ScarWorld->SpawnActor<AHoeResourceNodeVein>(BaseLoc + FVector(-220.0f, 150.0f, 32.0f), FRotator::ZeroRotator, VeinParams);
+		SpawnedVeins.Add(ScarWorld->SpawnActor<AHoeResourceNodeVein>(BaseLoc + FVector(220.0f, -150.0f, 32.0f), FRotator::ZeroRotator, VeinParams));
+		SpawnedVeins.Add(ScarWorld->SpawnActor<AHoeResourceNodeVein>(BaseLoc + FVector(-220.0f, 150.0f, 32.0f), FRotator::ZeroRotator, VeinParams));
 	}
 }
 
-// ============================================================================
-// AHoeCampaignChronicleBoard
-// ============================================================================
-
-AHoeCampaignChronicleBoard::AHoeCampaignChronicleBoard()
+void AHoeWorldSeasonScar::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	PrimaryActorTick.bCanEverTick = false;
-	bReplicates = true;
-	bAlwaysRelevant = true;
-	InteractableTag = TEXT("Летописец S1 «Пепел» [E — сводка и вклад]");
-
-	InteractSphere = CreateDefaultSubobject<USphereComponent>(TEXT("InteractSphere"));
-	InteractSphere->InitSphereRadius(230.0f);
-	InteractSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-	InteractSphere->SetCollisionResponseToAllChannels(ECR_Ignore);
-	InteractSphere->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
-	InteractSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
-	RootComponent = InteractSphere;
-
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> ConeMesh(TEXT("/Engine/BasicShapes/Cone.Cone"));
-
-	StandPostMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StandPostMesh"));
-	StandPostMesh->SetupAttachment(RootComponent);
-	StandPostMesh->SetMobility(EComponentMobility::Movable);
-	StandPostMesh->SetRelativeLocation(FVector(0.0f, 0.0f, -18.0f));
-	StandPostMesh->SetRelativeScale3D(FVector(0.26f, 0.85f, 1.35f));
-	StandPostMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	if (CubeMesh.Succeeded())
+	// Деактивация сезона (Destroy) убирает и вскрытые шрамом жилы; при выгрузке мира они уходят сами.
+	if (EndPlayReason == EEndPlayReason::Destroyed && HasAuthority())
 	{
-		StandPostMesh->SetStaticMesh(CubeMesh.Object);
+		for (const TWeakObjectPtr<AActor>& Vein : SpawnedVeins)
+		{
+			if (AActor* VeinActor = Vein.Get())
+			{
+				VeinActor->Destroy();
+			}
+		}
 	}
-
-	BrassPlaqueMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BrassPlaqueMesh"));
-	BrassPlaqueMesh->SetupAttachment(RootComponent);
-	BrassPlaqueMesh->SetMobility(EComponentMobility::Movable);
-	BrassPlaqueMesh->SetRelativeLocation(FVector(-12.0f, 0.0f, 34.0f));
-	BrassPlaqueMesh->SetRelativeScale3D(FVector(0.12f, 0.96f, 0.72f));
-	BrassPlaqueMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	if (CubeMesh.Succeeded())
-	{
-		BrassPlaqueMesh->SetStaticMesh(CubeMesh.Object);
-	}
-
-	ShardGaugeCrystalMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ShardGaugeCrystalMesh"));
-	ShardGaugeCrystalMesh->SetupAttachment(RootComponent);
-	ShardGaugeCrystalMesh->SetMobility(EComponentMobility::Movable);
-	ShardGaugeCrystalMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 84.0f));
-	ShardGaugeCrystalMesh->SetRelativeScale3D(FVector(0.28f, 0.28f, 0.44f));
-	ShardGaugeCrystalMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	if (ConeMesh.Succeeded())
-	{
-		ShardGaugeCrystalMesh->SetStaticMesh(ConeMesh.Object);
-	}
-
-	ChronicleLamp = CreateDefaultSubobject<UPointLightComponent>(TEXT("ChronicleLamp"));
-	ChronicleLamp->SetupAttachment(RootComponent);
-	ChronicleLamp->SetMobility(EComponentMobility::Movable);
-	ChronicleLamp->SetRelativeLocation(FVector(-25.0f, 0.0f, 75.0f));
-	ChronicleLamp->SetLightColor(FLinearColor(1.0f, 0.68f, 0.24f));
-	ChronicleLamp->SetIntensity(2600.0f);
-	ChronicleLamp->SetAttenuationRadius(380.0f);
-	ChronicleLamp->SetCastShadows(false);
-}
-
-void AHoeCampaignChronicleBoard::ApplyGreyboxPalette()
-{
-	FHoePaletteHelper::ApplySwatch(StandPostMesh, EHoePaletteSwatch::TarredTimber);
-	FHoePaletteHelper::ApplySwatch(BrassPlaqueMesh, EHoePaletteSwatch::WornBrass);
-	FHoePaletteHelper::ApplySwatch(ShardGaugeCrystalMesh, EHoePaletteSwatch::ColdVeinPulse);
-}
-
-void AHoeCampaignChronicleBoard::Interact(APawn* Interactor)
-{
-	if (!HasAuthority() || !Interactor)
-	{
-		return;
-	}
-
-	UWorld* BoardWorld = GetWorld();
-	AHoeSeasonCampaignManager* CampaignMgr = AHoeSeasonCampaignManager::GetOrSpawn(BoardWorld);
-	if (!CampaignMgr)
-	{
-		return;
-	}
-
-	FString DispatchMsg;
-	FColor MsgColor = FColor::Cyan;
-	CampaignMgr->SubmitDirectSupply(Interactor, DispatchMsg, MsgColor);
-	AHoeCharacter::NotifyActorToast(Interactor, 255, 6.2f, MsgColor, DispatchMsg);
+	SpawnedVeins.Reset();
+	Super::EndPlay(EndPlayReason);
 }
 
 // ============================================================================
@@ -339,6 +264,31 @@ const AHoeSeasonCampaignManager* AHoeSeasonCampaignManager::Find(const UWorld* W
 		}
 	}
 	return nullptr;
+}
+
+void AHoeSeasonCampaignManager::TeardownWorld(UWorld* World)
+{
+	if (!World || World->GetNetMode() == NM_Client)
+	{
+		return;
+	}
+	TArray<AActor*> ToDestroy;
+	for (TActorIterator<AHoeWorldSeasonScar> It(World); It; ++It)
+	{
+		ToDestroy.Add(*It);
+	}
+	for (TActorIterator<AHoeSeasonCampaignManager> It(World); It; ++It)
+	{
+		ToDestroy.Add(*It);
+	}
+	for (AActor* Actor : ToDestroy)
+	{
+		if (IsValid(Actor))
+		{
+			Actor->Destroy();
+		}
+	}
+	UE_LOG(LogHoeCampaign, Log, TEXT("[S1 ASHES] Сезон снят с мира: убрано акторов %d"), ToDestroy.Num());
 }
 
 void AHoeSeasonCampaignManager::BeginPlay()
@@ -588,11 +538,23 @@ void AHoeSeasonCampaignManager::RecomputeStageAndCheckFinale(APawn* TriggerPawn,
 		}
 
 		// Награждаем всех активных резонаторов сервера Печатью Сезона S1 (трофей купе #4) и премией Состава.
+		// Серверный флаг Season.FinaleRewards (docs/16 §4.4): выключается в ini без сборки, шрам и Резонанс остаются.
+		const bool bGrantFinaleRewards = UHoeSeasonSubsystem::IsFeatureEnabled(TEXT("Season.FinaleRewards"));
 		for (TActorIterator<AHoeCharacter> It(MgrWorld); It; ++It)
 		{
 			AHoeCharacter* PlayerChar = *It;
 			if (!PlayerChar)
 			{
+				continue;
+			}
+			if (!bGrantFinaleRewards)
+			{
+				AHoeCharacter::NotifyActorToast(
+					PlayerChar,
+					257,
+					8.0f,
+					FColor::Yellow,
+					TEXT("[ФИНАЛ S1 «ПЕРВЫЙ ВДОХ ОСКОЛКА»!] Мир получил постоянный Шрам Осколка (+2 жилы), Резонанс +1 ступень. Награды финала выдаст Летописец позже."));
 				continue;
 			}
 			if (UHoeVwsCompartmentComponent* Vws = PlayerChar->FindComponentByClass<UHoeVwsCompartmentComponent>())

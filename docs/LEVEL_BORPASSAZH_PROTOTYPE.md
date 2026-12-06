@@ -31,14 +31,16 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 | Враг-ходок | `AHoeWalkerEnemy` | `(340, 660, 0)` | смотрит на «вход» | 92 | 1 |
 | Враг-щитоносец | `AHoeShieldbearerEnemy` | `(280, 840, 0)` | смотрит на «вход» | 92 | 1 |
 | Молельня Синода | `AHoeSynodShrine` | `(-220, -380, 0)` | смотрит на «вход» | 0 | 1 |
-| Стенд Летописца S1 «Пепел» | `AHoeCampaignChronicleBoard` | `(220, -220, 0)` | смотрит на «вход» | 65 | 1 |
+| Стенд Летописца (сезон S1 «Пепел») | `AHoeCampaignChronicleBoard` | `(220, -220, 0)` | смотрит на «вход» | 65 | 1 |
 | Паровой караван | `AHoeSupplyCaravan` | `(-280, 1080, 0)` | `0°` | 0 | 1 |
 | Разлом «Шва» (Full-Loot) | `AHoeSeamRiftZone` | `(2800, 900, 0)` | — | 0 | 1 |
 
 > Раскладка синхронизирована с ручной картой `BorPassazh.umap` по экспорту `docs/borpassazh_layout.json` (2026-12-06): станция сдвинута на X = 800, паровой вентиль уменьшен до 0.6 × 0.6 × 0.4. Сверка: `python3 tools/ue-editor/check_borpassazh_layout.py`.
 
 Директора мира (не размещаются вручную; на карте `BorPassazh` их поднимает `UHoeLevelBootstrapSubsystem` на `BeginPlay`): `AHoeRegionEconomyManager`,
-`AHoeBiomeManager`, `AHoeWeatherDirector`, `AHoeSeasonCampaignManager`.
+`AHoeBiomeManager`, `AHoeWeatherDirector`. `AHoeSeasonCampaignManager` со Спринта 28 живёт в Game Feature-плагине
+`GF_Season1_Ashes` и появляется только при активной контент-волне ([docs/16 §4](16_f4_alpha_beta_plan.md#4-спринт-28-f43--контент-фазы)).
+Стенд Летописца остаётся классом ядра и стоит на карте всегда: вне сезона он отвечает «межсезонье».
 
 ## 3. Геометрия станции (внутри `AHoeStationHub`)
 

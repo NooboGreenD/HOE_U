@@ -7,7 +7,8 @@
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Bestiary/HoeMycoBearEnemy.h"
 #include "Bestiary/HoeNodeGuardianBoss.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "Campaign/HoeCampaignChronicleBoard.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -1585,7 +1586,7 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 	SpawnGroundedAt(AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 840.0f + Forward * 280.0f, FacePlayer, 92.0f);
 
 	// Фаза F3 (спринты 20–24): молельня Синода, Стенд Летописца S1 «Пепел», паровой караван и дальний Разлом «Шва».
-	AHoeSeasonCampaignManager::GetOrSpawn(World);
+	UHoeSeasonSubsystem::EnsureSeasonDirectors(World);
 	SpawnGroundedAt(AHoeSynodShrine::StaticClass(), Origin - Right * 380.0f - Forward * 220.0f, FacePlayer, 0.0f);
 	SpawnGroundedAt(AHoeCampaignChronicleBoard::StaticClass(), Origin - Right * 220.0f + Forward * 220.0f, FacePlayer, 65.0f);
 	SpawnGroundedAt(AHoeSupplyCaravan::StaticClass(), Origin + Right * 1080.0f - Forward * 280.0f, Forward.Rotation(), 0.0f);
@@ -2252,9 +2253,10 @@ void AHoeCharacter::ServerSeasonCampaignSupply_Implementation()
 		return;
 	}
 
-	AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(CharWorld);
-	if (!CampMgr)
+	// Спринт 28 / F4.3: вне контент-волны [Enter] отвечает «межсезонье» и не ставит стенд.
+	if (!UHoeSeasonSubsystem::IsSeasonActive())
 	{
+		NotifyActorToast(this, 255, 5.0f, FColor::Silver, UHoeSeasonSubsystem::GetOffSeasonMessage());
 		return;
 	}
 
@@ -2293,7 +2295,7 @@ void AHoeCharacter::ServerSeasonCampaignSupply_Implementation()
 
 	FString DispatchMsg;
 	FColor MsgColor = FColor::Cyan;
-	CampMgr->SubmitDirectSupply(this, DispatchMsg, MsgColor);
+	UHoeSeasonSubsystem::SubmitDirectSupply(CharWorld, this, DispatchMsg, MsgColor);
 	NotifyActorToast(this, 255, 6.2f, MsgColor, DispatchMsg);
 }
 

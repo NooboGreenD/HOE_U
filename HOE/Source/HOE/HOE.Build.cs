@@ -14,6 +14,10 @@ public class HOE : ModuleRules
 		// Спринт 6: HTTP — опрос метасервера погоды; Json — разбор ответа {"state": N}.
 		PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperSettings", "HTTP", "Json" });
 
+		// Спринт 28 / F4.3: UHoeSeasonSubsystem активирует/деактивирует Game Feature-плагины сезонов
+		// (UGameFeaturesSubsystem). Ядро не зависит от самих плагинов — только от движкового GameFeatures.
+		PrivateDependencyModuleNames.AddRange(new string[] { "GameFeatures" });
+
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 		

@@ -1,5 +1,5 @@
 #include "Components/HoeInventoryComponent.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeMasteryComponent.h"
@@ -253,10 +253,7 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 		}
 		if (UWorld* CraftWorld = GetWorld())
 		{
-			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(CraftWorld))
-			{
-				CampMgr->AddRoleContribution(OwnerChar, EHoeCampaignRoleTrack::CraftAndLine, 15, TEXT("Ремесленная сборка"), true);
-			}
+			UHoeSeasonSubsystem::AddContribution(CraftWorld, OwnerChar, EHoeCampaignRoleTrack::CraftAndLine, 15, TEXT("Ремесленная сборка"), true);
 			if (UHoeCombatSettings::Get().bEnableAutoPersistence)
 			{
 				if (UHoePersistenceSubsystem* Persist = CraftWorld->GetSubsystem<UHoePersistenceSubsystem>())

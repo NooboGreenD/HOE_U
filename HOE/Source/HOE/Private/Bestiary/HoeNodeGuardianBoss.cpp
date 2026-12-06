@@ -1,6 +1,6 @@
 #include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
@@ -762,10 +762,7 @@ void AHoeNodeGuardianBoss::GrantBestiaryDrops(APawn* KillerPawn)
 			TEXT("[УЗЕЛ-ХРАНИТЕЛЬ КЛАССА IV ПОВЕРЖЕН!] Кооп-награда: +4 живой жилы, +4 латуни, +90 колёс, Состав/Жестянщики +5, Синод +4!"));
 	}
 
-	if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(World))
-	{
-		CampMgr->AddRoleContribution(KillerPawn, EHoeCampaignRoleTrack::CombatAndSeam, 120, TEXT("Победа над Узлом-Хранителем [Класс IV]"), false);
-	}
+	UHoeSeasonSubsystem::AddContribution(World, KillerPawn, EHoeCampaignRoleTrack::CombatAndSeam, 120, TEXT("Победа над Узлом-Хранителем [Класс IV]"), false);
 
 	UE_LOG(LogHoeGuardianBoss, Log, TEXT("[HOE] Узел-Хранитель Класса IV повержен (кооп-участников награждено: %d)"), RewardedPlayers);
 }

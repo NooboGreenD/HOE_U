@@ -1,5 +1,5 @@
 #include "HoeHUD.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
@@ -281,12 +281,10 @@ void AHoeHUD::DrawHUD()
 	// Личное купе VWS «Вечного Состава» + Провинциальная кампания S1 «Пепел» (спринт 24, F3.6).
 	{
 		const UHoeVwsCompartmentComponent* VwsHud = Pawn->FindComponentByClass<UHoeVwsCompartmentComponent>();
-		const AHoeSeasonCampaignManager* CampHud = AHoeSeasonCampaignManager::Find(GetWorld());
 		const FString VwsPart = VwsHud ? VwsHud->BuildHudSnippet() : TEXT("Купе VWS [Bksp]");
-		const FString CampPart = CampHud
-			? CampHud->BuildHudSnippet()
-			: TEXT("Сезон S1 «Пепел» [Enter]: 1/4 Разведка · 0/400");
-		const bool bS1Done = CampHud && (CampHud->GetStage() == EHoeCampaignStage::FirstBreathFinale);
+		// Спринт 28 / F4.3: строку сезона даёт активный Game Feature-плагин; вне волны — «межсезонье».
+		bool bS1Done = false;
+		const FString CampPart = UHoeSeasonSubsystem::BuildHudSnippet(GetWorld(), bS1Done);
 		DrawText(
 			FString::Printf(TEXT("%s | %s"), *VwsPart, *CampPart),
 			bS1Done ? FLinearColor(1.0f, 0.88f, 0.32f) : FLinearColor(0.86f, 0.78f, 0.96f),

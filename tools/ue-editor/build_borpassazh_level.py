@@ -53,7 +53,8 @@ WORLD_DIRECTORS = [
     "HoeRegionEconomyManager",
     "HoeBiomeManager",
     "HoeWeatherDirector",
-    "HoeSeasonCampaignManager",
+    # Sprint 28: lives in the Game Feature plugin GF_Season1_Ashes, spawned only while a season wave is active.
+    "HoeSeasonCampaignManager (GF_Season1_Ashes)",
 ]
 
 
