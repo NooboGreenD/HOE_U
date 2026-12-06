@@ -24,6 +24,27 @@
 python3 tools/ue-editor/check_borpassazh_layout.py
 ```
 
+## Обратная синхронизация: карта → код (после ручных правок в редакторе)
+
+Агент не видит редактор напрямую, поэтому канал связи — git:
+
+1. Откройте `BorPassazh` и запустите экспортёр
+   (`Tools → Execute Python Script…` или в `Output Log`, режим **Cmd**):
+   ```
+   py "E:/HOE_5/HOE_U/tools/ue-editor/export_borpassazh_layout.py"
+   ```
+   Он запишет `docs/borpassazh_layout.json`: все актёры карты (класс, метка, папка, координаты,
+   поворот, масштаб) и хвост предупреждений/ошибок из `Saved/Logs/HOE.log`.
+2. Закоммитьте и запушьте JSON:
+   `git add docs/borpassazh_layout.json && git commit -m "Export BorPassazh layout" && git push`.
+3. Агент по нему переносит координаты в C++ bootstrap, editor-сборщик и спеку.
+
+Проверка расхождений (без Unreal):
+```
+python3 tools/ue-editor/check_borpassazh_layout.py            # код ↔ спека ↔ реальная карта
+python3 tools/ue-editor/check_borpassazh_layout.py --suggest  # строки LAYOUT, снятые с карты
+```
+
 ## Способ A — консольная команда (разово, в PIE)
 1. Запустите игру (PIE) на любой карте.
 2. Откройте консоль (`~`) и введите:
