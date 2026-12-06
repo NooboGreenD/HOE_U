@@ -64,3 +64,11 @@ tools/ue-editor/hoe_editor_pipeline.py — генератор DA/MI и вали�
 ```
 
 > Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).
+
+## Claude Code ↔ редактор UE (MCP)
+
+В проекте включён встроенный MCP-сервер UE 5.8 (плагин **Unreal MCP** / `ModelContextProtocol` + тулсеты). Сервер стартует вместе с редактором (Editor Preferences → Agentic Workflows → Model Context Protocol → *Auto Start Server*, включено по умолчанию) на `http://127.0.0.1:8000/mcp`.
+
+1. Откройте `HOE.uproject` в редакторе.
+2. Запустите Claude Code (CLI `claude` или десктоп-приложение) в корне репозитория **или** в папке `HOE/` — в обеих лежит `.mcp.json` с сервером `unreal-mcp`.
+3. Если Claude не видит сервер — в консоли редактора: `ModelContextProtocol.StartServer`; при смене порта: `ModelContextProtocol.GenerateClientConfig ClaudeCode` и поправьте URL в обоих `.mcp.json`.
