@@ -2,11 +2,13 @@
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Contracts/HoeContractLibrary.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Persistence/HoePersistenceSubsystem.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/Engine.h"
@@ -601,9 +603,30 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		{
 			Inventory->AddItem(FHoeCraftLibrary::VeinId(), ActiveDef.RewardVein);
 		}
-		if (ActiveDef.RewardWheels > 0)
+		int32 ActualPaidWheels = ActiveDef.RewardWheels;
+		if (ActualPaidWheels > 0)
 		{
-			AddWheels(ActiveDef.RewardWheels, TEXT("Сдача контракта кассы"));
+			float ContractMult = 1.0f;
+			if (const UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+			{
+				if (Mastery->HasActiveTechnique(EHoeMasteryTechnique::RoadCharter))
+				{
+					ContractMult += 0.25f;
+				}
+			}
+			if (const UHoePvpTerritoryComponent* Pvp = OwnerActor->FindComponentByClass<UHoePvpTerritoryComponent>())
+			{
+				if (Pvp->IsPvpFlagged())
+				{
+					ContractMult += 0.20f;
+				}
+			}
+			ActualPaidWheels = FMath::RoundToInt(static_cast<float>(ActualPaidWheels) * ContractMult);
+			AddWheels(ActualPaidWheels, TEXT("Сдача контракта кассы"));
+		}
+		if (UHoeMasteryComponent* MutMastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+		{
+			MutMastery->GrantProfessionXp(EHoeProfessionId::CaravanCourier, 15);
 		}
 		if (!ActiveDef.FactionId.IsNone() && ActiveDef.RepGain > 0)
 		{

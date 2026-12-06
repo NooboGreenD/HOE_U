@@ -30,10 +30,14 @@ class HOE_API UHoeFactionComponent : public UActorComponent
 public:
 	UHoeFactionComponent();
 
-	/** Канон docs/02 §6/§6.2/§6.7: идентификаторы фракций слайса и хаба. */
-	static const FName TinkersFactionId;      // «Жестянщики»
-	static const FName SynodFactionId;        // «Латунный Синод»
-	static const FName EternalTrainFactionId; // «Вечный Состав» (дорожная артель хаба)
+	/** Канон docs/02 §6.1–6.7: все 7 фракций мира «Звёздный Тлен». */
+	static const FName TinkersFactionId;      // «Жестянщики» (§6.3)
+	static const FName SynodFactionId;        // «Латунный Синод» (§6.2)
+	static const FName EternalTrainFactionId; // «Вечный Состав» (§6.7)
+	static const FName WheelEmpireFactionId;  // «Держава Колёс» (§6.1)
+	static const FName CarversFactionId;      // «Резчики» (§6.4)
+	static const FName FreeBaroniesFactionId; // «Вольные Баронства» (§6.5)
+	static const FName EchoBrethrenFactionId; // «Эхо-братства» (§6.6)
 
 	/** Сервер: изменить репутацию фракции (кламп −100..+100). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Factions")

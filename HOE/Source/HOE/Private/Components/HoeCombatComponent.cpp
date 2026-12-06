@@ -3,6 +3,7 @@
 #include "Character/HoeCharacter.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
@@ -11,6 +12,7 @@
 #include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeSteamBarrel.h"
+#include "PvP/HoeSupplyCaravan.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeManifestationSite.h"
 #include "Weather/HoeWeatherDirector.h"
@@ -106,6 +108,7 @@ void UHoeCombatComponent::BeginPlay()
 		Taint = OwnerPawn->FindComponentByClass<UHoeTaintComponent>();
 		Inventory = OwnerPawn->FindComponentByClass<UHoeInventoryComponent>();
 		ResonanceTools = OwnerPawn->FindComponentByClass<UHoeResonanceToolComponent>();
+		Mastery = OwnerPawn->FindComponentByClass<UHoeMasteryComponent>();
 	}
 
 	if (!Stamina.IsValid())
@@ -450,12 +453,22 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 		const bool bHeadshot = IsHeadWeakspotHit(Target, Hit.ImpactPoint);
 		if (bHeadshot)
 		{
-			ShotDamage *= 1.5f;
+			const bool bExecEdge = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::ExecutionerEdge);
+			ShotDamage *= bExecEdge ? 1.8f : 1.5f;
+		}
+		if (Target->IsA<AHoeDummyEnemy>() && Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::MercyTracker))
+		{
+			ShotDamage *= 1.15f;
 		}
 
 		if (AHoeSteamBarrel* Barrel = Cast<AHoeSteamBarrel>(Target))
 		{
 			Barrel->OnWeaponHit(Pawn);
+			++HitCount;
+		}
+		else if (AHoeSupplyCaravan* Caravan = Cast<AHoeSupplyCaravan>(Target))
+		{
+			Caravan->OnWeaponHit(Pawn, true);
 			++HitCount;
 		}
 		else if (AHoeManifestationSite* Site = Cast<AHoeManifestationSite>(Target))
@@ -490,6 +503,10 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 	{
 		Metrics->LogAttackPerformed(true, HitCount);
 	}
+	if (Mastery.IsValid())
+	{
+		Mastery->GrantProfessionXp(EHoeProfessionId::Gunsmith, HitCount > 0 ? 8 : 3);
+	}
 	OnAttackPerformed.Broadcast(true, HitCount);
 
 	if (RifleAmmo <= 0)
@@ -507,9 +524,11 @@ void UHoeCombatComponent::StartRifleReload()
 	}
 
 	bRifleReloading = true;
+	const bool bQuickBreech = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::QuickBreech);
+	const float ActualReloadSec = bQuickBreech ? 3.0f : RifleReloadSeconds;
 	UHoeAudioTactileSubsystem::NotifyActorFeedback(GetOwner(), EHoeSoundCue::TimberCreak, EHoeTactileImpulse::None, 0.55f);
-	ScreenMsg(101, FColor::Cyan, FString::Printf(TEXT("[Пар-винтовка] Перезарядка каморы %.1f с..."), RifleReloadSeconds));
-	World->GetTimerManager().SetTimer(ReloadTimerHandle, this, &UHoeCombatComponent::FinishRifleReload, RifleReloadSeconds, false);
+	ScreenMsg(101, FColor::Cyan, FString::Printf(TEXT("[Пар-винтовка] Перезарядка каморы %.1f с..."), ActualReloadSec));
+	World->GetTimerManager().SetTimer(ReloadTimerHandle, this, &UHoeCombatComponent::FinishRifleReload, ActualReloadSec, false);
 }
 
 void UHoeCombatComponent::FinishRifleReload()
@@ -632,6 +651,10 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 	{
 		EffectiveDamage *= 1.0f + InvComp->GetTotalDamageBonusPct() / 100.0f;
 	}
+	if (Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::TemperedSpring))
+	{
+		EffectiveDamage *= 1.12f;
+	}
 
 	const FVector Forward = Pawn->GetActorForwardVector();
 	const float RangeCm = S.AttackRangeCm * GetWeaponRangeMultiplier();
@@ -660,8 +683,13 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 				float FinalTargetDmg = EffectiveDamage;
 				if (IsHeadWeakspotHit(Target, Hit.ImpactPoint))
 				{
-					FinalTargetDmg *= 1.5f;
+					const bool bExecEdge = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::ExecutionerEdge);
+					FinalTargetDmg *= bExecEdge ? 1.8f : 1.5f;
 					bAnyWeakspot = true;
+				}
+				if (Target->IsA<AHoeDummyEnemy>() && Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::MercyTracker))
+				{
+					FinalTargetDmg *= 1.15f;
 				}
 
 				if (EquippedWeapon == EHoeWeaponClass::ResonatorBlade)
@@ -697,6 +725,11 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 			if (AHoeSteamBarrel* Barrel = Cast<AHoeSteamBarrel>(DynActor))
 			{
 				Barrel->OnWeaponHit(Pawn);
+			}
+			else if (AHoeSupplyCaravan* Caravan = Cast<AHoeSupplyCaravan>(DynActor))
+			{
+				Caravan->OnWeaponHit(Pawn, bHeavyAttack || EquippedWeapon == EHoeWeaponClass::HeavyTwoHander);
+				++HitCount;
 			}
 			else if (AHoeResourceNode* Node = Cast<AHoeResourceNode>(DynActor))
 			{
@@ -756,6 +789,10 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 			{
 				Metrics->LogAttackPerformed(bCountsHeavyForShield, HitCount);
 			}
+		}
+		if (Mastery.IsValid())
+		{
+			Mastery->GrantProfessionXp(EHoeProfessionId::Duelist, bAnyWeakspot ? 8 : 5);
 		}
 	}
 
@@ -914,7 +951,8 @@ void UHoeCombatComponent::TryDodge(const FVector& Direction)
 		return;
 	}
 
-	if (!SpendStamina(S.CostDodge))
+	const bool bIronShoulder = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::IronShoulder);
+	if (!SpendStamina(S.CostDodge * (bIronShoulder ? 0.75f : 1.0f)))
 	{
 		return;
 	}
@@ -1109,6 +1147,10 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 			}
 		}
 		OnParryResult.Broadcast(true);
+		if (Mastery.IsValid())
+		{
+			Mastery->GrantProfessionXp(EHoeProfessionId::Shieldbreaker, 12);
+		}
 		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
 		FinishToIdle();
 		return;
@@ -1122,7 +1164,9 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 		const float Dot = FVector::DotProduct(Forward, ToAttacker);
 		if (Dot >= FMath::Cos(FMath::DegreesToRadians(GetWeaponBlockHalfAngleDeg())))
 		{
-			if (!SpendStamina(S.CostBlockHit))
+			const bool bIronShoulder = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::IronShoulder);
+			const float BlockCost = S.CostBlockHit * (bIronShoulder ? 0.75f : 1.0f);
+			if (!SpendStamina(BlockCost))
 			{
 				BreakBlock();
 				UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(

@@ -6,6 +6,7 @@
 
 class UHoeHealthComponent;
 class UHoeInventoryComponent;
+class UHoeMasteryComponent;
 class UHoeResonanceToolComponent;
 class UHoeStaminaComponent;
 class UHoeTaintComponent;
@@ -166,6 +167,7 @@ private:
 	TWeakObjectPtr<UHoeTaintComponent> Taint;
 	TWeakObjectPtr<UHoeInventoryComponent> Inventory;
 	TWeakObjectPtr<UHoeResonanceToolComponent> ResonanceTools;
+	TWeakObjectPtr<UHoeMasteryComponent> Mastery;
 
 	UPROPERTY(ReplicatedUsing = OnRep_EquippedWeapon)
 	EHoeWeaponClass EquippedWeapon = EHoeWeaponClass::SwordAndShield;

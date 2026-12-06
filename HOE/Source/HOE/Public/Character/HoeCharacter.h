@@ -11,6 +11,8 @@ class UStaticMeshComponent;
 class AHoeInteractable;
 class UHoeCombatComponent;
 class UHoeInventoryComponent;
+class UHoeMasteryComponent;
+class UHoePvpTerritoryComponent;
 class UHoeResonanceToolComponent;
 class UHoeTaintComponent;
 class UHoeHealthComponent;
@@ -94,6 +96,14 @@ public:
 	/** MMO-экономика слайса (спринт 13, эпик E7): колёсы, цех и почта-телеграф. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Economy")
 	TObjectPtr<UHoeSocialEconomyComponent> Economy;
+
+	/** Горизонтальное мастерство (спринт 20, F3.2): 12 промыслов × 100 тиров и 3 слота техник. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Progression")
+	TObjectPtr<UHoeMasteryComponent> Mastery;
+
+	/** Территориальный закон PvP, Риск-зона «Шов» и Страхование экспедиций (спринт 21, F3.3). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|PvP")
+	TObjectPtr<UHoePvpTerritoryComponent> PvpTerritory;
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleAiming() const { return bRifleAiming; }
@@ -186,6 +196,14 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleWeapon;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleResonanceTool;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_UseResonanceTool;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleMasteryCursor;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ActivateMasterySlot;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_TogglePvpFlag;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ToggleEchoPath;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_BuyExpeditionInsurance;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSynodShrine;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSeamRift;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSupplyCaravan;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -244,6 +262,14 @@ private:
 	void OnCycleWeapon(const FInputActionValue& Value);
 	void OnCycleResonanceTool(const FInputActionValue& Value);
 	void OnUseResonanceTool(const FInputActionValue& Value);
+	void OnCycleMasteryCursor(const FInputActionValue& Value);
+	void OnActivateMasterySlot(const FInputActionValue& Value);
+	void OnTogglePvpFlag(const FInputActionValue& Value);
+	void OnToggleEchoPath(const FInputActionValue& Value);
+	void OnBuyExpeditionInsurance(const FInputActionValue& Value);
+	void OnDebugSpawnSynodShrine(const FInputActionValue& Value);
+	void OnDebugSpawnSeamRift(const FInputActionValue& Value);
+	void OnDebugSpawnSupplyCaravan(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);

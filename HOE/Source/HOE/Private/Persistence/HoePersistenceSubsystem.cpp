@@ -3,12 +3,14 @@
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Economy/HoeEconomyTypes.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Dom/JsonObject.h"
@@ -109,6 +111,8 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 	const UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>();
 	const UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>();
 	const UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>();
+	const UHoeMasteryComponent* Mastery = Character->FindComponentByClass<UHoeMasteryComponent>();
+	const UHoePvpTerritoryComponent* Pvp = Character->FindComponentByClass<UHoePvpTerritoryComponent>();
 
 	TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
 	Root->SetStringField(TEXT("schema"), TEXT("hoe_character_v1"));
@@ -117,8 +121,40 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 	Root->SetStringField(TEXT("slot_slug"), SlotSlug);
 	Root->SetStringField(TEXT("callsign"), Econ ? Econ->GetCallsign() : SlotSlug);
 	Root->SetNumberField(TEXT("taint"), Taint ? Taint->GetTaint() : 0);
+	Root->SetBoolField(TEXT("echo_path_active"), Taint ? Taint->IsEchoPathActive() : false);
 	Root->SetNumberField(TEXT("equipped_weapon"), Combat ? static_cast<int32>(Combat->GetWeaponClass()) : 0);
 	Root->SetNumberField(TEXT("active_tool"), ResTools ? static_cast<int32>(ResTools->GetActiveTool()) : 0);
+
+	// Мастерство (спринт 20, F3.2): 12 профессий × 100 тиров и 3 слота техник
+	if (Mastery)
+	{
+		TArray<TSharedPtr<FJsonValue>> ProfArr;
+		for (const FHoeProfessionEntry& Entry : Mastery->GetProfessionsSnapshot())
+		{
+			TSharedRef<FJsonObject> PObj = MakeShared<FJsonObject>();
+			PObj->SetNumberField(TEXT("id"), static_cast<int32>(Entry.Profession));
+			PObj->SetNumberField(TEXT("tier"), Entry.Tier);
+			PObj->SetNumberField(TEXT("xp"), Entry.Xp);
+			ProfArr.Add(MakeShared<FJsonValueObject>(PObj));
+		}
+		Root->SetArrayField(TEXT("mastery_professions"), ProfArr);
+
+		TArray<TSharedPtr<FJsonValue>> TechArr;
+		for (EHoeMasteryTechnique Tech : Mastery->GetEquippedTechniquesSnapshot())
+		{
+			TechArr.Add(MakeShared<FJsonValueNumber>(static_cast<int32>(Tech)));
+		}
+		Root->SetArrayField(TEXT("mastery_techniques"), TechArr);
+	}
+
+	// Территориальный статус PvP и страховка экспедиции (спринт 21, F3.3)
+	if (Pvp)
+	{
+		Root->SetBoolField(TEXT("pvp_flagged"), Pvp->IsPvpFlagged());
+		Root->SetBoolField(TEXT("pvp_insured"), Pvp->HasExpeditionInsurance());
+		Root->SetStringField(TEXT("pvp_protected_item"), Pvp->GetProtectedItemId().ToString());
+		Root->SetNumberField(TEXT("pvp_blood_bounty"), Pvp->GetBloodBountyWheels());
+	}
 
 	// 1. Инвентарь и вживлённые импланты
 	if (Inv)
@@ -272,7 +308,7 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 		Inv->RestoreSnapshot(RestoredItems, SavedRecipe);
 	}
 
-	// 2. Тлен + выбранный класс оружия / Резонанс-инструмент (спринт 19, F3.1)
+	// 2. Тлен + Путь Эхо + выбранный класс оружия / Резонанс-инструмент (спринты 19–21, F3.1–F3.3)
 	if (UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>())
 	{
 		double SavedTaint = 0.0;
@@ -280,6 +316,74 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 		{
 			Taint->SetTaintDirect(static_cast<int32>(SavedTaint));
 		}
+		bool bSavedEchoPath = false;
+		if (Root->TryGetBoolField(TEXT("echo_path_active"), bSavedEchoPath))
+		{
+			Taint->SetEchoPathDirect(bSavedEchoPath);
+		}
+	}
+	if (UHoeMasteryComponent* Mastery = Character->FindComponentByClass<UHoeMasteryComponent>())
+	{
+		TArray<FHoeProfessionEntry> RestoredProfs;
+		const TArray<TSharedPtr<FJsonValue>>* ProfArr = nullptr;
+		if (Root->TryGetArrayField(TEXT("mastery_professions"), ProfArr) && ProfArr)
+		{
+			for (const TSharedPtr<FJsonValue>& Val : *ProfArr)
+			{
+				const TSharedPtr<FJsonObject>* ObjPtr = nullptr;
+				if (Val.IsValid() && Val->TryGetObject(ObjPtr) && ObjPtr && (*ObjPtr).IsValid())
+				{
+					double IdNum = 0.0;
+					double TierNum = 0.0;
+					double XpNum = 0.0;
+					(*ObjPtr)->TryGetNumberField(TEXT("id"), IdNum);
+					(*ObjPtr)->TryGetNumberField(TEXT("tier"), TierNum);
+					(*ObjPtr)->TryGetNumberField(TEXT("xp"), XpNum);
+					const int32 ClampedId = FMath::Clamp(static_cast<int32>(IdNum), 0, UHoeMasteryComponent::ProfessionCount - 1);
+					FHoeProfessionEntry Entry;
+					Entry.Profession = static_cast<EHoeProfessionId>(ClampedId);
+					Entry.Tier = FMath::Clamp(static_cast<int32>(TierNum), 0, UHoeMasteryComponent::MaxProfessionTier);
+					Entry.Xp = FMath::Max(0, static_cast<int32>(XpNum));
+					RestoredProfs.Add(Entry);
+				}
+			}
+		}
+
+		TArray<EHoeMasteryTechnique> RestoredTechs;
+		const TArray<TSharedPtr<FJsonValue>>* TechArr = nullptr;
+		if (Root->TryGetArrayField(TEXT("mastery_techniques"), TechArr) && TechArr)
+		{
+			for (const TSharedPtr<FJsonValue>& Val : *TechArr)
+			{
+				double TechNum = 0.0;
+				if (Val.IsValid() && Val->TryGetNumber(TechNum))
+				{
+					const int32 ClampedT = FMath::Clamp(static_cast<int32>(TechNum), 0, UHoeMasteryComponent::ProfessionCount);
+					RestoredTechs.Add(static_cast<EHoeMasteryTechnique>(ClampedT));
+				}
+			}
+		}
+
+		if (RestoredProfs.Num() > 0 || RestoredTechs.Num() > 0)
+		{
+			Mastery->RestoreSnapshot(RestoredProfs, RestoredTechs);
+		}
+	}
+	if (UHoePvpTerritoryComponent* Pvp = Character->FindComponentByClass<UHoePvpTerritoryComponent>())
+	{
+		bool bFlagged = false;
+		bool bInsured = false;
+		FString ProtItemStr;
+		double BountyVal = 0.0;
+		Root->TryGetBoolField(TEXT("pvp_flagged"), bFlagged);
+		Root->TryGetBoolField(TEXT("pvp_insured"), bInsured);
+		Root->TryGetStringField(TEXT("pvp_protected_item"), ProtItemStr);
+		Root->TryGetNumberField(TEXT("pvp_blood_bounty"), BountyVal);
+		Pvp->RestoreSnapshot(
+			bFlagged,
+			bInsured,
+			ProtItemStr.IsEmpty() || ProtItemStr.Equals(TEXT("None"), ESearchCase::IgnoreCase) ? NAME_None : FName(*ProtItemStr),
+			FMath::Max(0, static_cast<int32>(BountyVal)));
 	}
 	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
 	{
@@ -445,6 +549,7 @@ bool UHoePersistenceSubsystem::WipeCharacterSnapshot(AHoeCharacter* Character)
 	if (UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>())
 	{
 		Taint->SetTaintDirect(0);
+		Taint->SetEchoPathDirect(false);
 	}
 	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
 	{
@@ -455,13 +560,26 @@ bool UHoePersistenceSubsystem::WipeCharacterSnapshot(AHoeCharacter* Character)
 		ResTools->RestoreSelectedTool(EHoeResonanceToolType::PullHook);
 		ResTools->VentHeat(100.0f);
 	}
+	if (UHoeMasteryComponent* Mastery = Character->FindComponentByClass<UHoeMasteryComponent>())
+	{
+		Mastery->RestoreSnapshot(TArray<FHoeProfessionEntry>(), TArray<EHoeMasteryTechnique>());
+	}
+	if (UHoePvpTerritoryComponent* Pvp = Character->FindComponentByClass<UHoePvpTerritoryComponent>())
+	{
+		Pvp->RestoreSnapshot(false, false, NAME_None, 0);
+	}
 	if (UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>())
 	{
+		TArray<FName> CanonicalIds;
+		UHoeFactionComponent::GetAllCanonicalFactionIds(CanonicalIds);
 		TArray<FFactionRep> FreshFacs;
-		FFactionRep F1; F1.FactionId = UHoeFactionComponent::TinkersFactionId; F1.Rep = 0;
-		FFactionRep F2; F2.FactionId = UHoeFactionComponent::SynodFactionId; F2.Rep = 0;
-		FreshFacs.Add(F1);
-		FreshFacs.Add(F2);
+		for (const FName& FacId : CanonicalIds)
+		{
+			FFactionRep Entry;
+			Entry.FactionId = FacId;
+			Entry.Rep = 0;
+			FreshFacs.Add(Entry);
+		}
 		Factions->RestoreSnapshot(FreshFacs);
 	}
 	if (Econ)

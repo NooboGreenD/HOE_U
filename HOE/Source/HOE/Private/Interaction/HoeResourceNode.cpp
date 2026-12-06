@@ -1,10 +1,12 @@
 #include "Interaction/HoeResourceNode.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Weather/HoeWeatherDirector.h"
 
 #include "Engine/Engine.h"
@@ -86,6 +88,31 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 						}
 					}
 				}
+			}
+
+			// Бонусы Риск-зоны «Шов» (жила ×3), Пограничного флага PvP (+20%) и техники «Печать старшины» (спринты 20–21).
+			const UHoePvpTerritoryComponent* Pvp = InstigatorPawn->FindComponentByClass<UHoePvpTerritoryComponent>();
+			UHoeMasteryComponent* Mastery = InstigatorPawn->FindComponentByClass<UHoeMasteryComponent>();
+			if (Pvp && Pvp->IsInSeamFullLoot() && ResourceId == FHoeCraftLibrary::VeinId() && YieldAmount < 3)
+			{
+				YieldAmount = 3;
+				WeatherSuffix += TEXT(" [Шов ×3]");
+			}
+			if (Pvp && Pvp->IsPvpFlagged() && ((Charges % 3) == 0))
+			{
+				++YieldAmount;
+				WeatherSuffix += TEXT(" [Флаг +1]");
+			}
+			if (Charges == 0 && Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::FreeMarketSeal))
+			{
+				++YieldAmount;
+				WeatherSuffix += TEXT(" [Печать +1]");
+			}
+			if (Mastery)
+			{
+				Mastery->GrantProfessionXp(
+					ResourceId == FHoeCraftLibrary::VeinId() ? EHoeProfessionId::VeinCarver : EHoeProfessionId::GuildSteward,
+					5);
 			}
 
 			Inventory->AddItem(ResourceId, YieldAmount);

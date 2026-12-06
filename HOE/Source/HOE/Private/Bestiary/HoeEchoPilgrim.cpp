@@ -4,6 +4,7 @@
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeSocialEconomyComponent.h"
@@ -263,9 +264,15 @@ void AHoeEchoPilgrim::PerformMercyRite(APawn* SaviorPawn)
 	{
 		Taint->ReduceTaint(4);
 	}
+	UHoeMasteryComponent* Mastery = SaviorPawn->FindComponentByClass<UHoeMasteryComponent>();
+	const int32 BonusMercyVein = (Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::MercyTracker)) ? 1 : 0;
 	if (UHoeInventoryComponent* Inv = SaviorPawn->FindComponentByClass<UHoeInventoryComponent>())
 	{
-		Inv->AddItem(FHoeCraftLibrary::VeinId(), 1);
+		Inv->AddItem(FHoeCraftLibrary::VeinId(), 1 + BonusMercyVein);
+	}
+	if (Mastery)
+	{
+		Mastery->GrantProfessionXp(EHoeProfessionId::BeastHunter, 15);
 	}
 	if (UHoeSocialEconomyComponent* Econ = SaviorPawn->FindComponentByClass<UHoeSocialEconomyComponent>())
 	{

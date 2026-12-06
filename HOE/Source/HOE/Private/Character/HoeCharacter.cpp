@@ -9,6 +9,7 @@
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
@@ -25,6 +26,10 @@
 #include "Interaction/HoeInteractableRegistry.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Interaction/HoeSteamVent.h"
+#include "Interaction/HoeSynodShrine.h"
+#include "PvP/HoePvpTerritoryComponent.h"
+#include "PvP/HoeSeamRiftZone.h"
+#include "PvP/HoeSupplyCaravan.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
@@ -142,6 +147,8 @@ AHoeCharacter::AHoeCharacter()
 	Inventory = CreateDefaultSubobject<UHoeInventoryComponent>(TEXT("Inventory"));
 	Taint = CreateDefaultSubobject<UHoeTaintComponent>(TEXT("Taint"));
 	Economy = CreateDefaultSubobject<UHoeSocialEconomyComponent>(TEXT("Economy"));
+	Mastery = CreateDefaultSubobject<UHoeMasteryComponent>(TEXT("Mastery"));
+	PvpTerritory = CreateDefaultSubobject<UHoePvpTerritoryComponent>(TEXT("PvpTerritory"));
 }
 
 void AHoeCharacter::BeginPlay()
@@ -206,12 +213,23 @@ void AHoeCharacter::RefreshBodyVisuals()
 	}
 
 	const int32 CurTaint = Taint ? Taint->GetTaint() : 0;
+	const bool bEchoPath = Taint && Taint->IsEchoPathActive();
 	const int32 Implants = Inventory ? Inventory->GetEquippedImplantCount() : 0;
 
-	// Слой 1/3 на корпусе резонатора (docs/03 §7-8): вощёный холст -> венозный налёт «Эхо» (>=25) -> глубокий «Тлен» (>=50).
+	// Слой 1/3 на корпусе резонатора (docs/03 §7-8, docs/04 §7): холст -> «Знак Эхо» (>=25) -> «Тлен» (>=50) -> «Шёпот» (>=75) -> «Путь Эхо».
 	FLinearColor CoatColor(0.145f, 0.118f, 0.078f, 1.0f);
 	float CoatRoughness = 0.78f;
-	if (CurTaint >= 50)
+	if (bEchoPath)
+	{
+		CoatColor = FLinearColor(0.085f, 0.540f, 0.580f, 1.0f);
+		CoatRoughness = 0.22f;
+	}
+	else if (CurTaint >= 75)
+	{
+		CoatColor = FLinearColor(0.240f, 0.032f, 0.360f, 1.0f);
+		CoatRoughness = 0.28f;
+	}
+	else if (CurTaint >= 50)
 	{
 		CoatColor = FLinearColor(0.155f, 0.048f, 0.245f, 1.0f);
 		CoatRoughness = 0.38f;
@@ -223,11 +241,11 @@ void AHoeCharacter::RefreshBodyVisuals()
 	}
 	FHoePaletteHelper::ApplyCustomColor(BodyMesh, CoatColor, CoatRoughness);
 
-	// Визор/накладки направления: тёплая латунь -> полированная лигатурная латунь при >=3 имплантах.
-	const FLinearColor VisorColor = (Implants >= 3)
-		? FLinearColor(1.15f, 0.68f, 0.18f, 1.0f)
-		: FLinearColor(0.480f, 0.285f, 0.075f, 1.0f);
-	FHoePaletteHelper::ApplyCustomColor(NoseMesh, VisorColor, (Implants >= 3) ? 0.18f : 0.28f);
+	// Визор/накладки направления: тёплая латунь -> полированная латунь (>=3 импл.) -> сияющее золото Эхо-братств.
+	const FLinearColor VisorColor = bEchoPath
+		? FLinearColor(1.35f, 0.92f, 0.28f, 1.0f)
+		: ((Implants >= 3) ? FLinearColor(1.15f, 0.68f, 0.18f, 1.0f) : FLinearColor(0.480f, 0.285f, 0.075f, 1.0f));
+	FHoePaletteHelper::ApplyCustomColor(NoseMesh, VisorColor, bEchoPath ? 0.14f : ((Implants >= 3) ? 0.18f : 0.28f));
 
 	// Силуэт оружия правой руки по 5 каноническим классам арсенала (спринт 19, docs/04 §2.1).
 	if (WeaponMesh)
@@ -405,6 +423,14 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_CycleWeapon = MakeAxis1D(TEXT("IA_CycleWeapon"));
 	IA_CycleResonanceTool = MakeAxis1D(TEXT("IA_CycleResonanceTool"));
 	IA_UseResonanceTool = MakeAxis1D(TEXT("IA_UseResonanceTool"));
+	IA_CycleMasteryCursor = MakeAxis1D(TEXT("IA_CycleMasteryCursor"));
+	IA_ActivateMasterySlot = MakeAxis1D(TEXT("IA_ActivateMasterySlot"));
+	IA_TogglePvpFlag = MakeAxis1D(TEXT("IA_TogglePvpFlag"));
+	IA_ToggleEchoPath = MakeAxis1D(TEXT("IA_ToggleEchoPath"));
+	IA_BuyExpeditionInsurance = MakeAxis1D(TEXT("IA_BuyExpeditionInsurance"));
+	IA_DebugSpawnSynodShrine = MakeAxis1D(TEXT("IA_DebugSpawnSynodShrine"));
+	IA_DebugSpawnSeamRift = MakeAxis1D(TEXT("IA_DebugSpawnSeamRift"));
+	IA_DebugSpawnSupplyCaravan = MakeAxis1D(TEXT("IA_DebugSpawnSupplyCaravan"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -486,6 +512,14 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_CycleResonanceTool, EKeys::Equals);
 	ProtoIMC->MapKey(IA_UseResonanceTool, EKeys::MiddleMouseButton);
 	ProtoIMC->MapKey(IA_UseResonanceTool, EKeys::Hyphen);
+	ProtoIMC->MapKey(IA_CycleMasteryCursor, EKeys::Right);
+	ProtoIMC->MapKey(IA_ActivateMasterySlot, EKeys::Up);
+	ProtoIMC->MapKey(IA_TogglePvpFlag, EKeys::Left);
+	ProtoIMC->MapKey(IA_ToggleEchoPath, EKeys::Down);
+	ProtoIMC->MapKey(IA_BuyExpeditionInsurance, EKeys::PageDown);
+	ProtoIMC->MapKey(IA_DebugSpawnSynodShrine, EKeys::Home);
+	ProtoIMC->MapKey(IA_DebugSpawnSeamRift, EKeys::End);
+	ProtoIMC->MapKey(IA_DebugSpawnSupplyCaravan, EKeys::PageUp);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -543,6 +577,14 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_CycleWeapon, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleWeapon);
 	Input->BindAction(IA_CycleResonanceTool, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleResonanceTool);
 	Input->BindAction(IA_UseResonanceTool, ETriggerEvent::Started, this, &AHoeCharacter::OnUseResonanceTool);
+	Input->BindAction(IA_CycleMasteryCursor, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleMasteryCursor);
+	Input->BindAction(IA_ActivateMasterySlot, ETriggerEvent::Started, this, &AHoeCharacter::OnActivateMasterySlot);
+	Input->BindAction(IA_TogglePvpFlag, ETriggerEvent::Started, this, &AHoeCharacter::OnTogglePvpFlag);
+	Input->BindAction(IA_ToggleEchoPath, ETriggerEvent::Started, this, &AHoeCharacter::OnToggleEchoPath);
+	Input->BindAction(IA_BuyExpeditionInsurance, ETriggerEvent::Started, this, &AHoeCharacter::OnBuyExpeditionInsurance);
+	Input->BindAction(IA_DebugSpawnSynodShrine, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSynodShrine);
+	Input->BindAction(IA_DebugSpawnSeamRift, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSeamRift);
+	Input->BindAction(IA_DebugSpawnSupplyCaravan, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSupplyCaravan);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -630,6 +672,61 @@ void AHoeCharacter::OnUseResonanceTool(const FInputActionValue& Value)
 	{
 		ResonanceTools->TryUseActiveTool();
 	}
+}
+
+void AHoeCharacter::OnCycleMasteryCursor(const FInputActionValue& Value)
+{
+	if (Mastery)
+	{
+		Mastery->CycleMasteryCursor();
+	}
+}
+
+void AHoeCharacter::OnActivateMasterySlot(const FInputActionValue& Value)
+{
+	if (Mastery)
+	{
+		Mastery->ActivateOrTrainSelected();
+	}
+}
+
+void AHoeCharacter::OnTogglePvpFlag(const FInputActionValue& Value)
+{
+	if (PvpTerritory)
+	{
+		PvpTerritory->TogglePvpFlag();
+	}
+}
+
+void AHoeCharacter::OnToggleEchoPath(const FInputActionValue& Value)
+{
+	if (Taint)
+	{
+		Taint->RequestToggleEchoPath();
+	}
+}
+
+void AHoeCharacter::OnBuyExpeditionInsurance(const FInputActionValue& Value)
+{
+	if (PvpTerritory)
+	{
+		PvpTerritory->BuyInsuranceOrSelectProtectedNode();
+	}
+}
+
+void AHoeCharacter::OnDebugSpawnSynodShrine(const FInputActionValue& Value)
+{
+	SpawnDebugActorOrServer(AHoeSynodShrine::StaticClass(), 320.0f, true);
+}
+
+void AHoeCharacter::OnDebugSpawnSeamRift(const FInputActionValue& Value)
+{
+	SpawnDebugActorOrServer(AHoeSeamRiftZone::StaticClass(), 650.0f, false);
+}
+
+void AHoeCharacter::OnDebugSpawnSupplyCaravan(const FInputActionValue& Value)
+{
+	SpawnDebugActorOrServer(AHoeSupplyCaravan::StaticClass(), 450.0f, false);
 }
 
 void AHoeCharacter::OnParry(const FInputActionValue& Value)
@@ -1432,12 +1529,17 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 	SpawnGroundedAt(AHoeWalkerEnemy::StaticClass(), Origin + Right * 660.0f + Forward * 340.0f, FacePlayer, 92.0f);
 	SpawnGroundedAt(AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 840.0f + Forward * 280.0f, FacePlayer, 92.0f);
 
+	// Фаза F3 (спринты 20–21): молельня Латунного Синода, паровой караван снабжения и дальний Разлом «Шва».
+	SpawnGroundedAt(AHoeSynodShrine::StaticClass(), Origin - Right * 380.0f - Forward * 220.0f, FacePlayer, 0.0f);
+	SpawnGroundedAt(AHoeSupplyCaravan::StaticClass(), Origin + Right * 1080.0f - Forward * 280.0f, Forward.Rotation(), 0.0f);
+	SpawnGroundedAt(AHoeSeamRiftZone::StaticClass(), Origin + Forward * 2800.0f + Right * 900.0f, FRotator::ZeroRotator, 0.0f);
+
 	NotifyActorToast(
 		this,
 		180,
 		6.0f,
 		FColor::Green,
-		TEXT("[ПОЛИГОН СЛАЙСА «ПЕПЕЛЬНЫЙ БОР» РАЗВЁРНУТ] Впереди: Станция + Поезд 3 вагона + Аукцион/Цех/Почта + 3 вехи | Слева: Верстак + Ноды | Справа: Дозор + Бочка/Пар"));
+		TEXT("[ПОЛИГОН РАЗВЁРНУТ] Станция + Поезд + Экономика | Слева: Верстак + Молельня Синода | Справа: Караван + Дозор | Вдали: Разлом «Шва»!"));
 }
 
 void AHoeCharacter::OnExportG2Report(const FInputActionValue& Value)
@@ -1964,6 +2066,12 @@ void AHoeCharacter::HandleDied()
 	if (!HasAuthority())
 	{
 		return;
+	}
+
+	if (PvpTerritory)
+	{
+		AHoeCharacter* KillerPlayer = Health ? Cast<AHoeCharacter>(Health->GetLastAttackerPawn()) : nullptr;
+		PvpTerritory->HandleOwnerDeathConsequences(GetActorLocation(), KillerPlayer);
 	}
 
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор погиб — респавн через 3 с"));

@@ -48,6 +48,8 @@ public:
 	/** Запомнить последнего игрока-атакующего (в т.ч. при толчке G к обрыва/огню для Kill-контрактов). */
 	void RecordAttacker(APawn* AttackerPawn);
 
+	APawn* GetLastAttackerPawn() const { return LastAttackerPawn.Get(); }
+
 protected:
 	virtual void BeginPlay() override;
 

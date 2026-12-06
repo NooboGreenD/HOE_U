@@ -143,8 +143,8 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Craft", meta = (ClampMin = "1", ClampMax = "100")) int32 MaxVeinWeight = 20;
 	/** Верхний порог Тлена вертикал-слайса (docs/07 §3: «Тлен до порога 50»). */
 	UPROPERTY(EditAnywhere, Config, Category = "Craft", meta = (ClampMin = "25", ClampMax = "100")) int32 SliceTaintCap = 50;
-	/** Ограничивать Тлен порогом SliceTaintCap (true = режим слайса F2 до 50; false = полный диапазон 0..100 с «изломом» ≥75). */
-	UPROPERTY(EditAnywhere, Config, Category = "Craft") bool bEnforceSliceTaintCap = true;
+	/** Ограничивать Тлен порогом SliceTaintCap (в фазе F3 по умолчанию false = полный диапазон 0..100 с «Шёпотом» ≥75 и «Эхо-порогом» 100). */
+	UPROPERTY(EditAnywhere, Config, Category = "Craft") bool bEnforceSliceTaintCap = false;
 	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 CraftDebugBrassAmount = 5;
 	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 CraftDebugVeinAmount = 2;
 	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 DebugTaintStep = 5;

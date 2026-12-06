@@ -2,6 +2,7 @@
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Enemy/HoeDummyEnemy.h"
@@ -10,6 +11,8 @@
 #include "Interaction/HoeFrostPatch.h"
 #include "Interaction/HoeResourceNodeVein.h"
 #include "Interaction/HoeSteamBarrel.h"
+#include "PvP/HoeLootSatchel.h"
+#include "PvP/HoeSeamRiftZone.h"
 #include "Weather/HoeManifestationSite.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -172,16 +175,32 @@ void UHoeResonanceToolComponent::ServerUseActiveTool_Implementation(FVector View
 	{
 		case EHoeResonanceToolType::PullHook:
 			ExecutePullHook(ViewOrigin, SafeDir);
+			if (UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+			{
+				Mastery->GrantProfessionXp(EHoeProfessionId::RailEngineer, 6);
+			}
 			break;
 		case EHoeResonanceToolType::ShieldMemory:
 			ExecuteShieldMemory();
+			if (UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+			{
+				Mastery->GrantProfessionXp(EHoeProfessionId::VeinCarver, 6);
+			}
 			break;
 		case EHoeResonanceToolType::VeinSense:
 			ExecuteVeinSense();
+			if (UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+			{
+				Mastery->GrantProfessionXp(EHoeProfessionId::Pathfinder, 6);
+			}
 			break;
 		case EHoeResonanceToolType::FrostPatch:
 		default:
 			ExecuteFrostPatch(ViewOrigin, SafeDir);
+			if (UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+			{
+				Mastery->GrantProfessionXp(EHoeProfessionId::VeinCarver, 6);
+			}
 			break;
 	}
 }
@@ -400,8 +419,10 @@ void UHoeResonanceToolComponent::ExecuteVeinSense()
 
 	AddHeat(22.0f);
 	const FVector Origin = OwnerActor->GetActorLocation();
-	constexpr float SenseRadiusCm = 5500.0f;
-	const float MaxSq = FMath::Square(SenseRadiusCm);
+	const UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
+	const bool bDeepEcho = Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::DeepEchoSense);
+	const double SenseRadiusCm = bDeepEcho ? 8500.0 : 5500.0;
+	const double MaxSq = FMath::Square(SenseRadiusCm);
 
 	struct FSensePing
 	{
@@ -409,6 +430,29 @@ void UHoeResonanceToolComponent::ExecuteVeinSense()
 		FString Label;
 	};
 	TArray<FSensePing> Pings;
+
+	for (TActorIterator<AHoeSeamRiftZone> It(World); It; ++It)
+	{
+		const FVector Delta = It->GetActorLocation() - Origin;
+		if (Delta.SizeSquared() <= MaxSq * 2.5)
+		{
+			Pings.Add({ Delta.Size(), FString::Printf(TEXT("Разлом ШВА [%s %.0fм]"),
+				CompassBearingFromDelta(Delta), Delta.Size() / 100.0) });
+		}
+	}
+
+	for (TActorIterator<AHoeLootSatchel> It(World); It; ++It)
+	{
+		if (It->IsActive())
+		{
+			const FVector Delta = It->GetActorLocation() - Origin;
+			if (Delta.SizeSquared() <= MaxSq)
+			{
+				Pings.Add({ Delta.Size(), FString::Printf(TEXT("Походный тюк [%s %.0fм]"),
+					CompassBearingFromDelta(Delta), Delta.Size() / 100.0) });
+			}
+		}
+	}
 
 	for (TActorIterator<AHoeManifestationSite> It(World); It; ++It)
 	{
@@ -474,7 +518,7 @@ void UHoeResonanceToolComponent::ExecuteVeinSense()
 	Pings.Sort([](const FSensePing& A, const FSensePing& B) { return A.DistCm < B.DistCm; });
 
 	FString Summary;
-	const int32 ShowCount = FMath::Min(3, Pings.Num());
+	const int32 ShowCount = FMath::Min(bDeepEcho ? 5 : 3, Pings.Num());
 	for (int32 i = 0; i < ShowCount; ++i)
 	{
 		if (i > 0) Summary += TEXT(" · ");
@@ -482,7 +526,7 @@ void UHoeResonanceToolComponent::ExecuteVeinSense()
 	}
 	if (Summary.IsEmpty())
 	{
-		Summary = TEXT("в радиусе 55 м активных Жил и следов не обнаружено");
+		Summary = FString::Printf(TEXT("в радиусе %.0f м активных Жил и следов не обнаружено"), SenseRadiusCm / 100.0);
 	}
 
 	UHoeAudioTactileSubsystem::NotifyActorFeedback(OwnerActor, EHoeSoundCue::EchoMercyChime, EHoeTactileImpulse::ParrySpark, 0.7f);
@@ -561,11 +605,22 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 		}
 	}
 
+	AActor* OwnerActor = GetOwner();
+	if (OwnerActor)
+	{
+		if (const UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
+		{
+			if (Mastery->HasActiveTechnique(EHoeMasteryTechnique::CoolManifold))
+			{
+				WeatherHeatMult *= 0.75f;
+			}
+		}
+	}
+
 	HeatPct = FMath::Clamp(HeatPct + DeltaPct * WeatherHeatMult, 0.0f, 100.0f);
 	if (HeatPct >= 100.0f && !bOverheated)
 	{
 		bOverheated = true;
-		AActor* OwnerActor = GetOwner();
 		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
 			World,
 			EHoeSoundCue::SteamBurst,
@@ -574,12 +629,11 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 			EHoeTactileImpulse::GuardBreak,
 			400.0f);
 
-		if (bHighResonance && OwnerActor)
+		UHoeTaintComponent* Taint = OwnerActor ? OwnerActor->FindComponentByClass<UHoeTaintComponent>() : nullptr;
+		const bool bEchoImmune = Taint && Taint->IsEchoPathActive();
+		if (bHighResonance && Taint && !bEchoImmune)
 		{
-			if (UHoeTaintComponent* Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>())
-			{
-				Taint->AddTaint(1);
-			}
+			Taint->AddTaint(1);
 		}
 
 		AHoeCharacter::NotifyActorToast(
@@ -587,7 +641,7 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 			202,
 			4.5f,
 			FColor::Red,
-			bHighResonance
+			(bHighResonance && !bEchoImmune)
 				? TEXT("[ПЕРЕГРЕВ ЖИЛЫ В ТРЕВОГЕ!] Клапан сорван (Тлен +1) — охлаждение до 35%!")
 				: TEXT("[ПЕРЕГРЕВ КОНТУРА!] Клапан сбросил пар — дождись охлаждения до 35%!"));
 	}
