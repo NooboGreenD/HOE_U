@@ -1,8 +1,10 @@
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
+#include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Economy/HoeEconomyTypes.h"
 #include "Economy/HoeRegionEconomyManager.h"
@@ -105,6 +107,8 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 	const UHoeInventoryComponent* Inv = Character->FindComponentByClass<UHoeInventoryComponent>();
 	const UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>();
 	const UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>();
+	const UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>();
+	const UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>();
 
 	TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
 	Root->SetStringField(TEXT("schema"), TEXT("hoe_character_v1"));
@@ -113,6 +117,8 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 	Root->SetStringField(TEXT("slot_slug"), SlotSlug);
 	Root->SetStringField(TEXT("callsign"), Econ ? Econ->GetCallsign() : SlotSlug);
 	Root->SetNumberField(TEXT("taint"), Taint ? Taint->GetTaint() : 0);
+	Root->SetNumberField(TEXT("equipped_weapon"), Combat ? static_cast<int32>(Combat->GetWeaponClass()) : 0);
+	Root->SetNumberField(TEXT("active_tool"), ResTools ? static_cast<int32>(ResTools->GetActiveTool()) : 0);
 
 	// 1. Инвентарь и вживлённые импланты
 	if (Inv)
@@ -266,13 +272,31 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 		Inv->RestoreSnapshot(RestoredItems, SavedRecipe);
 	}
 
-	// 2. Тлен
+	// 2. Тлен + выбранный класс оружия / Резонанс-инструмент (спринт 19, F3.1)
 	if (UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>())
 	{
 		double SavedTaint = 0.0;
 		if (Root->TryGetNumberField(TEXT("taint"), SavedTaint))
 		{
 			Taint->SetTaintDirect(static_cast<int32>(SavedTaint));
+		}
+	}
+	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
+	{
+		double SavedWeapon = 0.0;
+		if (Root->TryGetNumberField(TEXT("equipped_weapon"), SavedWeapon))
+		{
+			const int32 ClampedW = FMath::Clamp(static_cast<int32>(SavedWeapon), 0, 4);
+			Combat->RestoreEquippedWeapon(static_cast<EHoeWeaponClass>(ClampedW));
+		}
+	}
+	if (UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>())
+	{
+		double SavedTool = 0.0;
+		if (Root->TryGetNumberField(TEXT("active_tool"), SavedTool))
+		{
+			const int32 ClampedT = FMath::Clamp(static_cast<int32>(SavedTool), 0, 3);
+			ResTools->RestoreSelectedTool(static_cast<EHoeResonanceToolType>(ClampedT));
 		}
 	}
 
@@ -421,6 +445,15 @@ bool UHoePersistenceSubsystem::WipeCharacterSnapshot(AHoeCharacter* Character)
 	if (UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>())
 	{
 		Taint->SetTaintDirect(0);
+	}
+	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
+	{
+		Combat->RestoreEquippedWeapon(EHoeWeaponClass::SwordAndShield);
+	}
+	if (UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>())
+	{
+		ResTools->RestoreSelectedTool(EHoeResonanceToolType::PullHook);
+		ResTools->VentHeat(100.0f);
 	}
 	if (UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>())
 	{

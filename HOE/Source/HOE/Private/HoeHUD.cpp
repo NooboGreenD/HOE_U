@@ -5,6 +5,7 @@
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
+#include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
@@ -69,6 +70,47 @@ void AHoeHUD::DrawHUD()
 		const float Ratio = Stamina->GetMax() > 0.0f ? Stamina->GetCurrent() / Stamina->GetMax() : 0.0f;
 		DrawBar(Margin, Y, BarWidth, BarHeight, Ratio, FLinearColor(0.95f, 0.85f, 0.20f, 0.9f), FLinearColor(0.0f, 0.0f, 0.0f, 0.55f));
 		DrawText(FString::Printf(TEXT("Стамина %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax()), FLinearColor::White, Margin + 8.0f, Y + 2.0f);
+		Y += BarHeight + BarGap;
+	}
+
+	const UHoeResonanceToolComponent* ResTools = Pawn->FindComponentByClass<UHoeResonanceToolComponent>();
+	if (Combat || ResTools)
+	{
+		const float HeatRatio = ResTools ? (ResTools->GetHeatPct() / 100.0f) : 0.0f;
+		const bool bOver = ResTools && ResTools->IsOverheated();
+		const FLinearColor HeatFill = bOver
+			? FLinearColor(0.95f, 0.18f, 0.15f, 0.92f)
+			: (HeatRatio > 0.65f ? FLinearColor(0.98f, 0.55f, 0.12f, 0.90f) : FLinearColor(0.16f, 0.78f, 0.92f, 0.88f));
+		DrawBar(Margin, Y, BarWidth, BarHeight, HeatRatio, HeatFill, FLinearColor(0.0f, 0.0f, 0.0f, 0.55f));
+
+		FString WeaponPart = TEXT("Оружие");
+		if (Combat)
+		{
+			WeaponPart = UHoeCombatComponent::GetWeaponDisplayName(Combat->GetWeaponClass());
+			if (Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
+			{
+				WeaponPart += Combat->IsRifleReloading()
+					? TEXT(" [затвор...]")
+					: FString::Printf(TEXT(" [%d/%d]"), Combat->GetRifleAmmo(), Combat->GetMaxRifleAmmo());
+			}
+		}
+
+		FString ToolPart = TEXT("—");
+		if (ResTools)
+		{
+			ToolPart = FString::Printf(
+				TEXT("%s%s · %.0f%%%s"),
+				UHoeResonanceToolComponent::GetToolDisplayName(ResTools->GetActiveTool()),
+				ResTools->IsShieldMemoryArmed() ? TEXT(" [ВЗВ]") : TEXT(""),
+				ResTools->GetHeatPct(),
+				bOver ? TEXT(" ОТКАЗ!") : TEXT(""));
+		}
+
+		DrawText(
+			FString::Printf(TEXT("[Tab] %s | [=] %s"), *WeaponPart, *ToolPart),
+			bOver ? FLinearColor(1.0f, 0.45f, 0.45f) : FLinearColor::White,
+			Margin + 8.0f,
+			Y + 2.0f);
 		Y += BarHeight + BarGap;
 	}
 
@@ -209,10 +251,23 @@ void AHoeHUD::DrawHUD()
 		}
 	}
 
-	// Прицел-точка в центре экрана.
+	// Прицел в центре экрана (в овер-плечо зуме штуцера — латунное перекрестие Синода).
 	const float CenterX = Canvas->SizeX * 0.5f;
 	const float CenterY = Canvas->SizeY * 0.5f;
-	DrawRect(FLinearColor(1.0f, 1.0f, 1.0f, 0.8f), CenterX - 2.0f, CenterY - 2.0f, 4.0f, 4.0f);
+	const AHoeCharacter* AimChar = Cast<AHoeCharacter>(Pawn);
+	if (AimChar && AimChar->IsRifleAiming())
+	{
+		const FLinearColor BrassSight(0.98f, 0.78f, 0.28f, 0.92f);
+		DrawRect(BrassSight, CenterX - 18.0f, CenterY - 1.0f, 11.0f, 2.0f);
+		DrawRect(BrassSight, CenterX + 7.0f,  CenterY - 1.0f, 11.0f, 2.0f);
+		DrawRect(BrassSight, CenterX - 1.0f,  CenterY - 18.0f, 2.0f, 11.0f);
+		DrawRect(BrassSight, CenterX - 1.0f,  CenterY + 7.0f,  2.0f, 11.0f);
+		DrawRect(FLinearColor(1.0f, 0.95f, 0.65f, 0.95f), CenterX - 1.5f, CenterY - 1.5f, 3.0f, 3.0f);
+	}
+	else
+	{
+		DrawRect(FLinearColor(1.0f, 1.0f, 1.0f, 0.8f), CenterX - 2.0f, CenterY - 2.0f, 4.0f, 4.0f);
+	}
 }
 
 void AHoeHUD::DrawBar(float X, float Y, float Width, float Height, float Ratio, const FLinearColor& Fill, const FLinearColor& Background)

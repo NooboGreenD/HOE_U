@@ -6,15 +6,27 @@
 
 class UHoeHealthComponent;
 class UHoeInventoryComponent;
+class UHoeResonanceToolComponent;
 class UHoeStaminaComponent;
 class UHoeTaintComponent;
+
+/** Пять канонических классов оружия резонатора (спринт 19, фаза F3.1 — docs/04 §2.1). */
+UENUM(BlueprintType)
+enum class EHoeWeaponClass : uint8
+{
+	SwordAndShield  UMETA(DisplayName = "Клинок и щит"),
+	Polearm         UMETA(DisplayName = "Алебарда забойщика"),
+	HeavyTwoHander  UMETA(DisplayName = "Двуручный колун"),
+	SteamRifle      UMETA(DisplayName = "Пар-винтовка Синода"),
+	ResonatorBlade  UMETA(DisplayName = "Клинок-резонатор")
+};
 
 /** Состояния боевой машины (docs/10 §3 — окна анимации). */
 UENUM(BlueprintType)
 enum class EHoeCombatState : uint8
 {
 	Idle,       /**< свободно */
-	WindUp,     /**< замах */
+	WindUp,     /**< замах (отменяется финтом через Блок F или Рывок Ctrl) */
 	Active,     /**< активные кадры удара (hit-детекция) */
 	Recovery,   /**< возврат */
 	Blocking,   /**< удержание блока */
@@ -27,9 +39,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHoeOnParryResult, bool, bSuccess);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHoeOnAttackPerformed, bool, bHeavy, int32, Hits);
 
 /**
- * Non-target боевая компонента прототипа (docs/04 §2, docs/10).
- * Сервер-авторитет заложен в архитектуру: все окна и хиты — на владельце,
- * клиентская предикция подключается в спринте 4 (сетевой gate F1).
+ * Non-target сервер-авторитетная боевая компонента (docs/04 §2, docs/10).
+ * Спринт 19 (F3.1): 5 классов оружия [Tab], слабые точки головы ×1.5, финт отмены замаха,
+ * баллистика и перезарядка 4.5 с пар-винтовки Синода, связка с «Памятью щита».
  */
 UCLASS(ClassGroup = (HOE), meta = (BlueprintSpawnableComponent))
 class HOE_API UHoeCombatComponent : public UActorComponent
@@ -38,6 +50,8 @@ class HOE_API UHoeCombatComponent : public UActorComponent
 
 public:
 	UHoeCombatComponent();
+
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	UPROPERTY(BlueprintAssignable, Category = "HOE|Combat")
 	FHoeOnParryWindowOpened OnParryWindowOpened;
@@ -49,17 +63,29 @@ public:
 	FHoeOnAttackPerformed OnAttackPerformed;
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") EHoeCombatState GetState() const { return State; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Combat") EHoeWeaponClass GetWeaponClass() const { return EquippedWeapon; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Combat") int32 GetRifleAmmo() const { return RifleAmmo; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Combat") int32 GetMaxRifleAmmo() const { return MaxRifleAmmo; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleReloading() const { return bRifleReloading; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsBlocking() const { return State == EHoeCombatState::Blocking; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsInParryWindow() const { return State == EHoeCombatState::Parrying; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsInvulnerable() const { return bInvulnerable; }
 
+	static const TCHAR* GetWeaponDisplayName(EHoeWeaponClass Weapon);
+
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	/** Лёгкий удар (ЛКМ): WindUp 0.25 -> Active 0.10 -> Recovery 0.55. */
+	/** Сменить класс оружия по кругу [Tab] (5 классов — docs/04 §2.1). */
+	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
+	void CycleWeaponClass();
+
+	void RestoreEquippedWeapon(EHoeWeaponClass InWeapon);
+
+	/** Лёгкий удар / выстрел пар-винтовки (ЛКМ). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryLightAttack();
 
-	/** Тяжёлый удар (удержание ПКМ в прототипе — нажатие): WindUp 0.60 -> Active 0.15 -> Recovery 0.90. */
+	/** Тяжёлый удар / перезарядка пар-винтовки (ПКМ). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryHeavyAttack();
 
@@ -73,7 +99,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryParry();
 
-	/** Уклонение-рывок (-22 стамины; i-frames 0.2 с). */
+	/** Уклонение-рывок (-22 стамины; i-frames 0.2 с; в замахе работает как финт). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryDodge(const FVector& Direction);
 
@@ -81,33 +107,42 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void TryShove(const FVector& Direction);
 
-	/**
-	 * Входящая атака по владельцу (прототип: вызывается вручную из лога/теста).
-	 * Учитывает i-frames, окно парирования и конус блока 120°.
-	 */
+	/** Входящая атака по владельцу (учитывает i-frames, «Память щита», парирование и конус блока). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void NotifyIncomingHit(const FVector& FromDirection, float Damage);
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
-	// --- Сеть (спринт 4): сервер-авторитетный бой ---
-	/** true на сервере/standalone: боевая FSM и урон живут только здесь. */
 	bool IsServerPath() const;
-	/** Владелец жив (без Health-компоненты считаем живым). */
 	bool IsOwnerAlive() const;
 
-	UFUNCTION(Server, Reliable) void ServerLightAttack();
+	UFUNCTION()
+	void OnRep_EquippedWeapon();
+
+	UFUNCTION(Server, Reliable) void ServerCycleWeaponClass();
+	UFUNCTION(Server, Reliable) void ServerLightAttack(FVector AimOrigin, FVector_NetQuantizeNormal AimDir);
 	UFUNCTION(Server, Reliable) void ServerHeavyAttack();
 	UFUNCTION(Server, Reliable) void ServerPressBlock();
 	UFUNCTION(Server, Reliable) void ServerReleaseBlock();
 	UFUNCTION(Server, Reliable) void ServerParry();
 	UFUNCTION(Server, Reliable) void ServerDodge(FVector_NetQuantizeNormal Direction);
 	UFUNCTION(Server, Reliable) void ServerShove(FVector_NetQuantizeNormal Direction);
-	/** Ощущение парирования на клиенте владельца (в standalone — локально). */
 	UFUNCTION(Client, Unreliable) void ClientParryFeedback();
 	UFUNCTION(Client, Unreliable) void ClientHitStop(float Seconds);
+
+	void ExecuteLightAttackAuth(const FVector& AimOrigin, const FVector& AimDir);
+	void FireSteamRifle(const FVector& AimOrigin, const FVector& AimDir);
+	void StartRifleReload();
+	void FinishRifleReload();
+
+	float GetWeaponWindUpMultiplier() const;
+	float GetWeaponRangeMultiplier() const;
+	float GetWeaponRadiusMultiplier() const;
+	float GetWeaponDamageMultiplier() const;
+	float GetWeaponBlockHalfAngleDeg() const;
 
 	void EnterWindUp(bool bHeavy);
 	void EnterActive();
@@ -123,17 +158,34 @@ private:
 	bool SpendStamina(float Amount);
 	void ApplyHitStop(bool bHeavy);
 	void ScreenMsg(int32 Key, const FColor& Color, const FString& Text);
+	void GatherAimRay(FVector& OutOrigin, FVector& OutDir) const;
 
 	TWeakObjectPtr<APawn> OwnerPawn;
 	TWeakObjectPtr<UHoeStaminaComponent> Stamina;
 	TWeakObjectPtr<UHoeHealthComponent> Health;
 	TWeakObjectPtr<UHoeTaintComponent> Taint;
 	TWeakObjectPtr<UHoeInventoryComponent> Inventory;
+	TWeakObjectPtr<UHoeResonanceToolComponent> ResonanceTools;
+
+	UPROPERTY(ReplicatedUsing = OnRep_EquippedWeapon)
+	EHoeWeaponClass EquippedWeapon = EHoeWeaponClass::SwordAndShield;
+
+	UPROPERTY(Replicated)
+	int32 RifleAmmo = 2;
+
+	UPROPERTY(Replicated)
+	bool bRifleReloading = false;
+
+	static constexpr int32 MaxRifleAmmo = 2;
+	static constexpr float RifleReloadSeconds = 4.5f;
 
 	EHoeCombatState State = EHoeCombatState::Idle;
 	bool bHeavyAttack = false;
 	bool bInvulnerable = false;
 	bool bBlockHeld = false;
+	FVector CachedAimOrigin = FVector::ZeroVector;
+	FVector CachedAimDir = FVector::ForwardVector;
 	double HitStopEndTimeReal = 0.0;
 	FTimerHandle StateTimerHandle;
+	FTimerHandle ReloadTimerHandle;
 };

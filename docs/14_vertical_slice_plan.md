@@ -129,7 +129,7 @@
 - **Системная стыковка и расселение:** автоспавн по 3 подзонам и перрону в `AHoeStationHub` (с привязкой к рельефу), интеграция с Явлениями `FogChime` и `MirrorTide` в `AHoeManifestationSite`, мультиоконный поиск ближайшего игрока в `AHoeWalkerEnemy::FindNearestPlayerPawn()`, полевой селектор/спавнер фауны **`]` / `[`**.
 - **Тест:** [QUICKSTART_BESTIARY.md](QUICKSTART_BESTIARY.md) — подтверждён (`все проверил продолжай`).
 
-### 11.3. Спринт 18 — Аудио-тактильный контур, предфрактурируемые баррикады и Standalone-профиль G2 (на плейтесте 🔍)
+### 11.3. Спринт 18 — Аудио-тактильный контур, предфрактурируемые баррикады и Standalone-профиль G2 (закрыт ✅)
 
 - **Аудио-тактильная подсистема и крюки MetaSounds (`UHoeAudioTactileSubsystem`, `UHoeAudioCatalogAsset`, `docs/03 §8, §10`):**
   - 13 канонических звуковых сигналов провинции (`ParryClang`, `HeavyImpact`, `GuardBreak`, `BrassAntlerRing`, `SteamBurst`, `StationBell`, `TrainDepart`, `BellbirdChime`, `FogChimeAlarm`, `FogChimeManifest`, `EchoMercyChime`, `TimberCreak`, `TimberShatter`);
@@ -140,6 +140,6 @@
   - системный пролом: тяжёлый удар `ПКМ`, плечевой толчок `G`, паровой взрыв бочки, лапа зверя (`Медведь-грибник` / `Олень-латунник` / `Ходок`) или скотосбрасыватель «Вечного Состава» разносят доски в щепки, открывают проход и вскрывают ноду `AHoeResourceNodeVein`.
 - **Профиль запуска закрытого Standalone-теста гейта G2 (`tools/playtest-kpi/`):**
   - PowerShell-скрипты `launch_dedicated_server.ps1` (`-server -log -port=7777`) и `launch_closed_playtest.ps1` (`-game`, `1..4` окна к серверу либо `-Standalone`) для чистых замеров FPS и когортного прогона без открытого редактора.
-- **Тест:** [QUICKSTART_AUDIO_PLAYTEST.md](QUICKSTART_AUDIO_PLAYTEST.md).
+- **Тест:** [QUICKSTART_AUDIO_PLAYTEST.md](QUICKSTART_AUDIO_PLAYTEST.md) — подтверждён (`проверил ок продолжай`). Продолжение разработки (Фаза F3, начиная со Спринта 19) ведётся в [15_f3_production_plan.md](15_f3_production_plan.md).
 
 

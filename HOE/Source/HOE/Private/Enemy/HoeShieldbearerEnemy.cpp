@@ -4,6 +4,7 @@
 
 #include "Engine/World.h"
 #include "Engine/Engine.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
@@ -29,12 +30,12 @@ void AHoeShieldbearerEnemy::BeginPlay()
 		return;
 	}
 
-	// Слушаем атаки игрока: каждый хит сжирает стамину щита.
-	if (const APawn* Player = UGameplayStatics::GetPlayerPawn(GetWorld(), 0))
+	// Слушаем атаки всех резонаторов в сессии (Dedicated Server 2+ клиента): каждый хит сжирает стамину щита.
+	for (TActorIterator<APawn> It(GetWorld()); It; ++It)
 	{
-		if (UHoeCombatComponent* Combat = Player->FindComponentByClass<UHoeCombatComponent>())
+		if (UHoeCombatComponent* Combat = It->FindComponentByClass<UHoeCombatComponent>())
 		{
-			Combat->OnAttackPerformed.AddDynamic(this, &AHoeShieldbearerEnemy::OnPlayerLightAttack);
+			Combat->OnAttackPerformed.AddUniqueDynamic(this, &AHoeShieldbearerEnemy::OnPlayerLightAttack);
 		}
 	}
 }
