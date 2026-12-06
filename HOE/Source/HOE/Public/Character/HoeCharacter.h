@@ -110,6 +110,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|VWS")
 	TObjectPtr<UHoeVwsCompartmentComponent> VwsCompartment;
 
+	/** Спринт 29 / F4.4: любой легальный импульс сообщает анти-читу окно повышенного порога скорости. */
+	virtual void LaunchCharacter(FVector LaunchVelocity, bool bXYOverride, bool bZOverride) override;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleAiming() const { return bRifleAiming; }
 
@@ -292,6 +295,9 @@ private:
 	/** E: интеракт уходит серверу (взрывы/шлюзы живут там). */
 	UFUNCTION(Server, Reliable)
 	void ServerInteract(AHoeInteractable* Target);
+	/** Спринт 29 / F4.4: состояние спринта на сервере (CMC сервера и порог анти-чита знают о 600 см/с). */
+	UFUNCTION(Server, Reliable)
+	void ServerSetSprinting(bool bNewSprinting);
 	/** Ручной цикл резонанс-погоды (клавиша 0). */
 	UFUNCTION(Server, Reliable)
 	void ServerCycleWeatherState();

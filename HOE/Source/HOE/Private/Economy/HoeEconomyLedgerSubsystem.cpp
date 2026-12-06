@@ -1,4 +1,5 @@
 #include "Economy/HoeEconomyLedgerSubsystem.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Settings/HoeCombatSettings.h"
@@ -668,6 +669,8 @@ bool UHoeEconomyLedgerSubsystem::AdmitEconOp(const UHoeSocialEconomyComponent* W
 			Line->SetStringField(TEXT("op"), Op ? Op : TEXT(""));
 			Line->SetNumberField(TEXT("since_last_ms"), FMath::RoundToDouble(Since * 1000.0));
 			WriteLine(Line);
+			// Спринт 29 / F4.4: отказ дублируется в телеметрию анти-чита (econ_rate, мягкий сигнал).
+			UHoeAntiCheatSubsystem::ReportEconRateLimited(Wallet->GetOwner(), Op, Since * 1000.0);
 			UE_LOG(LogHoeEconLedger, Warning, TEXT("[ECON DUP] %s: операция %s через %.0f мс после предыдущей — отклонена (порог %.0f мс)"),
 				*Wallet->GetCallsign(), Op ? Op : TEXT("?"), Since * 1000.0, MinInterval * 1000.0f);
 			return false;

@@ -1,4 +1,5 @@
 #include "Components/HoeCombatComponent.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Character/HoeCharacter.h"
@@ -343,7 +344,9 @@ void UHoeCombatComponent::TryLightAttack()
 
 void UHoeCombatComponent::ServerLightAttack_Implementation(FVector AimOrigin, FVector_NetQuantizeNormal AimDir)
 {
-	ExecuteLightAttackAuth(AimOrigin, FVector(AimDir).GetSafeNormal());
+	// Спринт 29 / F4.4: точка прицела — «мнение» клиента; дальше AimOriginMaxOffsetCm от пешки заменяется сервером.
+	const FVector SafeOrigin = UHoeAntiCheatSubsystem::SanitizeAimOrigin(OwnerPawn.Get(), AimOrigin, TEXT("ServerLightAttack"));
+	ExecuteLightAttackAuth(SafeOrigin, FVector(AimDir).GetSafeNormal());
 }
 
 void UHoeCombatComponent::ExecuteLightAttackAuth(const FVector& AimOrigin, const FVector& AimDir)

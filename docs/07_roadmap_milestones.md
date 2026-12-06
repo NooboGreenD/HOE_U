@@ -127,7 +127,7 @@
 
 ## 9. Фаза F4 «Альфа → Бета» (спринты 25–31)
 
-Инженерный план фазы — [16_f4_alpha_beta_plan.md](16_f4_alpha_beta_plan.md): постоянный уровень (25 ✅), шард-стенд и телеметрия зоны (26 ✅), эконом-калибровка (27 ✅), контент-фазы (28, код готов), серверная валидация (29), топология шарда (30), стенд ЗБТ и гейт G4 (31).
+Инженерный план фазы — [16_f4_alpha_beta_plan.md](16_f4_alpha_beta_plan.md): постоянный уровень (25 ✅), шард-стенд и телеметрия зоны (26 ✅), эконом-калибровка (27 ✅), контент-фазы (28, код готов), серверная валидация (29, код готов), топология шарда (30), стенд ЗБТ и гейт G4 (31).
 
 - **Спринт 26 ✅** (F4.1 — шард-стенд, `#74`, подтверждён пользователем): **UHoeServerTelemetrySubsystem** (кадр сервера p50/p95/p99 и хитчи против бюджета тикрейта, подключения, каналы, трафик, память → `Saved/ShardTelemetry/*.json`), маркеры сессий для метрики **крэш-фри сессий** (вход G4), серверный рой ботов `-HoeBots=N` / `hoe.Shard.SpawnBots`, штатный выход `-HoeExitAfterMin`, лаунчер `tools/shard-test/launch_shard_test.ps1` (K зон + M клиентов `-nullrhi`) и агрегатор с вердиктом `aggregate_shard_telemetry.py`. Тест: [QUICKSTART_SHARD_TELEMETRY](QUICKSTART_SHARD_TELEMETRY.md).
 - **Спринт 27 ✅** (F4.2 — эконом-калибровка, `#75`, подтверждён пользователем): **UHoeEconomyLedgerSubsystem** — машиночитаемый журнал экономики `Saved/EconomyLedger/<session>.jsonl` (`hoe-econ-ledger/1`: каждое движение «колёс» с разметкой кран/сток/перенос, каждая `[ECON TX #N]`, почта), идемпотентные `TxId`/`MailId` (повтор отклоняется, коллизия счётчика = FAIL), анти-повтор экономических RPC (`EconOpMinIntervalSeconds`), аудит дрейфа кошельков и почты, консоль `hoe.Econ.Report` / `hoe.Econ.Audit` / `hoe.Econ.DupeTest`, ручки баланса в `UHoeCombatSettings` (config), офлайн-симулятор `tools/economy/economy_sim.py` и агрегатор с вердиктом `aggregate_econ_ledger.py`. Тест: [QUICKSTART_ECONOMY_LEDGER](QUICKSTART_ECONOMY_LEDGER.md).
@@ -140,6 +140,15 @@
   - `GameFeatureData` создаёт editor-Python.
 
   Тест: [QUICKSTART_GAME_FEATURE_S1](QUICKSTART_GAME_FEATURE_S1.md).
+- **Спринт 29** (F4.4 — серверная валидация и анти-чит контур 1, код готов, ждёт плейтеста). **UHoeAntiCheatSubsystem** (только авторитет):
+  - движение игроков: скорость в окне 2 с, телепорт, флай; поезд (смещение опоры), респавн и импульсы `LaunchCharacter` — легальны;
+    коррекция — возврат в последнюю валидную точку; спринт теперь серверный (`ServerSetSprinting`), движковый `MovementTimeDiscrepancy` включён;
+  - добыча: токен-бакет и дальность в `AHoeResourceNode::OnWeaponHit`; RPC: бакеты `Interact`/`Ui`/`Debug`, дальность интеракта,
+    санитизация точки прицела; debug-RPC под флагом `AntiCheat.DebugRpcs` (Shipping — выкл);
+  - аномалии: `Saved/AntiCheat/<session>.jsonl` (`hoe-anticheat/1`), секция `anticheat` в шард-телеметрии, поля `anticheat_*` в G3,
+    агрегатор `tools/anticheat/aggregate_anticheat.py`; консоль `hoe.AC.Status` / `Report` / `Cheat`; флаги `AntiCheat.*`.
+
+  Тест: [QUICKSTART_ANTICHEAT](QUICKSTART_ANTICHEAT.md).
 
 
 ### 9.1. Прототип уровня «Бор-Пассаж» — Спринт 25 ✅

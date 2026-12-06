@@ -34,6 +34,7 @@
 #include "PvP/HoeSeamRiftZone.h"
 #include "PvP/HoeSupplyCaravan.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Security/HoeAntiCheatSubsystem.h"
 #include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
@@ -763,6 +764,12 @@ void AHoeCharacter::OnCycleWorldBiome(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerCycleWorldBiome_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerCycleWorldBiome")))
+	{
+		return;
+	}
+
 	if (UWorld* World = GetWorld())
 	{
 		if (AHoeBiomeManager* Mgr = AHoeBiomeManager::GetOrSpawn(World))
@@ -848,6 +855,11 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerInteract_Implementation(AHoeInteractable* Target)
 {
+	// Спринт 29 / F4.4: частота интеракта и дистанция до цели (клиентский поиск — 300 см).
+	if (!UHoeAntiCheatSubsystem::AdmitInteract(this, Target))
+	{
+		return;
+	}
 	// Валидация на сервере: цель существует и активна.
 	if (Target && Target->CanInteract(this))
 	{
@@ -889,6 +901,12 @@ void AHoeCharacter::SpawnDebugActorOrServer(TSubclassOf<AActor> ActorClass, floa
 
 void AHoeCharacter::ServerDebugSpawn_Implementation(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer)
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDebugSpawn")))
+	{
+		return;
+	}
+
 	SpawnDebugActor(ActorClass, ForwardOffsetCm, bFacePlayer);
 }
 
@@ -912,6 +930,12 @@ void AHoeCharacter::OnDebugCycleState(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerCycleWeatherState_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerCycleWeatherState")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -964,6 +988,12 @@ void AHoeCharacter::OnDebugGrantResources(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerDebugGrantResources_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDebugGrantResources")))
+	{
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	Inventory->AddItem(FHoeCraftLibrary::BrassId(), S.CraftDebugBrassAmount);
 	Inventory->AddItem(FHoeCraftLibrary::VeinId(), S.CraftDebugVeinAmount);
@@ -989,6 +1019,12 @@ void AHoeCharacter::OnDebugAddTaint(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerDebugAddTaint_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDebugAddTaint")))
+	{
+		return;
+	}
+
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	Taint->AddTaint(S.DebugTaintStep);
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Debug: Тлен +%d"), S.DebugTaintStep);
@@ -1021,6 +1057,12 @@ void AHoeCharacter::OnDebugSpawnStation(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerDebugSpawnStation_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDebugSpawnStation")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -1146,6 +1188,12 @@ void AHoeCharacter::ApplySelectedCraftRecipe()
 
 void AHoeCharacter::ServerSelectCraftRecipe_Implementation(FName NewRecipeId)
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerSelectCraftRecipe")))
+	{
+		return;
+	}
+
 	if (Inventory)
 	{
 		Inventory->SetSelectedRecipeId(NewRecipeId);
@@ -1252,6 +1300,12 @@ void AHoeCharacter::OnDebugSpawnEconomyHub(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerDebugSpawnEconomyHub_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDebugSpawnEconomyHub")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -1314,6 +1368,12 @@ void AHoeCharacter::OnToggleEconomyMode(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerToggleEconomyMode_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerToggleEconomyMode")))
+	{
+		return;
+	}
+
 	if (!Economy)
 	{
 		return;
@@ -1366,6 +1426,12 @@ void AHoeCharacter::OnCycleEconomySlot(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerCycleEconomySlot_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerCycleEconomySlot")))
+	{
+		return;
+	}
+
 	if (!Economy)
 	{
 		return;
@@ -1394,6 +1460,12 @@ void AHoeCharacter::OnCycleContractCursor(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerCycleContractCursor_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerCycleContractCursor")))
+	{
+		return;
+	}
+
 	if (Economy)
 	{
 		Economy->CycleContractCursor();
@@ -1414,6 +1486,12 @@ void AHoeCharacter::OnTriggerManifestation(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerTriggerManifestation_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerTriggerManifestation")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -1450,6 +1528,12 @@ void AHoeCharacter::OnDebugSpawnSurveyBeacon(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerDebugSpawnSurveyBeacon_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDebugSpawnSurveyBeacon")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -1511,6 +1595,12 @@ void AHoeCharacter::OnDeploySliceShowcase(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerDeploySliceShowcase")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -1614,6 +1704,12 @@ void AHoeCharacter::OnExportG2Report(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerExportG2Report_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerExportG2Report")))
+	{
+		return;
+	}
+
 	if (Metrics)
 	{
 		Metrics->ExportSessionReportJson(TEXT("HotkeyPeriod"), true);
@@ -1634,6 +1730,12 @@ void AHoeCharacter::OnFileBugMarker(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerFileBugMarker_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerFileBugMarker")))
+	{
+		return;
+	}
+
 	if (Metrics)
 	{
 		Metrics->FilePlaytestBugMarker();
@@ -1654,6 +1756,12 @@ void AHoeCharacter::OnSavePersistenceSnapshot(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerSavePersistenceSnapshot_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerSavePersistenceSnapshot")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	UHoePersistenceSubsystem* Persist = World ? World->GetSubsystem<UHoePersistenceSubsystem>() : nullptr;
 	if (!Persist)
@@ -1697,6 +1805,12 @@ void AHoeCharacter::OnWipePersistenceProfile(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerWipePersistenceProfile_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerWipePersistenceProfile")))
+	{
+		return;
+	}
+
 	const double NowSec = FPlatformTime::Seconds();
 	const FString Slug = Economy ? Economy->GetSlotSlug() : TEXT("Resonator_1");
 
@@ -1773,6 +1887,12 @@ void AHoeCharacter::OnSpawnBestiarySpecies(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerSpawnBestiarySpecies_Implementation(int32 SpeciesIndex)
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerSpawnBestiarySpecies")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -1861,6 +1981,12 @@ void AHoeCharacter::OnDebugSpawnBarricade(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerSpawnBarricade_Implementation()
 {
+	// Спринт 29 / F4.4: debug-RPC плейтеста — флаг AntiCheat.DebugRpcs + частота (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitDebugRpc(this, TEXT("ServerSpawnBarricade")))
+	{
+		return;
+	}
+
 	UWorld* World = GetWorld();
 	if (!World)
 	{
@@ -2146,6 +2272,7 @@ void AHoeCharacter::Respawn()
 	Health->ResetHealth();
 	Combat->ReleaseBlock();
 	SetActorLocation(CachedSpawnLocation);
+	UHoeAntiCheatSubsystem::NotifyLegalTeleport(this, TEXT("Respawn"));
 
 	if (APlayerController* PC = Cast<APlayerController>(Controller))
 	{
@@ -2159,12 +2286,38 @@ void AHoeCharacter::OnSprintStart(const FInputActionValue& Value)
 {
 	bSprinting = true;
 	ApplyCameraAimState();
+	if (!HasAuthority())
+	{
+		ServerSetSprinting(true);
+	}
 }
 
 void AHoeCharacter::OnSprintStop(const FInputActionValue& Value)
 {
 	bSprinting = false;
 	ApplyCameraAimState();
+	if (!HasAuthority())
+	{
+		ServerSetSprinting(false);
+	}
+}
+
+void AHoeCharacter::ServerSetSprinting_Implementation(bool bNewSprinting)
+{
+	// Спринт 29 / F4.4: сервер знает о спринте — CMC сервера разрешает 600 см/с, а не режет до 420 (без резинки),
+	// и порог анти-чита (MaxGroundSpeedCm = 600) совпадает с легальной скоростью.
+	bSprinting = bNewSprinting;
+	ApplyCameraAimState();
+}
+
+void AHoeCharacter::LaunchCharacter(FVector LaunchVelocity, bool bXYOverride, bool bZOverride)
+{
+	// Любой легальный импульс (рывок, толчок, крюк резонанс-инструмента, отбойник поезда) — окно повышенного порога.
+	if (HasAuthority())
+	{
+		UHoeAntiCheatSubsystem::NotifyLegalLaunch(this, LaunchVelocity, bXYOverride);
+	}
+	Super::LaunchCharacter(LaunchVelocity, bXYOverride, bZOverride);
 }
 
 void AHoeCharacter::OnSpawnOrUseVwsPavilion(const FInputActionValue& Value)
@@ -2181,6 +2334,12 @@ void AHoeCharacter::OnSpawnOrUseVwsPavilion(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerSpawnOrUseVwsPavilion_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerSpawnOrUseVwsPavilion")))
+	{
+		return;
+	}
+
 	UWorld* CharWorld = GetWorld();
 	if (!CharWorld)
 	{
@@ -2247,6 +2406,12 @@ void AHoeCharacter::OnSeasonCampaignSupply(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerSeasonCampaignSupply_Implementation()
 {
+	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
+	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerSeasonCampaignSupply")))
+	{
+		return;
+	}
+
 	UWorld* CharWorld = GetWorld();
 	if (!CharWorld)
 	{
