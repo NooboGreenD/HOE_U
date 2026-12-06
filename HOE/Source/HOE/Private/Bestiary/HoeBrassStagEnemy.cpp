@@ -113,7 +113,15 @@ float AHoeBrassStagEnemy::ModifyIncomingDamage(float RawDamage, AController* Ins
 {
 	bProvoked = true;
 
-	APawn* AttackerPawn = InstigatedBy ? InstigatedBy->GetPawn() : Cast<APawn>(DamageCauser);
+	APawn* AttackerPawn = nullptr;
+	if (InstigatedBy)
+	{
+		AttackerPawn = InstigatedBy->GetPawn();
+	}
+	else
+	{
+		AttackerPawn = Cast<APawn>(DamageCauser);
+	}
 	if (!AttackerPawn)
 	{
 		return RawDamage;
