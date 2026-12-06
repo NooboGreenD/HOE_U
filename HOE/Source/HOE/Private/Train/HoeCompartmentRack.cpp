@@ -405,7 +405,7 @@ void AHoeGuildPlatformAnvil::Interact(APawn* Interactor)
 			5.2f,
 			FColor::Green,
 			FString::Printf(TEXT("[ЦЕХОВАЯ ПЛАТФОРМА «%s» · Тир %d/3] Выдан цеховой прокат +%d латуни ([H] + [E] — апгрейд и вклад в S1)"),
-				*EconComp->GetGuildName(), DisplayedPlatformTier));
+				*EconComp->GetGuildName(), DisplayedPlatformTier, DisplayedPlatformTier));
 
 		if (UHoePersistenceSubsystem* Persist = AnvilWorld->GetSubsystem<UHoePersistenceSubsystem>())
 		{
