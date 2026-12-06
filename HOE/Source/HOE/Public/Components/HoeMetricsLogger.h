@@ -128,6 +128,9 @@ private:
 	int32 PeakFactionStep = 12;
 	int32 SurveyBeaconsCount = 0;
 	int32 TotalWheelsVolume = 0;
+	int32 TotalWheelsGenerated = 0;
+	int32 TotalWheelsSunk = 0;
+	int32 VisitedBiomesMask = 1;
 
 	double SessionStartRealSeconds = 0.0;
 	double ImplantKpiReachedMinutes = -1.0;

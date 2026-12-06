@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
 #include "Audio/HoeAudioCatalogAsset.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Contracts/HoeContractCatalogAsset.h"
 #include "Craft/HoeCraftCatalogAsset.h"
 #include "World/HoeBiomeProfile.h"
@@ -193,4 +194,8 @@ public:
 	// --- 9 релизных биомов мира (docs/06 §2, docs/13 §5, спринты 22–23) ---
 	/** Опциональный Data Asset каталога 9 биомов (/Game/HOE/Gameplay/Resonance/DA_BiomeCatalog_World); пусто = встроенный C++ эталон. */
 	UPROPERTY(EditAnywhere, Config, Category = "Biomes") TSoftObjectPtr<UHoeBiomeCatalogAsset> BiomeCatalogAsset;
+
+	// --- Провинциальная кампания Сезона 1 «Пепел» (docs/02 §11, docs/11 §3 S1, спринт 24 / F3.6) ---
+	/** Опциональный Data Asset кампании S1 (/Game/HOE/Gameplay/Resonance/DA_SeasonCampaign_S1_Ashes); пусто = встроенный C++ эталон. */
+	UPROPERTY(EditAnywhere, Config, Category = "Campaign") TSoftObjectPtr<UHoeSeasonCampaignCatalogAsset> SeasonCampaignCatalogAsset;
 };

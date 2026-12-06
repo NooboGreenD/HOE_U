@@ -77,6 +77,10 @@ struct HOE_API FHoeGuildRecord
 	UPROPERTY(BlueprintReadOnly, Category = "HOE|Economy")
 	int32 TreasuryWheels = 0;
 
+	/** Уровень модернизации цеховой платформы на «Вечном Составе» (1..3, спринт 24 / F3.6). */
+	UPROPERTY(BlueprintReadOnly, Category = "HOE|Economy")
+	int32 PlatformTier = 1;
+
 	UPROPERTY(BlueprintReadOnly, Category = "HOE|Economy")
 	TArray<FHoeItemStack> Storage;
 };

@@ -65,16 +65,16 @@ AHoeStationHub::AHoeStationHub()
 		return Comp;
 	};
 
-	// Перрон «Бор-Пассаж» (26 x 3.15 x 0.36 м): верх на +36 см, вровень с полом вагонов (зазор 5 см).
-	PlatformMesh = CreatePart(TEXT("PlatformMesh"), FVector(-700.0f, -62.5f, 18.0f), FVector(26.0f, 3.15f, 0.36f), true);
+	// Перрон «Бор-Пассаж» (36 x 3.15 x 0.36 м, кратно сетке 400 см): вмещает все 4 вагона включая VWS (-2760..0 см).
+	PlatformMesh = CreatePart(TEXT("PlatformMesh"), FVector(-1200.0f, -62.5f, 18.0f), FVector(36.0f, 3.15f, 0.36f), true);
 
 	// Внешняя ступень +18 см (подъём пешком без прыжка: 18 + 18 < MaxStepHeight 45 см).
-	StepRampMesh = CreatePart(TEXT("StepRampMesh"), FVector(-700.0f, -245.0f, 9.0f), FVector(26.0f, 0.50f, 0.18f), true);
+	StepRampMesh = CreatePart(TEXT("StepRampMesh"), FVector(-1200.0f, -245.0f, 9.0f), FVector(36.0f, 0.50f, 0.18f), true);
 
 	// Навес станции на трёх опорах (docs/13 §5: стандарт станций; NoCollision — не блокирует 3PP камеру).
-	CanopyRoofMesh = CreatePart(TEXT("CanopyRoofMesh"), FVector(-700.0f, -55.0f, 340.0f), FVector(22.0f, 3.40f, 0.18f), false);
-	PillarLeft = CreatePart(TEXT("PillarLeft"), FVector(-1650.0f, -190.0f, 188.0f), FVector(0.24f, 0.24f, 3.04f), false);
-	PillarCenter = CreatePart(TEXT("PillarCenter"), FVector(-700.0f, -190.0f, 188.0f), FVector(0.24f, 0.24f, 3.04f), false);
+	CanopyRoofMesh = CreatePart(TEXT("CanopyRoofMesh"), FVector(-1200.0f, -55.0f, 340.0f), FVector(32.0f, 3.40f, 0.18f), false);
+	PillarLeft = CreatePart(TEXT("PillarLeft"), FVector(-2500.0f, -190.0f, 188.0f), FVector(0.24f, 0.24f, 3.04f), false);
+	PillarCenter = CreatePart(TEXT("PillarCenter"), FVector(-1200.0f, -190.0f, 188.0f), FVector(0.24f, 0.24f, 3.04f), false);
 	PillarRight = CreatePart(TEXT("PillarRight"), FVector(250.0f, -190.0f, 188.0f), FVector(0.24f, 0.24f, 3.04f), false);
 
 	// Замкнутая узкоколейная ветка Пепельного бора (~175 м): прямой участок вдоль перрона + дуга через 3 подзоны.
@@ -82,7 +82,7 @@ AHoeStationHub::AHoeStationHub()
 	RailSpline->SetupAttachment(RootComponent);
 	RailSpline->SetMobility(EComponentMobility::Movable);
 	RailSpline->ClearSplinePoints(false);
-	RailSpline->AddSplinePoint(FVector(-2800.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false);
+	RailSpline->AddSplinePoint(FVector(-3250.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false); // Вагон 3 (купе VWS)
 	RailSpline->AddSplinePoint(FVector(-1900.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false); // Вагон 2 (лазарет)
 	RailSpline->AddSplinePoint(FVector(-950.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false);  // Вагон 1 (таверна)
 	RailSpline->AddSplinePoint(FVector(0.0f, 260.0f, 0.0f), ESplineCoordinateSpace::Local, false);     // Вагон 0 (касса — точка стыковки #3)

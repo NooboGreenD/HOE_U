@@ -99,7 +99,7 @@ void AHoeTrainCar::Tick(float DeltaTime)
 
 void AHoeTrainCar::InitCarRole(int32 InRoleIndex)
 {
-	CarRoleIndex = FMath::Clamp(InRoleIndex, 0, 2);
+	CarRoleIndex = FMath::Clamp(InRoleIndex, 0, 3);
 	ApplyCarRoleConfig();
 }
 
@@ -167,20 +167,21 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 
 	SetPartActive(FrontGuardMesh, CarRoleIndex == 0, true);
 	SetPartActive(CowcatcherMesh, CarRoleIndex == 0, false);
-	SetPartActive(RearGuardMesh, CarRoleIndex == 2, true);
-	SetPartActive(GangwayMesh, CarRoleIndex < 2, true);
+	SetPartActive(RearGuardMesh, CarRoleIndex == 3, true);
+	SetPartActive(GangwayMesh, CarRoleIndex < 3, true);
 
-	// 3-слойный скин вагонов «Вечного Состава» (docs/03 §5, docs/13 §16):
-	// Вагон 0 (пост хода и касса) — сталь и латунь; Вагон 1 (таверна) — кирпич-жжёнка и тёплый янтарь; Вагон 2 (лазарет) — медная патина.
+	// 3-слойный скин вагонов «Вечного Состава» (docs/03 §5, docs/13 §16, спринт 24 VWS):
+	// Вагон 0 (пост хода и касса) — сталь/тёс; Вагон 1 (таверна) — кирпич-жжёнка; Вагон 2 (лазарет) — патина; Вагон 3 (VWS купе/цех) — вощёный холст и латунь.
 	if (GetWorld() && GetWorld()->GetNetMode() != NM_DedicatedServer && !HasAnyFlags(RF_ClassDefaultObject))
 	{
 		const EHoePaletteSwatch WallSwatch =
 			(CarRoleIndex == 0) ? EHoePaletteSwatch::TarredTimber :
 			(CarRoleIndex == 1) ? EHoePaletteSwatch::KilnBrick :
-			                      EHoePaletteSwatch::BrassPatina;
+			(CarRoleIndex == 2) ? EHoePaletteSwatch::BrassPatina :
+			                      EHoePaletteSwatch::WaxedCanvas;
 
 		const EHoePaletteSwatch RoofSwatch =
-			(CarRoleIndex == 0) ? EHoePaletteSwatch::WornBrass : EHoePaletteSwatch::TarredTimber;
+			(CarRoleIndex == 0 || CarRoleIndex == 3) ? EHoePaletteSwatch::WornBrass : EHoePaletteSwatch::TarredTimber;
 
 		FHoePaletteHelper::ApplySwatch(FloorMesh, EHoePaletteSwatch::RailSteel);
 		FHoePaletteHelper::ApplySwatch(GangwayMesh, EHoePaletteSwatch::WaxedCanvas);

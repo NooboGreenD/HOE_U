@@ -1,4 +1,5 @@
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -10,6 +11,7 @@
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "World/HoeBiomeManager.h"
 
 #include "Engine/Engine.h"
@@ -622,9 +624,13 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 					ContractMult += 0.20f;
 				}
 			}
-			if (const UWorld* World = GetWorld())
+			if (const UHoeVwsCompartmentComponent* VwsComp = OwnerActor->FindComponentByClass<UHoeVwsCompartmentComponent>())
 			{
-				ContractMult *= AHoeBiomeManager::FindActiveProfile(World).ContractRewardMult;
+				ContractMult *= VwsComp->GetCompartmentContractRewardMult();
+			}
+			if (const UWorld* EconWorld = GetWorld())
+			{
+				ContractMult *= AHoeBiomeManager::FindActiveProfile(EconWorld).ContractRewardMult;
 			}
 			ActualPaidWheels = FMath::RoundToInt(static_cast<float>(ActualPaidWheels) * ContractMult);
 			AddWheels(ActualPaidWheels, TEXT("Сдача контракта кассы"));
@@ -639,6 +645,17 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		}
 
 		++CompletedContractsTotal;
+		if (UHoeVwsCompartmentComponent* MutVws = OwnerActor->FindComponentByClass<UHoeVwsCompartmentComponent>())
+		{
+			MutVws->SyncEarnedTrophiesFromCharacter();
+		}
+		if (UWorld* CampWorld = GetWorld())
+		{
+			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(CampWorld))
+			{
+				CampMgr->AddRoleContribution(Cast<APawn>(OwnerActor), EHoeCampaignRoleTrack::ReconAndCaravan, 25, TEXT("Контракт кассы"), true);
+			}
+		}
 		const int32 NewStep = Factions->GetStepIndex(ActiveDef.FactionId);
 		const FString RankTitle = UHoeFactionComponent::GetStepName(NewStep).ToString();
 

@@ -74,6 +74,7 @@ CLASS_PREFIX_RULES: Dict[str, Tuple[str, ...]] = {
     "HoeContractCatalogAsset": ("DA_",),
     "HoeAudioCatalogAsset": ("DA_",),
     "HoeBiomeCatalogAsset": ("DA_",),
+    "HoeSeasonCampaignCatalogAsset": ("DA_",),
     "CurveFloat": ("CV_",),
     "CurveLinearColor": ("CV_",),
     "World": ("L_", "LI_"),
@@ -224,6 +225,7 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
         ("/Game/HOE/Gameplay/Contracts", "DA_ContractCatalog_Ashwood", "HoeContractCatalogAsset"),
         ("/Game/HOE/Audio", "DA_AudioCatalog_Ashwood", "HoeAudioCatalogAsset"),
         ("/Game/HOE/Gameplay/Resonance", "DA_BiomeCatalog_World", "HoeBiomeCatalogAsset"),
+        ("/Game/HOE/Gameplay/Resonance", "DA_SeasonCampaign_S1_Ashes", "HoeSeasonCampaignCatalogAsset"),
     )
     for pkg_dir, asset_name, cpp_class_name in da_specs:
         full_path = f"{pkg_dir}/{asset_name}"
@@ -248,6 +250,9 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
                 eal.save_loaded_asset(asset_obj, False)
             elif hasattr(asset_obj, "populate_canonical_nine_biomes"):
                 asset_obj.populate_canonical_nine_biomes()
+                eal.save_loaded_asset(asset_obj, False)
+            elif hasattr(asset_obj, "populate_canonical_season_s1_ashes"):
+                asset_obj.populate_canonical_season_s1_ashes()
                 eal.save_loaded_asset(asset_obj, False)
 
     # 3. Генерация 9 канонических MI_* выкрасок по 5 трим-листам (docs/13 §3.4, §6)

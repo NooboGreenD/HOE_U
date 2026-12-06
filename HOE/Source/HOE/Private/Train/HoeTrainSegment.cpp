@@ -1,5 +1,7 @@
 #include "Train/HoeTrainSegment.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
+#include "Train/HoeCompartmentRack.h"
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTavernCounter.h"
@@ -81,9 +83,10 @@ void AHoeTrainSegment::BeginPlay()
 	LocalDistanceCm = ReplicatedDistanceCm;
 	TrainState = EHoeTrainState::Docked;
 
-	// Спавн 3 вагонов сегмента «Вечного Состава» (0: Касса, 1: Таверна, 2: Лазарет+Цех).
+	// Спавн 4 вагонов сегмента «Вечного Состава» (0: Касса, 1: Таверна+Летописец S1, 2: Лазарет+Цех, 3: Купе VWS+Платформа цеха).
+	AHoeSeasonCampaignManager::GetOrSpawn(World);
 	Cars.Reset();
-	for (int32 Index = 0; Index < 3; ++Index)
+	for (int32 Index = 0; Index < 4; ++Index)
 	{
 		AHoeTrainCar* Car = World->SpawnActorDeferred<AHoeTrainCar>(
 			AHoeTrainCar::StaticClass(),
@@ -101,7 +104,7 @@ void AHoeTrainSegment::BeginPlay()
 		}
 	}
 
-	// Выставляем все 3 вагона вдоль перрона «Бор-Пассаж» до прикрепления интерактивов.
+	// Выставляем все 4 вагона вдоль перрона до прикрепления интерактивов.
 	UpdateCarsAlongSpline(LocalDistanceCm, 0.0f);
 
 	FActorSpawnParameters SpawnParams;
@@ -130,19 +133,26 @@ void AHoeTrainSegment::BeginPlay()
 		}
 	}
 
-	// Вагон 1 (средний): вагон-таверна — стойка слухов (0), генерирует контракты в кассу Вагона 0.
+	// Вагон 1: вагон-таверна — стойка слухов (+120) + Стенд Летописца кампании S1 «Пепел» (-230, docs/11 §4.3).
 	if (Cars.IsValidIndex(1) && Cars[1])
 	{
 		AHoeTavernCounter* Tavern = World->SpawnActor<AHoeTavernCounter>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
 		if (Tavern)
 		{
 			Tavern->AttachToActor(Cars[1], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Tavern->SetActorRelativeLocation(FVector(0.0f, 95.0f, 90.0f));
+			Tavern->SetActorRelativeLocation(FVector(120.0f, 95.0f, 90.0f));
 			Tavern->SetLinkedBoard(SpawnedBoard);
+		}
+
+		AHoeCampaignChronicleBoard* Chronicle = World->SpawnActor<AHoeCampaignChronicleBoard>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
+		if (Chronicle)
+		{
+			Chronicle->AttachToActor(Cars[1], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Chronicle->SetActorRelativeLocation(FVector(-230.0f, 95.0f, 90.0f));
 		}
 	}
 
-	// Вагон 2 (хвостовой): стол Жестянщицы Агры / Отца Меди (+220) + вагонный верстак (-240).
+	// Вагон 2: стол Жестянщицы Агры / Отца Меди (+220) + вагонный верстак (-240).
 	if (Cars.IsValidIndex(2) && Cars[2])
 	{
 		AHoeInfirmaryTable* Infirmary = World->SpawnActor<AHoeInfirmaryTable>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
@@ -161,11 +171,29 @@ void AHoeTrainSegment::BeginPlay()
 		}
 	}
 
-	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (3 вагона: Касса / Таверна / Лазарет+Цех) подан к перрону «Бор-Пассаж»"));
+	// Вагон 3 (хвостовой VWS — спринт 24 / F3.6): личное купе резонатора (+210) + цеховая платформа (+станок/знамя -215).
+	if (Cars.IsValidIndex(3) && Cars[3])
+	{
+		AHoeCompartmentRack* Compartment = World->SpawnActor<AHoeCompartmentRack>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
+		if (Compartment)
+		{
+			Compartment->AttachToActor(Cars[3], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Compartment->SetActorRelativeLocation(FVector(210.0f, 95.0f, 84.0f));
+		}
+
+		AHoeGuildPlatformAnvil* GuildAnvil = World->SpawnActor<AHoeGuildPlatformAnvil>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
+		if (GuildAnvil)
+		{
+			GuildAnvil->AttachToActor(Cars[3], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			GuildAnvil->SetActorRelativeLocation(FVector(-215.0f, 95.0f, 84.0f));
+		}
+	}
+
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (4 вагона: Касса / Таверна+Летописец S1 / Лазарет+Цех / Купе VWS) подан к перрону"));
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(161, 5.0f, FColor::Cyan,
-			TEXT("Станция «Бор-Пассаж»: подан Вечный Состав (3 вагона: Касса / Таверна / Лазарет+Цех)"));
+			TEXT("Станция: подан Вечный Состав (4 вагона: Касса / Таверна+Летописец S1 / Лазарет / Купе VWS)"));
 	}
 }
 

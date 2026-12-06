@@ -1,4 +1,5 @@
 #include "Components/HoeInventoryComponent.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeMasteryComponent.h"
@@ -6,6 +7,7 @@
 #include "Components/HoeTaintComponent.h"
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 
 #include "Engine/World.h"
 #include "Net/UnrealNetwork.h"
@@ -245,11 +247,19 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
 	{
 		OwnerChar->RefreshBodyVisuals();
-		if (UHoeCombatSettings::Get().bEnableAutoPersistence)
+		if (UHoeVwsCompartmentComponent* VwsComp = OwnerChar->FindComponentByClass<UHoeVwsCompartmentComponent>())
 		{
-			if (UWorld* World = GetWorld())
+			VwsComp->SyncEarnedTrophiesFromCharacter();
+		}
+		if (UWorld* CraftWorld = GetWorld())
+		{
+			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(CraftWorld))
 			{
-				if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+				CampMgr->AddRoleContribution(OwnerChar, EHoeCampaignRoleTrack::CraftAndLine, 15, TEXT("Ремесленная сборка"), true);
+			}
+			if (UHoeCombatSettings::Get().bEnableAutoPersistence)
+			{
+				if (UHoePersistenceSubsystem* Persist = CraftWorld->GetSubsystem<UHoePersistenceSubsystem>())
 				{
 					Persist->SaveCharacterSnapshot(OwnerChar, TEXT("Craft"));
 				}

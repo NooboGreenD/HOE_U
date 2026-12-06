@@ -1,16 +1,24 @@
 #include "Components/HoeMetricsLogger.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMasteryComponent.h"
+#include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Contracts/HoeContractLibrary.h"
+#include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeTrainCar.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "Weather/HoeManifestationSite.h"
 #include "Weather/HoeWeatherDirector.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -326,6 +334,12 @@ void UHoeMetricsLogger::SamplePerformanceTick()
 	}
 	LastPerfSampleRealTime = NowReal;
 	LastPerfSampleFrame = NowFrame;
+
+	if (const UWorld* SampleWorld = GetWorld())
+	{
+		const int32 BiomeBit = 1 << FMath::Clamp(static_cast<int32>(AHoeBiomeManager::FindActiveBiome(SampleWorld)), 0, 8);
+		VisitedBiomesMask |= BiomeBit;
+	}
 }
 
 void UHoeMetricsLogger::LogAttackPerformed(bool bHeavy, int32 Hits)
@@ -437,6 +451,14 @@ void UHoeMetricsLogger::LogEconomyEvent(const TCHAR* EventKind, int32 WheelsDelt
 {
 	++EconomyEventsCount;
 	TotalWheelsVolume += FMath::Abs(WheelsDelta);
+	if (WheelsDelta > 0)
+	{
+		TotalWheelsGenerated += WheelsDelta;
+	}
+	else if (WheelsDelta < 0)
+	{
+		TotalWheelsSunk += FMath::Abs(WheelsDelta);
+	}
 
 	if (UHoeCombatSettings::Get().bEnableMetricsLog)
 	{
@@ -749,6 +771,65 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	PerfJson->SetBoolField(TEXT("pass_bug_budget"), bPassBugs);
 	Root->SetObjectField(TEXT("perf_and_stability"), PerfJson);
 
+	// 6. Сводный Альфа-гейт G3 фазы F3 (спринт 24 / F3.6 — docs/07 §8, docs/15):
+	const UWorld* RepWorld = GetWorld();
+	if (RepWorld)
+	{
+		VisitedBiomesMask |= (1 << FMath::Clamp(static_cast<int32>(AHoeBiomeManager::FindActiveBiome(RepWorld)), 0, 8));
+	}
+	int32 VisitedBiomesCount = 0;
+	for (int32 Bit = 0; Bit < FHoeBiomeLibrary::BiomeCount; ++Bit)
+	{
+		if ((VisitedBiomesMask & (1 << Bit)) != 0)
+		{
+			++VisitedBiomesCount;
+		}
+	}
+
+	const UHoeMasteryComponent* MasteryComp = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
+	const UHoeVwsCompartmentComponent* VwsComp = OwnerActor->FindComponentByClass<UHoeVwsCompartmentComponent>();
+	const UHoeCombatComponent* CombatComp = OwnerActor->FindComponentByClass<UHoeCombatComponent>();
+	const UHoeResonanceToolComponent* ToolComp = OwnerActor->FindComponentByClass<UHoeResonanceToolComponent>();
+	const UHoePvpTerritoryComponent* PvpComp = OwnerActor->FindComponentByClass<UHoePvpTerritoryComponent>();
+	const AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::Find(RepWorld);
+	const AHoeRegionEconomyManager* RegMgr = AHoeRegionEconomyManager::Find(RepWorld);
+
+	int32 GuildPlatformTier = 0;
+	if (RegMgr && Econ && Econ->GetGuildId() > 0)
+	{
+		if (const FHoeGuildRecord* GRec = RegMgr->FindGuildById(Econ->GetGuildId()))
+		{
+			GuildPlatformTier = GRec->PlatformTier;
+		}
+	}
+
+	const float SinkToGenRatio = (TotalWheelsGenerated > 0)
+		? (static_cast<float>(TotalWheelsSunk) / static_cast<float>(TotalWheelsGenerated))
+		: 1.0f;
+
+	TSharedRef<FJsonObject> G3Json = MakeShared<FJsonObject>();
+	G3Json->SetStringField(TEXT("gate_id"), TEXT("G3_Production_Alpha_Readiness"));
+	G3Json->SetNumberField(TEXT("release_biomes_catalog_total"), FHoeBiomeLibrary::BiomeCount);
+	G3Json->SetNumberField(TEXT("visited_biomes_in_session"), VisitedBiomesCount);
+	G3Json->SetStringField(TEXT("active_biome"), AHoeBiomeManager::FindActiveProfile(RepWorld).BiomeTitle.ToString());
+	G3Json->SetStringField(TEXT("equipped_weapon_class"), CombatComp ? UHoeCombatComponent::GetWeaponDisplayName(CombatComp->GetWeaponClass()) : TEXT("SwordAndShield"));
+	G3Json->SetStringField(TEXT("active_resonance_tool"), ToolComp ? UHoeResonanceToolComponent::GetToolDisplayName(ToolComp->GetActiveTool()) : TEXT("PullHook"));
+	G3Json->SetNumberField(TEXT("mastery_total_tiers_sum"), MasteryComp ? MasteryComp->GetTotalTiersSum() : 0);
+	G3Json->SetBoolField(TEXT("echo_path_active"), Taint ? Taint->IsEchoPathActive() : false);
+	G3Json->SetBoolField(TEXT("pvp_flagged"), PvpComp ? PvpComp->IsPvpFlagged() : false);
+	G3Json->SetBoolField(TEXT("expedition_insured"), PvpComp ? PvpComp->IsExpeditionInsured() : false);
+	G3Json->SetNumberField(TEXT("wheels_generated"), TotalWheelsGenerated);
+	G3Json->SetNumberField(TEXT("wheels_sunk"), TotalWheelsSunk);
+	G3Json->SetNumberField(TEXT("economy_sink_to_gen_ratio"), SinkToGenRatio);
+	G3Json->SetStringField(TEXT("vws_compartment_style"), VwsComp ? UHoeVwsCompartmentComponent::GetStyleDisplayName(VwsComp->GetCompartmentStyle()) : TEXT("AshwoodTimber"));
+	G3Json->SetNumberField(TEXT("vws_trophies_unlocked"), VwsComp ? VwsComp->GetUnlockedTrophyCount() : 0);
+	G3Json->SetNumberField(TEXT("vws_guild_platform_tier"), GuildPlatformTier);
+	G3Json->SetNumberField(TEXT("season_s1_points"), CampMgr ? CampMgr->GetTotalPoints() : 0);
+	G3Json->SetStringField(TEXT("season_s1_stage"), CampMgr ? AHoeSeasonCampaignManager::GetStageShortTitle(CampMgr->GetStage()) : TEXT("1/4 Reconnaissance"));
+	G3Json->SetBoolField(TEXT("season_s1_world_scar_active"), CampMgr ? CampMgr->IsWorldScarActive() : false);
+	G3Json->SetBoolField(TEXT("g3_all_f3_systems_online"), bPassBugs && bPassFps);
+	Root->SetObjectField(TEXT("f3_g3_alpha_gate"), G3Json);
+
 	FString PrettyJson;
 	const TSharedRef<TJsonWriter<TCHAR, TPrettyJsonPrintPolicy<TCHAR>>> Writer =
 		TJsonWriterFactory<TCHAR, TPrettyJsonPrintPolicy<TCHAR>>::Create(&PrettyJson);
@@ -763,6 +844,7 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	const FString SessionPath = FPaths::Combine(SessionsDir, FString::Printf(TEXT("session_%s_%s.json"), *Stamp, *Slug));
 	const FString PerPlayerLatestPath = FPaths::Combine(BaseDir, FString::Printf(TEXT("latest_g2_%s.json"), *Slug));
 	const FString LatestPath = FPaths::Combine(BaseDir, TEXT("latest_g2_report.json"));
+	const FString LatestG3Path = FPaths::Combine(BaseDir, TEXT("latest_g3_alpha_gate.json"));
 
 	FFileHelper::SaveStringToFile(PrettyJson, *SessionPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 	FFileHelper::SaveStringToFile(PrettyJson, *PerPlayerLatestPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
@@ -788,6 +870,7 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	if (bWriteGlobalLatest)
 	{
 		FFileHelper::SaveStringToFile(PrettyJson, *LatestPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+		FFileHelper::SaveStringToFile(PrettyJson, *LatestG3Path, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 	}
 
 	UE_LOG(LogHoeMetrics, Log,
@@ -851,15 +934,19 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 			OwnerActor,
 			184,
 			6.5f,
-			bPassBugs ? FColor::Green : FColor::Orange,
-			FString::Printf(TEXT("[G2 KPI 3/3 · ПЕРФ И ЭКСПОРТ] FPS ср. %.0f (мин. %.0f) · Баг-меток %d/%d -> Saved/PlaytestMetrics/latest_g2_report.json"),
-				AvgFps,
-				MinFps,
-				BugMarkersCount,
-				S.TargetMaxWeeklyCritBugs));
+			(bPassBugs && bPassFps) ? FColor::Green : FColor::Orange,
+			FString::Printf(TEXT("[ГЕЙТ G3 · F3->F4 ГОТОВНОСТЬ] Биомов %d/9 · Мастерство Σ%d · Купе троф. %d/4 · S1 %d/400%s | Колёсы +%d/−%d · FPS %.0f -> latest_g3_alpha_gate.json"),
+				VisitedBiomesCount,
+				MasteryComp ? MasteryComp->GetTotalTiersSum() : 0,
+				VwsComp ? VwsComp->GetUnlockedTrophyCount() : 0,
+				CampMgr ? CampMgr->GetTotalPoints() : 0,
+				(CampMgr && CampMgr->IsWorldScarActive()) ? TEXT(" [ШРАМ✓]") : TEXT(""),
+				TotalWheelsGenerated,
+				TotalWheelsSunk,
+				AvgFps));
 	}
 
-	return LatestPath;
+	return LatestG3Path;
 }
 
 void UHoeMetricsLogger::SyncRestoredProgression(int32 EquippedImplants)
@@ -872,7 +959,7 @@ void UHoeMetricsLogger::SyncRestoredProgression(int32 EquippedImplants)
 FString UHoeMetricsLogger::BuildG2HudLine() const
 {
 	return FString::Printf(
-		TEXT("G2 [.] %.1fм · импл.%d/3%s · контр.%d · явл.%d · FPS %.0f · баг.%d | [,] стенд · [] фауна · [\\] барр. · [;] сохр. · [/] баг"),
+		TEXT("G3 [.] %.1fм · импл.%d/3%s · контр.%d · явл.%d · FPS %.0f · баг.%d | [,] полигон F3 · [Ins] 9 зон · [Del] Босс IV · [Bksp] VWS · [Enter] S1"),
 		GetSessionMinutes(),
 		PeakEquippedImplants,
 		bSliceImplantKpiReached ? TEXT("✓") : TEXT(""),
