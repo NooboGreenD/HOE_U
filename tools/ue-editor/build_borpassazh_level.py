@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
-"""Procedural build of the "Bor-Passazh" level prototype inside the UE 5.8 editor.
+"""Build the "Bor-Passazh" level prototype inside the UE 5.8 editor.
 
-Run (editor Python console, HOE project loaded, "Editor Scripting Utilities" enabled):
+Run (Python console in the editor, HOE project loaded, plugins
+"Python Editor Script Plugin" + "Editor Scripting Utilities" enabled):
 
     import sys
     sys.path.append(r"<path to tools/ue-editor>")
     import build_borpassazh_level as b
-    b.build()
+    b.build()                                  # creates /Game/HOE/Maps/BorPassazh if missing, populates + saves
+    b.build("/Game/HOE/Maps/BorPassazh")        # or target an explicit path
 
-Coordinates match docs/LEVEL_BORPASSAZH_PROTOTYPE.md and the C++
-UHoeLevelBootstrapSubsystem, so a hand-authored map and the runtime spawn coincide.
+What it does:
+  1. Creates the .umap (if it does not exist yet) and makes it the current level.
+  2. Spawns every prototype actor at the canonical coordinates from
+     docs/LEVEL_BORPASSAZH_PROTOTYPE.md (identical to the C++ UHoeLevelBootstrapSubsystem).
+  3. Saves the level.
 
-Note: height offsets (cm) are added to Z=0; with terrain present, nudge actors or
-extend the script with a line-trace against the landscape.
+NOTE: the .umap is a binary LFS asset. Per project protocol (docs/09) the agent does not
+commit binaries to Git - you commit it yourself via git-lfs (git lfs lock / add / commit).
+You do NOT need a .umap to playtest: the runtime LevelBootstrap builds the same level via
+the console command `hoe.BuildBorPassazhLevel`.
 """
 import unreal  # type: ignore
 
+
+MAP_PATH = "/Game/HOE/Maps/BorPassazh"
 
 # (C++ class, X, Y, Z_meters, Yaw_degrees)
 LAYOUT = [
@@ -55,7 +64,29 @@ def _resolve_class(class_name: str):
     raise RuntimeError("Class '%s' not found (is the HOE module loaded?)" % class_name)
 
 
-def build():
+def _ensure_level(map_path: str) -> None:
+    """Create the .umap if missing and make it the current level. Never aborts the build."""
+    try:
+        exists = unreal.EditorAssetLibrary.does_asset_exist(map_path)
+    except Exception as exc:  # noqa: BLE001
+        unreal.log_warning("[BOR-PASSAZH] cannot query asset existence (%s); spawning into CURRENT level" % exc)
+        return
+
+    if exists:
+        unreal.log("[BOR-PASSAZH] level %s exists; spawning into CURRENT level (open it first if empty)" % map_path)
+        return
+
+    try:
+        unreal.log("[BOR-PASSAZH] creating level %s ..." % map_path)
+        ok = unreal.EditorLevelLibrary.new_level(map_path)
+        if not ok:
+            unreal.log_warning("[BOR-PASSAZH] new_level returned False; spawning into CURRENT level")
+    except Exception as exc:  # noqa: BLE001
+        unreal.log_warning("[BOR-PASSAZH] could not create level (%s); spawning into CURRENT level" % exc)
+
+
+def build(map_path: str = MAP_PATH):
+    _ensure_level(map_path)
     spawned = 0
     for class_name, x, y, z, yaw in LAYOUT:
         try:
@@ -73,6 +104,12 @@ def build():
 
     for director in WORLD_DIRECTORS:
         unreal.log("[BOR-PASSAZH] world director (auto-spawn): %s" % director)
+
+    try:
+        unreal.EditorLevelLibrary.save_current_level()
+        unreal.log("[BOR-PASSAZH] level saved: %s" % map_path)
+    except Exception as exc:  # noqa: BLE001
+        unreal.log_warning("[BOR-PASSAZH] could not auto-save (%s); use File > Save or Ctrl+S" % exc)
 
     unreal.log("[BOR-PASSAZH] done: spawned %d/%d actors" % (spawned, len(LAYOUT)))
     return spawned
