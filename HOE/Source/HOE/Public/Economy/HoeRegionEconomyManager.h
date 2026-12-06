@@ -49,6 +49,15 @@ public:
 	bool TrySendRailParcel(APawn* SenderPawn, FString& OutMessage);
 	bool TryClaimPlayerMail(APawn* RecipientPawn, FString& OutMessage);
 
+	// --- Идемпотентные счётчики и анти-повтор RPC (Спринт 27 / F4.2, docs/16 §3) ---
+	/** Новый TxId: монотонно и не ниже максимума, уже виденного журналом (защита от отката счётчика). */
+	int32 AllocateTxId();
+	/** Новый MailId: не ниже максимума MailId, виденного журналом (включая восстановленные ящики). */
+	int32 AllocateMailId();
+	/** Вход в экономическую операцию игрока: false — повтор RPC чаще EconOpMinIntervalSeconds. Вложенные вызовы проходят. */
+	bool BeginEconOp(const UHoeSocialEconomyComponent* Econ, const TCHAR* Op, FString& OutMessage);
+	void EndEconOp();
+
 	/** Расчёт реального времени пути депеши/посылки с учётом Резонанс-погоды и положения Вечного Состава. */
 	float ComputeTransitDelaySeconds(bool bRailParcel) const;
 
@@ -85,4 +94,7 @@ private:
 	int32 NextGuildId = 1;
 	int32 NextMailId = 1;
 	int32 NextTransactionId = 1000;
+
+	/** Глубина вложенности экономической операции (TryGuildWithdraw -> TryJoinOrFoundGuild — одна операция). */
+	int32 EconOpDepth = 0;
 };

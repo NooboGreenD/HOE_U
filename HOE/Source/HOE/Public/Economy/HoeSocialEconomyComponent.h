@@ -53,6 +53,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Economy")
 	float GetMinRemainingTransitSeconds() const;
 
+	/** Сумма колёс во входящей почте (bDeliveredOnly — только прибывшие); аудит журнала экономики, Спринт 27. */
+	int32 GetPendingMailWheels(bool bDeliveredOnly = false) const;
+
 	static const TCHAR* GetOpModeLabel(EHoeEconomyOpMode Mode);
 
 	// --- Серверные транзакционные операции ---
