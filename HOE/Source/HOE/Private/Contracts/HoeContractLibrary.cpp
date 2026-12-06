@@ -266,6 +266,76 @@ void FHoeContractLibrary::BuildDefaultCatalog(TArray<FHoeContractDef>& OutContra
 		TEXT("ArkEchoReading"), TEXT("Замер дыхания Ковчега"), Train,
 		TEXT("ShardWoods"), 1, 45, 5, 0, 1,
 		TEXT("Записать гармонику обшивки Ковчега у вехи Леса Осколков [E]")));
+
+	// -------------------------------------------------------------------------
+	// 4. Межпровинциальные и фракционные контракты всех 7 сил канона (спринты 22–23, F3.4/F3.5 — 14 шт.)
+	// -------------------------------------------------------------------------
+	const FName Empire   = UHoeFactionComponent::WheelEmpireFactionId;
+	const FName Carvers  = UHoeFactionComponent::CarversFactionId;
+	const FName Baronies = UHoeFactionComponent::FreeBaroniesFactionId;
+	const FName Brethren = UHoeFactionComponent::EchoBrethrenFactionId;
+
+	OutContracts.Add(FHoeContractDef::MakeCollectRaw(
+		TEXT("ValtGateCustomsLevy"), TEXT("Пошлина Железных Врат Валта"), Empire,
+		5, 0, 55, 6, 0, 1,
+		TEXT("Сдать казённую партию латуни таможне Державы Колёс для столичного арсенала")));
+	OutContracts.Add(FHoeContractDef::MakeKill(
+		TEXT("EmpireRoadPacification"), TEXT("Зачистка Коронного тракта"), Empire,
+		TEXT("Pressurer"), 2, 60, 6, 2, 0,
+		TEXT("Обезвредить загонщиков на подъездах к имперскому семафору")));
+	OutContracts.Add(FHoeContractDef::MakeExplore(
+		TEXT("EmpireBorderCadastre"), TEXT("Имперский кадастр вех"), Empire,
+		NAME_None, 2, 55, 5, 2, 0,
+		TEXT("Сверить две межевые вехи по реестру ведомства путей Державы [E]")));
+
+	OutContracts.Add(FHoeContractDef::MakeCollectRaw(
+		TEXT("TrainTenderRefit"), TEXT("Переборка тендера Вечного Состава"), Train,
+		4, 2, 65, 6, 2, 0,
+		TEXT("Поставить латунь и живую жилу путевой бригаде «Вечного Состава»")));
+	OutContracts.Add(FHoeContractDef::MakeKill(
+		TEXT("DunesSwitchClearance"), TEXT("Расчистка стрелок Соляного Дюкера"), Train,
+		TEXT("Shieldbearer"), 2, 70, 6, 2, 1,
+		TEXT("Снять заслон щитоносцев у перегонных путей Каймы ржавых дюн")));
+
+	OutContracts.Add(FHoeContractDef::MakeCollectRaw(
+		TEXT("HarbourCarverContraband"), TEXT("Тайный пай Мглистой Пристани"), Carvers,
+		0, 4, 75, 6, 3, 0,
+		TEXT("Передать необработанную живую жилу подпольной артели Резчиков в порту")));
+	OutContracts.Add(FHoeContractDef::MakeKill(
+		TEXT("CarverSeamSalvage"), TEXT("Вскрытие дозора у Шва"), Carvers,
+		TEXT("Walker"), 3, 70, 6, 0, 2,
+		TEXT("Расчистить подходы к жильному разлому для связных Резчиков")));
+	OutContracts.Add(FHoeContractDef::MakeExplore(
+		TEXT("CarverDeepVeinChart"), TEXT("Лоция нешитых троп"), Carvers,
+		TEXT("ShrineLake"), 1, 60, 5, 0, 2,
+		TEXT("Снять слепок жильного резонанса у прибрежной вехи Капища [E]")));
+
+	OutContracts.Add(FHoeContractDef::MakeKill(
+		TEXT("SteppeBaronsHunt"), TEXT("Гон Вольных Баронств в Степи"), Baronies,
+		NAME_None, 3, 65, 6, 3, 0,
+		TEXT("Доказать доблесть конным старшинам Степи Колесниц в открытой схватке")));
+	OutContracts.Add(FHoeContractDef::MakeCollectRaw(
+		TEXT("WindmillTowerTribute"), TEXT("Латунь для Ветряного Редута"), Baronies,
+		4, 1, 60, 5, 0, 1,
+		TEXT("Укрепить валы и лопасти вольной мельницы-башни Баронств")));
+	OutContracts.Add(FHoeContractDef::MakeExplore(
+		TEXT("SteppeHorizonWatch"), TEXT("Дозор степных курганов"), Baronies,
+		NAME_None, 2, 55, 5, 2, 0,
+		TEXT("Проверить сигнальные вехи вольного рубежа перед приливом Венца [E]")));
+
+	OutContracts.Add(FHoeContractDef::MakeCollectRaw(
+		TEXT("LowlandsSporeCommunion"), TEXT("Причастие Грибных низин"), Brethren,
+		0, 3, 65, 6, 2, 1,
+		TEXT("Собрать тёплые нити живой жилы для странников Эхо-братств")));
+	OutContracts.Add(FHoeContractDef::MakeExplore(
+		TEXT("EchoVigilPilgrimage"), TEXT("Тихое бдение у Осколка"), Brethren,
+		TEXT("ShardWoods"), 1, 60, 6, 0, 2,
+		TEXT("Прислушаться к песне Ковчега у вехи Леса Осколков по обету Эхо-братств [E]")));
+
+	OutContracts.Add(FHoeContractDef::MakeKill(
+		TEXT("FrontierNodeGuardianRaid"), TEXT("Рейд Класса IV: Узел-Хранитель"), Train,
+		TEXT("Guardian"), 1, 140, 8, 4, 3,
+		TEXT("Разомкнуть 3 пилона-контура и упокоить древний Узел-Хранитель Наследия [Delete]")));
 }
 
 const TArray<FHoeContractDef>& FHoeContractLibrary::GetBaseCatalog()
@@ -364,6 +434,7 @@ FString FHoeContractLibrary::GetEnemyTagLabel(FName EnemyTag)
 	if (EnemyTag == TEXT("Walker"))       return TEXT("ходунов/гончих");
 	if (EnemyTag == TEXT("Pressurer"))    return TEXT("загонщиков");
 	if (EnemyTag == TEXT("Shieldbearer")) return TEXT("щитоносцев");
+	if (EnemyTag == TEXT("Guardian"))     return TEXT("Узла-Хранителя [Класс IV]");
 	return TEXT("любых врагов");
 }
 

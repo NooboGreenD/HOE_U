@@ -7,6 +7,7 @@
 #include "Audio/HoeAudioCatalogAsset.h"
 #include "Contracts/HoeContractCatalogAsset.h"
 #include "Craft/HoeCraftCatalogAsset.h"
+#include "World/HoeBiomeProfile.h"
 #include "HoeCombatSettings.generated.h"
 
 /**
@@ -188,4 +189,8 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "AudioTactile", meta = (ClampMin = "0.0", ClampMax = "2.0")) float MasterProceduralSfxVolume = 0.65f;
 	/** Интенсивность комфортной тактильной отдачи камеры (0 = выкл, 1 = эталон docs/03 §10 без укачивания). */
 	UPROPERTY(EditAnywhere, Config, Category = "AudioTactile", meta = (ClampMin = "0.0", ClampMax = "2.0")) float TactileCameraScale = 1.0f;
+
+	// --- 9 релизных биомов мира (docs/06 §2, docs/13 §5, спринты 22–23) ---
+	/** Опциональный Data Asset каталога 9 биомов (/Game/HOE/Gameplay/Resonance/DA_BiomeCatalog_World); пусто = встроенный C++ эталон. */
+	UPROPERTY(EditAnywhere, Config, Category = "Biomes") TSoftObjectPtr<UHoeBiomeCatalogAsset> BiomeCatalogAsset;
 };

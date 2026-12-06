@@ -1,5 +1,6 @@
 #include "Components/HoeCombatComponent.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
+#include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -471,6 +472,11 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 			Caravan->OnWeaponHit(Pawn, true);
 			++HitCount;
 		}
+		else if (AHoeGuardianConduitPylon* Pylon = Cast<AHoeGuardianConduitPylon>(Target))
+		{
+			Pylon->SeverConduit(Pawn, TEXT("выстрелом штуцера"));
+			++HitCount;
+		}
 		else if (AHoeManifestationSite* Site = Cast<AHoeManifestationSite>(Target))
 		{
 			Site->OnWeaponHit(Pawn);
@@ -730,6 +736,14 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 			{
 				Caravan->OnWeaponHit(Pawn, bHeavyAttack || EquippedWeapon == EHoeWeaponClass::HeavyTwoHander);
 				++HitCount;
+			}
+			else if (AHoeGuardianConduitPylon* Pylon = Cast<AHoeGuardianConduitPylon>(DynActor))
+			{
+				if (!Pylon->IsSevered())
+				{
+					Pylon->SeverConduit(Pawn, TEXT("ударом оружия"));
+					++HitCount;
+				}
 			}
 			else if (AHoeResourceNode* Node = Cast<AHoeResourceNode>(DynActor))
 			{

@@ -8,6 +8,7 @@
 #include "Craft/HoeCraftLibrary.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Weather/HoeWeatherDirector.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -87,6 +88,20 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 							WeatherSuffix = TEXT(" [Тревога: жила ×1.5]");
 						}
 					}
+				}
+			}
+
+			// Биомный множитель добычи (9 провинций релиза, docs/06 §2 — спринты 22–23).
+			if (const UWorld* NodeWorld = GetWorld())
+			{
+				const FHoeBiomeProfile& BiomeProf = AHoeBiomeManager::FindActiveProfile(NodeWorld);
+				const float BiomeYieldMult = (ResourceId == FHoeCraftLibrary::VeinId())
+					? BiomeProf.VeinYieldMult
+					: BiomeProf.BrassYieldMult;
+				if (BiomeYieldMult > 1.01f)
+				{
+					YieldAmount = FMath::Max(YieldAmount, FMath::RoundToInt(static_cast<float>(YieldAmount) * BiomeYieldMult));
+					WeatherSuffix += FString::Printf(TEXT(" [%s ×%.1f]"), *BiomeProf.BiomeTitle.ToString(), BiomeYieldMult);
 				}
 			}
 

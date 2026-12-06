@@ -7,6 +7,7 @@
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeTrainCar.h"
 #include "Visual/HoeAshwoodAtmosphere.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
@@ -168,16 +169,36 @@ void AHoeWeatherDirector::ForceSetState(EHoeResonanceState NewState)
 
 void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
 {
-	if (!HasAuthority() || NewState == CurrentState)
+	if (!HasAuthority())
 	{
+		return;
+	}
+
+	// Средовые правила активной провинции (docs/06 §3.5 Валт, §3.7 Грибные низины, §3.9 Полоса Шва).
+	const FHoeBiomeProfile& BiomeProf = AHoeBiomeManager::FindActiveProfile(GetWorld());
+	if (BiomeProf.bSuppressResonanceToCalm)
+	{
+		NewState = EHoeResonanceState::Calm;
+	}
+	else if (static_cast<uint8>(NewState) < static_cast<uint8>(BiomeProf.MinimumResonanceState))
+	{
+		NewState = BiomeProf.MinimumResonanceState;
+	}
+
+	// Авто-цикл перезапускается с длительностью нового состояния (без рестарта мира — критерий гейта).
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	if (NewState == CurrentState)
+	{
+		if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
+		{
+			ScheduleCycleTimer();
+		}
 		return;
 	}
 
 	CurrentState = NewState;
 	ApplyState();
 
-	// Авто-цикл перезапускается с длительностью нового состояния (без рестарта мира — критерий гейта).
-	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
 	{
 		ScheduleCycleTimer();

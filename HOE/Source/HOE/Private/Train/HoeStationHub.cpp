@@ -15,6 +15,7 @@
 #include "Train/HoeTrainSegment.h"
 #include "Visual/HoeAshwoodAtmosphere.h"
 #include "Visual/HoePaletteHelper.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
@@ -22,6 +23,7 @@
 #include "Components/SplineComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "UObject/ConstructorHelpers.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeStation, Log, All);
@@ -133,20 +135,45 @@ float AHoeStationHub::GetDockDistanceCm() const
 	return RailSpline ? RailSpline->GetDistanceAlongSplineAtSplinePoint(3) : 0.0f;
 }
 
+void AHoeStationHub::ApplyBiomeSkin(EHoeBiomeId BiomeId)
+{
+	const FHoeStationSkinPalette Skin = FHoeBiomeLibrary::GetStationSkin(BiomeId);
+	FHoePaletteHelper::ApplySwatch(PlatformMesh, Skin.PlatformSwatch);
+	FHoePaletteHelper::ApplySwatch(StepRampMesh, Skin.PlatformSwatch);
+	FHoePaletteHelper::ApplySwatch(CanopyRoofMesh, Skin.CanopyRoofSwatch);
+	FHoePaletteHelper::ApplySwatch(PillarLeft, Skin.PillarSwatch);
+	FHoePaletteHelper::ApplySwatch(PillarCenter, Skin.PillarSwatch);
+	FHoePaletteHelper::ApplySwatch(PillarRight, Skin.PillarSwatch);
+	FHoePaletteHelper::ApplySwatch(RailTrackISM, EHoePaletteSwatch::RailSteel);
+	FHoePaletteHelper::ApplySwatch(SleeperTrackISM, Skin.SleeperSwatch);
+
+	if (CanopyLanternLeft)   CanopyLanternLeft->SetLightColor(Skin.CanopyLanternColor);
+	if (CanopyLanternCenter) CanopyLanternCenter->SetLightColor(Skin.CanopyLanternColor);
+	if (CanopyLanternRight)  CanopyLanternRight->SetLightColor(Skin.CanopyLanternColor);
+}
+
+void AHoeStationHub::RefreshWorldStationSkins(UWorld* World, EHoeBiomeId BiomeId)
+{
+	if (!World || World->GetNetMode() == NM_DedicatedServer)
+	{
+		return;
+	}
+	for (TActorIterator<AHoeStationHub> It(World); It; ++It)
+	{
+		if (AHoeStationHub* Hub = *It)
+		{
+			Hub->ApplyBiomeSkin(BiomeId);
+		}
+	}
+}
+
 void AHoeStationHub::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// Визуальное рельсовое полотно и канонический тёсовый скин станции (docs/13 §5-6) строятся и на сервере, и на клиентах.
+	// Визуальное рельсовое полотно и биомный скин станции (docs/13 §5: «один кит — девять кож») строятся и на сервере, и на клиентах.
 	BuildRailTrackInstances();
-	FHoePaletteHelper::ApplySwatch(PlatformMesh, EHoePaletteSwatch::Fieldstone);
-	FHoePaletteHelper::ApplySwatch(StepRampMesh, EHoePaletteSwatch::Fieldstone);
-	FHoePaletteHelper::ApplySwatch(CanopyRoofMesh, EHoePaletteSwatch::TarredTimber);
-	FHoePaletteHelper::ApplySwatch(PillarLeft, EHoePaletteSwatch::WornBrass);
-	FHoePaletteHelper::ApplySwatch(PillarCenter, EHoePaletteSwatch::WornBrass);
-	FHoePaletteHelper::ApplySwatch(PillarRight, EHoePaletteSwatch::WornBrass);
-	FHoePaletteHelper::ApplySwatch(RailTrackISM, EHoePaletteSwatch::RailSteel);
-	FHoePaletteHelper::ApplySwatch(SleeperTrackISM, EHoePaletteSwatch::TarredTimber);
+	ApplyBiomeSkin(AHoeBiomeManager::FindActiveBiome(GetWorld()));
 
 	if (!HasAuthority())
 	{
@@ -158,6 +185,8 @@ void AHoeStationHub::BeginPlay()
 	{
 		return;
 	}
+
+	AHoeBiomeManager::GetOrSpawn(World);
 
 	// Deferred-спавн 3-вагонного сегмента «Вечного Состава» (StationHub валиден до BeginPlay поезда).
 	AHoeTrainSegment* Train = World->SpawnActorDeferred<AHoeTrainSegment>(

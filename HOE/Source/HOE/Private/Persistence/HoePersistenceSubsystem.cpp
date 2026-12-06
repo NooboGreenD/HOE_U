@@ -12,6 +12,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -612,6 +613,7 @@ bool UHoePersistenceSubsystem::SaveRegionSnapshot(const AHoeRegionEconomyManager
 	TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
 	Root->SetStringField(TEXT("schema"), TEXT("hoe_region_v1"));
 	Root->SetStringField(TEXT("region_id"), TEXT("Ashwood"));
+	Root->SetNumberField(TEXT("active_biome"), static_cast<int32>(AHoeBiomeManager::FindActiveBiome(Manager->GetWorld())));
 	Root->SetStringField(TEXT("saved_utc"), FDateTime::UtcNow().ToIso8601());
 	Root->SetStringField(TEXT("reason"), Reason ? Reason : TEXT("Auto"));
 	Root->SetNumberField(TEXT("next_lot_id"), NextLotId);
@@ -784,6 +786,19 @@ bool UHoePersistenceSubsystem::LoadRegionSnapshot(AHoeRegionEconomyManager* Mana
 				{
 					RestoredGuilds.Add(G);
 				}
+			}
+		}
+	}
+
+	double SavedBiomeNum = 0.0;
+	if (Root->TryGetNumberField(TEXT("active_biome"), SavedBiomeNum))
+	{
+		if (UWorld* RegWorld = Manager->GetWorld())
+		{
+			if (AHoeBiomeManager* BiomeMgr = AHoeBiomeManager::GetOrSpawn(RegWorld))
+			{
+				const int32 ClampedB = FMath::Clamp(static_cast<int32>(SavedBiomeNum), 0, FHoeBiomeLibrary::BiomeCount - 1);
+				BiomeMgr->SetActiveBiome(static_cast<EHoeBiomeId>(ClampedB), false);
 			}
 		}
 	}

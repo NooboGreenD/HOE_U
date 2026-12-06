@@ -55,6 +55,7 @@ docs/QUICKSTART_AUDIO_PLAYTEST.md — аудио-контур/MetaSounds, бар
 docs/15_f3_production_plan.md — инженерный план фазы F3 (спринты 19–24)
 docs/QUICKSTART_ARSENAL_TOOLS.md — 5 классов оружия, слабые точки/финты и 4 Резонанс-инструмента (спринт 19)
 docs/QUICKSTART_MASTERY_PVP_SEAM.md — 12 промыслов Мастерства, Тлен 0..100 / Путь Эхо, Риск-зона «Шов» и караваны (спринты 20–21)
+docs/QUICKSTART_WORLD_BIOMES_GUARDIAN.md — 9 релизных биомов, 9 кож станций, дипломатия 7 фракций и рейд Класса IV «Узел-Хранитель» (спринты 22–23)
 tools/playtest-kpi/aggregate_g2_kpis.py — агрегатор отчётов когорты закрытого теста (100 игроков)
 tools/playtest-kpi/launch_dedicated_server.ps1 — запуск Dedicated-сервера слайса UE 5.8
 tools/playtest-kpi/launch_closed_playtest.ps1 — запуск Standalone-клиентов закрытого теста (-game)

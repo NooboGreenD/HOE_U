@@ -204,6 +204,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSynodShrine;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSeamRift;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSupplyCaravan;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleWorldBiome;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnGuardianBoss;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -270,6 +272,8 @@ private:
 	void OnDebugSpawnSynodShrine(const FInputActionValue& Value);
 	void OnDebugSpawnSeamRift(const FInputActionValue& Value);
 	void OnDebugSpawnSupplyCaravan(const FInputActionValue& Value);
+	void OnCycleWorldBiome(const FInputActionValue& Value);
+	void OnDebugSpawnGuardianBoss(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -336,6 +340,9 @@ private:
 	/** Спринт 18: серверный спавн предфрактурируемой баррикады бора с жильным тайником (\). */
 	UFUNCTION(Server, Reliable)
 	void ServerSpawnBarricade();
+	/** Спринты 22–23 (F3.4/F3.5): переключение активной провинции из 9 биомов релиза (Insert). */
+	UFUNCTION(Server, Reliable)
+	void ServerCycleWorldBiome();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 

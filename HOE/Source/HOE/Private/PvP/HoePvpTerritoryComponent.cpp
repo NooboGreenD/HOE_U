@@ -8,6 +8,7 @@
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "PvP/HoeLootSatchel.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -85,8 +86,8 @@ void UHoePvpTerritoryComponent::TerritoryHeartbeatTick()
 		DefeatTremorRemainingSec = FMath::Max(0.0f, DefeatTremorRemainingSec - 1.0f);
 	}
 
-	// Определяем наиболее строгий правовой режим среди зон, в которых сейчас находится персонаж.
-	EHoeZoneSecurityRule BestRule = EHoeZoneSecurityRule::PatronagePvE;
+	// Определяем наиболее строгий правовой режим среди базового закона активного биома и локальных зон.
+	EHoeZoneSecurityRule BestRule = AHoeBiomeManager::FindActiveProfile(World).BaseSecurityRule;
 	const FVector Pos = OwnerActor->GetActorLocation();
 	for (TActorIterator<AHoeZoneVolume> It(World); It; ++It)
 	{
