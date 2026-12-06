@@ -1,9 +1,15 @@
 #include "Train/HoeStationHub.h"
+#include "Bestiary/HoeBellbirdPerch.h"
+#include "Bestiary/HoeBrassStagEnemy.h"
+#include "Bestiary/HoeBurrowerEnemy.h"
+#include "Bestiary/HoeEchoPilgrim.h"
+#include "Bestiary/HoeMycoBearEnemy.h"
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Economy/HoeAuctionKiosk.h"
 #include "Economy/HoeGuildChest.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeTelegraphPost.h"
+#include "Interaction/HoeSteamVent.h"
 #include "Train/HoeStationSignal.h"
 #include "Train/HoeTrainSegment.h"
 #include "Visual/HoeAshwoodAtmosphere.h"
@@ -232,7 +238,69 @@ void AHoeStationHub::BeginPlay()
 	// Атмосферный контур фаз Резонанса + 3D-диорама ландмарков 3 подзон «Пепельного бора» (спринт 16, docs/13 §6).
 	AHoeAshwoodAtmosphere::GetOrSpawn(World, GetActorTransform(), true);
 
-	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи подзон развёрнуты)"),
+	// Экология и бестиарий «Пепельного бора» по подзонам (спринт 17, docs/12 §1–5, §4.1):
+	// 1) Перрон «Бор-Пассаж» + Лес Осколков — насесты Звонарей [I] (поют в Покое, смолкают в Тревоге) и Олень-латунник [II];
+	// 2) Смолокуренная вырубка — Борсуч-копатель [II] (роет норы мёртвой руды каждые 14 с);
+	// 3) Капище-озеро — Медведь-грибник [II->III] + вентиль пара для ожога спор + Паломник-Эхо [III] (обряд пощады [E]).
+	if (AHoeBellbirdPerch* PlatformPerch = World->SpawnActor<AHoeBellbirdPerch>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+	{
+		PlatformPerch->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		PlatformPerch->SetActorRelativeLocation(FVector(660.0f, -145.0f, 80.0f));
+	}
+	if (AHoeBellbirdPerch* WoodsPerch = World->SpawnActor<AHoeBellbirdPerch>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+	{
+		WoodsPerch->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		WoodsPerch->SetActorRelativeLocation(FVector(2680.0f, 1240.0f, 0.0f));
+	}
+	if (AHoeSteamVent* ShrineSteamVent = World->SpawnActor<AHoeSteamVent>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+	{
+		ShrineSteamVent->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		ShrineSteamVent->SetActorRelativeLocation(FVector(-1060.0f, 4220.0f, 20.0f));
+	}
+
+	auto ResolveHabitatSpawnPos = [this, World](const FVector& LocalOffset, float CapsuleHalfHeight) -> FVector
+	{
+		FVector WorldPos = GetActorTransform().TransformPosition(LocalOffset);
+		FHitResult GroundHit;
+		FCollisionQueryParams TraceParams(TEXT("HoeBestiaryGround"), false, this);
+		if (World->LineTraceSingleByChannel(
+				GroundHit,
+				WorldPos + FVector(0.0f, 0.0f, 500.0f),
+				WorldPos - FVector(0.0f, 0.0f, 1200.0f),
+				ECC_WorldStatic,
+				TraceParams))
+		{
+			WorldPos.Z = GroundHit.ImpactPoint.Z + CapsuleHalfHeight;
+		}
+		else
+		{
+			WorldPos.Z += CapsuleHalfHeight;
+		}
+		return WorldPos;
+	};
+
+	FActorSpawnParameters FaunaParams;
+	FaunaParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	FaunaParams.ObjectFlags |= RF_Transient;
+
+	World->SpawnActor<AHoeBrassStagEnemy>(
+		ResolveHabitatSpawnPos(FVector(2560.0f, 1580.0f, 0.0f), 94.0f),
+		GetActorRotation() + FRotator(0.0f, -135.0f, 0.0f),
+		FaunaParams);
+	World->SpawnActor<AHoeBurrowerEnemy>(
+		ResolveHabitatSpawnPos(FVector(2580.0f, 3960.0f, 0.0f), 90.0f),
+		GetActorRotation() + FRotator(0.0f, 160.0f, 0.0f),
+		FaunaParams);
+	World->SpawnActor<AHoeMycoBearEnemy>(
+		ResolveHabitatSpawnPos(FVector(-1280.0f, 4320.0f, 0.0f), 96.0f),
+		GetActorRotation() + FRotator(0.0f, 35.0f, 0.0f),
+		FaunaParams);
+	World->SpawnActor<AHoeEchoPilgrim>(
+		ResolveHabitatSpawnPos(FVector(-620.0f, 4520.0f, 0.0f), 92.0f),
+		GetActorRotation() + FRotator(0.0f, -90.0f, 0.0f),
+		FaunaParams);
+
+	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи подзон + 5 видов фауны развёрнуты)"),
 		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm());
 }
 

@@ -6,6 +6,7 @@
 #include "Engine/DamageEvents.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 
@@ -52,6 +53,43 @@ void AHoeWalkerEnemy::SetAttacksPaused(float Seconds)
 	GetWorldTimerManager().SetTimer(BlindTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]() { bAttacksPaused = false; }), Seconds, false);
 }
 
+APawn* AHoeWalkerEnemy::FindNearestPlayerPawn() const
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return nullptr;
+	}
+
+	APawn* Nearest = nullptr;
+	float BestDistSq = TNumericLimits<float>::Max();
+	const int32 NumPC = UGameplayStatics::GetNumPlayerControllers(World);
+	for (int32 i = 0; i < NumPC; ++i)
+	{
+		const APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
+		APawn* Candidate = PC ? PC->GetPawn() : nullptr;
+		if (!Candidate)
+		{
+			continue;
+		}
+		if (const UHoeHealthComponent* CandHealth = Candidate->FindComponentByClass<UHoeHealthComponent>())
+		{
+			if (!CandHealth->IsAlive())
+			{
+				continue;
+			}
+		}
+		const float DistSq = FVector::DistSquared(Candidate->GetActorLocation(), GetActorLocation());
+		if (DistSq < BestDistSq)
+		{
+			BestDistSq = DistSq;
+			Nearest = Candidate;
+		}
+	}
+
+	return Nearest ? Nearest : UGameplayStatics::GetPlayerPawn(World, 0);
+}
+
 void AHoeWalkerEnemy::AttackCycle()
 {
 	if (bAttacksPaused)
@@ -66,7 +104,7 @@ void AHoeWalkerEnemy::AttackCycle()
 		return;
 	}
 
-	const APawn* Player = UGameplayStatics::GetPlayerPawn(World, 0);
+	const APawn* Player = FindNearestPlayerPawn();
 	if (!Player)
 	{
 		return;

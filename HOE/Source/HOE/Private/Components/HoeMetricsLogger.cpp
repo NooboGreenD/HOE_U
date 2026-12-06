@@ -872,7 +872,7 @@ void UHoeMetricsLogger::SyncRestoredProgression(int32 EquippedImplants)
 FString UHoeMetricsLogger::BuildG2HudLine() const
 {
 	return FString::Printf(
-		TEXT("G2 [.] %.1fм · импл.%d/3%s · контр.%d · явл.%d · FPS %.0f · баг.%d | [,] стенд · [;] сохр. · ['] сброс · [/] баг"),
+		TEXT("G2 [.] %.1fм · импл.%d/3%s · контр.%d · явл.%d · FPS %.0f · баг.%d | [,] стенд · [] фауна · [;] сохр. · ['] сброс · [/] баг"),
 		GetSessionMinutes(),
 		PeakEquippedImplants,
 		bSliceImplantKpiReached ? TEXT("✓") : TEXT(""),

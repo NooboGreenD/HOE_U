@@ -1,5 +1,10 @@
 #include "Character/HoeCharacter.h"
 
+#include "Bestiary/HoeBellbirdPerch.h"
+#include "Bestiary/HoeBrassStagEnemy.h"
+#include "Bestiary/HoeBurrowerEnemy.h"
+#include "Bestiary/HoeEchoPilgrim.h"
+#include "Bestiary/HoeMycoBearEnemy.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -333,6 +338,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_FileBugMarker = MakeAxis1D(TEXT("IA_FileBugMarker"));
 	IA_SavePersistenceSnapshot = MakeAxis1D(TEXT("IA_SavePersistenceSnapshot"));
 	IA_WipePersistenceProfile = MakeAxis1D(TEXT("IA_WipePersistenceProfile"));
+	IA_CycleBestiarySpecies = MakeAxis1D(TEXT("IA_CycleBestiarySpecies"));
+	IA_SpawnBestiarySpecies = MakeAxis1D(TEXT("IA_SpawnBestiarySpecies"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -407,6 +414,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_FileBugMarker, EKeys::Slash);
 	ProtoIMC->MapKey(IA_SavePersistenceSnapshot, EKeys::Semicolon);
 	ProtoIMC->MapKey(IA_WipePersistenceProfile, EKeys::Apostrophe);
+	ProtoIMC->MapKey(IA_CycleBestiarySpecies, EKeys::RightBracket);
+	ProtoIMC->MapKey(IA_SpawnBestiarySpecies, EKeys::LeftBracket);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -458,6 +467,8 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_FileBugMarker, ETriggerEvent::Started, this, &AHoeCharacter::OnFileBugMarker);
 	Input->BindAction(IA_SavePersistenceSnapshot, ETriggerEvent::Started, this, &AHoeCharacter::OnSavePersistenceSnapshot);
 	Input->BindAction(IA_WipePersistenceProfile, ETriggerEvent::Started, this, &AHoeCharacter::OnWipePersistenceProfile);
+	Input->BindAction(IA_CycleBestiarySpecies, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleBestiarySpecies);
+	Input->BindAction(IA_SpawnBestiarySpecies, ETriggerEvent::Started, this, &AHoeCharacter::OnSpawnBestiarySpecies);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -1447,6 +1458,119 @@ void AHoeCharacter::ServerWipePersistenceProfile_Implementation()
 			TEXT("[PERSISTENCE ♻️] Профиль %s очищен для нового прогона (колёсы %d · импл. 0/8 · Тлен 0)"),
 			*Slug,
 			Economy ? Economy->GetWheels() : 0));
+}
+
+namespace
+{
+	const TCHAR* DescribeBestiarySelection(int32 Index)
+	{
+		switch ((Index % 5 + 5) % 5)
+		{
+			case 0: return TEXT("1/5 Звонари [Класс I] — поют в Покое ([E] перо), смолкают в Тревоге");
+			case 1: return TEXT("2/5 Олень-латунник [Класс II] — рога помнят удар в лоб (фланг [Ctrl] / толчок [G])");
+			case 2: return TEXT("3/5 Борсуч-копатель [Класс II] — роет рудные норы раз в 14 с без убийства");
+			case 3: return TEXT("4/5 Медведь-грибник [Класс II->III] — споры в ярости (+2 Тлена); пар/огонь гасят");
+			default: return TEXT("5/5 Паломник-Эхо [Класс III] — нокдаун -> пощада [E] (Тлен -4) vs добивание (Тлен +2)");
+		}
+	}
+}
+
+void AHoeCharacter::OnCycleBestiarySpecies(const FInputActionValue& Value)
+{
+	SelectedBestiarySpeciesIndex = (SelectedBestiarySpeciesIndex + 1) % 5;
+	PushLocalHudToast(
+		193,
+		4.5f,
+		FColor::Cyan,
+		FString::Printf(TEXT("[БЕСТИАРИЙ «]» -> «[» спавн] %s"), DescribeBestiarySelection(SelectedBestiarySpeciesIndex)));
+}
+
+void AHoeCharacter::OnSpawnBestiarySpecies(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerSpawnBestiarySpecies_Implementation(SelectedBestiarySpeciesIndex);
+	}
+	else
+	{
+		ServerSpawnBestiarySpecies(SelectedBestiarySpeciesIndex);
+	}
+}
+
+void AHoeCharacter::ServerSpawnBestiarySpecies_Implementation(int32 SpeciesIndex)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const int32 SafeIndex = (SpeciesIndex % 5 + 5) % 5;
+	TSubclassOf<AActor> ClassToSpawn = AHoeBellbirdPerch::StaticClass();
+	float VerticalOffset = 0.0f;
+	bool bFacePlayer = true;
+
+	switch (SafeIndex)
+	{
+		case 0:
+			ClassToSpawn = AHoeBellbirdPerch::StaticClass();
+			VerticalOffset = 0.0f;
+			bFacePlayer = false;
+			break;
+		case 1:
+			ClassToSpawn = AHoeBrassStagEnemy::StaticClass();
+			VerticalOffset = 94.0f;
+			break;
+		case 2:
+			ClassToSpawn = AHoeBurrowerEnemy::StaticClass();
+			VerticalOffset = 90.0f;
+			break;
+		case 3:
+			ClassToSpawn = AHoeMycoBearEnemy::StaticClass();
+			VerticalOffset = 96.0f;
+			break;
+		default:
+			ClassToSpawn = AHoeEchoPilgrim::StaticClass();
+			VerticalOffset = 92.0f;
+			break;
+	}
+
+	FVector SpawnLoc = GetActorLocation() + GetActorForwardVector() * 320.0f;
+	FHitResult GroundHit;
+	FCollisionQueryParams QueryParams(TEXT("HoeBestiaryFieldSpawn"), false, this);
+	if (World->LineTraceSingleByChannel(
+			GroundHit,
+			SpawnLoc + FVector(0.0f, 0.0f, 400.0f),
+			SpawnLoc - FVector(0.0f, 0.0f, 900.0f),
+			ECC_WorldStatic,
+			QueryParams))
+	{
+		SpawnLoc.Z = GroundHit.ImpactPoint.Z + VerticalOffset;
+	}
+	else
+	{
+		SpawnLoc.Z = GetActorLocation().Z - 88.0f + VerticalOffset;
+	}
+
+	FRotator SpawnRot = GetActorRotation();
+	if (bFacePlayer)
+	{
+		SpawnRot.Yaw += 180.0f;
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	if (World->SpawnActor<AActor>(ClassToSpawn, SpawnLoc, SpawnRot, Params))
+	{
+		NotifyActorToast(
+			this,
+			193,
+			4.5f,
+			FColor::Green,
+			FString::Printf(TEXT("[БЕСТИАРИЙ СПАВН] %s"), DescribeBestiarySelection(SafeIndex)));
+	}
 }
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)

@@ -163,6 +163,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_FileBugMarker;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SavePersistenceSnapshot;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_WipePersistenceProfile;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleBestiarySpecies;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SpawnBestiarySpecies;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -215,6 +217,8 @@ private:
 	void OnFileBugMarker(const FInputActionValue& Value);
 	void OnSavePersistenceSnapshot(const FInputActionValue& Value);
 	void OnWipePersistenceProfile(const FInputActionValue& Value);
+	void OnCycleBestiarySpecies(const FInputActionValue& Value);
+	void OnSpawnBestiarySpecies(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -275,6 +279,9 @@ private:
 	/** Спринт 16 (Persistence): двухшаговый чистый сброс («вайп») профиля персонажа ('). */
 	UFUNCTION(Server, Reliable)
 	void ServerWipePersistenceProfile();
+	/** Спринт 17 (Бестиарий): серверный спавн выбранного существа «Пепельного бора» ([). */
+	UFUNCTION(Server, Reliable)
+	void ServerSpawnBestiarySpecies(int32 SpeciesIndex);
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 
@@ -295,6 +302,7 @@ private:
 	bool bOnTrainDeck = false;
 	int32 CurrentCraftCategoryIndex = 0;
 	int32 CurrentCraftRecipeIndex = 0;
+	int32 SelectedBestiarySpeciesIndex = 0;
 	double LastWipeArmRealTime = -100.0;
 	TArray<FHoeHudToast> LocalHudToasts;
 };

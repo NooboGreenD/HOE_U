@@ -39,7 +39,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Health")
 	void ResetHealth();
 
-	/** Запомнить последнего игрока-атакующего (в т.ч. при толчке G к обрыву/огню для Kill-контрактов). */
+	/** Задать индивидуальный максимум HP существа бестиария и заполнить пул (сервер). */
+	void SetCustomMaxHealth(float NewMax);
+
+	/** Выставить текущее HP без сброса состояния нокдауна (для Паломника-Эхо, сервер). */
+	void RestoreCurrentHealth(float NewCurrent);
+
+	/** Запомнить последнего игрока-атакующего (в т.ч. при толчке G к обрыва/огню для Kill-контрактов). */
 	void RecordAttacker(APawn* AttackerPawn);
 
 protected:
