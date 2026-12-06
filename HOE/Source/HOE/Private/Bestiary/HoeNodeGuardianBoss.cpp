@@ -515,7 +515,15 @@ float AHoeNodeGuardianBoss::ModifyIncomingDamage(float RawDamage, AController* I
 		return RawDamage;
 	}
 
-	APawn* AttackerPawn = InstigatedBy ? InstigatedBy->GetPawn() : Cast<APawn>(DamageCauser);
+	APawn* AttackerPawn = nullptr;
+	if (InstigatedBy)
+	{
+		AttackerPawn = InstigatedBy->GetPawn();
+	}
+	else
+	{
+		AttackerPawn = Cast<APawn>(DamageCauser);
+	}
 
 	if (ActiveConduitCount > 0)
 	{
