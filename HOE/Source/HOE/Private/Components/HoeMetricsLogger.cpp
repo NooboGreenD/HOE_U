@@ -1,5 +1,5 @@
 #include "Components/HoeMetricsLogger.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
@@ -791,7 +791,6 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	const UHoeCombatComponent* CombatComp = OwnerActor->FindComponentByClass<UHoeCombatComponent>();
 	const UHoeResonanceToolComponent* ToolComp = OwnerActor->FindComponentByClass<UHoeResonanceToolComponent>();
 	const UHoePvpTerritoryComponent* PvpComp = OwnerActor->FindComponentByClass<UHoePvpTerritoryComponent>();
-	const AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::Find(RepWorld);
 	const AHoeRegionEconomyManager* RegMgr = AHoeRegionEconomyManager::Find(RepWorld);
 
 	int32 GuildPlatformTier = 0;
@@ -824,9 +823,8 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	G3Json->SetStringField(TEXT("vws_compartment_style"), VwsComp ? UHoeVwsCompartmentComponent::GetStyleDisplayName(VwsComp->GetCompartmentStyle()) : TEXT("AshwoodTimber"));
 	G3Json->SetNumberField(TEXT("vws_trophies_unlocked"), VwsComp ? VwsComp->GetUnlockedTrophyCount() : 0);
 	G3Json->SetNumberField(TEXT("vws_guild_platform_tier"), GuildPlatformTier);
-	G3Json->SetNumberField(TEXT("season_s1_points"), CampMgr ? CampMgr->GetTotalPoints() : 0);
-	G3Json->SetStringField(TEXT("season_s1_stage"), CampMgr ? AHoeSeasonCampaignManager::GetStageShortTitle(CampMgr->GetStage()) : TEXT("1/4 Reconnaissance"));
-	G3Json->SetBoolField(TEXT("season_s1_world_scar_active"), CampMgr ? CampMgr->IsWorldScarActive() : false);
+	// Спринт 28 / F4.3: поля сезона даёт активный Game Feature-плагин; вне сезона — season_s1_stage="inactive".
+	UHoeSeasonSubsystem::FillMetrics(RepWorld, *G3Json);
 	G3Json->SetBoolField(TEXT("g3_all_f3_systems_online"), bPassBugs && bPassFps);
 	Root->SetObjectField(TEXT("f3_g3_alpha_gate"), G3Json);
 

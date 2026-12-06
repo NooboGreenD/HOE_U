@@ -1,5 +1,5 @@
 #include "Economy/HoeSocialEconomyComponent.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -706,10 +706,7 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		}
 		if (UWorld* CampWorld = GetWorld())
 		{
-			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(CampWorld))
-			{
-				CampMgr->AddRoleContribution(Cast<APawn>(OwnerActor), EHoeCampaignRoleTrack::ReconAndCaravan, 25, TEXT("Контракт кассы"), true);
-			}
+			UHoeSeasonSubsystem::AddContribution(CampWorld, Cast<APawn>(OwnerActor), EHoeCampaignRoleTrack::ReconAndCaravan, 25, TEXT("Контракт кассы"), true);
 		}
 		const int32 NewStep = Factions->GetStepIndex(ActiveDef.FactionId);
 		const FString RankTitle = UHoeFactionComponent::GetStepName(NewStep).ToString();

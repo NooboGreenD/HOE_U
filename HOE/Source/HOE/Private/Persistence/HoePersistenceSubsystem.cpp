@@ -1,5 +1,5 @@
 #include "Persistence/HoePersistenceSubsystem.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
@@ -703,19 +703,9 @@ bool UHoePersistenceSubsystem::SaveRegionSnapshot(const AHoeRegionEconomyManager
 	}
 	Root->SetArrayField(TEXT("guilds"), GuildsArr);
 
-	if (const AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::Find(Manager->GetWorld()))
-	{
-		TSharedRef<FJsonObject> CampObj = MakeShared<FJsonObject>();
-		CampObj->SetNumberField(TEXT("craft_pts"), CampMgr->GetCraftRolePoints());
-		CampObj->SetNumberField(TEXT("recon_pts"), CampMgr->GetReconRolePoints());
-		CampObj->SetNumberField(TEXT("combat_pts"), CampMgr->GetCombatRolePoints());
-		CampObj->SetBoolField(TEXT("scar_spawned"), CampMgr->IsWorldScarActive());
-		const FVector ScarPos = CampMgr->GetScarWorldLocation();
-		CampObj->SetNumberField(TEXT("scar_x"), ScarPos.X);
-		CampObj->SetNumberField(TEXT("scar_y"), ScarPos.Y);
-		CampObj->SetNumberField(TEXT("scar_z"), ScarPos.Z);
-		Root->SetObjectField(TEXT("season_s1_campaign"), CampObj);
-	}
+	// Спринт 28 / F4.3: блоки season_* пишет фасад — свежий снимок активного сезона + сохранённый прогресс
+	// выключенных сезонов (деактивация Game Feature не стирает season_s1_campaign из файла).
+	UHoeSeasonSubsystem::WriteRegionSnapshot(Manager->GetWorld(), *Root);
 
 	FString PrettyJson;
 	const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&PrettyJson);
@@ -859,32 +849,9 @@ bool UHoePersistenceSubsystem::LoadRegionSnapshot(AHoeRegionEconomyManager* Mana
 		}
 	}
 
-	const TSharedPtr<FJsonObject>* CampPtr = nullptr;
-	if (Root->TryGetObjectField(TEXT("season_s1_campaign"), CampPtr) && CampPtr && (*CampPtr).IsValid())
-	{
-		const TSharedPtr<FJsonObject>& CObj = *CampPtr;
-		double CrPts = 0.0, RcPts = 0.0, CbPts = 0.0, SX = 1450.0, SY = -650.0, SZ = 0.0;
-		bool bScar = false;
-		CObj->TryGetNumberField(TEXT("craft_pts"), CrPts);
-		CObj->TryGetNumberField(TEXT("recon_pts"), RcPts);
-		CObj->TryGetNumberField(TEXT("combat_pts"), CbPts);
-		CObj->TryGetBoolField(TEXT("scar_spawned"), bScar);
-		CObj->TryGetNumberField(TEXT("scar_x"), SX);
-		CObj->TryGetNumberField(TEXT("scar_y"), SY);
-		CObj->TryGetNumberField(TEXT("scar_z"), SZ);
-		if (UWorld* RegWorld = Manager->GetWorld())
-		{
-			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(RegWorld))
-			{
-				CampMgr->RestoreCampaignSnapshot(
-					static_cast<int32>(CrPts),
-					static_cast<int32>(RcPts),
-					static_cast<int32>(CbPts),
-					bScar,
-					FVector(static_cast<float>(SX), static_cast<float>(SY), static_cast<float>(SZ)));
-			}
-		}
-	}
+	// Спринт 28 / F4.3: блоки season_* кэшируются фасадом; активный сезон восстанавливается сразу,
+	// выключенный — при следующей активации его Game Feature-плагина.
+	UHoeSeasonSubsystem::ReadRegionSnapshot(Manager->GetWorld(), *Root);
 
 	if (RestoredLots.Num() == 0 && RestoredGuilds.Num() == 0)
 	{

@@ -1,6 +1,7 @@
 #include "Train/HoeTrainSegment.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "Campaign/HoeCampaignChronicleBoard.h"
+#include "LiveOps/HoeSeasonSubsystem.h"
 #include "Train/HoeCompartmentRack.h"
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeStationHub.h"
@@ -84,7 +85,7 @@ void AHoeTrainSegment::BeginPlay()
 	TrainState = EHoeTrainState::Docked;
 
 	// Спавн 4 вагонов сегмента «Вечного Состава» (0: Касса, 1: Таверна+Летописец S1, 2: Лазарет+Цех, 3: Купе VWS+Платформа цеха).
-	AHoeSeasonCampaignManager::GetOrSpawn(World);
+	UHoeSeasonSubsystem::EnsureSeasonDirectors(World);
 	Cars.Reset();
 	for (int32 Index = 0; Index < 4; ++Index)
 	{

@@ -4,6 +4,10 @@ If the prototype level /Game/HOE/Maps/BorPassazh does not exist yet, it is built
 automatically, right after the editor has finished starting (see
 tools/ue-editor/build_borpassazh_level.py). An existing map is never touched.
 
+Sprint 28 / F4.3: if the GameFeatureData of the season plugin
+(HOE/Plugins/GameFeatures/GF_Season1_Ashes/Content/GF_Season1_Ashes.uasset) is missing, it is created once
+the same way (see tools/ue-editor/create_season_game_feature_data.py). Commit it yourself via git-lfs.
+
 Opt out: set environment variable HOE_SKIP_AUTOBUILD=1 before launching the editor.
 """
 import os
@@ -42,6 +46,27 @@ def _stop():
         _state["handle"] = None
 
 
+def _gfd_file_exists():
+    project_dir = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
+    return os.path.isfile(os.path.join(project_dir, "Plugins", "GameFeatures", "GF_Season1_Ashes", "Content", "GF_Season1_Ashes.uasset"))
+
+
+def _ensure_season_game_feature_data():
+    if _gfd_file_exists():
+        return
+    tools = _tools_dir()
+    if not os.path.isfile(os.path.join(tools, "create_season_game_feature_data.py")):
+        return
+    try:
+        if tools not in sys.path:
+            sys.path.append(tools)
+        import create_season_game_feature_data  # noqa: WPS433
+        unreal.log("%s GameFeatureData GF_Season1_Ashes is missing - creating it now" % _TAG)
+        create_season_game_feature_data.create()
+    except Exception as exc:  # noqa: BLE001
+        unreal.log_error("%s GameFeatureData auto-create failed: %s" % (_TAG, exc))
+
+
 def _on_tick(_delta_seconds):
     _state["ticks"] += 1
     if _state["ticks"] < _MIN_TICKS:
@@ -49,6 +74,8 @@ def _on_tick(_delta_seconds):
     if _registry_busy() and _state["ticks"] < _MAX_TICKS:
         return
     _stop()
+
+    _ensure_season_game_feature_data()
 
     if _map_file_exists():
         return
@@ -66,6 +93,6 @@ def _on_tick(_delta_seconds):
         unreal.log_error("%s auto-build failed: %s" % (_TAG, exc))
 
 
-if os.environ.get("HOE_SKIP_AUTOBUILD", "") != "1" and not _map_file_exists():
+if os.environ.get("HOE_SKIP_AUTOBUILD", "") != "1" and (not _map_file_exists() or not _gfd_file_exists()):
     # Slate ticks only in the interactive editor, so commandlets (cook, etc.) never trigger this.
     _state["handle"] = unreal.register_slate_post_tick_callback(_on_tick)

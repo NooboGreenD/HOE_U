@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
 #include "Audio/HoeAudioCatalogAsset.h"
-#include "Campaign/HoeSeasonCampaignManager.h"
+#include "Campaign/HoeCampaignChronicleBoard.h"
 #include "Contracts/HoeContractCatalogAsset.h"
 #include "Craft/HoeCraftCatalogAsset.h"
 #include "World/HoeBiomeProfile.h"
@@ -200,7 +200,6 @@ public:
 	/** Опциональный Data Asset каталога 9 биомов (/Game/HOE/Gameplay/Resonance/DA_BiomeCatalog_World); пусто = встроенный C++ эталон. */
 	UPROPERTY(EditAnywhere, Config, Category = "Biomes") TSoftObjectPtr<UHoeBiomeCatalogAsset> BiomeCatalogAsset;
 
-	// --- Провинциальная кампания Сезона 1 «Пепел» (docs/02 §11, docs/11 §3 S1, спринт 24 / F3.6) ---
-	/** Опциональный Data Asset кампании S1 (/Game/HOE/Gameplay/Resonance/DA_SeasonCampaign_S1_Ashes); пусто = встроенный C++ эталон. */
-	UPROPERTY(EditAnywhere, Config, Category = "Campaign") TSoftObjectPtr<UHoeSeasonCampaignCatalogAsset> SeasonCampaignCatalogAsset;
+	// Кампания Сезона 1 «Пепел» с Спринта 28 (F4.3) живёт в Game Feature-плагине GF_Season1_Ashes;
+	// включение/выключение и флаги — Project Settings -> HOE LiveOps (UHoeLiveOpsSettings).
 };

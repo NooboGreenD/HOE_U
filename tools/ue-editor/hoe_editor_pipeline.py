@@ -225,7 +225,8 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
         ("/Game/HOE/Gameplay/Contracts", "DA_ContractCatalog_Ashwood", "HoeContractCatalogAsset"),
         ("/Game/HOE/Audio", "DA_AudioCatalog_Ashwood", "HoeAudioCatalogAsset"),
         ("/Game/HOE/Gameplay/Resonance", "DA_BiomeCatalog_World", "HoeBiomeCatalogAsset"),
-        ("/Game/HOE/Gameplay/Resonance", "DA_SeasonCampaign_S1_Ashes", "HoeSeasonCampaignCatalogAsset"),
+        # DA_SeasonCampaign_S1_Ashes со Спринта 28 живёт в Game Feature-плагине:
+        # /GF_Season1_Ashes/Data/ — создаётся tools/ue-editor/create_season_game_feature_data.py.
     )
     for pkg_dir, asset_name, cpp_class_name in da_specs:
         full_path = f"{pkg_dir}/{asset_name}"
@@ -332,6 +333,62 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
 # CLI-аудит репозитория и self-test без запущенного Unreal Editor
 # ---------------------------------------------------------------------------
 
+def audit_game_feature_plugins(repo_root: Path) -> List[str]:
+    """Проверка HOE/Plugins/GameFeatures/*: префикс GF_, .uplugin как Game Feature, заголовки Hoe*, запись в .uproject."""
+    import json
+
+    errors: List[str] = []
+    gf_root = repo_root / "HOE" / "Plugins" / "GameFeatures"
+    if not gf_root.is_dir():
+        return errors
+    uproject_path = repo_root / "HOE" / "HOE.uproject"
+    enabled_plugins = set()
+    if uproject_path.is_file():
+        try:
+            uproject = json.loads(uproject_path.read_text(encoding="utf-8"))
+            enabled_plugins = {p.get("Name") for p in uproject.get("Plugins", []) if p.get("Enabled")}
+        except ValueError as exc:
+            errors.append(f"`HOE/HOE.uproject` не парсится как JSON: {exc}")
+    for required in ("GameFeatures", "ModularGameplay"):
+        if gf_root.is_dir() and required not in enabled_plugins:
+            errors.append(f"В `HOE/HOE.uproject` не включён плагин `{required}` (нужен для Game Feature-плагинов)")
+
+    for plugin_dir in sorted(p for p in gf_root.iterdir() if p.is_dir()):
+        name = plugin_dir.name
+        rel = plugin_dir.relative_to(repo_root)
+        if not name.startswith("GF_"):
+            errors.append(f"Game Feature-плагин `{rel}` нарушает префикс `GF_` (docs/09 §7)")
+        uplugin = plugin_dir / f"{name}.uplugin"
+        if not uplugin.is_file():
+            errors.append(f"Нет `{rel}/{name}.uplugin`")
+            continue
+        try:
+            desc = json.loads(uplugin.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"`{rel}/{name}.uplugin` не парсится как JSON: {exc}")
+            continue
+        if desc.get("ExplicitlyLoaded") is not True:
+            errors.append(f"`{name}.uplugin`: нужен `\"ExplicitlyLoaded\": true` (Game Feature грузит GameFeaturesSubsystem)")
+        if desc.get("BuiltInInitialFeatureState") not in ("Installed", "Registered", "Loaded", "Active"):
+            errors.append(f"`{name}.uplugin`: нет корректного `BuiltInInitialFeatureState`")
+        dep_names = {d.get("Name") for d in desc.get("Plugins", [])}
+        if "GameFeatures" not in dep_names:
+            errors.append(f"`{name}.uplugin`: нет зависимости от плагина `GameFeatures`")
+        if name not in enabled_plugins:
+            errors.append(f"Плагин `{name}` не включён в `HOE/HOE.uproject`")
+        for module in desc.get("Modules", []):
+            mod_name = module.get("Name", "")
+            mod_dir = plugin_dir / "Source" / mod_name
+            if not (mod_dir / f"{mod_name}.Build.cs").is_file():
+                errors.append(f"`{name}`: нет `Source/{mod_name}/{mod_name}.Build.cs`")
+            public_dir = mod_dir / "Public"
+            if public_dir.is_dir():
+                for header in sorted(public_dir.rglob("*.h")):
+                    if not header.name.startswith("Hoe"):
+                        errors.append(f"Заголовок `{header.relative_to(repo_root)}` нарушает префикс `Hoe*` (docs/09 §7)")
+    return errors
+
+
 def audit_repository_tree(repo_root: Path) -> AuditReport:
     report = AuditReport()
     public_dir = repo_root / "HOE" / "Source" / "HOE" / "Public"
@@ -358,6 +415,9 @@ def audit_repository_tree(repo_root: Path) -> AuditReport:
                     continue
                 if not sym.startswith(allowed_cpp_prefixes):
                     report.warnings.append(f"Символ `{sym}` в `{header.name}` вне префикса `Hoe`")
+
+    # Спринт 28 / F4.3: Game Feature-плагины сезонов (docs/09 §7 — префикс GF_, docs/16 §4).
+    report.errors.extend(audit_game_feature_plugins(repo_root))
 
     content_dir = repo_root / "HOE" / "Content"
     if content_dir.is_dir():
