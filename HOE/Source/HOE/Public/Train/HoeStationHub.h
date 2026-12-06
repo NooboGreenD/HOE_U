@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GameFramework/Actor.h"
+#include "World/HoeBiomeProfile.h"
 #include "HoeStationHub.generated.h"
 
 class UInstancedStaticMeshComponent;
@@ -26,6 +27,12 @@ public:
 
 	/** Дистанция вдоль сплайна, где головной вагон стыкуется с перроном «Бор-Пассаж». */
 	float GetDockDistanceCm() const;
+
+	/** Наложить скин конкретного биома на стандартный кит станции («один кит — девять кож», docs/13 §5). */
+	void ApplyBiomeSkin(EHoeBiomeId BiomeId);
+
+	/** Обновить скин всех станций в мире при смене активной провинции. */
+	static void RefreshWorldStationSkins(UWorld* World, EHoeBiomeId BiomeId);
 
 protected:
 	virtual void BeginPlay() override;

@@ -14,6 +14,7 @@
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Weather/HoeWeatherDirector.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Engine/Canvas.h"
 #include "GameFramework/Pawn.h"
@@ -127,19 +128,36 @@ void AHoeHUD::DrawHUD()
 		DrawText(FString::Printf(TEXT("Состояние: %s"), StateToString(State)), StateColor, Margin, Y + 2.0f);
 	}
 
-	// Резонанс-погода и 6 публичных «Явлений» (спринты 6, 14 — эпик E6): текущее состояние зоны и активное Явление.
-	if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
+	// Провинция из 9 биомов релиза + Резонанс-погода и 6 публичных «Явлений» (спринты 6, 14, 22–23).
 	{
-		const EHoeResonanceState Resonance = Weather->GetState();
-		const EHoeManifestationType Manif = Weather->GetActiveManifestation();
-		FLinearColor WeatherColor = FLinearColor::White;
-		if (Resonance == EHoeResonanceState::Alarm) { WeatherColor = FLinearColor(1.0f, 0.55f, 0.1f); }
-		else if (Resonance == EHoeResonanceState::Manifest) { WeatherColor = FLinearColor(0.6f, 0.4f, 0.95f); }
+		const UWorld* HudWorld = GetWorld();
+		const EHoeBiomeId CurBiome = AHoeBiomeManager::FindActiveBiome(HudWorld);
+		const FHoeBiomeProfile& BProf = FHoeBiomeLibrary::GetProfile(CurBiome);
+		const FString BiomePrefix = FString::Printf(TEXT("[Ins] %d/9 %s (ст. «%s», %s)"),
+			static_cast<int32>(CurBiome) + 1,
+			*BProf.BiomeTitle.ToString(),
+			*BProf.StationTitle.ToString(),
+			*BProf.TierLabel);
 
-		const FString ManifSuffix = (Manif != EHoeManifestationType::None)
-			? FString::Printf(TEXT(" · Явление [O]: %s"), AHoeManifestationSite::GetTypeName(Manif))
-			: TEXT(" · [0 — цикл | O — Явление]");
-		DrawText(FString::Printf(TEXT("Резонанс: %s%s"), AHoeWeatherDirector::GetStateName(Resonance), *ManifSuffix), WeatherColor, Margin, Y + 26.0f);
+		if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(HudWorld, AHoeWeatherDirector::StaticClass())))
+		{
+			const EHoeResonanceState Resonance = Weather->GetState();
+			const EHoeManifestationType Manif = Weather->GetActiveManifestation();
+			FLinearColor WeatherColor = FLinearColor::White;
+			if (Resonance == EHoeResonanceState::Alarm) { WeatherColor = FLinearColor(1.0f, 0.55f, 0.1f); }
+			else if (Resonance == EHoeResonanceState::Manifest) { WeatherColor = FLinearColor(0.6f, 0.4f, 0.95f); }
+
+			const FString ManifSuffix = (Manif != EHoeManifestationType::None)
+				? FString::Printf(TEXT(" · Явление [O]: %s"), AHoeManifestationSite::GetTypeName(Manif))
+				: TEXT(" · [0/O/Del — Босс IV]");
+			DrawText(
+				FString::Printf(TEXT("%s | Резонанс: %s%s"), *BiomePrefix, AHoeWeatherDirector::GetStateName(Resonance), *ManifSuffix),
+				WeatherColor, Margin, Y + 26.0f);
+		}
+		else
+		{
+			DrawText(BiomePrefix, FLinearColor(0.85f, 0.92f, 0.98f), Margin, Y + 26.0f);
+		}
 	}
 
 	// Крафт и контур имплантов (спринты 8, 12 — эпик E5): ресурсы, выбранный чертёж (Z/R), слоты тела и вес жилы.

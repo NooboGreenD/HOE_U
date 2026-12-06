@@ -60,6 +60,29 @@ void UHoeFactionComponent::AddRep(FName FactionId, int32 Delta)
 				*GetFactionDisplayName(FactionId).ToString(), Entry.Rep - Delta, Entry.Rep, GetStepIndex(FactionId));
 		}
 	}
+
+	// Дипломатическое трение канона (docs/02 §6, спринт 22 — F3.4): крупные услуги одной силе отзываются у соперника.
+	if (Delta >= 5)
+	{
+		FName RivalFaction = NAME_None;
+		if (FactionId == EchoBrethrenFactionId)       RivalFaction = SynodFactionId;
+		else if (FactionId == SynodFactionId)         RivalFaction = EchoBrethrenFactionId;
+		else if (FactionId == CarversFactionId)       RivalFaction = SynodFactionId;
+		else if (FactionId == WheelEmpireFactionId)   RivalFaction = FreeBaroniesFactionId;
+		else if (FactionId == FreeBaroniesFactionId)  RivalFaction = WheelEmpireFactionId;
+
+		if (!RivalFaction.IsNone())
+		{
+			EnsureEntry(RivalFaction);
+			for (FFactionRep& Entry : Factions)
+			{
+				if (Entry.FactionId == RivalFaction)
+				{
+					Entry.Rep = FMath::Clamp(Entry.Rep - 1, -100, 100);
+				}
+			}
+		}
+	}
 }
 
 int32 UHoeFactionComponent::GetRep(FName FactionId) const

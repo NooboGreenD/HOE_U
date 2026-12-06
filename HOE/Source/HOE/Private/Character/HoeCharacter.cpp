@@ -6,6 +6,7 @@
 #include "Bestiary/HoeBurrowerEnemy.h"
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Bestiary/HoeMycoBearEnemy.h"
+#include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -31,6 +32,7 @@
 #include "PvP/HoeSeamRiftZone.h"
 #include "PvP/HoeSupplyCaravan.h"
 #include "Settings/HoeCombatSettings.h"
+#include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
 #include "Economy/HoeAuctionKiosk.h"
@@ -431,6 +433,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnSynodShrine = MakeAxis1D(TEXT("IA_DebugSpawnSynodShrine"));
 	IA_DebugSpawnSeamRift = MakeAxis1D(TEXT("IA_DebugSpawnSeamRift"));
 	IA_DebugSpawnSupplyCaravan = MakeAxis1D(TEXT("IA_DebugSpawnSupplyCaravan"));
+	IA_CycleWorldBiome = MakeAxis1D(TEXT("IA_CycleWorldBiome"));
+	IA_DebugSpawnGuardianBoss = MakeAxis1D(TEXT("IA_DebugSpawnGuardianBoss"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -520,6 +524,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnSynodShrine, EKeys::Home);
 	ProtoIMC->MapKey(IA_DebugSpawnSeamRift, EKeys::End);
 	ProtoIMC->MapKey(IA_DebugSpawnSupplyCaravan, EKeys::PageUp);
+	ProtoIMC->MapKey(IA_CycleWorldBiome, EKeys::Insert);
+	ProtoIMC->MapKey(IA_DebugSpawnGuardianBoss, EKeys::Delete);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -585,6 +591,8 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnSynodShrine, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSynodShrine);
 	Input->BindAction(IA_DebugSpawnSeamRift, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSeamRift);
 	Input->BindAction(IA_DebugSpawnSupplyCaravan, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSupplyCaravan);
+	Input->BindAction(IA_CycleWorldBiome, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleWorldBiome);
+	Input->BindAction(IA_DebugSpawnGuardianBoss, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnGuardianBoss);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -727,6 +735,34 @@ void AHoeCharacter::OnDebugSpawnSeamRift(const FInputActionValue& Value)
 void AHoeCharacter::OnDebugSpawnSupplyCaravan(const FInputActionValue& Value)
 {
 	SpawnDebugActorOrServer(AHoeSupplyCaravan::StaticClass(), 450.0f, false);
+}
+
+void AHoeCharacter::OnCycleWorldBiome(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerCycleWorldBiome_Implementation();
+	}
+	else
+	{
+		ServerCycleWorldBiome();
+	}
+}
+
+void AHoeCharacter::ServerCycleWorldBiome_Implementation()
+{
+	if (UWorld* World = GetWorld())
+	{
+		if (AHoeBiomeManager* Mgr = AHoeBiomeManager::GetOrSpawn(World))
+		{
+			Mgr->CycleToNextBiome(this);
+		}
+	}
+}
+
+void AHoeCharacter::OnDebugSpawnGuardianBoss(const FInputActionValue& Value)
+{
+	SpawnDebugActorOrServer(AHoeNodeGuardianBoss::StaticClass(), 920.0f, true);
 }
 
 void AHoeCharacter::OnParry(const FInputActionValue& Value)
@@ -1469,8 +1505,9 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 		return;
 	}
 
-	// 1) Региональный менеджер экономики и режиссёр погоды.
+	// 1) Региональный менеджер экономики, контроллер 9 биомов и режиссёр погоды.
 	AHoeRegionEconomyManager::GetOrSpawn(World);
+	AHoeBiomeManager::GetOrSpawn(World);
 	if (!UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()))
 	{
 		FActorSpawnParameters DirParams;

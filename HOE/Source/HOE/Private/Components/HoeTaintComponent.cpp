@@ -5,6 +5,7 @@
 #include "Components/HoeMasteryComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
@@ -40,9 +41,23 @@ void UHoeTaintComponent::AddTaint(int32 Amount)
 		return;
 	}
 
+	int32 ScaledAmount = Amount;
+	if (const UWorld* World = GetWorld())
+	{
+		const float BiomeTaintMult = AHoeBiomeManager::FindActiveProfile(World).TaintGainMult;
+		if (BiomeTaintMult > 1.01f)
+		{
+			const UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
+			if (!Mastery || !Mastery->HasActiveTechnique(EHoeMasteryTechnique::SporeFilter))
+			{
+				ScaledAmount = FMath::Max(1, FMath::RoundToInt(static_cast<float>(Amount) * BiomeTaintMult));
+			}
+		}
+	}
+
 	const int32 OldTaint = Taint;
 	const int32 MaxVal = GetMaxTaint();
-	Taint = FMath::Clamp(Taint + Amount, 0, MaxVal);
+	Taint = FMath::Clamp(Taint + ScaledAmount, 0, MaxVal);
 
 	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(OwnerActor))
 	{

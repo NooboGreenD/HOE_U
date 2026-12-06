@@ -10,6 +10,7 @@
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -620,6 +621,10 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 				{
 					ContractMult += 0.20f;
 				}
+			}
+			if (const UWorld* World = GetWorld())
+			{
+				ContractMult *= AHoeBiomeManager::FindActiveProfile(World).ContractRewardMult;
 			}
 			ActualPaidWheels = FMath::RoundToInt(static_cast<float>(ActualPaidWheels) * ContractMult);
 			AddWheels(ActualPaidWheels, TEXT("Сдача контракта кассы"));

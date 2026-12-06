@@ -4,6 +4,7 @@
 #include "Components/HoeTaintComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
 
 #include "Kismet/GameplayStatics.h"
@@ -106,6 +107,10 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 			{
 				Multiplier *= 0.80f;
 			}
+		}
+		if (const UWorld* World = GetWorld())
+		{
+			Multiplier *= AHoeBiomeManager::FindActiveProfile(World).StaminaRegenMult;
 		}
 	}
 

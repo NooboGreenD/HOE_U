@@ -1,6 +1,7 @@
 #include "Components/HoeResonanceToolComponent.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeEchoPilgrim.h"
+#include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
@@ -14,6 +15,7 @@
 #include "PvP/HoeLootSatchel.h"
 #include "PvP/HoeSeamRiftZone.h"
 #include "Weather/HoeManifestationSite.h"
+#include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
 
 #include "Camera/CameraComponent.h"
@@ -254,7 +256,11 @@ void UHoeResonanceToolComponent::ExecutePullHook(const FVector& ViewOrigin, cons
 	AActor* HitActor = Hit.GetActor();
 
 	// Системные реакции цели на рывок-крюк.
-	if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(HitActor))
+	if (AHoeGuardianConduitPylon* Pylon = Cast<AHoeGuardianConduitPylon>(HitActor))
+	{
+		Pylon->SeverConduit(OwnerChar, TEXT("крюком «Тяга»"));
+	}
+	else if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(HitActor))
 	{
 		Barricade->OnShovedOrRammed(OwnerChar);
 	}
@@ -441,6 +447,19 @@ void UHoeResonanceToolComponent::ExecuteVeinSense()
 		}
 	}
 
+	for (TActorIterator<AHoeNodeGuardianBoss> It(World); It; ++It)
+	{
+		if (!It->IsActorBeingDestroyed())
+		{
+			const FVector Delta = It->GetActorLocation() - Origin;
+			if (Delta.SizeSquared() <= MaxSq * 2.0)
+			{
+				Pings.Add({ Delta.Size(), FString::Printf(TEXT("УЗЕЛ-ХРАНИТЕЛЬ IV (%d конт.) [%s %.0fм]"),
+					It->GetActiveConduitCount(), CompassBearingFromDelta(Delta), Delta.Size() / 100.0) });
+			}
+		}
+	}
+
 	for (TActorIterator<AHoeLootSatchel> It(World); It; ++It)
 	{
 		if (It->IsActive())
@@ -594,12 +613,13 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 	bool bHighResonance = false;
 	if (World)
 	{
+		WeatherHeatMult *= AHoeBiomeManager::FindActiveProfile(World).ToolHeatMult;
 		if (const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 				UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
 		{
 			if (Director->GetState() != EHoeResonanceState::Calm)
 			{
-				WeatherHeatMult = 1.2f;
+				WeatherHeatMult *= 1.2f;
 				bHighResonance = true;
 			}
 		}

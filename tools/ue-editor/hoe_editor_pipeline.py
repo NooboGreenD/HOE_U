@@ -73,6 +73,7 @@ CLASS_PREFIX_RULES: Dict[str, Tuple[str, ...]] = {
     "HoeCraftCatalogAsset": ("DA_",),
     "HoeContractCatalogAsset": ("DA_",),
     "HoeAudioCatalogAsset": ("DA_",),
+    "HoeBiomeCatalogAsset": ("DA_",),
     "CurveFloat": ("CV_",),
     "CurveLinearColor": ("CV_",),
     "World": ("L_", "LI_"),
@@ -217,11 +218,12 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
             eal.make_directory(directory)
             report.created_items.append(directory)
 
-    # 2. Генерация и автозаполнение Data Assets каталогов (60 предметов / 30 контрактов / 13 аудио-слотов MetaSounds)
+    # 2. Генерация и автозаполнение Data Assets каталогов (60 предметов / 44 контракта / 13 аудио-слотов / 9 биомов мира)
     da_specs = (
         ("/Game/HOE/Gameplay/Economy", "DA_CraftCatalog_Ashwood", "HoeCraftCatalogAsset"),
         ("/Game/HOE/Gameplay/Contracts", "DA_ContractCatalog_Ashwood", "HoeContractCatalogAsset"),
         ("/Game/HOE/Audio", "DA_AudioCatalog_Ashwood", "HoeAudioCatalogAsset"),
+        ("/Game/HOE/Gameplay/Resonance", "DA_BiomeCatalog_World", "HoeBiomeCatalogAsset"),
     )
     for pkg_dir, asset_name, cpp_class_name in da_specs:
         full_path = f"{pkg_dir}/{asset_name}"
@@ -243,6 +245,9 @@ def run_inside_unreal_editor(unreal_mod) -> AuditReport:
                 eal.save_loaded_asset(asset_obj, False)
             elif hasattr(asset_obj, "populate_default_slots"):
                 asset_obj.populate_default_slots()
+                eal.save_loaded_asset(asset_obj, False)
+            elif hasattr(asset_obj, "populate_canonical_nine_biomes"):
+                asset_obj.populate_canonical_nine_biomes()
                 eal.save_loaded_asset(asset_obj, False)
 
     # 3. Генерация 9 канонических MI_* выкрасок по 5 трим-листам (docs/13 §3.4, §6)

@@ -1,6 +1,7 @@
 #include "Visual/HoeAshwoodAtmosphere.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Visual/HoePaletteHelper.h"
+#include "World/HoeBiomeManager.h"
 
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
@@ -227,19 +228,24 @@ void AHoeAshwoodAtmosphere::ApplyResonancePhase(EHoeResonanceState State)
 		return;
 	}
 
-	// Параметры фаз по канону docs/03 §5, §8, §10 и docs/13 §6:
-	float TargetFogDensity = 0.014f;
+	// Параметры фаз по канону docs/03 §5, §8, §10 и профилю активного биома docs/06 §2 / docs/13 §5:
+	const EHoeBiomeId ActiveBiome = AHoeBiomeManager::FindActiveBiome(World);
+	const FHoeBiomeProfile& BiomeProf = FHoeBiomeLibrary::GetProfile(ActiveBiome);
+	const FHoeStationSkinPalette Skin = FHoeBiomeLibrary::GetStationSkin(ActiveBiome);
+	FHoePaletteHelper::ApplySwatch(LarchFoliageISM, Skin.FoliageAccentSwatch);
+
+	float TargetFogDensity = BiomeProf.CalmFogDensity;
 	float TargetFogFalloff = 0.16f;
-	FLinearColor TargetFogColor(0.26f, 0.11f, 0.045f, 1.0f); // Покой: тёплый ржавый «вечер Синода» (ref-01)
+	FLinearColor TargetFogColor = BiomeProf.CalmFogColor;
 	float TargetChromaticFringe = 0.0f;                      // Хроматика строго 0 вне Яви (docs/03 §10)
 	float TargetVignette = 0.36f;
-	FLinearColor TargetSceneTint(1.03f, 0.98f, 0.93f, 1.0f);
+	FLinearColor TargetSceneTint = BiomeProf.CalmSceneTint;
 
 	if (State == EHoeResonanceState::Alarm)
 	{
-		TargetFogDensity = 0.028f;
+		TargetFogDensity = FMath::Max(0.024f, BiomeProf.CalmFogDensity * 1.65f);
 		TargetFogFalloff = 0.12f;
-		TargetFogColor = FLinearColor(0.15f, 0.13f, 0.10f, 1.0f);
+		TargetFogColor = BiomeProf.AlarmFogColor;
 		TargetChromaticFringe = 0.0f;
 		TargetVignette = 0.48f;
 		TargetSceneTint = FLinearColor(0.98f, 0.95f, 0.92f, 1.0f);
