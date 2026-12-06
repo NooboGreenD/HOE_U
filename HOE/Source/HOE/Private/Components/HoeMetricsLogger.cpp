@@ -668,6 +668,17 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	const bool bPassBugs = (BugMarkersCount < S.TargetMaxWeeklyCritBugs);
 	const bool bPassFps = (AvgFps <= 0.1f) || (AvgFps >= S.TargetFps);
 
+	const int32 ActivityScore =
+		CraftedItemsCount * 5 +
+		ContractsCompletedCount * 10 +
+		ManifestationsResolvedCount * 10 +
+		EconomyEventsCount * 3 +
+		KillCount * 3 +
+		BugMarkersCount * 4 +
+		TrainBoardingsCount * 3 +
+		SurveyBeaconsCount * 3 +
+		TotalAttackSwings;
+
 	TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
 	Root->SetStringField(TEXT("schema"), TEXT("hoe_g2_slice_session_v1"));
 	Root->SetStringField(TEXT("exported_utc"), FDateTime::UtcNow().ToIso8601());
@@ -675,6 +686,7 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	Root->SetStringField(TEXT("tester_slug"), ResolveTesterSlug());
 	Root->SetStringField(TEXT("tester_uuid"), TesterUuid);
 	Root->SetStringField(TEXT("callsign"), Econ ? Econ->GetCallsign() : ResolveTesterSlug());
+	Root->SetNumberField(TEXT("activity_score"), ActivityScore);
 
 	// 1. Когорта и удержание (D1 + сессия)
 	TSharedRef<FJsonObject> CohortJson = MakeShared<FJsonObject>();
@@ -755,11 +767,36 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	IFileManager::Get().MakeDirectory(*SessionsDir, true);
 
 	const FString Stamp = FDateTime::UtcNow().ToString(TEXT("%Y%m%d_%H%M%S"));
-	const FString SessionPath = FPaths::Combine(SessionsDir, FString::Printf(TEXT("session_%s_%s.json"), *Stamp, *ResolveTesterSlug()));
+	const FString Slug = ResolveTesterSlug();
+	const FString SessionPath = FPaths::Combine(SessionsDir, FString::Printf(TEXT("session_%s_%s.json"), *Stamp, *Slug));
+	const FString PerPlayerLatestPath = FPaths::Combine(BaseDir, FString::Printf(TEXT("latest_g2_%s.json"), *Slug));
 	const FString LatestPath = FPaths::Combine(BaseDir, TEXT("latest_g2_report.json"));
 
 	FFileHelper::SaveStringToFile(PrettyJson, *SessionPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
-	FFileHelper::SaveStringToFile(PrettyJson, *LatestPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	FFileHelper::SaveStringToFile(PrettyJson, *PerPlayerLatestPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+
+	// В 2-оконном PIE EndPlay уничтожает пешки подряд в один кадр: не даём пассивному окну #2 затереть сводку активного игрока #1.
+	bool bWriteGlobalLatest = true;
+	if (!bNotifyPlayerToast)
+	{
+		static double LastEndPlayExportRealSec = 0.0;
+		static int32 LastEndPlayActivityScore = -1;
+		const double NowSec = FPlatformTime::Seconds();
+		if (NowSec - LastEndPlayExportRealSec < 3.0 && ActivityScore < LastEndPlayActivityScore)
+		{
+			bWriteGlobalLatest = false;
+		}
+		else
+		{
+			LastEndPlayExportRealSec = NowSec;
+			LastEndPlayActivityScore = ActivityScore;
+		}
+	}
+
+	if (bWriteGlobalLatest)
+	{
+		FFileHelper::SaveStringToFile(PrettyJson, *LatestPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	}
 
 	UE_LOG(LogHoeMetrics, Log,
 		TEXT("[G2 REPORT | %s] Сессия %.1f мин (сессий %d, D1=%s) | Импл. %d/3 (%s) | Контр. %d (C:%d/K:%d/E:%d, ст.%d) | Явл. %d | Поезд %d | Экон. %d | Киллы %d (TTK мед. %.2fс) | Парир. %.0f%% | FPS ср. %.0f (мин. %.0f) | Баг-меток %d -> %s"),

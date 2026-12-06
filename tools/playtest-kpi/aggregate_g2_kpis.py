@@ -34,9 +34,11 @@ def load_sessions(metrics_dir: str) -> List[Dict[str, Any]]:
     pattern_sub = os.path.join(metrics_dir, "sessions", "session_*.json")
     pattern_flat = os.path.join(metrics_dir, "session_*.json")
     paths = sorted(set(glob.glob(pattern_sub) + glob.glob(pattern_flat)))
-    latest = os.path.join(metrics_dir, "latest_g2_report.json")
-    if not paths and os.path.isfile(latest):
-        paths = [latest]
+    if not paths:
+        paths = sorted(glob.glob(os.path.join(metrics_dir, "latest_g2_*.json")))
+        latest = os.path.join(metrics_dir, "latest_g2_report.json")
+        if not paths and os.path.isfile(latest):
+            paths = [latest]
 
     sessions: List[Dict[str, Any]] = []
     for p in paths:
@@ -50,21 +52,35 @@ def load_sessions(metrics_dir: str) -> List[Dict[str, Any]]:
     return sessions
 
 
+def load_cohort_map(metrics_dir: str) -> Dict[str, Dict[str, Any]]:
+    cohort_path = os.path.join(metrics_dir, "tester_cohort.json")
+    if not os.path.isfile(cohort_path):
+        return {}
+    try:
+        with open(cohort_path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def count_bug_markers(metrics_dir: str) -> int:
-    bug_path = os.path.join(metrics_dir, "bug_reports.jsonl")
-    if not os.path.isfile(bug_path):
-        return 0
     count = 0
-    with open(bug_path, encoding="utf-8") as f:
-        for line in f:
-            if line.strip():
-                count += 1
+    for name in ("bug_reports.jsonl", "bug_reports.json"):
+        bug_path = os.path.join(metrics_dir, name)
+        if os.path.isfile(bug_path):
+            with open(bug_path, encoding="utf-8") as f:
+                for line in f:
+                    if line.strip():
+                        count += 1
+            break
     return count
 
 
 def build_markdown_report(metrics_dir: str) -> str:
     sessions = load_sessions(metrics_dir)
-    if not sessions:
+    cohort_map = load_cohort_map(metrics_dir)
+    if not sessions and not cohort_map:
         return (
             "# Сводка гейта G2 — нет записанных сессий\n\n"
             f"В каталоге `{metrics_dir}` ещё нет файлов `session_*.json`.\n"
@@ -73,6 +89,7 @@ def build_markdown_report(metrics_dir: str) -> str:
 
     testers: Dict[str, Dict[str, Any]] = {}
     session_durations: List[float] = []
+    recorded_session_uids = set()
     fps_medians: List[float] = []
     ttk_medians: List[float] = []
     total_parry_attempts = 0
@@ -85,6 +102,7 @@ def build_markdown_report(metrics_dir: str) -> str:
 
     for s in sessions:
         uid = str(s.get("tester_uuid") or s.get("tester_slug") or "unknown")
+        recorded_session_uids.add(uid)
         cohort = s.get("cohort_retention", {})
         craft = s.get("craft_and_implants", {})
         combat = s.get("combat", {})
@@ -120,6 +138,26 @@ def build_markdown_report(metrics_dir: str) -> str:
         total_contracts += int(world.get("contracts_completed_total", 0))
         total_manifestations += int(world.get("manifestations_resolved", 0))
         total_econ_events += int(world.get("economy_events", 0))
+
+    # Обогащаем когорту из tester_cohort.json (если переданы только корневые файлы без папки sessions/).
+    for slug, cinfo in cohort_map.items():
+        if not isinstance(cinfo, dict):
+            continue
+        uid = str(cinfo.get("tester_uuid") or slug)
+        entry = testers.setdefault(
+            uid,
+            {"d1_retained": False, "kpi_implants": False, "sessions": 0},
+        )
+        if bool(cinfo.get("d1_retained", False)):
+            entry["d1_retained"] = True
+        if bool(cinfo.get("implant_kpi_ever_reached", False)):
+            entry["kpi_implants"] = True
+        if uid not in recorded_session_uids:
+            durs = cinfo.get("session_durations_min", [])
+            if isinstance(durs, list):
+                for d in durs:
+                    session_durations.append(float(d))
+                entry["sessions"] += len(durs)
 
     cohort_size = len(testers)
     d1_pct = 100.0 * sum(1 for t in testers.values() if t["d1_retained"]) / cohort_size
