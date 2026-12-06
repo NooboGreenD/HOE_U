@@ -1,7 +1,9 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
+#include "Contracts/HoeContractLibrary.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Settings/HoeCombatSettings.h"
@@ -52,6 +54,10 @@ void UHoeSocialEconomyComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProp
 	DOREPLIFETIME(UHoeSocialEconomyComponent, OpMode);
 	DOREPLIFETIME(UHoeSocialEconomyComponent, SelectedIndex);
 	DOREPLIFETIME(UHoeSocialEconomyComponent, Inbox);
+	DOREPLIFETIME(UHoeSocialEconomyComponent, SelectedContractCursor);
+	DOREPLIFETIME(UHoeSocialEconomyComponent, ActiveContractId);
+	DOREPLIFETIME(UHoeSocialEconomyComponent, ActiveContractProgress);
+	DOREPLIFETIME(UHoeSocialEconomyComponent, CompletedContractsTotal);
 }
 
 void UHoeSocialEconomyComponent::BeginPlay()
@@ -411,6 +417,342 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 	}
 
 	return false;
+}
+
+void UHoeSocialEconomyComponent::CycleContractCursor()
+{
+	AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	const TArray<FHoeContractDef> All = FHoeContractLibrary::GetAvailableContracts();
+	if (All.Num() == 0)
+	{
+		return;
+	}
+
+	SelectedContractCursor = (SelectedContractCursor + 1) % All.Num();
+	const FHoeContractDef& Chosen = All[SelectedContractCursor];
+	const UHoeInventoryComponent* Inv = OwnerActor->FindComponentByClass<UHoeInventoryComponent>();
+
+	AHoeCharacter::NotifyActorToast(
+		OwnerActor,
+		159,
+		4.2f,
+		FColor::Yellow,
+		FString::Printf(TEXT("[Ведомость %d/%d · %s · %s]: «%s» — %s | %s"),
+			SelectedContractCursor + 1,
+			All.Num(),
+			FHoeContractLibrary::GetTypeLabel(Chosen.Type),
+			*UHoeFactionComponent::GetFactionDisplayName(Chosen.FactionId).ToString(),
+			*Chosen.Title.ToString(),
+			*FHoeContractLibrary::FormatRequirement(Chosen, 0, Inv),
+			*FHoeContractLibrary::FormatReward(Chosen)));
+}
+
+void UHoeSocialEconomyComponent::InteractWithContractBoard(
+	UHoeInventoryComponent* Inventory,
+	UHoeFactionComponent* Factions)
+{
+	AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority() || !Inventory || !Factions)
+	{
+		return;
+	}
+
+	const TArray<FHoeContractDef> All = FHoeContractLibrary::GetAvailableContracts();
+	if (All.Num() == 0)
+	{
+		return;
+	}
+
+	SelectedContractCursor = FMath::Clamp(SelectedContractCursor, 0, All.Num() - 1);
+
+	// 1) Активного договора нет — принимаем выбранный в [I] контракт.
+	if (ActiveContractId.IsEmpty())
+	{
+		const FHoeContractDef& Chosen = All[SelectedContractCursor];
+		ActiveContractId = Chosen.Id;
+		ActiveContractProgress = 0;
+
+		UE_LOG(LogHoePlayerEcon, Log, TEXT("[HOE] %s принял контракт %s (%s, %s)"),
+			*Callsign, *Chosen.Id, FHoeContractLibrary::GetTypeLabel(Chosen.Type),
+			*UHoeFactionComponent::GetFactionDisplayName(Chosen.FactionId).ToString());
+
+		AHoeCharacter::NotifyActorToast(
+			OwnerActor,
+			159,
+			4.8f,
+			FColor::Yellow,
+			FString::Printf(TEXT("Принят #%d/%d [%s]: «%s» — %s (%s)"),
+				SelectedContractCursor + 1,
+				All.Num(),
+				FHoeContractLibrary::GetTypeLabel(Chosen.Type),
+				*Chosen.Title.ToString(),
+				*FHoeContractLibrary::FormatRequirement(Chosen, 0, Inventory),
+				*Chosen.Briefing));
+		return;
+	}
+
+	// 2) Есть активный договор — проверяем готовность к сдаче.
+	FHoeContractDef ActiveDef;
+	int32 ActiveIndex = 0;
+	if (!FHoeContractLibrary::FindById(ActiveContractId, ActiveDef, &ActiveIndex))
+	{
+		ActiveContractId.Reset();
+		ActiveContractProgress = 0;
+		return;
+	}
+
+	if (FHoeContractLibrary::IsReadyToTurnIn(ActiveDef, ActiveContractProgress, Inventory))
+	{
+		if (ActiveDef.Type == EHoeContractType::Collect)
+		{
+			if (!ActiveDef.RequireItemId.IsNone() && ActiveDef.RequireItemCount > 0)
+			{
+				Inventory->TryConsume(ActiveDef.RequireItemId, ActiveDef.RequireItemCount);
+			}
+			if (ActiveDef.RequireBrass > 0)
+			{
+				Inventory->TryConsume(FHoeCraftLibrary::BrassId(), ActiveDef.RequireBrass);
+			}
+			if (ActiveDef.RequireVein > 0)
+			{
+				Inventory->TryConsume(FHoeCraftLibrary::VeinId(), ActiveDef.RequireVein);
+			}
+		}
+
+		if (ActiveDef.RewardBrass > 0)
+		{
+			Inventory->AddItem(FHoeCraftLibrary::BrassId(), ActiveDef.RewardBrass);
+		}
+		if (ActiveDef.RewardVein > 0)
+		{
+			Inventory->AddItem(FHoeCraftLibrary::VeinId(), ActiveDef.RewardVein);
+		}
+		if (ActiveDef.RewardWheels > 0)
+		{
+			AddWheels(ActiveDef.RewardWheels, TEXT("Сдача контракта кассы"));
+		}
+		if (!ActiveDef.FactionId.IsNone() && ActiveDef.RepGain > 0)
+		{
+			Factions->AddRep(ActiveDef.FactionId, ActiveDef.RepGain);
+		}
+
+		++CompletedContractsTotal;
+		const int32 NewStep = Factions->GetStepIndex(ActiveDef.FactionId);
+		const FString RankTitle = UHoeFactionComponent::GetStepName(NewStep).ToString();
+
+		UE_LOG(LogHoePlayerEcon, Log, TEXT("[HOE] %s сдал контракт %s (всего %d): колёс +%d, репутация %s +%d -> ст.%d (%s)"),
+			*Callsign, *ActiveDef.Id, CompletedContractsTotal, ActiveDef.RewardWheels,
+			*UHoeFactionComponent::GetFactionDisplayName(ActiveDef.FactionId).ToString(),
+			ActiveDef.RepGain, NewStep, *RankTitle);
+
+		ActiveContractId.Reset();
+		ActiveContractProgress = 0;
+		SelectedContractCursor = (ActiveIndex + 1) % All.Num();
+
+		AHoeCharacter::NotifyActorToast(
+			OwnerActor,
+			159,
+			5.0f,
+			FColor::Green,
+			FString::Printf(TEXT("Сдано (%d): «%s» -> %s [ранг: %s, ст.%d]"),
+				CompletedContractsTotal,
+				*ActiveDef.Title.ToString(),
+				*FHoeContractLibrary::FormatReward(ActiveDef),
+				*RankTitle,
+				NewStep));
+		return;
+	}
+
+	// 3) Контракт ещё не выполнен: если игрок перелистнул [I] на другой заказ, переоформляем его без штрафа.
+	const FHoeContractDef& CursorDef = All[SelectedContractCursor];
+	if (CursorDef.Id != ActiveDef.Id)
+	{
+		ActiveContractId = CursorDef.Id;
+		ActiveContractProgress = 0;
+
+		AHoeCharacter::NotifyActorToast(
+			OwnerActor,
+			159,
+			4.5f,
+			FColor::Yellow,
+			FString::Printf(TEXT("Переоформлено на #%d/%d [%s]: «%s» — %s"),
+				SelectedContractCursor + 1,
+				All.Num(),
+				FHoeContractLibrary::GetTypeLabel(CursorDef.Type),
+				*CursorDef.Title.ToString(),
+				*FHoeContractLibrary::FormatRequirement(CursorDef, 0, Inventory)));
+		return;
+	}
+
+	// Иначе напоминаем текущий прогресс.
+	AHoeCharacter::NotifyActorToast(
+		OwnerActor,
+		160,
+		4.0f,
+		FColor::Orange,
+		FString::Printf(TEXT("В работе: «%s» — %s (или выбери другой в [I] и нажми [E])"),
+			*ActiveDef.Title.ToString(),
+			*FHoeContractLibrary::FormatRequirement(ActiveDef, ActiveContractProgress, Inventory)));
+}
+
+bool UHoeSocialEconomyComponent::NotifyEnemyKilled(const AActor* DeadEnemy)
+{
+	AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority() || ActiveContractId.IsEmpty() || !DeadEnemy)
+	{
+		return false;
+	}
+
+	FHoeContractDef ActiveDef;
+	if (!FHoeContractLibrary::FindById(ActiveContractId, ActiveDef) || ActiveDef.Type != EHoeContractType::Kill)
+	{
+		return false;
+	}
+
+	if (!FHoeContractLibrary::MatchesEnemyTarget(DeadEnemy, ActiveDef.TargetEnemyTag))
+	{
+		return false;
+	}
+
+	const int32 Target = FMath::Max(1, ActiveDef.KillCount);
+	if (ActiveContractProgress >= Target)
+	{
+		return false;
+	}
+
+	++ActiveContractProgress;
+	const bool bDone = (ActiveContractProgress >= Target);
+
+	AHoeCharacter::NotifyActorToast(
+		OwnerActor,
+		175,
+		4.0f,
+		bDone ? FColor::Green : FColor::Yellow,
+		bDone
+			? FString::Printf(TEXT("[Контракт готов!] «%s» (%d/%d) — вернись к кассе [E]!"),
+				*ActiveDef.Title.ToString(), ActiveContractProgress, Target)
+			: FString::Printf(TEXT("[Контракт · Зачистка] «%s»: %d/%d"),
+				*ActiveDef.Title.ToString(), ActiveContractProgress, Target));
+
+	return true;
+}
+
+bool UHoeSocialEconomyComponent::NotifyLandmarkSurveyed(FName LandmarkTag, bool bUniversalFieldBeacon, const FString& LandmarkTitle)
+{
+	AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority() || ActiveContractId.IsEmpty())
+	{
+		return false;
+	}
+
+	FHoeContractDef ActiveDef;
+	if (!FHoeContractLibrary::FindById(ActiveContractId, ActiveDef) || ActiveDef.Type != EHoeContractType::Explore)
+	{
+		return false;
+	}
+
+	const bool bTagMatches = ActiveDef.TargetLandmarkTag.IsNone()
+		|| bUniversalFieldBeacon
+		|| ActiveDef.TargetLandmarkTag == LandmarkTag;
+	if (!bTagMatches)
+	{
+		AHoeCharacter::NotifyActorToast(
+			OwnerActor,
+			176,
+			3.8f,
+			FColor::Orange,
+			FString::Printf(TEXT("[Чутьё · %s] Веха проверена, но контракт «%s» ждёт: %s"),
+				*LandmarkTitle,
+				*ActiveDef.Title.ToString(),
+				*FHoeContractLibrary::GetLandmarkTagLabel(ActiveDef.TargetLandmarkTag)));
+		return true;
+	}
+
+	const int32 Target = FMath::Max(1, ActiveDef.ExploreCount);
+	if (ActiveContractProgress >= Target)
+	{
+		AHoeCharacter::NotifyActorToast(
+			OwnerActor,
+			176,
+			3.2f,
+			FColor::Green,
+			FString::Printf(TEXT("[Чутьё] Промер по «%s» уже завершён (%d/%d) — сдай на кассе [E]!"),
+				*ActiveDef.Title.ToString(), ActiveContractProgress, Target));
+		return true;
+	}
+
+	++ActiveContractProgress;
+	const bool bDone = (ActiveContractProgress >= Target);
+
+	AHoeCharacter::NotifyActorToast(
+		OwnerActor,
+		176,
+		4.2f,
+		bDone ? FColor::Green : FColor::Cyan,
+		bDone
+			? FString::Printf(TEXT("[Чутьё · Контракт готов!] «%s» (%d/%d, %s) — сдай на кассе [E]!"),
+				*ActiveDef.Title.ToString(), ActiveContractProgress, Target, *LandmarkTitle)
+			: FString::Printf(TEXT("[Чутьё · Промер засчитан] «%s»: %d/%d (%s)"),
+				*ActiveDef.Title.ToString(), ActiveContractProgress, Target, *LandmarkTitle));
+
+	return true;
+}
+
+bool UHoeSocialEconomyComponent::IsActiveContractReady(const UHoeInventoryComponent* Inventory) const
+{
+	if (ActiveContractId.IsEmpty())
+	{
+		return false;
+	}
+	FHoeContractDef ActiveDef;
+	if (!FHoeContractLibrary::FindById(ActiveContractId, ActiveDef))
+	{
+		return false;
+	}
+	return FHoeContractLibrary::IsReadyToTurnIn(ActiveDef, ActiveContractProgress, Inventory);
+}
+
+FString UHoeSocialEconomyComponent::BuildContractHudLine(const UHoeInventoryComponent* Inventory) const
+{
+	const TArray<FHoeContractDef> All = FHoeContractLibrary::GetAvailableContracts();
+	if (All.Num() == 0)
+	{
+		return TEXT("Контракты: каталог пуст");
+	}
+
+	if (!ActiveContractId.IsEmpty())
+	{
+		FHoeContractDef ActiveDef;
+		int32 ActiveIdx = 0;
+		if (FHoeContractLibrary::FindById(ActiveContractId, ActiveDef, &ActiveIdx))
+		{
+			const bool bReady = FHoeContractLibrary::IsReadyToTurnIn(ActiveDef, ActiveContractProgress, Inventory);
+			return FString::Printf(TEXT("Контракт #%d/%d [%s]: «%s» (%s)%s · сдано: %d"),
+				ActiveIdx + 1,
+				All.Num(),
+				FHoeContractLibrary::GetTypeLabel(ActiveDef.Type),
+				*ActiveDef.Title.ToString(),
+				*FHoeContractLibrary::FormatRequirement(ActiveDef, ActiveContractProgress, Inventory),
+				bReady ? TEXT(" [ГОТОВО -> касса E]") : TEXT(""),
+				CompletedContractsTotal);
+		}
+		return FString::Printf(TEXT("Контракт (слух): %s · прогресс %d · сдано: %d"),
+			*ActiveContractId, ActiveContractProgress, CompletedContractsTotal);
+	}
+
+	const int32 Idx = FMath::Clamp(SelectedContractCursor, 0, All.Num() - 1);
+	const FHoeContractDef& Preview = All[Idx];
+	return FString::Printf(TEXT("Ведомость [I] #%d/%d (%s): «%s» — касса [E] · сдано: %d"),
+		Idx + 1,
+		All.Num(),
+		FHoeContractLibrary::GetTypeLabel(Preview.Type),
+		*Preview.Title.ToString(),
+		CompletedContractsTotal);
 }
 
 void UHoeSocialEconomyComponent::OnRep_Wheels()

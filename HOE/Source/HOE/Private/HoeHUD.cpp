@@ -82,15 +82,19 @@ void AHoeHUD::DrawHUD()
 		DrawText(FString::Printf(TEXT("Состояние: %s"), StateToString(State)), StateColor, Margin, Y + 2.0f);
 	}
 
-	// Резонанс-погода (спринт 6): текущее состояние зоны.
+	// Резонанс-погода и 6 публичных «Явлений» (спринты 6, 14 — эпик E6): текущее состояние зоны и активное Явление.
 	if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 	{
 		const EHoeResonanceState Resonance = Weather->GetState();
+		const EHoeManifestationType Manif = Weather->GetActiveManifestation();
 		FLinearColor WeatherColor = FLinearColor::White;
 		if (Resonance == EHoeResonanceState::Alarm) { WeatherColor = FLinearColor(1.0f, 0.55f, 0.1f); }
 		else if (Resonance == EHoeResonanceState::Manifest) { WeatherColor = FLinearColor(0.6f, 0.4f, 0.95f); }
 
-		DrawText(FString::Printf(TEXT("Резонанс: %s"), AHoeWeatherDirector::GetStateName(Resonance)), WeatherColor, Margin, Y + 26.0f);
+		const FString ManifSuffix = (Manif != EHoeManifestationType::None)
+			? FString::Printf(TEXT(" · Явление [O]: %s"), AHoeManifestationSite::GetTypeName(Manif))
+			: TEXT(" · [0 — цикл | O — Явление]");
+		DrawText(FString::Printf(TEXT("Резонанс: %s%s"), AHoeWeatherDirector::GetStateName(Resonance), *ManifSuffix), WeatherColor, Margin, Y + 26.0f);
 	}
 
 	// Крафт и контур имплантов (спринты 8, 12 — эпик E5): ресурсы, выбранный чертёж (Z/R), слоты тела и вес жилы.
@@ -156,10 +160,22 @@ void AHoeHUD::DrawHUD()
 			Margin, Y + 116.0f);
 	}
 
-	// Репутация фракций (спринт 10): рисуется строго на Canvas локального игрока (без общего GEngine в PIE).
+	// Репутация фракций (спринт 10, 14: 25 ступеней): рисуется строго на Canvas локального игрока.
 	if (const UHoeFactionComponent* Factions = Pawn->FindComponentByClass<UHoeFactionComponent>())
 	{
 		DrawText(Factions->BuildHudSummaryLine(), FLinearColor(0.78f, 0.82f, 0.90f), Margin, Y + 138.0f);
+	}
+
+	// Контракты «Пепельного бора» (спринт 14, эпик E3: 30 контрактов Collect / Kill / Explore + слухи таверны).
+	if (const UHoeSocialEconomyComponent* Econ = Pawn->FindComponentByClass<UHoeSocialEconomyComponent>())
+	{
+		const UHoeInventoryComponent* InvForContract = Pawn->FindComponentByClass<UHoeInventoryComponent>();
+		const bool bReady = Econ->IsActiveContractReady(InvForContract);
+		DrawText(
+			Econ->BuildContractHudLine(InvForContract),
+			bReady ? FLinearColor(0.35f, 1.0f, 0.50f) : FLinearColor(0.92f, 0.88f, 0.65f),
+			Margin,
+			Y + 160.0f);
 	}
 
 	// Персональная лента уведомлений игрока (крафт, Z/R чертёж, аукцион, цех, почта, контракты, бой):
@@ -169,7 +185,7 @@ void AHoeHUD::DrawHUD()
 		TArray<FHoeHudToast> ActiveToasts;
 		HoeChar->GatherActiveHudToasts(ActiveToasts);
 
-		float ToastY = Y + 168.0f;
+		float ToastY = Y + 190.0f;
 		constexpr float ToastHeight = 20.0f;
 		constexpr float ToastGap = 4.0f;
 		const float MaxToastWidth = FMath::Max(260.0f, Canvas->SizeX - Margin * 2.0f);

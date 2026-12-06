@@ -1,12 +1,16 @@
 #include "Interaction/HoeResourceNode.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeTaintComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Weather/HoeWeatherDirector.h"
 
 #include "Engine/Engine.h"
+#include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeNode, Log, All);
@@ -51,15 +55,50 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 	{
 		if (UHoeInventoryComponent* Inventory = InstigatorPawn->FindComponentByClass<UHoeInventoryComponent>())
 		{
-			Inventory->AddItem(ResourceId, 1);
-			UE_LOG(LogHoeNode, Log, TEXT("[HOE] Нода %s: добыто +1 (осталось зарядов %d)"), *ResourceId.ToString(), Charges);
+			// Множители Резонанс-погоды (docs/04 §8, эпик E6): Тревога -> жила ×1.5; Явь -> вся добыча ×3 (+1 Тлен за живую жилу).
+			int32 YieldAmount = 1;
+			FString WeatherSuffix;
+			if (UWorld* World = GetWorld())
+			{
+				if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(
+						UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
+				{
+					const EHoeResonanceState State = Weather->GetState();
+					if (State == EHoeResonanceState::Manifest)
+					{
+						YieldAmount = 3;
+						WeatherSuffix = TEXT(" [Явь ×3]");
+						if (ResourceId == FHoeCraftLibrary::VeinId())
+						{
+							if (UHoeTaintComponent* Taint = InstigatorPawn->FindComponentByClass<UHoeTaintComponent>())
+							{
+								Taint->AddTaint(1);
+								WeatherSuffix += TEXT(" (+1 Тлен)");
+							}
+						}
+					}
+					else if (State == EHoeResonanceState::Alarm && ResourceId == FHoeCraftLibrary::VeinId())
+					{
+						if ((Charges % 2) == 0)
+						{
+							YieldAmount = 2;
+							WeatherSuffix = TEXT(" [Тревога: жила ×1.5]");
+						}
+					}
+				}
+			}
+
+			Inventory->AddItem(ResourceId, YieldAmount);
+			UE_LOG(LogHoeNode, Log, TEXT("[HOE] Нода %s: добыто +%d (осталось зарядов %d)"),
+				*ResourceId.ToString(), YieldAmount, Charges);
 
 			AHoeCharacter::NotifyActorToast(
 				InstigatorPawn,
 				154,
 				1.8f,
-				FColor::Green,
-				FString::Printf(TEXT("Добыто: %s +1 (осталось %d)"), *GetResourceDisplayName(), Charges));
+				YieldAmount > 1 ? FColor::Cyan : FColor::Green,
+				FString::Printf(TEXT("Добыто: %s +%d%s (осталось %d)"),
+					*GetResourceDisplayName(), YieldAmount, *WeatherSuffix, Charges));
 		}
 	}
 

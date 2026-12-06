@@ -1,8 +1,16 @@
 #include "Components/HoeHealthComponent.h"
+#include "Character/HoeCharacter.h"
+#include "Components/HoeTaintComponent.h"
+#include "Economy/HoeSocialEconomyComponent.h"
+#include "Enemy/HoeDummyEnemy.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/DamageEvents.h"
+#include "Engine/World.h"
 #include "GameFramework/Controller.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeHealth, Log, All);
@@ -37,12 +45,29 @@ void UHoeHealthComponent::BeginPlay()
 	Broadcast();
 }
 
+void UHoeHealthComponent::RecordAttacker(APawn* AttackerPawn)
+{
+	if (AttackerPawn && AttackerPawn->IsA<AHoeCharacter>())
+	{
+		LastAttackerPawn = AttackerPawn;
+	}
+}
+
 void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser)
 {
 	// TakeDamage обрабатывается движком только на сервере — сюда клиент не попадает.
 	if (bDead || Damage <= 0.0f)
 	{
 		return;
+	}
+
+	if (APawn* InstigatorPawn = InstigatedBy ? InstigatedBy->GetPawn() : nullptr)
+	{
+		RecordAttacker(InstigatorPawn);
+	}
+	else if (APawn* CauserPawn = Cast<APawn>(DamageCauser))
+	{
+		RecordAttacker(CauserPawn);
 	}
 
 	Current = FMath::Clamp(Current - Damage, 0.0f, Max);
@@ -52,6 +77,56 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 	{
 		bDead = true;
 		UE_LOG(LogHoeHealth, Log, TEXT("[HOE] %s погиб (источник: %s)"), *GetNameSafe(DamagedActor), *GetNameSafe(DamageCauser));
+
+		// Kill-контракты и правило пощады «Пепельного бора» (спринт 14, эпики E3/E6).
+		if (DamagedActor && DamagedActor->IsA<AHoeDummyEnemy>())
+		{
+			APawn* KillerPawn = LastAttackerPawn.Get();
+			if (!KillerPawn)
+			{
+				if (UWorld* World = GetWorld())
+				{
+					float BestDistSq = 2500.0f * 2500.0f;
+					for (int32 i = 0; i < UGameplayStatics::GetNumPlayerControllers(World); ++i)
+					{
+						APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
+						APawn* Candidate = PC ? PC->GetPawn() : nullptr;
+						if (Candidate && Candidate->IsA<AHoeCharacter>())
+						{
+							const float DistSq = FVector::DistSquared(Candidate->GetActorLocation(), DamagedActor->GetActorLocation());
+							if (DistSq <= BestDistSq)
+							{
+								BestDistSq = DistSq;
+								KillerPawn = Candidate;
+							}
+						}
+					}
+				}
+			}
+
+			if (KillerPawn)
+			{
+				if (UHoeSocialEconomyComponent* Econ = KillerPawn->FindComponentByClass<UHoeSocialEconomyComponent>())
+				{
+					Econ->NotifyEnemyKilled(DamagedActor);
+				}
+
+				if (DamagedActor->Tags.Contains(TEXT("EchoPilgrim")))
+				{
+					if (UHoeTaintComponent* Taint = KillerPawn->FindComponentByClass<UHoeTaintComponent>())
+					{
+						Taint->AddTaint(2);
+						AHoeCharacter::NotifyActorToast(
+							KillerPawn,
+							179,
+							4.0f,
+							FColor::Orange,
+							TEXT("Убит мирный паломник-Эхо без обряда пощады: Тлен +2 («тварь не виновата»)"));
+					}
+				}
+			}
+		}
+
 		OnDied.Broadcast();
 	}
 	else

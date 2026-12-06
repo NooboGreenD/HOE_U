@@ -4,6 +4,8 @@
 #include "Economy/HoeEconomyTypes.h"
 #include "HoeSocialEconomyComponent.generated.h"
 
+class AActor;
+class UHoeFactionComponent;
 class UHoeInventoryComponent;
 
 /**
@@ -74,6 +76,14 @@ public:
 		FString& OutDisplayName,
 		int32& OutSuggestedPriceWheels) const;
 
+	// --- Контур контрактов «Пепельного бора» (спринт 14, эпик E3: 30 контрактов Collect / Kill / Explore) ---
+	void CycleContractCursor();
+	void InteractWithContractBoard(UHoeInventoryComponent* Inventory, UHoeFactionComponent* Factions);
+	bool NotifyEnemyKilled(const AActor* DeadEnemy);
+	bool NotifyLandmarkSurveyed(FName LandmarkTag, bool bUniversalFieldBeacon, const FString& LandmarkTitle);
+	bool IsActiveContractReady(const UHoeInventoryComponent* Inventory) const;
+	FString BuildContractHudLine(const UHoeInventoryComponent* Inventory) const;
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -111,6 +121,18 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_Inbox)
 	TArray<FHoeMailMessage> Inbox;
+
+	UPROPERTY(Replicated)
+	int32 SelectedContractCursor = 0;
+
+	UPROPERTY(Replicated)
+	FString ActiveContractId;
+
+	UPROPERTY(Replicated)
+	int32 ActiveContractProgress = 0;
+
+	UPROPERTY(Replicated)
+	int32 CompletedContractsTotal = 0;
 
 	int32 LastNotifiedDeliveredCount = 0;
 	FTimerHandle MailTransitTimerHandle;

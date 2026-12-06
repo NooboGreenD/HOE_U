@@ -8,6 +8,7 @@
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Weather/HoeManifestationSite.h"
 
 #include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
@@ -265,6 +266,10 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 			{
 				Node->OnWeaponHit(Pawn);
 			}
+			else if (AHoeManifestationSite* Site = Cast<AHoeManifestationSite>(Hit.GetActor()))
+			{
+				Site->OnWeaponHit(Pawn);
+			}
 		}
 	}
 
@@ -475,6 +480,10 @@ void UHoeCombatComponent::TryShove(const FVector& Direction)
 			ACharacter* Target = Cast<ACharacter>(Hit.GetActor());
 			if (Target && Target != Pawn)
 			{
+				if (UHoeHealthComponent* TargetHealth = Target->FindComponentByClass<UHoeHealthComponent>())
+				{
+					TargetHealth->RecordAttacker(Pawn);
+				}
 				Target->LaunchCharacter(Forward * S.ShoveLaunchHorizontal + FVector(0.0f, 0.0f, S.ShoveLaunchVertical), true, false);
 				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Толчок: %s (фатален у обрыва)"), *Target->GetName());
 				ScreenMsg(131, FColor::Turquoise, TEXT("Толчок!"));

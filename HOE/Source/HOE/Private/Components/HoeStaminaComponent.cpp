@@ -2,7 +2,9 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Weather/HoeWeatherDirector.h"
 
+#include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
 
 UHoeStaminaComponent::UHoeStaminaComponent()
@@ -72,7 +74,20 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 	}
 	if (const UHoeInventoryComponent* InvComp = Inventory.Get())
 	{
-		Multiplier *= 1.0f + InvComp->GetTotalRegenBonusPct() / 100.0f;
+		float ImplantRegenPct = InvComp->GetTotalRegenBonusPct();
+		// В Тревогу/Явь при Тлене ≥25 живые швы сбоят (docs/04 §8: «отказы имплантов»): бонус регена имплантов урезается вдвое.
+		if (ImplantRegenPct > 0.0f && Taint.IsValid() && Taint->GetTaint() >= 25)
+		{
+			if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(
+					UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
+			{
+				if (Weather->GetState() != EHoeResonanceState::Calm)
+				{
+					ImplantRegenPct *= 0.5f;
+				}
+			}
+		}
+		Multiplier *= 1.0f + ImplantRegenPct / 100.0f;
 	}
 
 	Current = FMath::Min(Current + S.StaminaRegenPerSecond * Multiplier * DeltaTime, Max);

@@ -7,10 +7,14 @@
 // (Инклуды строго ДО .generated.h — UHT требует его последним.)
 #include "Interfaces/IHttpRequest.h"
 #include "Interfaces/IHttpResponse.h"
+#include "Weather/HoeManifestationSite.h"
 
 #include "HoeWeatherDirector.generated.h"
 
-/** Состояние зоны Резонанса (docs/02 §73 — «сердцебиение мира»). */
+class APawn;
+class UWorld;
+
+/** Состояние зоны Резонанса (docs/02 §73, docs/04 §8 — «сердцебиение мира»). */
 UENUM(BlueprintType)
 enum class EHoeResonanceState : uint8
 {
@@ -22,18 +26,10 @@ enum class EHoeResonanceState : uint8
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHoeOnResonanceChanged, EHoeResonanceState, NewState);
 
 /**
- * Резонанс-погода прототипа (спринт 6, docs/07 §4): переключение состояний
- * зоны без рестарта. Сервер-авторитет: логика и эффекты — на сервере,
- * клиентам состояние реплицируется (OnRep).
- *
- * Источник состояния (docs/02 §73: цикл Мельницы, действия игроков, триггеры):
- * - авто-цикл (по умолчанию): Покой 20 с -> Тревога 15 с -> Явь 10 с;
- * - метасервер-мок (MetaServerUrl): HTTP-опрос 1 Гц, RTT логируется (цель гейта < 200 мс);
- * - ручная клавиша 0 (RPC на сервер).
- *
- * Эффекты прототипа: Тревога — спавн +1 Walker каждому игроку (спавн-таблица
- * серого бокса); Явь — «зона просыпается»: открытие всех пар-шлюзов через
- * реестр интерактивов. Спавн-таблицы полные и Niagara-визуалы — следующий шаг.
+ * Директор Резонанс-погоды и публичных «Явлений» (спринты 6, 14 — эпик E6; docs/04 §8, docs/07 §3):
+ * - Покой: штатная гравитация (1.0), добыча нод ×1;
+ * - Тревога: спавн гончих Walker, повышенная отдача живой жилы (×1.5), нагрузка на швы при Тлене ≥25;
+ * - Явь: открытие пар-шлюзов, аномальная гравитация Наследия, богатая добыча нод ×3 и запуск одного из 6 публичных «Явлений».
  */
 UCLASS()
 class HOE_API AHoeWeatherDirector : public AActor
@@ -51,11 +47,25 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
 	EHoeResonanceState GetState() const { return CurrentState; }
 
+	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
+	EHoeManifestationType GetActiveManifestation() const { return ActiveManifestation; }
+
 	/** Русское имя состояния (HUD/логи). */
 	static const TCHAR* GetStateName(EHoeResonanceState State);
 
+	/** Синхронизация гравитации персонажей (Покой 1.0 / Явь 0.68 / купол Осколка 0.45) на сервере и клиентах. */
+	static void RefreshCharacterGravity(UWorld* World);
+
 	/** Переход к следующему состоянию по кругу (сервер). */
 	void AdvanceState();
+
+	/** Принудительно установить состояние Резонанса (сервер). */
+	void ForceSetState(EHoeResonanceState NewState);
+
+	/** Развернуть следующее из 6 публичных «Явлений» Пепельного бора (авто при Яви или по клавише O). */
+	AHoeManifestationSite* SpawnNextManifestation(APawn* PreferredAnchorPawn = nullptr, bool bForceReplaceExisting = false);
+
+	void NotifyManifestationEnded(AHoeManifestationSite* EndedSite);
 
 protected:
 	virtual void BeginPlay() override;
@@ -67,6 +77,9 @@ private:
 
 	UFUNCTION()
 	void OnRep_State();
+
+	UFUNCTION()
+	void OnRep_ActiveManifestation();
 
 	// --- Логика (сервер) ---
 	void SetState(EHoeResonanceState NewState);
@@ -80,6 +93,12 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_State)
 	EHoeResonanceState CurrentState = EHoeResonanceState::Calm;
+
+	UPROPERTY(ReplicatedUsing = OnRep_ActiveManifestation)
+	EHoeManifestationType ActiveManifestation = EHoeManifestationType::None;
+
+	TWeakObjectPtr<AHoeManifestationSite> ActiveSite;
+	int32 NextManifestationIndex = 0;
 
 	FTimerHandle CycleTimerHandle;
 	FTimerHandle PollTimerHandle;
