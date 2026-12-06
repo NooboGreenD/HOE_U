@@ -23,9 +23,39 @@ hoe.AutoBuildBorPassazh 1
 (работает в Standalone / Listen-Server / Dedicated Server; на чистом клиенте не спавнится).
 По умолчанию **выключено (0)**, чтобы не менять текущие тесты.
 
-## Способ C — ручной .umap (для художников/левел-дизайнеров)
-См. [LEVEL_BORPASSAZH_PROTOTYPE.md](LEVEL_BORPASSAZH_PROTOTYPE.md) и скрипт
-`tools/ue-editor/build_borpassazh_level.py` (запускать в Python-консоли редактора).
+## Способ C — ручной `.umap` (для художников/левел-дизайнеров)
+
+`.umap` — это **бинарный ассет уровня**, который создаётся внутри редактора UE (из этой
+среды я сгенерировать его не могу). Но создать его проще всего **одной командой** через
+`tools/ue-editor/build_borpassazh_level.py` — скрипт сам создаёт `BorPassazh.umap`,
+заселяет актёров и сохраняет карту.
+
+**Подготовка (один раз):**
+1. В редакторе: `Edit → Plugins` → включить **Python Editor Script Plugin** и
+   **Editor Scripting Utilities** → перезапустить редактор.
+2. Открыть Python-консоль: `Output Log` → выпадающий список слева переключить на **Python**,
+   либо `Tools → Execute Python Script`.
+
+**Вариант C1 — одной командой (рекомендуется):**
+```python
+import sys; sys.path.append(r"<путь к HOE_U/tools/ue-editor>")
+import build_borpassazh_level as b
+b.build()                                  # создаст /Game/HOE/Maps/BorPassazh, заселит, сохранит
+# b.build("/Game/HOE/Maps/BorPassazh")     # явный путь при необходимости
+```
+В `Content/HOE/Maps/BorPassazh.umap` появится готовая карта. Если карта уже есть — скрипт
+дозаселяет текущий открытый уровень (откройте `BorPassazh` перед запуском).
+
+**Вариант C2 — чисто вручную (без скрипта):**
+1. `Content Browser → ПКМ → Level` (или `File → New Level → Empty`), сохранить как
+   `BorPassazh` в `Content/HOE/Maps/`.
+2. Расставить актёры вручную по таблице из [LEVEL_BORPASSAZH_PROTOTYPE.md](LEVEL_BORPASSAZH_PROTOTYPE.md)
+   (либо запустить `b.build()` уже на открытой пустой карте — он добавит актёры).
+3. Добавить террейн/свет/навмеш/DataLayers погоды по той же спецификации.
+
+**В Git:** `.umap`/`.uasset` — бинарники под **git-lfs** (см. `docs/09 §10`). Агент их в репозиторий
+не коммитит; вы коммитите карту сами: `git lfs lock Content/HOE/Maps/BorPassazh.umap` →
+`git add` → `git commit` (правило «один владелец на ассет»). Обычный текст (C++/конфиги/Python) — без LFS.
 
 ## Проверка (чек-лист)
 - [ ] У перрона стоит Вагон 3 (VWS) на стыке 36 м; `SplinePoint(0) = (-3250, 260, 0)`.

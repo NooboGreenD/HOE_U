@@ -59,6 +59,20 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 
 ## 5. Как собрать
 
-См. `tools/ue-editor/build_borpassazh_level.py` и `docs/QUICKSTART_LEVEL_BORPASSAZH.md`.
-Процедурный путь (без редактора): в PIE ввести `hoe.BuildBorPassazhLevel` или `hoe.AutoBuildBorPassazh 1`
-перед загрузкой карты.
+**Один клик (рекомендуется):** `tools/ue-editor/build_borpassazh_level.py` сам создаёт
+`/Game/HOE/Maps/BorPassazh` (`.umap`), заселяет все актёры по таблице §2 и сохраняет карту.
+Перед запуском в редакторе включите плагины **Python Editor Script Plugin** и
+**Editor Scripting Utilities**, затем в Python-консоли:
+```python
+import sys; sys.path.append(r"<путь к HOE_U/tools/ue-editor>")
+import build_borpassazh_level as b
+b.build()
+```
+Координаты скрипта идентичны этой спецификации и C++ `UHoeLevelBootstrapSubsystem`.
+
+**Процедурный путь (без редактора / для плейтеста):** в PIE ввести
+`hoe.BuildBorPassazhLevel` или `hoe.AutoBuildBorPassazh 1` перед загрузкой карты
+(см. `docs/QUICKSTART_LEVEL_BORPASSAZH.md`).
+
+**В Git:** `.umap` — бинарник под git-lfs (`docs/09 §10`); коммитите карту сами
+(`git lfs lock` → `git add` → `git commit`), агент бинарники не коммитит.
