@@ -30,7 +30,7 @@
 #include "Serialization/JsonWriter.h"
 #include "TimerManager.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogHoeShard, Log, All);
+DEFINE_LOG_CATEGORY_STATIC(LogHoeShardTopology, Log, All);
 
 namespace HoeShard
 {
@@ -75,14 +75,14 @@ namespace HoeShard
 		UHoeShardSubsystem* Shard = FindActive();
 		if (!Shard)
 		{
-			UE_LOG(LogHoeShard, Display, TEXT("[SHARD] Топология не активна (нет -HoeShardZone=, клиент или PIE)"));
+			UE_LOG(LogHoeShardTopology, Display, TEXT("[SHARD] Топология не активна (нет -HoeShardZone=, клиент или PIE)"));
 			return;
 		}
 		TArray<FString> Lines;
 		Shard->BuildStatusReport().ParseIntoArrayLines(Lines);
 		for (const FString& Line : Lines)
 		{
-			UE_LOG(LogHoeShard, Display, TEXT("%s"), *Line);
+			UE_LOG(LogHoeShardTopology, Display, TEXT("%s"), *Line);
 		}
 	}
 
@@ -91,12 +91,12 @@ namespace HoeShard
 		UHoeShardSubsystem* Shard = FindActive();
 		if (!Shard)
 		{
-			UE_LOG(LogHoeShard, Warning, TEXT("[SHARD] hoe.Shard.Push: топология не активна"));
+			UE_LOG(LogHoeShardTopology, Warning, TEXT("[SHARD] hoe.Shard.Push: топология не активна"));
 			return;
 		}
 		const int32 Index = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : -1;
 		const int32 Pushed = Shard->DebugPushAcrossBorder(Index);
-		UE_LOG(LogHoeShard, Display, TEXT("[SHARD] hoe.Shard.Push: за границу переброшено игроков: %d"), Pushed);
+		UE_LOG(LogHoeShardTopology, Display, TEXT("[SHARD] hoe.Shard.Push: за границу переброшено игроков: %d"), Pushed);
 	}
 
 	static FAutoConsoleCommand CCmdShardStatus(
@@ -134,7 +134,7 @@ void UHoeShardSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	const FHoeShardZoneDef* Found = S.Zones.FindByPredicate([&ZoneArg](const FHoeShardZoneDef& Z) { return Z.Name.ToString().Equals(ZoneArg, ESearchCase::IgnoreCase); });
 	if (!Found)
 	{
-		UE_LOG(LogHoeShard, Error, TEXT("[SHARD] Зона «%s» не описана в [/Script/HOE.HoeShardSettings] Zones — топология выключена"), *ZoneArg);
+		UE_LOG(LogHoeShardTopology, Error, TEXT("[SHARD] Зона «%s» не описана в [/Script/HOE.HoeShardSettings] Zones — топология выключена"), *ZoneArg);
 		return;
 	}
 	LocalZone = *Found;
@@ -175,7 +175,7 @@ void UHoeShardSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	}
 
 	const FString PingPongNote = (PingPongSeconds > 0.0f) ? FString::Printf(TEXT(", пинг-понг каждые %.0f с"), PingPongSeconds) : FString();
-	UE_LOG(LogHoeShard, Log,
+	UE_LOG(LogHoeShardTopology, Log,
 		TEXT("[SHARD] Зона %s активна: X ∈ [%.0f; %.0f), объявлен %s:%d, метасервер %s, владелец региона=%s, гистерезис %.0f см%s"),
 		*LocalZone.Name.ToString(), LocalZone.MinX, LocalZone.MaxX, *AdvertiseHost, AdvertisePort, *MetaServerUrl,
 		IsRegionAuthority(&InWorld) ? TEXT("да") : TEXT("нет"), S.HandoffHysteresisCm, *PingPongNote);
@@ -185,7 +185,7 @@ void UHoeShardSubsystem::Deinitialize()
 {
 	if (bActive)
 	{
-		UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Зона %s закрыта: handoff out %d · in %d · abort %d · claim-fail %d · пик игроков %d"),
+		UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Зона %s закрыта: handoff out %d · in %d · abort %d · claim-fail %d · пик игроков %d"),
 			*LocalZone.Name.ToString(), HandoffsOut, HandoffsIn, HandoffsAborted, ClaimsFailed, PeakPlayers);
 	}
 	bActive = false;
@@ -337,7 +337,7 @@ void UHoeShardSubsystem::Heartbeat()
 	if (!bIrisReviewLogged && Count >= IrisThreshold)
 	{
 		bIrisReviewLogged = true;
-		UE_LOG(LogHoeShard, Warning,
+		UE_LOG(LogHoeShardTopology, Warning,
 			TEXT("[SHARD] IRIS REVIEW: в зоне %s %d реальных клиентов (порог %d) — пора повторить замер QUICKSTART_IRIS Шаги 1–3 (docs/16 §6.5)"),
 			*LocalZone.Name.ToString(), Count, IrisThreshold);
 	}
@@ -368,7 +368,7 @@ void UHoeShardSubsystem::Heartbeat()
 			{
 				Json->TryGetNumberField(TEXT("zones_alive"), Alive);
 			}
-			UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Метасервер %s (%s), живых зон: %d"),
+			UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Метасервер %s (%s), живых зон: %d"),
 				bOnline ? TEXT("на связи") : TEXT("НЕДОСТУПЕН — границы закрыты"), *Self->MetaServerUrl, static_cast<int32>(Alive));
 		}
 		Self->bMetaServerOnline = bOnline;
@@ -447,14 +447,15 @@ void UHoeShardSubsystem::PollCampaign()
 		const TSharedPtr<FJsonObject>* ZonesObj = nullptr;
 		if (Json->TryGetObjectField(TEXT("by_zone"), ZonesObj) && ZonesObj && ZonesObj->IsValid())
 		{
-			TArray<FString> Keys;
-			(*ZonesObj)->Values.GetKeys(Keys);
-			Keys.Sort();
-			for (const FString& Key : Keys)
+			// UE 5.8: ключи FJsonObject::Values — UE::TSharedString, не FString; идём по статическим зонам из настроек.
+			for (const FHoeShardZoneDef& Zone : UHoeShardSettings::Get().Zones)
 			{
+				const FString Key = Zone.Name.ToString();
 				double Pts = 0.0;
-				(*ZonesObj)->TryGetNumberField(Key, Pts);
-				ByZone += FString::Printf(TEXT("%s%s %d"), ByZone.IsEmpty() ? TEXT("") : TEXT(" · "), *Key, static_cast<int32>(Pts));
+				if ((*ZonesObj)->TryGetNumberField(Key, Pts))
+				{
+					ByZone += FString::Printf(TEXT("%s%s %d"), ByZone.IsEmpty() ? TEXT("") : TEXT(" · "), *Key, static_cast<int32>(Pts));
+				}
 			}
 		}
 		const int64 NewTotal = static_cast<int64>(Total);
@@ -463,7 +464,7 @@ void UHoeShardSubsystem::PollCampaign()
 			Self->ShardCampaignTotal = NewTotal;
 			Self->ShardCampaignByZone = ByZone;
 			const FString Msg = FString::Printf(TEXT("[ЛЕТОПИСЕЦ] Кампания шарда: %lld очков вклада (%s)"), NewTotal, *ByZone);
-			UE_LOG(LogHoeShard, Log, TEXT("[SHARD] %s"), *Msg);
+			UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] %s"), *Msg);
 			for (const TPair<TWeakObjectPtr<APlayerController>, FHoeShardPlayerTrack>& It : Self->Players)
 			{
 				Self->Toast(It.Value.Pawn.Get(), HoeShard::ToastCampaign, FColor::Emerald, Msg);
@@ -597,7 +598,7 @@ void UHoeShardSubsystem::OnPlayerLogin(APlayerController* PC, const FString& Opt
 	Track = FHoeShardPlayerTrack();
 	Track.PlayerId = SanitizeId(UGameplayStatics::ParseOption(Options, TEXT("HoePlayerId")));
 	Track.PendingToken = SanitizeId(UGameplayStatics::ParseOption(Options, TEXT("HoeHandoff")));
-	UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Логин в %s: игрок «%s»%s"), *LocalZone.Name.ToString(),
+	UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Логин в %s: игрок «%s»%s"), *LocalZone.Name.ToString(),
 		Track.PlayerId.IsEmpty() ? TEXT("(без HoePlayerId — слот Resonator_N)") : *Track.PlayerId,
 		Track.PendingToken.IsEmpty() ? TEXT("") : TEXT(", входящий handoff"));
 }
@@ -671,7 +672,7 @@ void UHoeShardSubsystem::LoadFromDisk(AHoeCharacter* Character, const TCHAR* Why
 	if (UHoePersistenceSubsystem* Persist = GetWorld()->GetSubsystem<UHoePersistenceSubsystem>())
 	{
 		const bool bLoaded = Persist->LoadCharacterSnapshot(Character);
-		UE_LOG(LogHoeShard, Log, TEXT("[SHARD] %s: профиль с диска %s"), Why, bLoaded ? TEXT("загружен") : TEXT("не найден — свежий персонаж"));
+		UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] %s: профиль с диска %s"), Why, bLoaded ? TEXT("загружен") : TEXT("не найден — свежий персонаж"));
 	}
 }
 
@@ -726,7 +727,7 @@ void UHoeShardSubsystem::ClaimHandoff(APlayerController* PC, AHoeCharacter* Char
 			Json->TryGetStringField(TEXT("error"), Err);
 		}
 		++Self->ClaimsFailed;
-		UE_LOG(LogHoeShard, Warning, TEXT("[SHARD] Claim handoff отклонён (HTTP %d, %s) — профиль с диска"), Code, *Err);
+		UE_LOG(LogHoeShardTopology, Warning, TEXT("[SHARD] Claim handoff отклонён (HTTP %d, %s) — профиль с диска"), Code, *Err);
 		Self->LoadFromDisk(Char, TEXT("ClaimFallback"));
 		Self->FreezePawn(Char, false);
 		Self->Toast(Char, HoeShard::ToastHandoff, FColor::Orange,
@@ -767,7 +768,7 @@ void UHoeShardSubsystem::FinishArrival(APlayerController* PC, AHoeCharacter* Cha
 		Track->ArrivedAt = GetWorld()->GetTimeSeconds();
 	}
 	const UHoeSocialEconomyComponent* Econ = Character->FindComponentByClass<UHoeSocialEconomyComponent>();
-	UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Handoff IN -> %s: %s, снапшот %s, колёсы %d, токен→claim %d мс"),
+	UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Handoff IN -> %s: %s, снапшот %s, колёсы %d, токен→claim %d мс"),
 		*LocalZone.Name.ToString(), Econ ? *Econ->GetSlotSlug() : TEXT("?"), bApplied ? TEXT("применён") : TEXT("НЕ применён"),
 		Econ ? Econ->GetWheels() : 0, LatencyMs);
 	Toast(Character, HoeShard::ToastHandoff, bApplied ? FColor::Cyan : FColor::Orange,
@@ -807,7 +808,7 @@ void UHoeShardSubsystem::PollPlayers()
 		{
 			if (Now - Track->LastAttemptAt > HoeShard::StuckTravelSeconds)
 			{
-				UE_LOG(LogHoeShard, Warning, TEXT("[SHARD] %s не ушёл по ClientTravel за %.0f с — кик (снапшот уже передан токеном)"),
+				UE_LOG(LogHoeShardTopology, Warning, TEXT("[SHARD] %s не ушёл по ClientTravel за %.0f с — кик (снапшот уже передан токеном)"),
 					*Track->PlayerId, HoeShard::StuckTravelSeconds);
 				Track->bHandoffOut = false;
 				AGameModeBase* GM = GetWorld()->GetAuthGameMode();
@@ -837,7 +838,7 @@ void UHoeShardSubsystem::PollPlayers()
 		const FHoeShardZoneDef* Target = FindZoneForX(X);
 		if (!Target || Target->Name == LocalZone.Name)
 		{
-			UE_LOG(LogHoeShard, Warning, TEXT("[SHARD] %s вышел за край мира шарда (X=%.0f) — откат"), *Track->PlayerId, X);
+			UE_LOG(LogHoeShardTopology, Warning, TEXT("[SHARD] %s вышел за край мира шарда (X=%.0f) — откат"), *Track->PlayerId, X);
 			PushInsideOwnZone(Pawn);
 			continue;
 		}
@@ -877,7 +878,7 @@ void UHoeShardSubsystem::BeginHandoff(APlayerController* PC, FHoeShardPlayerTrac
 	Body->SetObjectField(TEXT("snapshot"), Snapshot);
 	Body->SetObjectField(TEXT("arrival"), Arrival);
 
-	UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Handoff begin: %s %s -> %s (X=%.0f)"), *Track.PlayerId, *LocalZone.Name.ToString(), *Target.Name.ToString(), Loc.X);
+	UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Handoff begin: %s %s -> %s (X=%.0f)"), *Track.PlayerId, *LocalZone.Name.ToString(), *Target.Name.ToString(), Loc.X);
 
 	TWeakObjectPtr<UHoeShardSubsystem> WeakThis(this);
 	TWeakObjectPtr<APlayerController> WeakPC(PC);
@@ -912,7 +913,7 @@ void UHoeShardSubsystem::BeginHandoff(APlayerController* PC, FHoeShardPlayerTrac
 		T->LastAttemptAt = Self->GetWorld()->GetTimeSeconds();
 		++Self->HandoffsOut;
 		const FString Url = FString::Printf(TEXT("%s:%d?HoeHandoff=%s?HoePlayerId=%s"), *Host, static_cast<int32>(Port), *SanitizeId(Token), *T->PlayerId);
-		UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Handoff OUT %s -> %s: ClientTravel %s:%d"), *T->PlayerId, *TargetName, *Host, static_cast<int32>(Port));
+		UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Handoff OUT %s -> %s: ClientTravel %s:%d"), *T->PlayerId, *TargetName, *Host, static_cast<int32>(Port));
 		Self->Toast(P->GetPawn(), HoeShard::ToastHandoff, FColor::Cyan, FString::Printf(TEXT("[ШАРД] Переход в зону %s…"), *TargetName));
 		P->ClientTravel(Url, TRAVEL_Absolute, false);
 	});
@@ -934,7 +935,7 @@ void UHoeShardSubsystem::AbortHandoff(APlayerController* PC, const FString& Why)
 		PushInsideOwnZone(Pawn);
 	}
 	++HandoffsAborted;
-	UE_LOG(LogHoeShard, Warning, TEXT("[SHARD] Граница закрыта для %s: %s — откат в %s"),
+	UE_LOG(LogHoeShardTopology, Warning, TEXT("[SHARD] Граница закрыта для %s: %s — откат в %s"),
 		Track ? *Track->PlayerId : TEXT("?"), *Why, *LocalZone.Name.ToString());
 	Toast(Pawn, HoeShard::ToastHandoff, FColor::Orange, FString::Printf(TEXT("[ШАРД] Граница закрыта (%s)"), *Why));
 }
@@ -952,7 +953,7 @@ int32 UHoeShardSubsystem::DebugPushAcrossBorder(int32 PlayerIndex)
 	const FHoeShardZoneDef* Left = FindNeighbourZone(-1.0f);
 	if (!Right && !Left)
 	{
-		UE_LOG(LogHoeShard, Warning, TEXT("[SHARD] У зоны %s нет соседей в Zones"), *LocalZone.Name.ToString());
+		UE_LOG(LogHoeShardTopology, Warning, TEXT("[SHARD] У зоны %s нет соседей в Zones"), *LocalZone.Name.ToString());
 		return 0;
 	}
 	int32 Pushed = 0;
@@ -981,7 +982,7 @@ void UHoeShardSubsystem::PingPongTick()
 	const int32 Pushed = DebugPushAcrossBorder(-1);
 	if (Pushed > 0)
 	{
-		UE_LOG(LogHoeShard, Log, TEXT("[SHARD] Пинг-понг: %d игроков переброшены за границу %s"), Pushed, *LocalZone.Name.ToString());
+		UE_LOG(LogHoeShardTopology, Log, TEXT("[SHARD] Пинг-понг: %d игроков переброшены за границу %s"), Pushed, *LocalZone.Name.ToString());
 	}
 }
 
