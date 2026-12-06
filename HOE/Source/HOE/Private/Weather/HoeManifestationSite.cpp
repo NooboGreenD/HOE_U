@@ -2,6 +2,7 @@
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMetricsLogger.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeSocialEconomyComponent.h"
@@ -476,6 +477,10 @@ void AHoeManifestationSite::ResolveSite(APawn* Resolver)
 		{
 			Fac->AddRep(FactionId, RepDelta);
 		}
+		if (UHoeMetricsLogger* Metrics = Resolver->FindComponentByClass<UHoeMetricsLogger>())
+		{
+			Metrics->LogManifestationResolved(GetTypeName(ManifestationType), true);
+		}
 		if (TaintCleanse > 0)
 		{
 			if (UHoeTaintComponent* Taint = Resolver->FindComponentByClass<UHoeTaintComponent>())
@@ -528,6 +533,10 @@ void AHoeManifestationSite::ResolveSite(APawn* Resolver)
 			if (UHoeFactionComponent* Fac = OtherPawn->FindComponentByClass<UHoeFactionComponent>())
 			{
 				Fac->AddRep(FactionId, 2);
+			}
+			if (UHoeMetricsLogger* OtherMetrics = OtherPawn->FindComponentByClass<UHoeMetricsLogger>())
+			{
+				OtherMetrics->LogManifestationResolved(GetTypeName(ManifestationType), false);
 			}
 			AHoeCharacter::NotifyActorToast(
 				OtherPawn,

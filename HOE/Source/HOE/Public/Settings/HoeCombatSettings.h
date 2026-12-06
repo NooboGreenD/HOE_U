@@ -160,6 +160,15 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "1.0")) float TelegraphWireDelaySeconds = 4.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Economy", meta = (ClampMin = "1.0")) float RailParcelDelaySeconds = 12.0f;
 
-	// --- Метрики плейтеста (docs/10 §7): автолог сессии ---
+	// --- Метрики плейтеста и KPI вертикал-слайса G2 (docs/10 §7, docs/07 §3, docs/14 E8, спринт 15) ---
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bEnableMetricsLog = true;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics") bool bAutoExportMetricsOnEndPlay = true;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "1.0", ClampMax = "60.0")) float MetricsFpsSampleIntervalSeconds = 5.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "1.0")) float TargetMedianSessionMinutes = 50.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "1")) int32 TargetImplantsForKpi = 3;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "1.0")) float TargetImplantWindowMinutes = 180.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "15.0")) float TargetFps = 60.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "0.0", ClampMax = "100.0")) float TargetParrySuccessPct = 40.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "0.0", ClampMax = "100.0")) float TargetMaxZeroStaminaDeathPct = 15.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "1")) int32 TargetMaxWeeklyCritBugs = 5;
 };

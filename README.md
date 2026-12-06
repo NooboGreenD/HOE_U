@@ -44,6 +44,10 @@ docs/QUICKSTART_IRIS.md — Iris-сравнение и масштаб 60 игр�
 docs/14_vertical_slice_plan.md — план вертикал-слайса «Пепельный бор» (F2)
 docs/QUICKSTART_SLICE.md — фракции и контракты (спринт 10)
 docs/QUICKSTART_TRAIN.md — станция «Бор-Пассаж» и сегмент «Вечного Состава» 3 вагона (спринт 11)
+docs/QUICKSTART_ECONOMY.md — региональный аукцион, цеха и почта-телеграф (спринт 13)
+docs/QUICKSTART_CONTRACTS_MANIFESTATIONS.md — 30 контрактов и 6 публичных «Явлений» (спринт 14)
+docs/QUICKSTART_G2_PLAYTEST.md — сквозной прогон слайса «Пепельный бор» и KPI гейта G2 (спринт 15)
+tools/playtest-kpi/aggregate_g2_kpis.py — агрегатор отчётов когорты закрытого теста (100 игроков)
 ```
 
 > Примечание: UE-проект **HOE** подключается в корень этого репозитория (Git + LFS) — см. [QUICKSTART](docs/QUICKSTART_UE_GIT.md) и [09 — MMO-архитектура, §2](docs/09_ue_project_setup.md).

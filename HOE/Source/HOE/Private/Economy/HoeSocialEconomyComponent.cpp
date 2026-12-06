@@ -545,6 +545,11 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		const int32 NewStep = Factions->GetStepIndex(ActiveDef.FactionId);
 		const FString RankTitle = UHoeFactionComponent::GetStepName(NewStep).ToString();
 
+		if (UHoeMetricsLogger* Metrics = OwnerActor->FindComponentByClass<UHoeMetricsLogger>())
+		{
+			Metrics->LogContractCompleted(static_cast<uint8>(ActiveDef.Type), ActiveDef.FactionId, ActiveDef.RepGain, NewStep);
+		}
+
 		UE_LOG(LogHoePlayerEcon, Log, TEXT("[HOE] %s сдал контракт %s (всего %d): колёс +%d, репутация %s +%d -> ст.%d (%s)"),
 			*Callsign, *ActiveDef.Id, CompletedContractsTotal, ActiveDef.RewardWheels,
 			*UHoeFactionComponent::GetFactionDisplayName(ActiveDef.FactionId).ToString(),
