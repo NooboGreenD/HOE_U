@@ -1,5 +1,6 @@
 #include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
@@ -11,6 +12,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/CapsuleComponent.h"
@@ -740,6 +742,10 @@ void AHoeNodeGuardianBoss::GrantBestiaryDrops(APawn* KillerPawn)
 			Mastery->GrantProfessionXp(EHoeProfessionId::VeinCarver, 35);
 			Mastery->GrantProfessionXp(EHoeProfessionId::BeastHunter, 35);
 		}
+		if (UHoeVwsCompartmentComponent* VwsComp = Participant->FindComponentByClass<UHoeVwsCompartmentComponent>())
+		{
+			VwsComp->UnlockTrophy(2, TEXT("NodeGuardianClassIV"));
+		}
 		if (UHoeCombatSettings::Get().bEnableAutoPersistence)
 		{
 			if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
@@ -754,6 +760,11 @@ void AHoeNodeGuardianBoss::GrantBestiaryDrops(APawn* KillerPawn)
 			7.0f,
 			FColor::Green,
 			TEXT("[УЗЕЛ-ХРАНИТЕЛЬ КЛАССА IV ПОВЕРЖЕН!] Кооп-награда: +4 живой жилы, +4 латуни, +90 колёс, Состав/Жестянщики +5, Синод +4!"));
+	}
+
+	if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(World))
+	{
+		CampMgr->AddRoleContribution(KillerPawn, EHoeCampaignRoleTrack::CombatAndSeam, 120, TEXT("Победа над Узлом-Хранителем [Класс IV]"), false);
 	}
 
 	UE_LOG(LogHoeGuardianBoss, Log, TEXT("[HOE] Узел-Хранитель Класса IV повержен (кооп-участников награждено: %d)"), RewardedPlayers);

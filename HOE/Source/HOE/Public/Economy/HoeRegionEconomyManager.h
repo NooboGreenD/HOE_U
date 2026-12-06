@@ -39,10 +39,11 @@ public:
 	bool TryBuyOrReclaimLot(APawn* BuyerPawn, FString& OutMessage);
 	bool TryListPlayerItem(APawn* SellerPawn, FString& OutMessage);
 
-	// --- Серверные транзакции цеха (создание / вступление / общий склад) ---
+	// --- Серверные транзакции цеха (создание / вступление / общий склад / цеховая платформа VWS) ---
 	bool TryJoinOrFoundGuild(APawn* ActorPawn, FString& OutMessage);
 	bool TryGuildDeposit(APawn* MemberPawn, FString& OutMessage);
 	bool TryGuildWithdraw(APawn* MemberPawn, FString& OutMessage);
+	bool TryUpgradeGuildPlatform(APawn* MemberPawn, FString& OutMessage);
 
 	// --- Серверные транзакции почты-телеграфа ---
 	bool TrySendRailParcel(APawn* SenderPawn, FString& OutMessage);

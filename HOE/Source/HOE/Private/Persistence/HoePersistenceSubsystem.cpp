@@ -1,4 +1,5 @@
 #include "Persistence/HoePersistenceSubsystem.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
@@ -12,6 +13,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "World/HoeBiomeManager.h"
 
 #include "Dom/JsonObject.h"
@@ -220,6 +222,18 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 		Root->SetObjectField(TEXT("economy"), EconObj);
 	}
 
+	// 4. Личное купе «Вечного Состава» (VWS — спринт 24 / F3.6)
+	if (const UHoeVwsCompartmentComponent* VwsComp = Character->FindComponentByClass<UHoeVwsCompartmentComponent>())
+	{
+		TSharedRef<FJsonObject> VwsObj = MakeShared<FJsonObject>();
+		VwsObj->SetNumberField(TEXT("style"), static_cast<int32>(VwsComp->GetCompartmentStyle()));
+		VwsObj->SetNumberField(TEXT("unlocked_styles_mask"), VwsComp->GetUnlockedStylesMask());
+		VwsObj->SetNumberField(TEXT("trophy_mask"), VwsComp->GetTrophyMask());
+		VwsObj->SetNumberField(TEXT("stash_brass"), VwsComp->GetStashBrass());
+		VwsObj->SetNumberField(TEXT("stash_vein"), VwsComp->GetStashVein());
+		Root->SetObjectField(TEXT("vws_compartment"), VwsObj);
+	}
+
 	FString PrettyJson;
 	const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&PrettyJson);
 	FJsonSerializer::Serialize(Root, Writer);
@@ -392,6 +406,27 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 			ResTools->RestoreSelectedTool(static_cast<EHoeResonanceToolType>(ClampedT));
 		}
 	}
+	if (UHoeVwsCompartmentComponent* VwsComp = Character->FindComponentByClass<UHoeVwsCompartmentComponent>())
+	{
+		const TSharedPtr<FJsonObject>* VwsPtr = nullptr;
+		if (Root->TryGetObjectField(TEXT("vws_compartment"), VwsPtr) && VwsPtr && (*VwsPtr).IsValid())
+		{
+			const TSharedPtr<FJsonObject>& VObj = *VwsPtr;
+			double StyleNum = 0.0, MaskNum = 1.0, TrophyNum = 0.0, SBrass = 0.0, SVein = 0.0;
+			VObj->TryGetNumberField(TEXT("style"), StyleNum);
+			VObj->TryGetNumberField(TEXT("unlocked_styles_mask"), MaskNum);
+			VObj->TryGetNumberField(TEXT("trophy_mask"), TrophyNum);
+			VObj->TryGetNumberField(TEXT("stash_brass"), SBrass);
+			VObj->TryGetNumberField(TEXT("stash_vein"), SVein);
+			const int32 ClampedStyle = FMath::Clamp(static_cast<int32>(StyleNum), 0, 3);
+			VwsComp->RestoreSnapshot(
+				static_cast<EHoeCompartmentStyle>(ClampedStyle),
+				static_cast<int32>(MaskNum),
+				static_cast<int32>(TrophyNum),
+				static_cast<int32>(SBrass),
+				static_cast<int32>(SVein));
+		}
+	}
 
 	// 3. Репутация фракций
 	if (UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>())
@@ -557,6 +592,10 @@ bool UHoePersistenceSubsystem::WipeCharacterSnapshot(AHoeCharacter* Character)
 	{
 		Pvp->RestoreSnapshot(false, false, 0, NAME_None);
 	}
+	if (UHoeVwsCompartmentComponent* VwsComp = Character->FindComponentByClass<UHoeVwsCompartmentComponent>())
+	{
+		VwsComp->RestoreSnapshot(EHoeCompartmentStyle::AshwoodTimber, 1, 0, 0, 0);
+	}
 	if (UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>())
 	{
 		const FName CanonicalIds[] = {
@@ -646,6 +685,7 @@ bool UHoePersistenceSubsystem::SaveRegionSnapshot(const AHoeRegionEconomyManager
 		GObj->SetStringField(TEXT("founder"), G.FounderCallsign);
 		GObj->SetNumberField(TEXT("member_count"), G.MemberCount);
 		GObj->SetNumberField(TEXT("treasury_wheels"), G.TreasuryWheels);
+		GObj->SetNumberField(TEXT("platform_tier"), G.PlatformTier);
 
 		TArray<TSharedPtr<FJsonValue>> StorageArr;
 		for (const FHoeItemStack& S : G.Storage)
@@ -662,6 +702,20 @@ bool UHoePersistenceSubsystem::SaveRegionSnapshot(const AHoeRegionEconomyManager
 		GuildsArr.Add(MakeShared<FJsonValueObject>(GObj));
 	}
 	Root->SetArrayField(TEXT("guilds"), GuildsArr);
+
+	if (const AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::Find(Manager->GetWorld()))
+	{
+		TSharedRef<FJsonObject> CampObj = MakeShared<FJsonObject>();
+		CampObj->SetNumberField(TEXT("craft_pts"), CampMgr->GetCraftRolePoints());
+		CampObj->SetNumberField(TEXT("recon_pts"), CampMgr->GetReconRolePoints());
+		CampObj->SetNumberField(TEXT("combat_pts"), CampMgr->GetCombatRolePoints());
+		CampObj->SetBoolField(TEXT("scar_spawned"), CampMgr->IsWorldScarActive());
+		const FVector ScarPos = CampMgr->GetScarWorldLocation();
+		CampObj->SetNumberField(TEXT("scar_x"), ScarPos.X);
+		CampObj->SetNumberField(TEXT("scar_y"), ScarPos.Y);
+		CampObj->SetNumberField(TEXT("scar_z"), ScarPos.Z);
+		Root->SetObjectField(TEXT("season_s1_campaign"), CampObj);
+	}
 
 	FString PrettyJson;
 	const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&PrettyJson);
@@ -749,15 +803,17 @@ bool UHoePersistenceSubsystem::LoadRegionSnapshot(AHoeRegionEconomyManager* Mana
 			{
 				const TSharedPtr<FJsonObject>& GObj = *GPtr;
 				FHoeGuildRecord G;
-				double GIdNum = 0.0, MemberCntNum = 1.0, TreasNum = 0.0;
+				double GIdNum = 0.0, MemberCntNum = 1.0, TreasNum = 0.0, PlatTierNum = 1.0;
 				GObj->TryGetNumberField(TEXT("guild_id"), GIdNum);
 				GObj->TryGetStringField(TEXT("guild_name"), G.GuildName);
 				GObj->TryGetStringField(TEXT("founder"), G.FounderCallsign);
 				GObj->TryGetNumberField(TEXT("member_count"), MemberCntNum);
 				GObj->TryGetNumberField(TEXT("treasury_wheels"), TreasNum);
+				GObj->TryGetNumberField(TEXT("platform_tier"), PlatTierNum);
 				G.GuildId = static_cast<int32>(GIdNum);
 				G.MemberCount = FMath::Max(1, static_cast<int32>(MemberCntNum));
 				G.TreasuryWheels = static_cast<int32>(TreasNum);
+				G.PlatformTier = FMath::Clamp(static_cast<int32>(PlatTierNum), 1, 3);
 
 				const TArray<TSharedPtr<FJsonValue>>* SArr = nullptr;
 				if (GObj->TryGetArrayField(TEXT("storage"), SArr) && SArr)
@@ -799,6 +855,33 @@ bool UHoePersistenceSubsystem::LoadRegionSnapshot(AHoeRegionEconomyManager* Mana
 			{
 				const int32 ClampedB = FMath::Clamp(static_cast<int32>(SavedBiomeNum), 0, FHoeBiomeLibrary::BiomeCount - 1);
 				BiomeMgr->SetActiveBiome(static_cast<EHoeBiomeId>(ClampedB), false);
+			}
+		}
+	}
+
+	const TSharedPtr<FJsonObject>* CampPtr = nullptr;
+	if (Root->TryGetObjectField(TEXT("season_s1_campaign"), CampPtr) && CampPtr && (*CampPtr).IsValid())
+	{
+		const TSharedPtr<FJsonObject>& CObj = *CampPtr;
+		double CrPts = 0.0, RcPts = 0.0, CbPts = 0.0, SX = 1450.0, SY = -650.0, SZ = 0.0;
+		bool bScar = false;
+		CObj->TryGetNumberField(TEXT("craft_pts"), CrPts);
+		CObj->TryGetNumberField(TEXT("recon_pts"), RcPts);
+		CObj->TryGetNumberField(TEXT("combat_pts"), CbPts);
+		CObj->TryGetBoolField(TEXT("scar_spawned"), bScar);
+		CObj->TryGetNumberField(TEXT("scar_x"), SX);
+		CObj->TryGetNumberField(TEXT("scar_y"), SY);
+		CObj->TryGetNumberField(TEXT("scar_z"), SZ);
+		if (UWorld* RegWorld = Manager->GetWorld())
+		{
+			if (AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(RegWorld))
+			{
+				CampMgr->RestoreCampaignSnapshot(
+					static_cast<int32>(CrPts),
+					static_cast<int32>(RcPts),
+					static_cast<int32>(CbPts),
+					bScar,
+					FVector(static_cast<float>(SX), static_cast<float>(SY), static_cast<float>(SZ)));
 			}
 		}
 	}

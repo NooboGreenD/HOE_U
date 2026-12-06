@@ -14,6 +14,7 @@
 #include "Interaction/HoeSteamBarrel.h"
 #include "PvP/HoeLootSatchel.h"
 #include "PvP/HoeSeamRiftZone.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "Weather/HoeManifestationSite.h"
 #include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
@@ -634,6 +635,10 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 			{
 				WeatherHeatMult *= 0.75f;
 			}
+		}
+		if (const UHoeVwsCompartmentComponent* VwsComp = OwnerActor->FindComponentByClass<UHoeVwsCompartmentComponent>())
+		{
+			WeatherHeatMult *= VwsComp->GetCompartmentToolHeatMult();
 		}
 	}
 

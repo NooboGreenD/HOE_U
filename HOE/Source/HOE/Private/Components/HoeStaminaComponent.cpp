@@ -4,6 +4,7 @@
 #include "Components/HoeTaintComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "World/HoeBiomeManager.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -107,6 +108,10 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 			{
 				Multiplier *= 0.80f;
 			}
+		}
+		if (const UHoeVwsCompartmentComponent* VwsComp = OwnerActor->FindComponentByClass<UHoeVwsCompartmentComponent>())
+		{
+			Multiplier *= VwsComp->GetCompartmentStaminaRegenMult();
 		}
 		Multiplier *= AHoeBiomeManager::FindActiveProfile(World).StaminaRegenMult;
 	}

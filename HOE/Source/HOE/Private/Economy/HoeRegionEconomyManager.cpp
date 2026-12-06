@@ -513,6 +513,63 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 	return true;
 }
 
+bool AHoeRegionEconomyManager::TryUpgradeGuildPlatform(APawn* MemberPawn, FString& OutMessage)
+{
+	if (!HasAuthority() || !MemberPawn)
+	{
+		return false;
+	}
+
+	UHoeSocialEconomyComponent* Econ = MemberPawn->FindComponentByClass<UHoeSocialEconomyComponent>();
+	if (!Econ)
+	{
+		return false;
+	}
+
+	if (Econ->GetGuildId() <= 0)
+	{
+		return TryJoinOrFoundGuild(MemberPawn, OutMessage);
+	}
+
+	FHoeGuildRecord* Guild = FindGuildByIdMutable(Econ->GetGuildId());
+	if (!Guild)
+	{
+		OutMessage = TEXT("Цех не найден в реестре региона");
+		return false;
+	}
+
+	if (Guild->PlatformTier >= 3)
+	{
+		OutMessage = FString::Printf(TEXT("Платформа цеха «%s» уже на высшем Тире III (паёк 3 латуни, престиж макс.)"), *Guild->GuildName);
+		return true;
+	}
+
+	const int32 UpgradeCost = 25 * Guild->PlatformTier;
+	if (!Econ->TrySpendWheels(UpgradeCost, TEXT("GuildPlatformUpgrade")))
+	{
+		OutMessage = FString::Printf(TEXT("Цеховая платформа: для Тира %d нужно %d колёс (у тебя %d)"),
+			Guild->PlatformTier + 1, UpgradeCost, Econ->GetWheels());
+		return false;
+	}
+
+	Guild->TreasuryWheels += UpgradeCost;
+	++Guild->PlatformTier;
+
+	const int32 TxId = ++NextTransactionId;
+	UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_PLATFORM_UPGRADE | Player=%s | Guild=%s | NewTier=%d | Cost=%d"),
+		TxId, *Econ->GetCallsign(), *Guild->GuildName, Guild->PlatformTier, UpgradeCost);
+
+	if (UHoeMetricsLogger* Metrics = MemberPawn->FindComponentByClass<UHoeMetricsLogger>())
+	{
+		Metrics->LogEconomyEvent(TEXT("GUILD_PLATFORM_UPGRADE"), -UpgradeCost);
+	}
+
+	OutMessage = FString::Printf(
+		TEXT("[ЦЕХОВАЯ ПЛАТФОРМА VWS] «%s» модернизирована до Тира %d/3 (−%d колёс в казну, паёк проката увеличен!)"),
+		*Guild->GuildName, Guild->PlatformTier, UpgradeCost);
+	return true;
+}
+
 bool AHoeRegionEconomyManager::TryGuildDeposit(APawn* MemberPawn, FString& OutMessage)
 {
 	if (!HasAuthority() || !MemberPawn)

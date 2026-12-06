@@ -7,6 +7,7 @@
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Bestiary/HoeMycoBearEnemy.h"
 #include "Bestiary/HoeNodeGuardianBoss.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -45,8 +46,10 @@
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Weather/HoeManifestationSite.h"
 #include "Train/HoeStationHub.h"
+#include "Train/HoeCompartmentRack.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeStressTest.h"
 #include "Zone/HoeZonePairTest.h"
@@ -61,6 +64,7 @@
 #include "Engine/Engine.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -151,6 +155,7 @@ AHoeCharacter::AHoeCharacter()
 	Economy = CreateDefaultSubobject<UHoeSocialEconomyComponent>(TEXT("Economy"));
 	Mastery = CreateDefaultSubobject<UHoeMasteryComponent>(TEXT("Mastery"));
 	PvpTerritory = CreateDefaultSubobject<UHoePvpTerritoryComponent>(TEXT("PvpTerritory"));
+	VwsCompartment = CreateDefaultSubobject<UHoeVwsCompartmentComponent>(TEXT("VwsCompartment"));
 }
 
 void AHoeCharacter::BeginPlay()
@@ -435,6 +440,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnSupplyCaravan = MakeAxis1D(TEXT("IA_DebugSpawnSupplyCaravan"));
 	IA_CycleWorldBiome = MakeAxis1D(TEXT("IA_CycleWorldBiome"));
 	IA_DebugSpawnGuardianBoss = MakeAxis1D(TEXT("IA_DebugSpawnGuardianBoss"));
+	IA_SpawnOrUseVwsPavilion = MakeAxis1D(TEXT("IA_SpawnOrUseVwsPavilion"));
+	IA_SeasonCampaignSupply = MakeAxis1D(TEXT("IA_SeasonCampaignSupply"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -526,6 +533,8 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnSupplyCaravan, EKeys::PageUp);
 	ProtoIMC->MapKey(IA_CycleWorldBiome, EKeys::Insert);
 	ProtoIMC->MapKey(IA_DebugSpawnGuardianBoss, EKeys::Delete);
+	ProtoIMC->MapKey(IA_SpawnOrUseVwsPavilion, EKeys::BackSpace);
+	ProtoIMC->MapKey(IA_SeasonCampaignSupply, EKeys::Enter);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -593,6 +602,8 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnSupplyCaravan, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSupplyCaravan);
 	Input->BindAction(IA_CycleWorldBiome, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleWorldBiome);
 	Input->BindAction(IA_DebugSpawnGuardianBoss, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnGuardianBoss);
+	Input->BindAction(IA_SpawnOrUseVwsPavilion, ETriggerEvent::Started, this, &AHoeCharacter::OnSpawnOrUseVwsPavilion);
+	Input->BindAction(IA_SeasonCampaignSupply, ETriggerEvent::Started, this, &AHoeCharacter::OnSeasonCampaignSupply);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -1566,8 +1577,10 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 	SpawnGroundedAt(AHoeWalkerEnemy::StaticClass(), Origin + Right * 660.0f + Forward * 340.0f, FacePlayer, 92.0f);
 	SpawnGroundedAt(AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 840.0f + Forward * 280.0f, FacePlayer, 92.0f);
 
-	// Фаза F3 (спринты 20–21): молельня Латунного Синода, паровой караван снабжения и дальний Разлом «Шва».
+	// Фаза F3 (спринты 20–24): молельня Синода, Стенд Летописца S1 «Пепел», паровой караван и дальний Разлом «Шва».
+	AHoeSeasonCampaignManager::GetOrSpawn(World);
 	SpawnGroundedAt(AHoeSynodShrine::StaticClass(), Origin - Right * 380.0f - Forward * 220.0f, FacePlayer, 0.0f);
+	SpawnGroundedAt(AHoeCampaignChronicleBoard::StaticClass(), Origin - Right * 220.0f + Forward * 220.0f, FacePlayer, 65.0f);
 	SpawnGroundedAt(AHoeSupplyCaravan::StaticClass(), Origin + Right * 1080.0f - Forward * 280.0f, Forward.Rotation(), 0.0f);
 	SpawnGroundedAt(AHoeSeamRiftZone::StaticClass(), Origin + Forward * 2800.0f + Right * 900.0f, FRotator::ZeroRotator, 0.0f);
 
@@ -1576,7 +1589,7 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 		180,
 		6.0f,
 		FColor::Green,
-		TEXT("[ПОЛИГОН РАЗВЁРНУТ] Станция + Поезд + Экономика | Слева: Верстак + Молельня Синода | Справа: Караван + Дозор | Вдали: Разлом «Шва»!"));
+		TEXT("[ПОЛИГОН F3 РАЗВЁРНУТ] Станция + Состав (4 вагона с купе VWS) + Летописец S1 | Слева: Верстак + Молельня | Справа: Караван | Вдали: «Шов»!"));
 }
 
 void AHoeCharacter::OnExportG2Report(const FInputActionValue& Value)
@@ -2145,3 +2158,135 @@ void AHoeCharacter::OnSprintStop(const FInputActionValue& Value)
 	bSprinting = false;
 	ApplyCameraAimState();
 }
+
+void AHoeCharacter::OnSpawnOrUseVwsPavilion(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerSpawnOrUseVwsPavilion_Implementation();
+	}
+	else
+	{
+		ServerSpawnOrUseVwsPavilion();
+	}
+}
+
+void AHoeCharacter::ServerSpawnOrUseVwsPavilion_Implementation()
+{
+	UWorld* CharWorld = GetWorld();
+	if (!CharWorld)
+	{
+		return;
+	}
+
+	// Если рядом (до 6.5 м) уже есть стойка личного купе — сразу используем её (отдых/сейф или вклад/стиль по [H]).
+	for (TActorIterator<AHoeCompartmentRack> It(CharWorld); It; ++It)
+	{
+		AHoeCompartmentRack* ExistingRack = *It;
+		if (ExistingRack && FVector::DistSquared(ExistingRack->GetActorLocation(), GetActorLocation()) <= FMath::Square(650.0))
+		{
+			ExistingRack->Interact(this);
+			return;
+		}
+	}
+
+	FVector SpawnLoc = GetActorLocation() + GetActorForwardVector() * 520.0f;
+	FHitResult GroundHit;
+	FCollisionQueryParams QueryParams(TEXT("HoeVwsPavilionSpawn"), false, this);
+	if (CharWorld->LineTraceSingleByChannel(
+			GroundHit,
+			SpawnLoc + FVector(0.0f, 0.0f, 500.0f),
+			SpawnLoc - FVector(0.0f, 0.0f, 1000.0f),
+			ECC_WorldStatic,
+			QueryParams))
+	{
+		SpawnLoc.Z = GroundHit.ImpactPoint.Z;
+	}
+	else
+	{
+		SpawnLoc.Z = GetActorLocation().Z - 88.0f;
+	}
+
+	FRotator SpawnRot = GetActorRotation();
+	SpawnRot.Yaw += 90.0f;
+
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	SpawnParams.ObjectFlags |= RF_Transient;
+
+	if (CharWorld->SpawnActor<AHoeVwsPavilion>(SpawnLoc, SpawnRot, SpawnParams))
+	{
+		NotifyActorToast(
+			this,
+			253,
+			5.5f,
+			FColor::Cyan,
+			TEXT("[VWS ПАВИЛЬОН РАЗВЁРНУТ] Впереди: Личное купе (отдых/сейф/4 трофея) и Цеховая платформа ([E] действие · [H] вклад/апгрейд)!"));
+	}
+}
+
+void AHoeCharacter::OnSeasonCampaignSupply(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerSeasonCampaignSupply_Implementation();
+	}
+	else
+	{
+		ServerSeasonCampaignSupply();
+	}
+}
+
+void AHoeCharacter::ServerSeasonCampaignSupply_Implementation()
+{
+	UWorld* CharWorld = GetWorld();
+	if (!CharWorld)
+	{
+		return;
+	}
+
+	AHoeSeasonCampaignManager* CampMgr = AHoeSeasonCampaignManager::GetOrSpawn(CharWorld);
+	if (!CampMgr)
+	{
+		return;
+	}
+
+	bool bHasNearbyBoard = false;
+	for (TActorIterator<AHoeCampaignChronicleBoard> It(CharWorld); It; ++It)
+	{
+		const AHoeCampaignChronicleBoard* Board = *It;
+		if (Board && FVector::DistSquared(Board->GetActorLocation(), GetActorLocation()) <= FMath::Square(1400.0))
+		{
+			bHasNearbyBoard = true;
+			break;
+		}
+	}
+
+	if (!bHasNearbyBoard)
+	{
+		FVector BoardLoc = GetActorLocation() + GetActorForwardVector() * 280.0f + GetActorRightVector() * 110.0f;
+		FHitResult GroundHit;
+		FCollisionQueryParams QueryParams(TEXT("HoeChronicleSpawn"), false, this);
+		if (CharWorld->LineTraceSingleByChannel(
+				GroundHit,
+				BoardLoc + FVector(0.0f, 0.0f, 400.0f),
+				BoardLoc - FVector(0.0f, 0.0f, 900.0f),
+				ECC_WorldStatic,
+				QueryParams))
+		{
+			BoardLoc.Z = GroundHit.ImpactPoint.Z + 65.0f;
+		}
+		FRotator BoardRot = GetActorRotation();
+		BoardRot.Yaw += 180.0f;
+		FActorSpawnParameters BoardParams;
+		BoardParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+		BoardParams.ObjectFlags |= RF_Transient;
+		CharWorld->SpawnActor<AHoeCampaignChronicleBoard>(BoardLoc, BoardRot, BoardParams);
+	}
+
+	FString DispatchMsg;
+	FColor MsgColor = FColor::Cyan;
+	CampMgr->SubmitDirectSupply(this, DispatchMsg, MsgColor);
+	NotifyActorToast(this, 255, 6.2f, MsgColor, DispatchMsg);
+}
+

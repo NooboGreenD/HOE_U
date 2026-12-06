@@ -18,6 +18,7 @@ class UHoeTaintComponent;
 class UHoeHealthComponent;
 class UHoeFactionComponent;
 class UHoeSocialEconomyComponent;
+class UHoeVwsCompartmentComponent;
 class UHoeMetricsLogger;
 class UHoeStaminaComponent;
 class UInputAction;
@@ -104,6 +105,10 @@ public:
 	/** Территориальный закон PvP, Риск-зона «Шов» и Страхование экспедиций (спринт 21, F3.3). */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|PvP")
 	TObjectPtr<UHoePvpTerritoryComponent> PvpTerritory;
+
+	/** Личное купе резонатора на «Вечном Составе» — отделка, сейф-рундук и 4 трофея (спринт 24, F3.6 — VWS). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|VWS")
+	TObjectPtr<UHoeVwsCompartmentComponent> VwsCompartment;
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleAiming() const { return bRifleAiming; }
@@ -206,6 +211,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSupplyCaravan;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleWorldBiome;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnGuardianBoss;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SpawnOrUseVwsPavilion;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SeasonCampaignSupply;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -274,6 +281,8 @@ private:
 	void OnDebugSpawnSupplyCaravan(const FInputActionValue& Value);
 	void OnCycleWorldBiome(const FInputActionValue& Value);
 	void OnDebugSpawnGuardianBoss(const FInputActionValue& Value);
+	void OnSpawnOrUseVwsPavilion(const FInputActionValue& Value);
+	void OnSeasonCampaignSupply(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -343,6 +352,12 @@ private:
 	/** Спринты 22–23 (F3.4/F3.5): переключение активной провинции из 9 биомов релиза (Insert). */
 	UFUNCTION(Server, Reliable)
 	void ServerCycleWorldBiome();
+	/** Спринт 24 (F3.6): спавн полевого павильона VWS или быстрый доступ к личному купе (BackSpace). */
+	UFUNCTION(Server, Reliable)
+	void ServerSpawnOrUseVwsPavilion();
+	/** Спринт 24 (F3.6): сводка Летописца и прямая поставка в кампанию S1 «Пепел» (Enter). */
+	UFUNCTION(Server, Reliable)
+	void ServerSeasonCampaignSupply();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 

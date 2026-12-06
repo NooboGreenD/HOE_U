@@ -1,4 +1,5 @@
 #include "HoeHUD.h"
+#include "Campaign/HoeSeasonCampaignManager.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeFactionComponent.h"
@@ -13,6 +14,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeVwsCompartmentComponent.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "World/HoeBiomeManager.h"
 
@@ -276,6 +278,22 @@ void AHoeHUD::DrawHUD()
 		DrawText(Pvp->BuildHudSummaryLine(), PvpColor, Margin, Y + 226.0f);
 	}
 
+	// Личное купе VWS «Вечного Состава» + Провинциальная кампания S1 «Пепел» (спринт 24, F3.6).
+	{
+		const UHoeVwsCompartmentComponent* VwsHud = Pawn->FindComponentByClass<UHoeVwsCompartmentComponent>();
+		const AHoeSeasonCampaignManager* CampHud = AHoeSeasonCampaignManager::Find(GetWorld());
+		const FString VwsPart = VwsHud ? VwsHud->BuildHudSnippet() : TEXT("Купе VWS [Bksp]");
+		const FString CampPart = CampHud
+			? CampHud->BuildHudSnippet()
+			: TEXT("Сезон S1 «Пепел» [Enter]: 1/4 Разведка · 0/400");
+		const bool bS1Done = CampHud && (CampHud->GetStage() == EHoeCampaignStage::FirstBreathFinale);
+		DrawText(
+			FString::Printf(TEXT("%s | %s"), *VwsPart, *CampPart),
+			bS1Done ? FLinearColor(1.0f, 0.88f, 0.32f) : FLinearColor(0.86f, 0.78f, 0.96f),
+			Margin,
+			Y + 248.0f);
+	}
+
 	// Персональная лента уведомлений игрока (крафт, Z/R чертёж, аукцион, цех, почта, контракты, бой):
 	// изолирована внутри конкретного вьюпорта клиента — действия Игрока 1 не дублируются на экране Игрока 2.
 	if (AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Pawn))
@@ -283,7 +301,7 @@ void AHoeHUD::DrawHUD()
 		TArray<FHoeHudToast> ActiveToasts;
 		HoeChar->GatherActiveHudToasts(ActiveToasts);
 
-		float ToastY = Y + 254.0f;
+		float ToastY = Y + 276.0f;
 		constexpr float ToastHeight = 20.0f;
 		constexpr float ToastGap = 4.0f;
 		const float MaxToastWidth = FMath::Max(260.0f, Canvas->SizeX - Margin * 2.0f);
