@@ -1,7 +1,7 @@
 #include "Weather/HoeWeatherDirector.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
-#include "Enemy/HoeWalkerEnemy.h"
+#include "Enemy/HoeEnemySpawnPoint.h"
 #include "Interaction/HoeInteractableRegistry.h"
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
@@ -240,7 +240,8 @@ void AHoeWeatherDirector::ApplyServerEffects()
 
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 
-	// Тревога: «Звон тумана» по всей зоне + спавн-таблица (+1 Walker каждому игроку, docs/02 §73, docs/03 §8).
+	// Тревога: «Звон тумана» по всей зоне + подкрепления с точек AHoeEnemySpawnPoint,
+	// у которых включена фаза «Тревога» (они сами следят за фазой, docs/02 §73, docs/03 §8).
 	if (CurrentState == EHoeResonanceState::Alarm)
 	{
 		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
@@ -251,36 +252,6 @@ void AHoeWeatherDirector::ApplyServerEffects()
 			EHoeTactileImpulse::ResonanceTremor,
 			0.0f,
 			0.0f);
-	}
-
-	if (CurrentState == EHoeResonanceState::Alarm && S.bSpawnEnemyOnAlarm)
-	{
-		int32 Spawned = 0;
-		for (int32 i = 0; i < UGameplayStatics::GetNumPlayerControllers(World); ++i)
-		{
-			APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
-			APawn* Player = PC ? PC->GetPawn() : nullptr;
-			if (!Player)
-			{
-				continue;
-			}
-
-			// Если игрок едет на борту «Вечного Состава», спавним гончую сбоку от насыпи, а не в коридоре вагона.
-			const bool bOnTrain = (Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(Player)) != nullptr);
-			const FVector Offset = bOnTrain
-				? (Player->GetActorRightVector() * 520.0f)
-				: (Player->GetActorForwardVector() * 600.0f);
-			const FVector Location = Player->GetActorLocation() + Offset;
-			FActorSpawnParameters Params;
-			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-			Params.ObjectFlags |= RF_Transient;
-
-			if (World->SpawnActor<AHoeWalkerEnemy>(Location, (Player->GetActorLocation() - Location).GetSafeNormal2D().Rotation(), Params))
-			{
-				++Spawned;
-			}
-		}
-		UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Тревога: зона реагирует — спавн %d врагов"), Spawned);
 	}
 
 	// Явь: «зона просыпается» — аккорд Яви по всей зоне + открытие всех пар-шлюзов + публичное «Явление» (1 из 6).
@@ -361,29 +332,32 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 		ActiveSite.Reset();
 	}
 
-	APawn* AnchorPawn = PreferredAnchorPawn;
-	if (!AnchorPawn)
+	// Очаг встаёт на точку карты, рядом с которой нет игроков.
+	FVector SpawnLoc = FVector::ZeroVector;
+	FRotator SpawnRot = FRotator::ZeroRotator;
+	FString PlaceSuffix;
+	if (const AHoeEnemySpawnPoint* Point = AHoeEnemySpawnPoint::PickFree(World, EHoeSpawnPointKind::Manifestation))
 	{
-		if (APlayerController* FirstPC = UGameplayStatics::GetPlayerController(World, 0))
+		SpawnLoc = Point->GetGroundLocation();
+		SpawnRot = FRotator(0.0f, Point->GetActorRotation().Yaw, 0.0f);
+		if (!Point->PlaceName.IsEmpty())
 		{
-			AnchorPawn = FirstPC->GetPawn();
+			PlaceSuffix = TEXT(" ") + Point->PlaceName;
 		}
 	}
-
-	FVector SpawnLoc = GetActorLocation() + FVector(650.0f, 0.0f, 0.0f);
-	FRotator SpawnRot = FRotator::ZeroRotator;
-	if (AnchorPawn)
+	else if (PreferredAnchorPawn && !AHoeEnemySpawnPoint::HasAny(World, EHoeSpawnPointKind::Manifestation))
 	{
-		const bool bOnTrain = (Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(AnchorPawn)) != nullptr);
+		// Ручной вызов (клавиша O) на тестовой карте без точек: очаг перед вызвавшим игроком.
+		const bool bOnTrain = (Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(PreferredAnchorPawn)) != nullptr);
 		const FVector Offset = bOnTrain
-			? (AnchorPawn->GetActorRightVector() * 680.0f)
-			: (AnchorPawn->GetActorForwardVector() * 560.0f);
-		SpawnLoc = AnchorPawn->GetActorLocation() + Offset;
-		SpawnRot = (AnchorPawn->GetActorLocation() - SpawnLoc).GetSafeNormal2D().Rotation();
+			? (PreferredAnchorPawn->GetActorRightVector() * 680.0f)
+			: (PreferredAnchorPawn->GetActorForwardVector() * 560.0f);
+		SpawnLoc = PreferredAnchorPawn->GetActorLocation() + Offset;
+		SpawnRot = (PreferredAnchorPawn->GetActorLocation() - SpawnLoc).GetSafeNormal2D().Rotation();
 
 		// Привязка основания очага к рельефу/полу.
 		FHitResult GroundHit;
-		FCollisionQueryParams TraceParams(TEXT("ManifestGroundTrace"), false, AnchorPawn);
+		FCollisionQueryParams TraceParams(TEXT("ManifestGroundTrace"), false, PreferredAnchorPawn);
 		if (World->LineTraceSingleByChannel(
 				GroundHit,
 				SpawnLoc + FVector(0.0f, 0.0f, 400.0f),
@@ -395,8 +369,13 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 		}
 		else
 		{
-			SpawnLoc.Z = FMath::Max(0.0f, AnchorPawn->GetActorLocation().Z - 90.0f);
+			SpawnLoc.Z = FMath::Max(0.0f, PreferredAnchorPawn->GetActorLocation().Z - 90.0f);
 		}
+	}
+	else
+	{
+		UE_LOG(LogHoeWeather, Warning, TEXT("[HOE] Явь: нет свободной точки для очага — Явление пропущено"));
+		return nullptr;
 	}
 
 	static const EHoeManifestationType AllSix[6] =
@@ -434,9 +413,10 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 	RefreshCharacterGravity(World);
 
 	const FString Announce = FString::Printf(
-		TEXT("Явление [%d/6 · %s]: %s"),
+		TEXT("Явление [%d/6 · %s]%s: %s"),
 		ChosenSlot + 1,
 		AHoeManifestationSite::GetTypeName(ChosenType),
+		*PlaceSuffix,
 		AHoeManifestationSite::GetTypeLoreHint(ChosenType));
 
 	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] %s"), *Announce);
@@ -444,9 +424,16 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 	{
 		GEngine->AddOnScreenDebugMessage(151, 5.0f, FColor::Cyan, Announce);
 	}
-	if (PreferredAnchorPawn)
+	// Очаг встаёт вдали от игроков, поэтому о нём узнают все, а не только вызвавший.
+	for (FConstPlayerControllerIterator It = World->GetPlayerControllerIterator(); It; ++It)
 	{
-		AHoeCharacter::NotifyActorToast(PreferredAnchorPawn, 178, 4.8f, FColor::Cyan, Announce);
+		if (APlayerController* PC = It->Get())
+		{
+			if (APawn* Pawn = PC->GetPawn())
+			{
+				AHoeCharacter::NotifyActorToast(Pawn, 178, 4.8f, FColor::Cyan, Announce);
+			}
+		}
 	}
 
 	return Site;

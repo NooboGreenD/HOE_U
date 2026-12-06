@@ -28,7 +28,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHoeOnResonanceChanged, EHoeResonanc
 /**
  * Директор Резонанс-погоды и публичных «Явлений» (спринты 6, 14 — эпик E6; docs/04 §8, docs/07 §3):
  * - Покой: штатная гравитация (1.0), добыча нод ×1;
- * - Тревога: спавн гончих Walker, повышенная отдача живой жилы (×1.5), нагрузка на швы при Тлене ≥25;
+ * - Тревога: подкрепления с точек AHoeEnemySpawnPoint, повышенная отдача живой жилы (×1.5), нагрузка на швы при Тлене ≥25;
  * - Явь: открытие пар-шлюзов, аномальная гравитация Наследия, богатая добыча нод ×3 и запуск одного из 6 публичных «Явлений».
  */
 UCLASS()
@@ -62,7 +62,10 @@ public:
 	/** Принудительно установить состояние Резонанса (сервер). */
 	void ForceSetState(EHoeResonanceState NewState);
 
-	/** Развернуть следующее из 6 публичных «Явлений» Пепельного бора (авто при Яви или по клавише O). */
+	/**
+	 * Развернуть следующее из 6 публичных «Явлений» на точке карты (авто при Яви или по клавише O).
+	 * PreferredAnchorPawn — вызвавший игрок: на карте без точек очаг встаёт перед ним, без него пропускается.
+	 */
 	AHoeManifestationSite* SpawnNextManifestation(APawn* PreferredAnchorPawn = nullptr, bool bForceReplaceExisting = false);
 
 	void NotifyManifestationEnded(AHoeManifestationSite* EndedSite);

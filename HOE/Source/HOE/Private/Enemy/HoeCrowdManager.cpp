@@ -1,4 +1,5 @@
 #include "Enemy/HoeCrowdManager.h"
+#include "Enemy/HoeEnemySpawnPoint.h"
 #include "Enemy/HoeWalkerEnemy.h"
 #include "Components/HoeHealthComponent.h"
 #include "Settings/HoeCombatSettings.h"
@@ -42,11 +43,23 @@ void AHoeCrowdManager::BeginPlay()
 		return;
 	}
 
-	// 6 членов толпы по кругу вокруг игрока.
+	// 6 членов толпы по кругу вокруг ближайшей свободной точки карты; вокруг игрока — только на тестовой карте без точек.
+	FVector Center = Player->GetActorLocation();
+	if (const AHoeEnemySpawnPoint* Point = AHoeEnemySpawnPoint::FindNearestFree(World, EHoeSpawnPointKind::Enemies, GetActorLocation()))
+	{
+		Center = Point->GetGroundLocation() + FVector(0.0f, 0.0f, 92.0f);
+	}
+	else if (AHoeEnemySpawnPoint::HasAny(World, EHoeSpawnPointKind::Enemies))
+	{
+		UE_LOG(LogHoeCrowd, Warning, TEXT("[HOE] CrowdManager: у всех точек стоят игроки — толпа не заспавнена"));
+		Destroy();
+		return;
+	}
+
 	for (int32 i = 0; i < 6; ++i)
 	{
 		const float Angle = static_cast<float>(i) * UE_TWO_PI / 6.0f;
-		const FVector Location = Player->GetActorLocation() + FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0f) * CrowdSpawnRadiusCm;
+		const FVector Location = Center + FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0f) * CrowdSpawnRadiusCm;
 
 		FActorSpawnParameters Params;
 		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
