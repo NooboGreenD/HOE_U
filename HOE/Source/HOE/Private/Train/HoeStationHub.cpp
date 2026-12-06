@@ -1,4 +1,5 @@
 #include "Train/HoeStationHub.h"
+#include "Contracts/HoeSurveyBeacon.h"
 #include "Economy/HoeAuctionKiosk.h"
 #include "Economy/HoeGuildChest.h"
 #include "Economy/HoeRegionEconomyManager.h"
@@ -166,7 +167,34 @@ void AHoeStationHub::BeginPlay()
 		TelegraphPost->SetActorRelativeRotation(FacingPlatform);
 	}
 
-	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф развёрнуты)"),
+	// Межевые вехи трёх подзон «Пепельного бора» вдоль узкоколейного кольца (спринт 14, эпик E3: Explore-контракты).
+	auto SpawnSubzoneBeacon = [this, World, &SignalParams](const FVector& RelPos, FName Tag, const TCHAR* Title, const TCHAR* Lore)
+	{
+		if (AHoeSurveyBeacon* Beacon = World->SpawnActor<AHoeSurveyBeacon>(FVector::ZeroVector, FRotator::ZeroRotator, SignalParams))
+		{
+			Beacon->ConfigureLandmark(Tag, Title, Lore, false);
+			Beacon->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Beacon->SetActorRelativeLocation(RelPos);
+		}
+	};
+
+	SpawnSubzoneBeacon(
+		FVector(3040.0f, 1400.0f, 0.0f),
+		TEXT("ShardWoods"),
+		TEXT("Веха «Лес Осколков»"),
+		TEXT("Обшивка Ковчега поёт на низкой ноте — сто лет назад здесь осел первый осколок"));
+	SpawnSubzoneBeacon(
+		FVector(3040.0f, 3800.0f, 0.0f),
+		TEXT("PitchKiln"),
+		TEXT("Веха «Смолокуренная вырубка»"),
+		TEXT("В зарубках рельса застыла тёплая живица и клеймо третьей смены жестянщиков"));
+	SpawnSubzoneBeacon(
+		FVector(-900.0f, 4640.0f, 0.0f),
+		TEXT("ShrineLake"),
+		TEXT("Веха «Капище-озеро»"),
+		TEXT("Металл влажный и зеркальный: со дна поднимается тихий звон старого капища"));
+
+	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи подзон развёрнуты)"),
 		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm());
 }
 

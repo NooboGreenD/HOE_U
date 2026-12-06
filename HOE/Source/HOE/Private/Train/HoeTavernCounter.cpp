@@ -44,9 +44,11 @@ AHoeTavernCounter::AHoeTavernCounter()
 		R.RumorText = TEXT("У старой смолокурни котёл лопнул — латунную клёпку берут втридорога, платят срезкой");
 		R.GeneratedContract.Id = TEXT("SmolaShare");
 		R.GeneratedContract.Title = FText::FromString(TEXT("Смоляной пай"));
+		R.GeneratedContract.Briefing = TEXT("Слух из таверны: доставить три куска лома для лопнувшего котла смолокурни");
 		R.GeneratedContract.Type = EHoeContractType::Collect;
 		R.GeneratedContract.FactionId = UHoeFactionComponent::TinkersFactionId;
-		R.GeneratedContract.RepGain = 4;
+		R.GeneratedContract.RepGain = 5;
+		R.GeneratedContract.RewardWheels = 40;
 		R.GeneratedContract.RequireBrass = 3;
 		R.GeneratedContract.RewardVein = 2;
 		Rumors.Add(R);
@@ -58,9 +60,11 @@ AHoeTavernCounter::AHoeTavernCounter()
 		R.RumorText = TEXT("У капища-озера сняли свежую жилу без пломбы Синода — сдай образчик в опись");
 		R.GeneratedContract.Id = TEXT("UnlistedCut");
 		R.GeneratedContract.Title = FText::FromString(TEXT("Неучтённый срез"));
+		R.GeneratedContract.Briefing = TEXT("Слух из таверны: сдать неучтённый живой срез в карантинную опись Синода");
 		R.GeneratedContract.Type = EHoeContractType::Collect;
 		R.GeneratedContract.FactionId = UHoeFactionComponent::SynodFactionId;
-		R.GeneratedContract.RepGain = 4;
+		R.GeneratedContract.RepGain = 5;
+		R.GeneratedContract.RewardWheels = 40;
 		R.GeneratedContract.RequireVein = 1;
 		R.GeneratedContract.RewardBrass = 3;
 		Rumors.Add(R);
@@ -70,11 +74,13 @@ AHoeTavernCounter::AHoeTavernCounter()
 		R.SourceName = TEXT("обходчик третьей версты");
 		R.BaseHops = 3;
 		R.RumorText = TEXT("У редкого леса Осколков шпалы повело — дорожной артели нужен крепёж до гудка");
-		R.GeneratedContract.Id = TEXT("RailSpikes");
+		R.GeneratedContract.Id = TEXT("RumorRailSpikes");
 		R.GeneratedContract.Title = FText::FromString(TEXT("Костыли для настила"));
+		R.GeneratedContract.Briefing = TEXT("Слух из таверны: три латунных заготовки под срочный ремонт стрелки");
 		R.GeneratedContract.Type = EHoeContractType::Collect;
 		R.GeneratedContract.FactionId = UHoeFactionComponent::EternalTrainFactionId;
-		R.GeneratedContract.RepGain = 4;
+		R.GeneratedContract.RepGain = 5;
+		R.GeneratedContract.RewardWheels = 45;
 		R.GeneratedContract.RequireBrass = 3;
 		R.GeneratedContract.RewardBrass = 1;
 		R.GeneratedContract.RewardVein = 1;
@@ -87,9 +93,11 @@ AHoeTavernCounter::AHoeTavernCounter()
 		R.RumorText = TEXT("Агра шепталась: сорок часов жиле, дальше гниль — неси чистый припой и срезку");
 		R.GeneratedContract.Id = TEXT("AgraSolder");
 		R.GeneratedContract.Title = FText::FromString(TEXT("Припой для Агры"));
+		R.GeneratedContract.Briefing = TEXT("Слух из таверны: принести латунь и жилу хирургу третьего вагона");
 		R.GeneratedContract.Type = EHoeContractType::Collect;
 		R.GeneratedContract.FactionId = UHoeFactionComponent::TinkersFactionId;
-		R.GeneratedContract.RepGain = 5;
+		R.GeneratedContract.RepGain = 6;
+		R.GeneratedContract.RewardWheels = 50;
 		R.GeneratedContract.RequireBrass = 2;
 		R.GeneratedContract.RequireVein = 1;
 		R.GeneratedContract.RewardVein = 2;
@@ -127,6 +135,10 @@ void AHoeTavernCounter::Interact(APawn* Interactor)
 	if (AHoeContractBoard* Board = LinkedBoard.Get())
 	{
 		bAddedNewContract = Board->AddContractIfNew(Rumor.GeneratedContract);
+	}
+	else
+	{
+		bAddedNewContract = FHoeContractLibrary::RegisterRumorContract(Rumor.GeneratedContract);
 	}
 
 	const FString Suffix = bAddedNewContract

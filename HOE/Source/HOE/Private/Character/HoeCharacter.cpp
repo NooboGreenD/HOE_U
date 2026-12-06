@@ -27,6 +27,8 @@
 #include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Interaction/HoeCraftingBench.h"
+#include "Contracts/HoeSurveyBeacon.h"
+#include "Weather/HoeManifestationSite.h"
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
@@ -238,6 +240,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnEconomyHub = MakeAxis1D(TEXT("IA_DebugSpawnEconomyHub"));
 	IA_ToggleEconomyMode = MakeAxis1D(TEXT("IA_ToggleEconomyMode"));
 	IA_CycleEconomySlot = MakeAxis1D(TEXT("IA_CycleEconomySlot"));
+	IA_CycleContractCursor = MakeAxis1D(TEXT("IA_CycleContractCursor"));
+	IA_TriggerManifestation = MakeAxis1D(TEXT("IA_TriggerManifestation"));
+	IA_DebugSpawnSurveyBeacon = MakeAxis1D(TEXT("IA_DebugSpawnSurveyBeacon"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -304,6 +309,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnEconomyHub, EKeys::J);
 	ProtoIMC->MapKey(IA_ToggleEconomyMode, EKeys::H);
 	ProtoIMC->MapKey(IA_CycleEconomySlot, EKeys::P);
+	ProtoIMC->MapKey(IA_CycleContractCursor, EKeys::I);
+	ProtoIMC->MapKey(IA_TriggerManifestation, EKeys::O);
+	ProtoIMC->MapKey(IA_DebugSpawnSurveyBeacon, EKeys::L);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -347,6 +355,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnEconomyHub, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnEconomyHub);
 	Input->BindAction(IA_ToggleEconomyMode, ETriggerEvent::Started, this, &AHoeCharacter::OnToggleEconomyMode);
 	Input->BindAction(IA_CycleEconomySlot, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleEconomySlot);
+	Input->BindAction(IA_CycleContractCursor, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleContractCursor);
+	Input->BindAction(IA_TriggerManifestation, ETriggerEvent::Started, this, &AHoeCharacter::OnTriggerManifestation);
+	Input->BindAction(IA_DebugSpawnSurveyBeacon, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSurveyBeacon);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -521,11 +532,7 @@ void AHoeCharacter::OnDebugCycleState(const FInputActionValue& Value)
 	// Сеть: переключение состояния погоды — сервер (эффекты живут там).
 	if (HasAuthority())
 	{
-		AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass()));
-		if (Director)
-		{
-			Director->AdvanceState();
-		}
+		ServerCycleWeatherState_Implementation();
 	}
 	else
 	{
@@ -535,7 +542,20 @@ void AHoeCharacter::OnDebugCycleState(const FInputActionValue& Value)
 
 void AHoeCharacter::ServerCycleWeatherState_Implementation()
 {
-	AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass()));
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()));
+	if (!Director)
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Params.ObjectFlags |= RF_Transient;
+		Director = World->SpawnActor<AHoeWeatherDirector>(FVector::ZeroVector, FRotator::ZeroRotator, Params);
+	}
 	if (Director)
 	{
 		Director->AdvanceState();
@@ -987,6 +1007,123 @@ void AHoeCharacter::ServerCycleEconomySlot_Implementation()
 	if (Manager)
 	{
 		ClientNotifyEconomyMessage(Manager->BuildShowcaseSummaryFor(Economy), FColor::Yellow);
+	}
+}
+
+void AHoeCharacter::OnCycleContractCursor(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerCycleContractCursor_Implementation();
+	}
+	else
+	{
+		ServerCycleContractCursor();
+	}
+}
+
+void AHoeCharacter::ServerCycleContractCursor_Implementation()
+{
+	if (Economy)
+	{
+		Economy->CycleContractCursor();
+	}
+}
+
+void AHoeCharacter::OnTriggerManifestation(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerTriggerManifestation_Implementation();
+	}
+	else
+	{
+		ServerTriggerManifestation();
+	}
+}
+
+void AHoeCharacter::ServerTriggerManifestation_Implementation()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
+		UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()));
+	if (!Director)
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Params.ObjectFlags |= RF_Transient;
+		Director = World->SpawnActor<AHoeWeatherDirector>(FVector::ZeroVector, FRotator::ZeroRotator, Params);
+	}
+
+	if (Director)
+	{
+		Director->SpawnNextManifestation(this, true);
+	}
+}
+
+void AHoeCharacter::OnDebugSpawnSurveyBeacon(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerDebugSpawnSurveyBeacon_Implementation();
+	}
+	else
+	{
+		ServerDebugSpawnSurveyBeacon();
+	}
+}
+
+void AHoeCharacter::ServerDebugSpawnSurveyBeacon_Implementation()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const FVector Forward = GetActorForwardVector().GetSafeNormal2D();
+	FVector SpawnLoc = GetActorLocation() + Forward * 270.0f;
+	const FRotator FacePlayer = (-Forward).Rotation();
+
+	FHitResult GroundHit;
+	FCollisionQueryParams QueryParams(TEXT("HoeBeaconGround"), false, this);
+	if (World->LineTraceSingleByChannel(
+			GroundHit,
+			SpawnLoc + FVector(0.0f, 0.0f, 300.0f),
+			SpawnLoc - FVector(0.0f, 0.0f, 1200.0f),
+			ECC_WorldStatic,
+			QueryParams))
+	{
+		SpawnLoc.Z = GroundHit.ImpactPoint.Z;
+	}
+	else
+	{
+		SpawnLoc.Z = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+
+	if (AHoeSurveyBeacon* Beacon = World->SpawnActor<AHoeSurveyBeacon>(SpawnLoc, FacePlayer, Params))
+	{
+		Beacon->ConfigureLandmark(
+			TEXT("ShardWoods"),
+			TEXT("Полевая веха памяти металла"),
+			TEXT("Латунный сердечник хранит тёплый след прошедшего отряда и низкий звон Шва"),
+			true);
+
+		NotifyActorToast(
+			this,
+			176,
+			3.5f,
+			FColor::Cyan,
+			TEXT("Установлена полевая межевая веха [E — промер Чутьём для Explore-контрактов]"));
 	}
 }
 

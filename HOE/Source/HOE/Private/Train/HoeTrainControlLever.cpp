@@ -67,17 +67,21 @@ void AHoeTrainControlLever::Interact(APawn* Interactor)
 			UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 	{
 		const EHoeResonanceState State = Weather->GetState();
+		const EHoeManifestationType Manif = Weather->GetActiveManifestation();
 		const TCHAR* Note = TEXT("поле ровно, выход чист");
 		if (State == EHoeResonanceState::Alarm)
 		{
-			Note = TEXT("жилы гудят — жди гончих у вырубки");
+			Note = TEXT("жилы гудят (добыча жилы ×1.5) — жди гончих у вырубки");
 		}
 		else if (State == EHoeResonanceState::Manifest)
 		{
-			Note = TEXT("шлюзы рвёт, Пепельный бор проснулся!");
+			Note = TEXT("шлюзы рвёт, добыча ×3, гравитация Наследия!");
 		}
-		Forecast = FString::Printf(TEXT("Барометр Резонанса (Дар Межевой): [%s] — %s"),
-			AHoeWeatherDirector::GetStateName(State), Note);
+		const FString ManifPart = (Manif != EHoeManifestationType::None)
+			? FString::Printf(TEXT(" · Явление: %s"), AHoeManifestationSite::GetTypeName(Manif))
+			: TEXT("");
+		Forecast = FString::Printf(TEXT("Барометр Резонанса (Дар Межевой): [%s%s] — %s"),
+			AHoeWeatherDirector::GetStateName(State), *ManifPart, Note);
 	}
 
 	UE_LOG(LogHoeBarometer, Log, TEXT("[HOE] %s"), *Forecast);

@@ -151,6 +151,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnEconomyHub;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ToggleEconomyMode;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleEconomySlot;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleContractCursor;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_TriggerManifestation;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSurveyBeacon;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -195,6 +198,9 @@ private:
 	void OnDebugSpawnEconomyHub(const FInputActionValue& Value);
 	void OnToggleEconomyMode(const FInputActionValue& Value);
 	void OnCycleEconomySlot(const FInputActionValue& Value);
+	void OnCycleContractCursor(const FInputActionValue& Value);
+	void OnTriggerManifestation(const FInputActionValue& Value);
+	void OnDebugSpawnSurveyBeacon(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -231,6 +237,15 @@ private:
 	/** Спринт 13: перелистывание выбранного лота аукциона и слота склада цеха (P). */
 	UFUNCTION(Server, Reliable)
 	void ServerCycleEconomySlot();
+	/** Спринт 14 (E3): перелистывание выбранного контракта из 30 контрактов кассы + слухов (I). */
+	UFUNCTION(Server, Reliable)
+	void ServerCycleContractCursor();
+	/** Спринт 14 (E6): запуск/смена следующего из 6 публичных «Явлений» Резонанса (O). */
+	UFUNCTION(Server, Reliable)
+	void ServerTriggerManifestation();
+	/** Спринт 14 (E3): спавн полевой межевой вехи разведки с привязкой к земле (L). */
+	UFUNCTION(Server, Reliable)
+	void ServerDebugSpawnSurveyBeacon();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 

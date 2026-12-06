@@ -78,12 +78,38 @@ int32 UHoeFactionComponent::GetStepIndex(FName FactionId) const
 
 FText UHoeFactionComponent::GetStepName(int32 StepIndex)
 {
-	// Плейсхолдеры — финальные ранги сводятся с docs/04 в эпике контрактов слайса.
-	if (StepIndex < 5)  return FText::FromString(TEXT("Изгой"));
-	if (StepIndex < 10) return FText::FromString(TEXT("Настороженный"));
-	if (StepIndex < 15) return FText::FromString(TEXT("Нейтральный"));
-	if (StepIndex < 20) return FText::FromString(TEXT("Проверенный"));
-	return FText::FromString(TEXT("Свой"));
+	// 25 ступеней репутации = 5 глав × 5 ступеней (docs/04 §3, docs/11 §4.2, спринт 14 — эпик E3):
+	// Глава I (0..4) Отчуждение | Глава II (5..9) Настороженность | Глава III (10..14) Договор (12 = старт Подрядчик, 13 = Лицензиат)
+	// Глава IV (15..19) Цеховое доверие | Глава V (20..24) Внутренний круг.
+	static const TCHAR* const StepNames[25] =
+	{
+		TEXT("Клеймёный"),         // 0  (I.1)
+		TEXT("Опальный"),          // 1  (I.2)
+		TEXT("Отлучённый"),        // 2  (I.3)
+		TEXT("Подзорный"),         // 3  (I.4)
+		TEXT("Штрафник"),          // 4  (I.5)
+		TEXT("Пришлый"),           // 5  (II.1)
+		TEXT("Поденщик"),          // 6  (II.2)
+		TEXT("Досмотренный"),      // 7  (II.3)
+		TEXT("Порученный"),        // 8  (II.4)
+		TEXT("Попутчик"),          // 9  (II.5)
+		TEXT("Вольнонаёмный"),     // 10 (III.1)
+		TEXT("Сдельщик"),          // 11 (III.2)
+		TEXT("Подрядчик"),         // 12 (III.3 — старт Rep=0)
+		TEXT("Лицензиат"),         // 13 (III.4 — лицензия чертежей фракций)
+		TEXT("Присяжный"),         // 14 (III.5)
+		TEXT("Подмастерье круга"), // 15 (IV.1)
+		TEXT("Уставщик"),          // 16 (IV.2)
+		TEXT("Смотритель шва"),    // 17 (IV.3)
+		TEXT("Старшина артели"),   // 18 (IV.4)
+		TEXT("Хранитель печати"),  // 19 (IV.5)
+		TEXT("Мастер клейма"),     // 20 (V.1)
+		TEXT("Советник депо"),     // 21 (V.2)
+		TEXT("Казначей линии"),    // 22 (V.3)
+		TEXT("Столп промысла"),    // 23 (V.4)
+		TEXT("Голос фракции")      // 24 (V.5)
+	};
+	return FText::FromString(StepNames[FMath::Clamp(StepIndex, 0, 24)]);
 }
 
 FText UHoeFactionComponent::GetFactionDisplayName(FName FactionId)

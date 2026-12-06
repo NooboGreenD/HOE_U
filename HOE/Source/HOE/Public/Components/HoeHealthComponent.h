@@ -4,6 +4,7 @@
 #include "HoeHealthComponent.generated.h"
 
 class AController;
+class APawn;
 class UDamageType;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHoeOnHealthChanged, float, Current, float, Max);
@@ -38,6 +39,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|Health")
 	void ResetHealth();
 
+	/** Запомнить последнего игрока-атакующего (в т.ч. при толчке G к обрыву/огню для Kill-контрактов). */
+	void RecordAttacker(APawn* AttackerPawn);
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -59,4 +63,6 @@ private:
 
 	UPROPERTY(Replicated)
 	bool bDead = false;
+
+	TWeakObjectPtr<APawn> LastAttackerPawn;
 };

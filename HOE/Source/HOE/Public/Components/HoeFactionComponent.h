@@ -41,10 +41,10 @@ public:
 
 	int32 GetRep(FName FactionId) const;
 
-	/** Ступень 0..24 = ((Rep+100) * 25) / 200. */
+	/** Ступень 0..24 = ((Rep+100) * 25) / 200 (docs/11 §4.2: 25 ступеней = 5 глав × 5 ступеней). */
 	int32 GetStepIndex(FName FactionId) const;
 
-	/** Плейсхолдер-ранги ступеней (сводится с docs/04 в эпике контрактов). */
+	/** Канонический ранг ступени 0..24 (5 глав × 5 ступеней; спринт 14, эпик E3). */
 	static FText GetStepName(int32 StepIndex);
 
 	static FText GetFactionDisplayName(FName FactionId);

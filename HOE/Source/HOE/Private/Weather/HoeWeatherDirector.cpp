@@ -1,13 +1,16 @@
 #include "Weather/HoeWeatherDirector.h"
+#include "Character/HoeCharacter.h"
 #include "Enemy/HoeWalkerEnemy.h"
 #include "Interaction/HoeInteractableRegistry.h"
 #include "Interaction/HoeSteamVent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeTrainCar.h"
 
+#include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
-#include "Components/SceneComponent.h"
+#include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HttpModule.h"
@@ -25,6 +28,7 @@ AHoeWeatherDirector::AHoeWeatherDirector()
 {
 	PrimaryActorTick.bCanEverTick = false;
 	bReplicates = true;
+	bAlwaysRelevant = true;
 
 	// Root обязателен: без него репликация спамит 'has no root component in Actor::IsNetRelevantFor'.
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
@@ -35,6 +39,7 @@ void AHoeWeatherDirector::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(AHoeWeatherDirector, CurrentState);
+	DOREPLIFETIME(AHoeWeatherDirector, ActiveManifestation);
 }
 
 const TCHAR* AHoeWeatherDirector::GetStateName(EHoeResonanceState State)
@@ -48,9 +53,59 @@ const TCHAR* AHoeWeatherDirector::GetStateName(EHoeResonanceState State)
 	}
 }
 
+void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
+{
+	if (!World)
+	{
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
+		UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()));
+
+	const float BaseScale = (Director && Director->GetState() == EHoeResonanceState::Manifest)
+		? S.ManifestGravityScale
+		: 1.0f;
+
+	TArray<FVector> ShardCenters;
+	for (TActorIterator<AHoeManifestationSite> It(World); It; ++It)
+	{
+		const AHoeManifestationSite* Site = *It;
+		if (Site && !Site->IsResolved() && Site->GetManifestationType() == EHoeManifestationType::ShardBreath)
+		{
+			ShardCenters.Add(Site->GetActorLocation());
+		}
+	}
+
+	constexpr float DomeRadiusSq = AHoeManifestationSite::ShardGravityRadiusCm * AHoeManifestationSite::ShardGravityRadiusCm;
+	for (TActorIterator<AHoeCharacter> It(World); It; ++It)
+	{
+		AHoeCharacter* Char = *It;
+		UCharacterMovementComponent* CMC = Char ? Char->GetCharacterMovement() : nullptr;
+		if (!CMC)
+		{
+			continue;
+		}
+
+		float TargetGravity = BaseScale;
+		for (const FVector& Center : ShardCenters)
+		{
+			if (FVector::DistSquared(Char->GetActorLocation(), Center) <= DomeRadiusSq)
+			{
+				TargetGravity = FMath::Min(TargetGravity, S.ShardBreathGravityScale);
+				break;
+			}
+		}
+		CMC->GravityScale = TargetGravity;
+	}
+}
+
 void AHoeWeatherDirector::BeginPlay()
 {
 	Super::BeginPlay();
+
+	RefreshCharacterGravity(GetWorld());
 
 	if (!HasAuthority())
 	{
@@ -91,12 +146,17 @@ void AHoeWeatherDirector::ScheduleCycleTimer()
 
 void AHoeWeatherDirector::AdvanceState()
 {
-	// Цикл Мельницы прототипа: Покой -> Тревога -> Явь -> Покой (docs/01 §47).
+	// Цикл Мельницы: Покой -> Тревога -> Явь -> Покой (docs/01 §47, docs/04 §8).
 	const EHoeResonanceState Next =
 		CurrentState == EHoeResonanceState::Calm     ? EHoeResonanceState::Alarm :
 		CurrentState == EHoeResonanceState::Alarm    ? EHoeResonanceState::Manifest :
 		                                               EHoeResonanceState::Calm;
 	SetState(Next);
+}
+
+void AHoeWeatherDirector::ForceSetState(EHoeResonanceState NewState)
+{
+	SetState(NewState);
 }
 
 void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
@@ -119,6 +179,7 @@ void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
 
 void AHoeWeatherDirector::ApplyState()
 {
+	RefreshCharacterGravity(GetWorld());
 	OnResonanceChanged.Broadcast(CurrentState);
 
 	if (GEngine)
@@ -126,8 +187,12 @@ void AHoeWeatherDirector::ApplyState()
 		const FColor Color = CurrentState == EHoeResonanceState::Calm     ? FColor::White :
 		                     CurrentState == EHoeResonanceState::Alarm    ? FColor::Orange :
 			                                                    FColor::Cyan;
-		GEngine->AddOnScreenDebugMessage(150, 3.0f, Color,
-			FString::Printf(TEXT("Резонанс: %s"), GetStateName(CurrentState)));
+		const TCHAR* EffectNote =
+			CurrentState == EHoeResonanceState::Calm     ? TEXT("птицы-звонари поют · гравитация 1.0 · добыча ×1") :
+			CurrentState == EHoeResonanceState::Alarm    ? TEXT("звонари смолкли · жила ×1.5 · сбои швов при Тлене ≥25") :
+			                                               TEXT("аномальная тяга · добыча ×3 · пробуждение Явлений");
+		GEngine->AddOnScreenDebugMessage(150, 3.5f, Color,
+			FString::Printf(TEXT("Резонанс: %s (%s)"), GetStateName(CurrentState), EffectNote));
 	}
 
 	if (HasAuthority())
@@ -146,14 +211,14 @@ void AHoeWeatherDirector::ApplyServerEffects()
 
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 
-	// Тревога: спавн-таблица прототипа — +1 Walker каждому игроку (docs/02 §73 «спавны»).
+	// Тревога: спавн-таблица — +1 Walker каждому игроку (docs/02 §73, docs/04 §8).
 	if (CurrentState == EHoeResonanceState::Alarm && S.bSpawnEnemyOnAlarm)
 	{
 		int32 Spawned = 0;
 		for (int32 i = 0; i < UGameplayStatics::GetNumPlayerControllers(World); ++i)
 		{
-			const APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
-			const APawn* Player = PC ? PC->GetPawn() : nullptr;
+			APlayerController* PC = UGameplayStatics::GetPlayerController(World, i);
+			APawn* Player = PC ? PC->GetPawn() : nullptr;
 			if (!Player)
 			{
 				continue;
@@ -177,22 +242,30 @@ void AHoeWeatherDirector::ApplyServerEffects()
 		UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Тревога: зона реагирует — спавн %d врагов"), Spawned);
 	}
 
-	// Явь: «зона просыпается» — открытие всех пар-шлюзов через реестр интерактивов.
-	if (CurrentState == EHoeResonanceState::Manifest && S.bOpenVentsOnManifest)
+	// Явь: «зона просыпается» — открытие всех пар-шлюзов + публичное «Явление» (1 из 6).
+	if (CurrentState == EHoeResonanceState::Manifest)
 	{
-		int32 Opened = 0;
-		if (UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>())
+		if (S.bOpenVentsOnManifest)
 		{
-			for (AHoeInteractable* Item : Registry->GetAllActive())
+			int32 Opened = 0;
+			if (UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>())
 			{
-				if (AHoeSteamVent* Vent = Cast<AHoeSteamVent>(Item))
+				for (AHoeInteractable* Item : Registry->GetAllActive())
 				{
-					Vent->Interact(nullptr);
-					++Opened;
+					if (AHoeSteamVent* Vent = Cast<AHoeSteamVent>(Item))
+					{
+						Vent->Interact(nullptr);
+						++Opened;
+					}
 				}
 			}
+			UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Явь: зона просыпается — шлюзы открыты: %d"), Opened);
 		}
-		UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Явь: зона просыпается — шлюзы открыты: %d"), Opened);
+
+		if (S.bSpawnManifestationOnManifest && (!ActiveSite.IsValid() || ActiveSite->IsResolved()))
+		{
+			SpawnNextManifestation(nullptr, false);
+		}
 	}
 
 	if (CurrentState == EHoeResonanceState::Calm)
@@ -201,10 +274,157 @@ void AHoeWeatherDirector::ApplyServerEffects()
 	}
 }
 
+AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* PreferredAnchorPawn, bool bForceReplaceExisting)
+{
+	if (!HasAuthority())
+	{
+		return nullptr;
+	}
+
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return nullptr;
+	}
+
+	// Ручной вызов (клавиша O) гарантирует вход зоны в фазу «Явь».
+	if (bForceReplaceExisting && CurrentState != EHoeResonanceState::Manifest)
+	{
+		// Временно глушим авто-спавн внутри SetState, чтобы не заспавнить дважды.
+		CurrentState = EHoeResonanceState::Manifest;
+		RefreshCharacterGravity(World);
+		OnResonanceChanged.Broadcast(CurrentState);
+		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+		if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
+		{
+			ScheduleCycleTimer();
+		}
+	}
+
+	if (ActiveSite.IsValid() && !ActiveSite->IsResolved())
+	{
+		if (!bForceReplaceExisting)
+		{
+			return ActiveSite.Get();
+		}
+		ActiveSite->Destroy();
+		ActiveSite.Reset();
+	}
+
+	APawn* AnchorPawn = PreferredAnchorPawn;
+	if (!AnchorPawn)
+	{
+		if (APlayerController* FirstPC = UGameplayStatics::GetPlayerController(World, 0))
+		{
+			AnchorPawn = FirstPC->GetPawn();
+		}
+	}
+
+	FVector SpawnLoc = GetActorLocation() + FVector(650.0f, 0.0f, 0.0f);
+	FRotator SpawnRot = FRotator::ZeroRotator;
+	if (AnchorPawn)
+	{
+		const bool bOnTrain = (Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(AnchorPawn)) != nullptr);
+		const FVector Offset = bOnTrain
+			? (AnchorPawn->GetActorRightVector() * 680.0f)
+			: (AnchorPawn->GetActorForwardVector() * 560.0f);
+		SpawnLoc = AnchorPawn->GetActorLocation() + Offset;
+		SpawnRot = (AnchorPawn->GetActorLocation() - SpawnLoc).GetSafeNormal2D().Rotation();
+
+		// Привязка основания очага к рельефу/полу.
+		FHitResult GroundHit;
+		FCollisionQueryParams TraceParams(TEXT("ManifestGroundTrace"), false, AnchorPawn);
+		if (World->LineTraceSingleByChannel(
+				GroundHit,
+				SpawnLoc + FVector(0.0f, 0.0f, 400.0f),
+				SpawnLoc - FVector(0.0f, 0.0f, 900.0f),
+				ECC_WorldStatic,
+				TraceParams))
+		{
+			SpawnLoc.Z = GroundHit.ImpactPoint.Z;
+		}
+		else
+		{
+			SpawnLoc.Z = FMath::Max(0.0f, AnchorPawn->GetActorLocation().Z - 90.0f);
+		}
+	}
+
+	static const EHoeManifestationType AllSix[6] =
+	{
+		EHoeManifestationType::FogChime,
+		EHoeManifestationType::ColonyStack,
+		EHoeManifestationType::CrownDrop,
+		EHoeManifestationType::VeinRift,
+		EHoeManifestationType::ShardBreath,
+		EHoeManifestationType::MirrorTide
+	};
+
+	const int32 ChosenSlot = NextManifestationIndex % 6;
+	const EHoeManifestationType ChosenType = AllSix[ChosenSlot];
+	++NextManifestationIndex;
+
+	const FTransform SiteTransform(SpawnRot, SpawnLoc);
+	AHoeManifestationSite* Site = World->SpawnActorDeferred<AHoeManifestationSite>(
+		AHoeManifestationSite::StaticClass(),
+		SiteTransform,
+		this,
+		nullptr,
+		ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (!Site)
+	{
+		return nullptr;
+	}
+
+	Site->SetFlags(RF_Transient);
+	Site->InitManifestation(ChosenType);
+	Site->FinishSpawning(SiteTransform);
+
+	ActiveSite = Site;
+	ActiveManifestation = ChosenType;
+	RefreshCharacterGravity(World);
+
+	const FString Announce = FString::Printf(
+		TEXT("Явление [%d/6 · %s]: %s"),
+		ChosenSlot + 1,
+		AHoeManifestationSite::GetTypeName(ChosenType),
+		AHoeManifestationSite::GetTypeLoreHint(ChosenType));
+
+	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] %s"), *Announce);
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(151, 5.0f, FColor::Cyan, Announce);
+	}
+	if (PreferredAnchorPawn)
+	{
+		AHoeCharacter::NotifyActorToast(PreferredAnchorPawn, 178, 4.8f, FColor::Cyan, Announce);
+	}
+
+	return Site;
+}
+
+void AHoeWeatherDirector::NotifyManifestationEnded(AHoeManifestationSite* EndedSite)
+{
+	if (!HasAuthority())
+	{
+		return;
+	}
+
+	if (!ActiveSite.IsValid() || ActiveSite.Get() == EndedSite)
+	{
+		ActiveSite.Reset();
+		ActiveManifestation = EHoeManifestationType::None;
+	}
+}
+
 void AHoeWeatherDirector::OnRep_State()
 {
 	ApplyState();
 	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода (реплика): %s"), GetStateName(CurrentState));
+}
+
+void AHoeWeatherDirector::OnRep_ActiveManifestation()
+{
+	RefreshCharacterGravity(GetWorld());
 }
 
 void AHoeWeatherDirector::ServerAdvanceState_Implementation()
@@ -243,12 +463,12 @@ void AHoeWeatherDirector::OnMetaServerResponse(FHttpRequestPtr Request, FHttpRes
 	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
 	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
 	{
-				double StateNumber = 0.0;
-				if (JsonObject->TryGetNumberField(TEXT("state"), StateNumber))
-				{
-					// NB: FMath::TruncateToInt32 не существует; усечение double->int32 — static_cast.
-					const int32 Clamped = FMath::Clamp(static_cast<int32>(StateNumber), 0, 2);
-					SetState(static_cast<EHoeResonanceState>(Clamped));
-				}
+		double StateNumber = 0.0;
+		if (JsonObject->TryGetNumberField(TEXT("state"), StateNumber))
+		{
+			// NB: FMath::TruncateToInt32 не существует; усечение double->int32 — static_cast.
+			const int32 Clamped = FMath::Clamp(static_cast<int32>(StateNumber), 0, 2);
+			SetState(static_cast<EHoeResonanceState>(Clamped));
+		}
 	}
 }

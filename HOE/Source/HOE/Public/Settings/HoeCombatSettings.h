@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
+#include "Contracts/HoeContractCatalogAsset.h"
 #include "Craft/HoeCraftCatalogAsset.h"
 #include "HoeCombatSettings.generated.h"
 
@@ -105,7 +106,7 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Stress") int32 StressBotMultiplier = 6;
 	UPROPERTY(EditAnywhere, Config, Category = "Stress") int32 StressMaxBots = 1000;
 
-	// --- Резонанс-погода (docs/02 §73, спринт 6): Покой/Тревога/Явь ---
+	// --- Резонанс-погода и 6 публичных «Явлений» (docs/02 §73, docs/04 §8, спринты 6, 14) ---
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bWeatherAutoCycle = true;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") float CalmSeconds = 20.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") float AlarmSeconds = 15.0f;
@@ -114,6 +115,17 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") FString MetaServerUrl;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bSpawnEnemyOnAlarm = true;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bOpenVentsOnManifest = true;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bSpawnManifestationOnManifest = true;
+	/** Гравитация зоны в фазе «Явь» (docs/04 §8: аномальная физика Наследия). */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "0.2", ClampMax = "1.5")) float ManifestGravityScale = 0.68f;
+	/** Гравитация внутри купола «Первого Вдоха Осколка» (docs/11 §3 B1.3). */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "0.2", ClampMax = "1.5")) float ShardBreathGravityScale = 0.45f;
+	/** Время жизни мирового очага «Явления» до ухода в Шов, с. */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "15.0", ClampMax = "600.0")) float ManifestationDurationSeconds = 90.0f;
+
+	// --- Контракты «Пепельного бора» (docs/07 §3, docs/14 E3, спринт 14): 30 контрактов в DA ---
+	/** Опциональный Data Asset каталога контрактов; если не задан или пуст, работает встроенный C++ эталон (30 контрактов). */
+	UPROPERTY(EditAnywhere, Config, Category = "Contracts") TSoftObjectPtr<UHoeContractCatalogAsset> ContractCatalogAsset;
 
 	// --- Крафт (docs/07 §2-3, docs/04 §5-7, спринты 8, 12): латунь+жила, DA-каталог, вес жилы, Тлен ---
 	/** Опциональный Data Asset каталога крафта; если не задан или пуст, работает встроенный C++ эталон (60 предметов / 20 имплантов). */
