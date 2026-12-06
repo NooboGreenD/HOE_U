@@ -444,12 +444,12 @@ void UHoeMetricsLogger::LogItemCrafted(FName ItemId, const FString& DisplayName,
 void UHoeMetricsLogger::LogEconomyEvent(const TCHAR* EventKind, int32 WheelsDelta)
 {
 	++EconomyEventsCount;
-	TotalWheelsTurnover += FMath::Abs(WheelsDelta);
+	TotalWheelsVolume += FMath::Abs(WheelsDelta);
 
 	if (UHoeCombatSettings::Get().bEnableMetricsLog)
 	{
 		UE_LOG(LogHoeMetrics, Log, TEXT("[METRIC] Экономика #%d (%s): дельта колёс %+d (оборот %d)"),
-			EconomyEventsCount, EventKind ? EventKind : TEXT("OP"), WheelsDelta, TotalWheelsTurnover);
+			EconomyEventsCount, EventKind ? EventKind : TEXT("OP"), WheelsDelta, TotalWheelsVolume);
 	}
 }
 
@@ -729,7 +729,7 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	WorldJson->SetNumberField(TEXT("train_boardings"), TrainBoardingsCount);
 	WorldJson->SetNumberField(TEXT("economy_events"), EconomyEventsCount);
 	WorldJson->SetNumberField(TEXT("wheels_balance"), Econ ? Econ->GetWheels() : 0);
-	WorldJson->SetNumberField(TEXT("wheels_volume"), TotalWheelsTurnover);
+	WorldJson->SetNumberField(TEXT("wheels_volume"), TotalWheelsVolume);
 	Root->SetObjectField(TEXT("slice_activities"), WorldJson);
 
 	// 5. Перфоманс и стабильность закрытого теста (E8)
