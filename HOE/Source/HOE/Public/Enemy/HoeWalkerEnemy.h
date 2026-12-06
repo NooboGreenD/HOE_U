@@ -17,14 +17,19 @@ public:
 
 public:
 	/** «Слепота» от пара (docs/10 §5): пауза цикла атак на N секунд. */
-	void SetAttacksPaused(float Seconds);
+	virtual void SetAttacksPaused(float Seconds);
+
+	bool IsAttacksPaused() const { return bAttacksPaused; }
 
 protected:
 	virtual void BeginPlay() override;
 	virtual void HandleDied() override;
-	/** Переопределяется наследниками (Pressurer: финты; Shieldbearer: двойной износ блока). */
+	/** Переопределяется наследниками (Pressurer: финты; Shieldbearer: двойной износ блока; фауна бора: гон/ярость). */
 	virtual void AttackCycle();
 	virtual void ExecuteStrike();
+
+	/** Найти ближайшего живого игрока в мире (корректно работает в мультиоконном PIE на 2+ игрока). */
+	APawn* FindNearestPlayerPawn() const;
 
 private:
 	void StartLoop();

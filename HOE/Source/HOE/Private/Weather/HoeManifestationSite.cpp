@@ -1,4 +1,6 @@
 #include "Weather/HoeManifestationSite.h"
+#include "Bestiary/HoeBrassStagEnemy.h"
+#include "Bestiary/HoeEchoPilgrim.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
@@ -352,7 +354,7 @@ void AHoeManifestationSite::SpawnManifestationEntourage()
 	{
 		case EHoeManifestationType::FogChime:
 			World->SpawnActor<AHoeResourceNode>(Origin + FVector(220.0f, 140.0f, 0.0f), FRotator::ZeroRotator, Params);
-			World->SpawnActor<AHoeWalkerEnemy>(Origin + FVector(-260.0f, 180.0f, 90.0f), FRotator::ZeroRotator, Params);
+			World->SpawnActor<AHoeBrassStagEnemy>(Origin + FVector(-260.0f, 180.0f, 90.0f), FRotator::ZeroRotator, Params);
 			break;
 
 		case EHoeManifestationType::ColonyStack:
@@ -381,10 +383,9 @@ void AHoeManifestationSite::SpawnManifestationEntourage()
 			break;
 
 		case EHoeManifestationType::MirrorTide:
-			if (AHoeWalkerEnemy* EchoPilgrim = World->SpawnActor<AHoeWalkerEnemy>(Origin + FVector(260.0f, 0.0f, 90.0f), FRotator::ZeroRotator, Params))
+			if (AHoeEchoPilgrim* EchoPilgrim = World->SpawnActor<AHoeEchoPilgrim>(Origin + FVector(260.0f, 0.0f, 90.0f), FRotator::ZeroRotator, Params))
 			{
-				// Паломник-Эхо: убийство вместо мирного обряда [E] прибавляет Тлен («Тварь не виновата», docs/12 §5).
-				EchoPilgrim->Tags.Add(TEXT("EchoPilgrim"));
+				// Паломник-Эхо у алтаря Капища: носитель обета с тёплым фонарём (нокаут + пощада [E] или Тлен +2 при добивании).
 				EchoPilgrim->SetAttacksPaused(45.0f);
 			}
 			break;

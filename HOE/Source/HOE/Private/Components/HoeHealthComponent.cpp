@@ -76,7 +76,24 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 		FirstHitRealTime = FPlatformTime::Seconds();
 	}
 
+	AHoeDummyEnemy* DummyOwner = Cast<AHoeDummyEnemy>(DamagedActor);
+	if (DummyOwner)
+	{
+		Damage = DummyOwner->ModifyIncomingDamage(Damage, InstigatedBy, DamageCauser);
+		if (Damage <= 0.0f)
+		{
+			return;
+		}
+	}
+
 	Current = FMath::Clamp(Current - Damage, 0.0f, Max);
+
+	if (Current <= 0.0f && DummyOwner && DummyOwner->InterceptLethalBlow(LastAttackerPawn.Get()))
+	{
+		Broadcast();
+		return;
+	}
+
 	Broadcast();
 
 	if (Current <= 0.0f)
@@ -84,8 +101,8 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 		bDead = true;
 		UE_LOG(LogHoeHealth, Log, TEXT("[HOE] %s погиб (источник: %s)"), *GetNameSafe(DamagedActor), *GetNameSafe(DamageCauser));
 
-		// Kill-контракты и правило пощады «Пепельного бора» (спринт 14, эпики E3/E6).
-		if (DamagedActor && DamagedActor->IsA<AHoeDummyEnemy>())
+		// Kill-контракты, трофеи бестиария и правило пощады «Пепельного бора» (спринты 14, 17).
+		if (DummyOwner)
 		{
 			APawn* KillerPawn = LastAttackerPawn.Get();
 			if (!KillerPawn)
@@ -125,6 +142,8 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 					Econ->NotifyEnemyKilled(DamagedActor);
 				}
 
+				DummyOwner->GrantBestiaryDrops(KillerPawn);
+
 				if (DamagedActor->Tags.Contains(TEXT("EchoPilgrim")))
 				{
 					if (UHoeTaintComponent* Taint = KillerPawn->FindComponentByClass<UHoeTaintComponent>())
@@ -135,7 +154,7 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 							179,
 							4.0f,
 							FColor::Orange,
-							TEXT("Убит мирный паломник-Эхо без обряда пощады: Тлен +2 («тварь не виновата»)"));
+							TEXT("Добит сломленный Паломник-Эхо вместо пощады [E]: Тлен +2 («тварь не виновата»)"));
 					}
 				}
 			}
@@ -167,6 +186,35 @@ void UHoeHealthComponent::ResetHealth()
 	bDead = false;
 	FirstHitRealTime = 0.0;
 	Current = Max;
+	Broadcast();
+}
+
+void UHoeHealthComponent::SetCustomMaxHealth(float NewMax)
+{
+	if (const AActor* OwnerActor = GetOwner())
+	{
+		if (!OwnerActor->HasAuthority())
+		{
+			return;
+		}
+	}
+	Max = FMath::Max(10.0f, NewMax);
+	Current = Max;
+	bDead = false;
+	Broadcast();
+}
+
+void UHoeHealthComponent::RestoreCurrentHealth(float NewCurrent)
+{
+	if (const AActor* OwnerActor = GetOwner())
+	{
+		if (!OwnerActor->HasAuthority())
+		{
+			return;
+		}
+	}
+	bDead = false;
+	Current = FMath::Clamp(NewCurrent, 1.0f, Max);
 	Broadcast();
 }
 

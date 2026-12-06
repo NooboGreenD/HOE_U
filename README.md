@@ -48,6 +48,7 @@ docs/QUICKSTART_ECONOMY.md — региональный аукцион, цеха
 docs/QUICKSTART_CONTRACTS_MANIFESTATIONS.md — 30 контрактов и 6 публичных «Явлений» (спринт 14)
 docs/QUICKSTART_G2_PLAYTEST.md — сквозной прогон слайса «Пепельный бор» и KPI гейта G2 (спринт 15)
 docs/QUICKSTART_PERSISTENCE_VISUALS.md — Persistence, 3-слойная палитра/ландмарки и Editor-пайплайн (спринт 16)
+docs/QUICKSTART_BESTIARY.md — экология и бестиарий «Пепельного бора»: 5 видов и обряд пощады (спринт 17)
 tools/playtest-kpi/aggregate_g2_kpis.py — агрегатор отчётов когорты закрытого теста (100 игроков)
 tools/ue-editor/hoe_editor_pipeline.py — генератор DA/MI и валидатор нейминга/сетки UE 5.8
 ```

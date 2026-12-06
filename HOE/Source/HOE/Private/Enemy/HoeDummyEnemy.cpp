@@ -70,3 +70,21 @@ void AHoeDummyEnemy::HandleDied()
 	UE_LOG(LogHoeEnemy, Log, TEXT("[HOE] Манекен %s уничтожен"), *GetName());
 	Destroy();
 }
+
+float AHoeDummyEnemy::ModifyIncomingDamage(float RawDamage, AController* InstigatedBy, AActor* DamageCauser)
+{
+	return RawDamage;
+}
+
+bool AHoeDummyEnemy::InterceptLethalBlow(APawn* AttackerPawn)
+{
+	return false;
+}
+
+void AHoeDummyEnemy::GrantBestiaryDrops(APawn* KillerPawn)
+{
+}
+
+void AHoeDummyEnemy::OnShovedByPlayer(APawn* ShoverPawn)
+{
+}

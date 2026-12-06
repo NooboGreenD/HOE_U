@@ -5,6 +5,7 @@
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
+#include "Enemy/HoeDummyEnemy.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Settings/HoeCombatSettings.h"
@@ -483,6 +484,10 @@ void UHoeCombatComponent::TryShove(const FVector& Direction)
 				if (UHoeHealthComponent* TargetHealth = Target->FindComponentByClass<UHoeHealthComponent>())
 				{
 					TargetHealth->RecordAttacker(Pawn);
+				}
+				if (AHoeDummyEnemy* DummyTarget = Cast<AHoeDummyEnemy>(Target))
+				{
+					DummyTarget->OnShovedByPlayer(Pawn);
 				}
 				Target->LaunchCharacter(Forward * S.ShoveLaunchHorizontal + FVector(0.0f, 0.0f, S.ShoveLaunchVertical), true, false);
 				UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Толчок: %s (фатален у обрыва)"), *Target->GetName());
