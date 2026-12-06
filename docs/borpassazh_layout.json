@@ -1,0 +1,508 @@
+{
+  "format": "hoe-level-layout/1",
+  "map": "/Game/HOE/Maps/BorPassazh.BorPassazh",
+  "engine_version": "5.8.4-58902052+++UE5+Release-5.8",
+  "exported_utc": "2026-12-06T08:24:13Z",
+  "units": {
+    "location": "cm",
+    "rotation": "deg (roll, pitch, yaw)"
+  },
+  "actor_count": 20,
+  "hoe_actor_count": 14,
+  "actors": [
+    {
+      "class": "HoeCampaignChronicleBoard",
+      "class_path": "/Script/HOE.HoeCampaignChronicleBoard",
+      "is_hoe": true,
+      "label": "HoeCampaignChronicleBoard",
+      "folder": "",
+      "tags": [],
+      "location": [
+        220.0,
+        -220.0,
+        65.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeCraftingBench",
+      "class_path": "/Script/HOE.HoeCraftingBench",
+      "is_hoe": true,
+      "label": "HoeCraftingBench",
+      "folder": "",
+      "tags": [],
+      "location": [
+        120.0,
+        -380.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeResourceNode",
+      "class_path": "/Script/HOE.HoeResourceNode",
+      "is_hoe": true,
+      "label": "HoeResourceNode",
+      "folder": "",
+      "tags": [],
+      "location": [
+        40.0,
+        -560.0,
+        30.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeResourceNode",
+      "class_path": "/Script/HOE.HoeResourceNode",
+      "is_hoe": true,
+      "label": "HoeResourceNode2",
+      "folder": "",
+      "tags": [],
+      "location": [
+        210.0,
+        -560.0,
+        30.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeResourceNodeVein",
+      "class_path": "/Script/HOE.HoeResourceNodeVein",
+      "is_hoe": true,
+      "label": "HoeResourceNodeVein",
+      "folder": "",
+      "tags": [],
+      "location": [
+        40.0,
+        -720.0,
+        30.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeResourceNodeVein",
+      "class_path": "/Script/HOE.HoeResourceNodeVein",
+      "is_hoe": true,
+      "label": "HoeResourceNodeVein2",
+      "folder": "",
+      "tags": [],
+      "location": [
+        210.0,
+        -720.0,
+        30.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeSeamRiftZone",
+      "class_path": "/Script/HOE.HoeSeamRiftZone",
+      "is_hoe": true,
+      "label": "HoeSeamRiftZone",
+      "folder": "",
+      "tags": [],
+      "location": [
+        2800.0,
+        900.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeShieldbearerEnemy",
+      "class_path": "/Script/HOE.HoeShieldbearerEnemy",
+      "is_hoe": true,
+      "label": "HoeShieldbearerEnemy",
+      "folder": "",
+      "tags": [],
+      "location": [
+        280.0,
+        840.0,
+        92.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeStationHub",
+      "class_path": "/Script/HOE.HoeStationHub",
+      "is_hoe": true,
+      "label": "HoeStationHub",
+      "folder": "",
+      "tags": [],
+      "location": [
+        800.0,
+        -700.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -90.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeSteamBarrel",
+      "class_path": "/Script/HOE.HoeSteamBarrel",
+      "is_hoe": true,
+      "label": "HoeSteamBarrel",
+      "folder": "",
+      "tags": [],
+      "location": [
+        180.0,
+        560.0,
+        45.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeSteamVent",
+      "class_path": "/Script/HOE.HoeSteamVent",
+      "is_hoe": true,
+      "label": "HoeSteamVent",
+      "folder": "",
+      "tags": [],
+      "location": [
+        80.0,
+        740.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        0.6,
+        0.6,
+        0.4
+      ]
+    },
+    {
+      "class": "HoeSupplyCaravan",
+      "class_path": "/Script/HOE.HoeSupplyCaravan",
+      "is_hoe": true,
+      "label": "HoeSupplyCaravan",
+      "folder": "",
+      "tags": [],
+      "location": [
+        -280.0,
+        1080.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeSynodShrine",
+      "class_path": "/Script/HOE.HoeSynodShrine",
+      "is_hoe": true,
+      "label": "HoeSynodShrine",
+      "folder": "",
+      "tags": [],
+      "location": [
+        -220.0,
+        -380.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "HoeWalkerEnemy",
+      "class_path": "/Script/HOE.HoeWalkerEnemy",
+      "is_hoe": true,
+      "label": "HoeWalkerEnemy",
+      "folder": "",
+      "tags": [],
+      "location": [
+        340.0,
+        660.0,
+        92.0
+      ],
+      "rotation": {
+        "roll": -0.0,
+        "pitch": 0.0,
+        "yaw": 180.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "DirectionalLight",
+      "class_path": "/Script/Engine.DirectionalLight",
+      "is_hoe": false,
+      "label": "Sun",
+      "folder": "",
+      "tags": [],
+      "location": [
+        0.0,
+        0.0,
+        1000.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": -45.0,
+        "yaw": 30.0
+      },
+      "scale": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "class": "ExponentialHeightFog",
+      "class_path": "/Script/Engine.ExponentialHeightFog",
+      "is_hoe": false,
+      "label": "HeightFog",
+      "folder": "",
+      "tags": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "PlayerStart",
+      "class_path": "/Script/Engine.PlayerStart",
+      "is_hoe": false,
+      "label": "PlayerStart_Entrance",
+      "folder": "",
+      "tags": [],
+      "location": [
+        -600.0,
+        0.0,
+        120.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "SkyAtmosphere",
+      "class_path": "/Script/Engine.SkyAtmosphere",
+      "is_hoe": false,
+      "label": "SkyAtmosphere",
+      "folder": "",
+      "tags": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "SkyLight",
+      "class_path": "/Script/Engine.SkyLight",
+      "is_hoe": false,
+      "label": "SkyLight",
+      "folder": "",
+      "tags": [],
+      "location": [
+        0.0,
+        0.0,
+        500.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "class": "StaticMeshActor",
+      "class_path": "/Script/Engine.StaticMeshActor",
+      "is_hoe": false,
+      "label": "Floor_1km",
+      "folder": "",
+      "tags": [],
+      "location": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "scale": [
+        1000.0,
+        1000.0,
+        0.1
+      ]
+    }
+  ],
+  "log_tail": [
+    "LogWindows: Failed to load 'aqProf.dll' (GetLastError=126)",
+    "LogWindows: Failed to load 'VtuneApi.dll' (GetLastError=126)",
+    "LogWindows: Failed to load 'VtuneApi32e.dll' (GetLastError=126)",
+    "LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)",
+    "[2026.12.06-08.20.34:508][  0]LogConfig: Set CVar [[r.PrecomputedVisibilityWarning:0]]",
+    "[2026.12.06-08.20.36:813][  0]LogRHI: Warning: Out of date driver found. Using: '576.28' Suggested: '582.28'",
+    "[2026.12.06-08.20.46:237][  0]LogD3D12RHI: Warning: TSR 16-bit VALU is disabled on NVIDIA due to known compiler bugs in drivers older than 610.00.",
+    "[2026.12.06-08.21.07:871][  0]LogWindows: Failed to load 'Wintab32.dll' (GetLastError=126)",
+    "[2026.12.06-08.21.08:365][  0]LogTemp: Error test: UE::UnifiedErrorTest::Empty: [Пустая ошибка]",
+    "[2026.12.06-08.21.08:365][  0]LogTemp: Error with param: UE::UnifiedErrorTest::WithInt: [Ошибка с целочисленным значением -7]",
+    "[2026.12.06-08.21.08:365][  0]LogTemp: Error with context: UE::UnifiedErrorTest::Empty: [Пустая ошибка]",
+    "[2026.12.06-08.21.08:365][  0]LogTemp: FError that has been invalidated: ::: []",
+    "[2026.12.06-08.21.08:366][  0]LogTemp: FError that has been moved from: ::: []",
+    "[2026.12.06-08.21.08:470][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:470][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:470][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:470][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:470][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:470][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:471][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:471][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:471][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:471][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:471][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:472][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:472][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:472][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:472][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:472][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.08:472][  0]LogAutomationTest: Error: Condition failed",
+    "[2026.12.06-08.21.14:094][  0]LogSceneOutliner: Outliner Column Data Layer Has Errors does not have a localizable name, please specify one to FSceneOutlinerColumnInfo",
+    "[2026.12.06-08.21.14:226][  0]LogLayoutService: Warning: While key \"UnrealEd_Layout_v1.5\" was not found, and older version exists (key \"UnrealEd_Layout_v1.6\"). This means section \"EditorLayouts\" was created with a previous version of UE and is no longer compatible. The old key has been removed and updated with the new one."
+  ]
+}
