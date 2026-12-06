@@ -127,7 +127,7 @@
 
 ## 9. Фаза F4 «Альфа → Бета» (спринты 25–31)
 
-Инженерный план фазы — [16_f4_alpha_beta_plan.md](16_f4_alpha_beta_plan.md): постоянный уровень (25 ✅), шард-стенд и телеметрия зоны (26 ✅), эконом-калибровка (27 ✅), контент-фазы (28, код готов), серверная валидация (29, код готов), топология шарда (30), стенд ЗБТ и гейт G4 (31).
+Инженерный план фазы — [16_f4_alpha_beta_plan.md](16_f4_alpha_beta_plan.md): постоянный уровень (25 ✅), шард-стенд и телеметрия зоны (26 ✅), эконом-калибровка (27 ✅), контент-фазы (28, код готов), серверная валидация (29, код готов), топология шарда (30, код готов), стенд ЗБТ и гейт G4 (31, код готов).
 
 - **Спринт 26 ✅** (F4.1 — шард-стенд, `#74`, подтверждён пользователем): **UHoeServerTelemetrySubsystem** (кадр сервера p50/p95/p99 и хитчи против бюджета тикрейта, подключения, каналы, трафик, память → `Saved/ShardTelemetry/*.json`), маркеры сессий для метрики **крэш-фри сессий** (вход G4), серверный рой ботов `-HoeBots=N` / `hoe.Shard.SpawnBots`, штатный выход `-HoeExitAfterMin`, лаунчер `tools/shard-test/launch_shard_test.ps1` (K зон + M клиентов `-nullrhi`) и агрегатор с вердиктом `aggregate_shard_telemetry.py`. Тест: [QUICKSTART_SHARD_TELEMETRY](QUICKSTART_SHARD_TELEMETRY.md).
 - **Спринт 27 ✅** (F4.2 — эконом-калибровка, `#75`, подтверждён пользователем): **UHoeEconomyLedgerSubsystem** — машиночитаемый журнал экономики `Saved/EconomyLedger/<session>.jsonl` (`hoe-econ-ledger/1`: каждое движение «колёс» с разметкой кран/сток/перенос, каждая `[ECON TX #N]`, почта), идемпотентные `TxId`/`MailId` (повтор отклоняется, коллизия счётчика = FAIL), анти-повтор экономических RPC (`EconOpMinIntervalSeconds`), аудит дрейфа кошельков и почты, консоль `hoe.Econ.Report` / `hoe.Econ.Audit` / `hoe.Econ.DupeTest`, ручки баланса в `UHoeCombatSettings` (config), офлайн-симулятор `tools/economy/economy_sim.py` и агрегатор с вердиктом `aggregate_econ_ledger.py`. Тест: [QUICKSTART_ECONOMY_LEDGER](QUICKSTART_ECONOMY_LEDGER.md).
@@ -158,6 +158,15 @@
   Тест: [QUICKSTART_SHARD_TOPOLOGY](QUICKSTART_SHARD_TOPOLOGY.md).
 
   Тест: [QUICKSTART_ANTICHEAT](QUICKSTART_ANTICHEAT.md).
+- **Спринт 31** (F4.6 — стенд ЗБТ и бета-гейт G4, код готов, ждёт смоука). Сводный гейт `tools/beta-gate/build_g4_beta_gate.py`
+  → `Saved/BetaGate/latest_g4_beta_gate.json` (`hoe-g4-beta-gate/1`):
+  - обязательные критерии: крэш-фри > 99% (≥ 100 сессий), тик-бюджет всех зон, 1000 CCU 30 мин, удержание D1 ≥ 35% / D7 ≥ 15%,
+    эконом-инфляция ±10% и целостность; необязательные — анти-чит и handoff; итог `PASS` / `FAIL` / `INCOMPLETE`;
+  - протокол шард-теста 1–3k CCU: лестница 250 → 3000, `launch_load_test.ps1` (сервер / генератор, `?MaxPlayers`),
+    автопилот клиента нагрузки `UHoeLoadClientSubsystem` (`-HoeLoadClient`), анализатор `analyze_load_test.py`;
+  - `tester_cohort.json` хранит `active_days_utc` → классические D1/D7.
+
+  Тест: [QUICKSTART_G4_BETA_GATE](QUICKSTART_G4_BETA_GATE.md).
 
 
 ### 9.1. Прототип уровня «Бор-Пассаж» — Спринт 25 ✅

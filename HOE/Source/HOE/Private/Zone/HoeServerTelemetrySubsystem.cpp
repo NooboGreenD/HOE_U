@@ -27,7 +27,7 @@ namespace HoeShardTelemetry
 {
 	constexpr double WindowSeconds = 5.0;
 	constexpr double ReportEverySeconds = 30.0;
-	constexpr int32 MaxSamples = 720;          // 1 час при окне 5 с
+	constexpr int32 MaxSamples = 2880;         // 4 часа при окне 5 с (лестница шард-теста G4, Спринт 31)
 	constexpr int32 HistogramBuckets = 1001;   // 0..999 мс + «>= 1000 мс»
 	constexpr float HitchBudgetMultiplier = 2.0f;
 
