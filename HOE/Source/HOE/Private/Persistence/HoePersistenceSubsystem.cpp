@@ -128,19 +128,15 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 	// Мастерство (спринт 20, F3.2): 12 профессий × 100 тиров и 3 слота техник
 	if (Mastery)
 	{
-		TArray<TSharedPtr<FJsonValue>> ProfArr;
-		for (const FHoeProfessionEntry& Entry : Mastery->GetProfessionsSnapshot())
+		TArray<TSharedPtr<FJsonValue>> ProfXpArr;
+		for (int32 XpVal : Mastery->GetXpSnapshot())
 		{
-			TSharedRef<FJsonObject> PObj = MakeShared<FJsonObject>();
-			PObj->SetNumberField(TEXT("id"), static_cast<int32>(Entry.Profession));
-			PObj->SetNumberField(TEXT("tier"), Entry.Tier);
-			PObj->SetNumberField(TEXT("xp"), Entry.Xp);
-			ProfArr.Add(MakeShared<FJsonValueObject>(PObj));
+			ProfXpArr.Add(MakeShared<FJsonValueNumber>(XpVal));
 		}
-		Root->SetArrayField(TEXT("mastery_professions"), ProfArr);
+		Root->SetArrayField(TEXT("mastery_xp"), ProfXpArr);
 
 		TArray<TSharedPtr<FJsonValue>> TechArr;
-		for (EHoeMasteryTechnique Tech : Mastery->GetEquippedTechniquesSnapshot())
+		for (EHoeMasteryTechnique Tech : Mastery->GetEquippedSnapshot())
 		{
 			TechArr.Add(MakeShared<FJsonValueNumber>(static_cast<int32>(Tech)));
 		}
@@ -151,8 +147,8 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 	if (Pvp)
 	{
 		Root->SetBoolField(TEXT("pvp_flagged"), Pvp->IsPvpFlagged());
-		Root->SetBoolField(TEXT("pvp_insured"), Pvp->HasExpeditionInsurance());
-		Root->SetStringField(TEXT("pvp_protected_item"), Pvp->GetProtectedItemId().ToString());
+		Root->SetBoolField(TEXT("pvp_insured"), Pvp->IsExpeditionInsured());
+		Root->SetStringField(TEXT("pvp_protected_item"), Pvp->GetProtectedNodeItemId().ToString());
 		Root->SetNumberField(TEXT("pvp_blood_bounty"), Pvp->GetBloodBountyWheels());
 	}
 
@@ -324,27 +320,19 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 	}
 	if (UHoeMasteryComponent* Mastery = Character->FindComponentByClass<UHoeMasteryComponent>())
 	{
-		TArray<FHoeProfessionEntry> RestoredProfs;
-		const TArray<TSharedPtr<FJsonValue>>* ProfArr = nullptr;
-		if (Root->TryGetArrayField(TEXT("mastery_professions"), ProfArr) && ProfArr)
+		TArray<int32> RestoredXp;
+		const TArray<TSharedPtr<FJsonValue>>* XpArr = nullptr;
+		if (Root->TryGetArrayField(TEXT("mastery_xp"), XpArr) && XpArr)
 		{
-			for (const TSharedPtr<FJsonValue>& Val : *ProfArr)
+			for (const TSharedPtr<FJsonValue>& Val : *XpArr)
 			{
-				const TSharedPtr<FJsonObject>* ObjPtr = nullptr;
-				if (Val.IsValid() && Val->TryGetObject(ObjPtr) && ObjPtr && (*ObjPtr).IsValid())
+				double XpNum = 0.0;
+				if (Val.IsValid() && Val->TryGetNumber(XpNum))
 				{
-					double IdNum = 0.0;
-					double TierNum = 0.0;
-					double XpNum = 0.0;
-					(*ObjPtr)->TryGetNumberField(TEXT("id"), IdNum);
-					(*ObjPtr)->TryGetNumberField(TEXT("tier"), TierNum);
-					(*ObjPtr)->TryGetNumberField(TEXT("xp"), XpNum);
-					const int32 ClampedId = FMath::Clamp(static_cast<int32>(IdNum), 0, UHoeMasteryComponent::ProfessionCount - 1);
-					FHoeProfessionEntry Entry;
-					Entry.Profession = static_cast<EHoeProfessionId>(ClampedId);
-					Entry.Tier = FMath::Clamp(static_cast<int32>(TierNum), 0, UHoeMasteryComponent::MaxProfessionTier);
-					Entry.Xp = FMath::Max(0, static_cast<int32>(XpNum));
-					RestoredProfs.Add(Entry);
+					RestoredXp.Add(FMath::Clamp(
+						static_cast<int32>(XpNum),
+						0,
+						UHoeMasteryComponent::MaxTier * UHoeMasteryComponent::XpPerTier));
 				}
 			}
 		}
@@ -364,9 +352,9 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 			}
 		}
 
-		if (RestoredProfs.Num() > 0 || RestoredTechs.Num() > 0)
+		if (RestoredXp.Num() > 0 || RestoredTechs.Num() > 0)
 		{
-			Mastery->RestoreSnapshot(RestoredProfs, RestoredTechs);
+			Mastery->RestoreSnapshot(RestoredXp, RestoredTechs);
 		}
 	}
 	if (UHoePvpTerritoryComponent* Pvp = Character->FindComponentByClass<UHoePvpTerritoryComponent>())
@@ -382,8 +370,8 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 		Pvp->RestoreSnapshot(
 			bFlagged,
 			bInsured,
-			ProtItemStr.IsEmpty() || ProtItemStr.Equals(TEXT("None"), ESearchCase::IgnoreCase) ? NAME_None : FName(*ProtItemStr),
-			FMath::Max(0, static_cast<int32>(BountyVal)));
+			FMath::Max(0, static_cast<int32>(BountyVal)),
+			ProtItemStr.IsEmpty() || ProtItemStr.Equals(TEXT("None"), ESearchCase::IgnoreCase) ? NAME_None : FName(*ProtItemStr));
 	}
 	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
 	{
@@ -562,16 +550,23 @@ bool UHoePersistenceSubsystem::WipeCharacterSnapshot(AHoeCharacter* Character)
 	}
 	if (UHoeMasteryComponent* Mastery = Character->FindComponentByClass<UHoeMasteryComponent>())
 	{
-		Mastery->RestoreSnapshot(TArray<FHoeProfessionEntry>(), TArray<EHoeMasteryTechnique>());
+		Mastery->RestoreSnapshot(TArray<int32>(), TArray<EHoeMasteryTechnique>());
 	}
 	if (UHoePvpTerritoryComponent* Pvp = Character->FindComponentByClass<UHoePvpTerritoryComponent>())
 	{
-		Pvp->RestoreSnapshot(false, false, NAME_None, 0);
+		Pvp->RestoreSnapshot(false, false, 0, NAME_None);
 	}
 	if (UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>())
 	{
-		TArray<FName> CanonicalIds;
-		UHoeFactionComponent::GetAllCanonicalFactionIds(CanonicalIds);
+		const FName CanonicalIds[] = {
+			UHoeFactionComponent::TinkersFactionId,
+			UHoeFactionComponent::SynodFactionId,
+			UHoeFactionComponent::EternalTrainFactionId,
+			UHoeFactionComponent::WheelEmpireFactionId,
+			UHoeFactionComponent::CarversFactionId,
+			UHoeFactionComponent::FreeBaroniesFactionId,
+			UHoeFactionComponent::EchoBrethrenFactionId
+		};
 		TArray<FFactionRep> FreshFacs;
 		for (const FName& FacId : CanonicalIds)
 		{
