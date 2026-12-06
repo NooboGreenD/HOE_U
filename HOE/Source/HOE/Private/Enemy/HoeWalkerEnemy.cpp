@@ -1,6 +1,7 @@
 #include "Enemy/HoeWalkerEnemy.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/DamageEvents.h"
@@ -165,6 +166,23 @@ void AHoeWalkerEnemy::ExecuteStrike()
 			else
 			{
 				HitActor->TakeDamage(S.WalkerDamage, FDamageEvent(), nullptr, this);
+			}
+		}
+	}
+
+	// Замах врага/зверя надламывает или сносит баррикаду между ним и игроком (docs/04 §3, спринт 18).
+	TArray<FHitResult> BarricadeHits;
+	if (World->SweepMultiByChannel(BarricadeHits, Center, Center, FQuat::Identity, ECC_WorldDynamic, Shape, Params))
+	{
+		for (const FHitResult& BHit : BarricadeHits)
+		{
+			if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(BHit.GetActor()))
+			{
+				if (!Barricade->IsShattered())
+				{
+					Barricade->TakeDamage(S.WalkerDamage * 2.0f, FDamageEvent(), nullptr, this);
+					break;
+				}
 			}
 		}
 	}

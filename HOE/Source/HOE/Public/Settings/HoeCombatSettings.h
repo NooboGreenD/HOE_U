@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DeveloperSettings.h"
+#include "Audio/HoeAudioCatalogAsset.h"
 #include "Contracts/HoeContractCatalogAsset.h"
 #include "Craft/HoeCraftCatalogAsset.h"
 #include "HoeCombatSettings.generated.h"
@@ -179,4 +180,12 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "0.0", ClampMax = "100.0")) float TargetParrySuccessPct = 40.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "0.0", ClampMax = "100.0")) float TargetMaxZeroStaminaDeathPct = 15.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Metrics", meta = (ClampMin = "1")) int32 TargetMaxWeeklyCritBugs = 5;
+
+	// --- Аудио-тактильный контур и MetaSounds (docs/03 §8, §10, docs/04 §2, спринт 18) ---
+	/** Опциональный Data Asset каталога звуков / MetaSounds (/Game/HOE/Audio/DA_AudioCatalog_Ashwood); пусто = процедурный PCM-синтез. */
+	UPROPERTY(EditAnywhere, Config, Category = "AudioTactile") TSoftObjectPtr<UHoeAudioCatalogAsset> AudioCatalogAsset;
+	/** Общий множитель громкости аудио-контура «Пепельного бора» (0 = выкл). */
+	UPROPERTY(EditAnywhere, Config, Category = "AudioTactile", meta = (ClampMin = "0.0", ClampMax = "2.0")) float MasterProceduralSfxVolume = 0.65f;
+	/** Интенсивность комфортной тактильной отдачи камеры (0 = выкл, 1 = эталон docs/03 §10 без укачивания). */
+	UPROPERTY(EditAnywhere, Config, Category = "AudioTactile", meta = (ClampMin = "0.0", ClampMax = "2.0")) float TactileCameraScale = 1.0f;
 };

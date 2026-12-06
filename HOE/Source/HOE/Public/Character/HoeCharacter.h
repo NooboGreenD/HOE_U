@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Audio/HoeAudioCatalogAsset.h"
 #include "GameFramework/Character.h"
 #include "HoeCharacter.generated.h"
 
@@ -99,6 +100,12 @@ public:
 	UFUNCTION(Client, Reliable)
 	void ClientPushHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 
+	/** Аудио-тактильный отклик клиента (спринт 18): пространственный/2D звук + комфортный импульс камеры. */
+	UFUNCTION(Client, Unreliable)
+	void ClientPlayTactileAndSound(EHoeSoundCue Cue, EHoeTactileImpulse Impulse, FVector WorldLocation, bool bSpatial3D, float Intensity);
+
+	void ApplyLocalTactileImpulse(EHoeTactileImpulse Impulse, float Intensity);
+
 	static void NotifyActorToast(AActor* TargetActor, int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 	void PushLocalHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 	void GatherActiveHudToasts(TArray<FHoeHudToast>& OutToasts);
@@ -165,6 +172,7 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_WipePersistenceProfile;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleBestiarySpecies;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SpawnBestiarySpecies;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarricade;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -219,6 +227,7 @@ private:
 	void OnWipePersistenceProfile(const FInputActionValue& Value);
 	void OnCycleBestiarySpecies(const FInputActionValue& Value);
 	void OnSpawnBestiarySpecies(const FInputActionValue& Value);
+	void OnDebugSpawnBarricade(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -282,8 +291,13 @@ private:
 	/** Спринт 17 (Бестиарий): серверный спавн выбранного существа «Пепельного бора» ([). */
 	UFUNCTION(Server, Reliable)
 	void ServerSpawnBestiarySpecies(int32 SpeciesIndex);
+	/** Спринт 18: серверный спавн предфрактурируемой баррикады бора с жильным тайником (\). */
+	UFUNCTION(Server, Reliable)
+	void ServerSpawnBarricade();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
+
+	void TickTactileCameraSpring();
 
 	void SpawnDebugActorOrServer(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
 	void SpawnDebugActor(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
@@ -305,4 +319,11 @@ private:
 	int32 SelectedBestiarySpeciesIndex = 0;
 	double LastWipeArmRealTime = -100.0;
 	TArray<FHoeHudToast> LocalHudToasts;
+
+	// --- Тактильная пружина камеры (спринт 18, docs/03 §10: 0 укачивания, 0 дрейфа) ---
+	FTimerHandle TactileSpringTimerHandle;
+	EHoeTactileImpulse ActiveTactileImpulse = EHoeTactileImpulse::None;
+	float TactileElapsedSec = 0.0f;
+	float TactileDurationSec = 0.25f;
+	float TactileIntensity = 1.0f;
 };

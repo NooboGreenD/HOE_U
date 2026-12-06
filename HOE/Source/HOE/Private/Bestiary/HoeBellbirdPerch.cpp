@@ -1,4 +1,5 @@
 #include "Bestiary/HoeBellbirdPerch.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Craft/HoeCraftLibrary.h"
@@ -170,6 +171,12 @@ void AHoeBellbirdPerch::Interact(APawn* Interactor)
 	}
 
 	const double NowSec = FPlatformTime::Seconds();
+	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+		GetWorld(),
+		EHoeSoundCue::BellbirdChime,
+		GetActorLocation() + FVector(0.0f, 0.0f, 200.0f),
+		0.95f);
+
 	if (NowSec >= NextFeatherHarvestRealSec)
 	{
 		NextFeatherHarvestRealSec = NowSec + 20.0;

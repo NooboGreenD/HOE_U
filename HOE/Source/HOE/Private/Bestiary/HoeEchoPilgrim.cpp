@@ -1,4 +1,5 @@
 #include "Bestiary/HoeEchoPilgrim.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
@@ -246,6 +247,11 @@ void AHoeEchoPilgrim::PerformMercyRite(APawn* SaviorPawn)
 	if (UWorld* World = GetWorld())
 	{
 		World->GetTimerManager().ClearTimer(KnockdownTimerHandle);
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			World,
+			EHoeSoundCue::EchoMercyChime,
+			GetActorLocation() + FVector(0.0f, 0.0f, 60.0f),
+			1.10f);
 	}
 	CleanupMercyInteractable();
 

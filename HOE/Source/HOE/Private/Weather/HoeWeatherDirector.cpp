@@ -1,4 +1,5 @@
 #include "Weather/HoeWeatherDirector.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Enemy/HoeWalkerEnemy.h"
 #include "Interaction/HoeInteractableRegistry.h"
@@ -218,7 +219,19 @@ void AHoeWeatherDirector::ApplyServerEffects()
 
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 
-	// Тревога: спавн-таблица — +1 Walker каждому игроку (docs/02 §73, docs/04 §8).
+	// Тревога: «Звон тумана» по всей зоне + спавн-таблица (+1 Walker каждому игроку, docs/02 §73, docs/03 §8).
+	if (CurrentState == EHoeResonanceState::Alarm)
+	{
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			World,
+			EHoeSoundCue::FogChimeAlarm,
+			GetActorLocation(),
+			0.95f,
+			EHoeTactileImpulse::ResonanceTremor,
+			0.0f,
+			0.0f);
+	}
+
 	if (CurrentState == EHoeResonanceState::Alarm && S.bSpawnEnemyOnAlarm)
 	{
 		int32 Spawned = 0;
@@ -249,9 +262,18 @@ void AHoeWeatherDirector::ApplyServerEffects()
 		UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Тревога: зона реагирует — спавн %d врагов"), Spawned);
 	}
 
-	// Явь: «зона просыпается» — открытие всех пар-шлюзов + публичное «Явление» (1 из 6).
+	// Явь: «зона просыпается» — аккорд Яви по всей зоне + открытие всех пар-шлюзов + публичное «Явление» (1 из 6).
 	if (CurrentState == EHoeResonanceState::Manifest)
 	{
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			World,
+			EHoeSoundCue::FogChimeManifest,
+			GetActorLocation(),
+			1.10f,
+			EHoeTactileImpulse::ResonanceTremor,
+			0.0f,
+			0.0f);
+
 		if (S.bOpenVentsOnManifest)
 		{
 			int32 Opened = 0;

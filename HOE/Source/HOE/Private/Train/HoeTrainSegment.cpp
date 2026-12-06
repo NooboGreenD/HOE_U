@@ -1,10 +1,12 @@
 #include "Train/HoeTrainSegment.h"
+#include "Audio/HoeAudioTactileSubsystem.h"
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTavernCounter.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainControlLever.h"
 #include "Enemy/HoeDummyEnemy.h"
+#include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Settings/HoeCombatSettings.h"
@@ -181,16 +183,34 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 		CurrentSubzoneIndex = 0;
 		TrainState = EHoeTrainState::Departing;
 		OnRep_TrainState();
+		const FVector SoundPos = (Cars.Num() > 0 && Cars[0]) ? Cars[0]->GetActorLocation() : GetActorLocation();
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			GetWorld(),
+			EHoeSoundCue::TrainDepart,
+			SoundPos,
+			1.15f,
+			EHoeTactileImpulse::ResonanceTremor,
+			1150.0f);
 	}
 	else if (TrainState == EHoeTrainState::Departing || TrainState == EHoeTrainState::Cruising)
 	{
 		TrainState = EHoeTrainState::Halted;
 		OnRep_TrainState();
+		const FVector SoundPos = (Cars.Num() > 0 && Cars[0]) ? Cars[0]->GetActorLocation() : GetActorLocation();
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(GetWorld(), EHoeSoundCue::SteamBurst, SoundPos, 1.0f);
 	}
 	else if (TrainState == EHoeTrainState::Halted)
 	{
 		TrainState = EHoeTrainState::Cruising;
 		OnRep_TrainState();
+		const FVector SoundPos = (Cars.Num() > 0 && Cars[0]) ? Cars[0]->GetActorLocation() : GetActorLocation();
+		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
+			GetWorld(),
+			EHoeSoundCue::TrainDepart,
+			SoundPos,
+			1.05f,
+			EHoeTactileImpulse::ResonanceTremor,
+			950.0f);
 	}
 }
 
@@ -499,6 +519,26 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 				if (ACharacter* HitChar = Cast<ACharacter>(Hit.GetActor()))
 				{
 					HandleHitCharacter(HitChar, HeadCar, true);
+				}
+			}
+		}
+
+		// Скотосбрасыватель головного вагона также разносит любые смолёные баррикады на путях!
+		TArray<FHitResult> DynamicNoseHits;
+		if (World->SweepMultiByChannel(
+				DynamicNoseHits,
+				NoseCenter,
+				NoseCenter,
+				NoseRot,
+				ECC_WorldDynamic,
+				FCollisionShape::MakeBox(FVector(105.0f, 195.0f, 115.0f)),
+				Params))
+		{
+			for (const FHitResult& DHit : DynamicNoseHits)
+			{
+				if (AHoeBreakableBarricade* Barricade = Cast<AHoeBreakableBarricade>(DHit.GetActor()))
+				{
+					Barricade->OnShovedOrRammed(this);
 				}
 			}
 		}
