@@ -35,6 +35,9 @@ public:
 	/** Развернуть уровень в текущем игровом мире (используется консольной командой hoe.BuildBorPassazhLevel). */
 	static void BuildBorPassazhLevelInCurrentWorld();
 
+	/** Поднять директоров мира (экономика, биомы, погода, кампания), если их ещё нет. Только на сервере. */
+	static void EnsureWorldDirectors(UWorld* World);
+
 private:
 	/** Спавн актора с привязкой к земле (line-trace сверху) и высотной поправкой. */
 	static void SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm);

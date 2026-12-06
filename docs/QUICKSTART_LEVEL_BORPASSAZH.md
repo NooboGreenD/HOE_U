@@ -30,21 +30,26 @@ hoe.AutoBuildBorPassazh 1
 `tools/ue-editor/build_borpassazh_level.py` — скрипт сам создаёт `BorPassazh.umap`,
 заселяет актёров и сохраняет карту.
 
-**Подготовка (один раз):**
-1. В редакторе: `Edit → Plugins` → включить **Python Editor Script Plugin** и
-   **Editor Scripting Utilities** → перезапустить редактор.
-2. Открыть Python-консоль: `Output Log` → выпадающий список слева переключить на **Python**,
-   либо `Tools → Execute Python Script`.
+**Подготовка:** плагины `PythonScriptPlugin` и `EditorScriptingUtilities` уже включены в
+`HOE.uproject` — просто перезапустите редактор после `git pull` (и пересоберите проект).
 
-**Вариант C1 — одной командой (рекомендуется):**
-```python
-import sys; sys.path.append(r"<путь к HOE_U/tools/ue-editor>")
-import build_borpassazh_level as b
-b.build()                                  # создаст /Game/HOE/Maps/BorPassazh, заселит, сохранит
-# b.build("/Game/HOE/Maps/BorPassazh")     # явный путь при необходимости
+**Вариант C1 — через меню (проще всего, ничего не печатать):**
+`Tools → Execute Python Script…` → выбрать файл
+`E:\HOE_5\HOE_U\tools\ue-editor\build_borpassazh_level.py` → **Open**.
+
+**Вариант C1b — одной строкой в консоли** (`Output Log`, слева режим **Cmd**, как для обычных команд):
 ```
-В `Content/HOE/Maps/BorPassazh.umap` появится готовая карта. Если карта уже есть — скрипт
-дозаселяет текущий открытый уровень (откройте `BorPassazh` перед запуском).
+py "E:/HOE_5/HOE_U/tools/ue-editor/build_borpassazh_level.py"
+```
+
+Скрипт откроет/создаст `Content/HOE/Maps/BorPassazh.umap`, положит пол 1×1 км, солнце, небо,
+туман и `PlayerStart`, расставит все актёры прототипа и сохранит карту. В конце лога:
+`[BOR-PASSAZH] DONE: new HOE actors placed 14/14`. Повторный запуск безопасен — уже стоящие
+актёры пропускаются.
+
+**Сделать картой по умолчанию:** `Edit → Project Settings → Maps & Modes` →
+`Editor Startup Map` и `Game Default Map` = `BorPassazh`. При загрузке этой карты
+`UHoeLevelBootstrapSubsystem` сам поднимает директоров мира (экономика/биомы/погода/кампания).
 
 **Вариант C2 — чисто вручную (без скрипта):**
 1. `Content Browser → ПКМ → Level` (или `File → New Level → Empty`), сохранить как

@@ -40,11 +40,36 @@ void UHoeLevelBootstrapSubsystem::OnWorldBeginPlay(UWorld& World)
 	{
 		return;
 	}
-	if (CVarAutoBuildBorPassazh.GetValueOnGameThread() <= 0)
+	if (CVarAutoBuildBorPassazh.GetValueOnGameThread() > 0)
+	{
+		BuildBorPassazhLevel(&World, FTransform::Identity);
+		return;
+	}
+	// Ручная карта BorPassazh.umap (собрана build_borpassazh_level.py): актёры уже расставлены,
+	// поднимаем только директоров мира (экономика/биомы/погода/кампания), которых нет в .umap.
+	if (World.GetMapName().Contains(TEXT("BorPassazh")))  // в PIE имя "UEDPIE_0_BorPassazh"
+	{
+		EnsureWorldDirectors(&World);
+		UE_LOG(LogTemp, Display, TEXT("[БОР-ПАССАЖ] Карта BorPassazh: директоры мира подняты."));
+	}
+}
+
+void UHoeLevelBootstrapSubsystem::EnsureWorldDirectors(UWorld* World)
+{
+	if (!World || World->GetNetMode() == NM_Client)
 	{
 		return;
 	}
-	BuildBorPassazhLevel(&World, FTransform::Identity);
+	AHoeRegionEconomyManager::GetOrSpawn(World);
+	AHoeBiomeManager::GetOrSpawn(World);
+	if (!UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()))
+	{
+		FActorSpawnParameters DirParams;
+		DirParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		DirParams.ObjectFlags |= RF_Transient;
+		World->SpawnActor<AHoeWeatherDirector>(FVector::ZeroVector, FRotator::ZeroRotator, DirParams);
+	}
+	AHoeSeasonCampaignManager::GetOrSpawn(World);
 }
 
 void UHoeLevelBootstrapSubsystem::SpawnGroundedAt(UWorld* World, TSubclassOf<AActor> Class, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm)
@@ -92,16 +117,8 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTra
 	const FVector Right = InOrigin.GetRotation().GetRightVector().GetSafeNormal2D();
 	const FRotator FacePlayer = (-Forward).Rotation();
 
-	// 1) Региональный менеджер экономики, контроллер 9 биомов и режиссёр погоды.
-	AHoeRegionEconomyManager::GetOrSpawn(World);
-	AHoeBiomeManager::GetOrSpawn(World);
-	if (!UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()))
-	{
-		FActorSpawnParameters DirParams;
-		DirParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		DirParams.ObjectFlags |= RF_Transient;
-		World->SpawnActor<AHoeWeatherDirector>(FVector::ZeroVector, FRotator::ZeroRotator, DirParams);
-	}
+	// 1) Директоры мира: экономика региона, 9 биомов, погода, кампания Сезона 1.
+	EnsureWorldDirectors(World);
 
 	// 2) Станция «Бор-Пассаж» + «Вечный Состав» (4 вагона, купе VWS) + перрон 36 м + 3 вехи кольца.
 	if (!UGameplayStatics::GetActorOfClass(World, AHoeStationHub::StaticClass()))
