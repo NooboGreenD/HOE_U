@@ -6,10 +6,12 @@
 #include "Contracts/HoeContractLibrary.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeRegionEconomyManager.h"
+#include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
@@ -18,8 +20,6 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoePlayerEcon, Log, All);
 
 namespace
 {
-	int32 GNextResonatorSerial = 1;
-
 	int32 EstimateMarketPriceWheels(const FHoeItemDef& Def)
 	{
 		const int32 RawVal = Def.BrassCost * 6 + Def.VeinCost * 12 + Def.TaintGain * 4;
@@ -60,6 +60,75 @@ void UHoeSocialEconomyComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProp
 	DOREPLIFETIME(UHoeSocialEconomyComponent, CompletedContractsTotal);
 }
 
+void UHoeSocialEconomyComponent::EnsureWorldCallsignAssigned()
+{
+	if (!Callsign.IsEmpty())
+	{
+		return;
+	}
+
+	const AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	// Детерминированный слот в рамках текущего UWorld: игрок #1 в PIE всегда получает «Резонатор #1» (Resonator_1),
+	// игрок #2 — «Резонатор #2» (Resonator_2), даже при многократных перезапусках PIE без закрытия редактора.
+	TSet<int32> UsedIndices;
+	if (UWorld* World = GetWorld())
+	{
+		for (TActorIterator<APawn> It(World); It; ++It)
+		{
+			const APawn* Pawn = *It;
+			if (!Pawn || Pawn == OwnerActor)
+			{
+				continue;
+			}
+			if (const UHoeSocialEconomyComponent* OtherEcon = Pawn->FindComponentByClass<UHoeSocialEconomyComponent>())
+			{
+				const FString& OtherCallsign = OtherEcon->GetCallsign();
+				FString Digits;
+				for (TCHAR Ch : OtherCallsign)
+				{
+					if (FChar::IsDigit(Ch))
+					{
+						Digits.AppendChar(Ch);
+					}
+				}
+				if (!Digits.IsEmpty())
+				{
+					UsedIndices.Add(FCString::Atoi(*Digits));
+				}
+			}
+		}
+	}
+
+	int32 SlotIdx = 1;
+	while (UsedIndices.Contains(SlotIdx))
+	{
+		++SlotIdx;
+	}
+	Callsign = FString::Printf(TEXT("Резонатор #%d"), SlotIdx);
+}
+
+FString UHoeSocialEconomyComponent::GetSlotSlug() const
+{
+	FString Digits;
+	for (TCHAR Ch : Callsign)
+	{
+		if (FChar::IsDigit(Ch))
+		{
+			Digits.AppendChar(Ch);
+		}
+	}
+	if (!Digits.IsEmpty())
+	{
+		return FString::Printf(TEXT("Resonator_%s"), *Digits);
+	}
+	return FString();
+}
+
 void UHoeSocialEconomyComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -67,12 +136,12 @@ void UHoeSocialEconomyComponent::BeginPlay()
 	AActor* OwnerActor = GetOwner();
 	if (OwnerActor && OwnerActor->HasAuthority())
 	{
-		if (Callsign.IsEmpty())
-		{
-			Callsign = FString::Printf(TEXT("Резонатор #%d"), GNextResonatorSerial++);
-		}
+		EnsureWorldCallsignAssigned();
 
-		Wheels = FMath::Max(0, UHoeCombatSettings::Get().StartingWheels);
+		if (Wheels <= 0)
+		{
+			Wheels = FMath::Max(0, UHoeCombatSettings::Get().StartingWheels);
+		}
 
 		if (UWorld* World = GetWorld())
 		{
@@ -559,6 +628,17 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		ActiveContractProgress = 0;
 		SelectedContractCursor = (ActiveIndex + 1) % All.Num();
 
+		if (UHoeCombatSettings::Get().bEnableAutoPersistence)
+		{
+			if (UWorld* World = GetWorld())
+			{
+				if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+				{
+					Persist->SaveCharacterSnapshot(Cast<AHoeCharacter>(OwnerActor), TEXT("ContractCompleted"));
+				}
+			}
+		}
+
 		AHoeCharacter::NotifyActorToast(
 			OwnerActor,
 			159,
@@ -781,4 +861,32 @@ void UHoeSocialEconomyComponent::OnRep_Inbox()
 			FString::Printf(TEXT("[ПОЧТА-ТЕЛЕГРАФ] Доставлено отправлений: %d — забери на телеграфе (E)!"), ReadyNow));
 	}
 	LastNotifiedDeliveredCount = ReadyNow;
+}
+
+void UHoeSocialEconomyComponent::RestoreSnapshot(
+	int32 InWheels,
+	int32 InGuildId,
+	const FString& InGuildName,
+	const FString& InActiveContractId,
+	int32 InActiveContractProgress,
+	int32 InCompletedTotal,
+	int32 InContractCursor,
+	const TArray<FHoeMailMessage>& InInbox)
+{
+	const AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	Wheels = FMath::Max(0, InWheels);
+	GuildId = FMath::Max(0, InGuildId);
+	GuildName = InGuildName;
+	ActiveContractId = InActiveContractId;
+	ActiveContractProgress = FMath::Max(0, InActiveContractProgress);
+	CompletedContractsTotal = FMath::Max(0, InCompletedTotal);
+	SelectedContractCursor = FMath::Max(0, InContractCursor);
+	Inbox = InInbox;
+	LastNotifiedDeliveredCount = GetReadyMailCount();
+	StartTransitTimerIfNeeded();
 }

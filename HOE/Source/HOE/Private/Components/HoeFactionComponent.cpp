@@ -124,6 +124,29 @@ void UHoeFactionComponent::OnRep_Factions()
 {
 }
 
+void UHoeFactionComponent::RestoreSnapshot(const TArray<FFactionRep>& InFactions)
+{
+	const AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	Factions.Reset();
+	for (const FFactionRep& Entry : InFactions)
+	{
+		if (!Entry.FactionId.IsNone())
+		{
+			FFactionRep Clamped;
+			Clamped.FactionId = Entry.FactionId;
+			Clamped.Rep = FMath::Clamp(Entry.Rep, -100, 100);
+			Factions.Add(Clamped);
+		}
+	}
+	EnsureEntry(TinkersFactionId);
+	EnsureEntry(SynodFactionId);
+}
+
 FString UHoeFactionComponent::BuildHudSummaryLine() const
 {
 	auto FormatFaction = [this](FName Id) -> FString

@@ -122,6 +122,14 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "0.2", ClampMax = "1.5")) float ShardBreathGravityScale = 0.45f;
 	/** Время жизни мирового очага «Явления» до ухода в Шов, с. */
 	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "15.0", ClampMax = "600.0")) float ManifestationDurationSeconds = 90.0f;
+	/** Автоматическое управление атмосферным туманом и постпроцессом фаз Покой/Тревога/Явь (docs/03 §5, §10, спринт 16). */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bEnableAshwoodAtmosphere = true;
+
+	// --- Сохранение персонажа и мира / Persistence (docs/05 §3, §5, спринт 16) ---
+	/** Автозагрузка и автосохранение JSONB-снапшотов в Saved/Persistence/ между сессиями PIE и Standalone. */
+	UPROPERTY(EditAnywhere, Config, Category = "Persistence") bool bEnableAutoPersistence = true;
+	/** Опциональный базовый URL Persistence/Metaserver (напр. http://127.0.0.1:8080); пусто = локальные снапшоты на диске. */
+	UPROPERTY(EditAnywhere, Config, Category = "Persistence") FString PersistenceServerUrl;
 
 	// --- Контракты «Пепельного бора» (docs/07 §3, docs/14 E3, спринт 14): 30 контрактов в DA ---
 	/** Опциональный Data Asset каталога контрактов; если не задан или пуст, работает встроенный C++ эталон (30 контрактов). */

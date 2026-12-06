@@ -1,5 +1,9 @@
 #include "Enemy/HoeDummyEnemy.h"
 #include "Components/HoeHealthComponent.h"
+#include "Enemy/HoePressurerEnemy.h"
+#include "Enemy/HoeShieldbearerEnemy.h"
+#include "Enemy/HoeWalkerEnemy.h"
+#include "Visual/HoePaletteHelper.h"
 
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -40,6 +44,22 @@ AHoeDummyEnemy::AHoeDummyEnemy()
 void AHoeDummyEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Читаемость класса угрозы по цвету до контакта (docs/12 §1.2):
+	EHoePaletteSwatch ThreatSwatch = EHoePaletteSwatch::Fieldstone;
+	if (IsA<AHoeShieldbearerEnemy>())
+	{
+		ThreatSwatch = EHoePaletteSwatch::BrassPatina;
+	}
+	else if (IsA<AHoePressurerEnemy>())
+	{
+		ThreatSwatch = EHoePaletteSwatch::EnemyPressurer;
+	}
+	else if (IsA<AHoeWalkerEnemy>())
+	{
+		ThreatSwatch = EHoePaletteSwatch::VeinFlesh;
+	}
+	FHoePaletteHelper::ApplySwatch(BodyMesh, ThreatSwatch);
 
 	Health->OnDied.AddDynamic(this, &AHoeDummyEnemy::HandleDied);
 	UE_LOG(LogHoeEnemy, Log, TEXT("[HOE] Манекен готов: %s (HP %.0f)"), *GetName(), Health->GetMax());

@@ -1,4 +1,5 @@
 #include "Components/HoeTaintComponent.h"
+#include "Character/HoeCharacter.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Net/UnrealNetwork.h"
@@ -34,6 +35,10 @@ void UHoeTaintComponent::AddTaint(int32 Amount)
 
 	const int32 MaxVal = GetMaxTaint();
 	Taint = FMath::Clamp(Taint + Amount, 0, MaxVal);
+	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
+	{
+		OwnerChar->RefreshBodyVisuals();
+	}
 	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен: %d/%d"), Taint, MaxVal);
 }
 
@@ -47,7 +52,26 @@ void UHoeTaintComponent::ReduceTaint(int32 Amount)
 
 	const int32 MaxVal = GetMaxTaint();
 	Taint = FMath::Clamp(Taint - Amount, 0, MaxVal);
+	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
+	{
+		OwnerChar->RefreshBodyVisuals();
+	}
 	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен очищен (-%d): %d/%d"), Amount, Taint, MaxVal);
+}
+
+void UHoeTaintComponent::SetTaintDirect(int32 NewTaint)
+{
+	const AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	Taint = FMath::Clamp(NewTaint, 0, GetMaxTaint());
+	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
+	{
+		OwnerChar->RefreshBodyVisuals();
+	}
 }
 
 float UHoeTaintComponent::GetDamageMultiplier() const
@@ -92,5 +116,9 @@ const TCHAR* UHoeTaintComponent::GetThresholdLabel() const
 
 void UHoeTaintComponent::OnRep_Taint()
 {
+	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
+	{
+		OwnerChar->RefreshBodyVisuals();
+	}
 	UE_LOG(LogHoeTaint, Log, TEXT("[HOE] Тлен (реплика): %d/%d"), Taint, GetMaxTaint());
 }

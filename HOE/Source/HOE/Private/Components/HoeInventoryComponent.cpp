@@ -1,7 +1,9 @@
 #include "Components/HoeInventoryComponent.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeTaintComponent.h"
+#include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Engine/World.h"
@@ -225,6 +227,21 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 		Metrics->LogItemCrafted(Def->Id, Def->DisplayName, Def->bImplant, EquippedImplants, TotalWeight);
 	}
 
+	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
+	{
+		OwnerChar->RefreshBodyVisuals();
+		if (UHoeCombatSettings::Get().bEnableAutoPersistence)
+		{
+			if (UWorld* World = GetWorld())
+			{
+				if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+				{
+					Persist->SaveCharacterSnapshot(OwnerChar, TEXT("Craft"));
+				}
+			}
+		}
+	}
+
 	UE_LOG(LogHoeInventory, Log, TEXT("[HOE] Скрафчено: %s (Тлен +%d, имплантов %d/8, вес жилы %d/%d)"),
 		*Def->DisplayName, Def->TaintGain, EquippedImplants, TotalWeight, UHoeCombatSettings::Get().MaxVeinWeight);
 	return true;
@@ -379,9 +396,41 @@ int32 UHoeInventoryComponent::GetDistinctItemCount() const
 	return CraftedKinds;
 }
 
+void UHoeInventoryComponent::RestoreSnapshot(const TArray<FHoeItemStack>& InItems, FName InSelectedRecipeId)
+{
+	const AActor* OwnerActor = GetOwner();
+	if (!OwnerActor || !OwnerActor->HasAuthority())
+	{
+		return;
+	}
+
+	Items.Reset();
+	for (const FHoeItemStack& Stack : InItems)
+	{
+		if (!Stack.Id.IsNone() && Stack.Count > 0)
+		{
+			Items.Add(Stack);
+		}
+	}
+
+	if (FHoeCraftLibrary::Find(InSelectedRecipeId) != nullptr)
+	{
+		SelectedRecipeId = InSelectedRecipeId;
+	}
+	else
+	{
+		SelectedRecipeId = TEXT("BrassRivets");
+	}
+	Broadcast();
+}
+
 void UHoeInventoryComponent::OnRep_Items()
 {
 	Broadcast();
+	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
+	{
+		OwnerChar->RefreshBodyVisuals();
+	}
 }
 
 void UHoeInventoryComponent::OnRep_SelectedRecipe()

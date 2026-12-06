@@ -35,6 +35,9 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
+	/** Назначить каноническую 3-слойную палитру мешам интерактива (docs/03 §2, docs/13 §3.4, спринт 16). */
+	virtual void ApplyGreyboxPalette();
+
 	/** Интерактив активно работает (вентиль открыт, бочка целая...). */
 	UPROPERTY(EditDefaultsOnly, Category = "HOE|Interaction")
 	bool bActive = true;

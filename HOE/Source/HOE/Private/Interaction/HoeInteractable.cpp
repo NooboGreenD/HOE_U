@@ -1,6 +1,10 @@
 #include "Interaction/HoeInteractable.h"
+#include "Craft/HoeCraftLibrary.h"
 #include "Interaction/HoeInteractableRegistry.h"
+#include "Interaction/HoeResourceNode.h"
+#include "Visual/HoePaletteHelper.h"
 
+#include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 
@@ -23,6 +27,108 @@ void AHoeInteractable::BeginPlay()
 {
 	Super::BeginPlay();
 	RegisterInWorld();
+	ApplyGreyboxPalette();
+}
+
+void AHoeInteractable::ApplyGreyboxPalette()
+{
+	UWorld* World = GetWorld();
+	if (!World || World->GetNetMode() == NM_DedicatedServer || InteractableTag == TEXT("ManifestationSite"))
+	{
+		return;
+	}
+
+	TInlineComponentArray<UStaticMeshComponent*> Meshes(this);
+	for (UStaticMeshComponent* Mesh : Meshes)
+	{
+		if (!Mesh)
+		{
+			continue;
+		}
+
+		const FString CompName = Mesh->GetName();
+		EHoePaletteSwatch Swatch = EHoePaletteSwatch::WornBrass;
+
+		if (const AHoeResourceNode* Node = Cast<AHoeResourceNode>(this))
+		{
+			Swatch = (Node->GetResourceId() == FHoeCraftLibrary::VeinId())
+				? EHoePaletteSwatch::ColdVeinPulse
+				: EHoePaletteSwatch::WornBrass;
+		}
+		else if (InteractableTag == TEXT("ContractBoard"))
+		{
+			Swatch = EHoePaletteSwatch::WornBrass;
+		}
+		else if (InteractableTag == TEXT("CraftBench"))
+		{
+			Swatch = CompName.Contains(TEXT("Anvil"))
+				? EHoePaletteSwatch::RailSteel
+				: EHoePaletteSwatch::KilnBrick;
+		}
+		else if (InteractableTag == TEXT("AuctionKiosk"))
+		{
+			Swatch = CompName.Contains(TEXT("Board"))
+				? EHoePaletteSwatch::WornBrass
+				: EHoePaletteSwatch::TarredTimber;
+		}
+		else if (InteractableTag == TEXT("GuildChest"))
+		{
+			Swatch = CompName.Contains(TEXT("Lid"))
+				? EHoePaletteSwatch::WornBrass
+				: EHoePaletteSwatch::TarredTimber;
+		}
+		else if (InteractableTag == TEXT("TelegraphPost"))
+		{
+			Swatch = CompName.Contains(TEXT("Crossbar"))
+				? EHoePaletteSwatch::BrassPatina
+				: (CompName.Contains(TEXT("Pole")) ? EHoePaletteSwatch::TarredTimber : EHoePaletteSwatch::WornBrass);
+		}
+		else if (InteractableTag == TEXT("SurveyBeacon"))
+		{
+			if (CompName.Contains(TEXT("Ring")))
+			{
+				Swatch = EHoePaletteSwatch::ColdVeinPulse;
+			}
+			else if (CompName.Contains(TEXT("Spire")))
+			{
+				Swatch = EHoePaletteSwatch::WornBrass;
+			}
+			else
+			{
+				Swatch = EHoePaletteSwatch::Fieldstone;
+			}
+		}
+		else if (InteractableTag == TEXT("StationSignal"))
+		{
+			Swatch = CompName.Contains(TEXT("Arm"))
+				? EHoePaletteSwatch::AshwoodLarchFoliage
+				: EHoePaletteSwatch::RailSteel;
+		}
+		else if (InteractableTag == TEXT("TavernCounter"))
+		{
+			Swatch = EHoePaletteSwatch::TarredTimber;
+		}
+		else if (InteractableTag == TEXT("InfirmaryTable"))
+		{
+			Swatch = EHoePaletteSwatch::BrassPatina;
+		}
+		else if (InteractableTag == TEXT("TrainControlLever"))
+		{
+			Swatch = CompName.Contains(TEXT("Column"))
+				? EHoePaletteSwatch::WornBrass
+				: EHoePaletteSwatch::RailSteel;
+		}
+		else if (InteractableTag == TEXT("SteamBarrel"))
+		{
+			Swatch = EHoePaletteSwatch::KilnBrick;
+		}
+		else if (InteractableTag == TEXT("SteamVent"))
+		{
+			Swatch = EHoePaletteSwatch::BrassPatina;
+		}
+
+		FHoePaletteHelper::ApplySwatch(Mesh, Swatch);
+	}
 }
 
 void AHoeInteractable::EndPlay(const EEndPlayReason::Type EndPlayReason)

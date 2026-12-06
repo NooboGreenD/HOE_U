@@ -145,27 +145,19 @@ void UHoeMetricsLogger::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 FString UHoeMetricsLogger::ResolveTesterSlug() const
 {
-	const AActor* OwnerActor = GetOwner();
+	AActor* OwnerActor = GetOwner();
 	if (OwnerActor)
 	{
-		if (const UHoeSocialEconomyComponent* Econ = OwnerActor->FindComponentByClass<UHoeSocialEconomyComponent>())
+		if (UHoeSocialEconomyComponent* Econ = OwnerActor->FindComponentByClass<UHoeSocialEconomyComponent>())
 		{
-			const FString& Callsign = Econ->GetCallsign();
-			if (!Callsign.IsEmpty())
+			if (OwnerActor->HasAuthority())
 			{
-				// Извлекаем номер из «Резонатор #N» для безопасного ASCII-имени файла.
-				FString Digits;
-				for (TCHAR Ch : Callsign)
-				{
-					if (FChar::IsDigit(Ch))
-					{
-						Digits.AppendChar(Ch);
-					}
-				}
-				if (!Digits.IsEmpty())
-				{
-					return FString::Printf(TEXT("Resonator_%s"), *Digits);
-				}
+				Econ->EnsureWorldCallsignAssigned();
+			}
+			const FString Slug = Econ->GetSlotSlug();
+			if (!Slug.IsEmpty())
+			{
+				return Slug;
 			}
 		}
 		return FString::Printf(TEXT("Resonator_UID%u"), OwnerActor->GetUniqueID());
@@ -870,10 +862,17 @@ FString UHoeMetricsLogger::ExportSessionReportJson(const TCHAR* TriggerReason, b
 	return LatestPath;
 }
 
+void UHoeMetricsLogger::SyncRestoredProgression(int32 EquippedImplants)
+{
+	PeakEquippedImplants = FMath::Max(0, EquippedImplants);
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	bSliceImplantKpiReached = (PeakEquippedImplants >= S.TargetImplantsForKpi);
+}
+
 FString UHoeMetricsLogger::BuildG2HudLine() const
 {
 	return FString::Printf(
-		TEXT("G2 [.] %.1fм · импл.%d/3%s · контр.%d · явл.%d · FPS %.0f · баг.%d | [,] стенд · [/] баг-метка"),
+		TEXT("G2 [.] %.1fм · импл.%d/3%s · контр.%d · явл.%d · FPS %.0f · баг.%d | [,] стенд · [;] сохр. · ['] сброс · [/] баг"),
 		GetSessionMinutes(),
 		PeakEquippedImplants,
 		bSliceImplantKpiReached ? TEXT("✓") : TEXT(""),

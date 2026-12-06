@@ -4,6 +4,7 @@
 #include "HoeTrainCar.generated.h"
 
 class AHoeTrainSegment;
+class UPointLightComponent;
 class UStaticMeshComponent;
 
 /**
@@ -88,4 +89,7 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
 	TObjectPtr<UStaticMeshComponent> PostRR;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UPointLightComponent> CabinLantern;
 };

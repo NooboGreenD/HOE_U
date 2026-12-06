@@ -32,6 +32,9 @@ public:
 	/** Снятие Тлена (лазарет поезда: обряд Отца Меди / Жестянщицы Агры; только сервер). */
 	void ReduceTaint(int32 Amount);
 
+	/** Прямая установка значения Тлена при загрузке снапшота Persistence (только сервер). */
+	void SetTaintDirect(int32 NewTaint);
+
 	float GetDamageMultiplier() const;
 	float GetRegenMultiplier() const;
 	const TCHAR* GetThresholdLabel() const;

@@ -4,6 +4,7 @@
 #include "Components/HoeMetricsLogger.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeTrainSegment.h"
 #include "Weather/HoeWeatherDirector.h"
@@ -70,9 +71,24 @@ void AHoeRegionEconomyManager::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (HasAuthority() && AuctionLots.Num() == 0)
+	if (HasAuthority())
 	{
-		SeedStationSupplyLots();
+		bool bLoaded = false;
+		if (UHoeCombatSettings::Get().bEnableAutoPersistence)
+		{
+			if (UWorld* World = GetWorld())
+			{
+				if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
+				{
+					bLoaded = Persist->LoadRegionSnapshot(this);
+				}
+			}
+		}
+
+		if (!bLoaded && AuctionLots.Num() == 0)
+		{
+			SeedStationSupplyLots();
+		}
 	}
 }
 
@@ -855,4 +871,46 @@ FString AHoeRegionEconomyManager::BuildShowcaseSummaryFor(const UHoeSocialEconom
 	}
 
 	return FString::Printf(TEXT("[Витрина P] %s | %s"), *AuctionPart, *GuildPart);
+}
+
+void AHoeRegionEconomyManager::GetCountersSnapshot(
+	int32& OutNextLotId,
+	int32& OutNextGuildId,
+	int32& OutNextMailId,
+	int32& OutNextTxId) const
+{
+	OutNextLotId = NextLotId;
+	OutNextGuildId = NextGuildId;
+	OutNextMailId = NextMailId;
+	OutNextTxId = NextTransactionId;
+}
+
+void AHoeRegionEconomyManager::RestoreRegionSnapshot(
+	const TArray<FHoeAuctionLot>& InLots,
+	const TArray<FHoeGuildRecord>& InGuilds,
+	int32 InNextLotId,
+	int32 InNextGuildId,
+	int32 InNextMailId,
+	int32 InNextTxId)
+{
+	if (!HasAuthority())
+	{
+		return;
+	}
+
+	AuctionLots = InLots;
+	Guilds = InGuilds;
+	NextLotId = FMath::Max(1, InNextLotId);
+	NextGuildId = FMath::Max(1, InNextGuildId);
+	NextMailId = FMath::Max(1, InNextMailId);
+	NextTransactionId = FMath::Max(1000, InNextTxId);
+
+	for (const FHoeAuctionLot& Lot : AuctionLots)
+	{
+		NextLotId = FMath::Max(NextLotId, Lot.LotId + 1);
+	}
+	for (const FHoeGuildRecord& G : Guilds)
+	{
+		NextGuildId = FMath::Max(NextGuildId, G.GuildId + 1);
+	}
 }

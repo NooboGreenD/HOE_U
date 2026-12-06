@@ -103,10 +103,14 @@ public:
 	void PushLocalHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 	void GatherActiveHudToasts(TArray<FHoeHudToast>& OutToasts);
 
+	/** Обновить визуальный скин резонатора по числу имплантов и порогу Тлена (docs/03 §7-8, спринт 16). */
+	void RefreshBodyVisuals();
+
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void BaseChange() override;
 
 private:
@@ -157,6 +161,8 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DeploySliceShowcase;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ExportG2Report;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_FileBugMarker;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_SavePersistenceSnapshot;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_WipePersistenceProfile;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -207,6 +213,8 @@ private:
 	void OnDeploySliceShowcase(const FInputActionValue& Value);
 	void OnExportG2Report(const FInputActionValue& Value);
 	void OnFileBugMarker(const FInputActionValue& Value);
+	void OnSavePersistenceSnapshot(const FInputActionValue& Value);
+	void OnWipePersistenceProfile(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -261,6 +269,12 @@ private:
 	/** Спринт 15 (E8): записать диагностическую баг-метку закрытого теста в bug_reports.jsonl (/). */
 	UFUNCTION(Server, Reliable)
 	void ServerFileBugMarker();
+	/** Спринт 16 (Persistence): ручное сохранение снапшота персонажа и региона (;). */
+	UFUNCTION(Server, Reliable)
+	void ServerSavePersistenceSnapshot();
+	/** Спринт 16 (Persistence): двухшаговый чистый сброс («вайп») профиля персонажа ('). */
+	UFUNCTION(Server, Reliable)
+	void ServerWipePersistenceProfile();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 
@@ -281,5 +295,6 @@ private:
 	bool bOnTrainDeck = false;
 	int32 CurrentCraftCategoryIndex = 0;
 	int32 CurrentCraftRecipeIndex = 0;
+	double LastWipeArmRealTime = -100.0;
 	TArray<FHoeHudToast> LocalHudToasts;
 };

@@ -84,6 +84,24 @@ public:
 	bool IsActiveContractReady(const UHoeInventoryComponent* Inventory) const;
 	FString BuildContractHudLine(const UHoeInventoryComponent* Inventory) const;
 
+	// --- Идентификация слота и снапшоты Persistence (спринт 16, docs/05 §5) ---
+	void EnsureWorldCallsignAssigned();
+	FString GetSlotSlug() const;
+	const TArray<FHoeMailMessage>& GetInboxSnapshot() const { return Inbox; }
+	const FString& GetActiveContractId() const { return ActiveContractId; }
+	int32 GetActiveContractProgress() const { return ActiveContractProgress; }
+	int32 GetCompletedContractsTotal() const { return CompletedContractsTotal; }
+	int32 GetSelectedContractCursor() const { return SelectedContractCursor; }
+	void RestoreSnapshot(
+		int32 InWheels,
+		int32 InGuildId,
+		const FString& InGuildName,
+		const FString& InActiveContractId,
+		int32 InActiveContractProgress,
+		int32 InCompletedTotal,
+		int32 InContractCursor,
+		const TArray<FHoeMailMessage>& InInbox);
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;

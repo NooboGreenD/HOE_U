@@ -81,6 +81,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Inventory")
 	int32 GetDistinctItemCount() const;
 
+	// --- Снапшоты Persistence (спринт 16, docs/05 §5) ---
+	const TArray<FHoeItemStack>& GetItemsSnapshot() const { return Items; }
+	void RestoreSnapshot(const TArray<FHoeItemStack>& InItems, FName InSelectedRecipeId);
+
 protected:
 	virtual void BeginPlay() override;
 
