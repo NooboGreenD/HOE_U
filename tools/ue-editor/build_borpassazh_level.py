@@ -18,8 +18,12 @@ What it does:
      docs/LEVEL_BORPASSAZH_PROTOTYPE.md (identical to C++ UHoeLevelBootstrapSubsystem).
   4. Saves the level. Re-running is safe: actors already present at the same spot are skipped.
 
+AUTOMATIC: HOE/Content/Python/init_unreal.py calls build() on editor startup if the map is missing.
+
 The .umap is a binary LFS asset: commit it yourself (git lfs lock / add / commit).
 """
+import os
+
 import unreal  # type: ignore
 
 
@@ -30,12 +34,12 @@ TAG = "[BOR-PASSAZH]"
 LAYOUT = [
     ("HoeStationHub",            500.0, -700.0,  0.0, -90.0),
     ("HoeCraftingBench",         120.0, -380.0,  0.0, 180.0),
-    ("HoeResourceNode",           40.0, -560.0, 30.0,   0.0),
-    ("HoeResourceNode",          210.0, -560.0, 30.0,   0.0),
-    ("HoeResourceNodeVein",       40.0, -720.0, 30.0,   0.0),
-    ("HoeResourceNodeVein",      210.0, -720.0, 30.0,   0.0),
+    ("HoeResourceNode",           40.0, -560.0, 30.0, 180.0),
+    ("HoeResourceNode",          210.0, -560.0, 30.0, 180.0),
+    ("HoeResourceNodeVein",       40.0, -720.0, 30.0, 180.0),
+    ("HoeResourceNodeVein",      210.0, -720.0, 30.0, 180.0),
     ("HoeSteamBarrel",           180.0,  560.0, 45.0, 180.0),
-    ("HoeSteamVent",              80.0,  740.0,  0.0,   0.0),
+    ("HoeSteamVent",              80.0,  740.0,  0.0, 180.0),
     ("HoeWalkerEnemy",           340.0,  660.0, 92.0, 180.0),
     ("HoeShieldbearerEnemy",     280.0,  840.0, 92.0, 180.0),
     ("HoeSynodShrine",          -220.0, -380.0,  0.0, 180.0),
@@ -73,7 +77,17 @@ def _actor_sub():
 
 
 def _asset_exists(path):
-    return unreal.EditorAssetLibrary.does_asset_exist(path)
+    """Asset registry check + on-disk check (the registry may still be scanning at startup)."""
+    try:
+        if unreal.EditorAssetLibrary.does_asset_exist(path):
+            return True
+    except Exception:  # noqa: BLE001
+        pass
+    if path.startswith("/Game/"):
+        content_dir = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())
+        rel = path[len("/Game/"):].replace("/", os.sep) + ".umap"
+        return os.path.isfile(os.path.join(content_dir, rel))
+    return False
 
 
 def _new_level(path):
