@@ -108,10 +108,7 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 				Multiplier *= 0.80f;
 			}
 		}
-		if (const UWorld* World = GetWorld())
-		{
-			Multiplier *= AHoeBiomeManager::FindActiveProfile(World).StaminaRegenMult;
-		}
+		Multiplier *= AHoeBiomeManager::FindActiveProfile(World).StaminaRegenMult;
 	}
 
 	Current = FMath::Min(Current + S.StaminaRegenPerSecond * Multiplier * DeltaTime, Max);
