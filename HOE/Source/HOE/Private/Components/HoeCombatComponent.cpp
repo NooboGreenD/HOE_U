@@ -507,7 +507,7 @@ void UHoeCombatComponent::StartRifleReload()
 	}
 
 	bRifleReloading = true;
-	UHoeAudioTactileSubsystem::NotifyActorFeedback(GetOwner(), EHoeSoundCue::CraftForgeAnvil, EHoeTactileImpulse::None, 0.55f);
+	UHoeAudioTactileSubsystem::NotifyActorFeedback(GetOwner(), EHoeSoundCue::TimberCreak, EHoeTactileImpulse::None, 0.55f);
 	ScreenMsg(101, FColor::Cyan, FString::Printf(TEXT("[Пар-винтовка] Перезарядка каморы %.1f с..."), RifleReloadSeconds));
 	World->GetTimerManager().SetTimer(ReloadTimerHandle, this, &UHoeCombatComponent::FinishRifleReload, RifleReloadSeconds, false);
 }
