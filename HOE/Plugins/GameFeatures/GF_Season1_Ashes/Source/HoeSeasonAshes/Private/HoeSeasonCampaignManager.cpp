@@ -10,6 +10,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Interaction/HoeResourceNodeVein.h"
 #include "Persistence/HoePersistenceSubsystem.h"
+#include "Zone/HoeShardSubsystem.h"
 #include "Train/HoeVwsCompartmentComponent.h"
 #include "Visual/HoePaletteHelper.h"
 #include "Weather/HoeWeatherDirector.h"
@@ -412,12 +413,16 @@ bool AHoeSeasonCampaignManager::SubmitDirectSupply(APawn* ContributorPawn, FStri
 	UHoeMetricsLogger* MetricsComp = ContributorPawn->FindComponentByClass<UHoeMetricsLogger>();
 
 	bool bContributed = false;
+	EHoeCampaignRoleTrack SupplyTrack = EHoeCampaignRoleTrack::CraftAndLine;
+	int32 SupplyPoints = 0;
 	FString SupplyKindNote;
 
 	if (InvComp && InvComp->TryConsume(FHoeCraftLibrary::VeinId(), 1))
 	{
 		bContributed = true;
-		ReconRolePoints += 90;
+		SupplyTrack = EHoeCampaignRoleTrack::ReconAndCaravan;
+		SupplyPoints = 90;
+		ReconRolePoints += SupplyPoints;
 		SupplyKindNote = TEXT("сдана 1 живая жила (+90 вклада S1, премия +30 колёс)");
 		if (EconComp)
 		{
@@ -431,7 +436,9 @@ bool AHoeSeasonCampaignManager::SubmitDirectSupply(APawn* ContributorPawn, FStri
 	else if (InvComp && InvComp->TryConsume(FHoeCraftLibrary::BrassId(), 2))
 	{
 		bContributed = true;
-		CraftRolePoints += 80;
+		SupplyTrack = EHoeCampaignRoleTrack::CraftAndLine;
+		SupplyPoints = 80;
+		CraftRolePoints += SupplyPoints;
 		SupplyKindNote = TEXT("сданы 2 слитка латуни (+80 вклада S1, премия +22 колеса)");
 		if (EconComp)
 		{
@@ -445,7 +452,9 @@ bool AHoeSeasonCampaignManager::SubmitDirectSupply(APawn* ContributorPawn, FStri
 	else if (EconComp && EconComp->TrySpendWheels(18, TEXT("SeasonS1BondContribution")))
 	{
 		bContributed = true;
-		CombatRolePoints += 80;
+		SupplyTrack = EHoeCampaignRoleTrack::CombatAndSeam;
+		SupplyPoints = 80;
+		CombatRolePoints += SupplyPoints;
 		SupplyKindNote = TEXT("оплачен дорожный пай 18 колёс (+80 вклада S1)");
 		if (MetricsComp)
 		{
@@ -457,6 +466,8 @@ bool AHoeSeasonCampaignManager::SubmitDirectSupply(APawn* ContributorPawn, FStri
 
 	if (bContributed)
 	{
+		// Прямая поставка идёт мимо UHoeSeasonSubsystem::AddContribution, поэтому вклад зоны докладываем в метасервер здесь.
+		UHoeShardSubsystem::ReportCampaignContribution(GetWorld(), SupplyTrack, SupplyPoints);
 		if (FacComp)
 		{
 			FacComp->AddRep(UHoeFactionComponent::EternalTrainFactionId, 3);

@@ -16,7 +16,8 @@ What it does (safe to re-run):
   4. Creates and fills /GF_Season1_Ashes/Data/DA_SeasonCampaign_S1_Ashes (chapter catalog, optional).
   5. Saves. The .uasset files are binary LFS assets: commit them yourself (git lfs lock / add / commit).
 
-AUTOMATIC: HOE/Content/Python/init_unreal.py runs create() on editor startup if the GameFeatureData file is missing.
+AUTOMATIC: HOE/Content/Python/init_unreal.py runs create() on editor startup if the GameFeatureData file is missing
+or was saved without the register action.
 
 MANUAL FALLBACK (if a step fails, the log says which one):
   Content Browser -> Settings -> Show Plugin Content -> GF_Season1_Ashes Content ->
@@ -48,6 +49,25 @@ def gfd_file_exists():
     return os.path.isfile(gfd_file_path())
 
 
+def gfd_file_ready():
+    """True when the asset file exists AND references the register action (name table of the .uasset is plain text)."""
+    if not gfd_file_exists():
+        return False
+    with open(gfd_file_path(), "rb") as handle:
+        return ACTION_CLASS.encode("ascii") in handle.read()
+
+
+def _find_class(name):
+    """Python exposes only Blueprint-visible classes as unreal.<Name>; others are reachable by /Script path."""
+    cls = getattr(unreal, name, None)
+    if cls is not None:
+        return cls
+    try:
+        return unreal.load_class(None, "/Script/%s.%s" % (MODULE_NAME, name))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _load_plugin_module():
     loader = getattr(unreal, "load_module", None)
     if loader is None:
@@ -70,7 +90,7 @@ def _create_data_asset(asset_tools, eal, pkg_dir, name, cls):
 
 
 def _ensure_register_action(gfd):
-    action_cls = getattr(unreal, ACTION_CLASS, None)
+    action_cls = _find_class(ACTION_CLASS)
     if action_cls is None:
         unreal.log_error("%s class %s not found - is the plugin module %s compiled?" % (TAG, ACTION_CLASS, MODULE_NAME))
         return False
@@ -117,7 +137,9 @@ def create():
         unreal.log("%s created %s/%s" % (TAG, GFD_DIR, GFD_NAME))
 
     ok = _ensure_register_action(gfd)
-    eal.save_loaded_asset(gfd, False)
+    if not eal.save_loaded_asset(gfd, False):
+        unreal.log_error("%s cannot save %s (read-only file? git lfs lock it first)" % (TAG, gfd_file_path()))
+        ok = False
 
     catalog_cls = getattr(unreal, CATALOG_CLASS, None)
     if catalog_cls is not None:

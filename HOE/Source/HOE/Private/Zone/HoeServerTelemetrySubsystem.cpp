@@ -215,8 +215,10 @@ void UHoeServerTelemetrySubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	float CmdExitAfterMin = 0.0f;
 	if (InWorld.WorldType == EWorldType::Game && FParse::Value(FCommandLine::Get(), TEXT("HoeExitAfterMin="), CmdExitAfterMin) && CmdExitAfterMin > 0.0f)
 	{
-		ExitAfterSec = static_cast<double>(CmdExitAfterMin) * 60.0;
-		UE_LOG(LogHoeShard, Display, TEXT("[HOE SHARD] Штатный выход через %.1f мин (-HoeExitAfterMin)"), CmdExitAfterMin);
+		// Отсчёт от первого игрового мира процесса: handoff грузит карту заново и не должен продлевать жизнь клиента.
+		static const double FirstGameWorldReal = SessionStartReal;
+		ExitAfterSec = FMath::Max(1.0, static_cast<double>(CmdExitAfterMin) * 60.0 - (SessionStartReal - FirstGameWorldReal));
+		UE_LOG(LogHoeShard, Display, TEXT("[HOE SHARD] Штатный выход через %.1f мин (-HoeExitAfterMin)"), ExitAfterSec / 60.0);
 	}
 
 	int32 CmdBots = 0;

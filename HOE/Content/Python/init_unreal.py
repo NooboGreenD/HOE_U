@@ -5,7 +5,7 @@ automatically, right after the editor has finished starting (see
 tools/ue-editor/build_borpassazh_level.py). An existing map is never touched.
 
 Sprint 28 / F4.3: if the GameFeatureData of the season plugin
-(HOE/Plugins/GameFeatures/GF_Season1_Ashes/Content/GF_Season1_Ashes.uasset) is missing, it is created once
+(HOE/Plugins/GameFeatures/GF_Season1_Ashes/Content/GF_Season1_Ashes.uasset) is missing or has no register action, it is created/fixed once
 the same way (see tools/ue-editor/create_season_game_feature_data.py). Commit it yourself via git-lfs.
 
 Opt out: set environment variable HOE_SKIP_AUTOBUILD=1 before launching the editor.
@@ -46,13 +46,18 @@ def _stop():
         _state["handle"] = None
 
 
-def _gfd_file_exists():
+def _gfd_file_ready():
+    """File exists and contains the register action; without it the plugin activates but the season stays off."""
     project_dir = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
-    return os.path.isfile(os.path.join(project_dir, "Plugins", "GameFeatures", "GF_Season1_Ashes", "Content", "GF_Season1_Ashes.uasset"))
+    path = os.path.join(project_dir, "Plugins", "GameFeatures", "GF_Season1_Ashes", "Content", "GF_Season1_Ashes.uasset")
+    if not os.path.isfile(path):
+        return False
+    with open(path, "rb") as handle:
+        return b"HoeGameFeatureAction_RegisterSeason" in handle.read()
 
 
 def _ensure_season_game_feature_data():
-    if _gfd_file_exists():
+    if _gfd_file_ready():
         return
     tools = _tools_dir()
     if not os.path.isfile(os.path.join(tools, "create_season_game_feature_data.py")):
@@ -61,7 +66,7 @@ def _ensure_season_game_feature_data():
         if tools not in sys.path:
             sys.path.append(tools)
         import create_season_game_feature_data  # noqa: WPS433
-        unreal.log("%s GameFeatureData GF_Season1_Ashes is missing - creating it now" % _TAG)
+        unreal.log("%s GameFeatureData GF_Season1_Ashes is missing or has no register action - fixing it now" % _TAG)
         create_season_game_feature_data.create()
     except Exception as exc:  # noqa: BLE001
         unreal.log_error("%s GameFeatureData auto-create failed: %s" % (_TAG, exc))
@@ -93,6 +98,6 @@ def _on_tick(_delta_seconds):
         unreal.log_error("%s auto-build failed: %s" % (_TAG, exc))
 
 
-if os.environ.get("HOE_SKIP_AUTOBUILD", "") != "1" and (not _map_file_exists() or not _gfd_file_exists()):
+if os.environ.get("HOE_SKIP_AUTOBUILD", "") != "1" and (not _map_file_exists() or not _gfd_file_ready()):
     # Slate ticks only in the interactive editor, so commandlets (cook, etc.) never trigger this.
     _state["handle"] = unreal.register_slate_post_tick_callback(_on_tick)
