@@ -1,5 +1,6 @@
 #include "Components/HoeHealthComponent.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeMetricsLogger.h"
 #include "Components/HoeTaintComponent.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Enemy/HoeDummyEnemy.h"
@@ -70,6 +71,11 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 		RecordAttacker(CauserPawn);
 	}
 
+	if (FirstHitRealTime <= 0.0)
+	{
+		FirstHitRealTime = FPlatformTime::Seconds();
+	}
+
 	Current = FMath::Clamp(Current - Damage, 0.0f, Max);
 	Broadcast();
 
@@ -106,6 +112,14 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 
 			if (KillerPawn)
 			{
+				if (UHoeMetricsLogger* KillerMetrics = KillerPawn->FindComponentByClass<UHoeMetricsLogger>())
+				{
+					const float ActualTtk = FirstHitRealTime > 0.0
+						? static_cast<float>(FMath::Max(0.05, FPlatformTime::Seconds() - FirstHitRealTime))
+						: 0.1f;
+					KillerMetrics->LogEnemyKilled(ActualTtk);
+				}
+
 				if (UHoeSocialEconomyComponent* Econ = KillerPawn->FindComponentByClass<UHoeSocialEconomyComponent>())
 				{
 					Econ->NotifyEnemyKilled(DamagedActor);
@@ -151,6 +165,7 @@ void UHoeHealthComponent::ResetHealth()
 	}
 
 	bDead = false;
+	FirstHitRealTime = 0.0;
 	Current = Max;
 	Broadcast();
 }

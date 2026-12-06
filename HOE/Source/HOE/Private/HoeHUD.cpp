@@ -4,6 +4,7 @@
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
+#include "Components/HoeMetricsLogger.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
@@ -178,6 +179,15 @@ void AHoeHUD::DrawHUD()
 			Y + 160.0f);
 	}
 
+	// Телеметрия закрытого теста и гейта G2 (спринт 15, эпик E8): KPI слайса и быстрые клавиши [,] [.] [/].
+	if (const UHoeMetricsLogger* Metrics = Pawn->FindComponentByClass<UHoeMetricsLogger>())
+	{
+		const FLinearColor KpiColor = Metrics->IsSliceImplantKpiReached()
+			? FLinearColor(0.45f, 0.98f, 0.65f)
+			: FLinearColor(0.68f, 0.74f, 0.80f);
+		DrawText(Metrics->BuildG2HudLine(), KpiColor, Margin, Y + 182.0f);
+	}
+
 	// Персональная лента уведомлений игрока (крафт, Z/R чертёж, аукцион, цех, почта, контракты, бой):
 	// изолирована внутри конкретного вьюпорта клиента — действия Игрока 1 не дублируются на экране Игрока 2.
 	if (AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Pawn))
@@ -185,7 +195,7 @@ void AHoeHUD::DrawHUD()
 		TArray<FHoeHudToast> ActiveToasts;
 		HoeChar->GatherActiveHudToasts(ActiveToasts);
 
-		float ToastY = Y + 190.0f;
+		float ToastY = Y + 212.0f;
 		constexpr float ToastHeight = 20.0f;
 		constexpr float ToastGap = 4.0f;
 		const float MaxToastWidth = FMath::Max(260.0f, Canvas->SizeX - Margin * 2.0f);

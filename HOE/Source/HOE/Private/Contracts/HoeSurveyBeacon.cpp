@@ -1,5 +1,6 @@
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeMetricsLogger.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 
 #include "Components/SceneComponent.h"
@@ -118,6 +119,11 @@ void AHoeSurveyBeacon::Interact(APawn* Interactor)
 
 	UE_LOG(LogHoeSurvey, Log, TEXT("[HOE] Промер межевой вехи %s (%s): «%s»"),
 		*LandmarkTitle, *LandmarkTag.ToString(), *MemoryNote);
+
+	if (UHoeMetricsLogger* Metrics = Interactor->FindComponentByClass<UHoeMetricsLogger>())
+	{
+		Metrics->LogBeaconSurveyed(LandmarkTag);
+	}
 
 	bool bContractAdvanced = false;
 	if (Econ)

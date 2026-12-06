@@ -157,9 +157,18 @@ void AHoeCharacter::BaseChange()
 			// World-space CameraLag на подвижном составе даёт асимметрию по/против хода (+54..-54 см).
 			CameraBoom->bEnableCameraLag = false;
 		}
+		if (!bOnTrainDeck)
+		{
+			bOnTrainDeck = true;
+			if (HasAuthority() && Metrics)
+			{
+				Metrics->LogTrainBoarded();
+			}
+		}
 	}
 	else if (BaseActor != nullptr)
 	{
+		bOnTrainDeck = false;
 		// Вернулись на твёрдую землю / перрон (в прыжке внутри вагона BaseActor == nullptr — флаг не мигает).
 		if (CameraBoom)
 		{
@@ -243,6 +252,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_CycleContractCursor = MakeAxis1D(TEXT("IA_CycleContractCursor"));
 	IA_TriggerManifestation = MakeAxis1D(TEXT("IA_TriggerManifestation"));
 	IA_DebugSpawnSurveyBeacon = MakeAxis1D(TEXT("IA_DebugSpawnSurveyBeacon"));
+	IA_DeploySliceShowcase = MakeAxis1D(TEXT("IA_DeploySliceShowcase"));
+	IA_ExportG2Report = MakeAxis1D(TEXT("IA_ExportG2Report"));
+	IA_FileBugMarker = MakeAxis1D(TEXT("IA_FileBugMarker"));
 	IA_DebugSpawnCliff = MakeAxis1D(TEXT("IA_DebugSpawnCliff"));
 	IA_DebugSpawnFire = MakeAxis1D(TEXT("IA_DebugSpawnFire"));
 	IA_DebugSpawnBarrel = MakeAxis1D(TEXT("IA_DebugSpawnBarrel"));
@@ -312,6 +324,9 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_CycleContractCursor, EKeys::I);
 	ProtoIMC->MapKey(IA_TriggerManifestation, EKeys::O);
 	ProtoIMC->MapKey(IA_DebugSpawnSurveyBeacon, EKeys::L);
+	ProtoIMC->MapKey(IA_DeploySliceShowcase, EKeys::Comma);
+	ProtoIMC->MapKey(IA_ExportG2Report, EKeys::Period);
+	ProtoIMC->MapKey(IA_FileBugMarker, EKeys::Slash);
 }
 
 void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
@@ -358,6 +373,9 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_CycleContractCursor, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleContractCursor);
 	Input->BindAction(IA_TriggerManifestation, ETriggerEvent::Started, this, &AHoeCharacter::OnTriggerManifestation);
 	Input->BindAction(IA_DebugSpawnSurveyBeacon, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSurveyBeacon);
+	Input->BindAction(IA_DeploySliceShowcase, ETriggerEvent::Started, this, &AHoeCharacter::OnDeploySliceShowcase);
+	Input->BindAction(IA_ExportG2Report, ETriggerEvent::Started, this, &AHoeCharacter::OnExportG2Report);
+	Input->BindAction(IA_FileBugMarker, ETriggerEvent::Started, this, &AHoeCharacter::OnFileBugMarker);
 	Input->BindAction(IA_DebugSpawnCliff, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnCliff);
 	Input->BindAction(IA_DebugSpawnFire, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnFire);
 	Input->BindAction(IA_DebugSpawnBarrel, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnBarrel);
@@ -1124,6 +1142,134 @@ void AHoeCharacter::ServerDebugSpawnSurveyBeacon_Implementation()
 			3.5f,
 			FColor::Cyan,
 			TEXT("Установлена полевая межевая веха [E — промер Чутьём для Explore-контрактов]"));
+	}
+}
+
+void AHoeCharacter::OnDeploySliceShowcase(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerDeploySliceShowcase_Implementation();
+	}
+	else
+	{
+		ServerDeploySliceShowcase();
+	}
+}
+
+void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	// 1) Региональный менеджер экономики и режиссёр погоды.
+	AHoeRegionEconomyManager::GetOrSpawn(World);
+	if (!UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()))
+	{
+		FActorSpawnParameters DirParams;
+		DirParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		DirParams.ObjectFlags |= RF_Transient;
+		World->SpawnActor<AHoeWeatherDirector>(FVector::ZeroVector, FRotator::ZeroRotator, DirParams);
+	}
+
+	// 2) Станция «Бор-Пассаж» + 3-вагонный «Вечный Состав» + Аукцион/Цех/Почта + 3 вехи подзон кольца.
+	if (!UGameplayStatics::GetActorOfClass(World, AHoeStationHub::StaticClass()))
+	{
+		ServerDebugSpawnStation_Implementation();
+	}
+
+	// 3) Пристанционная ремесленная площадка (слева) и боевой дозор с интерактивами (справа).
+	const FVector Forward = GetActorForwardVector().GetSafeNormal2D();
+	const FVector Right = GetActorRightVector().GetSafeNormal2D();
+	const FRotator FacePlayer = (-Forward).Rotation();
+
+	auto SpawnGroundedAt = [this, World](TSubclassOf<AActor> ClassToSpawn, const FVector& DesiredXY, const FRotator& Rot, float HeightOffsetCm)
+	{
+		FVector Pos = DesiredXY;
+		FHitResult GroundHit;
+		FCollisionQueryParams QueryParams(TEXT("HoeShowcaseGround"), false, this);
+		if (World->LineTraceSingleByChannel(
+				GroundHit,
+				Pos + FVector(0.0f, 0.0f, 350.0f),
+				Pos - FVector(0.0f, 0.0f, 1200.0f),
+				ECC_WorldStatic,
+				QueryParams))
+		{
+			Pos.Z = GroundHit.ImpactPoint.Z + HeightOffsetCm;
+		}
+		else
+		{
+			Pos.Z = GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + HeightOffsetCm;
+		}
+
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+		Params.ObjectFlags |= RF_Transient;
+		World->SpawnActor<AActor>(ClassToSpawn, Pos, Rot, Params);
+	};
+
+	const FVector Origin = GetActorLocation();
+	// Ремесленный угол слева от игрока (вне колеи и перрона).
+	SpawnGroundedAt(AHoeCraftingBench::StaticClass(), Origin - Right * 380.0f + Forward * 120.0f, FacePlayer, 0.0f);
+	SpawnGroundedAt(AHoeResourceNode::StaticClass(), Origin - Right * 560.0f + Forward * 40.0f, FacePlayer, 30.0f);
+	SpawnGroundedAt(AHoeResourceNode::StaticClass(), Origin - Right * 560.0f + Forward * 210.0f, FacePlayer, 30.0f);
+	SpawnGroundedAt(AHoeResourceNodeVein::StaticClass(), Origin - Right * 720.0f + Forward * 40.0f, FacePlayer, 30.0f);
+	SpawnGroundedAt(AHoeResourceNodeVein::StaticClass(), Origin - Right * 720.0f + Forward * 210.0f, FacePlayer, 30.0f);
+
+	// Боевая поляна с паровой бочкой и вентилем справа от игрока.
+	SpawnGroundedAt(AHoeSteamBarrel::StaticClass(), Origin + Right * 560.0f + Forward * 180.0f, FacePlayer, 45.0f);
+	SpawnGroundedAt(AHoeSteamVent::StaticClass(), Origin + Right * 740.0f + Forward * 80.0f, FacePlayer, 0.0f);
+	SpawnGroundedAt(AHoeWalkerEnemy::StaticClass(), Origin + Right * 660.0f + Forward * 340.0f, FacePlayer, 92.0f);
+	SpawnGroundedAt(AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 840.0f + Forward * 280.0f, FacePlayer, 92.0f);
+
+	NotifyActorToast(
+		this,
+		180,
+		6.0f,
+		FColor::Green,
+		TEXT("[ПОЛИГОН СЛАЙСА «ПЕПЕЛЬНЫЙ БОР» РАЗВЁРНУТ] Впереди: Станция + Поезд 3 вагона + Аукцион/Цех/Почта + 3 вехи | Слева: Верстак + Ноды | Справа: Дозор + Бочка/Пар"));
+}
+
+void AHoeCharacter::OnExportG2Report(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerExportG2Report_Implementation();
+	}
+	else
+	{
+		ServerExportG2Report();
+	}
+}
+
+void AHoeCharacter::ServerExportG2Report_Implementation()
+{
+	if (Metrics)
+	{
+		Metrics->ExportSessionReportJson(TEXT("HotkeyPeriod"), true);
+	}
+}
+
+void AHoeCharacter::OnFileBugMarker(const FInputActionValue& Value)
+{
+	if (HasAuthority())
+	{
+		ServerFileBugMarker_Implementation();
+	}
+	else
+	{
+		ServerFileBugMarker();
+	}
+}
+
+void AHoeCharacter::ServerFileBugMarker_Implementation()
+{
+	if (Metrics)
+	{
+		Metrics->FilePlaytestBugMarker();
 	}
 }
 

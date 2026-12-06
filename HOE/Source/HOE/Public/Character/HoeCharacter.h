@@ -154,6 +154,9 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleContractCursor;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_TriggerManifestation;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSurveyBeacon;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DeploySliceShowcase;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ExportG2Report;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_FileBugMarker;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnCliff;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnFire;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnBarrel;
@@ -201,6 +204,9 @@ private:
 	void OnCycleContractCursor(const FInputActionValue& Value);
 	void OnTriggerManifestation(const FInputActionValue& Value);
 	void OnDebugSpawnSurveyBeacon(const FInputActionValue& Value);
+	void OnDeploySliceShowcase(const FInputActionValue& Value);
+	void OnExportG2Report(const FInputActionValue& Value);
+	void OnFileBugMarker(const FInputActionValue& Value);
 	void OnDebugSpawnCliff(const FInputActionValue& Value);
 	void OnDebugSpawnFire(const FInputActionValue& Value);
 	void OnDebugSpawnBarrel(const FInputActionValue& Value);
@@ -246,6 +252,15 @@ private:
 	/** Спринт 14 (E3): спавн полевой межевой вехи разведки с привязкой к земле (L). */
 	UFUNCTION(Server, Reliable)
 	void ServerDebugSpawnSurveyBeacon();
+	/** Спринт 15 (E8): развернуть полный полигон вертикал-слайса «Пепельный бор» в одно нажатие (,). */
+	UFUNCTION(Server, Reliable)
+	void ServerDeploySliceShowcase();
+	/** Спринт 15 (E8): сформировать и сохранить JSON-отчёт KPI гейта G2 + показать сводку (.). */
+	UFUNCTION(Server, Reliable)
+	void ServerExportG2Report();
+	/** Спринт 15 (E8): записать диагностическую баг-метку закрытого теста в bug_reports.jsonl (/). */
+	UFUNCTION(Server, Reliable)
+	void ServerFileBugMarker();
 	UFUNCTION()
 	void HandleHealthChanged(float Current, float Max);
 
@@ -263,6 +278,7 @@ private:
 	static constexpr float WalkSpeed = 420.0f;
 	static constexpr float SprintSpeed = 600.0f;
 	bool bSprinting = false;
+	bool bOnTrainDeck = false;
 	int32 CurrentCraftCategoryIndex = 0;
 	int32 CurrentCraftRecipeIndex = 0;
 	TArray<FHoeHudToast> LocalHudToasts;

@@ -65,4 +65,5 @@ private:
 	bool bDead = false;
 
 	TWeakObjectPtr<APawn> LastAttackerPawn;
+	double FirstHitRealTime = 0.0;
 };
