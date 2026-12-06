@@ -3,6 +3,7 @@
 #include "LiveOps/HoeSeasonProvider.h"
 #include "Character/HoeCharacter.h"
 #include "Persistence/HoePersistenceSubsystem.h"
+#include "Zone/HoeShardSubsystem.h"
 
 #include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
@@ -578,6 +579,8 @@ void UHoeSeasonSubsystem::AddContribution(UWorld* World, APawn* ContributorPawn,
 		return;
 	}
 	HoeSeasonState::Provider->AddContribution(World, ContributorPawn, Track, Points, SourceLabel, bSilentMinor);
+	// Спринт 30 / F4.5: в топологии шарда вклад зоны суммируется в метасервере (общая кампания всех процессов).
+	UHoeShardSubsystem::ReportCampaignContribution(World, Track, Points);
 }
 
 FString UHoeSeasonSubsystem::GetOffSeasonMessage()

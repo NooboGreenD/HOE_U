@@ -90,6 +90,12 @@ public:
 	// --- Идентификация слота и снапшоты Persistence (спринт 16, docs/05 §5) ---
 	void EnsureWorldCallsignAssigned();
 	FString GetSlotSlug() const;
+	/**
+	 * Спринт 30 / F4.5: стабильный слот persistence между процессами шарда (`Player_<HoePlayerId>`).
+	 * Позывной «Резонатор #N» остаётся локальным для мира; слот файла/метасервера берётся отсюда, если задан.
+	 */
+	void SetPersistentSlotOverride(const FString& InSlotSlug) { PersistentSlotOverride = InSlotSlug; }
+	bool HasPersistentSlotOverride() const { return !PersistentSlotOverride.IsEmpty(); }
 	const TArray<FHoeMailMessage>& GetInboxSnapshot() const { return Inbox; }
 	const FString& GetActiveContractId() const { return ActiveContractId; }
 	int32 GetActiveContractProgress() const { return ActiveContractProgress; }
@@ -124,6 +130,9 @@ private:
 
 	UPROPERTY(Replicated)
 	FString Callsign;
+
+	/** Серверный слот persistence (Спринт 30), не реплицируется. */
+	FString PersistentSlotOverride;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Wheels)
 	int32 Wheels = 0;

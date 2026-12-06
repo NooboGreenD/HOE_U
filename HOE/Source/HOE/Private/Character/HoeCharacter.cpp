@@ -53,6 +53,7 @@
 #include "Train/HoeTrainSegment.h"
 #include "Train/HoeVwsCompartmentComponent.h"
 #include "Zone/HoeBotSwarm.h"
+#include "Zone/HoeShardSubsystem.h"
 #include "Zone/HoeStressTest.h"
 #include "Zone/HoeZonePairTest.h"
 #include "Interaction/HoeResourceNode.h"
@@ -168,7 +169,8 @@ void AHoeCharacter::BeginPlay()
 	Health->OnDied.AddDynamic(this, &AHoeCharacter::HandleDied);
 	Health->OnHealthChanged.AddDynamic(this, &AHoeCharacter::HandleHealthChanged);
 
-	if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence)
+	// Спринт 30: в топологии шарда профиль грузит UHoeShardSubsystem после логина (слот Player_<id> или handoff-токен).
+	if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence && !UHoeShardSubsystem::IsTopologyActive(this))
 	{
 		if (UWorld* World = GetWorld())
 		{
@@ -203,7 +205,8 @@ void AHoeCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	if (UWorld* World = GetWorld())
 	{
 		World->GetTimerManager().ClearTimer(TactileSpringTimerHandle);
-		if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence)
+		// Спринт 30: пешка, ушедшая в соседний процесс шарда, не перезаписывает профиль (снапшот уже передан токеном).
+		if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence && !UHoeShardSubsystem::ShouldSuppressEndPlaySave(this))
 		{
 			if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
 			{

@@ -6,6 +6,7 @@
 
 class AHoeCharacter;
 class AHoeRegionEconomyManager;
+class FJsonObject;
 
 /**
  * Серверная подсистема сохранения персонажа и провинции (спринт 16, F2.2 — docs/05 §3, §5):
@@ -30,6 +31,15 @@ public:
 
 	/** Сохранить JSONB-снапшот персонажа на диск (и в HTTP-бэкенд, если настроен URL). */
 	bool SaveCharacterSnapshot(const AHoeCharacter* Character, const TCHAR* Reason = TEXT("Auto"));
+
+	/**
+	 * Собрать JSONB-снапшот персонажа (`hoe_character_v1`) в памяти, без записи на диск.
+	 * Спринт 30: тот же объект уходит в метасервер как полезная нагрузка межпроцессного handoff.
+	 */
+	TSharedPtr<FJsonObject> BuildCharacterSnapshotObject(const AHoeCharacter* Character, const TCHAR* Reason, FString* OutSlotSlug = nullptr);
+
+	/** Применить снапшот `hoe_character_v1` к персонажу (диск, handoff-токен метасервера). SourceLabel — для лога. */
+	bool ApplyCharacterSnapshotObject(AHoeCharacter* Character, const TSharedPtr<FJsonObject>& Root, const TCHAR* SourceLabel);
 
 	/** Полный сброс («вайп») профиля конкретного персонажа для чистого прогона плейтеста. */
 	bool WipeCharacterSnapshot(AHoeCharacter* Character);

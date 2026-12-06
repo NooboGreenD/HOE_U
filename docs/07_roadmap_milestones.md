@@ -147,6 +147,15 @@
     санитизация точки прицела; debug-RPC под флагом `AntiCheat.DebugRpcs` (Shipping — выкл);
   - аномалии: `Saved/AntiCheat/<session>.jsonl` (`hoe-anticheat/1`), секция `anticheat` в шард-телеметрии, поля `anticheat_*` в G3,
     агрегатор `tools/anticheat/aggregate_anticheat.py`; консоль `hoe.AC.Status` / `Report` / `Cheat`; флаги `AntiCheat.*`.
+- **Спринт 30** (F4.5 — топология шарда, код готов, ждёт плейтеста). **UHoeShardSubsystem** (сервер с `-HoeShardZone=`):
+  - статическое зонирование по оси X (`+Zones=` в `HoeShardSettings`): «Бор-Пассаж» = West `X < 1500` (владелец региона) + East;
+  - межпроцессный handoff: снапшот `hoe_character_v1` → одноразовый токен метасервера → `ClientTravel` → claim и применение у соседа;
+    стабильный `?HoePlayerId` → слот `Player_<id>`; «граница закрыта» при недоступном соседе; пассажиров поезда не передают;
+  - метасервер-мок `tools/metaserver` (Go, надмножество `weather-mock`, `go test` 12 тестов): реестр зон, токены, кампания и экономика шарда, `/shard/stats`;
+  - Iris-гейт: лог `[SHARD] IRIS REVIEW` и `iris_review_due` при ≥ 20 реальных клиентах;
+  - стенд `tools/shard-test/launch_shard_topology.ps1` (пинг-понг soak) и вердикт `check_shard_topology.py`.
+
+  Тест: [QUICKSTART_SHARD_TOPOLOGY](QUICKSTART_SHARD_TOPOLOGY.md).
 
   Тест: [QUICKSTART_ANTICHEAT](QUICKSTART_ANTICHEAT.md).
 

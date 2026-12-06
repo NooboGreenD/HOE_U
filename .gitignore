@@ -38,3 +38,7 @@ node_modules/
 # Python caches (editor scripts under tools/)
 __pycache__/
 *.pyc
+
+# Go build outputs of tools/metaserver (`go build` in that folder)
+tools/metaserver/metaserver
+tools/metaserver/metaserver.exe

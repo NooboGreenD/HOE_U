@@ -15,6 +15,7 @@
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeVwsCompartmentComponent.h"
 #include "World/HoeBiomeManager.h"
+#include "Zone/HoeShardSubsystem.h"
 
 #include "Dom/JsonObject.h"
 #include "Dom/JsonValue.h"
@@ -95,11 +96,11 @@ void UHoePersistenceSubsystem::PostSnapshotToBackendAsync(const FString& Endpoin
 	Req->ProcessRequest();
 }
 
-bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Character, const TCHAR* Reason)
+TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(const AHoeCharacter* Character, const TCHAR* Reason, FString* OutSlotSlug)
 {
 	if (!Character || !Character->HasAuthority())
 	{
-		return false;
+		return nullptr;
 	}
 
 	UHoeSocialEconomyComponent* Econ = Character->FindComponentByClass<UHoeSocialEconomyComponent>();
@@ -234,9 +235,28 @@ bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Charac
 		Root->SetObjectField(TEXT("vws_compartment"), VwsObj);
 	}
 
+	if (OutSlotSlug)
+	{
+		*OutSlotSlug = SlotSlug;
+	}
+	return Root;
+}
+
+bool UHoePersistenceSubsystem::SaveCharacterSnapshot(const AHoeCharacter* Character, const TCHAR* Reason)
+{
+	FString SlotSlug;
+	const TSharedPtr<FJsonObject> Root = BuildCharacterSnapshotObject(Character, Reason, &SlotSlug);
+	if (!Root.IsValid())
+	{
+		return false;
+	}
+	const UHoeSocialEconomyComponent* Econ = Character->FindComponentByClass<UHoeSocialEconomyComponent>();
+	const UHoeInventoryComponent* Inv = Character->FindComponentByClass<UHoeInventoryComponent>();
+	const UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>();
+
 	FString PrettyJson;
 	const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&PrettyJson);
-	FJsonSerializer::Serialize(Root, Writer);
+	FJsonSerializer::Serialize(Root.ToSharedRef(), Writer);
 
 	const FString FilePath = GetCharacterFilePath(SlotSlug);
 	const bool bSaved = FFileHelper::SaveStringToFile(PrettyJson, *FilePath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
@@ -284,6 +304,28 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 		UE_LOG(LogHoePersistence, Warning, TEXT("[PERSISTENCE] Повреждён JSON профиля %s"), *FilePath);
 		return false;
 	}
+	return ApplyCharacterSnapshotObject(Character, Root, *FilePath);
+}
+
+bool UHoePersistenceSubsystem::ApplyCharacterSnapshotObject(AHoeCharacter* Character, const TSharedPtr<FJsonObject>& Root, const TCHAR* SourceLabel)
+{
+	if (!Character || !Character->HasAuthority() || !Root.IsValid())
+	{
+		return false;
+	}
+	FString Schema;
+	if (Root->TryGetStringField(TEXT("schema"), Schema) && Schema != TEXT("hoe_character_v1"))
+	{
+		UE_LOG(LogHoePersistence, Warning, TEXT("[PERSISTENCE] Неизвестная схема снапшота «%s» (%s) — пропуск"), *Schema, SourceLabel ? SourceLabel : TEXT("?"));
+		return false;
+	}
+
+	UHoeSocialEconomyComponent* Econ = Character->FindComponentByClass<UHoeSocialEconomyComponent>();
+	if (Econ)
+	{
+		Econ->EnsureWorldCallsignAssigned();
+	}
+	const FString SlotSlug = Econ ? Econ->GetSlotSlug() : TEXT("Resonator_1");
 
 	// 1. Инвентарь + выбранный чертёж
 	UHoeInventoryComponent* Inv = Character->FindComponentByClass<UHoeInventoryComponent>();
@@ -541,8 +583,9 @@ bool UHoePersistenceSubsystem::LoadCharacterSnapshot(AHoeCharacter* Character)
 	Character->RefreshBodyVisuals();
 
 	UE_LOG(LogHoePersistence, Log,
-		TEXT("[PERSISTENCE] Восстановлен профиль %s: колёсы=%d, импл.=%d/8, Тлен=%d"),
+		TEXT("[PERSISTENCE] Восстановлен профиль %s (%s): колёсы=%d, импл.=%d/8, Тлен=%d"),
 		*SlotSlug,
+		SourceLabel ? SourceLabel : TEXT("?"),
 		Econ ? Econ->GetWheels() : 0,
 		Inv ? Inv->GetEquippedImplantCount() : 0,
 		Character->Taint ? Character->Taint->GetTaint() : 0);
@@ -643,6 +686,13 @@ bool UHoePersistenceSubsystem::SaveRegionSnapshot(const AHoeRegionEconomyManager
 {
 	if (!Manager || !Manager->HasAuthority())
 	{
+		return false;
+	}
+	// Спринт 30 / F4.5: при статическом зонировании регион пишет только зона-владелец (UHoeShardSettings::RegionOwnerZone),
+	// иначе два процесса затирали бы общий region_ashwood.json друг друга (lost update).
+	if (!UHoeShardSubsystem::IsRegionAuthority(Manager->GetWorld()))
+	{
+		UE_LOG(LogHoePersistence, Log, TEXT("[PERSISTENCE] Регион не сохранён (%s): эта зона шарда не владелец региона"), Reason ? Reason : TEXT("Auto"));
 		return false;
 	}
 
@@ -886,7 +936,7 @@ void UHoePersistenceSubsystem::SaveAllActiveSnapshots(const TCHAR* Reason)
 	{
 		if (const AHoeCharacter* Char = *It)
 		{
-			if (Char->HasAuthority())
+			if (Char->HasAuthority() && !UHoeShardSubsystem::ShouldSuppressEndPlaySave(Char))
 			{
 				SaveCharacterSnapshot(Char, Reason);
 			}

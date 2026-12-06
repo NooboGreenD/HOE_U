@@ -16,4 +16,9 @@ public:
 	AHoeGameMode();
 
 	virtual void StartPlay() override;
+
+	// Спринт 30 / F4.5: топология шарда — ?HoePlayerId / ?HoeHandoff из URL логина, claim снапшота после спавна.
+	virtual FString InitNewPlayer(APlayerController* NewPlayerController, const FUniqueNetIdRepl& UniqueId, const FString& Options, const FString& Portal = TEXT("")) override;
+	virtual void RestartPlayer(AController* NewPlayer) override;
+	virtual void Logout(AController* Exiting) override;
 };

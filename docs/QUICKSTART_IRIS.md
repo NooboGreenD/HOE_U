@@ -83,3 +83,13 @@ Iris:    не замерялся — решение принято по матр
 - Решающая метрика Iris-вопроса — трафик/каналы: 65 Б/с на актора, каналы линейны, 4–6× в бюджете.
 - Порог «60+ FPS» из матрицы относится к dedicated-замеру (`-server -log`); PIE-процесс делит тикрейт с редактором (Run Under One Process — 5.8 docs).
 - Хвост: dedicated-замер + тьюн тикрейта 30→60 Гц — backend-спринт / вертикал-слайс.
+
+## Revisit-триггер (Спринт 30 / F4.5)
+
+Порог «20+ реальных игроков» теперь проверяется автоматически на шард-стенде ([QUICKSTART_SHARD_TOPOLOGY](QUICKSTART_SHARD_TOPOLOGY.md)):
+- зона пишет `[SHARD] IRIS REVIEW` при ≥ `IrisReviewClientThreshold` (20) соединений;
+- метасервер `tools/metaserver` поднимает `players.iris_review_due` в `/shard/stats` по пику клиентов всех живых зон;
+- `check_shard_topology.py` печатает Iris-гейт.
+
+При срабатывании повтори Шаги 1–3 на dedicated-зонах (`launch_shard_topology.ps1`) и зафиксируй вердикт в
+[16 §6.5](16_f4_alpha_beta_plan.md#65-пересмотр-iris-при-20-реальных-клиентах). Боты не в счёт: клиентских соединений у них нет.
