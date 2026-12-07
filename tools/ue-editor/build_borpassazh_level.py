@@ -44,7 +44,7 @@ LAYOUT = [
     ("HoeShieldbearerEnemy",     280.0,  840.0, 92.0, 180.0),
     ("HoeSynodShrine",          -220.0, -380.0,  0.0, 180.0),
     ("HoeCampaignChronicleBoard", 220.0, -220.0, 65.0, 180.0),
-    ("HoeSupplyCaravan",        -280.0, 1080.0,  0.0,   0.0),
+    ("HoeSupplyCaravan",         260.0, 1500.0,  0.0,  90.0),
     ("HoeSeamRiftZone",         2800.0,  900.0,  0.0,   0.0),
 ]
 

@@ -3,6 +3,7 @@
 #include "Enemy/HoePressurerEnemy.h"
 #include "Enemy/HoeShieldbearerEnemy.h"
 #include "Enemy/HoeWalkerEnemy.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/CapsuleComponent.h"
@@ -60,6 +61,24 @@ void AHoeDummyEnemy::BeginPlay()
 		ThreatSwatch = EHoePaletteSwatch::VeinFlesh;
 	}
 	FHoePaletteHelper::ApplySwatch(BodyMesh, ThreatSwatch);
+
+	// Силуэт вместо куба. Модель висит на BodyMesh и повторяет его позу; детали-индикаторы состояния остаются видимыми.
+	static const TMap<FString, FString> Silhouettes =
+	{
+		{ TEXT("HoeDummyEnemy"), TEXT("SM_Kit_EnemyDummy") },
+		{ TEXT("HoeWalkerEnemy"), TEXT("SM_Kit_EnemyWalker") },
+		{ TEXT("HoePressurerEnemy"), TEXT("SM_Kit_EnemyPressurer") },
+		{ TEXT("HoeShieldbearerEnemy"), TEXT("SM_Kit_EnemyShieldbearer") },
+		{ TEXT("HoeBrassStagEnemy"), TEXT("SM_Kit_BrassStag") },
+		{ TEXT("HoeBurrowerEnemy"), TEXT("SM_Kit_Burrower") },
+		{ TEXT("HoeMycoBearEnemy"), TEXT("SM_Kit_MycoBear") },
+		{ TEXT("HoeEchoPilgrim"), TEXT("SM_Kit_EchoPilgrim") },
+		{ TEXT("HoeNodeGuardianBoss"), TEXT("SM_Kit_NodeGuardian") },
+	};
+	if (const FString* Silhouette = Silhouettes.Find(GetClass()->GetName()))
+	{
+		bHasSilhouette = FHoeArtKit::Dress(this, BodyMesh, *Silhouette, FTransform::Identity, { BodyMesh.Get() }) != nullptr;
+	}
 
 	Health->OnDied.AddDynamic(this, &AHoeDummyEnemy::HandleDied);
 	UE_LOG(LogHoeEnemy, Log, TEXT("[HOE] Манекен готов: %s (HP %.0f)"), *GetName(), Health->GetMax());

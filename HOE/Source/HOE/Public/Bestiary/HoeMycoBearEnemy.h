@@ -30,6 +30,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual bool WantsToChase() const override { return bEnraged; }
 	virtual void AttackCycle() override;
 	virtual void ExecuteStrike() override;
 

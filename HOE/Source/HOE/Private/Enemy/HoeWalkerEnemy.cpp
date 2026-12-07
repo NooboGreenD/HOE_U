@@ -3,9 +3,14 @@
 #include "Components/HoeHealthComponent.h"
 #include "Interaction/HoeBreakableBarricade.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeTrainCar.h"
+
+#include "AIController.h"
+#include "Navigation/PathFollowingComponent.h"
 
 #include "Engine/DamageEvents.h"
 #include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
@@ -20,6 +25,19 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeWalker, Log, All);
 AHoeWalkerEnemy::AHoeWalkerEnemy()
 {
 	PrimaryActorTick.bCanEverTick = false;
+
+	// Контроллер нужен и заспавненным на ходу врагам: без него CharacterMovement стоит.
+	AIControllerClass = AAIController::StaticClass();
+	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
+
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->bOrientRotationToMovement = true;
+		Move->RotationRate = FRotator(0.0f, 420.0f, 0.0f);
+		Move->bUseRVOAvoidance = true;
+		Move->AvoidanceConsiderationRadius = 220.0f;
+		Move->SetWalkableFloorAngle(46.0f);
+	}
 }
 
 void AHoeWalkerEnemy::BeginPlay()
@@ -33,12 +51,22 @@ void AHoeWalkerEnemy::BeginPlay()
 	}
 
 	StartLoop();
+
+	HomeLocation = GetActorLocation();
+	HomeRotation = GetActorRotation();
+	LastSeenHealth = Health->GetCurrent();
+	if (UHoeCombatSettings::Get().bEnemyChase)
+	{
+		// Случайный сдвиг: враги одной точки не думают в одном кадре.
+		GetWorldTimerManager().SetTimer(ChaseTimerHandle, this, &AHoeWalkerEnemy::TickChase, 0.3f, true, FMath::FRandRange(0.3f, 0.6f));
+	}
 }
 
 void AHoeWalkerEnemy::HandleDied()
 {
 	GetWorldTimerManager().ClearTimer(LoopTimerHandle);
 	GetWorldTimerManager().ClearTimer(StrikeTimerHandle);
+	GetWorldTimerManager().ClearTimer(ChaseTimerHandle);
 	UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s уничтожен (таймеры сброшены)"), *GetName());
 	Super::HandleDied();
 }
@@ -91,6 +119,166 @@ APawn* AHoeWalkerEnemy::FindNearestPlayerPawn() const
 	return Nearest ? Nearest : UGameplayStatics::GetPlayerPawn(World, 0);
 }
 
+bool AHoeWalkerEnemy::IsValidTarget(const APawn* Pawn) const
+{
+	if (!IsValid(Pawn))
+	{
+		return false;
+	}
+	const UHoeHealthComponent* PawnHealth = Pawn->FindComponentByClass<UHoeHealthComponent>();
+	// Пассажиров поезда не преследуем: навмеш за вагоном не едет.
+	return (!PawnHealth || PawnHealth->IsAlive()) && !Cast<AHoeTrainCar>(APawn::GetMovementBaseActor(Pawn));
+}
+
+APawn* AHoeWalkerEnemy::FindVisiblePlayer() const
+{
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const FVector Eyes = GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
+	APawn* Best = nullptr;
+	float BestDist = S.EnemySightCm;
+
+	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+	{
+		APawn* Pawn = It->IsValid() ? (*It)->GetPawn() : nullptr;
+		if (!IsValidTarget(Pawn))
+		{
+			continue;
+		}
+		const float Dist = FVector::Dist(Pawn->GetActorLocation(), GetActorLocation());
+		if (Dist >= BestDist)
+		{
+			continue;
+		}
+		if (Dist > S.EnemyHearingCm)
+		{
+			FCollisionQueryParams Params(TEXT("HoeEnemySight"), false, this);
+			Params.AddIgnoredActor(Pawn);
+			if (GetWorld()->LineTraceTestByObjectType(Eyes, Pawn->GetActorLocation() + FVector(0.0f, 0.0f, 50.0f), FCollisionObjectQueryParams(ECC_WorldStatic), Params))
+			{
+				continue;
+			}
+		}
+		Best = Pawn;
+		BestDist = Dist;
+	}
+	return Best;
+}
+
+void AHoeWalkerEnemy::AlertTo(APawn* Target)
+{
+	if (HasAuthority() && IsValidTarget(Target))
+	{
+		ChaseTarget = Target;
+		bReturningHome = false;
+		AlertUntil = GetWorld()->GetTimeSeconds() + UHoeCombatSettings::Get().EnemyAlertSeconds;
+	}
+}
+
+void AHoeWalkerEnemy::StopChaseMove()
+{
+	if (AAIController* AI = Cast<AAIController>(GetController()))
+	{
+		AI->StopMovement();
+	}
+}
+
+void AHoeWalkerEnemy::TickChase()
+{
+	AAIController* AI = Cast<AAIController>(GetController());
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (!AI || !Move || !Health->IsAlive())
+	{
+		return;
+	}
+
+	// Удар с любого расстояния выдаёт нападавшего.
+	const float CurrentHealth = Health->GetCurrent();
+	if (CurrentHealth < LastSeenHealth)
+	{
+		AlertTo(Health->GetLastAttackerPawn());
+	}
+	LastSeenHealth = CurrentHealth;
+
+	// Ослеплён паром, сбит толчком или занёс удар: стоит на месте.
+	if (bAttacksPaused || GetWorldTimerManager().IsTimerActive(StrikeTimerHandle) || Move->IsFalling())
+	{
+		StopChaseMove();
+		return;
+	}
+
+	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
+	const bool bAlerted = GetWorld()->GetTimeSeconds() < AlertUntil;
+	const float HomeDist = FVector::Dist2D(GetActorLocation(), HomeLocation);
+
+	APawn* Target = ChaseTarget.Get();
+	if (Target && (!WantsToChase() || !IsValidTarget(Target)
+		|| (!bAlerted && (HomeDist > S.EnemyLeashCm || FVector::Dist2D(Target->GetActorLocation(), GetActorLocation()) > S.EnemyLoseTargetCm))))
+	{
+		Target = nullptr;
+		bReturningHome = true;
+	}
+	if (bReturningHome && HomeDist < 500.0f)
+	{
+		bReturningHome = false;
+	}
+	if (!Target && !bReturningHome && WantsToChase())
+	{
+		Target = FindVisiblePlayer();
+		if (Target)
+		{
+			UE_LOG(LogHoeWalker, Log, TEXT("[HOE] %s заметил игрока %s"), *GetName(), *Target->GetName());
+		}
+	}
+	ChaseTarget = Target;
+
+	if (!Target)
+	{
+		Move->MaxWalkSpeed = ChaseSpeedCm * 0.6f;
+		if (HomeDist > 150.0f)
+		{
+			if (AI->GetMoveStatus() != EPathFollowingStatus::Moving || !bReturningHome)
+			{
+				bReturningHome = HomeDist >= 500.0f;
+				AI->MoveToLocation(HomeLocation, 60.0f);
+			}
+		}
+		else if (AI->GetMoveStatus() != EPathFollowingStatus::Moving)
+		{
+			SetActorRotation(FMath::RInterpConstantTo(GetActorRotation(), HomeRotation, 0.3f, 120.0f));
+		}
+		return;
+	}
+
+	Move->MaxWalkSpeed = ChaseSpeedCm;
+	const FVector ToTarget = Target->GetActorLocation() - GetActorLocation();
+	const float Dist = ToTarget.Size2D();
+
+	if (HoldDistanceCm > 0.0f)
+	{
+		// В толпе без токена атаки: обходит цель по дуге на своём расстоянии.
+		const float Side = (GetUniqueID() % 2) ? 25.0f : -25.0f;
+		const FVector Ring = (-ToTarget.GetSafeNormal2D()).RotateAngleAxis(Side, FVector::UpVector) * HoldDistanceCm;
+		AI->MoveToLocation(Target->GetActorLocation() + Ring, 40.0f);
+		return;
+	}
+
+	// Удар достаёт примерно на 175 см, поэтому подходит ближе.
+	constexpr float StrikeStopCm = 135.0f;
+	if (Dist > StrikeStopCm)
+	{
+		if (AI->MoveToActor(Target, 40.0f, true, true, false) == EPathFollowingRequestResult::Failed)
+		{
+			// Цель вне навмеша (перрон, крыша): идём напрямую, насколько пустят стены.
+			AI->MoveToLocation(Target->GetActorLocation(), 60.0f, true, false);
+		}
+	}
+	else
+	{
+		StopChaseMove();
+		SetActorRotation(FRotator(0.0f, ToTarget.Rotation().Yaw, 0.0f));
+	}
+}
+
 void AHoeWalkerEnemy::AttackCycle()
 {
 	if (bAttacksPaused)
@@ -105,6 +293,11 @@ void AHoeWalkerEnemy::AttackCycle()
 		return;
 	}
 
+	if (HoldDistanceCm > 0.0f)
+	{
+		return; // Ждёт своей очереди в толпе.
+	}
+
 	const APawn* Player = FindNearestPlayerPawn();
 	if (!Player)
 	{
@@ -116,11 +309,12 @@ void AHoeWalkerEnemy::AttackCycle()
 
 	if (FVector::Dist2D(ToPlayer, FVector::ZeroVector) > S.WalkerAttackRangeCm)
 	{
-		UE_LOG(LogHoeWalker, Log, TEXT("[HOE] Walker %s: игрок вне досягаемости (%.0f см)"), *GetName(), FVector::Dist2D(ToPlayer, FVector::ZeroVector));
+		UE_LOG(LogHoeWalker, Verbose, TEXT("[HOE] Walker %s: игрок вне досягаемости (%.0f см)"), *GetName(), FVector::Dist2D(ToPlayer, FVector::ZeroVector));
 		return;
 	}
 
 	// Повернуться к игроку и начать замах с телеграфом.
+	StopChaseMove();
 	SetActorRotation(FRotator(0.0f, ToPlayer.Rotation().Yaw, 0.0f));
 	const FVector Forward = GetActorForwardVector();
 

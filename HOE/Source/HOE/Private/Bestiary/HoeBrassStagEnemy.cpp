@@ -5,6 +5,7 @@
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -62,6 +63,8 @@ void AHoeBrassStagEnemy::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& O
 void AHoeBrassStagEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+	FHoeArtKit::SwapMesh(AntlerLeftMesh, TEXT("SM_Kit_Antler"), FTransform(FRotator::ZeroRotator, FVector(84.0f, -6.0f, 72.0f), FVector(1.0f, -1.0f, 1.0f)));
+	FHoeArtKit::SwapMesh(AntlerRightMesh, TEXT("SM_Kit_Antler"), FTransform(FVector(84.0f, 6.0f, 72.0f)));
 
 	if (HasAuthority() && Health)
 	{

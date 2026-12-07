@@ -23,6 +23,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;
 
+	/** Куб заменён моделью набора (только там, где есть картинка). */
+	bool bHasSilhouette = false;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE")
 	TObjectPtr<UHoeHealthComponent> Health;
 

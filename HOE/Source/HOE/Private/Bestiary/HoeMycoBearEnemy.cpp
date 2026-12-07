@@ -9,6 +9,7 @@
 #include "Interaction/HoeFireCell.h"
 #include "Interaction/HoeSteamBarrel.h"
 #include "Interaction/HoeSteamVent.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 #include "Weather/HoeWeatherDirector.h"
 
@@ -63,6 +64,11 @@ void AHoeMycoBearEnemy::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
 void AHoeMycoBearEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+	if (bHasSilhouette)
+	{
+		SporeCapMainMesh->SetRelativeLocation(FVector(-12.0f, 0.0f, 62.0f));
+		SporeCapSideMesh->SetRelativeLocation(FVector(22.0f, 30.0f, 50.0f));
+	}
 
 	if (HasAuthority() && Health)
 	{

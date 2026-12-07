@@ -362,20 +362,20 @@ void AHoeManifestationSite::SpawnManifestationEntourage()
 	switch (ManifestationType)
 	{
 		case EHoeManifestationType::FogChime:
-			World->SpawnActor<AHoeResourceNode>(Origin + FVector(220.0f, 140.0f, 0.0f), FRotator::ZeroRotator, Params);
+			World->SpawnActor<AHoeResourceNode>(Origin + FVector(220.0f, 140.0f, 30.0f), FRotator::ZeroRotator, Params);
 			World->SpawnActor<AHoeBrassStagEnemy>(Origin + FVector(-260.0f, 180.0f, 90.0f), FRotator::ZeroRotator, Params);
 			break;
 
 		case EHoeManifestationType::ColonyStack:
 			World->SpawnActor<AHoeWalkerEnemy>(Origin + FVector(260.0f, -200.0f, 90.0f), FRotator::ZeroRotator, Params);
 			World->SpawnActor<AHoePressurerEnemy>(Origin + FVector(-260.0f, 220.0f, 90.0f), FRotator::ZeroRotator, Params);
-			World->SpawnActor<AHoeResourceNodeVein>(Origin + FVector(0.0f, 250.0f, 0.0f), FRotator::ZeroRotator, Params);
+			World->SpawnActor<AHoeResourceNodeVein>(Origin + FVector(0.0f, 250.0f, 30.0f), FRotator::ZeroRotator, Params);
 			break;
 
 		case EHoeManifestationType::CrownDrop:
 			World->SpawnActor<AHoeFireGrid>(Origin + FVector(210.0f, 0.0f, 0.0f), FRotator::ZeroRotator, Params);
-			World->SpawnActor<AHoeResourceNode>(Origin + FVector(-210.0f, 150.0f, 0.0f), FRotator::ZeroRotator, Params);
-			World->SpawnActor<AHoeResourceNode>(Origin + FVector(-210.0f, -150.0f, 0.0f), FRotator::ZeroRotator, Params);
+			World->SpawnActor<AHoeResourceNode>(Origin + FVector(-210.0f, 150.0f, 30.0f), FRotator::ZeroRotator, Params);
+			World->SpawnActor<AHoeResourceNode>(Origin + FVector(-210.0f, -150.0f, 30.0f), FRotator::ZeroRotator, Params);
 			break;
 
 		case EHoeManifestationType::VeinRift:
@@ -387,7 +387,7 @@ void AHoeManifestationSite::SpawnManifestationEntourage()
 			break;
 
 		case EHoeManifestationType::ShardBreath:
-			World->SpawnActor<AHoeResourceNodeVein>(Origin + FVector(220.0f, 0.0f, 0.0f), FRotator::ZeroRotator, Params);
+			World->SpawnActor<AHoeResourceNodeVein>(Origin + FVector(220.0f, 0.0f, 30.0f), FRotator::ZeroRotator, Params);
 			AHoeWeatherDirector::RefreshCharacterGravity(World);
 			break;
 
