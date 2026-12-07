@@ -1,4 +1,5 @@
 #include "Character/HoeCharacter.h"
+#include "Level/HoeLevelBootstrapSubsystem.h"
 
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Bestiary/HoeBellbirdPerch.h"
@@ -1611,7 +1612,7 @@ void AHoeCharacter::ServerDeploySliceShowcase_Implementation()
 	}
 
 	// Спринт 25: на постоянной карте «Бор-Пассаж» полигон уже расставлен — не дублируем актёров.
-	if (World->GetMapName().Contains(TEXT("BorPassazh")) && UGameplayStatics::GetActorOfClass(World, AHoeCraftingBench::StaticClass()))
+	if (UHoeLevelBootstrapSubsystem::IsAuthoredMap(World) && UGameplayStatics::GetActorOfClass(World, AHoeCraftingBench::StaticClass()))
 	{
 		NotifyActorToast(this, 180, 4.0f, FColor::Silver, TEXT("[БОР-ПАССАЖ] Полигон уже стоит на карте — повторный спавн пропущен"));
 		return;

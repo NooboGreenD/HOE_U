@@ -14,6 +14,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "NavigationSystem.h"
 #include "TimerManager.h"
 
 #if ENABLE_DRAW_DEBUG
@@ -57,6 +58,8 @@ void AHoeWalkerEnemy::BeginPlay()
 	LastSeenHealth = Health->GetCurrent();
 	if (UHoeCombatSettings::Get().bEnemyChase)
 	{
+		// Навмеш строится только вокруг врагов (DefaultEngine.ini): площадь карты на его цену не влияет.
+		UNavigationSystemV1::RegisterNavigationInvoker(*this, 2800.0f, 3600.0f);
 		// Случайный сдвиг: враги одной точки не думают в одном кадре.
 		GetWorldTimerManager().SetTimer(ChaseTimerHandle, this, &AHoeWalkerEnemy::TickChase, 0.3f, true, FMath::FRandRange(0.3f, 0.6f));
 	}

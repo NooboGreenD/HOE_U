@@ -10,7 +10,8 @@ class USplineComponent;
 class UStaticMeshComponent;
 
 /**
- * Станция «Бор-Пассаж» (спринт 11, docs/07 §3, docs/13 §5-6, docs/14 E1/E4).
+ * Станция (спринт 11, docs/07 §3, docs/13 §5-6, docs/14 E1/E4). На карте с AHoeRailNetwork станций может быть несколько,
+ * поезд ходит по сети, а собственное тестовое кольцо станции не используется.
  * Собирает грейбокс перрона с навесом, замкнутую ветку USplineComponent
  * через 3 подзоны Пепельного бора (Лес Осколков -> Вырубка -> Капище-озеро)
  * и на сервере спавнит семафор-колокол + «Вечный Состав».
@@ -25,8 +26,26 @@ public:
 
 	USplineComponent* GetRailSpline() const { return RailSpline; }
 
-	/** Дистанция вдоль сплайна, где головной вагон стыкуется с перроном «Бор-Пассаж». */
-	float GetDockDistanceCm() const;
+	/** Название станции для игроков. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
+	FString StationTitle = TEXT("Бор-Пассаж");
+
+	/** Навес с вывеской этой станции (build_kit_meshes.py). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
+	FString CanopyMesh = TEXT("SM_Kit_StationCanopy");
+
+	/**
+	 * Домашняя станция Пепельного бора: подаёт «Вечный Состав» и населяет три подзоны.
+	 * У остальных станций сети только перрон, аукцион, сундук цеха, телеграф и колокол.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
+	bool bHomeStation = true;
+
+	/** Где у перрона встаёт центр вагона 0. */
+	FVector GetDockLocation() const;
+
+	/** Дистанция этой точки вдоль пути. */
+	float GetDockDistanceCm(const USplineComponent* Track) const;
 
 	/** Сдвиг подзоны 1..3 к её участку 900-метрового кольца (оси станции). Им же пользуются ландмарки AHoeAshwoodAtmosphere. */
 	static FVector GetSubzoneOffset(int32 SubzoneIndex);

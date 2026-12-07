@@ -28,8 +28,8 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 | Нора Жилы | `AHoeResourceNodeVein` | `(210, -720, 0)` | смотрит на «вход» | 30 | 1 |
 | Паровая бочка | `AHoeSteamBarrel` | `(180, 560, 0)` | смотрит на «вход» | 45 | 1 |
 | Паровой вентиль | `AHoeSteamVent` | `(80, 740, 0)` | смотрит на «вход» | 0 | 0.6 × 0.6 × 0.4 |
-| Враг-ходок | `AHoeWalkerEnemy` | `(340, 660, 0)` | смотрит на «вход» | 92 | 1 |
-| Враг-щитоносец | `AHoeShieldbearerEnemy` | `(280, 840, 0)` | смотрит на «вход» | 92 | 1 |
+| Враг-ходок | `AHoeWalkerEnemy` | `(3100, 2620, 0)` | смотрит на «вход» | 92 | 1 |
+| Враг-щитоносец | `AHoeShieldbearerEnemy` | `(3350, 2595, 0)` | смотрит на «вход» | 92 | 1 |
 | Молельня Синода | `AHoeSynodShrine` | `(-220, -380, 0)` | смотрит на «вход» | 0 | 1 |
 | Стенд Летописца (сезон S1 «Пепел») | `AHoeCampaignChronicleBoard` | `(220, -220, 0)` | смотрит на «вход» | 65 | 1 |
 | Паровой караван | `AHoeSupplyCaravan` | `(260, 1500, 0)` | `90°` | 0 | 1 |
@@ -78,11 +78,8 @@ b.build()
 ```
 Координаты скрипта идентичны этой спецификации и C++ `UHoeLevelBootstrapSubsystem`.
 
-**Навмеш.** После `dress_borpassazh_level.py` рассчитайте навигацию при закрытом редакторе, иначе врагам негде
-прокладывать путь:
-```powershell
-& "<UE_5.8>\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "<путь к HOE.uproject>" -run=ResavePackages -BuildNavigationData -Map=BorPassazh -MapsOnly -ProjectOnly -AllowCommandletRendering -nullrhi -unattended "-ini:Engine:[/Script/NavigationSystem.NavigationSystemV1]:bWaitForAsyncLoadingBeforeBuildingNavigationAutomatically=False"
-```
+**Навмеш** заранее рассчитывать не нужно: он строится во время игры вокруг врагов (`AHoeWalkerEnemy` регистрирует себя,
+настройка `bGenerateNavigationOnlyAroundNavigationInvokers` в `DefaultEngine.ini`). На карте нужен только `NavMeshBoundsVolume`.
 
 **Процедурный путь (без редактора / для плейтеста):** в PIE ввести
 `hoe.BuildBorPassazhLevel` или `hoe.AutoBuildBorPassazh 1` перед загрузкой карты

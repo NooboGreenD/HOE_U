@@ -948,18 +948,20 @@ def place_mesh(sm, label, folder, loc, yaw=0.0):
     return a
 
 
-def place_instances(sm, label, folder, items, collide=True, cull=0, shadow=True):
-    """items: (x, y, yaw, scale[, pitch]). Один актор с HISM на тип меша."""
+def place_instances(sm, label, folder, items, collide=True, cull=0, shadow=True, actor=None):
+    """items: (x, y, yaw, scale[, pitch]). Один актор с HISM на тип меша; actor: добавить HISM к уже созданному."""
     if not items:
-        return None
-    a = spawn(unreal.Actor, label, folder)
+        return actor
+    a = actor or spawn(unreal.Actor, label, folder)
+    before = a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent)
     sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     root = sds.k2_gather_subobject_data_for_instance(a)[0]
     sds.add_new_subobject(unreal.AddNewSubobjectParams(
         parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent, blueprint_context=None))
-    c = a.get_component_by_class(unreal.HierarchicalInstancedStaticMeshComponent)
-    if c is None:
+    added = [c for c in a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent) if c not in before]
+    if not added:
         raise RuntimeError("не создан HISM для " + label)
+    c = added[0]
     c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
     c.set_static_mesh(sm)
     c.set_collision_profile_name("BlockAll" if collide else "NoCollision")
@@ -1009,6 +1011,7 @@ def add_lantern(label, loc, radius, candelas=14.0):
 
 
 def build_layout(meshes, terrain):
+    """terrain=None: только посёлок, дворы, тропы и озеро (землю и лес ставит build_province_ashwood.py)."""
     rng = random.Random(SEED)
 
     def mesh(n):
@@ -1018,8 +1021,9 @@ def build_layout(meshes, terrain):
         c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         return cx + dx * c - dy * s, cy + dx * s + dy * c
 
-    place_mesh(terrain, "Terrain_BorPassazh", "Terrain", (0, 0, 0))
-    floor = by_label("Floor_1km")
+    if terrain:
+        place_mesh(terrain, "Terrain_BorPassazh", "Terrain", (0, 0, 0))
+    floor = by_label("Floor_1km") if terrain else None
     if floor:  # остаётся опорой под рельефом, но не рисуется
         floor.static_mesh_component.set_visibility(False)
 
@@ -1103,7 +1107,7 @@ def build_layout(meshes, terrain):
     trees = {"Larch_A": [], "Larch_B": [], "Larch_C": [], "LarchDead": []}
     stumps, logs, rocks_a, rocks_b, shrubs = [], [], [], [], []
     step = 720.0
-    for ix in range(-34, 46):
+    for ix in range(-34, 46) if terrain else ():
         for iy in range(-44, 42):
             x, y = (ix + rng.uniform(0.1, 0.9)) * step, (iy + rng.uniform(0.1, 0.9)) * step
             d, g = flat_distance(x, y), gap(x, y)
@@ -1173,6 +1177,8 @@ def build_layout(meshes, terrain):
             ("LogPile", piles, "Props", {}), ("PlankStack", planks, "Props", {}), ("Cart", carts, "Props", {}),
             ("NarrowGauge", gauge, "Sawmill", dict(collide=False)), ("LampPost", lamps, "Props", {})):
         place_instances(mesh(key), "%s_%s" % (folder, key), folder, items, **kw)
+    if not terrain:
+        return busy
     log("деревьев %d, пней %d, камней %d, кустов %d, травы %d, фонарей %d, заборов %d" % (
         sum(len(v) for v in trees.values()), len(stumps), len(rocks_a) + len(rocks_b), len(shrubs), len(tufts),
         len(lamps), len(fences)))

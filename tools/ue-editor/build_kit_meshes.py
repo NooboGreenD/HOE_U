@@ -48,6 +48,17 @@ GLYPHS = {
     "А": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
     "С": ("01111", "10000", "10000", "10000", "10000", "10000", "01111"),
     "Ж": ("10101", "10101", "01110", "00100", "01110", "10101", "10101"),
+    "Д": ("00110", "01010", "01010", "01010", "01010", "11111", "10001"),
+    "З": ("11110", "00001", "00001", "01110", "00001", "00001", "11110"),
+    "И": ("10001", "10001", "10011", "10101", "11001", "10001", "10001"),
+    "Й": ("00100", "10001", "10011", "10101", "11001", "10001", "10001"),
+    "К": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
+    "Л": ("00111", "01001", "01001", "01001", "01001", "01001", "10001"),
+    "М": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+    "Н": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "Ь": ("10000", "10000", "10000", "11110", "10001", "10001", "11110"),
+    "Я": ("01111", "10001", "10001", "01111", "00101", "01001", "10001"),
+    " ": ("00000",) * 7,
     "-": ("00000", "00000", "00000", "01110", "00000", "00000", "00000"),
 }
 
@@ -168,7 +179,7 @@ def platform():
     return m
 
 
-def canopy():
+def canopy(title="БОР-ПАССАЖ"):
     """Навес над перроном: низ ферм 520, конёк 660. Над путём открыто, вагоны выше навеса."""
     m = Mesh(102)
     posts = [-7900 + k * 900 for k in range(10)]
@@ -202,7 +213,7 @@ def canopy():
                 m.box("Brass", (cx + dx, y - f * 5, 610), (12, 12, 134))
             for dz in (-66, 66):
                 m.box("Brass", (cx, y - f * 5, 610 + dz), (1030, 12, 10))
-            sign(m, "БОР-ПАССАЖ", (cx, y, 610), 76, f)
+            sign(m, title, (cx, y, 610), 76, f)
     m.tube("Brass", (-1809, -20, 450), (-1791, -20, 450), 44, 44, 24)
     for s in (-1, 1):
         m.tube("Paper", (-1800 + s * 9, -20, 450), (-1800 + s * 10, -20, 450), 37, 37, 24)
@@ -302,11 +313,35 @@ CAR_LOOK = [
 ]
 
 
+def trestle():
+    """Пролёт деревянной эстакады 12 м вдоль X, верх под шпалы на Z=0, опоры уходят на 26 м вниз (docs/13, concept-07)."""
+    m = Mesh(125)
+    for y in (-130, 0, 130):
+        m.box("Timber", (0, y, -32), (1200, 34, 44))
+    for k in range(12):
+        m.box("Timber", (-550 + k * 100, 0, -5), (34, 460, 10))
+    for s in (-1, 1):
+        m.box("FreshWood", (0, s * 240, 10), (1200, 60, 6))
+        m.box("Timber", (0, s * 262, 96), (1200, 8, 10))
+        for k in range(4):
+            m.box("Timber", (-450 + k * 300, s * 262, 50), (12, 12, 92))
+    m.box("Timber", (0, 0, -72), (46, 640, 36))
+    for z0 in range(0, 4):
+        top, low = -90 - z0 * 620, -90 - (z0 + 1) * 620
+        w0, w1 = 250 + z0 * 70, 250 + (z0 + 1) * 70
+        for y in (-1, -0.33, 0.33, 1):
+            m.tube("Bark", (0, y * w0, top), (0, y * w1, low), 19, 21, 7)
+        m.box("Timber", (0, 0, low), (42, 2 * w1 + 80, 28))
+        m.tube("Timber", (24, -w0, top), (24, w1, low), 11, 11, 5)
+        m.tube("Timber", (-24, w0, top), (-24, -w1, low), 11, 11, 5)
+        m.tube("Timber", (0, -w0, top - 300), (600, -w0, top - 300), 10, 10, 5)
+        m.tube("Timber", (0, w0, top - 300), (600, w0, top - 300), 10, 10, 5)
+        m.tube("Timber", (0, -w0, top - 300), (-600, -w0, top - 300), 10, 10, 5)
+        m.tube("Timber", (0, w0, top - 300), (-600, w0, top - 300), 10, 10, 5)
+    return m
+
+
 def bogie(m, cx):
-    for dx in (-85, 85):
-        for s in (-1, 1):
-            wheel(m, cx + dx, s * 112, s * 140, RAILTOP + 36, 36, 6)
-        m.tube("Steel", (cx + dx, -112, RAILTOP + 36), (cx + dx, 112, RAILTOP + 36), 7, 7, 8)
     for s in (-1, 1):
         m.box("BlackMetal", (cx, s * 150, 58), (270, 12, 20))
         for dx in (-85, 85):
@@ -667,12 +702,6 @@ def locomotive():
     m.box("BlackMetal", (0, 0, 120), (1880, 250, 56))
     m.box("PaintRust", (948, 0, 120), (24, 440, 70))
     for s in (-1, 1):
-        for x in (-330, -90, 150):
-            wheel(m, x, s * 112, s * 146, RAILTOP + 104, 104, 12)
-        for x in (440, 600, 760, -620, -780):
-            wheel(m, x, s * 112, s * 142, RAILTOP + 50, 50, 8)
-        m.box("Steel", (-90, s * 156, 84), (530, 10, 20))
-        m.tube("Steel", (150, s * 164, 84), (560, s * 168, 150), 9, 9, 8)
         m.tube("BlackMetal", (520, s * 182, 152), (740, s * 182, 152), 46, 46, 16)
         for x in (516, 744):
             m.tube("Brass", (x - 5, s * 182, 152), (x + 5, s * 182, 152), 50, 50, 16)
@@ -752,6 +781,28 @@ def locomotive():
     arch_roof(m, "BlackMetal", -990, -420, 250, 600, 66, 9, 10)
     m.box("BlackMetal", (-700, 0, 678), (200, 120, 20))
     m.tube("Steel", (-950, 0, 72), (-1034, 0, 72), 13, 13, 8)
+    return m
+
+
+def wheelset(r, y_out, spokes, crank=0.0):
+    """Колёсная пара с нулём на оси: её крутит AHoeTrainCar. crank: радиус пальца дышла."""
+    m = Mesh(int(130 + r))
+    for s in (-1, 1):
+        wheel(m, 0, s * 112, s * y_out, 0, r, spokes)
+        if crank:  # палец и противовес; правая сторона сдвинута на четверть оборота
+            px, pz = (crank, 0) if s < 0 else (0, crank)
+            m.tube("Steel", (px, s * (y_out - 6), pz), (px, s * (y_out + 30), pz), 9, 9, 10)
+            m.tube("BlackMetal", (-px * 1.5, s * (y_out - 8), -pz * 1.5), (-px * 1.5, s * (y_out + 3), -pz * 1.5), 26, 26, 12)
+    m.tube("Steel", (0, -112, 0), (0, 112, 0), max(7, r * 0.1), max(7, r * 0.1), 8)
+    return m
+
+
+def rod(x0, x1, pins):
+    m = Mesh(140)
+    m.box("Steel", ((x0 + x1) / 2, 0, 0), (x1 - x0, 9, 17))
+    for x in pins:
+        m.tube("Steel", (x, -7, 0), (x, 7, 0), 19, 19, 12)
+        m.tube("Brass", (x, -9, 0), (x, 9, 0), 10, 10, 10)
     return m
 
 
@@ -1430,6 +1481,8 @@ MESHES = {
     # имя: (функция, коллизия)
     "SM_Kit_StationPlatform": (platform, "none"),
     "SM_Kit_StationCanopy": (canopy, "none"),
+    "SM_Kit_StationCanopyZaimka": (lambda: canopy("СМОЛЯНАЯ ЗАИМКА"), "none"),
+    "SM_Kit_StationCanopyKordon": (lambda: canopy("ДАЛЬНИЙ КОРДОН"), "none"),
     "SM_Kit_StationHouse": (station_house, "complex"),
     "SM_Kit_TrackSegment": (track_segment, "none"),
     "SM_Kit_Locomotive": (locomotive, "none"),
@@ -1443,6 +1496,12 @@ MESHES = {
     "SM_Kit_InfirmaryTable": (infirmary_table, "none"),
     "SM_Kit_ControlLever": (control_lever, "none"),
     "SM_Kit_StationSignal": (station_signal, "none"),
+    "SM_Kit_WheelDriver": (lambda: wheelset(104, 146, 12, 42), "none"),
+    "SM_Kit_WheelPilot": (lambda: wheelset(50, 142, 8), "none"),
+    "SM_Kit_WheelBogie": (lambda: wheelset(36, 140, 6), "none"),
+    "SM_Kit_SideRod": (lambda: rod(-240, 240, (-240, 0, 240)), "none"),
+    "SM_Kit_MainRod": (lambda: rod(0, 420, (0, 420)), "none"),
+    "SM_Kit_Trestle": (trestle, "complex"),
     "SM_Kit_ChronicleBoard": (chronicle_board, "none"),
     "SM_Kit_SurveyBeacon": (survey_beacon, "none"),
     "SM_Kit_SynodShrine": (synod_shrine, "none"),
@@ -1496,13 +1555,53 @@ def build_materials():
     return out
 
 
+def build_smoke_material():
+    """M_Kit_Smoke для UHoeSmokeTrailComponent: мягкий край сферы, рваный шумом; плотность в данных экземпляра."""
+    U, P = unreal, unreal.MaterialProperty
+    mel, e, op = base.mel, base._expr, base._op
+    path = KIT + "/Materials/M_Kit_Smoke"
+    mat = base.eal.load_asset(path) if base.eal.does_asset_exist(path) else None
+    if mat is None:
+        mat = U.AssetToolsHelpers.get_asset_tools().create_asset("M_Kit_Smoke", KIT + "/Materials", U.Material, U.MaterialFactoryNew())
+    mel.delete_all_material_expressions(mat)
+    mat.set_editor_property("blend_mode", U.BlendMode.BLEND_TRANSLUCENT)
+    mat.set_editor_property("translucency_lighting_mode", U.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
+    mat.set_editor_property("used_with_instanced_static_meshes", True)
+    color = e(mat, U.MaterialExpressionVectorParameter, -400, -200, parameter_name="Color", default_value=U.LinearColor(0.045, 0.040, 0.037, 1))
+    mel.connect_material_property(color, "", P.MP_BASE_COLOR)
+    mel.connect_material_property(e(mat, U.MaterialExpressionConstant, -400, 0, r=1.0), "", P.MP_ROUGHNESS)
+    # 1 в центре сферы, 0 на краю.
+    fres = e(mat, U.MaterialExpressionFresnel, -900, 200, exponent=1.0, base_reflect_fraction=0.0)
+    soft = e(mat, U.MaterialExpressionOneMinus, -740, 200)
+    base._link(fres, soft, "")
+    sq = op(mat, U.MaterialExpressionMultiply, -600, 200, soft, soft)
+    wp = e(mat, U.MaterialExpressionWorldPosition, -1300, 500)
+    xz = e(mat, U.MaterialExpressionComponentMask, -1150, 500, r=True, g=False, b=True, a=False)
+    base._link(wp, xz, "")
+    tex = base.eal.load_asset("/Engine/EngineMaterials/Good64x64TilingNoiseHighFreq")
+    s = e(mat, U.MaterialExpressionTextureSample, -850, 500, texture=tex, sampler_type=base._sampler(tex))
+    base._link(op(mat, U.MaterialExpressionMultiply, -1000, 500, xz, None, const_b=1 / 6000.0), s, "UVs")
+    n = op(mat, U.MaterialExpressionLinearInterpolate, -600, 500, None, None, (s, "R"), const_a=0.45, const_b=1.3)
+    data = e(mat, U.MaterialExpressionPerInstanceCustomData, -600, 700, data_index=0, const_default_value=0.0)
+    a = op(mat, U.MaterialExpressionMultiply, -400, 300, op(mat, U.MaterialExpressionMultiply, -480, 300, sq, n), data)
+    a = op(mat, U.MaterialExpressionMultiply, -320, 300, a, None, const_b=2.4)
+    mel.connect_material_property(base._saturate(mat, -250, 300, a), "", P.MP_OPACITY)
+    mel.recompile_material(mat)
+    base.eal.save_loaded_asset(mat, False)
+
+
 def build():
+    """HOE_KIT_ONLY="Locomotive,Wheel": пересобрать только меши, в имени которых есть одна из подстрок."""
+    only = [w for w in os.environ.get("HOE_KIT_ONLY", "").split(",") if w]
+    build_smoke_material()
     materials = build_materials()
     old = base.MESH_DIR
     base.MESH_DIR = KIT + "/Meshes"
     total = 0
     try:
         for name, (fn, collision) in MESHES.items():
+            if only and not any(w in name for w in only):
+                continue
             mesh = fn()
             dyn, slots = base.to_dynamic(mesh)
             sm = base.write_static_mesh(name, dyn, materials, slots, collision)

@@ -91,6 +91,7 @@ void FHoeArtKit::DressInteractable(AActor* Interactable)
 		{ TEXT("HoeTavernCounter"),          TEXT("SM_Kit_TavernCounter"),    -54.0f, TEXT("") },
 		{ TEXT("HoeInfirmaryTable"),         TEXT("SM_Kit_InfirmaryTable"),   -54.0f, TEXT("") },
 		{ TEXT("HoeTrainControlLever"),      TEXT("SM_Kit_ControlLever"),     -54.0f, TEXT("") },
+		{ TEXT("HoeRailSwitch"),             TEXT("SM_Kit_ControlLever"),     -54.0f, TEXT("") },
 		{ TEXT("HoeStationSignal"),          TEXT("SM_Kit_StationSignal"),    -54.0f, TEXT("") },
 		{ TEXT("HoeCampaignChronicleBoard"), TEXT("SM_Kit_ChronicleBoard"),   -65.0f, TEXT("") },
 		{ TEXT("HoeSurveyBeacon"),           TEXT("SM_Kit_SurveyBeacon"),     0.0f,   TEXT("") },

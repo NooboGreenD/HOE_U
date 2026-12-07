@@ -2,7 +2,9 @@
 #include "Train/HoeTrainSegment.h"
 #include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
+#include "Visual/HoeSmokeTrailComponent.h"
 
+#include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -75,6 +77,11 @@ void AHoeTrainCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 void AHoeTrainCar::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	UpdateRunningGear();
+	if (Smoke)
+	{
+		Smoke->SetPower(TrackSpeedCmPerSec / 1100.0f);
+	}
 }
 
 void AHoeTrainCar::InitCarRole(int32 InRoleIndex)
@@ -102,6 +109,11 @@ void AHoeTrainCar::MoveCarAlongTrack(const FVector& WorldLoc, const FRotator& Wo
 			Part->ComponentVelocity = WorldVelocity;
 		}
 	}
+
+	// Скачок длиннее вагона: перестановка состава, а не качение.
+	const double StepCm = FVector::DotProduct(WorldLoc - GetActorLocation(), WorldRot.Vector());
+	RolledCm += (FMath::Abs(StepCm) < CarHalfLengthCm) ? StepCm : 0.0;
+	TrackSpeedCmPerSec = WorldVelocity.Size();
 
 	SetActorLocationAndRotation(WorldLoc, WorldRot, false, nullptr, ETeleportType::None);
 }
@@ -153,6 +165,127 @@ void AHoeTrainCar::RefreshKitVisual()
 		Hide.Add(Part);
 	}
 	KitVisual = FHoeArtKit::Dress(this, RootComponent, MeshName, FTransform::Identity, Hide);
+	BuildRunningGear();
+}
+
+namespace
+{
+	// Размеры ходовой части из tools/ue-editor/build_kit_meshes.py (RAILTOP, locomotive, rods).
+	constexpr float RailTopCm = 16.0f;
+	constexpr float DriverRadiusCm = 104.0f;
+	constexpr float CrankCm = 42.0f;
+	constexpr float PistonZ = 152.0f;
+	constexpr float MainRodCm = 420.0f;
+	constexpr float MainDriverX = 150.0f;
+	constexpr float MiddleDriverX = -90.0f;
+}
+
+void AHoeTrainCar::BuildRunningGear()
+{
+	for (UInstancedStaticMeshComponent* Wheels : WheelMeshes)
+	{
+		Wheels->DestroyComponent();
+	}
+	for (UStaticMeshComponent* Rod : Rods)
+	{
+		Rod->DestroyComponent();
+	}
+	WheelMeshes.Reset();
+	WheelGroups.Reset();
+	Rods.Reset();
+	DrawnRolledCm = -1.0;
+
+	auto AddWheels = [this](const TCHAR* MeshName, float RadiusCm, TArray<float> AxlesX)
+	{
+		UStaticMesh* Mesh = FHoeArtKit::Load(GetWorld(), MeshName);
+		if (!Mesh)
+		{
+			return;
+		}
+		UInstancedStaticMeshComponent* Wheels = NewObject<UInstancedStaticMeshComponent>(this, NAME_None, RF_Transient);
+		Wheels->SetMobility(EComponentMobility::Movable);
+		Wheels->SetStaticMesh(Mesh);
+		Wheels->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Wheels->SetCanEverAffectNavigation(false);
+		Wheels->SetCastShadow(false);
+		Wheels->SetVisibleInRayTracing(false);
+		Wheels->SetupAttachment(RootComponent);
+		Wheels->RegisterComponent();
+		TArray<FTransform> Start;
+		for (const float AxleX : AxlesX)
+		{
+			Start.Emplace(FVector(AxleX, 0.0f, RailTopCm + RadiusCm));
+		}
+		Wheels->AddInstances(Start, false);
+		WheelMeshes.Add(Wheels);
+		WheelGroups.Add({ MoveTemp(AxlesX), RadiusCm });
+	};
+
+	if (CarRoleIndex == LocomotiveRole)
+	{
+		AddWheels(TEXT("SM_Kit_WheelDriver"), DriverRadiusCm, { -330.0f, MiddleDriverX, MainDriverX });
+		AddWheels(TEXT("SM_Kit_WheelPilot"), 50.0f, { 440.0f, 600.0f, 760.0f, -620.0f, -780.0f });
+		for (const TCHAR* RodName : { TEXT("SM_Kit_SideRod"), TEXT("SM_Kit_SideRod"), TEXT("SM_Kit_MainRod"), TEXT("SM_Kit_MainRod") })
+		{
+			if (UStaticMeshComponent* Rod = FHoeArtKit::Dress(this, RootComponent, RodName, FTransform::Identity, {}))
+			{
+				Rod->SetCastShadow(false);
+				Rods.Add(Rod);
+			}
+		}
+		if (!Smoke && GetNetMode() != NM_DedicatedServer)
+		{
+			Smoke = NewObject<UHoeSmokeTrailComponent>(this, NAME_None, RF_Transient);
+			Smoke->SetupAttachment(RootComponent);
+			Smoke->SetRelativeLocation(FVector(710.0f, 0.0f, 810.0f));
+			Smoke->RegisterComponent();
+		}
+	}
+	else
+	{
+		const float BogieX = (CarRoleIndex == TenderRole) ? 230.0f : 544.0f;
+		AddWheels(TEXT("SM_Kit_WheelBogie"), 36.0f, { -BogieX - 85.0f, -BogieX + 85.0f, BogieX - 85.0f, BogieX + 85.0f });
+	}
+	UpdateRunningGear();
+}
+
+void AHoeTrainCar::UpdateRunningGear()
+{
+	if (DrawnRolledCm == RolledCm)
+	{
+		return;
+	}
+	DrawnRolledCm = RolledCm;
+
+	// Вперёд (+X) верх колеса идёт вперёд: в осях UE это отрицательный тангаж.
+	auto AngleRad = [this](float RadiusCm) { return static_cast<float>(FMath::Fmod(RolledCm / RadiusCm, UE_DOUBLE_TWO_PI)); };
+	for (int32 Group = 0; Group < WheelMeshes.Num(); ++Group)
+	{
+		const float RadiusCm = WheelGroups[Group].RadiusCm;
+		const FQuat Spin = FRotator(-FMath::RadiansToDegrees(AngleRad(RadiusCm)), 0.0f, 0.0f).Quaternion();
+		TArray<FTransform> Wheels;
+		for (const float AxleX : WheelGroups[Group].AxlesX)
+		{
+			Wheels.Emplace(Spin, FVector(AxleX, 0.0f, RailTopCm + RadiusCm));
+		}
+		WheelMeshes[Group]->BatchUpdateInstancesTransforms(0, Wheels, false, true, false);
+	}
+
+	if (Rods.Num() == 4)
+	{
+		const float Angle = -AngleRad(DriverRadiusCm);
+		for (int32 Side = 0; Side < 2; ++Side)
+		{
+			// Палец правой стороны сдвинут на четверть оборота, как у настоящего паровоза.
+			const float A = Angle + Side * UE_HALF_PI;
+			const float Y = Side ? 158.0f : -158.0f;
+			const FVector Pin(CrankCm * FMath::Cos(A), Y, RailTopCm + DriverRadiusCm + CrankCm * FMath::Sin(A));
+			Rods[Side]->SetRelativeLocation(Pin + FVector(MiddleDriverX, 0.0f, 0.0f));
+			const FVector MainPin = Pin + FVector(MainDriverX, Side ? 12.0f : -12.0f, 0.0f);
+			const float Pitch = FMath::Asin((PistonZ - MainPin.Z) / MainRodCm);
+			Rods[2 + Side]->SetRelativeLocationAndRotation(MainPin, FRotator(FMath::RadiansToDegrees(Pitch), 0.0f, 0.0f));
+		}
+	}
 }
 
 void AHoeTrainCar::ApplyCarRoleConfig()

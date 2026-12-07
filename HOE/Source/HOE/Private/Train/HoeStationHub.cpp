@@ -11,6 +11,7 @@
 #include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeSteamVent.h"
+#include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationSignal.h"
 #include "Train/HoeTrainSegment.h"
 #include "Visual/HoeAshwoodAtmosphere.h"
@@ -34,6 +35,10 @@ AHoeStationHub::AHoeStationHub()
 	PrimaryActorTick.bCanEverTick = false;
 	bReplicates = true;
 	bAlwaysRelevant = true;
+#if WITH_EDITORONLY_DATA
+	// Поезду нужны все остановки маршрута, в том числе за пределами загруженных ячеек.
+	bIsSpatiallyLoaded = false;
+#endif
 
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComponent->SetMobility(EComponentMobility::Movable);
@@ -150,9 +155,22 @@ FVector AHoeStationHub::GetSubzoneOffset(int32 SubzoneIndex)
 	}
 }
 
-float AHoeStationHub::GetDockDistanceCm() const
+FVector AHoeStationHub::GetDockLocation() const
 {
-	return RailSpline ? RailSpline->GetDistanceAlongSplineAtSplinePoint(2) : 0.0f;
+	return GetActorTransform().TransformPosition(FVector(-2000.0f, 545.0f, 0.0f));
+}
+
+float AHoeStationHub::GetDockDistanceCm(const USplineComponent* Track) const
+{
+	if (!Track)
+	{
+		return 0.0f;
+	}
+	if (Track == RailSpline)
+	{
+		return RailSpline->GetDistanceAlongSplineAtSplinePoint(2);
+	}
+	return Track->GetDistanceAlongSplineAtLocation(GetDockLocation(), ESplineCoordinateSpace::World);
 }
 
 void AHoeStationHub::ApplyBiomeSkin(EHoeBiomeId BiomeId)
@@ -207,9 +225,12 @@ void AHoeStationHub::BeginPlay()
 	// Визуальное рельсовое полотно и биомный скин станции (docs/13 §5: «один кит — девять кож») строятся и на сервере, и на клиентах.
 	PlatformKit = FHoeArtKit::Dress(this, RootComponent, TEXT("SM_Kit_StationPlatform"), FTransform::Identity,
 		{ PlatformMesh.Get(), StepRampMesh.Get(), UpperStepMesh.Get() });
-	CanopyKit = FHoeArtKit::Dress(this, RootComponent, TEXT("SM_Kit_StationCanopy"), FTransform::Identity,
+	CanopyKit = FHoeArtKit::Dress(this, RootComponent, CanopyMesh, FTransform::Identity,
 		{ CanopyRoofMesh.Get(), PillarLeft.Get(), PillarCenter.Get(), PillarRight.Get() });
-	BuildRailTrackInstances();
+	if (!AHoeRailNetwork::Find(GetWorld()))
+	{
+		BuildRailTrackInstances();
+	}
 	ApplyBiomeSkin(AHoeBiomeManager::FindActiveBiome(GetWorld()));
 
 	if (!HasAuthority())
@@ -226,7 +247,7 @@ void AHoeStationHub::BeginPlay()
 	AHoeBiomeManager::GetOrSpawn(World);
 
 	// Deferred-спавн «Вечного Состава» (StationHub валиден до BeginPlay поезда).
-	AHoeTrainSegment* Train = World->SpawnActorDeferred<AHoeTrainSegment>(
+	AHoeTrainSegment* Train = !bHomeStation ? nullptr : World->SpawnActorDeferred<AHoeTrainSegment>(
 		AHoeTrainSegment::StaticClass(),
 		GetActorTransform(),
 		this,
@@ -239,7 +260,7 @@ void AHoeStationHub::BeginPlay()
 		Train->FinishSpawning(GetActorTransform());
 	}
 
-	// Семафор-колокол на краю перрона «Бор-Пассаж».
+	// Семафор-колокол на краю перрона.
 	FActorSpawnParameters SignalParams;
 	SignalParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	SignalParams.ObjectFlags |= RF_Transient;
@@ -250,6 +271,7 @@ void AHoeStationHub::BeginPlay()
 		Signal->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 		Signal->SetActorRelativeLocation(FVector(480.0f, -140.0f, 164.0f));
 		Signal->SetTrainSegment(Train);
+		Signal->SetStation(this);
 	}
 
 	// MMO-контур станции «Бор-Пассаж» (спринт 13, эпик E7): региональный аукцион, сундук цеха и почта-телеграф под навесом перрона.
@@ -273,6 +295,12 @@ void AHoeStationHub::BeginPlay()
 		TelegraphPost->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 		TelegraphPost->SetActorRelativeLocation(FVector(80.0f, -145.0f, 158.0f));
 		TelegraphPost->SetActorRelativeRotation(FacingPlatform);
+	}
+
+	if (!bHomeStation)
+	{
+		UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «%s» открыта"), *StationTitle);
+		return;
 	}
 
 	// Межевые вехи трёх подзон «Пепельного бора» вдоль узкоколейного кольца (спринт 14, эпик E3: Explore-контракты).
@@ -386,7 +414,7 @@ void AHoeStationHub::BeginPlay()
 	SpawnSubzoneBarricade(GetSubzoneOffset(2) + FVector(2860.0f, 3640.0f, 0.0f), 65.0f);
 
 	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «Бор-Пассаж» открыта: длина рельсового кольца %.0f м, стыковка %.0f см (Аукцион / Цех / Телеграф + 3 вехи + 5 видов фауны + 3 баррикады развёрнуты)"),
-		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm());
+		RailSpline ? RailSpline->GetSplineLength() / 100.0f : 0.0f, GetDockDistanceCm(RailSpline));
 }
 
 void AHoeStationHub::BuildRailTrackInstances()

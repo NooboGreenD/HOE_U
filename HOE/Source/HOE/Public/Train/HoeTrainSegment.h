@@ -3,14 +3,16 @@
 #include "GameFramework/Actor.h"
 #include "HoeTrainSegment.generated.h"
 
+class AHoeRailNetwork;
 class AHoeStationHub;
 class AHoeTrainCar;
+class USplineComponent;
 
 /** Состояние рейса состава «Вечного Состава» (спринт 11). */
 UENUM(BlueprintType)
 enum class EHoeTrainState : uint8
 {
-	Docked,    /**< У перрона станции «Бор-Пассаж» */
+	Docked,    /**< У перрона станции */
 	Departing, /**< Разгон от станции */
 	Cruising,  /**< Крейсерский ход по ветке Пепельного бора */
 	Braking,   /**< Торможение и стыковка к перрону */
@@ -43,6 +45,9 @@ public:
 	EHoeTrainState GetTrainState() const { return TrainState; }
 	int32 GetCurrentSubzoneIndex() const { return CurrentSubzoneIndex; }
 
+	/** Станция, у которой стоит поезд; nullptr в пути (сервер). */
+	AHoeStationHub* GetDockedHub() const;
+
 	static const TCHAR* GetTrainStateName(EHoeTrainState State);
 	static const TCHAR* GetSubzoneName(int32 SubzoneIndex);
 
@@ -62,11 +67,19 @@ private:
 	UFUNCTION()
 	void OnRep_SubzoneIndex();
 
-	/**
-	 * Точка пути на расстоянии DistanceCm. Вагоны узнают о пути только отсюда:
-	 * сейчас это тестовое кольцо станции, а сеть со стрелками вернёт здесь точку маршрута.
-	 */
+	/** Замкнутый путь поезда: маршрут по сети путей, а на карте без сети тестовое кольцо станции. */
+	const USplineComponent* GetTrack() const;
+	float GetTrackLengthCm() const;
 	FVector GetTrackLocation(float DistanceCm) const;
+
+	/** Собрать маршрут заново, если сменились стрелки. */
+	void RefreshRoute();
+	/** Сервер: принять положение стрелок для перегонов, на которых сейчас нет ни одного вагона. */
+	void ApplySwitches();
+	/** Сервер: расстояние до следующей остановки по ходу; для кольца полный круг. */
+	float FindNextStop(AHoeStationHub*& OutHub) const;
+	void ArriveAtStop();
+	FString GetPlaceName() const;
 
 	void UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec);
 	void SweepAndClearTrackObstacles();
@@ -75,6 +88,24 @@ private:
 
 	UPROPERTY(ReplicatedUsing = OnRep_StationHub)
 	TObjectPtr<AHoeStationHub> StationHub;
+
+	/** Сеть путей карты; пусто на карте с тестовым кольцом. */
+	UPROPERTY(Replicated)
+	TObjectPtr<AHoeRailNetwork> Network;
+
+	/** Стрелки, по которым едет этот поезд. Реплицируются вместе с дистанцией: она отсчитана по этому маршруту. */
+	UPROPERTY(Replicated)
+	TArray<uint8> RouteSwitches;
+
+	/** У какой станции стоит или к какой идёт поезд. */
+	UPROPERTY(Replicated)
+	FString StopTitle;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<USplineComponent> RouteSpline;
+
+	TArray<uint8> BuiltSwitches;
+	TArray<float> SectionStartsCm;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Cars)
 	TArray<TObjectPtr<AHoeTrainCar>> Cars;
@@ -95,7 +126,11 @@ private:
 	TMap<TWeakObjectPtr<AActor>, double> LastCowcatcherHitTime;
 
 	float LocalDistanceCm = 0.0f;
-	float ServerLapTravelledCm = 0.0f;
+	/** Рейс от остановки до остановки (сервер). */
+	float TripStartCm = 0.0f;
+	float TripLengthCm = 0.0f;
+	float TripTravelledCm = 0.0f;
+	TWeakObjectPtr<AHoeStationHub> TargetHub;
 	float DockDwellElapsed = 0.0f;
 	bool bClientDistanceInitialized = false;
 

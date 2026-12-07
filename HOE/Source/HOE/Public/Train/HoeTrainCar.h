@@ -4,6 +4,8 @@
 #include "HoeTrainCar.generated.h"
 
 class AHoeTrainSegment;
+class UHoeSmokeTrailComponent;
+class UInstancedStaticMeshComponent;
 class UPointLightComponent;
 class UStaticMeshComponent;
 
@@ -64,6 +66,8 @@ private:
 
 	void ApplyCarRoleConfig();
 	void RefreshKitVisual();
+	void BuildRunningGear();
+	void UpdateRunningGear();
 	void RefreshTickDependency();
 
 	UPROPERTY(ReplicatedUsing = OnRep_CarRoleIndex)
@@ -76,6 +80,28 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UStaticMeshComponent> KitVisual;
+
+	/** Колёсные пары одного радиуса: оси X в осях вагона. Крутятся по пройденному пути, только рисуются. */
+	struct FWheelGroup
+	{
+		TArray<float> AxlesX;
+		float RadiusCm = 36.0f;
+	};
+	TArray<FWheelGroup> WheelGroups;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> WheelMeshes;
+
+	/** Дышла паровоза: спарник и шатун, левые и правые. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UStaticMeshComponent>> Rods;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UHoeSmokeTrailComponent> Smoke;
+
+	double RolledCm = 0.0;
+	double DrawnRolledCm = -1.0;
+	float TrackSpeedCmPerSec = 0.0f;
 
 	/** Кубы корпуса. Имена стабильны: по ним сеть находит базу движения пешки. */
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
