@@ -323,6 +323,12 @@ def render(b: dict) -> str:
             rx, ry = x0 + x * M, oy + y * M
             if t == "outdoor":
                 o.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{w * M:.1f}" height="{h * M:.1f}" fill="{col}" stroke="#8a6a44" stroke-width="1.3" stroke-dasharray="6 4"/>')
+            elif len(r) > 7 and r[7] == "round":  # поворотный круг: яма-кольцо с настилом и рельсами
+                cx, cy, rr = rx + w * M / 2, ry + h * M / 2, min(w, h) * M / 2
+                o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr:.1f}" fill="{col}" stroke="{INK}" stroke-width="3.2"/>')
+                o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rr - 6:.1f}" fill="none" stroke="{INK}" stroke-width=".8" stroke-dasharray="3 3"/>')
+                for dx in (-4, 4):
+                    o.append(f'<line x1="{cx - rr + 4:.1f}" y1="{cy + dx:.1f}" x2="{cx + rr - 4:.1f}" y2="{cy + dx:.1f}" stroke="{INK}" stroke-width="1.4"/>')
             else:
                 o.append(f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{w * M:.1f}" height="{h * M:.1f}" fill="{col}" stroke="{INK}" stroke-width="3.2"/>')
                 if t == "vein":
@@ -338,12 +344,16 @@ def render(b: dict) -> str:
         mpx = [(x0 + mk[0] * M, oy + mk[1] * M) for mk in f.get("marks", [])]
         for r in rooms:
             x, y, w, h, name, t = r[:6]
-            if len(r) > 6:  # явная точка подписи (для комнат с вложенными зонами)
+            if len(r) > 6 and r[6]:  # явная точка подписи (для комнат с вложенными зонами)
                 lx, ly = r[6]
                 lw = min(w, 3) * M
                 o.append(room_label(x0 + lx * M - lw / 2, oy + ly * M - M / 2, lw, M, name))
             else:
-                o.append(room_label(x0 + x * M, oy + y * M, w * M, h * M, name, mpx, f"{b['id']}/{f['name']}"))
+                if len(r) > 7 and r[7] == "round":  # подпись — во вписанный квадрат круга
+                    k = min(w, h) * (1 - 0.7071) / 2
+                    o.append(room_label(x0 + (x + k) * M, oy + (y + k) * M, (w - 2 * k) * M, (h - 2 * k) * M * 0.55, name, mpx, f"{b['id']}/{f['name']}"))
+                else:
+                    o.append(room_label(x0 + x * M, oy + y * M, w * M, h * M, name, mpx, f"{b['id']}/{f['name']}"))
         x0 += f["w"] * M + GAP * M
     # масштаб
     sy = head + top_extra + 22 + max(fh) + 22
