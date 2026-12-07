@@ -11,6 +11,8 @@ Output: docs/assets/ui/labels/
   preview_map_labels.jpg           labels placed on the stitched province map
 
 Run from repo root:  python3 tools/map-labels/make_labels.py
+If work/raw/ is absent (it is not stored in Git), the keyed labels, province plates and labels.json
+already in docs/assets/ui/labels/ are kept as is and only the two previews are rebuilt.
 """
 import json, os
 import numpy as np
@@ -107,6 +109,15 @@ def render(name, text, width, color=None, im_cache={}):
 
 
 def main():
+    man = json.load(open(PROV + 'provinces.json'))
+    if os.path.isdir(RAW):
+        build_labels(man)
+    else:
+        print('no', RAW, '- keeping existing labels, rebuilding previews only')
+    previews(man)
+
+
+def build_labels(man):
     os.makedirs(OUT + 'province', exist_ok=True)
     meta = {}
     for name in SPEC:
@@ -115,7 +126,6 @@ def main():
         meta[name] = dict(file=f'label-{name}.png', size_px=list(im.size), text_box=SPEC[name][0], ink=SPEC[name][1])
         print(name, im.size)
 
-    man = json.load(open(PROV + 'provinces.json'))
     plates = {'E': Image.open(OUT + 'label-province-plate.png'), 'W': Image.open(OUT + 'label-province-plate-west.png')}
     meta['province'] = {}
     for p in man['provinces']:
@@ -128,6 +138,8 @@ def main():
                                          base='province-plate' if p['id'][0] == 'E' else 'province-plate-west')
     json.dump(meta, open(OUT + 'labels.json', 'w'), ensure_ascii=False, indent=1)
 
+
+def previews(man):
     # --- preview 1: every label type with a sample name
     samples = [('region-east', 'Держава Колёс', None), ('region-west', 'Дикобережье', None),
                ('province-plate', 'Мглистая Пристань', [183, 225, 216]),
@@ -161,16 +173,26 @@ def main():
     def put(im, cx, cy):
         base.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
     # province plates: code on every province (no canon names except the ones below)
-    canon = {'W05': 'Пепельный бор', 'E09': 'Мглистая Пристань', 'E06': 'Око', 'E10': 'Валт'}
+    canon = {'W05': 'Пепельный бор', 'W06': 'Лиловая Прибрежь',
+             'E09': 'Мглистая Пристань', 'E06': 'Око', 'E10': 'Валт'}
+    # W06 is tiny on the map: its plate sits in the sea to the south-west, not over the province
+    WIDTH = {'W06': 140}
+    SHIFT = {'W06': (-62, 50)}
     for pid, p in ids.items():
         name = 'province-plate' if pid[0] == 'E' else 'province-plate-west'
         txt = canon.get(pid, pid)
-        im = render(name, txt, 112 if pid in canon else 84, p['color'])
+        im = render(name, txt, WIDTH.get(pid, 112 if pid in canon else 84), p['color'])
         cx, cy = center(pid)
-        put(im, cx, cy)
+        dx, dy = SHIFT.get(pid, (0, 0))
+        put(im, cx + dx, cy + dy)
     put(render('region-west', 'Дикобережье', 330), 420, 150)
     put(render('region-east', 'Держава Колёс', 360), 1470, 80)
     put(render('district-station-sign', 'Бор-Пассаж', 130), center('W05')[0] - 40, center('W05')[1] + 55)
+    # W06 harbour town (semicircular mole, SE corner of the W06 tile — see ref-40, 06 §3.10)
+    w6 = ids['W06']; S = man['scale']
+    hx = (w6['offset_px'][0] + 0.80 * w6['size_px'][0]) * sc
+    hy = (w6['offset_px'][1] + 0.86 * w6['size_px'][1]) * sc
+    put(render('district-station-sign', 'Полукружье', 92), hx + 58, hy + 14)
     put(render('district-ribbon', 'Подмостки', 150), center('E10')[0] + 10, center('E10')[1] + 60)
     put(render('risk-seam', 'Шов', 120), 1060, 860)
     base.save(OUT + 'preview_map_labels.jpg', quality=88)
