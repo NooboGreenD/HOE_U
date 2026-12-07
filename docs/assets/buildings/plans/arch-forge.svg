@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="432" viewBox="0 0 860 432">
+<rect width="100%" height="100%" fill="#f3e9d2"/>
+<rect x="6" y="6" width="848" height="420" fill="none" stroke="#8a6a44" stroke-width="1.5"/>
+<text x="26" y="30" font-size="18" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Кузня-мастерская (верстак игрока)</text>
+<text x="26" y="50" font-size="12" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236">все поселения ранга 1+ · ранг/класс: 1+ · доступ: О · сетка 1 клетка = 4 м</text>
+<text x="26.0" y="78.0" font-size="12" font-style="italic" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236">Этаж 1 — 24×16 м</text>
+<line x1="26.0" y1="86.0" x2="26.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="70.0" y1="86.0" x2="70.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="114.0" y1="86.0" x2="114.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="158.0" y1="86.0" x2="158.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="202.0" y1="86.0" x2="202.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="246.0" y1="86.0" x2="246.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="290.0" y1="86.0" x2="290.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="26.0" y1="86.0" x2="290.0" y2="86.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="26.0" y1="130.0" x2="290.0" y2="130.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="26.0" y1="174.0" x2="290.0" y2="174.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="26.0" y1="218.0" x2="290.0" y2="218.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<line x1="26.0" y1="262.0" x2="290.0" y2="262.0" stroke="#c9b48c" stroke-width=".6" stroke-dasharray="2 3"/>
+<rect x="26.0" y="218.0" width="176.0" height="44.0" fill="#efe5cc" stroke="#8a6a44" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="26.0" y="86.0" width="176.0" height="132.0" fill="#d6a27c" stroke="#3b2a1a" stroke-width="3.2"/>
+<rect x="202.0" y="86.0" width="88.0" height="88.0" fill="#cdbb95" stroke="#3b2a1a" stroke-width="3.2"/>
+<rect x="202.0" y="174.0" width="88.0" height="88.0" fill="#e9bd6c" stroke="#3b2a1a" stroke-width="3.2"/>
+<rect x="107.4" y="215.0" width="13.2" height="6" fill="#f3e9d2"/><path d="M107.4,218.0 A13.2,13.2 0 0 1 120.6,206.5" fill="none" stroke="#3b2a1a" stroke-width=".8"/><path d="M108.0,233.0 L120.0,233.0 L114.0,224.0 Z" fill="#a8322a"/>
+<rect x="199.0" y="123.4" width="6" height="13.2" fill="#f3e9d2"/><path d="M202.0,123.4 A13.2,13.2 0 0 1 213.5,136.6" fill="none" stroke="#3b2a1a" stroke-width=".8"/>
+<rect x="199.0" y="189.4" width="6" height="13.2" fill="#f3e9d2"/><path d="M202.0,189.4 A13.2,13.2 0 0 1 213.5,202.6" fill="none" stroke="#3b2a1a" stroke-width=".8"/>
+<rect x="239.4" y="171.0" width="13.2" height="6" fill="#f3e9d2"/><path d="M239.4,174.0 A13.2,13.2 0 0 1 252.6,162.5" fill="none" stroke="#3b2a1a" stroke-width=".8"/>
+<circle cx="61.2" cy="121.2" r="8.1" fill="#e98a3a" stroke="#3b2a1a" stroke-width="1"/><circle cx="61.2" cy="121.2" r="3.6" fill="#b8321f"/>
+<circle cx="136.0" cy="152.0" r="9.0" fill="none" stroke="#3b2a1a" stroke-width="1.6"/><line x1="127.0" y1="152.0" x2="145.0" y2="152.0" stroke="#3b2a1a" stroke-width="1"/><line x1="129.6" y1="145.6" x2="142.4" y2="158.4" stroke="#3b2a1a" stroke-width="1"/><line x1="136.0" y1="143.0" x2="136.0" y2="161.0" stroke="#3b2a1a" stroke-width="1"/><line x1="142.4" y1="145.6" x2="129.6" y2="158.4" stroke="#3b2a1a" stroke-width="1"/>
+<rect x="236.1" y="227.1" width="19.8" height="8.1" fill="#b98d5f" stroke="#3b2a1a" stroke-width="1"/>
+<rect x="237.0" y="124.6" width="18.0" height="10.8" fill="#8a5a33" stroke="#3b2a1a" stroke-width="1"/><line x1="237.0" y1="129.1" x2="255.0" y2="129.1" stroke="#d9a93a" stroke-width="1.2"/>
+<path d="M29.2,209.4 C39.1,202.2 40.9,198.6 45.4,192.3 M40.0,201.3 C47.2,203.1 52.6,199.5 58.0,204.0 M35.5,205.3 L32.8,195.9" fill="none" stroke="#5fe0d6" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M29.2,209.4 C39.1,202.2 40.9,198.6 45.4,192.3 M40.0,201.3 C47.2,203.1 52.6,199.5 58.0,204.0 M35.5,205.3 L32.8,195.9" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+<text x="114.0" y="244.2" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Двор, коновязь</text>
+<text x="114.0" y="185.2" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Горновой цех</text>
+<text x="246.0" y="127.3" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Уголь и</text><text x="246.0" y="141.1" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">руда</text>
+<text x="246.0" y="195.9" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Верстак</text><text x="246.0" y="209.7" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">игрока</text>
+<rect x="26" y="284.0" width="44" height="5" fill="#3b2a1a"/><rect x="70" y="284.0" width="44" height="5" fill="none" stroke="#3b2a1a"/>
+<text x="122" y="290.0" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">0 — 4 — 8 м</text>
+<rect x="26" y="301" width="18" height="12" fill="#d6a27c" stroke="#3b2a1a" stroke-width="1.2"/>
+<text x="50" y="311" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">производство</text>
+<rect x="296" y="301" width="18" height="12" fill="#cdbb95" stroke="#3b2a1a" stroke-width="1.2"/>
+<text x="320" y="311" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">склад</text>
+<rect x="26" y="321" width="18" height="12" fill="#e9bd6c" stroke="#3b2a1a" stroke-width="1.2"/>
+<text x="50" y="331" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">игровая функция (хаб)</text>
+<rect x="296" y="321" width="18" height="12" fill="#efe5cc" stroke="#3b2a1a" stroke-width="1.2"/>
+<text x="320" y="331" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">двор, открытое</text>
+<circle cx="35" cy="347" r="5.9" fill="#e98a3a" stroke="#3b2a1a" stroke-width="1"/><circle cx="35" cy="347" r="2.6" fill="#b8321f"/>
+<text x="50" y="351" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">огонь (очаг, горн, котёл)</text>
+<circle cx="305" cy="347" r="6.5" fill="none" stroke="#3b2a1a" stroke-width="1.6"/><line x1="298.5" y1="347.0" x2="311.5" y2="347.0" stroke="#3b2a1a" stroke-width="1"/><line x1="300.4" y1="342.4" x2="309.6" y2="351.6" stroke="#3b2a1a" stroke-width="1"/><line x1="305.0" y1="340.5" x2="305.0" y2="353.5" stroke="#3b2a1a" stroke-width="1"/><line x1="309.6" y1="342.4" x2="300.4" y2="351.6" stroke="#3b2a1a" stroke-width="1"/>
+<text x="320" y="351" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">механизм (колесо, привод, весы)</text>
+<rect x="27.9" y="364.1" width="14.3" height="5.9" fill="#b98d5f" stroke="#3b2a1a" stroke-width="1"/>
+<text x="50" y="371" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">стол, верстак, прилавок</text>
+<rect x="298.5" y="363.1" width="13.0" height="7.8" fill="#8a5a33" stroke="#3b2a1a" stroke-width="1"/><line x1="298.5" y1="366.4" x2="311.5" y2="366.4" stroke="#d9a93a" stroke-width="1.2"/>
+<text x="320" y="371" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">хранилище игрока, лут</text>
+<path d="M24.6,393.5 C31.8,388.3 33.0,385.7 36.3,381.1 M32.4,387.6 C37.6,388.9 41.5,386.4 45.4,389.6 M29.1,390.6 L27.2,383.8" fill="none" stroke="#5fe0d6" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M24.6,393.5 C31.8,388.3 33.0,385.7 36.3,381.1 M32.4,387.6 C37.6,388.9 41.5,386.4 45.4,389.6 M29.1,390.6 L27.2,383.8" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+<text x="50" y="391" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Жила (циан)</text>
+<path d="M299,392 L311,392 L305,382 Z" fill="#a8322a"/>
+<text x="320" y="391" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">вход</text>
+</svg>

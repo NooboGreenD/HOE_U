@@ -1,0 +1,26 @@
+# Строения: концепты-разрезы и планы интерьеров
+
+Каталог и описания — [docs/19_buildings_and_interiors.md](../../19_buildings_and_interiors.md).
+
+- `bld-*.jpg` — AI-концепты строений (изометрический разрез, без текста). Хранятся прямо в Git, без LFS (`.gitattributes`).
+- `plans/*.svg` — поэтажные планы интерьеров с русскими подписями, сетка 1 клетка = 4 м. **Сгенерированы** `tools/building-plans/make_plans.py` из `tools/building-plans/buildings.json`; править спеку и перезапускать скрипт, SVG руками не трогать.
+
+| Файл | Строение (id в каталоге) | Поселение |
+|---|---|---|
+| `bld-station-kit.jpg` | Станция стандарта (`arch-station`) | все регионы |
+| `bld-synod-quiet-chapel.jpg` | Молельня Синода (`arch-chapel`) | все регионы; крест на шпиле — заглушка |
+| `bld-stuzhen-infirmary-hall.jpg` | Лазаретный зал (`w-stuzhen-infirmary`) | Стужень |
+| `bld-kapishche-reliquary-spire.jpg` | Шпиль-реликварий (`w-kapishche-spire`) | Капище Углей |
+| `bld-dunes-caravanserai.jpg` | Караван-сарай (`w-dunes-caravanserai`) | Кайма ржавых дюн |
+| `bld-lowlands-echo-house.jpg` | Эхо-дом (`w-lowlands-echo-house`) | Грибные низины |
+| `bld-walt-podmostki-birdhouse.jpg` | Дом-скворечник (`e-walt-podmostki-birdhouse`) | Валт, Подмостки |
+| `bld-pristan-canal-crane-house.jpg` | Канальный дом (`e-pristan-canal-house`) | Мглистая Пристань |
+| `bld-steppe-mill-tower.jpg` | Мельница-башня с жилым кольцом (`e-steppe-mill`) | Степь Колесниц |
+| `bld-marsh-stilt-house.jpg` | Свайный дом (`e-marsh-stilt-house`) | Туманные марши |
+
+Перегенерация планов:
+
+```bash
+python3 tools/building-plans/make_plans.py          # SVG + каталог в доке 19
+python3 tools/building-plans/make_plans.py --check  # только проверка спеки
+```
