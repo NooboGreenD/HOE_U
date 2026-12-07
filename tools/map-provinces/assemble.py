@@ -22,14 +22,17 @@ for sh in [(0,1),(1,0),(0,-1),(-1,0)]:
 b_int=ndi.binary_dilation(b_int,iterations=2)&(big>0)
 b_coast=ndi.binary_dilation(b_coast,iterations=2)&(big>0)
 os.makedirs('docs/assets/maps/provinces',exist_ok=True)
-ref_up=np.array(Image.open('tools/map-provinces/work/ref04.png').convert('RGB').resize((W*S,H*S),Image.LANCZOS))
+REF='tools/map-provinces/work/ref04.png'
+ref_up=np.array(Image.open(REF).convert('RGB').resize((W*S,H*S),Image.LANCZOS)) if os.path.exists(REF) else None
 canvas=np.zeros((H*S,W*S,3),np.uint8); canvas[:]=(196,205,206)
 done=[]
+RECOLOR={'W01':0.75}  # id -> strength
 for idx,p in enumerate(man['provinces'],1):
     cx0,cy0,cx1,cy1=[v*S for v in p['crop']]
     yy,xx=np.where(big==idx); x0,y0,x1,y1=int(xx.min()),int(yy.min()),int(xx.max())+1,int(yy.max())+1
     assert x0>=cx0 and y0>=cy0 and x1<=cx1 and y1<=cy1
     m=big[y0:y1,x0:x1]==idx
+    reuse=False
     src=f"tools/map-provinces/work/prov_out/{p['id']}.png"
     if os.path.exists(src):
         g=np.array(Image.open(src).convert('RGB').resize((cx1-cx0,cy1-cy0),Image.LANCZOS)).astype(np.float32)
@@ -39,7 +42,7 @@ for idx,p in enumerate(man['provinces'],1):
         cents=[np.median(fr,0)]
         def bgmask(a):
             d=np.min([np.sqrt(((a-c)**2).sum(2)) for c in cents],0)
-            mag=(a[...,0]>150)&(a[...,2]>150)&(a[...,1]<a[...,0]-70)&(a[...,1]<a[...,2]-70)
+            mag=(a[...,0]>110)&(a[...,2]>110)&(np.minimum(a[...,0],a[...,2])-a[...,1]>35)  # magenta key incl. soft/textured fringe
             return (d<30)|mag
         def fgmask(a):
             f=~bgmask(a); f=ndi.binary_opening(f,iterations=3)
@@ -61,7 +64,7 @@ for idx,p in enumerate(man['provinces'],1):
                 if i0>=0.6 and i1>i0+0.01: g=g2; p['warp']=[round(sx,3),round(sy,3)]; p['iou']=round(float(i1),3)
         p.setdefault('iou',p['iou_raw'])
         edge_band=ndi.distance_transform_edt(cm)<60
-        bad=bgmask(g)&cm&edge_band
+        bad=ndi.binary_dilation(bgmask(g)&cm&edge_band,iterations=3)&cm
         good=cm&~bad
         sig=18
         num=np.stack([ndi.gaussian_filter(g[...,c]*good,sig) for c in range(3)],-1)
@@ -69,10 +72,22 @@ for idx,p in enumerate(man['provinces'],1):
         soft=num/den
         g[bad]=soft[bad]
         p['fixed_px']=int(bad.sum())
+        if p['id'] in RECOLOR:  # AI drifted off the ref-04 hue: shift light (paper/wash) pixels toward the canon colour, keep ink
+            lum=g.mean(2); br=g[cm&(lum>np.percentile(lum[cm],60))]
+            delta=np.array(p['color'],np.float32)-np.median(br,0)
+            w=np.clip((lum-90)/140,0,1)[...,None]
+            g=g+w*delta*RECOLOR[p['id']]; p['recolor']=[round(float(v),1) for v in delta]
         tile=np.clip(g[y0-cy0:y1-cy0,x0-cx0:x1-cx0],0,255).astype(np.uint8); done.append(p['id'])
+    elif os.path.exists(f"docs/assets/maps/provinces/{p['id']}.png"):
+        # no fresh AI output (work/ is scratch): keep the committed tile as is (borders already drawn)
+        t=np.array(Image.open(f"docs/assets/maps/provinces/{p['id']}.png").convert('RGBA'))
+        assert t.shape[:2]==m.shape, p['id']
+        tile=t[...,:3].copy(); reuse=True; done.append(p['id'])
     else:
+        assert ref_up is not None, 'work/ref04.png needed for untiled province '+p['id']
         tile=ref_up[y0:y1,x0:x1].copy()
     bi=b_int[y0:y1,x0:x1]; bc=b_coast[y0:y1,x0:x1]
+    if reuse: bi=bc=np.zeros_like(m)
     tile[bi]=(tile[bi]*0.35+np.array([120,80,60])*0.65).astype(np.uint8)
     tile[bc]=(tile[bc]*0.2+np.array([60,50,45])*0.8).astype(np.uint8)
     alpha=(m*255).astype(np.uint8)
