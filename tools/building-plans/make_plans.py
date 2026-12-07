@@ -53,6 +53,7 @@ MARKS = {
     "spawn": "точка игрока (отдых, возрождение)", "npc": "NPC-функция", "table": "стол, верстак, прилавок",
     "bed": "спальные места", "lamp": "фонарь-ландмарк", "gun": "орудие, бойница",
     "wheel": "механизм (колесо, привод, весы)", "flag": "точка захвата (PvP)",
+    "trophy": "трофейная полка (реликвии)", "seal": "печать Синода (лицензия, глушитель)",
 }
 
 ACCESS = {"О": "открытый, бесшовный вход", "И": "инстанс / подуровень", "Д": "декорация, дверь закрыта"}
@@ -129,30 +130,46 @@ def wrap(text: str, max_px: float, size: float) -> list[str]:
     return lines
 
 
-def room_label(x, y, w, h, text, marks=()) -> str:
+LABEL_HITS: list[str] = []   # диагностика: подписи, которые всё же накрывают значки
+
+
+def room_label(x, y, w, h, text, marks=(), tag="") -> str:
+    """Подпись комнаты: подбираем кегль и сдвиг так, чтобы не накрывать значки."""
+    fits = []
     for size in (12, 11, 10, 9, 8):
         lines = wrap(text, w - 6, size)
         if max(len(l) for l in lines) * size * 0.63 <= w - 4 and len(lines) * size * 1.15 <= h - 4:
+            fits.append((size, lines))
+    if not fits:
+        fits = [(8, wrap(text, w - 6, 8))]
+    best = None  # (hits, -size, shift, size, lines, cx, cy)
+    for size, lines in fits:
+        lh = size * 1.15
+        tw = max(len(l) for l in lines) * size * 0.63
+        th = len(lines) * lh
+        for dy in (0, -0.22, 0.22, -0.33, 0.33, -0.12, 0.12, -0.4, 0.4):
+            for dx in (0, -0.15, 0.15, -0.25, 0.25):
+                cx = x + w / 2 + dx * w
+                cy = y + h / 2 + dy * h
+                if cy - th / 2 < y + 2 or cy + th / 2 > y + h - 2 or cx - tw / 2 < x + 2 or cx + tw / 2 > x + w - 2:
+                    continue
+                hits = sum(1 for (mx, my) in marks if abs(mx - cx) < tw / 2 + 9 and abs(my - cy) < th / 2 + 9)
+                key = (hits, -size, abs(dx) + abs(dy))
+                if best is None or key < best[0]:
+                    best = (key, size, lines, cx, cy)
+        if best and best[0][0] == 0:
             break
-    out = []
+    if best is None:
+        size, lines = fits[-1]
+        best = ((0, 0, 0), size, lines, x + w / 2, y + h / 2)
+    (hits, _, _), size, lines, cx, cy = best
+    if hits:
+        LABEL_HITS.append(f"{tag}: «{text}»")
     lh = size * 1.15
-    tw = max(len(l) for l in lines) * size * 0.63
-    th = len(lines) * lh
-    cx = x + w / 2
-    best_cy, best_hits = y + h / 2, None
-    # сдвиг подписи, чтобы не накрывать значки (лестница, сундук…)
-    for dy in (0, -0.22, 0.22, -0.33, 0.33, -0.12, 0.12, -0.4, 0.4):
-        cy = y + h / 2 + dy * h
-        if cy - th / 2 < y + 2 or cy + th / 2 > y + h - 2:
-            continue
-        hits = sum(1 for (mx, my) in marks if abs(mx - cx) < tw / 2 + 10 and abs(my - cy) < th / 2 + 10)
-        if best_hits is None or hits < best_hits:
-            best_cy, best_hits = cy, hits
-        if hits == 0:
-            break
-    y0 = best_cy - (len(lines) - 1) * lh / 2 + size * 0.35
+    y0 = cy - (len(lines) - 1) * lh / 2 + size * 0.35
+    out = []
     for i, l in enumerate(lines):
-        out.append(f'<text x="{x + w / 2:.1f}" y="{y0 + i * lh:.1f}" font-size="{size}" text-anchor="middle" '
+        out.append(f'<text x="{cx:.1f}" y="{y0 + i * lh:.1f}" font-size="{size}" text-anchor="middle" '
                    f'font-family="{FONT}" fill="{INK}" stroke="{PAPER}" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">{escape(l)}</text>')
     return "".join(out)
 
@@ -215,6 +232,24 @@ def icon(kind: str, cx: float, cy: float, s: float = 9) -> str:
     if kind == "flag":
         return (f'<line x1="{cx - s * .5:.1f}" y1="{cy + s:.1f}" x2="{cx - s * .5:.1f}" y2="{cy - s:.1f}" stroke="{INK}" stroke-width="1.6"/>'
                 f'<path d="M{cx - s * .5:.1f},{cy - s:.1f} L{cx + s:.1f},{cy - s * .55:.1f} L{cx - s * .5:.1f},{cy - s * .1:.1f} Z" fill="#a8322a"/>')
+    if kind == "trophy":
+        r = [f'<rect x="{cx - s * 1.2:.1f}" y="{cy + s * .35:.1f}" width="{2.4 * s:.1f}" height="{s * .35:.1f}" fill="#8a5a33" stroke="{INK}" stroke-width="1"/>']
+        for i, dx in enumerate((-.75, 0, .75)):
+            r.append(f'<path d="M{cx + dx * s - s * .3:.1f},{cy + s * .35:.1f} L{cx + dx * s:.1f},{cy - s * (.5 if i == 1 else .2):.1f} L{cx + dx * s + s * .3:.1f},{cy + s * .35:.1f} Z" fill="#d9a93a" stroke="{INK}" stroke-width=".8"/>')
+        return "".join(r)
+    if kind == "seal":
+        # печать Ковчега: диск с 11 зубцами (цикл Мельницы), кольцо и сомкнутое око
+        r = []
+        pts = []
+        for i in range(22):
+            a = math.radians(i * 360 / 22 - 90)
+            rr = s * (1.08 if i % 2 == 0 else .9)
+            pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}")
+        r.append(f'<polygon points="{" ".join(pts)}" fill="#d9a93a" stroke="{INK}" stroke-width="1"/>')
+        r.append(f'<circle cx="{cx}" cy="{cy}" r="{s * .68:.1f}" fill="#f6e7b8" stroke="{INK}" stroke-width=".9"/>')
+        r.append(f'<path d="M{cx - s * .5:.1f},{cy:.1f} Q{cx:.1f},{cy - s * .42:.1f} {cx + s * .5:.1f},{cy:.1f} Q{cx:.1f},{cy + s * .42:.1f} {cx - s * .5:.1f},{cy:.1f} Z" fill="none" stroke="{INK}" stroke-width="1"/>')
+        r.append(f'<line x1="{cx - s * .5:.1f}" y1="{cy:.1f}" x2="{cx + s * .5:.1f}" y2="{cy:.1f}" stroke="{INK}" stroke-width="1.2"/>')
+        return "".join(r)
     raise KeyError(kind)
 
 
@@ -251,6 +286,7 @@ def render(b: dict) -> str:
     fh = [f["h"] * M for f in floors]
     plan_w = sum(fw) + GAP * M * (len(floors) - 1)
     head = 64
+    top_extra = 14 if any(len(d) > 3 and d[3] == "in" and d[2] == "h" and abs(d[1]) < 1e-6 for f in floors for d in f.get("doors", [])) else 0
     used_types, used_marks = [], []
     for f in floors:
         for r in f["rooms"]:
@@ -263,7 +299,7 @@ def render(b: dict) -> str:
     W = max(plan_w + 2 * PAD, 860)
     cols = max(1, int((W - 2 * PAD) // 270))
     leg_rows = math.ceil(len(legend_items) / cols)
-    H = head + max(fh) + 26 + 40 + leg_rows * 20 + PAD
+    H = head + top_extra + max(fh) + 26 + 40 + leg_rows * 20 + PAD
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}">',
          f'<rect width="100%" height="100%" fill="{PAPER}"/>',
          f'<rect x="6" y="6" width="{W - 12:.0f}" height="{H - 12:.0f}" fill="none" stroke="#8a6a44" stroke-width="1.5"/>',
@@ -271,8 +307,9 @@ def render(b: dict) -> str:
          f'<text x="{PAD}" y="50" font-size="12" font-family="{FONT}" fill="#6b5236">{escape(b["place"])} · ранг/класс: {escape(str(b["rank"]))} · доступ: {escape(b["access"])} · сетка 1 клетка = 4 м</text>']
     x0 = PAD
     for f in floors:
-        oy = head + 22
-        o.append(f'<text x="{x0:.1f}" y="{oy - 8:.1f}" font-size="12" font-style="italic" font-family="{FONT}" fill="#6b5236">'
+        oy = head + 22 + top_extra
+        top_in = any(len(d) > 3 and d[3] == "in" and d[2] == "h" and abs(d[1]) < 1e-6 for d in f.get("doors", []))
+        o.append(f'<text x="{x0:.1f}" y="{oy - (22 if top_in else 8):.1f}" font-size="12" font-style="italic" font-family="{FONT}" fill="#6b5236">'
                  f'{escape(f["name"])} — {f["w"] * 4:g}×{f["h"] * 4:g} м</text>')
         # сетка
         for i in range(int(f["w"]) + 1):
@@ -306,10 +343,10 @@ def render(b: dict) -> str:
                 lw = min(w, 3) * M
                 o.append(room_label(x0 + lx * M - lw / 2, oy + ly * M - M / 2, lw, M, name))
             else:
-                o.append(room_label(x0 + x * M, oy + y * M, w * M, h * M, name, mpx))
+                o.append(room_label(x0 + x * M, oy + y * M, w * M, h * M, name, mpx, f"{b['id']}/{f['name']}"))
         x0 += f["w"] * M + GAP * M
     # масштаб
-    sy = head + 22 + max(fh) + 22
+    sy = head + top_extra + 22 + max(fh) + 22
     o.append(f'<rect x="{PAD}" y="{sy:.1f}" width="{M}" height="5" fill="{INK}"/><rect x="{PAD + M}" y="{sy:.1f}" width="{M}" height="5" fill="none" stroke="{INK}"/>')
     o.append(f'<text x="{PAD + 2 * M + 8}" y="{sy + 6:.1f}" font-size="11" font-family="{FONT}" fill="{INK}">0 — 4 — 8 м</text>')
     # легенда
@@ -401,6 +438,10 @@ def main() -> int:
             open(DOC, "w", encoding="utf-8").write(s)
             print("каталог в доке 19 обновлён")
     print(f"SVG: {len(spec['buildings'])} → {os.path.relpath(OUT_DIR, ROOT)}")
+    if LABEL_HITS:
+        print(f"подписи поверх значков: {len(LABEL_HITS)}")
+        for h in LABEL_HITS:
+            print("  -", h)
     return 0
 
 
