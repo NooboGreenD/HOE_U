@@ -37,8 +37,8 @@
 <text x="268.0" y="244.2" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Галерея погрузки</text>
 <text x="136.0" y="156.2" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Варочный зал (котлы)</text>
 <text x="312.0" y="123.2" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Сушила</text>
-<text x="312.0" y="167.4" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Склад экстракта</text>
-<text x="92.0" y="244.2" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Контора приёмки</text>
+<text x="312.0" y="203.7" font-size="12" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Склад экстракта</text>
+<text x="111.8" y="243.2" font-size="9" text-anchor="middle" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" stroke="#f3e9d2" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">Контора приёмки</text>
 <rect x="26" y="284.0" width="44" height="5" fill="#3b2a1a"/><rect x="70" y="284.0" width="44" height="5" fill="none" stroke="#3b2a1a"/>
 <text x="122" y="290.0" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">0 — 4 — 8 м</text>
 <rect x="26" y="301" width="18" height="12" fill="#d6a27c" stroke="#3b2a1a" stroke-width="1.2"/>
