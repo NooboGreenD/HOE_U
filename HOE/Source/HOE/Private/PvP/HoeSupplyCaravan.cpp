@@ -64,7 +64,7 @@ AHoeSupplyCaravan::AHoeSupplyCaravan()
 	SynodSealMesh->SetupAttachment(RootComponent);
 	SynodSealMesh->SetMobility(EComponentMobility::Movable);
 	SynodSealMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	SynodSealMesh->SetRelativeLocation(FVector(-120.0f, 0.0f, 105.0f));
+	SynodSealMesh->SetRelativeLocation(FVector(-156.0f, 0.0f, 105.0f));
 	SynodSealMesh->SetRelativeScale3D(FVector(0.22f, 0.75f, 0.55f));
 	if (CubeMesh.Succeeded())
 	{

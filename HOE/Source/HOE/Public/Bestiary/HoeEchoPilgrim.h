@@ -64,6 +64,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void HandleDied() override;
+	virtual bool WantsToChase() const override { return !bKnockedDown; }
 	virtual void AttackCycle() override;
 
 private:

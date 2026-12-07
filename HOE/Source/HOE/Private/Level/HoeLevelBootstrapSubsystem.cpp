@@ -164,7 +164,7 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTra
 
 	SpawnGroundedAt(World, AHoeSynodShrine::StaticClass(), Origin - Right * 380.0f - Forward * 220.0f, FacePlayer, 0.0f);
 	SpawnGroundedAt(World, AHoeCampaignChronicleBoard::StaticClass(), Origin - Right * 220.0f + Forward * 220.0f, FacePlayer, 65.0f);
-	SpawnGroundedAt(World, AHoeSupplyCaravan::StaticClass(), Origin + Right * 1080.0f - Forward * 280.0f, Forward.Rotation(), 0.0f);
+	SpawnGroundedAt(World, AHoeSupplyCaravan::StaticClass(), Origin + Right * 1500.0f + Forward * 260.0f, Right.Rotation(), 0.0f);
 	SpawnGroundedAt(World, AHoeSeamRiftZone::StaticClass(), Origin + Forward * 2800.0f + Right * 900.0f, FRotator::ZeroRotator, 0.0f);
 
 	UE_LOG(LogTemp, Display, TEXT("[БОР-ПАССАЖ] Прототип уровня развёрнут: станция + Состав (4 вагона, купе VWS) + Летописец S1 | Слева: Верстак+Молельня | Справа: Караван | Вдали: «Шов»."));

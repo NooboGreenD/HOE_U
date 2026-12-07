@@ -18,6 +18,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoeShield, Log, All);
 AHoeShieldbearerEnemy::AHoeShieldbearerEnemy()
 {
 	PrimaryActorTick.bCanEverTick = false;
+	ChaseSpeedCm = 250.0f;
 }
 
 void AHoeShieldbearerEnemy::BeginPlay()

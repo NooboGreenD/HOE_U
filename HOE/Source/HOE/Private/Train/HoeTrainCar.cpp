@@ -1,5 +1,6 @@
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/PointLightComponent.h"
@@ -23,66 +24,45 @@ AHoeTrainCar::AHoeTrainCar()
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
 	UStaticMesh* MeshAsset = CubeMesh.Succeeded() ? CubeMesh.Object : nullptr;
 
-	auto CreateCarMesh = [this, MeshAsset](const TCHAR* Name, const FVector& Loc, const FVector& Scale, bool bBlocking) -> UStaticMeshComponent*
+	for (int32 Index = 0; Index < MaxParts; ++Index)
 	{
-		UStaticMeshComponent* Comp = CreateDefaultSubobject<UStaticMeshComponent>(Name);
+		UStaticMeshComponent* Comp = CreateDefaultSubobject<UStaticMeshComponent>(*FString::Printf(TEXT("Part_%02d"), Index));
 		Comp->SetupAttachment(RootComponent);
 		Comp->SetMobility(EComponentMobility::Movable);
-		Comp->SetRelativeLocation(Loc);
-		Comp->SetRelativeScale3D(Scale);
-		if (MeshAsset)
-		{
-			Comp->SetStaticMesh(MeshAsset);
-		}
-		if (bBlocking)
-		{
-			Comp->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-			Comp->SetCollisionObjectType(ECC_WorldStatic);
-			Comp->SetCollisionResponseToAllChannels(ECR_Block);
-			Comp->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
-		}
-		else
-		{
-			Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		}
-		return Comp;
+		Comp->SetStaticMesh(MeshAsset);
+		Comp->SetCollisionObjectType(ECC_WorldStatic);
+		Comp->SetCollisionResponseToAllChannels(ECR_Block);
+		Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Comp->SetCanEverAffectNavigation(false);
+		Comp->SetVisibility(false);
+		Parts.Add(Comp);
+	}
+
+	auto CreateLantern = [this](const TCHAR* Name, float Z) -> UPointLightComponent*
+	{
+		UPointLightComponent* Light = CreateDefaultSubobject<UPointLightComponent>(Name);
+		Light->SetupAttachment(RootComponent);
+		Light->SetMobility(EComponentMobility::Movable);
+		Light->SetRelativeLocation(FVector(0.0f, 0.0f, Z));
+		Light->SetLightColor(FLinearColor(1.0f, 0.56f, 0.18f));
+		Light->SetIntensity(5200.0f);
+		Light->SetAttenuationRadius(900.0f);
+		Light->SetCastShadows(false);
+		return Light;
 	};
+	CabinLantern = CreateLantern(TEXT("CabinLantern"), DeckHeightCm + 245.0f);
+	UpperLantern = CreateLantern(TEXT("UpperLantern"), UpperDeckHeightCm + 225.0f);
+}
 
-	// Пол вагона 8.0 x 3.2 м: верх ровно на +36 см.
-	FloorMesh = CreateCarMesh(TEXT("FloorMesh"), FVector(0.0f, 0.0f, 24.0f), FVector(8.0f, 3.2f, 0.24f), true);
+int32 AHoeTrainCar::GetStoreys(int32 RoleIndex)
+{
+	static const int32 Storeys[NumCars] = { 2, 3, 2, 3, 3, 2, 2, 3, 2, 3, 2, 2 };
+	return (RoleIndex >= 0 && RoleIndex < NumCars) ? Storeys[RoleIndex] : 1;
+}
 
-	// Переходная площадка-суфле строго в зазоре 120 см (-519..-401 см) без компланарного нахлёста с FloorMesh.
-	GangwayMesh = CreateCarMesh(TEXT("GangwayMesh"), FVector(-460.0f, 0.0f, 24.0f), FVector(1.18f, 1.60f, 0.24f), true);
-
-	// Путейский скотосбрасыватель в носу головного вагона (визуал; физический снос ведёт SweepAndClearTrackObstacles).
-	CowcatcherMesh = CreateCarMesh(TEXT("CowcatcherMesh"), FVector(435.0f, 0.0f, 38.0f), FVector(0.70f, 3.20f, 0.52f), false);
-
-	// Глухой дальний борт (+Y), вдоль которого стоят интерактивы вагона.
-	FarWallMesh = CreateCarMesh(TEXT("FarWallMesh"), FVector(0.0f, 152.0f, 101.0f), FVector(8.0f, 0.16f, 1.30f), true);
-
-	// Перронный борт (-Y) с широким центральным дверным проёмом 3.2 м (-160..+160 см).
-	DoorFrontWallMesh = CreateCarMesh(TEXT("DoorFrontWallMesh"), FVector(280.0f, -152.0f, 101.0f), FVector(2.4f, 0.16f, 1.30f), true);
-	DoorRearWallMesh = CreateCarMesh(TEXT("DoorRearWallMesh"), FVector(-280.0f, -152.0f, 101.0f), FVector(2.4f, 0.16f, 1.30f), true);
-
-	// Торцевые поручни носа (Вагон 0) и хвоста (Вагон 2).
-	FrontGuardMesh = CreateCarMesh(TEXT("FrontGuardMesh"), FVector(392.0f, 0.0f, 96.0f), FVector(0.16f, 3.2f, 1.20f), true);
-	RearGuardMesh = CreateCarMesh(TEXT("RearGuardMesh"), FVector(-392.0f, 0.0f, 96.0f), FVector(0.16f, 3.2f, 1.20f), true);
-
-	// Крыша и 4 угловые стойки (NoCollision — обзор 3PP камеры не перекрывается).
-	RoofMesh = CreateCarMesh(TEXT("RoofMesh"), FVector(0.0f, 0.0f, 310.0f), FVector(8.0f, 3.2f, 0.14f), false);
-	PostFL = CreateCarMesh(TEXT("PostFL"), FVector(380.0f, -148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
-	PostFR = CreateCarMesh(TEXT("PostFR"), FVector(380.0f, 148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
-	PostRL = CreateCarMesh(TEXT("PostRL"), FVector(-380.0f, -148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
-	PostRR = CreateCarMesh(TEXT("PostRR"), FVector(-380.0f, 148.0f, 173.0f), FVector(0.14f, 0.14f, 2.74f), false);
-
-	CabinLantern = CreateDefaultSubobject<UPointLightComponent>(TEXT("CabinLantern"));
-	CabinLantern->SetupAttachment(RootComponent);
-	CabinLantern->SetMobility(EComponentMobility::Movable);
-	CabinLantern->SetRelativeLocation(FVector(0.0f, 0.0f, 265.0f));
-	CabinLantern->SetLightColor(FLinearColor(1.0f, 0.56f, 0.18f));
-	CabinLantern->SetIntensity(4200.0f);
-	CabinLantern->SetAttenuationRadius(680.0f);
-	CabinLantern->SetCastShadows(false);
+float AHoeTrainCar::GetHalfLengthCm(int32 RoleIndex)
+{
+	return (RoleIndex == LocomotiveRole) ? 950.0f : (RoleIndex == TenderRole) ? 400.0f : CarHalfLengthCm;
 }
 
 void AHoeTrainCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -99,7 +79,7 @@ void AHoeTrainCar::Tick(float DeltaTime)
 
 void AHoeTrainCar::InitCarRole(int32 InRoleIndex)
 {
-	CarRoleIndex = FMath::Clamp(InRoleIndex, 0, 3);
+	CarRoleIndex = InRoleIndex;
 	ApplyCarRoleConfig();
 }
 
@@ -115,13 +95,12 @@ void AHoeTrainCar::MoveCarAlongTrack(const FVector& WorldLoc, const FRotator& Wo
 	{
 		RootComponent->ComponentVelocity = WorldVelocity;
 	}
-	if (FloorMesh)
+	for (UStaticMeshComponent* Part : Parts)
 	{
-		FloorMesh->ComponentVelocity = WorldVelocity;
-	}
-	if (GangwayMesh)
-	{
-		GangwayMesh->ComponentVelocity = WorldVelocity;
+		if (Part)
+		{
+			Part->ComponentVelocity = WorldVelocity;
+		}
 	}
 
 	SetActorLocationAndRotation(WorldLoc, WorldRot, false, nullptr, ETeleportType::None);
@@ -131,12 +110,17 @@ void AHoeTrainCar::BeginPlay()
 {
 	Super::BeginPlay();
 	ApplyCarRoleConfig();
+	RefreshKitVisual();
 	RefreshTickDependency();
 }
 
 void AHoeTrainCar::OnRep_CarRoleIndex()
 {
 	ApplyCarRoleConfig();
+	if (HasActorBegunPlay())
+	{
+		RefreshKitVisual();
+	}
 }
 
 void AHoeTrainCar::OnRep_OwningSegment()
@@ -153,56 +137,178 @@ void AHoeTrainCar::RefreshTickDependency()
 	}
 }
 
+void AHoeTrainCar::RefreshKitVisual()
+{
+	if (KitVisual)
+	{
+		KitVisual->DestroyComponent();
+	}
+	const FString MeshName =
+		(CarRoleIndex == LocomotiveRole) ? FString(TEXT("SM_Kit_Locomotive")) :
+		(CarRoleIndex == TenderRole) ? FString(TEXT("SM_Kit_Tender")) :
+		FString::Printf(TEXT("SM_Kit_TrainCar_%02d"), CarRoleIndex);
+	TArray<UStaticMeshComponent*> Hide;
+	for (UStaticMeshComponent* Part : Parts)
+	{
+		Hide.Add(Part);
+	}
+	KitVisual = FHoeArtKit::Dress(this, RootComponent, MeshName, FTransform::Identity, Hide);
+}
+
 void AHoeTrainCar::ApplyCarRoleConfig()
 {
-	auto SetPartActive = [](UStaticMeshComponent* Comp, bool bEnable, bool bHasCollision)
+	const UWorld* World = GetWorld();
+	const bool bPaint = World && World->GetNetMode() != NM_DedicatedServer && !HasAnyFlags(RF_ClassDefaultObject);
+	int32 Used = 0;
+
+	// Куб по границам (Min, Max) в осях вагона.
+	auto AddBox = [this, bPaint, &Used](const FVector& Min, const FVector& Max, EHoePaletteSwatch Swatch, float Pitch = 0.0f)
 	{
-		if (!Comp)
+		if (!ensureMsgf(Parts.IsValidIndex(Used), TEXT("AHoeTrainCar: увеличьте MaxParts")) || !Parts[Used])
 		{
 			return;
 		}
-		Comp->SetVisibility(bEnable);
-		Comp->SetCollisionEnabled((bEnable && bHasCollision) ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+		UStaticMeshComponent* Part = Parts[Used++];
+		Part->SetRelativeLocationAndRotation((Min + Max) * 0.5f, FRotator(Pitch, 0.0f, 0.0f));
+		Part->SetRelativeScale3D((Max - Min) / 100.0f);
+		Part->SetVisibility(true);
+		Part->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		if (bPaint)
+		{
+			FHoePaletteHelper::ApplySwatch(Part, Swatch);
+		}
 	};
 
-	SetPartActive(FrontGuardMesh, CarRoleIndex == 0, true);
-	SetPartActive(CowcatcherMesh, CarRoleIndex == 0, false);
-	SetPartActive(RearGuardMesh, CarRoleIndex == 3, true);
-	SetPartActive(GangwayMesh, CarRoleIndex < 3, true);
+	constexpr float L = CarHalfLengthCm;
+	constexpr float W = CarHalfWidthCm;
+	constexpr float D1 = DeckHeightCm;
+	constexpr float D2 = UpperDeckHeightCm;
+	const EHoePaletteSwatch Steel = EHoePaletteSwatch::RailSteel;
+	const EHoePaletteSwatch Brass = EHoePaletteSwatch::WornBrass;
+	const EHoePaletteSwatch Timber = EHoePaletteSwatch::TarredTimber;
 
-	// 3-слойный скин вагонов «Вечного Состава» (docs/03 §5, docs/13 §16, спринт 24 VWS):
-	// Вагон 0 (пост хода и касса) — сталь/тёс; Вагон 1 (таверна) — кирпич-жжёнка; Вагон 2 (лазарет) — патина; Вагон 3 (VWS купе/цех) — вощёный холст и латунь.
-	if (GetWorld() && GetWorld()->GetNetMode() != NM_DedicatedServer && !HasAnyFlags(RF_ClassDefaultObject))
+	if (CarRoleIndex == LocomotiveRole)
 	{
-		const EHoePaletteSwatch WallSwatch =
-			(CarRoleIndex == 0) ? EHoePaletteSwatch::TarredTimber :
-			(CarRoleIndex == 1) ? EHoePaletteSwatch::KilnBrick :
-			(CarRoleIndex == 2) ? EHoePaletteSwatch::BrassPatina :
-			                      EHoePaletteSwatch::WaxedCanvas;
+		AddBox(FVector(-950, -190, 40), FVector(950, 190, 150), Steel);    // рама
+		AddBox(FVector(-450, -165, 150), FVector(900, 165, 490), Steel);   // котёл
+		AddBox(FVector(-950, -230, 150), FVector(-450, 230, 620), Timber); // будка
+		AddBox(FVector(660, -50, 490), FVector(760, 50, 780), Steel);      // труба
+		AddBox(FVector(950, -230, 20), FVector(1060, 230, 130), Brass);    // отбойник
+	}
+	else if (CarRoleIndex == TenderRole)
+	{
+		AddBox(FVector(-400, -225, 40), FVector(400, 225, 380), Steel);
+	}
+	else
+	{
+		const bool bService = CarRoleIndex < NumServiceCars;
+		const EHoePaletteSwatch Wall =
+			(CarRoleIndex % 4 == 0) ? Timber :
+			(CarRoleIndex % 4 == 1) ? EHoePaletteSwatch::KilnBrick :
+			(CarRoleIndex % 4 == 2) ? EHoePaletteSwatch::BrassPatina :
+			                          EHoePaletteSwatch::WaxedCanvas;
 
-		const EHoePaletteSwatch RoofSwatch =
-			(CarRoleIndex == 0 || CarRoleIndex == 3) ? EHoePaletteSwatch::WornBrass : EHoePaletteSwatch::TarredTimber;
+		AddBox(FVector(-L, -W, D1 - 24), FVector(L, W, D1), Steel);
 
-		FHoePaletteHelper::ApplySwatch(FloorMesh, EHoePaletteSwatch::RailSteel);
-		FHoePaletteHelper::ApplySwatch(GangwayMesh, EHoePaletteSwatch::WaxedCanvas);
-		FHoePaletteHelper::ApplySwatch(CowcatcherMesh, EHoePaletteSwatch::RailSteel);
-		FHoePaletteHelper::ApplySwatch(FarWallMesh, WallSwatch);
-		FHoePaletteHelper::ApplySwatch(DoorFrontWallMesh, WallSwatch);
-		FHoePaletteHelper::ApplySwatch(DoorRearWallMesh, WallSwatch);
-		FHoePaletteHelper::ApplySwatch(FrontGuardMesh, EHoePaletteSwatch::WornBrass);
-		FHoePaletteHelper::ApplySwatch(RearGuardMesh, EHoePaletteSwatch::WornBrass);
-		FHoePaletteHelper::ApplySwatch(RoofMesh, RoofSwatch);
-		FHoePaletteHelper::ApplySwatch(PostFL, EHoePaletteSwatch::WornBrass);
-		FHoePaletteHelper::ApplySwatch(PostFR, EHoePaletteSwatch::WornBrass);
-		FHoePaletteHelper::ApplySwatch(PostRL, EHoePaletteSwatch::WornBrass);
-		FHoePaletteHelper::ApplySwatch(PostRR, EHoePaletteSwatch::WornBrass);
-
-		if (CabinLantern)
+		// Торцы первого этажа с проходом 180 см; у крайних вагонов проход закрыт поручнем.
+		for (const float End : { -1.0f, 1.0f })
 		{
-			CabinLantern->SetLightColor(
-				CarRoleIndex == 1
-					? FLinearColor(1.0f, 0.48f, 0.14f)
-					: FLinearColor(1.0f, 0.64f, 0.24f));
+			const float X0 = (End > 0.0f) ? L - 16 : -L;
+			AddBox(FVector(X0, -W, D1), FVector(X0 + 16, -90, D2 - 20), Wall);
+			AddBox(FVector(X0, 90, D1), FVector(X0 + 16, W, D2 - 20), Wall);
+			if ((End > 0.0f && CarRoleIndex == 0) || (End < 0.0f && CarRoleIndex == NumCars - 1))
+			{
+				AddBox(FVector(X0, -90, D1), FVector(X0 + 16, 90, D1 + 110), Brass);
+			}
+		}
+
+		// Переход в следующий вагон. Нахлёст 12 см ниже пола: на дуге между вагонами не открывается щель.
+		if (CarRoleIndex < NumCars - 1)
+		{
+			const float GapEnd = -L - CarGapCm;
+			AddBox(FVector(GapEnd - 12, -90, D1 - 14), FVector(-L, 90, D1 - 1), Steel);
+			AddBox(FVector(GapEnd + 8, -98, D1), FVector(-L, -90, D1 + 105), Brass);
+			AddBox(FVector(GapEnd + 8, 90, D1), FVector(-L, 98, D1 + 105), Brass);
+		}
+
+		if (bService)
+		{
+			// Двери 260 см с обеих сторон: сквозь стоящий состав можно пройти от перрона в бор.
+			for (const float Side : { -1.0f, 1.0f })
+			{
+				const float Y0 = (Side > 0.0f) ? W - 16 : -W;
+				AddBox(FVector(130, Y0, D1), FVector(L - 16, Y0 + 16, D2 - 20), Wall);
+				AddBox(FVector(-L + 16, Y0, D1), FVector(-130, Y0 + 16, D2 - 20), Wall);
+				AddBox(FVector(-130, Y0, D1 + 235), FVector(130, Y0 + 16, D2 - 20), Wall);
+			}
+			// Подножки со стороны бора (со стороны станции стоит перрон).
+			AddBox(FVector(-130, W, 55), FVector(130, W + 50, 73), Steel);
+			AddBox(FVector(-130, W + 50, 19), FVector(130, W + 100, 37), Steel);
+
+			// Пол второго этажа с проёмом лестницы x -700..-250, y 130..244.
+			AddBox(FVector(-L, -W, D2 - 20), FVector(L, 130, D2), Timber);
+			AddBox(FVector(-250, 130, D2 - 20), FVector(L, W, D2), Timber);
+			AddBox(FVector(-L, 130, D2 - 20), FVector(-700, W, D2), Timber);
+
+			// Лестница 35°: центр плиты опущен вдоль нормали, чтобы верхняя грань сошлась с обоими полами.
+			const float Run = 450.0f;
+			const float Rise = D2 - D1;
+			const float Angle = FMath::RadiansToDegrees(FMath::Atan2(Rise, Run));
+			const float HalfLen = FMath::Sqrt(Run * Run + Rise * Rise) * 0.5f;
+			const FVector Normal(Rise / (HalfLen * 2.0f), 0.0f, Run / (HalfLen * 2.0f));
+			const FVector Mid = FVector(-475.0f, 187.0f, (D1 + D2) * 0.5f) - Normal * 6.0f;
+			AddBox(Mid - FVector(HalfLen, 57, 6), Mid + FVector(HalfLen, 57, 6), Timber, -Angle);
+
+			// Перила проёма.
+			AddBox(FVector(-700, 122, D2), FVector(-250, 130, D2 + 95), Brass);
+			AddBox(FVector(-250, 122, D2), FVector(-242, W - 16, D2 + 95), Brass);
+		}
+		else
+		{
+			// Жилой вагон: комнаты по бокам закрыты, посередине улица шириной 200 см.
+			AddBox(FVector(-L + 16, -W, D1), FVector(L - 16, -100, D2 - 20), Wall);
+			AddBox(FVector(-L + 16, 100, D1), FVector(L - 16, W, D2 - 20), Wall);
+			AddBox(FVector(-L, -W, D2 - 20), FVector(L, W, D2), Timber);
+		}
+
+		// Второй этаж, крыша и закрытый третий этаж.
+		const float Roof = D2 + 290;
+		AddBox(FVector(-L, -W, D2), FVector(L, -W + 16, Roof), Wall);
+		AddBox(FVector(-L, W - 16, D2), FVector(L, W, Roof), Wall);
+		AddBox(FVector(-L, -W + 16, D2), FVector(-L + 16, W - 16, Roof), Wall);
+		AddBox(FVector(L - 16, -W + 16, D2), FVector(L, W - 16, Roof), Wall);
+		AddBox(FVector(-L, -W, Roof), FVector(L, W, Roof + 20), Brass);
+		if (GetStoreys(CarRoleIndex) == 3)
+		{
+			AddBox(FVector(-L + 60, -W + 20, Roof + 20), FVector(L - 60, W - 20, Roof + 290), Wall);
+		}
+	}
+
+	for (int32 Index = Used; Index < Parts.Num(); ++Index)
+	{
+		if (Parts[Index])
+		{
+			Parts[Index]->SetVisibility(false);
+			Parts[Index]->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		}
+	}
+
+	const bool bIsCar = CarRoleIndex < NumCars;
+	if (CabinLantern)
+	{
+		CabinLantern->SetVisibility(bIsCar);
+		CabinLantern->SetLightColor(CarRoleIndex == 1 ? FLinearColor(1.0f, 0.48f, 0.14f) : FLinearColor(1.0f, 0.64f, 0.24f));
+	}
+	if (UpperLantern)
+	{
+		// У паровоза этот же фонарь служит прожектором.
+		const bool bHeadlight = CarRoleIndex == LocomotiveRole;
+		UpperLantern->SetVisibility(bHeadlight || CarRoleIndex < NumServiceCars);
+		if (bHeadlight)
+		{
+			UpperLantern->SetRelativeLocation(FVector(1150.0f, 0.0f, 566.0f));
+			UpperLantern->SetIntensity(26000.0f);
+			UpperLantern->SetAttenuationRadius(2600.0f);
 		}
 	}
 }

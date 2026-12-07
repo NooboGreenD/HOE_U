@@ -69,6 +69,19 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerAttackRangeCm = 200.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Enemy") float WalkerHitRadiusCm = 40.0f;
 
+	// --- Погоня врагов: заметил, идёт по навмешу, потерял, вернулся к точке ---
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy|Chase") bool bEnemyChase = true;
+	/** На каком расстоянии враг замечает игрока, которого видит. */
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy|Chase") float EnemySightCm = 1400.0f;
+	/** Ближе этого враг замечает игрока и без прямой видимости. */
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy|Chase") float EnemyHearingCm = 400.0f;
+	/** Дальше этого враг теряет цель. */
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy|Chase") float EnemyLoseTargetCm = 2200.0f;
+	/** Дальше этого от своей точки враг не уходит и возвращается. */
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy|Chase") float EnemyLeashCm = 3000.0f;
+	/** После удара или вызова толпы враг держит цель столько секунд, даже если она далеко. */
+	UPROPERTY(EditAnywhere, Config, Category = "Enemy|Chase") float EnemyAlertSeconds = 25.0f;
+
 	// --- Crowd (спринт 2): токены толпы ---
 	UPROPERTY(EditAnywhere, Config, Category = "Crowd") int32 CrowdSize = 6;
 	UPROPERTY(EditAnywhere, Config, Category = "Crowd") int32 CrowdMaxAttackers = 3;
@@ -152,8 +165,8 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Craft") int32 DebugTaintStep = 5;
 
 	// --- Поезд и станция «Бор-Пассаж» (docs/07 §3, docs/14 E4, спринт 11) ---
-	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCruiseSpeedCm = 650.0f;
-	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainAccelCmPerSecSq = 350.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainCruiseSpeedCm = 1100.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainAccelCmPerSecSq = 150.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Train") bool bTrainAutoLoop = false;
 	UPROPERTY(EditAnywhere, Config, Category = "Train") float TrainStationDwellSeconds = 8.0f;
 	UPROPERTY(EditAnywhere, Config, Category = "Train") int32 InfirmaryBrassCost = 1;

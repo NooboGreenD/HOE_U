@@ -13,6 +13,7 @@
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeVwsCompartmentComponent.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/CapsuleComponent.h"
@@ -294,6 +295,10 @@ void AHoeNodeGuardianBoss::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
 void AHoeNodeGuardianBoss::BeginPlay()
 {
 	Super::BeginPlay();
+	if (bHasSilhouette)
+	{
+		ShoulderCrownMesh->SetHiddenInGame(true);
+	}
 
 	if (HasAuthority() && Health)
 	{

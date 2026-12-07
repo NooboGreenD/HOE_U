@@ -1,5 +1,7 @@
 #include "Visual/HoeAshwoodAtmosphere.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Train/HoeStationHub.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 #include "World/HoeBiomeManager.h"
 
@@ -86,21 +88,21 @@ AHoeAshwoodAtmosphere::AHoeAshwoodAtmosphere()
 	// Тёплый горн смолокуренной вырубки (Подзона 2) vs кольцо огней и холодное ядро Капища (Подзона 3).
 	KilnHearthLight = CreateAccentLight(
 		TEXT("KilnHearthLight"),
-		FVector(3820.0f, 3920.0f, 180.0f),
+		AHoeStationHub::GetSubzoneOffset(2) + FVector(3820.0f, 3920.0f, 180.0f),
 		FLinearColor(1.0f, 0.52f, 0.14f),
 		12000.0f,
 		1600.0f);
 
 	ShrineVotiveLight = CreateAccentLight(
 		TEXT("ShrineVotiveLight"),
-		FVector(-950.0f, 5450.0f, 220.0f),
+		AHoeStationHub::GetSubzoneOffset(3) + FVector(-950.0f, 5450.0f, 220.0f),
 		FLinearColor(1.0f, 0.58f, 0.18f),
 		14000.0f,
 		1800.0f);
 
 	ShrineShardColdLight = CreateAccentLight(
 		TEXT("ShrineShardColdLight"),
-		FVector(-950.0f, 6500.0f, 2600.0f),
+		AHoeStationHub::GetSubzoneOffset(3) + FVector(-950.0f, 6500.0f, 2600.0f),
 		FLinearColor(0.12f, 0.92f, 0.95f),
 		24000.0f,
 		2800.0f);
@@ -332,35 +334,41 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 		{ FVector2D(4280.0f, 1560.0f), 34.0f, 165.0f },
 		{ FVector2D(3880.0f, 1960.0f), 25.0f, 220.0f },
 		{ FVector2D(4450.0f, 2120.0f), 30.0f, 275.0f },
-		{ FVector2D(3550.0f, 2380.0f), 24.0f, 310.0f },
-		{ FVector2D(2050.0f,  680.0f), 22.0f,  64.0f },
-		{ FVector2D(-4350.0f, 1650.0f), 27.0f, 140.0f },
-		{ FVector2D(-4150.0f, 2650.0f), 31.0f,  25.0f }
+		{ FVector2D(3550.0f, 2380.0f), 24.0f, 310.0f }
 	};
 
+	const FVector WoodsOffset = AHoeStationHub::GetSubzoneOffset(1);
 	for (int32 Idx = 0; Idx < UE_ARRAY_COUNT(Larches); ++Idx)
 	{
-		const FLarchSpec& T = Larches[Idx];
+		FLarchSpec T = Larches[Idx];
+		T.Pos += FVector2D(WoodsOffset);
 		const float TrunkHeightCm = T.HeightMeters * 100.0f;
 		const float TrunkRadiusScale = 0.55f + (T.HeightMeters - 22.0f) * 0.025f;
 
-		// Ствол лиственницы (Cylinder 100x100x100 см).
-		TimberISM->AddInstance(FTransform(
-			FRotator(0.0f, T.Yaw, 0.0f),
-			FVector(T.Pos.X, T.Pos.Y, TrunkHeightCm * 0.5f),
-			FVector(TrunkRadiusScale, TrunkRadiusScale, TrunkHeightCm / 100.0f)));
+		const bool bLarchModel = FHoeArtKit::Dress(this, RootComponent, TEXT("/Game/HOE/Art/Environment/Ashwood/Meshes/SM_Ashwood_Larch_A"),
+			FTransform(FRotator(0.0f, T.Yaw, 0.0f), FVector(T.Pos.X, T.Pos.Y, 0.0f), FVector(T.HeightMeters / 29.0f)), {}) != nullptr;
 
-		// Три яруса неопадающей ржаво-оранжевой хвои (Cone 100x100x100 см).
-		for (int32 Tier = 0; Tier < 3; ++Tier)
+		if (!bLarchModel)
 		{
-			const float TierAlpha = static_cast<float>(Tier) / 2.0f;
-			const float CrownZ = TrunkHeightCm * (0.52f + TierAlpha * 0.34f);
-			const float CrownXY = (6.8f - TierAlpha * 2.4f) * (T.HeightMeters / 28.0f);
-			const float CrownH = (7.5f - TierAlpha * 1.6f) * (T.HeightMeters / 28.0f);
-			LarchFoliageISM->AddInstance(FTransform(
-				FRotator(0.0f, T.Yaw + Tier * 37.0f, 0.0f),
-				FVector(T.Pos.X, T.Pos.Y, CrownZ),
-				FVector(CrownXY, CrownXY, CrownH)));
+			// Ствол лиственницы (Cylinder 100x100x100 см).
+			TimberISM->AddInstance(FTransform(
+				FRotator(0.0f, T.Yaw, 0.0f),
+				FVector(T.Pos.X, T.Pos.Y, TrunkHeightCm * 0.5f),
+				FVector(TrunkRadiusScale, TrunkRadiusScale, TrunkHeightCm / 100.0f)));
+
+			// Три яруса неопадающей ржаво-оранжевой хвои (Cone 100x100x100 см).
+			for (int32 Tier = 0; Tier < 3; ++Tier)
+			{
+				const float TierAlpha = static_cast<float>(Tier) / 2.0f;
+				const float CrownZ = TrunkHeightCm * (0.52f + TierAlpha * 0.34f);
+				const float CrownXY = (6.8f - TierAlpha * 2.4f) * (T.HeightMeters / 28.0f);
+				const float CrownH = (7.5f - TierAlpha * 1.6f) * (T.HeightMeters / 28.0f);
+				LarchFoliageISM->AddInstance(FTransform(
+					FRotator(0.0f, T.Yaw + Tier * 37.0f, 0.0f),
+					FVector(T.Pos.X, T.Pos.Y, CrownZ),
+					FVector(CrownXY, CrownXY, CrownH)));
+			}
+
 		}
 
 		// Вросшие кольца Жилы с циан-пульсом на части стволов (docs/13 §4, §6).
@@ -376,18 +384,18 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 	// Осколок-выход среди корней Леса Осколков.
 	ShrineMetalISM->AddInstance(FTransform(
 		FRotator(12.0f, 35.0f, -8.0f),
-		FVector(3920.0f, 1320.0f, 260.0f),
+		WoodsOffset + FVector(3920.0f, 1320.0f, 260.0f),
 		FVector(2.20f, 2.20f, 5.40f)));
 	ColdVeinISM->AddInstance(FTransform(
 		FRotator::ZeroRotator,
-		FVector(3920.0f, 1320.0f, 180.0f),
+		WoodsOffset + FVector(3920.0f, 1320.0f, 180.0f),
 		FVector(1.35f, 1.35f, 1.35f)));
 
 	// -------------------------------------------------------------------------
 	// 2. Подзона 2: «Смолокуренная вырубка» (внешняя дуга от +2800, +3800; docs/13 §6)
 	//    Кирпичные смолокуренные печи, закопчённые трубы, штабеля тёса и тёплый горн.
 	// -------------------------------------------------------------------------
-	const FVector KilnBase(3820.0f, 3920.0f, 0.0f);
+	const FVector KilnBase = AHoeStationHub::GetSubzoneOffset(2) + FVector(3820.0f, 3920.0f, 0.0f);
 	FieldstoneISM->AddInstance(FTransform(
 		FRotator(0.0f, -25.0f, 0.0f),
 		KilnBase + FVector(0.0f, 0.0f, 22.0f),
@@ -396,6 +404,10 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 	for (int32 k = 0; k < 3; ++k)
 	{
 		const FVector Offset(-240.0f + k * 240.0f, (k % 2 == 0) ? -70.0f : 65.0f, 0.0f);
+		if (FHoeArtKit::Dress(this, RootComponent, TEXT("SM_Kit_TarKiln"), FTransform(KilnBase + Offset), {}))
+		{
+			continue;
+		}
 		// Купол смолокуренного котла (кирпич-жжёнка).
 		KilnBrickISM->AddInstance(FTransform(
 			FRotator::ZeroRotator,
@@ -426,7 +438,7 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 	// 3. Подзона 3: «Капище-озеро» (за северной дугой -900, +4400; ref-01, docs/13 §6, §13)
 	//    Тёмное водное зеркало, кольцо из 5 обетных огней («Покой») и 46-метровый шпиль-реликварий.
 	// -------------------------------------------------------------------------
-	const FVector LakeCenter(-950.0f, 5850.0f, 4.0f);
+	const FVector LakeCenter = AHoeStationHub::GetSubzoneOffset(3) + FVector(-950.0f, 5850.0f, 4.0f);
 	LakeWaterISM->AddInstance(FTransform(
 		FRotator::ZeroRotator,
 		LakeCenter,
@@ -448,7 +460,7 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 	}
 
 	// Готический шпиль-реликварий (каменный низ -> «выросший» чёрный металл вершины 46 м + сердце Осколка).
-	const FVector SpireOrigin(-950.0f, 6550.0f, 0.0f);
+	const FVector SpireOrigin = AHoeStationHub::GetSubzoneOffset(3) + FVector(-950.0f, 6550.0f, 0.0f);
 	FieldstoneISM->AddInstance(FTransform(
 		FRotator(0.0f, 18.0f, 0.0f),
 		SpireOrigin + FVector(0.0f, 0.0f, 420.0f),

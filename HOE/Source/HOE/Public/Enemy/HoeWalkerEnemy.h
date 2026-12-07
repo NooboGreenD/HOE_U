@@ -21,6 +21,14 @@ public:
 
 	bool IsAttacksPaused() const { return bAttacksPaused; }
 
+	/** Натравить на цель: держит её EnemyAlertSeconds, даже если она далеко (удар издалека, толпа; сервер). */
+	void AlertTo(APawn* Target);
+
+	/** > 0: кружить на этом расстоянии от цели и не бить (токены толпы). 0 — обычная атака. */
+	void SetHoldDistance(float DistanceCm) { HoldDistanceCm = DistanceCm; }
+
+	APawn* GetChaseTarget() const { return ChaseTarget.Get(); }
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void HandleDied() override;
@@ -31,12 +39,33 @@ protected:
 	/** Найти ближайшего живого игрока в мире (корректно работает в мультиоконном PIE на 2+ игрока). */
 	APawn* FindNearestPlayerPawn() const;
 
+	/** Гонится ли враг за замеченным игроком прямо сейчас. Мирная фауна включает погоню после провокации. */
+	virtual bool WantsToChase() const { return true; }
+
+	/** Скорость погони, см/с (ходьба игрока 420, бег 600). */
+	float ChaseSpeedCm = 330.0f;
+
 private:
 	void StartLoop();
+
+	// --- Погоня (сервер) ---
+	void TickChase();
+	APawn* FindVisiblePlayer() const;
+	bool IsValidTarget(const APawn* Pawn) const;
+	void StopChaseMove();
 	friend class AHoeCrowdManager;
 
 	FTimerHandle LoopTimerHandle;
 	FTimerHandle StrikeTimerHandle;
 	FTimerHandle BlindTimerHandle;
 	bool bAttacksPaused = false;
+
+	FTimerHandle ChaseTimerHandle;
+	TWeakObjectPtr<APawn> ChaseTarget;
+	FVector HomeLocation = FVector::ZeroVector;
+	FRotator HomeRotation = FRotator::ZeroRotator;
+	double AlertUntil = 0.0;
+	float LastSeenHealth = 0.0f;
+	float HoldDistanceCm = 0.0f;
+	bool bReturningHome = false;
 };

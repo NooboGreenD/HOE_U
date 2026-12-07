@@ -15,6 +15,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "NavigationSystem.h"
 #include "TimerManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeSpawnPoint, Log, All);
@@ -184,6 +185,15 @@ AHoeDummyEnemy* AHoeEnemySpawnPoint::SpawnOne()
 	const float HalfHeight = Defaults->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 
 	FVector Location = GetGroundLocation(FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0f) * Radius);
+	// Ближайшее место навмеша: не в стволе и не за забором.
+	if (const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()))
+	{
+		FNavLocation NavLocation;
+		if (Nav->ProjectPointToNavigation(Location, NavLocation, FVector(250.0f, 250.0f, 200.0f)))
+		{
+			Location = NavLocation.Location;
+		}
+	}
 	Location.Z += HalfHeight + 2.0f;
 
 	FActorSpawnParameters Params;

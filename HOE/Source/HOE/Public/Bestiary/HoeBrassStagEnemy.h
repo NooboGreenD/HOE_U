@@ -29,6 +29,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual bool WantsToChase() const override { return IsInRutOrProvoked(); }
 	virtual void AttackCycle() override;
 
 private:

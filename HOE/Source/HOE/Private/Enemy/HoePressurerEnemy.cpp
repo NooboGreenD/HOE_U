@@ -15,6 +15,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogHoePressurer, Log, All);
 AHoePressurerEnemy::AHoePressurerEnemy()
 {
 	PrimaryActorTick.bCanEverTick = false;
+	ChaseSpeedCm = 390.0f;
 }
 
 void AHoePressurerEnemy::BeginPlay()

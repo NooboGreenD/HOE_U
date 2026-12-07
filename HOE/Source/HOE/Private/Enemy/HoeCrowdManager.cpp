@@ -69,6 +69,7 @@ void AHoeCrowdManager::BeginPlay()
 		if (Member)
 		{
 			Members.Add(Member);
+			Member->AlertTo(Player);
 		}
 	}
 
@@ -118,26 +119,8 @@ void AHoeCrowdManager::TickCrowd()
 
 	for (AHoeWalkerEnemy* Member : AliveMembers)
 	{
-		const FVector ToPlayer = Player->GetActorLocation() - Member->GetActorLocation();
-		const float Dist2D = FVector::Dist2D(ToPlayer, FVector::ZeroVector);
-
 		const int32 Index = AliveMembers.IndexOfByKey(Member);
-		const bool bCanAttack = (Index >= 0 && Index < AttackerSlots) && Dist2D <= 200.0f;
-
-		if (bCanAttack)
-		{
-			// Атакующий: Walker сам ведёт цикл — ничего не делаем.
-			continue;
-		}
-
-		// Маневрирующий: держит орбиту и НЕ атакует (подавляем цикл Walker телепортом дистанции).
-		// Прототип: мягкое удержание орбиты через перемещение точки внимания —
-		// Walker всё равно не ударит вне 200 см (лог «вне досягаемости»).
-		const FVector OrbitPoint = Player->GetActorLocation() + (Member->GetActorLocation() - Player->GetActorLocation()).GetSafeNormal2D() * OrbitRadiusCm;
-		if (FVector::Dist2D(Member->GetActorLocation(), OrbitPoint) > 100.0f && Dist2D < OrbitRadiusCm - 120.0f)
-		{
-			// Отходить от игрока к орбите, если подошёл слишком близко (не атакующий).
-			Member->SetActorLocation(FMath::VInterpTo(Member->GetActorLocation(), OrbitPoint, CrowdTickSeconds, 1.0f), false, nullptr, ETeleportType::TeleportPhysics);
-		}
+		// Ближайшие бьют, остальные кружат на орбите и ждут очереди.
+		Member->SetHoldDistance(Index < AttackerSlots ? 0.0f : OrbitRadiusCm);
 	}
 }
