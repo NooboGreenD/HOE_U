@@ -38,7 +38,9 @@ for idx,p in enumerate(man['provinces'],1):
         fr=np.concatenate([g[:6].reshape(-1,3),g[-6:].reshape(-1,3),g[:,:6].reshape(-1,3),g[:,-6:].reshape(-1,3)])
         cents=[np.median(fr,0)]
         def bgmask(a):
-            d=np.min([np.sqrt(((a-c)**2).sum(2)) for c in cents],0); return d<30
+            d=np.min([np.sqrt(((a-c)**2).sum(2)) for c in cents],0)
+            mag=(a[...,0]>150)&(a[...,2]>150)&(a[...,1]<a[...,0]-70)&(a[...,1]<a[...,2]-70)
+            return (d<30)|mag
         def fgmask(a):
             f=~bgmask(a); f=ndi.binary_opening(f,iterations=3)
             l,n=ndi.label(f)
@@ -85,4 +87,6 @@ Image.fromarray(canvas).save('tools/map-provinces/work/assembled_full.png')
 Image.fromarray(canvas).resize((W*S//3,H*S//3),Image.LANCZOS).save('/tmp/assembled.jpg',quality=85)
 # zoom check region around W03/W02/W05 junction
 Image.fromarray(canvas[1500:2300,1000:2200]).save('/tmp/zoom.jpg',quality=85)
+Image.fromarray(canvas).resize((2057,1039),Image.LANCZOS).save('docs/assets/maps/provinces/preview_stitched.jpg',quality=88)
+Image.fromarray(big.astype(np.uint8),mode='L').save('docs/assets/maps/provinces/province_ids.png',optimize=True)
 print(done)
