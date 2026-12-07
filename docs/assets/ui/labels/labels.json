@@ -1,0 +1,355 @@
+{
+ "region-east": {
+  "file": "label-region-east.png",
+  "size_px": [
+   768,
+   381
+  ],
+  "text_box": [
+   0.2,
+   0.4,
+   0.8,
+   0.8
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "region-west": {
+  "file": "label-region-west.png",
+  "size_px": [
+   768,
+   414
+  ],
+  "text_box": [
+   0.17,
+   0.24,
+   0.83,
+   0.8
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "province-plate": {
+  "file": "label-province-plate.png",
+  "size_px": [
+   768,
+   361
+  ],
+  "text_box": [
+   0.14,
+   0.22,
+   0.86,
+   0.78
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "province-plate-west": {
+  "file": "label-province-plate-west.png",
+  "size_px": [
+   768,
+   368
+  ],
+  "text_box": [
+   0.14,
+   0.2,
+   0.86,
+   0.78
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "district-ribbon": {
+  "file": "label-district-ribbon.png",
+  "size_px": [
+   768,
+   235
+  ],
+  "text_box": [
+   0.27,
+   0.24,
+   0.73,
+   0.54
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "district-station-sign": {
+  "file": "label-district-station-sign.png",
+  "size_px": [
+   768,
+   355
+  ],
+  "text_box": [
+   0.22,
+   0.24,
+   0.78,
+   0.76
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "zone-banner-east": {
+  "file": "label-zone-banner-east.png",
+  "size_px": [
+   768,
+   166
+  ],
+  "text_box": [
+   0.15,
+   0.22,
+   0.85,
+   0.8
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "zone-banner-west": {
+  "file": "label-zone-banner-west.png",
+  "size_px": [
+   768,
+   188
+  ],
+  "text_box": [
+   0.15,
+   0.22,
+   0.85,
+   0.82
+  ],
+  "ink": [
+   52,
+   38,
+   28
+  ]
+ },
+ "risk-seam": {
+  "file": "label-risk-seam.png",
+  "size_px": [
+   768,
+   354
+  ],
+  "text_box": [
+   0.18,
+   0.22,
+   0.86,
+   0.78
+  ],
+  "ink": [
+   226,
+   214,
+   196
+  ]
+ },
+ "province": {
+  "W01": {
+   "file": "province/label-province-W01.png",
+   "color": [
+    235,
+    202,
+    228
+   ],
+   "base": "province-plate-west"
+  },
+  "W02": {
+   "file": "province/label-province-W02.png",
+   "color": [
+    188,
+    222,
+    224
+   ],
+   "base": "province-plate-west"
+  },
+  "W03": {
+   "file": "province/label-province-W03.png",
+   "color": [
+    209,
+    230,
+    197
+   ],
+   "base": "province-plate-west"
+  },
+  "W04": {
+   "file": "province/label-province-W04.png",
+   "color": [
+    189,
+    237,
+    216
+   ],
+   "base": "province-plate-west"
+  },
+  "W05": {
+   "file": "province/label-province-W05.png",
+   "color": [
+    232,
+    215,
+    198
+   ],
+   "base": "province-plate-west"
+  },
+  "W06": {
+   "file": "province/label-province-W06.png",
+   "color": [
+    206,
+    203,
+    218
+   ],
+   "base": "province-plate-west"
+  },
+  "E01": {
+   "file": "province/label-province-E01.png",
+   "color": [
+    236,
+    215,
+    224
+   ],
+   "base": "province-plate"
+  },
+  "E02": {
+   "file": "province/label-province-E02.png",
+   "color": [
+    206,
+    212,
+    177
+   ],
+   "base": "province-plate"
+  },
+  "E03": {
+   "file": "province/label-province-E03.png",
+   "color": [
+    236,
+    205,
+    203
+   ],
+   "base": "province-plate"
+  },
+  "E04": {
+   "file": "province/label-province-E04.png",
+   "color": [
+    199,
+    206,
+    234
+   ],
+   "base": "province-plate"
+  },
+  "E05": {
+   "file": "province/label-province-E05.png",
+   "color": [
+    208,
+    231,
+    181
+   ],
+   "base": "province-plate"
+  },
+  "E06": {
+   "file": "province/label-province-E06.png",
+   "color": [
+    239,
+    216,
+    227
+   ],
+   "base": "province-plate"
+  },
+  "E07": {
+   "file": "province/label-province-E07.png",
+   "color": [
+    243,
+    244,
+    172
+   ],
+   "base": "province-plate"
+  },
+  "E08": {
+   "file": "province/label-province-E08.png",
+   "color": [
+    193,
+    205,
+    226
+   ],
+   "base": "province-plate"
+  },
+  "E09": {
+   "file": "province/label-province-E09.png",
+   "color": [
+    183,
+    225,
+    216
+   ],
+   "base": "province-plate"
+  },
+  "E10": {
+   "file": "province/label-province-E10.png",
+   "color": [
+    209,
+    208,
+    237
+   ],
+   "base": "province-plate"
+  },
+  "E11": {
+   "file": "province/label-province-E11.png",
+   "color": [
+    238,
+    197,
+    182
+   ],
+   "base": "province-plate"
+  },
+  "E12": {
+   "file": "province/label-province-E12.png",
+   "color": [
+    204,
+    241,
+    198
+   ],
+   "base": "province-plate"
+  },
+  "E13": {
+   "file": "province/label-province-E13.png",
+   "color": [
+    200,
+    230,
+    213
+   ],
+   "base": "province-plate"
+  },
+  "E14": {
+   "file": "province/label-province-E14.png",
+   "color": [
+    237,
+    225,
+    156
+   ],
+   "base": "province-plate"
+  },
+  "E15": {
+   "file": "province/label-province-E15.png",
+   "color": [
+    195,
+    200,
+    229
+   ],
+   "base": "province-plate"
+  }
+ }
+}

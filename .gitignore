@@ -45,3 +45,6 @@ tools/metaserver/metaserver.exe
 
 # Province map pipeline scratch (raw AI outputs, inputs, intermediate labels)
 tools/map-provinces/work/
+
+# Map label pipeline scratch (raw AI renders on magenta)
+tools/map-labels/work/
