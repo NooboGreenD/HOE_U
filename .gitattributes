@@ -61,3 +61,10 @@
 *.py text
 *.ush text
 *.usf text
+
+# Docs art (AI references v2 + stylized maps): small JPG, stored as plain Git
+# blobs (no LFS) so they are visible on GitHub and available without git-lfs.
+# Patterns are narrow on purpose: ref-01..ref-10 stay in LFS.
+docs/assets/maps/*.jpg !filter !diff !merge -text
+docs/assets/references/ref-1[1-9]-*.jpg !filter !diff !merge -text
+docs/assets/references/ref-[2-9][0-9]-*.jpg !filter !diff !merge -text
