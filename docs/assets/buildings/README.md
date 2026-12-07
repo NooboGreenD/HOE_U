@@ -37,7 +37,7 @@
 | `bld-crossing-culvert-portal.jpg` | Портал дюкера (`e-crossing-portal`) | Переправа |
 | `bld-crossing-island-fort.jpg` | Островная станция-форт (`e-crossing-island-fort`) | Переправа |
 | `bld-gov-blast-furnace.jpg` | Доменный цех (`e-gov-foundry`) | губернский заводской город |
-| `bld-walt-cathedral.jpg` | Собор Латунного Престола (`e-walt-cathedral`) | Валт, Латунный Престол; шпили 2+2 вместо 4 |
+| `bld-walt-cathedral.jpg` | Собор Латунного Престола (`e-walt-cathedral`) | Валт, Латунный Престол; Печать на навершиях, шпили 2+2 вместо 4 |
 | `bld-walt-guild-court.jpg` | Цеховое подворье (`e-walt-guild-court`) | Валт, Подворье Весов |
 | `bld-kapishche-ostrog.jpg` | Фронтовой острог (`w-kapishche-ostrog`) | Капище Углей, скин Державы |
 | `bld-kapishche-pilgrim-hostel.jpg` | Дом паломников (`w-kapishche-hostel`) | Капище Углей |
@@ -52,9 +52,9 @@
 | `bld-warehouse-contracts.jpg` | Склад-пакгауз с конторой (`arch-warehouse`) | станции, порты |
 | `bld-guard-barracks.jpg` | Дозорная-казарма (`arch-guard`) | восточный скин Державы |
 | `bld-bor-raft-office.jpg` | Сплавная контора (`w-bor-raft-office`) | Пепельный бор |
-| `bld-walt-quiet-chapel.jpg` | Часовня «тихого кольца» (`e-walt-quiet-chapel`) | Валт, Престол; Жилы показаны как при поломке |
+| `bld-walt-quiet-chapel.jpg` | Часовня «тихого кольца» (`e-walt-quiet-chapel`) | Валт, Престол; Печать, кольцевой резонатор; Жилы показаны как при поломке |
 | `bld-pristan-raft-tavern.jpg` | Кабак на плоту (`e-pristan-raft-tavern`) | Мглистая Пристань, Сваи |
-| `bld-steppe-fort-station.jpg` | Станция-крепость (`e-steppe-fort-station`) | Степь Колесниц; стены средневековые, а не бастионные |
+| `bld-steppe-fort-station.jpg` | Станция-крепость (`e-steppe-fort-station`) | Степь Колесниц; стены понижены, бастионы ещё округлые |
 | `bld-marsh-peat-oven.jpg` | Торфяная печь-амбар (`e-marsh-peat-oven`) | Туманные марши |
 | `bld-synod-seal.jpg` | Печать Ковчега — знак Синода | канон [18 §1.5](../../18_building_style_guide.md) |
 | `bld-home-lineman-hut.jpg` | Будка обходчика (`home-lineman-hut`) | жильё игрока, магистраль |
@@ -65,6 +65,10 @@
 | `bld-home-podmostki-nook.jpg` | Угол в Подмостках (`home-podmostki-nook`) | жильё игрока, Валт |
 | `bld-home-vein-den.jpg` | Дом на Жиле (`home-vein-den`) | жильё игрока, низины и окраины |
 | `bld-home-barony-tower.jpg` | Башня-усадьба фронтира (`home-barony-tower`) | жильё игрока, Баронства |
+| `bld-home-steppe-wintering.jpg` | Зимовник с загоном (`home-steppe-wintering`) | жильё игрока, степь |
+| `bld-home-marsh-stilt.jpg` | Свайная хижина с садком (`home-marsh-stilt`) | жильё игрока, марши |
+| `bld-home-dunes-cellar.jpg` | Подземный дом в дюнах (`home-dunes-cellar`) | жильё игрока, дюны |
+| `bld-home-oko-cell.jpg` | Келья паломника (`home-oko-cell`) | жильё игрока, Око |
 
 Перегенерация планов:
 
