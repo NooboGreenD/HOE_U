@@ -316,7 +316,8 @@ class Mesh:
 # ---------------------------------------------------------------------------
 # Формы
 # ---------------------------------------------------------------------------
-def larch(seed, h, base_r, layers, crown_from):
+def larch(seed, h, base_r, layers, crown_from, brass=()):
+    """brass: высоты латунных наростов на стволе (ref-11, ref-18)."""
     m = Mesh(seed)
     m.tube("Bark", (0, 0, -60), (0, 0, h * 0.5), base_r, base_r * 0.62, 8)
     m.tube("Bark", (0, 0, h * 0.5), (0, 0, h * 0.97), base_r * 0.62, 5, 6)
@@ -325,6 +326,12 @@ def larch(seed, h, base_r, layers, crown_from):
         z = h * (crown_from + (0.93 - crown_from) * t)
         m.skirt("Needles", z, z + h * (0.15 - 0.06 * t), h * (0.135 - 0.105 * t) * m.rng.uniform(0.9, 1.1), 12,
                 h * 0.02)
+    for z in brass:
+        r, a = base_r * (1 - 0.38 * z / (h * 0.5)), m.rng.uniform(0, 6.28)
+        lip = (6 * math.cos(a), 6 * math.sin(a), z)
+        m.tube("Brass", (0, 0, z - 16), lip, r * 1.05, r * 1.55, 10)
+        m.tube("Brass", lip, (0, 0, z + 20), r * 1.55, r * 1.02, 10)
+        m.blob("Brass", (r * 1.2 * math.cos(a), r * 1.2 * math.sin(a), z - 10), (r * 0.6, r * 0.6, r * 0.42), 7, 4, 0.12)
     return m
 
 
@@ -596,8 +603,8 @@ def lake_sheet():
 
 MESHES = {
     # имя: (функция, коллизия): none | box | trunk | complex
-    "SM_Ashwood_Larch_A": (lambda: larch(11, 2900, 44, 9, 0.30), "trunk"),
-    "SM_Ashwood_Larch_B": (lambda: larch(12, 3500, 54, 10, 0.36), "trunk"),
+    "SM_Ashwood_Larch_A": (lambda: larch(11, 2900, 44, 9, 0.30, (520,)), "trunk"),
+    "SM_Ashwood_Larch_B": (lambda: larch(12, 3500, 54, 10, 0.36, (310, 760, 845)), "trunk"),
     "SM_Ashwood_Larch_C": (lambda: larch(13, 1500, 24, 11, 0.14), "trunk"),
     "SM_Ashwood_LarchDead": (dead_larch, "trunk"),
     "SM_Ashwood_Stump": (stump, "box"),

@@ -459,33 +459,41 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 			FVector(0.55f, 0.55f, 0.65f)));
 	}
 
-	// Готический шпиль-реликварий (каменный низ -> «выросший» чёрный металл вершины 46 м + сердце Осколка).
+	// Готический шпиль-реликварий (каменный низ -> «выросший» чёрный металл вершины + огонь в сердце; модель 78 м, запасной вариант из примитивов 46 м).
 	const FVector SpireOrigin = AHoeStationHub::GetSubzoneOffset(3) + FVector(-950.0f, 6550.0f, 0.0f);
-	FieldstoneISM->AddInstance(FTransform(
-		FRotator(0.0f, 18.0f, 0.0f),
-		SpireOrigin + FVector(0.0f, 0.0f, 420.0f),
-		FVector(7.40f, 7.40f, 8.40f)));
-	FieldstoneISM->AddInstance(FTransform(
-		FRotator(0.0f, 63.0f, 0.0f),
-		SpireOrigin + FVector(0.0f, 0.0f, 1080.0f),
-		FVector(4.80f, 4.80f, 6.20f)));
-	ShrineMetalISM->AddInstance(FTransform(
-		FRotator::ZeroRotator,
-		SpireOrigin + FVector(0.0f, 0.0f, 2950.0f),
-		FVector(5.20f, 5.20f, 33.0f)));
-	// 4 боковых контрфорса-иглы вокруг шпиля.
-	for (int32 Rib = 0; Rib < 4; ++Rib)
+	UStaticMeshComponent* SpireKit = FHoeArtKit::Dress(this, RootComponent, TEXT("SM_Kit_ShrineSpire"), FTransform(SpireOrigin), {});
+	if (SpireKit)
 	{
-		const float RibRad = FMath::DegreesToRadians(Rib * 90.0f + 45.0f);
-		ShrineMetalISM->AddInstance(FTransform(
-			FRotator(0.0f, Rib * 90.0f, 0.0f),
-			SpireOrigin + FVector(FMath::Cos(RibRad) * 340.0f, FMath::Sin(RibRad) * 340.0f, 1650.0f),
-			FVector(1.85f, 1.85f, 18.0f)));
+		SpireKit->SetCollisionProfileName(TEXT("BlockAll"));
 	}
-	ColdVeinISM->AddInstance(FTransform(
-		FRotator::ZeroRotator,
-		SpireOrigin + FVector(0.0f, 0.0f, 2450.0f),
-		FVector(2.80f, 2.80f, 4.20f)));
+	else
+	{
+		FieldstoneISM->AddInstance(FTransform(
+			FRotator(0.0f, 18.0f, 0.0f),
+			SpireOrigin + FVector(0.0f, 0.0f, 420.0f),
+			FVector(7.40f, 7.40f, 8.40f)));
+		FieldstoneISM->AddInstance(FTransform(
+			FRotator(0.0f, 63.0f, 0.0f),
+			SpireOrigin + FVector(0.0f, 0.0f, 1080.0f),
+			FVector(4.80f, 4.80f, 6.20f)));
+		ShrineMetalISM->AddInstance(FTransform(
+			FRotator::ZeroRotator,
+			SpireOrigin + FVector(0.0f, 0.0f, 2950.0f),
+			FVector(5.20f, 5.20f, 33.0f)));
+		// 4 боковых контрфорса-иглы вокруг шпиля.
+		for (int32 Rib = 0; Rib < 4; ++Rib)
+		{
+			const float RibRad = FMath::DegreesToRadians(Rib * 90.0f + 45.0f);
+			ShrineMetalISM->AddInstance(FTransform(
+				FRotator(0.0f, Rib * 90.0f, 0.0f),
+				SpireOrigin + FVector(FMath::Cos(RibRad) * 340.0f, FMath::Sin(RibRad) * 340.0f, 1650.0f),
+				FVector(1.85f, 1.85f, 18.0f)));
+		}
+		ColdVeinISM->AddInstance(FTransform(
+			FRotator::ZeroRotator,
+			SpireOrigin + FVector(0.0f, 0.0f, 2450.0f),
+			FVector(2.80f, 2.80f, 4.20f)));
+	}
 
 	if (KilnHearthLight)
 	{
@@ -501,6 +509,6 @@ void AHoeAshwoodAtmosphere::RebuildBiomeLandmarks()
 	}
 
 	UE_LOG(LogHoeAtmosphere, Log,
-		TEXT("[HOE] Ландмарки «Пепельного бора» построены (ISM): лиственницы=%d, смолокурни=3, Капище-шпиль 46 м"),
+		TEXT("[HOE] Ландмарки «Пепельного бора» построены (ISM): лиственницы=%d, смолокурни=3, Капище-шпиль"),
 		UE_ARRAY_COUNT(Larches));
 }

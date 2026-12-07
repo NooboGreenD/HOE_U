@@ -1477,8 +1477,58 @@ def tar_kiln():
     return m
 
 
+def shrine_spire():
+    """Шпиль-реликварий Капища-озера, 78 м (ref-35): оплывший камень внизу, ажурный чёрный металл, огонь в сердце."""
+    m = Mesh(171)
+    rng = m.rng
+    m.tube("Stone", (0, 0, -60), (0, 0, 900), 600, 470, 16)
+    m.tube("Stone", (0, 0, 900), (0, 0, 1900), 470, 300, 16)
+    for k in range(15):     # каменные «корни» обвивают основание
+        a = 2 * math.pi * k / 15 + rng.uniform(-0.1, 0.1)
+        twist, r, p = rng.uniform(-0.5, 0.5), rng.uniform(95, 150), None
+        for j in range(9):
+            t = j / 8.0
+            big = 760 - 450 * t ** 0.7
+            q = (big * math.cos(a + twist * t), big * math.sin(a + twist * t), -60 + 2150 * t)
+            if p:
+                m.tube("Stone", p, q, r * (1.15 - 0.75 * t), r * (1.05 - 0.75 * t), 8)
+            p = q
+    m.tube("BlackMetal", (0, 0, 1880), (0, 0, 2000), 360, 380, 8)
+    for k in range(8):      # огненная камера за стрельчатыми рёбрами, вокруг башенки и аркбутаны
+        a = 2 * math.pi * k / 8
+        b, d = a + math.pi / 8, a + math.pi / 4
+        c, s = math.cos(a), math.sin(a)
+        m.tube("BlackMetal", (340 * c, 340 * s, 1990), (300 * c, 300 * s, 3050), 34, 28, 6)
+        m.tube("BlackMetal", (300 * c, 300 * s, 3050), (120 * c, 120 * s, 3650), 28, 18, 6)
+        for e in (a, d):
+            m.tube("BlackMetal", (322 * math.cos(e), 322 * math.sin(e), 2650), (310 * math.cos(b), 310 * math.sin(b), 2980), 14, 12, 5)
+        m.tube("BlackMetal", (560 * c, 560 * s, 1150), (520 * c, 520 * s, 3000), 62, 46, 6)
+        m.tube("BlackMetal", (520 * c, 520 * s, 3000), (510 * c, 510 * s, 3900 + 300 * (k % 2)), 60, 3, 6)
+        for z in (2250, 2800):
+            m.tube("BlackMetal", (530 * c, 530 * s, z), (315 * c, 315 * s, z + 260), 20, 16, 5)
+        for z in (1900, 2500, 3000):
+            m.tube("Brass", (525 * c, 525 * s, z), (525 * c, 525 * s, z + 24), 72, 72, 6)
+    m.tube("Glow", (0, 0, 2000), (0, 0, 2500), 130, 170, 10)
+    m.tube("Glow", (0, 0, 2500), (0, 0, 3200), 170, 10, 10)
+    for z, r in ((3050, 320), (3650, 215), (4700, 170), (5500, 120)):
+        ring(m, "Brass", (0, 0, z), r, 16, 16)
+        m.tube("BlackMetal", (0, 0, z - 20), (0, 0, z + 30), r * 0.98, r * 0.9, 8)
+    m.tube("BlackMetal", (0, 0, 3600), (0, 0, 5500), 190, 100, 8)
+    m.tube("BlackMetal", (0, 0, 5500), (0, 0, 7800), 100, 5, 8)
+    for z, r, h in ((3660, 205, 900), (4700, 165, 800), (5500, 115, 700)):
+        for k in range(8):
+            a = 2 * math.pi * k / 8 + math.pi / 8
+            c, s = math.cos(a), math.sin(a)
+            m.tube("BlackMetal", (r * c, r * s, z), (r * 1.04 * c, r * 1.04 * s, z + h), 20, 2, 5)
+    for k in range(4):      # узкие окна с холодной Жилой
+        a = math.pi * k / 2
+        m.box("Vein", (172 * math.cos(a), 172 * math.sin(a), 4150), (12, 26, 620), math.degrees(a))
+    return m
+
+
 MESHES = {
     # имя: (функция, коллизия)
+    "SM_Kit_ShrineSpire": (shrine_spire, "complex"),
     "SM_Kit_StationPlatform": (platform, "none"),
     "SM_Kit_StationCanopy": (canopy, "none"),
     "SM_Kit_StationCanopyZaimka": (lambda: canopy("СМОЛЯНАЯ ЗАИМКА"), "none"),
