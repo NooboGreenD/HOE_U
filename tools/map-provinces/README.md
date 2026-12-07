@@ -14,3 +14,5 @@ Order (run from repo root; scratch dir `tools/map-provinces/work/` is git-ignore
 
 `labels_1x.npz` — committed copy of `work/labels_final2.npy` (uint8, 0 = sea, 1…21 = order in provinces.json):
 `np.save('tools/map-provinces/work/labels_final2.npy', np.load('tools/map-provinces/labels_1x.npz')['labels'])`.
+
+**If `work/` is gone** (it is scratch): `assemble.py` reuses committed tiles from `docs/assets/maps/provinces/` for provinces without a fresh `work/prov_out/<ID>.png`, so you only need `work/manifest.json` (= copy of `provinces.json`), `work/labels_final2.npy` (from `labels_1x.npz`) and the new AI outputs. `work/ref04.png` is needed only for provinces that have no tile yet. To redo a tiled province, build its magenta input from the committed tile (paste tile by alpha onto a magenta canvas of size `crop×4`, at `offset_px − crop×4`).
