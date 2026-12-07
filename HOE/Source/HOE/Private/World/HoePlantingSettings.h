@@ -38,6 +38,10 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = Settings)
 	EHoePlantingPlace Place = EHoePlantingPlace::Forest;
 
+	/** В каких биомах сажать: сумма степеней двойки по номерам UHoeBiomeMap (1 бор, 2 вереск, 4 грибная низина, 8 луг). 0: везде. */
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = Settings, meta = (ClampMin = "0"))
+	int32 Biomes = 0;
+
 	/** Шаг решётки. */
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = Settings, meta = (ClampMin = "50"))
 	double StepCm = 600.0;

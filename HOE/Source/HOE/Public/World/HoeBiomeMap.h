@@ -5,7 +5,7 @@
 
 /**
  * Что где растёт в провинции: высота земли, густота леса и расстояние до дорог, рек и домов (docs/41 §5.3).
- * Файл пишет tools/ue-editor/build_w05_nature.py, читает узел PCG «HOE: посадка». Не зависит от видеокарты,
+ * Файл пишет tools/ue-editor/build_west_nature.py, читает узел PCG «HOE: посадка». Не зависит от видеокарты,
  * поэтому сервер и клиент сажают одинаковый лес.
  */
 UCLASS(BlueprintType)
@@ -20,6 +20,8 @@ public:
 		double Z = 0.0;
 		float Forest = 0.0f;
 		float ClearCm = 0.0f;
+		/** 0 бор, 1 вереск, 2 грибная низина, 3 луг: те же числа в tools/world/west.py. */
+		uint8 Biome = 0;
 	};
 
 	static constexpr float MaxClearCm = 6375.0f;
@@ -32,7 +34,7 @@ public:
 	double GetGroundZ(double X, double Y) const;
 
 	void Store(const FVector2D& InOrigin, double InCellCm, int32 InSizeX, int32 InSizeY, const TArray<float>& HeightsCm,
-		const TArray<uint8>& InForest, const TArray<uint8>& InClear);
+		const TArray<uint8>& InForest, const TArray<uint8>& InClear, const TArray<uint8>& InBiome);
 
 	virtual void PostLoad() override;
 
@@ -66,7 +68,12 @@ private:
 	UPROPERTY()
 	TArray<uint8> PackedClear;
 
+	/** Пусто, если на карте один бор. */
+	UPROPERTY()
+	TArray<uint8> PackedBiome;
+
 	TArray<uint16> Heights;
 	TArray<uint8> Forest;
 	TArray<uint8> Clear;
+	TArray<uint8> Biome;
 };

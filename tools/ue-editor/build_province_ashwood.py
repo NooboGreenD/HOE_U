@@ -185,11 +185,11 @@ def slope(x, y):
 # ---------------------------------------------------------------------------
 # Материал земли и вода
 # ---------------------------------------------------------------------------
-def build_landscape_material():
-    """Мох и хвоя пятнами шума, камень по уклону, слой Track (тропы и дороги) можно дорисовать кистью в редакторе."""
+def build_landscape_material(name="M_Ashwood_Landscape", tint=None):
+    """Мох и хвоя пятнами шума, камень по уклону, слой Track (тропы и дороги) можно дорисовать кистью в редакторе. tint меняет цвет почвы по месту."""
     U, P = unreal, unreal.MaterialProperty
     e, op, sat = base._expr, base._op, base._saturate
-    g = base._new_material("M_Ashwood_Landscape")
+    g = base._new_material(name)
     tex = base.eal.load_asset("/Engine/EngineMaterials/Good64x64TilingNoiseHighFreq")
     wp = e(g, U.MaterialExpressionWorldPosition, -2000, 600)
     xy = e(g, U.MaterialExpressionComponentMask, -1800, 600, r=True, g=True, b=False, a=False)
@@ -219,6 +219,8 @@ def build_landscape_material():
     track = e(g, U.MaterialExpressionLandscapeLayerSample, -1000, 900, parameter_name="Track")
     worn = contrast(op(g, Add, -950, 900, track, op(g, Mul, -1000, 1000, n, None, const_b=0.5)), 0.55, 2.6, 400)
     c = op(g, Lerp, -300, -400, col("MossColor", (0.052, 0.050, 0.022), -500), col("NeedleColor", (0.235, 0.072, 0.020), -350), litter)
+    if tint:
+        c = tint(g, c, litter, wp, xy, col)
     c = op(g, Lerp, -180, -250, c, col("StoneColor", (0.115, 0.106, 0.092), -200), rocky)
     c = op(g, Lerp, -60, -100, c, col("PathColor", (0.105, 0.072, 0.046), -50), worn)
     fine = op(g, Lerp, -500, 800, s[2], s[3], None, const_alpha=0.65)

@@ -31,6 +31,7 @@ bool UHoeBiomeMap::Sample(double X, double Y, FSample& Out) const
 	Out.Z = MinZ + StepZ * Bilinear(Heights, Index, SizeX, U - IX, V - IY);
 	Out.Forest = static_cast<float>(Bilinear(Forest, Index, SizeX, U - IX, V - IY) / 255.0);
 	Out.ClearCm = static_cast<float>(Bilinear(Clear, Index, SizeX, U - IX, V - IY) / 255.0) * MaxClearCm;
+	Out.Biome = Biome.IsEmpty() ? 0 : Biome[Index];
 	return true;
 }
 
@@ -41,9 +42,9 @@ double UHoeBiomeMap::GetGroundZ(double X, double Y) const
 }
 
 void UHoeBiomeMap::Store(const FVector2D& InOrigin, double InCellCm, int32 InSizeX, int32 InSizeY, const TArray<float>& HeightsCm,
-	const TArray<uint8>& InForest, const TArray<uint8>& InClear)
+	const TArray<uint8>& InForest, const TArray<uint8>& InClear, const TArray<uint8>& InBiome)
 {
-	check(HeightsCm.Num() == InSizeX * InSizeY && InForest.Num() == HeightsCm.Num() && InClear.Num() == HeightsCm.Num());
+	check(HeightsCm.Num() == InSizeX * InSizeY && InForest.Num() == HeightsCm.Num() && InClear.Num() == HeightsCm.Num() && (InBiome.IsEmpty() || InBiome.Num() == HeightsCm.Num()));
 	Modify();
 	Origin = InOrigin;
 	CellCm = InCellCm;
@@ -65,6 +66,11 @@ void UHoeBiomeMap::Store(const FVector2D& InOrigin, double InCellCm, int32 InSiz
 	Pack(PackedHeights, Delta);
 	Pack(PackedForest, InForest);
 	Pack(PackedClear, InClear);
+	PackedBiome.Empty();
+	if (!InBiome.IsEmpty())
+	{
+		Pack(PackedBiome, InBiome);
+	}
 	Unpack();
 	MarkPackageDirty();
 }
@@ -85,6 +91,13 @@ bool UHoeBiomeMap::Unpack()
 		|| !FOodleCompressedArray::DecompressToTArray(Clear, PackedClear) || Heights.Num() != Num || Forest.Num() != Num || Clear.Num() != Num)
 	{
 		Heights.Empty();
+		return false;
+	}
+	Biome.Empty();
+	if (!PackedBiome.IsEmpty() && (!FOodleCompressedArray::DecompressToTArray(Biome, PackedBiome) || Biome.Num() != Num))
+	{
+		Heights.Empty();
+		Biome.Empty();
 		return false;
 	}
 	uint16 Last = 0;

@@ -6,8 +6,13 @@
   B ring     смоляной хутор: дома кольцом лицом к колодцу, частокол с двумя воротами, печи снаружи
   C river    сплавное село: улица вдоль берега, спуск брёвен, плоты, причал, мост к капищу на другом берегу
   halt       полустанок: сторожка, вышка, водоколонка
+Образцы Прибрежья (ref-40, 42, 43, 45):
+  station с промыслом "market"   посад: вместо печей торг, вместо капища башня барона и молельня; "customs": то же с таможенным двором
+  harbour    гавань: каменная набережная полукругом, дома дугами лицом к воде, причалы, мол с маяком, башня на холме
+  toll       застава на тракте: шлагбаум, сторожка, вышка
+  shrine     Осколок под присмотром Синода на открытом холме
 
-Здесь нет движка: только стандартная библиотека. Места на W05 задаёт w05_settlements.py.
+Здесь нет движка: только стандартная библиотека. Места на W05 задаёт west_settlements.py.
 """
 import math
 import os
@@ -22,7 +27,7 @@ SIZE = {
     "Cabin": (4.3, 3.2), "House": (4.6, 4.0), "Barn": (6.5, 4.6), "OpenShed": (5.6, 3.4), "Lookout": (3.4, 3.4), "StationHouse": (2.4, 1.6), "Well": (2.0, 2.0),
     "Beds": (3.2, 2.4), "Rack": (2.2, 0.9), "LogPile": (3.2, 1.8), "PlankStack": (2.2, 1.0), "SawBench": (3.4, 0.8), "Cart": (2.6, 1.0),
     "Kiln": (3.3, 2.8), "Still": (1.0, 1.0), "ShardEgg": (3.5, 3.5), "Contracts": (1.0, 0.5), "Shrine": (1.0, 1.0),
-    "Workbench": (1.2, 0.8),
+    "Workbench": (1.2, 0.8), "Keep": (8.6, 8.6), "Stall": (1.9, 1.5), "Crane": (3.0, 1.8), "Lighthouse": (4.2, 4.2), "NetRack": (2.6, 0.7),
 }
 OPEN = tuple(bp.W05)                            # здания с интерьером, размеры берутся из их планов (docs/41 §5.5)
 SIZE.update({k: b.half_size() for k, b in bp.load().items()})
@@ -33,7 +38,7 @@ BUILT = HOUSES + OPEN[1:] + ("Barn",)
 PORCH = 2.2                                     # ступени крыльца выходят за стену
 # Набор узла: без него поселение ранга 2 и выше не принимается (docs/17 §2, docs/19 §1). Алтарь стоит в молельне, верстак в кузне.
 HUB_SET = ("Contracts", "Store", "Tavern", "Infirmary", "Chapel", "Forge")
-TALL = ("Lookout", "Chapel")                    # вертикаль, по которой посёлок узнают издали
+TALL = ("Lookout", "Chapel", "Keep", "Lighthouse")                    # вертикаль, по которой посёлок узнают издали
 WIND = (0.94, 0.34)                             # куда дует: дым печей уходит от домов
 
 
@@ -105,9 +110,9 @@ class Plan:
                 continue
             self.add("Fence", a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, yaw)
 
-    def deck(self, n):
+    def deck(self, n, share=0.27):
         """Дома посёлка: примерно 27 % изб открыты, остальные жилые дома закрыты (docs/19 §1)."""
-        opened = max(1, round(0.27 * n))
+        opened = max(1, round(share * n))
         shut = round(0.2 * n)
         out = ["Izba"] * opened + ["IzbaShut"] * shut + [self.rng.choice(("Cabin", "Cabin", "House")) for _ in range(n - opened - shut)]
         self.rng.shuffle(out)
@@ -197,6 +202,29 @@ class Plan:
         else:
             self.pad([(u, v)], 18.0, slope)
 
+    def market(self, u, v, rows=2):
+        """Торг: ряды прилавков под навесами, телеги, общий стол объявлений уже стоит на площади."""
+        for k in range(5):
+            for j in range(rows):
+                self.add("Stall", u + (k - 2) * 6.0, v + j * 9.0, 90 if j % 2 == 0 else -90)
+        self.add("Cart", u - 17.5, v + 3.0, 80)
+        self.add("Cart", u + 17.5, v + 6.0, 105)
+        for side in (-1, 1):
+            self.lamp(u + side * 15.0, v - 4.0, 90)
+        self.pad([(u, v + 4.5)], 24.0, 22.0)
+        self.streets.append(([(u - 13.0, v + 4.5), (u + 13.0, v + 4.5)], 3.0))
+
+    def keep_yard(self, u, v, yaw, slope=26.0):
+        """Башня барона на подсыпке и молельня рядом. Вход со стороны yaw, места столько же, сколько у капища."""
+        a = math.radians(yaw)
+        e = (math.cos(a), math.sin(a))
+        self.add("Keep", u, v, yaw)
+        self.add("Chapel", u + e[0] * 27 - e[1] * 17, v + e[1] * 27 + e[0] * 17, yaw - 90)
+        self.street([(u + e[0] * 11, v + e[1] * 11), (u + e[0] * 42, v + e[1] * 42)], 2.5)
+        for side in (-1, 1):
+            self.add("Brazier", u + e[0] * 11 - side * e[1] * 4, v + e[1] * 11 + side * e[0] * 4, 0)
+        self.pad([(u + e[0] * 19 - e[1] * 7, v + e[1] * 19 + e[0] * 7)], 34.0, slope)
+
     # --- проверки ----------------------------------------------------------
     def corners(self, item, grow=0.0):
         kind, u, v, yaw = item
@@ -217,7 +245,7 @@ class Plan:
     def check(self):
         """Правило §5.4 как проверка. Пустой список: посёлок можно строить."""
         bad, kinds = [], [i[0] for i in self.items]
-        lo, hi = {0: (1, 3), 1: (3, 12), 2: (8, 40)}[self.rank]
+        lo, hi = {0: (0, 3), 1: (3, 12), 2: (8, 40), 3: (40, 90)}[self.rank]
         if not lo <= len(self.houses()) <= hi:
             bad.append("домов %d, нужно от %d до %d" % (len(self.houses()), lo, hi))
         if self.rank >= 2:
@@ -227,7 +255,7 @@ class Plan:
         if self.rank >= 1 and "Well" not in kinds:
             bad.append("нет колодца")
         share = kinds.count("Izba") / max(1, len(self.houses()))
-        if self.rank >= 1 and not 0.18 <= share <= 0.35:
+        if self.rank >= 1 and not (0.1 if self.rank > 2 else 0.18) <= share <= 0.35:
             bad.append("открытых домов %.0f %%, нужно 20-30" % (100 * share))
         if self.rank >= 1 and not any(k in kinds for k in ("Forge", "Store")):
             bad.append("нет ни кузни, ни лавки")
@@ -284,7 +312,7 @@ def overlap(p, q):
 # ---------------------------------------------------------------------------
 # Образцы
 # ---------------------------------------------------------------------------
-def station(plan, yards):
+def station(plan, yards, trade="tar"):
     """A. Начало осей в AHoeStationHub: u по ходу поезда, v от рельсов за перрон. Перрон занимает u от -80 до 8, v до 6."""
     p, street = plan, 62.0
     deck = p.deck(yards)
@@ -320,9 +348,16 @@ def station(plan, yards):
     p.street([(luff, street), (log_u, street - 8)], 3.0)
     p.log_yard(log_u, street - 8)
     p.pad([(log_u, street - 8)], 20.0, 25.0)
-    p.tar_works(tar_u, street + 8, 3)
     p.street([(-40.0, street), (-40.0, 98), (-20, 126)], 2.0)                  # тропа к капищу между дворами
-    p.holy_place(-20.0, 168.0, -90)
+    if trade == "tar":
+        p.tar_works(tar_u, street + 8, 3)
+        p.holy_place(-20.0, 168.0, -90)
+    else:
+        p.market(tar_u, street + 10, 2)
+        p.keep_yard(-20.0, 168.0, -90)
+        if trade == "customs":
+            p.add("Warehouse", tar_u + 4 * down, street - 24.0, 90)
+            p.pad([(tar_u + 4 * down, street - 24.0)], 20.0, 14.0)
     p.stumps(-20, 70, 85, 135, 46)
     return p
 
@@ -499,6 +534,107 @@ def halt(plan):
     return p
 
 
+BASIN = 170.0           # радиус гавани, м
+
+
+def harbour(plan, houses):
+    """D. Начало осей в середине гавани: u на восток, v от моря на берег. Набережная идёт по полукругу радиуса BASIN."""
+    p, R = plan, BASIN
+
+    def polar(g, r, side=0.0):
+        c, s = math.cos(math.radians(g)), math.sin(math.radians(g))
+        return r * c - side * s, r * s + side * c
+
+    def arc(r, a=0.0, b=180.0, step=7.5):
+        n = max(1, round((b - a) / step))
+        return [polar(a + (b - a) * k / n, r) for k in range(n + 1)]
+    # Площадка под город, потом чаша гавани: у набережной земля обрывается в воду.
+    p.pad(arc(R + 68, 4, 176), 66.0, 55.0)
+    p.pad([(0, 0)], R - 4.0, 5.0)
+    n = round(math.pi * R / 12.0)
+    for k in range(n):
+        g = 180.0 * (k + 0.5) / n
+        p.add("Quay", *polar(g, R), g + 180)
+    # Мол продолжает круг в море; вход в гавань с юга.
+    for a, b in ((-62, 0), (180, 246)):
+        m = round(math.radians(b - a) * R / 12.0)
+        for k in range(m):
+            g = a + (b - a) * (k + 0.5) / m
+            p.add("Mole", *polar(g, R + 3), g + 180)
+    p.add("Lighthouse", *polar(-60, R + 3), 120)
+    for g in (36, 63, 117, 144):
+        p.add("Pier", *polar(g, R - 20), g + 180)
+        for side in (-1, 1):
+            p.add("Boat", *polar(g, R - p.rng.uniform(14, 30), side * 4.6), g + 90 + p.rng.uniform(-8, 8))
+    p.add("Ship", *polar(90, R - 14), 0)
+    p.add("Ship", *polar(150, 70), 65)
+    p.add("Ship", *polar(30, 60), -20)
+    for g in (80, 101, 52):
+        p.add("Crane", *polar(g, R + 5.2), g + 180)
+    for g in (44, 70, 110, 134, 151):
+        p.add("NetRack", *polar(g, R + 9), g + 90)
+    radial = (45.0, 90.0, 135.0)
+    rows = [R + 17.0, R + 57.0, R + 93.0]
+    for front in rows:
+        p.street(arc(front - 4.5, 8, 172), 3.6)
+    for g in radial:
+        p.street([polar(g, R + 12), polar(g, R + 122)], 3.2)
+    p.street([polar(90, R + 120), polar(90, R + 150)], 3.2)
+    services = [["Tavern", "Warehouse", "RaftOffice", "Store", "Tavern", "Warehouse"], ["Forge", "Infirmary", "Chapel", "Store"], []]
+    deck = p.deck(houses, 0.16)
+    for front, big in zip(rows, services):
+        spans = list(zip((10.0,) + radial, radial + (170.0,)))
+        for j, (a, b) in enumerate(spans):
+            edge = math.degrees(4.6 / front)
+            a, b, kinds = a + edge, b - edge, big[j::4]
+
+            def need(k):
+                return 2 * math.degrees(math.atan((max(SIZE[k][1], 4.5) + 1.6) / front))
+            while deck and sum(map(need, kinds)) + need(deck[-1]) < b - a:
+                kinds.append(deck.pop())
+            p.rng.shuffle(kinds)
+            space, g = (b - a - sum(map(need, kinds))) / (len(kinds) + 1), a
+            for k in kinds:
+                g += space
+                mid = g + need(k) / 2
+                p.add(k, *polar(mid, front + PORCH + 0.4 + SIZE[k][0]), mid + 180)
+                g += need(k)
+    for k in range(15):
+        g = 12.0 + 156.0 * k / 14
+        if min(abs(g - x) for x in radial) > 2.0:
+            p.lamp(*polar(g, R + 10.6), g + 180)
+            p.lamp(*polar(g, rows[1] - 1.2), g + 180)
+    p.add("Well", *polar(90, R + 12.4, 6.0), 0)
+    p.add("Contracts", *polar(90, R + 12.6, -6.4), 270)
+    # Башня барона над городом.
+    u, v = polar(66, R + 176)
+    p.add("Keep", u, v, 246)
+    p.pad([(u, v)], 22.0, 40.0)
+    p.street([polar(90, R + 150), polar(78, R + 165), polar(66, R + 164)], 2.4)
+    return p
+
+
+def toll(plan):
+    """Застава: начало осей на тракте, u вдоль него."""
+    p = plan
+    p.pad([(0, 0)], 24.0, 22.0)
+    p.street([(-24, 0), (24, 0)], 3.4)
+    p.add("Barrier", 0, 0, 90)
+    p.add("Cabin", -8.0, 11.0, -90)
+    p.add("Lookout", 9.0, 11.0, 0)
+    p.add("LogPile", -17.0, 11.0, 90)
+    p.add("Cart", 14.0, -7.0, 12)
+    for u in (-5, 5):
+        p.lamp(u, -5.2, 90)
+    return p
+
+
+def shrine(plan):
+    """Осколок в кольце огней, молельня Синода рядом, тропа на юг."""
+    plan.holy_place(0.0, 0.0, 90, True, 30.0)
+    return plan
+
+
 def choose(rank, station_m, river_m):
     """Какой образец подходит месту: станция рядом, берег рядом или хутор."""
     if station_m < 250:
@@ -509,7 +645,7 @@ def choose(rank, station_m, river_m):
 def draw_svg(plans, path):
     """Чертёж для просмотра: каждый посёлок в своих осях, 2 пикселя на метр."""
     colors = {"Fence": "#9a7b4f", "Palisade": "#5b4226", "Gate": "#d08020", "LampPost": "#ffb000", "Stump": "#c8b090", "Kiln": "#c04020",
-              "ShardEgg": "#10b0c0", "Brazier": "#ff8030", "Well": "#3060d0", "Beds": "#70a050", "Chapel": "#404060", "Bridge": "#907050"}
+              "ShardEgg": "#10b0c0", "Brazier": "#ff8030", "Well": "#3060d0", "Beds": "#70a050", "Chapel": "#404060", "Bridge": "#907050", "Quay": "#888", "Mole": "#555", "Ship": "#822", "Keep": "#666"}
     out, y0, width = [], 0, 1000
     for p in plans:
         out.append('<g transform="translate(500,%d) scale(2)"><text x="-240" y="-150" font-size="9">%s «%s», %s, ранг %d, домов %d</text>'

@@ -3,7 +3,7 @@
 #include "GameFramework/Actor.h"
 #include "HoeDistrictMap.generated.h"
 
-/** Район провинции. */
+/** Район провинции. На бесшовной карте районы нескольких провинций лежат в одном списке. */
 USTRUCT(BlueprintType)
 struct FHoeDistrict
 {
@@ -16,6 +16,10 @@ struct FHoeDistrict
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
 	FString Title;
 
+	/** Провинция района; пусто: ProvinceTitle карты. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
+	FString Province;
+
 	/** Строка под названием: чем район известен. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
 	FString Subtitle;
@@ -26,7 +30,7 @@ struct FHoeDistrict
 };
 
 /**
- * Районы провинции (docs/41 §5.2). Лежит на карте один на провинцию, по сети не передаётся: данные у клиента и сервера общие.
+ * Районы провинции (docs/41 §5.2). Лежит на карте один, по сети не передаётся: данные у клиента и сервера общие.
  * Название при входе показывает AHoeHUD.
  */
 UCLASS()

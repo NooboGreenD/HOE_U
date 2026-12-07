@@ -287,13 +287,13 @@ bool UHoeWorldBuilderLibrary::ShapeLandscape(UObject* WorldContext, const FStrin
 }
 
 bool UHoeWorldBuilderLibrary::FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* Map, const FHoeLandscapeGrid& Grid, const TArray<float>& Forest,
-	const TArray<FHoeTrackStroke>& Obstacles)
+	const TArray<FHoeTrackStroke>& Obstacles, const TArray<uint8>& Biomes)
 {
 	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
 	TActorIterator<ALandscape> Landscape(World);
 	ULandscapeInfo* Info = World && Landscape ? Landscape->GetLandscapeInfo() : nullptr;
 	const FFineGrid Fine(Grid);
-	if (!Map || !Info || Forest.Num() != Grid.CoarseX * Grid.CoarseY)
+	if (!Map || !Info || Forest.Num() != Grid.CoarseX * Grid.CoarseY || (!Biomes.IsEmpty() && Biomes.Num() != Forest.Num()))
 	{
 		UE_LOG(LogHoeWorldBuilder, Error, TEXT("FillBiomeMap: нужны карта, ландшафт и %d x %d значений леса"), Grid.CoarseX, Grid.CoarseY);
 		return false;
@@ -334,7 +334,18 @@ bool UHoeWorldBuilderLibrary::FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* 
 			});
 		}
 	}
-	Map->Store(Grid.Origin, Grid.QuadCm, Fine.SizeX, Fine.SizeY, Heights, Wood, Clear);
+	TArray<uint8> Biome;
+	if (!Biomes.IsEmpty())
+	{
+		Biome.SetNumUninitialized(Num);
+		for (int32 Index = 0; Index < Num; ++Index)
+		{
+			const int32 CX = FMath::Min((Index % Fine.SizeX + Grid.Upsample / 2) / Grid.Upsample, Grid.CoarseX - 1);
+			const int32 CY = FMath::Min((Index / Fine.SizeX + Grid.Upsample / 2) / Grid.Upsample, Grid.CoarseY - 1);
+			Biome[Index] = Biomes[CY * Grid.CoarseX + CX];
+		}
+	}
+	Map->Store(Grid.Origin, Grid.QuadCm, Fine.SizeX, Fine.SizeY, Heights, Wood, Clear, Biome);
 	return true;
 }
 

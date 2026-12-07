@@ -32,7 +32,8 @@ struct FHoeRailLine
 
 /**
  * Сеть путей провинции (docs/41 §4): направленный граф без тупиков, по линии ездят только вперёд.
- * Маршрут поезда: от стрелки 0 по выбранным линиям, пока он снова не придёт в стрелку 0.
+ * Маршрут поезда: от стрелки 0 по выбранным линиям, пока он снова не придёт в стрелку 0. Если стрелка ведёт туда, где поезд
+ * на этом маршруте уже был, он берёт следующую линию: две ветки не закольцуют его мимо дома.
  * Положение стрелок хранит сервер; поезд принимает его, когда отходит от станции, и реплицирует вместе со своей дистанцией.
  */
 UCLASS()
@@ -62,8 +63,14 @@ public:
 	/** Сервер: перевести стрелку перегона на следующий вариант. */
 	void CycleSwitch(int32 Section);
 
-	/** Собрать замкнутый маршрут. OutSectionStarts: дистанция начала каждого перегона, -1 для тех, что не попали в маршрут. */
-	void BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<float>& OutSectionStarts) const;
+	/**
+	 * Собрать замкнутый маршрут. OutSectionStarts: дистанция начала каждого перегона, -1 для тех, что не попали в маршрут.
+	 * OutPointStarts: дистанция каждой точки и длина всего маршрута последним числом. На десятках километров float теряет сантиметры.
+	 */
+	void BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<double>& OutSectionStarts, TArray<double>& OutPointStarts) const;
+
+	/** Длина отрезка маршрута от точки Index до доли Alpha, см. Точно на маршрутах в десятки километров, где float сплайна уже груб. */
+	static double GetRouteSegmentLength(const USplineComponent& Route, int32 Index, double Alpha = 1.0);
 
 protected:
 	virtual void BeginPlay() override;

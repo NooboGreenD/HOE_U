@@ -86,25 +86,41 @@ TArray<const FHoeRailLine*> AHoeRailNetwork::WalkRoute(const TArray<uint8>& Vari
 {
 	TArray<const FHoeRailLine*> Route;
 	const int32 Num = GetNumSections();
+	TBitArray<> Visited(false, Num);
 	int32 Section = 0;
 	do
 	{
-		const FHoeRailLine* Line = FindLine(Section, Variants.IsValidIndex(Section) ? Variants[Section] : 0);
-		if (!Line || Line->Points.Num() < 2 || Route.Num() >= Num)
+		Visited[Section] = true;
+		const int32 Count = CountVariants(Section);
+		const int32 First = Variants.IsValidIndex(Section) ? Variants[Section] : 0;
+		const FHoeRailLine* Line = nullptr;
+		int32 Next = INDEX_NONE;
+		for (int32 Step = 0; Step < Count && !Line; ++Step)
+		{
+			const FHoeRailLine* Option = FindLine(Section, (First + Step) % Count);
+			Next = (Option->NextSection == INDEX_NONE) ? (Section + 1) % Num : Option->NextSection;
+			if (Option->Points.Num() > 1 && (Next == 0 || (Visited.IsValidIndex(Next) && !Visited[Next])))
+			{
+				Line = Option;
+			}
+		}
+		if (!Line)
 		{
 			UE_LOG(LogHoeRail, Error, TEXT("[HOE] Маршрут не замкнут: тупик или круг мимо начала у стрелки %d"), Section);
 			return {};
 		}
 		Route.Add(Line);
-		Section = (Line->NextSection == INDEX_NONE) ? (Section + 1) % Num : Line->NextSection;
+		Section = Next;
 	}
 	while (Section != 0);
 	return Route;
 }
 
-void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<float>& OutSectionStarts) const
+void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<double>& OutSectionStarts,
+	TArray<double>& OutPointStarts) const
 {
 	OutSectionStarts.Reset();
+	OutPointStarts.Reset();
 	if (!OutRoute)
 	{
 		return;
@@ -125,10 +141,35 @@ void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent
 	}
 	OutRoute->SetClosedLoop(true, false);
 	OutRoute->UpdateSpline();
+	double Total = 0.0;
+	for (int32 Index = 0; Index < OutRoute->GetNumberOfSplinePoints(); ++Index)
+	{
+		OutPointStarts.Add(Total);
+		Total += GetRouteSegmentLength(*OutRoute, Index);
+	}
+	OutPointStarts.Add(Total);
 	for (const int32 Point : FirstPoints)
 	{
-		OutSectionStarts.Add(Point == INDEX_NONE ? -1.0f : OutRoute->GetDistanceAlongSplineAtSplinePoint(Point));
+		OutSectionStarts.Add(Point == INDEX_NONE ? -1.0 : OutPointStarts[Point]);
 	}
+}
+
+double AHoeRailNetwork::GetRouteSegmentLength(const USplineComponent& Route, int32 Index, double Alpha)
+{
+	const int32 Next = (Index + 1) % FMath::Max(1, Route.GetNumberOfSplinePoints());
+	const FVector P0 = Route.GetLocationAtSplinePoint(Index, ESplineCoordinateSpace::World);
+	const FVector P1 = Route.GetLocationAtSplinePoint(Next, ESplineCoordinateSpace::World);
+	const FVector T0 = Route.GetLeaveTangentAtSplinePoint(Index, ESplineCoordinateSpace::World);
+	const FVector T1 = Route.GetArriveTangentAtSplinePoint(Next, ESplineCoordinateSpace::World);
+	// Квадратура Гаусса по пяти точкам.
+	static constexpr double Nodes[] = { 0.0, 0.5384693101056831, -0.5384693101056831, 0.9061798459386640, -0.9061798459386640 };
+	static constexpr double Weights[] = { 0.5688888888888889, 0.4786286704993665, 0.4786286704993665, 0.2369268850561891, 0.2369268850561891 };
+	double Length = 0.0;
+	for (int32 Node = 0; Node < UE_ARRAY_COUNT(Nodes); ++Node)
+	{
+		Length += Weights[Node] * FMath::CubicInterpDerivative(P0, T0, P1, T1, 0.5 * Alpha * (1.0 + Nodes[Node])).Size();
+	}
+	return 0.5 * Alpha * Length;
 }
 
 void AHoeRailNetwork::BeginPlay()

@@ -91,6 +91,10 @@ bool FHoePlantingElement::ExecuteInternal(FPCGContext* Context) const
 			{
 				continue;
 			}
+			if (Settings->Biomes != 0 && !(Settings->Biomes & (1 << FMath::Min<int32>(Here.Biome, 30))))
+			{
+				continue;
+			}
 			float Cover = GetCover(Settings->Place, Here.Forest, X, Y);
 			const double Reach = FMath::Max(Foot, 400.0);
 			UHoeBiomeMap::FSample East, West, South, North;

@@ -72,22 +72,24 @@ private:
 
 	/** Замкнутый путь поезда: маршрут по сети путей, а на карте без сети тестовое кольцо станции. */
 	const USplineComponent* GetTrack() const;
-	float GetTrackLengthCm() const;
-	FVector GetTrackLocation(float DistanceCm) const;
+	double GetTrackLengthCm() const;
+	FVector GetTrackLocation(double DistanceCm) const;
 
 	/** Собрать маршрут заново, если сменились стрелки. */
 	void RefreshRoute();
 	/** Сервер: принять положение стрелок для перегонов, на которых сейчас нет ни одного вагона. */
 	void ApplySwitches();
 	/** Сервер: расстояние до следующей остановки по ходу; для кольца полный круг. */
-	float FindNextStop(AHoeStationHub*& OutHub) const;
+	/** Дистанция перрона на текущем маршруте. */
+	double GetDockCm(const AHoeStationHub& Hub) const;
+	double FindNextStop(AHoeStationHub*& OutHub) const;
 	void ArriveAtStop();
 	FString GetPlaceName() const;
 
-	void UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec);
+	void UpdateCarsAlongSpline(double HeadSplineDistanceCm, float SpeedCmPerSec);
 	void SweepAndClearTrackObstacles();
-	static float WrapSplineDistance(float DistanceCm, float LoopLengthCm);
-	static float ShortestLoopDelta(float FromCm, float ToCm, float LoopLengthCm);
+	static double WrapSplineDistance(double DistanceCm, double LoopLengthCm);
+	static double ShortestLoopDelta(double FromCm, double ToCm, double LoopLengthCm);
 
 	UPROPERTY(ReplicatedUsing = OnRep_StationHub)
 	TObjectPtr<AHoeStationHub> StationHub;
@@ -108,7 +110,8 @@ private:
 	TObjectPtr<USplineComponent> RouteSpline;
 
 	TArray<uint8> BuiltSwitches;
-	TArray<float> SectionStartsCm;
+	TArray<double> SectionStartsCm;
+	TArray<double> PointStartsCm;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Cars)
 	TArray<TObjectPtr<AHoeTrainCar>> Cars;
@@ -117,7 +120,7 @@ private:
 	EHoeTrainState TrainState = EHoeTrainState::Docked;
 
 	UPROPERTY(Replicated)
-	float ReplicatedDistanceCm = 0.0f;
+	double ReplicatedDistanceCm = 0.0;
 
 	UPROPERTY(Replicated)
 	float ReplicatedSpeedCmPerSec = 0.0f;
@@ -128,11 +131,11 @@ private:
 	/** Защита от повторного удара скотосбрасывателя в соседнем кадре (сервер). */
 	TMap<TWeakObjectPtr<AActor>, double> LastCowcatcherHitTime;
 
-	float LocalDistanceCm = 0.0f;
+	double LocalDistanceCm = 0.0;
 	/** Рейс от остановки до остановки (сервер). */
-	float TripStartCm = 0.0f;
-	float TripLengthCm = 0.0f;
-	float TripTravelledCm = 0.0f;
+	double TripStartCm = 0.0;
+	double TripLengthCm = 0.0;
+	double TripTravelledCm = 0.0;
 	TWeakObjectPtr<AHoeStationHub> TargetHub;
 	float DockDwellElapsed = 0.0f;
 	bool bClientDistanceInitialized = false;

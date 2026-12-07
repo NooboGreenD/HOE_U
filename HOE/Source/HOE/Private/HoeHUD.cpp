@@ -739,7 +739,8 @@ void AHoeHUD::DrawDistrictTitle(const APawn& Pawn)
 	// Табличка входа в зону для запада, docs/assets/ui/labels.
 	DrawArt(TEXT("BannerWest"), 500.0f, 90.0f, 920.0f, 225.0f, 0.5f, Alpha);
 	DrawLabel(District.Title, 38, 960.0f, 158.0f, HoeUiArt::Ink.CopyWithNewOpacity(Alpha), 0.5f);
-	DrawLabel(District.Subtitle.IsEmpty() ? Map->ProvinceTitle : FString::Printf(TEXT("%s · %s"), *Map->ProvinceTitle, *District.Subtitle),
+	const FString& Province = District.Province.IsEmpty() ? Map->ProvinceTitle : District.Province;
+	DrawLabel(District.Subtitle.IsEmpty() ? Province : FString::Printf(TEXT("%s · %s"), *Province, *District.Subtitle),
 		17, 960.0f, 230.0f, HoeUiArt::Ink.CopyWithNewOpacity(Alpha), 0.5f);
 }
 

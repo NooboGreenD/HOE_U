@@ -17,6 +17,7 @@
 #include "Security/HoeAntiCheatSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Algo/BinarySearch.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/SplineComponent.h"
@@ -74,7 +75,7 @@ void AHoeTrainSegment::InitStationHub(AHoeStationHub* InHub)
 		Network = AHoeRailNetwork::Find(GetWorld());
 		RefreshRoute();
 		StopTitle = StationHub->StationTitle;
-		TripStartCm = StationHub->GetDockDistanceCm(GetTrack());
+		TripStartCm = GetDockCm(*StationHub);
 		ReplicatedDistanceCm = TripStartCm;
 		LocalDistanceCm = ReplicatedDistanceCm;
 	}
@@ -300,7 +301,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 
 	RefreshRoute();
-	const float LoopLen = GetTrackLengthCm();
+	const double LoopLen = GetTrackLengthCm();
 	if (LoopLen <= 1.0f)
 	{
 		return;
@@ -341,7 +342,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 			TripTravelledCm += ReplicatedSpeedCmPerSec * DeltaTime;
 
 			// Путевые подзоны Пепельного бора (docs/06: Лес Осколков -> Вырубка -> Капище-озеро).
-			const float Progress = Network ? 0.0f : TripTravelledCm / TripLengthCm;
+			const double Progress = Network ? 0.0 : TripTravelledCm / TripLengthCm;
 			int32 TargetSubzone = CurrentSubzoneIndex;
 			if (Progress >= 0.72f)
 			{
@@ -361,7 +362,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 				OnRep_SubzoneIndex();
 			}
 
-			const float RemainingCm = TripLengthCm - TripTravelledCm;
+			const double RemainingCm = TripLengthCm - TripTravelledCm;
 			const float BrakeDistCm = (ReplicatedSpeedCmPerSec * ReplicatedSpeedCmPerSec) / (2.0f * Accel);
 			if (TripTravelledCm > TripLengthCm * 0.35f && RemainingCm <= BrakeDistCm + 15.0f)
 			{
@@ -375,16 +376,16 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		}
 		case EHoeTrainState::Braking:
 		{
-			const float RemainingCm = TripLengthCm - TripTravelledCm;
+			const double RemainingCm = TripLengthCm - TripTravelledCm;
 			if (RemainingCm <= 8.0f)
 			{
 				ArriveAtStop();
 			}
 			else
 			{
-				const float TargetSpeed = FMath::Clamp(FMath::Sqrt(2.0f * Accel * RemainingCm), 55.0f, CruiseSpeed);
+				const float TargetSpeed = FMath::Clamp(static_cast<float>(FMath::Sqrt(2.0 * Accel * RemainingCm)), 55.0f, CruiseSpeed);
 				ReplicatedSpeedCmPerSec = FMath::Min(ReplicatedSpeedCmPerSec, TargetSpeed);
-				const float Step = FMath::Min(RemainingCm, ReplicatedSpeedCmPerSec * DeltaTime);
+				const double Step = FMath::Min<double>(RemainingCm, ReplicatedSpeedCmPerSec * DeltaTime);
 				TripTravelledCm += Step;
 				ReplicatedDistanceCm = WrapSplineDistance(TripStartCm + TripTravelledCm, LoopLen);
 				LocalDistanceCm = ReplicatedDistanceCm;
@@ -401,7 +402,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 			if (ReplicatedSpeedCmPerSec > 0.0f)
 			{
 				ReplicatedSpeedCmPerSec = FMath::Max(0.0f, ReplicatedSpeedCmPerSec - Accel * 1.5f * DeltaTime);
-				TripTravelledCm = FMath::Min(TripLengthCm - 20.0f, TripTravelledCm + ReplicatedSpeedCmPerSec * DeltaTime);
+				TripTravelledCm = FMath::Min<double>(TripLengthCm - 20.0, TripTravelledCm + ReplicatedSpeedCmPerSec * DeltaTime);
 				ReplicatedDistanceCm = WrapSplineDistance(TripStartCm + TripTravelledCm, LoopLen);
 				LocalDistanceCm = ReplicatedDistanceCm;
 			}
@@ -431,8 +432,8 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 	else
 	{
 		LocalDistanceCm = WrapSplineDistance(LocalDistanceCm + ReplicatedSpeedCmPerSec * DeltaTime, LoopLen);
-		const float Drift = ShortestLoopDelta(LocalDistanceCm, ReplicatedDistanceCm, LoopLen);
-		if (FMath::Abs(Drift) > 400.0f)
+		const double Drift = ShortestLoopDelta(LocalDistanceCm, ReplicatedDistanceCm, LoopLen);
+		if (FMath::Abs(Drift) > 400.0)
 		{
 			LocalDistanceCm = ReplicatedDistanceCm;
 		}
@@ -454,24 +455,61 @@ const USplineComponent* AHoeTrainSegment::GetTrack() const
 	return StationHub ? StationHub->GetRailSpline() : nullptr;
 }
 
-float AHoeTrainSegment::GetTrackLengthCm() const
+double AHoeTrainSegment::GetTrackLengthCm() const
 {
+	if (Network)
+	{
+		return PointStartsCm.Num() > 3 ? PointStartsCm.Last() : 0.0;
+	}
 	const USplineComponent* Track = GetTrack();
-	return (Track && Track->GetNumberOfSplinePoints() > 2) ? Track->GetSplineLength() : 0.0f;
+	return (Track && Track->GetNumberOfSplinePoints() > 2) ? Track->GetSplineLength() : 0.0;
 }
 
-FVector AHoeTrainSegment::GetTrackLocation(float DistanceCm) const
+FVector AHoeTrainSegment::GetTrackLocation(double DistanceCm) const
 {
 	const USplineComponent* Track = GetTrack();
-	return Track->GetLocationAtDistanceAlongSpline(
-		WrapSplineDistance(DistanceCm, Track->GetSplineLength()), ESplineCoordinateSpace::World);
+	const double Wrapped = WrapSplineDistance(DistanceCm, GetTrackLengthCm());
+	if (!Network)
+	{
+		return Track->GetLocationAtDistanceAlongSpline(static_cast<float>(Wrapped), ESplineCoordinateSpace::World);
+	}
+
+	// Сплайн принимает дистанцию во float: на маршруте в 80 км вагоны дрожали бы на сантиметр. Считаем от ближайшей точки.
+	const int32 Num = PointStartsCm.Num() - 1;
+	const int32 Index = FMath::Clamp(Algo::UpperBound(PointStartsCm, Wrapped) - 1, 0, Num - 1);
+	const int32 Next = (Index + 1) % Num;
+	const double Along = Wrapped - PointStartsCm[Index];
+	const double Length = FMath::Max(1.0, PointStartsCm[Index + 1] - PointStartsCm[Index]);
+	const FVector P0 = Track->GetLocationAtSplinePoint(Index, ESplineCoordinateSpace::World);
+	const FVector P1 = Track->GetLocationAtSplinePoint(Next, ESplineCoordinateSpace::World);
+	const FVector T0 = Track->GetLeaveTangentAtSplinePoint(Index, ESplineCoordinateSpace::World);
+	const FVector T1 = Track->GetArriveTangentAtSplinePoint(Next, ESplineCoordinateSpace::World);
+	double Alpha = Along / Length;
+	for (int32 Step = 0; Step < 2; ++Step)
+	{
+		const double Speed = FMath::CubicInterpDerivative(P0, T0, P1, T1, Alpha).Size();
+		Alpha = FMath::Clamp(Alpha + (Along - AHoeRailNetwork::GetRouteSegmentLength(*Track, Index, Alpha)) / FMath::Max(1.0, Speed), 0.0, 1.0);
+	}
+	return FMath::CubicInterp(P0, T0, P1, T1, Alpha);
+}
+
+double AHoeTrainSegment::GetDockCm(const AHoeStationHub& Hub) const
+{
+	const USplineComponent* Track = GetTrack();
+	if (!Network || PointStartsCm.Num() < 2)
+	{
+		return Hub.GetDockDistanceCm(Track);
+	}
+	const float Key = Track->FindInputKeyClosestToWorldLocation(Hub.GetDockLocation());
+	const int32 Index = FMath::Clamp(FMath::FloorToInt32(Key), 0, PointStartsCm.Num() - 2);
+	return PointStartsCm[Index] + AHoeRailNetwork::GetRouteSegmentLength(*Track, Index, FMath::Clamp(Key - Index, 0.0f, 1.0f));
 }
 
 void AHoeTrainSegment::RefreshRoute()
 {
 	if (Network && (SectionStartsCm.IsEmpty() || BuiltSwitches != RouteSwitches))
 	{
-		Network->BuildRoute(RouteSwitches, RouteSpline, SectionStartsCm);
+		Network->BuildRoute(RouteSwitches, RouteSpline, SectionStartsCm, PointStartsCm);
 		BuiltSwitches = RouteSwitches;
 	}
 }
@@ -483,16 +521,16 @@ void AHoeTrainSegment::ApplySwitches()
 		return;
 	}
 
-	const float LoopLen = GetTrackLengthCm();
+	const double LoopLen = GetTrackLengthCm();
 	const int32 NumSections = SectionStartsCm.Num();
-	auto SectionAt = [this, LoopLen, NumSections](float DistanceCm)
+	auto SectionAt = [this, LoopLen, NumSections](double DistanceCm)
 	{
-		const float Wrapped = WrapSplineDistance(DistanceCm, LoopLen);
+		const double Wrapped = WrapSplineDistance(DistanceCm, LoopLen);
 		int32 Best = 0;
 		for (int32 Section = 1; Section < NumSections; ++Section)
 		{
-			const float StartCm = SectionStartsCm[Section];
-			if (StartCm >= 0.0f && StartCm <= Wrapped && StartCm > SectionStartsCm[Best])
+			const double StartCm = SectionStartsCm[Section];
+			if (StartCm >= 0.0 && StartCm <= Wrapped && StartCm > SectionStartsCm[Best])
 			{
 				Best = Section;
 			}
@@ -502,9 +540,9 @@ void AHoeTrainSegment::ApplySwitches()
 
 	// Перегоны под составом с запасом: под вагонами стрелку не переводят.
 	TSet<int32> Occupied;
-	const float HeadCm = TripStartCm + GetTrackOffsetCm(AHoeTrainCar::LocomotiveRole) + 2000.0f;
-	const float TailCm = TripStartCm + GetTrackOffsetCm(AHoeTrainCar::NumCars - 1) - 2000.0f;
-	for (float Dist = TailCm; Dist < HeadCm; Dist += 500.0f)
+	const double HeadCm = TripStartCm + GetTrackOffsetCm(AHoeTrainCar::LocomotiveRole) + 2000.0f;
+	const double TailCm = TripStartCm + GetTrackOffsetCm(AHoeTrainCar::NumCars - 1) - 2000.0f;
+	for (double Dist = TailCm; Dist < HeadCm; Dist += 500.0)
 	{
 		Occupied.Add(SectionAt(Dist));
 	}
@@ -520,7 +558,7 @@ void AHoeTrainSegment::ApplySwitches()
 	}
 
 	const int32 CurrentSection = SectionAt(TripStartCm);
-	const float OffsetCm = TripStartCm - SectionStartsCm[CurrentSection];
+	const double OffsetCm = TripStartCm - SectionStartsCm[CurrentSection];
 	const TArray<uint8> Previous = RouteSwitches;
 	RouteSwitches = Wanted;
 	RefreshRoute();
@@ -539,25 +577,25 @@ void AHoeTrainSegment::ApplySwitches()
 	LocalDistanceCm = TripStartCm;
 }
 
-float AHoeTrainSegment::FindNextStop(AHoeStationHub*& OutHub) const
+double AHoeTrainSegment::FindNextStop(AHoeStationHub*& OutHub) const
 {
-	const float LoopLen = GetTrackLengthCm();
+	const double LoopLen = GetTrackLengthCm();
 	OutHub = StationHub;
 	if (!Network)
 	{
 		return LoopLen;
 	}
 
-	float BestCm = LoopLen;
+	double BestCm = LoopLen;
 	for (TActorIterator<AHoeStationHub> It(GetWorld()); It; ++It)
 	{
-		const float DockCm = It->GetDockDistanceCm(GetTrack());
+		const double DockCm = GetDockCm(**It);
 		// Станция стоит на другой ветке: ближайшая точка маршрута далеко от её перрона.
 		if (FVector::Dist(GetTrackLocation(DockCm), It->GetDockLocation()) > 400.0f)
 		{
 			continue;
 		}
-		const float AheadCm = WrapSplineDistance(DockCm - TripStartCm, LoopLen);
+		const double AheadCm = WrapSplineDistance(DockCm - TripStartCm, LoopLen);
 		if (AheadCm > 5000.0f && AheadCm < BestCm)
 		{
 			BestCm = AheadCm;
@@ -590,7 +628,7 @@ FString AHoeTrainSegment::GetPlaceName() const
 	return Network ? FString::Printf(TEXT("станция «%s»"), *StopTitle) : FString(GetSubzoneName(CurrentSubzoneIndex));
 }
 
-void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec)
+void AHoeTrainSegment::UpdateCarsAlongSpline(double HeadSplineDistanceCm, float SpeedCmPerSec)
 {
 	RefreshRoute();
 	if (GetTrackLengthCm() <= 1.0f)
@@ -607,7 +645,7 @@ void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float S
 		}
 
 		// Обе тележки стоят на рельсах, корпус идёт по хорде между ними: длинный вагон не срезает дугу.
-		const float CarDist = HeadSplineDistanceCm + GetTrackOffsetCm(Car->GetCarRoleIndex());
+		const double CarDist = HeadSplineDistanceCm + GetTrackOffsetCm(Car->GetCarRoleIndex());
 		const float BogieCm = Car->GetHalfLengthCm() * 0.68f;
 		const FVector Front = GetTrackLocation(CarDist + BogieCm);
 		const FVector Rear = GetTrackLocation(CarDist - BogieCm);
@@ -805,28 +843,28 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 	}
 }
 
-float AHoeTrainSegment::WrapSplineDistance(float DistanceCm, float LoopLengthCm)
+double AHoeTrainSegment::WrapSplineDistance(double DistanceCm, double LoopLengthCm)
 {
-	if (LoopLengthCm <= 0.0f)
+	if (LoopLengthCm <= 0.0)
 	{
-		return 0.0f;
+		return 0.0;
 	}
-	float Result = FMath::Fmod(DistanceCm, LoopLengthCm);
-	if (Result < 0.0f)
+	double Result = FMath::Fmod(DistanceCm, LoopLengthCm);
+	if (Result < 0.0)
 	{
 		Result += LoopLengthCm;
 	}
 	return Result;
 }
 
-float AHoeTrainSegment::ShortestLoopDelta(float FromCm, float ToCm, float LoopLengthCm)
+double AHoeTrainSegment::ShortestLoopDelta(double FromCm, double ToCm, double LoopLengthCm)
 {
-	if (LoopLengthCm <= 0.0f)
+	if (LoopLengthCm <= 0.0)
 	{
-		return 0.0f;
+		return 0.0;
 	}
-	float Delta = WrapSplineDistance(ToCm - FromCm, LoopLengthCm);
-	if (Delta > LoopLengthCm * 0.5f)
+	double Delta = WrapSplineDistance(ToCm - FromCm, LoopLengthCm);
+	if (Delta > LoopLengthCm * 0.5)
 	{
 		Delta -= LoopLengthCm;
 	}

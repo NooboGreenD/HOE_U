@@ -850,7 +850,7 @@ def set_simple_collision(sm, kind, mesh):
     if kind == "box":
         sub.add_simple_collisions(sm, unreal.ScriptCollisionShapeType.BOX)
         return
-    pts = [p for s in ("Bark", "Timber") if s in mesh.parts for p in mesh.parts[s][0] if p[2] < 60]
+    pts = [p for s in ("Bark", "Timber", "OakBark", "Gill") if s in mesh.parts for p in mesh.parts[s][0] if p[2] < 60]
     r = max(14.0, 0.85 * max(max(abs(p[0]), abs(p[1])) for p in pts))
     tall = min(600.0, max(p[2] for s in mesh.parts for p in mesh.parts[s][0]))
     proxy = unreal.new_object(unreal.DynamicMesh)
