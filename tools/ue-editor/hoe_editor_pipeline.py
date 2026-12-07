@@ -389,6 +389,23 @@ def audit_game_feature_plugins(repo_root: Path) -> List[str]:
     return errors
 
 
+def audit_zone_kits(repo_root: Path) -> List[str]:
+    """Ассет-листы зон (tools/building-plans/kits.json, docs/20): бюджет и имена SM-модулей."""
+    script = repo_root / "tools" / "building-plans" / "make_kits.py"
+    if not script.is_file():
+        return []
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("hoe_make_kits", script)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    kits, buildings = mod.load()
+    if int(kits.get("budget_sm", 0)) != MAX_UNIQUE_ZONE_ASSETS:
+        return [f"kits.json: budget_sm={kits.get('budget_sm')} не совпадает с MAX_UNIQUE_ZONE_ASSETS={MAX_UNIQUE_ZONE_ASSETS}"]
+    errors, _warnings, _data = mod.analyse(kits, buildings)
+    return [f"Ассет-лист зон (docs/20): {e}" for e in errors]
+
+
 def audit_repository_tree(repo_root: Path) -> AuditReport:
     report = AuditReport()
     public_dir = repo_root / "HOE" / "Source" / "HOE" / "Public"
@@ -418,6 +435,9 @@ def audit_repository_tree(repo_root: Path) -> AuditReport:
 
     # Спринт 28 / F4.3: Game Feature-плагины сезонов (docs/09 §7 — префикс GF_, docs/16 §4).
     report.errors.extend(audit_game_feature_plugins(repo_root))
+
+    # docs/20: ассет-листы зон — бюджет <= 180 SM и нейминг модулей до моделирования.
+    report.errors.extend(audit_zone_kits(repo_root))
 
     content_dir = repo_root / "HOE" / "Content"
     if content_dir.is_dir():
