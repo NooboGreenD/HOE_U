@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Вся провинция W05 «Пепельный бор» по карте docs/assets/maps/provinces/W05.png: /Game/HOE/Maps/Province_W05 (docs/21 §5.1).
+"""Вся провинция W05 «Пепельный бор» по карте docs/assets/maps/provinces/W05.png: /Game/HOE/Maps/Province_W05 (docs/41 §5.1).
 
 Запуск при закрытом редакторе, с видеокартой:
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_province_w05.py" -RenderOffscreen -SCCProvider=None -unattended

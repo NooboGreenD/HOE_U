@@ -143,7 +143,7 @@ public:
 	static void PushLocalPlayerToast(const UWorld* World, int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 
 	/**
-	 * Кнопка окна у стойки (docs/20): выбор и действие приходят серверу одним вызовом.
+	 * Кнопка окна у стойки (docs/40): выбор и действие приходят серверу одним вызовом.
 	 * Id: чертёж, контракт или вещь; Number: номер лота. Если выбранного уже нет, сервер ничего не делает.
 	 */
 	UFUNCTION(Server, Reliable)

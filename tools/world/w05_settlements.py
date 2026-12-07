@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Поселения W05: какой образец из settlements.py стоит в каком месте карты (docs/21 §5.4).
+"""Поселения W05: какой образец из settlements.py стоит в каком месте карты (docs/41 §5.4).
 
   python tools/world/w05_settlements.py            посчитать и проверить
   python tools/world/w05_settlements.py out.svg    вдобавок нарисовать планы
@@ -48,14 +48,14 @@ def road_angles(near, x, y, reach):
     return math.degrees(best[1])
 
 
-def best_ring(t, near, plan_of, x, y):
+def best_ring(t, near, plan_of, houses, x, y):
     best = None
     for i in range(40):
         a, r = i * 2.4, 2500.0 * math.sqrt(i)
         px, py = x + r * math.cos(a), y + r * math.sin(a)
         g = road_angles(near, px, py, 9000.0)
         plan = plan_of().place((px, py), 0.0)
-        st.ring(plan, plan.slots, [g, g + 165.0])
+        st.ring(plan, houses, [g, g + 165.0])
         drop, trouble = spread(t, plan)
         # Дорога проходит у ворот, а не сквозь дворы.
         crossing = near(px, py)[0] < 9000.0
@@ -103,20 +103,18 @@ def build(t=None):
         kind = st.choose(rank, gap / 100, t._near_river(x, y)[0] / 100)
         count = max(5, houses * 2)
 
-        def new(code=code, kind=kind, rank=rank, k=k, slots=count + (5 if rank > 1 else 1)):
-            plan = st.Plan(code, TITLES[code], kind, rank, 520 + k)
-            plan.slots = slots
-            return plan
+        def new(code=code, kind=kind, rank=rank, k=k):
+            return st.Plan(code, TITLES[code], kind, rank, 520 + k)
         if kind == "station":
             plan = st.station(new().place(*hub_frame(stations[title])), count)
             plan.station = title
         elif kind == "river":
             plan = best_river(t, new, count, x, y)
         else:
-            plan = best_ring(t, near, new, x, y)
+            plan = best_ring(t, near, new, count, x, y)
         plans.append(plan)
     for plan in plans:
-        level(t, plan)
+        level(t, plan.clear_doors())
     return plans
 
 

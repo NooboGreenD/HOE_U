@@ -168,7 +168,7 @@ void AHoeCharacter::PossessedBy(AController* NewController)
 {
 	Super::PossessedBy(NewController);
 
-	// PCG сажает лес только вокруг локальных игроков. Без этого на сервере нет стволов вокруг подключённых (docs/21 §5.3).
+	// PCG сажает лес только вокруг локальных игроков. Без этого на сервере нет стволов вокруг подключённых (docs/41 §5.3).
 	const APlayerController* Player = Cast<APlayerController>(NewController);
 	if (Player && !Player->IsLocalController() && !FindComponentByClass<UPCGGenSourceComponent>())
 	{
@@ -855,7 +855,7 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 	AHoeInteractable* Target = Registry ? Registry->FindNearest(GetActorLocation(), 300.0f) : nullptr;
 	if (Target && Target->CanInteract(this))
 	{
-		// Стойка с выбором открывает страницу книги, действие выполнит её кнопка (docs/20).
+		// Стойка с выбором открывает страницу книги, действие выполнит её кнопка (docs/40).
 		const APlayerController* PC = Cast<APlayerController>(Controller);
 		AHoeHUD* Hud = PC ? PC->GetHUD<AHoeHUD>() : nullptr;
 		if (Hud && Hud->OpenStand(*Target))

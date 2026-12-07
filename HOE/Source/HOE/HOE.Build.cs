@@ -14,10 +14,10 @@ public class HOE : ModuleRules
 		// Спринт 6: HTTP — опрос метасервера погоды; Json — разбор ответа {"state": N}.
 		PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperSettings", "HTTP", "Json" });
 
-		// Интерфейс (docs/20): окно «Дорожная книга» и шрифты HUD.
+		// Интерфейс (docs/40): окно «Дорожная книга» и шрифты HUD.
 		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 
-		// Лес и трава вокруг игрока (docs/21 §5.3): свой узел PCG.
+		// Лес и трава вокруг игрока (docs/41 §5.3): свой узел PCG.
 		PrivateDependencyModuleNames.Add("PCG");
 
 		// Погоня врагов по навмешу (AAIController, проекция точек появления).

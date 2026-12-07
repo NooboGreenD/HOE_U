@@ -5,7 +5,7 @@
 class AHoeCharacter;
 class AHoeInteractable;
 
-/** Страницы «Дорожной книги» (docs/20). */
+/** Страницы «Дорожной книги» (docs/40). */
 enum class EHoeBookPage : uint8
 {
 	Character,

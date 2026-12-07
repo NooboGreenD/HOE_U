@@ -93,7 +93,7 @@ public:
 		const FHoeLandscapeGrid& Grid, const TArray<float>& HeightsCm, const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes);
 
 	/**
-	 * Подровнять готовый ландшафт под поселение и протоптать улицы (docs/21 §5.4). Меняет только землю под линиями.
+	 * Подровнять готовый ландшафт под поселение и протоптать улицы (docs/41 §5.4). Меняет только землю под линиями.
 	 * Круг задаётся линией из двух почти совпадающих точек.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
@@ -101,7 +101,7 @@ public:
 		const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes);
 
 	/**
-	 * Заполнить карту природы (docs/21 §5.3). Высоты берутся с ландшафта открытого мира, вместе с ручными правками.
+	 * Заполнить карту природы (docs/41 §5.3). Высоты берутся с ландшафта открытого мира, вместе с ручными правками.
 	 * Forest: густота леса 0..1 на сетке CoarseX x CoarseY. Obstacles: дороги, рельсы, реки, ограды и дома с их полушириной.
 	 * Одна точка в линии означает круг.
 	 */

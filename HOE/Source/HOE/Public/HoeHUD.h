@@ -16,7 +16,7 @@ class UHoeHealthComponent;
 class UHoeStaminaComponent;
 
 /**
- * Экран игрока (docs/20): здоровье, стамина, оружие, задание, тревоги, подсказка у предмета и название района.
+ * Экран игрока (docs/40): здоровье, стамина, оружие, задание, тревоги, подсказка у предмета и название района.
  * F1 открывает «Дорожную книгу», F2 показывает прежние отладочные строки.
  * Рисуется локально на каждом клиенте из реплицированных значений — сеть-совместим.
  */
@@ -71,7 +71,7 @@ private:
 	TWeakObjectPtr<AHoeInteractable> NearbyTarget;
 	double NextTargetCheck = 0.0;
 
-	/** Название района при входе в него (docs/21 §5.2). */
+	/** Название района при входе в него (docs/41 §5.2). */
 	void DrawDistrictTitle(const APawn& Pawn);
 
 	TWeakObjectPtr<const AHoeDistrictMap> DistrictMap;

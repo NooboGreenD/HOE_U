@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Поселения Province_W05 по планировкам tools/world/w05_settlements.py (правило: docs/21 §5.4).
+"""Поселения Province_W05 по планировкам tools/world/w05_settlements.py (правило: docs/41 §5.4).
 
 Запуск при закрытом редакторе:
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_w05_settlements.py" -RenderOffscreen -SCCProvider=None -unattended
@@ -19,6 +19,8 @@ sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "world")]
 import build_kit_meshes as kit  # noqa: E402
 import build_province_ashwood as prov  # noqa: E402
 import build_w05_nature as nature  # noqa: E402
+import building_meshes as bm  # noqa: E402
+import buildings as bp  # noqa: E402
 import dress_borpassazh_level as base  # noqa: E402
 import w05_settlements as ws  # noqa: E402
 import w05_terrain as wt  # noqa: E402
@@ -33,16 +35,8 @@ def log(msg):
 
 
 # ---------------------------------------------------------------------------
-# Модели. Дверь у домов на +X. Крыши 45-55 градусов, модуль 4 м (docs/18).
+# Модели. Дверь у домов на +X. Крыши 45-55 градусов, модуль 4 м (docs/18). Здания с интерьером собирает building_meshes.py.
 # ---------------------------------------------------------------------------
-def turn(m):
-    """Повернуть модель на 90 градусов: конёк вдоль Y."""
-    for pos, nrm, _, _ in m.parts.values():
-        pos[:] = [(-p[1], p[0], p[2]) for p in pos]
-        nrm[:] = [(-n[1], n[0], n[2]) for n in nrm]
-    return m
-
-
 def window(m, x, y, z, axis, out, w=74, h=92):
     size = (8, w, h) if axis == "x" else (w, 8, h)
     m.box("Glow", (x, y, z), size)
@@ -108,58 +102,6 @@ def house(seed=81, lx=780.0, ly=620.0):
     m.tube("Brass", (fx - 40, ly / 2 + 24, 70), (fx - 40, ly / 2 + 24, 330), 9, 9, 8)    # паровой стояк
     m.tube("Brass", (fx - 40, ly / 2 + 24, 330), (fx - 170, ly / 2 + 24, 345), 9, 9, 8)
     return m
-
-
-def public_house(seed, lx, ly, floors, cloth, sign):
-    """Общественный дом вдоль улицы: крыльцо под навесом, цветной стяг и знак над дверью. Длинная сторона по Y."""
-    m = Mesh(seed)                                  # строится с коньком по X, дверь на -Y, потом поворот
-    top = 60.0 + 290 * floors
-    m.box("Stone", (0, 0, (DEEP + 60) / 2), (lx + 30, ly + 30, 60 - DEEP))
-    for f in range(floors):
-        grow = 36.0 * f
-        framed(m, lx + grow, ly + grow, 60 + 290 * f, 60 + 290 * (f + 1))
-        for x in range(int(-lx / 2 + 130), int(lx / 2 - 60), 200):
-            for s in (-1, 1):
-                if s > 0 or f or abs(x) > 130:
-                    window(m, x, s * ((ly + grow) / 2 + 8), 215 + 290 * f, "y", s)
-    rise = ly / 2 * 1.15
-    gables(m, lx, ly, top, rise)
-    base.gable_roof(m, lx, ly, top, rise, 70)
-    chimney(m, lx * 0.28, 90, top, top + rise + 150)
-    fy = -ly / 2
-    m.box("Timber", (0, fy - 10, 170), (150, 14, 220))
-    m.box("Brass", (0, fy - 18, 170), (6, 6, 214))
-    m.box("Stone", (0, fy - 70, 12), (320, 130, 76))
-    m.box("Stone", (0, fy - 150, -10), (320, 50, 60))
-    for s in (-1, 1):
-        m.box("Timber", (s * 150, fy - 125, 190), (20, 20, 300))
-        kit.lantern(m, s * 118, fy - 125, 290, 34)
-        m.box(cloth, (s * 230, fy - 26 - 18 * (floors - 1), 330 + 100 * (floors - 1)), (74, 5, 230))
-        m.box("Brass", (s * 230, fy - 26 - 18 * (floors - 1), 448 + 100 * (floors - 1)), (90, 8, 8))
-    m.face("Timber", [(-190, fy, 400), (190, fy, 400), (190, fy - 170, 330), (-190, fy - 170, 330)], (0, fy, 100), 0.8)
-    m.face("Timber", [(-190, fy, 392), (190, fy, 392), (190, fy - 170, 322), (-190, fy - 170, 322)], (0, fy, 900), 0.5)
-    sign(m, fy - 182, 350)
-    return turn(m)
-
-
-def mug(m, y, z):
-    m.tube("Brass", (0, y, z), (0, y, z + 56), 24, 27, 12)
-    m.tube("Paper", (0, y, z + 56), (0, y, z + 68), 29, 24, 12)
-    kit.ring(m, "Brass", (32, y, z + 30), 17, 4, 12, "y")
-
-
-def scales(m, y, z):
-    m.tube("Brass", (0, y, z), (0, y, z + 76), 5, 4, 6)
-    m.box("Brass", (0, y, z + 70), (120, 6, 6))
-    for s in (-1, 1):
-        m.tube("Steel", (s * 56, y, z + 70), (s * 56, y, z + 28), 1.5, 1.5, 4)
-        m.tube("Brass", (s * 56, y, z + 18), (s * 56, y, z + 28), 10, 26, 10)
-
-
-def flask(m, y, z):
-    m.blob("Vein", (0, y, z + 24), (26, 16, 24), 10, 6, 0.02)
-    m.tube("Brass", (0, y, z + 44), (0, y, z + 74), 9, 9, 8)
-    m.tube("Brass", (0, y, z + 72), (0, y, z + 80), 14, 14, 8)
 
 
 def barn():
@@ -334,22 +276,26 @@ def log_slide():
 
 MESHES = {
     "SM_W05_House": (house, "complex"),
-    "SM_W05_Tavern": (lambda: public_house(83, 1500, 900, 2, "PaintRust", mug), "complex"),
-    "SM_W05_Store": (lambda: public_house(84, 1100, 800, 1, "PaintGreen", scales), "complex"),
-    "SM_W05_Infirmary": (lambda: public_house(85, 740, 780, 1, "PaintTeal", flask), "complex"),
     "SM_W05_Barn": (barn, "complex"), "SM_W05_Palisade": (palisade, "box"), "SM_W05_Gate": (gate, "complex"), "SM_W05_Well": (well, "complex"),
     "SM_W05_Beds": (beds, "none"), "SM_W05_Rack": (rack, "box"), "SM_W05_Raft": (raft, "box"), "SM_W05_Jetty": (jetty, "complex"),
     "SM_W05_Bridge": (bridge, "complex"), "SM_W05_LogSlide": (log_slide, "complex"),
 }
+HOUSE = bp.load()                                  # здания с интерьером: оболочка и нутро
+for _k, _b in HOUSE.items():
+    MESHES["SM_W05_" + _k] = (lambda b=_b: bm.shell(b), "complex")
+    MESHES["SM_W05_%s_In" % _k] = (lambda b=_b: bm.inside(b), "complex")
+MESHES["SM_W05_IzbaShut"] = (lambda: bm.shell(HOUSE["Izba"], True), "complex")
 A, L, K = base.MESH_DIR + "/SM_Ashwood_", prov.MESH_DIR + "/SM_Landmark_", prov.KIT + "SM_Kit_"
 PATHS = {k[7:]: nature.w.MESH_DIR + "/" + k for k in MESHES}
 PATHS.update({k: A + k for k in ("Cabin", "OpenShed", "SawBench", "LogPile", "PlankStack", "TarBarrel", "LampPost", "Cart", "Stump")})
-PATHS.update(Fence=A + "WattleFence", Chapel=L + "Chapel", Lookout=L + "Lookout", Kiln=L + "ClayKiln", Still=L + "Still", ShardEgg=L + "ShardEgg",
+PATHS.update(Fence=A + "WattleFence", Lookout=L + "Lookout", Kiln=L + "ClayKiln", Still=L + "Still", ShardEgg=L + "ShardEgg",
              VeinRoots=L + "VeinRootsCalm", Brazier=L + "Brazier", WaterCrane=L + "WaterCrane", StationHouse=K + "StationHouse")
 MANY = ("Fence", "Palisade", "LampPost", "Stump", "Beds", "LogPile", "PlankStack", "TarBarrel", "Brazier", "Rack", "Raft", "Cart")
-ACTORS = {"Contracts": unreal.HoeContractBoard, "Shrine": unreal.HoeSynodShrine, "Workbench": unreal.HoeCraftingBench}
-# Прилавок у крыльца общественного дома: класс, отступ вперёд от двери и вбок, м.
-SERVICE = {"Tavern": (unreal.HoeTavernCounter, 6.6, 3.6), "Store": (unreal.HoeAuctionKiosk, 5.6, 3.4), "Infirmary": (unreal.HoeInfirmaryTable, 5.8, 3.0)}
+ACTORS = {"Contracts": unreal.HoeContractBoard}
+# Игровые предметы внутри зданий: класс и поворот, после которого предмет смотрит лицом туда, куда велит план.
+INSIDE = {"@Tavern": (unreal.HoeTavernCounter, 90), "@Contracts": (unreal.HoeContractBoard, 90), "@Store": (unreal.HoeAuctionKiosk, 0),
+          "@Workbench": (unreal.HoeCraftingBench, 0), "@Infirmary": (unreal.HoeInfirmaryTable, 0), "@Shrine": (unreal.HoeSynodShrine, 0)}
+INSIDE_FAR = 6000.0         # дальше этого нутро здания не рисуется: снаружи видны только светящиеся окна
 
 
 # ---------------------------------------------------------------------------
@@ -382,7 +328,11 @@ def settle(a, z):
 
 
 def light(plan, label, x, y, dz, color, candelas, radius, ground):
-    a = mark(base.spawn(unreal.PointLight, label, "", (x, y, ground(x, y) + dz)), plan.code)
+    glow(plan, label, (x, y, ground(x, y) + dz), color, candelas, radius, 14000.0)
+
+
+def glow(plan, label, at, color, candelas, radius, far):
+    a = mark(base.spawn(unreal.PointLight, label, "", at), plan.code)
     c = a.point_light_component
     c.set_mobility(unreal.ComponentMobility.MOVABLE)
     c.set_intensity_units(unreal.LightUnits.CANDELAS)
@@ -390,8 +340,8 @@ def light(plan, label, x, y, dz, color, candelas, radius, ground):
     c.set_light_color(unreal.LinearColor(*color, 1))
     c.set_attenuation_radius(radius)
     c.set_cast_shadows(False)
-    c.set_editor_property("max_draw_distance", 14000.0)
-    c.set_editor_property("max_distance_fade_range", 3000.0)
+    c.set_editor_property("max_draw_distance", far)
+    c.set_editor_property("max_distance_fade_range", far * 0.2)
 
 
 def smoke(plan, label, x, y, z, power):
@@ -400,6 +350,35 @@ def smoke(plan, label, x, y, z, power):
 
 
 AMBER, CYAN = (1.0, 0.52, 0.18), (0.10, 0.90, 0.95)
+
+
+def floor_level(kind, x, y, yaw, ground):
+    """Здание стоит по самому высокому углу: земля не выходит сквозь пол."""
+    hx, hy = ws.st.SIZE[kind]
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    return max(ground(x + M * (i * hx * c - j * hy * s), y + M * (i * hx * s + j * hy * c)) for i in (-1, 0, 1) for j in (-1, 0, 1))
+
+
+def furnish(plan, kind, label, meshes, x, y, z, yaw):
+    """Нутро здания: мебель одной моделью, игровые предметы, свет в комнатах, фонарь у входа."""
+    b = HOUSE[kind]
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+
+    def at(px, py, up):
+        lx, ly = b.local(px, py)
+        return x + lx * c - ly * s, y + lx * s + ly * c, z + up
+    body = mark(base.place_mesh(meshes[kind + "_In"], label + "_In", "", (x, y, z), yaw), plan.code).static_mesh_component
+    body.set_editor_property("ld_max_draw_distance", INSIDE_FAR)
+    body.set_cast_shadow(False)
+    for what, px, py, turn, n in b.items:
+        if what in INSIDE:
+            cls, face = INSIDE[what]
+            spot = at(px, py, bm.FLOOR + b.floors[n].z)
+            settle(mark(prov.actor(cls, label + "_" + what[1:], "", spot, yaw + b.turn() + turn + face), plan.code), spot[2])
+    for k, (px, py, up, radius, room) in enumerate(b.lights):
+        glow(plan, "%s_Room_%02d" % (label, k), at(px, py, bm.FLOOR + up - 30), CYAN if room == "vein" else AMBER, radius / 42, radius * 1.15, 4500.0)
+    ex, ey = b.local(*b.entry[:2])
+    glow(plan, label + "_Door", (x + (ex + 190) * c - ey * s, y + (ex + 190) * s + ey * c, z + 260), AMBER, 12, 900, 14000.0)
 
 
 def build_plan(plan, meshes, ground):
@@ -425,21 +404,19 @@ def build_plan(plan, meshes, ground):
             z, pitch = a + (b - a) * (v + 30) / 54.0, math.degrees(math.atan2(b - a, 5400))
         elif kind == "StationHouse":
             z = plan.levels[0] + 70
+        elif kind in ws.st.BUILT:
+            z = floor_level(kind, x, y, yaw, ground)
         a = mark(base.place_mesh(meshes[kind], label, "", (x, y, z), yaw), plan.code)
         if pitch:
             a.set_actor_rotation(unreal.Rotator(roll=0, pitch=pitch, yaw=yaw), True)
-        if kind in SERVICE:
-            cls, ahead, side = SERVICE[kind]
-            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
-            sx, sy = x + M * (ahead * c - side * s), y + M * (ahead * s + side * c)
-            settle(mark(prov.actor(cls, label + "_Counter", "", (sx, sy, z), yaw), plan.code), ground(sx, sy))
-            light(plan, label + "_Light", x + M * (ahead + 0.5) * c, y + M * (ahead + 0.5) * s, 300, AMBER, 20, 1100, ground)
+        if kind in HOUSE:
+            furnish(plan, kind, label, meshes, x, y, z, yaw)
+            if HOUSE[kind].smoke:
+                (sx, sy, sz), c, s = HOUSE[kind].smoke, math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+                smoke(plan, label + "_Smoke", x + sx * c - sy * s, y + sx * s + sy * c, z + sz, 0.5 if kind == "Forge" else 0.25)
         if kind == "Kiln":
             smoke(plan, label + "_Smoke", x, y, z + 470, (0.7, 0.45, 0.6)[n % 3])
             light(plan, label + "_Fire", *plan.to_ue(u, v + 4.0), 90, (1.0, 0.45, 0.12), 14, 900, ground)
-        elif kind in ("Tavern", "Infirmary"):
-            h = {"Tavern": 1310.0, "Infirmary": 1000.0}[kind]
-            smoke(plan, label + "_Smoke", x, y, z + h, 0.25)
         elif kind == "ShardEgg":
             light(plan, label + "_Glow", *plan.to_ue(u + 3.5, v), 260, CYAN, 26, 1500, ground)
     for kind, items in sorted(many.items()):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Лес, подлесок и трава Province_W05 через PCG (docs/21 §5.3).
+"""Лес, подлесок и трава Province_W05 через PCG (docs/41 §5.3).
 
 Запуск при закрытом редакторе, после build_w05_settlements.py (он заполняет карту природы):
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_w05_nature.py" -RenderOffscreen -SCCProvider=None -unattended
