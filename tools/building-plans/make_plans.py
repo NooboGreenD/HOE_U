@@ -53,6 +53,7 @@ MARKS = {
     "spawn": "точка игрока (отдых, возрождение)", "npc": "NPC-функция", "table": "стол, верстак, прилавок",
     "bed": "спальные места", "lamp": "фонарь-ландмарк", "gun": "орудие, бойница",
     "wheel": "механизм (колесо, привод, весы)", "flag": "точка захвата (PvP)",
+    "trophy": "трофейная полка (реликвии)", "seal": "печать Синода (лицензия, глушитель)",
 }
 
 ACCESS = {"О": "открытый, бесшовный вход", "И": "инстанс / подуровень", "Д": "декорация, дверь закрыта"}
@@ -215,6 +216,24 @@ def icon(kind: str, cx: float, cy: float, s: float = 9) -> str:
     if kind == "flag":
         return (f'<line x1="{cx - s * .5:.1f}" y1="{cy + s:.1f}" x2="{cx - s * .5:.1f}" y2="{cy - s:.1f}" stroke="{INK}" stroke-width="1.6"/>'
                 f'<path d="M{cx - s * .5:.1f},{cy - s:.1f} L{cx + s:.1f},{cy - s * .55:.1f} L{cx - s * .5:.1f},{cy - s * .1:.1f} Z" fill="#a8322a"/>')
+    if kind == "trophy":
+        r = [f'<rect x="{cx - s * 1.2:.1f}" y="{cy + s * .35:.1f}" width="{2.4 * s:.1f}" height="{s * .35:.1f}" fill="#8a5a33" stroke="{INK}" stroke-width="1"/>']
+        for i, dx in enumerate((-.75, 0, .75)):
+            r.append(f'<path d="M{cx + dx * s - s * .3:.1f},{cy + s * .35:.1f} L{cx + dx * s:.1f},{cy - s * (.5 if i == 1 else .2):.1f} L{cx + dx * s + s * .3:.1f},{cy + s * .35:.1f} Z" fill="#d9a93a" stroke="{INK}" stroke-width=".8"/>')
+        return "".join(r)
+    if kind == "seal":
+        # печать Ковчега: диск с 11 зубцами (цикл Мельницы), кольцо и сомкнутое око
+        r = []
+        pts = []
+        for i in range(22):
+            a = math.radians(i * 360 / 22 - 90)
+            rr = s * (1.08 if i % 2 == 0 else .9)
+            pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}")
+        r.append(f'<polygon points="{" ".join(pts)}" fill="#d9a93a" stroke="{INK}" stroke-width="1"/>')
+        r.append(f'<circle cx="{cx}" cy="{cy}" r="{s * .68:.1f}" fill="#f6e7b8" stroke="{INK}" stroke-width=".9"/>')
+        r.append(f'<path d="M{cx - s * .5:.1f},{cy:.1f} Q{cx:.1f},{cy - s * .42:.1f} {cx + s * .5:.1f},{cy:.1f} Q{cx:.1f},{cy + s * .42:.1f} {cx - s * .5:.1f},{cy:.1f} Z" fill="none" stroke="{INK}" stroke-width="1"/>')
+        r.append(f'<line x1="{cx - s * .5:.1f}" y1="{cy:.1f}" x2="{cx + s * .5:.1f}" y2="{cy:.1f}" stroke="{INK}" stroke-width="1.2"/>')
+        return "".join(r)
     raise KeyError(kind)
 
 

@@ -8,7 +8,7 @@
 | Файл | Строение (id в каталоге) | Поселение |
 |---|---|---|
 | `bld-station-kit.jpg` | Станция стандарта (`arch-station`) | все регионы |
-| `bld-synod-quiet-chapel.jpg` | Молельня Синода (`arch-chapel`) | все регионы; крест на шпиле — заглушка |
+| `bld-synod-quiet-chapel.jpg` | Молельня Синода (`arch-chapel`) | все регионы; на шпиле Печать Ковчега (перерисовано) |
 | `bld-stuzhen-infirmary-hall.jpg` | Лазаретный зал (`w-stuzhen-infirmary`) | Стужень |
 | `bld-kapishche-reliquary-spire.jpg` | Шпиль-реликварий (`w-kapishche-spire`) | Капище Углей |
 | `bld-dunes-caravanserai.jpg` | Караван-сарай (`w-dunes-caravanserai`) | Кайма ржавых дюн |
@@ -56,6 +56,15 @@
 | `bld-pristan-raft-tavern.jpg` | Кабак на плоту (`e-pristan-raft-tavern`) | Мглистая Пристань, Сваи |
 | `bld-steppe-fort-station.jpg` | Станция-крепость (`e-steppe-fort-station`) | Степь Колесниц; стены средневековые, а не бастионные |
 | `bld-marsh-peat-oven.jpg` | Торфяная печь-амбар (`e-marsh-peat-oven`) | Туманные марши |
+| `bld-synod-seal.jpg` | Печать Ковчега — знак Синода | канон [18 §1.5](../../18_building_style_guide.md) |
+| `bld-home-lineman-hut.jpg` | Будка обходчика (`home-lineman-hut`) | жильё игрока, магистраль |
+| `bld-home-bor-homestead.jpg` | Хутор-усадьба (`home-bor-homestead`) | жильё игрока, Пепельный бор |
+| `bld-home-stuzhen-workshop.jpg` | Дом-мастерская Жестянщика (`home-stuzhen-workshop`) | жильё игрока, Стужень |
+| `bld-home-pristan-boat-flat.jpg` | Квартира над лодочным сараем (`home-pristan-boat-flat`) | жильё игрока, Пристань |
+| `bld-home-walt-mansion.jpg` | Особняк Подворья (`home-walt-mansion`) | жильё игрока, Валт |
+| `bld-home-podmostki-nook.jpg` | Угол в Подмостках (`home-podmostki-nook`) | жильё игрока, Валт |
+| `bld-home-vein-den.jpg` | Дом на Жиле (`home-vein-den`) | жильё игрока, низины и окраины |
+| `bld-home-barony-tower.jpg` | Башня-усадьба фронтира (`home-barony-tower`) | жильё игрока, Баронства |
 
 Перегенерация планов:
 
