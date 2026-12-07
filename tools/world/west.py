@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Запад материка одним куском: W05 «Пепельный бор», W06 «Лиловая Прибрежь», W04 «Засевье» (docs/41 §6, решение D13).
+"""Весь западный материк одним куском: провинции W01-W06 (docs/41 §6, решения D13 и D14).
 
-  python tools/world/west.py    проверить данные трёх карт
+  python tools/world/west.py    проверить данные шести карт
 
 Все координаты даны в пикселях карты W05, начало координат UE то же (развязка Бор-Пассажа). Соседняя провинция подключается
-своим файлом province_*.py со смещением OFFSET: её данные переводятся сюда, а суша трёх карт сшивается без щелей.
+своим файлом province_*.py со смещением OFFSET: её данные переводятся сюда, а суша всех карт сшивается без щелей.
 Имена (RIVERS, ROADS, ...) те же, что в province_w05.py, поэтому рельеф, пути и поселения считают весь запад сразу.
 """
 import math
@@ -12,18 +12,22 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import province_w01 as w01  # noqa: E402
+import province_w02 as w02  # noqa: E402
+import province_w03 as w03  # noqa: E402
 import province_w04 as w04  # noqa: E402
 import province_w05 as w05  # noqa: E402
 import province_w06 as w06  # noqa: E402
 import w05_districts  # noqa: E402
 
 ROOT, RATIO, ANCHOR = w05.ROOT, w05.RATIO, w05.ANCHOR
-BOR, HEATH, SPORE, MEADOW = range(4)        # что растёт: те же числа у UHoeBiomeMap
-CODES = ("W05", "W06", "W04")
-TITLES = {"W05": "Пепельный бор", "W06": "Лиловая Прибрежь", "W04": "Засевье"}
-OFFSETS = {"W05": (0, 0), "W06": w06.OFFSET, "W04": w04.OFFSET}
-DATA = {"W06": w06, "W04": w04}
-X_MIN, Y_MIN, X_MAX, Y_MAX = -960, -280, 1196, 913
+BOR, HEATH, SPORE, MEADOW, TAIGA, SNOW, DUNE, BEECH = range(8)        # что растёт: те же числа у UHoeBiomeMap
+CODES = ("W05", "W06", "W04", "W03", "W02", "W01")
+TITLES = {"W05": "Пепельный бор", "W06": "Лиловая Прибрежь", "W04": "Засевье", "W03": "Угольный Край", "W02": "Мостовые Горы",
+          "W01": "Веерная Тайга"}
+DATA = {"W06": w06, "W04": w04, "W03": w03, "W02": w02, "W01": w01}
+OFFSETS = {"W05": (0, 0), **{code: m.OFFSET for code, m in DATA.items()}}
+X_MIN, Y_MIN, X_MAX, Y_MAX = -960, -1012, 1196, 913
 
 
 def moved(m, q):
@@ -31,8 +35,15 @@ def moved(m, q):
     return (q[0] + m.OFFSET[0], q[1] + m.OFFSET[1]) + tuple(q[2:])
 
 
+def rounded(poly, passes=2):
+    """Срезать углы замкнутого контура (Chaikin): берег без изломов."""
+    for _ in range(passes):
+        poly = [(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k) for a, b in zip(poly, poly[1:] + poly[:1]) for k in (0.25, 0.75)]
+    return poly
+
+
 def lines(name):
-    return [[moved(m, q) for q in line] for m in DATA.values() for line in getattr(m, name)]
+    return [[moved(m, q) for q in line] for m in DATA.values() for line in getattr(m, name, ())]
 
 
 def _rivers():
@@ -56,6 +67,12 @@ CLIFFS, SEA = lines("CLIFFS"), lines("SEA")
 HILLS = [moved(m, q) for m in DATA.values() for q in m.HILLS]
 GROVES = [(g[0], *moved(m, g[1:3]), *g[3:]) for m in DATA.values() for g in m.GROVES]
 PLACES = [(n, *moved(m, (x, y))) for m in DATA.values() for n, x, y in m.PLACES]
+GLADES = [moved(m, q) for m in DATA.values() for q in getattr(m, "GLADES", ())]
+FJORDS = [([moved(w01, q) for q in line], half) for line, half in w01.FJORDS]
+GLACIERS = [([moved(w01, q) for q in line], half) for line, half in w01.GLACIERS]
+DUNES = [moved(w01, q) for q in w01.DUNES]
+LAKE, OUTLET = rounded([moved(w03, q) for q in w03.LAKE]), [moved(w03, q) for q in w03.OUTLET]
+ISLES = [moved(w03, q) for q in w03.ISLES]
 DISTRICTS = [("W05",) + d for d in w05_districts.DISTRICTS] + [
     (code, d[0], d[1], d[2], [moved(m, q) for q in d[3]]) for code, m in DATA.items() for d in m.DISTRICTS]
 
@@ -77,8 +94,28 @@ def to_line(q, line):
     return best
 
 
+class Near:
+    """Круги и овалы, которые могут задевать точку: без перебора всех холмов и рощ материка."""
+
+    def __init__(self, items, reach, cell=32):
+        self.cell, self.cells = cell, {}
+        for it in items:
+            x, y, rx, ry = reach(it)
+            for i in range(math.floor((x - rx) / cell), math.floor((x + rx) / cell) + 1):
+                for j in range(math.floor((y - ry) / cell), math.floor((y + ry) / cell) + 1):
+                    self.cells.setdefault((i, j), []).append(it)
+
+    def __call__(self, px, py):
+        return self.cells.get((math.floor(px / self.cell), math.floor(py / self.cell)), ())
+
+
+near_hills = Near(HILLS, lambda h: (h[0], h[1], h[2], h[2]))
+near_groves = Near(GROVES, lambda g: (g[1], g[2], 1.2 * g[3] + 3, 1.2 * g[4] + 3))
+near_glades = Near(GLADES, lambda g: (g[0], g[1], 1.4 * g[2], 1.4 * g[2]))
+
+
 class Province(w05.Province):
-    """Суша трёх провинций, лес и биом в точке; перевод координат унаследован от карты W05."""
+    """Суша шести провинций, лес и биом в точке; перевод координат унаследован от карты W05."""
 
     def __init__(self):
         super().__init__()
@@ -97,6 +134,11 @@ class Province(w05.Province):
             for y in range(int(min(q[1] for q in poly)), int(max(q[1] for q in poly)) + 1):
                 for x in range(int(min(q[0] for q in poly)), int(max(q[0] for q in poly)) + 1):
                     if inside(poly, x + 0.5, y + 0.5) and self.zone_at(x, y):
+                        self.zone[(y - Y_MIN) * self.gw + x - X_MIN] = 0
+        for line, half in FJORDS:
+            for y in range(int(min(q[1] for q in line) - half), int(max(q[1] for q in line) + half) + 1):
+                for x in range(int(min(q[0] for q in line) - half), int(max(q[0] for q in line) + half) + 1):
+                    if to_line((x + 0.5, y + 0.5), line) < half:
                         self.zone[(y - Y_MIN) * self.gw + x - X_MIN] = 0
         self.spore = [[moved(w06, q) for q in r] for r in w06.RIVERS[:2]]      # долины двух больших рек
 
@@ -134,7 +176,15 @@ class Province(w05.Province):
     def forest(self, px, py):
         """Лес бора редеет за границей сам, рощи соседей нарисованы овалами: на стыке провинций нет ступеньки."""
         bor = super().forest(px, py) if -8 < px < self.w + 8 and -8 < py < self.h + 8 else 0.0
-        return max([bor] + [self._grove(g, px, py) for g in GROVES if abs(px - g[1]) < 1.2 * g[3] + 3 and abs(py - g[2]) < 1.2 * g[4] + 3])
+        wood = max([bor] + [self._grove(g, px, py) for g in near_groves(px, py)])
+        for x, y, r in near_glades(px, py):
+            wood *= min(1.0, max(0.0, (math.dist((px, py), (x, y)) / r - 0.8) / 0.4))
+        return wood
+
+    @staticmethod
+    def mount(px, py):
+        """Высота гор карты в точке, см: выше 60 м на севере лежит снег."""
+        return sum(h[3] * (1 - min(1.0, math.dist((px, py), h[:2]) / h[2])) for h in near_hills(px, py) if h[2] < 100)
 
     @staticmethod
     def _grove(g, px, py):
@@ -146,9 +196,16 @@ class Province(w05.Province):
         k = self.zone_at(px, py)
         if k < 2:
             return BOR
-        if any(g[0] == "pine" and self._grove(g, px, py) > 0.2 for g in GROVES):
+        if any(g[0] == "pine" and self._grove(g, px, py) > 0.2 for g in near_groves(px, py)):
             return BOR
-        if CODES[k - 1] == "W04":
+        code = CODES[k - 1]
+        if code == "W01":
+            if self.mount(px, py) > 6000 or any(to_line((px, py), line) < half + 2 for line, half in GLACIERS):
+                return SNOW
+            return DUNE if inside(DUNES, px, py) else TAIGA
+        if code == "W02":
+            return BEECH
+        if code in ("W03", "W04"):
             return MEADOW
         return SPORE if min(to_line((px, py), r) for r in self.spore) < 7.0 else HEATH
 

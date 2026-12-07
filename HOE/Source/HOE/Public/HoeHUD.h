@@ -8,6 +8,7 @@ class AHoeDistrictMap;
 class AHoeCharacter;
 class AHoeInteractable;
 class SHoeBook;
+class SHoeMap;
 class SWidget;
 enum class EHoeBookPage : uint8;
 class UFont;
@@ -17,7 +18,7 @@ class UHoeStaminaComponent;
 
 /**
  * Экран игрока (docs/40): здоровье, стамина, оружие, задание, тревоги, подсказка у предмета и название района.
- * F1 открывает «Дорожную книгу», F2 показывает прежние отладочные строки.
+ * F1 открывает «Дорожную книгу», M карту материка, F2 показывает прежние отладочные строки.
  * Рисуется локально на каждом клиенте из реплицированных значений — сеть-совместим.
  */
 UCLASS()
@@ -42,6 +43,8 @@ protected:
 
 private:
 	void ToggleBook();
+	void ToggleMap();
+	void CloseMap();
 	void ToggleDebugLines();
 
 	void DrawPlayerHud(AHoeCharacter& Character);
@@ -65,7 +68,18 @@ private:
 	UPROPERTY()
 	TObjectPtr<UFont> LabelFont;
 
+	/** Малая карта в правом верхнем углу: север сверху; поезд, ближняя станция и своя метка за краем ложатся на обод. */
+	void DrawMinimap(const APawn& Pawn);
+	const AHoeDistrictMap* FindDistrictMap();
+
+	/** Показать окно поверх игры и отдать ему клавиатуру и мышь. */
+	void ShowWindow(const TSharedRef<SWidget>& Window);
+	void HideWindow(const TSharedRef<SWidget>& Window);
+
 	TSharedPtr<SHoeBook> Book;
+	TSharedPtr<SHoeMap> MapWindow;
+	TSharedRef<TOptional<FVector2D>> MapGoal = MakeShared<TOptional<FVector2D>>();
+	double MinimapReachCm = 120000.0;
 	bool bDebugLines = false;
 	bool bBookHintDone = false;
 	TWeakObjectPtr<AHoeInteractable> NearbyTarget;

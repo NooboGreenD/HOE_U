@@ -3,6 +3,36 @@
 #include "GameFramework/Actor.h"
 #include "HoeDistrictMap.generated.h"
 
+/** Что отмечено на карте материка. Станции и поезд карта находит в мире сама. */
+UENUM(BlueprintType)
+enum class EHoeMapMarkKind : uint8
+{
+	Landmark,
+	Village,
+	Town,
+	Shard,
+	Station,
+	Train,
+	/** Метка, которую поставил игрок. */
+	Goal
+};
+
+USTRUCT(BlueprintType)
+struct FHoeMapMark
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	FString Title;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	EHoeMapMarkKind Kind = EHoeMapMarkKind::Landmark;
+
+	/** В осях мира, см. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	FVector2D Location = FVector2D::ZeroVector;
+};
+
 /** Район провинции. На бесшовной карте районы нескольких провинций лежат в одном списке. */
 USTRUCT(BlueprintType)
 struct FHoeDistrict
@@ -48,6 +78,28 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
 	TArray<FHoeDistrict> Districts;
+
+	/** Карта материка (docs/40 §5): картинка из HoeUiArt, её левый верхний угол и размер в мире, см. Пусто: карты нет. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	FString MapArt;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	FString MapTitle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	FVector2D MapOrigin = FVector2D::ZeroVector;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	FVector2D MapSize = FVector2D::ZeroVector;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	TArray<FHoeMapMark> Marks;
+
+	/** Подписи провинций на карте; Kind не нужен. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	TArray<FHoeMapMark> Provinces;
+
+	bool HasMap() const { return !MapArt.IsEmpty() && MapSize.X > 0.0 && MapSize.Y > 0.0; }
 
 	/** Запас у границы: район меняется, только когда чужая точка ближе своей на столько. Иначе уведомления мигали бы. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District", meta = (ClampMin = "0"))

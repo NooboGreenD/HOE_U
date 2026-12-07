@@ -65,6 +65,7 @@ GLYPHS = {
     "Г": ("11111", "10000", "10000", "10000", "10000", "10000", "10000"),
     "Ь": ("10000", "10000", "10000", "11110", "10001", "10001", "11110"),
     "Я": ("01111", "10001", "10001", "01111", "00101", "01001", "10001"),
+    "Щ": ("10101", "10101", "10101", "10101", "10101", "11111", "00001"),
     " ": ("00000",) * 7,
     "-": ("00000", "00000", "00000", "01110", "00000", "00000", "00000"),
 }
@@ -1548,6 +1549,7 @@ MESHES = {
     "SM_Kit_StationCanopyHarbour": (lambda: canopy("ПОЛУКРУЖЬЕ"), "none"),
     "SM_Kit_StationCanopyMeadow": (lambda: canopy("ЛУГОВОЕ"), "none"),
     "SM_Kit_StationCanopyCastle": (lambda: canopy("ЧЕРНОКОРЬЕ"), "none"),
+    "SM_Kit_StationCanopyPosad": (lambda: canopy("КАПИЩЕ УГЛЕЙ"), "none"),
     "SM_Kit_StationHouse": (station_house, "complex"),
     "SM_Kit_TrackSegment": (track_segment, "none"),
     "SM_Kit_Locomotive": (locomotive, "none"),

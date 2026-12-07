@@ -1,4 +1,4 @@
-"""Модели Прибрежья и Засевья: дуб, вереск, луг, грибы низин, гавань, башня барона, застава (docs/41 §6.3, §6.4). Запускается из build_west_*.py."""
+"""Модели запада: дуб, ель, вереск, луг, грибы низин, гавань, башня барона, застава, шпиль Капища (docs/41 §6.3, §6.4). Запускается из build_west_*.py."""
 import math
 import os
 import sys
@@ -20,6 +20,7 @@ SURFACES = {    # слот: (материал, цвет, шероховатос�
     "Meadow": ("MI_West_MeadowGrass", (0.150, 0.175, 0.070), 0.90, 0, 0),
     "Cap": ("MI_West_SporeCap", (0.215, 0.105, 0.045), 0.80, 0, 0),
     "Gill": ("MI_West_SporeGill", (0.330, 0.225, 0.120), 0.85, 0, 0),
+    "Spruce": ("MI_West_Spruce", (0.030, 0.050, 0.030), 0.90, 0, 0),
     "WetStone": ("MI_West_WetStone", (0.098, 0.094, 0.084), 0.55, 0, 0),
 }
 
@@ -438,7 +439,65 @@ def shrub(seed):
     return m
 
 
+def spire():
+    """Шпиль-реликварий Капища Углей, 150 м: каменный низ, из него вырос чёрный металл (ref-01, ref-76). Вход на +X."""
+    m = Mesh(231)
+    for k, (r, z0, z1) in enumerate(((2900, -2500, 160), (2450, 160, 520), (2000, 520, 900))):
+        m.tube("WetStone" if k == 0 else "Stone", (0, 0, z0), (0, 0, z1), r * 1.03, r, 24, "Stone")
+    for k in range(20):             # парадная лестница
+        m.box("Stone", (3640 - k * 86, 0, -560 + k * 48), (88, 900, 1000))
+    for k in range(16):             # каменная башня рядами, каждый чуть уже
+        z0, r = 900 + k * 260, 1500 - k * 34
+        m.tube("Stone", (0, 0, z0), (0, 0, z0 + 262), r + m.rng.uniform(-12, 12), r - 20, 20)
+    for k in range(10):             # контрфорсы
+        a = 6.2832 * (k + 0.5) / 10
+        c, s = math.cos(a), math.sin(a)
+        m.tube("Stone", (1850 * c, 1850 * s, 800), (1080 * c, 1080 * s, 4300), 190, 120, 6)
+        m.tube("Stone", (1850 * c, 1850 * s, 800), (1850 * c, 1850 * s, 2300), 210, 150, 6)
+        m.tube("BlackMetal", (1850 * c, 1850 * s, 2300), (1800 * c, 1800 * s, 3300), 150, 8, 6)
+        for z in (1900, 3000, 4100):
+            r, b = 1500 - (z - 900) / 260 * 34 + 8, a + 0.314
+            m.box("Glow", (r * math.cos(b), r * math.sin(b), z), (30, 90, 420), math.degrees(b))
+    m.tube("BlackMetal", (0, 0, 4900), (0, 0, 9200), 900, 420, 16)
+    m.tube("BlackMetal", (0, 0, 9200), (0, 0, 15000), 420, 6, 12)
+    for k in range(9):              # жилы металла обвивают башню и сходятся к острию
+        a, prev = 6.2832 * k / 9, None
+        for i in range(15):
+            f = i / 14.0
+            z, b = 2600 + 10800 * f, a + 1.5 * f
+            r = (1320 - 1230 * f ** 0.8) + 190 * math.sin(3.1416 * f)
+            q = (r * math.cos(b), r * math.sin(b), z)
+            if prev:
+                m.tube("BlackMetal", prev, q, 150 * (1 - 0.8 * (i - 1) / 14.0), 150 * (1 - 0.8 * f), 6)
+            prev = q
+        m.tube("BlackMetal", prev, (prev[0] * 3.2, prev[1] * 3.2, prev[2] + 700), 30, 3, 5)
+    for z, r in ((4950, 1060), (7000, 760), (9300, 520)):
+        kit.ring(m, "Brass", (0, 0, z), r, 34, 28)
+    for k in range(7):
+        a = 6.2832 * k / 7
+        m.box("Glow", (700 * math.cos(a), 700 * math.sin(a), 6100), (40, 70, 520), math.degrees(a))
+    m.box("Coal", (1500, 0, 1230), (120, 420, 680))
+    for s in (-1, 1):
+        m.box("Brass", (1560, s * 240, 1230), (60, 50, 720))
+        m.tube("Stone", (2250, s * 620, 500), (2250, s * 620, 980), 90, 70, 8)
+        m.blob("Glow", (2250, s * 620, 1020), (70, 70, 80), 7, 4, 0.3)
+    return m
+
+
+def spruce(seed, h, base_r, layers, low, wide):
+    """Ель: тёмная хвоя почти до земли, ярусы шире книзу."""
+    m = Mesh(seed)
+    m.tube("Bark", (0, 0, -60), (0, 0, h * 0.97), base_r, 4, 7)
+    for i in range(layers):
+        t = i / (layers - 1.0)
+        z = h * (low + (0.93 - low) * t)
+        m.skirt("Spruce", z, z + h * (0.17 - 0.08 * t), h * (wide - (wide - 0.025) * t) * m.rng.uniform(0.9, 1.1), 12, h * 0.035)
+    return m
+
+
 NATURE = {
+    "SM_West_Spruce_A": (lambda: spruce(232, 2600, 34, 13, 0.10, 0.17), "trunk"), "SM_West_Spruce_B": (lambda: spruce(233, 3200, 42, 15, 0.16, 0.155), "trunk"),
+    "SM_West_Spruce_C": (lambda: spruce(234, 1500, 20, 10, 0.06, 0.20), "trunk"),
     "SM_West_Shrub": (lambda: shrub(218), "none"),
     "SM_West_Oak_A": (lambda: oak(201, 1700, 900), "trunk"), "SM_West_Oak_B": (lambda: oak(202, 1350, 820), "trunk"),
     "SM_West_Oak_C": (lambda: oak(203, 1950, 980), "trunk"),
@@ -451,6 +510,7 @@ NATURE = {
     "SM_West_Toadstools": (toadstools, "none"),
 }
 TOWN = {
+    "SM_West_Spire": (spire, "complex"),
     "SM_West_Quay": (quay, "complex"), "SM_West_Mole": (mole, "complex"), "SM_West_Lighthouse": (lighthouse, "complex"), "SM_West_Keep": (keep, "complex"),
     "SM_West_Crane": (crane, "complex"), "SM_West_Pier": (pier, "complex"), "SM_West_Boat": (boat, "complex"), "SM_West_Ship": (ship, "complex"),
     "SM_West_NetRack": (net_rack, "box"), "SM_West_Stall": (stall, "complex"), "SM_West_Barrier": (barrier, "complex"),

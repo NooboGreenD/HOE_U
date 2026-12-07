@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Железная дорога запада без тупиков (docs/41 §4.1, §6.2): узел Бор-Пассажа, пропускной пункт на стыке трёх провинций, ветки в W06 и W04.
+"""Железная дорога запада без тупиков (docs/41 §4.1, §6.2): узел Бор-Пассажа, пропускной пункт на стыке трёх провинций, ветки в W06 и W04,
+из W04 продолжение в W03: кольцо вокруг всего озера Капища Углей, по северному берегу оно проходит через W02.
 
 Сеть — направленный граф. Линия начинается в стрелке node и кончается в стрелке next; по линии ездят только вперёд.
   0 -> 1   Бор-Пассаж, с юга на север: у перрона или в обход
@@ -7,8 +8,9 @@
   fork     пропускной пункт, перрон на запад; дальше обратно, в Прибрежь (W06) или в Засевье (W04)
   w06_end  обратный конец ветки W06: в бор или прямо в Засевье
   w04_end  обратный конец ветки W04: в бор или прямо в Прибрежь
+  castle_out  Чернокорье: развернуться или ехать дальше, к озеру в W03; w04_join  здесь обе дороги сходятся на обратном пути
   east     пропускной пункт, перрон на восток: сюда сходятся все три дороги, дальше домой
-Обе ветки двухпутные и кончаются разворотной петлёй. У каждой станции есть обходной путь.
+Все ветки двухпутные и кончаются разворотной петлёй; в W03 петлёй служит само кольцо вокруг озера. У каждой станции есть обходной путь.
 
   python tools/world/west_rails.py out.svg    проверить сеть и нарисовать её
 
@@ -136,6 +138,10 @@ W06_AXIS = [(100, 650), (109, 659), (116, 672), (126, 688), (142, 704), (160, 71
 W04_AXIS = [(-1, 586), (-17, 574), (-41, 554), (-66, 532), (-91, 514), (-116, 502), (-129, 497), (-156, 489), (-186, 476), (-211, 459), (-227, 438),
             (-234, 414), (-235, 390), (-236, 372), (-243, 352), (-256, 336), (-271, 322), (-281, 299), (-286, 264), (-289, 234), (-290, 214),
             (-290, 190), (-289, 165), (-287, 140), (-286, 118)]
+W03_AXIS = [(-300, 66), (-303, 46), (-303, 28), (-299, 8), (-291, -14), (-279, -30), (-258, -37), (-228, -39), (-178, -43), (-128, -43), (-78, -43), (-48, -45)]
+W03_RING = [(-20, -55), (-2, -75), (2, -105), (0, -135), (2, -162), (16, -185), (45, -193), (70, -193), (100, -195), (135, -200), (165, -212), (200, -218), (235, -205),
+            (254, -175), (258, -140), (257, -105), (251, -70), (240, -42), (222, -20), (196, -5), (170, 5), (150, 25), (128, 41), (105, 42), (82, 28), (60, 4),
+            (38, -18), (10, -34), (-18, -42)]     # вокруг озера по ходу часовой стрелки
 LINKS = [   # имя, куда ведёт, от стрелки, до стрелки, через какие точки
     ("to_w06", "в Лиловую Прибрежь", "fork", "w06_start", [(68, 573), (57, 582), (53, 596), (60, 615), (78, 632)]),
     ("to_w04", "в Засевье", "fork", "w04_start", [(66, 570), (45, 579), (24, 589), (11, 591)]),
@@ -157,8 +163,10 @@ class Network:
         self._west()
         self._branch("w06", "W06", "Лиловая Прибрежь", W06_AXIS, [("harbour", "Полукружье", (304, 735), True), ("ford", "Посад у Брода", (214, 730), True)])
         self._branch("w04", "W04", "Засевье", W04_AXIS, [("meadow", "Луговое", (-234, 404), False), ("castle", "Чернокорье", (-289, 172), False)])
+        self._lake()
         self._border()
-        self.switches = {1: "home", self.nodes["fork"]: "border_west", self.nodes["w06_end"]: "ford", self.nodes["w04_end"]: "castle"}
+        self.switches = {1: "home", self.nodes["fork"]: "border_west", self.nodes["w06_end"]: "ford", self.nodes["castle_out"]: "castle",
+                         self.nodes["w04_end"]: "meadow"}
 
     # --- бор ---------------------------------------------------------------
     def _home(self):
@@ -204,6 +212,21 @@ class Network:
         whole = relax(out + ring + back)
         line, marks = self._stops(whole, [(c, at) for c, _, at, _ in stops], [b for *_, b in stops])
         self._chain(name, title, line, marks, name + "_start", name + "_end", code, {c: t for c, t, _, _ in stops})
+
+    def _lake(self):
+        """Из Чернокорья в Угольный Край: путь туда обходит петлю W04 слева, обратный справа, поэтому они не пересекаются."""
+        loop = self.lines.pop("w04_back")
+        pts, (cx, cy) = loop["points"], self.loops["w04"]
+        far = max(range(len(pts)), key=lambda i: -pts[i][1])
+        i = next(k for k in range(far, len(pts)) if pts[k][1] > cy + 3.4 * RADIUS)
+        self._add("w04_turn", "развернуться в Чернокорье", "castle_out", "w04_join", pts[:i + 1])
+        self._add("w04_back", "Засевье, обратно", "w04_join", "w04_end", pts[i:])
+        axis = relax([self.p.to_ue(*q) for q in W03_AXIS])
+        (pa, ha), (pb, hb) = self.ends["castle_out"], self.ends["w04_join"]
+        whole = [move(pa, ha, k * SPACING) for k in range(STEADY + 1)] + [(cx - 1.7 * RADIUS, cy + 0.6 * RADIUS), (cx - 1.8 * RADIUS, cy - 0.8 * RADIUS)] +             offset(axis, -GAUGE / 2) + [self.p.to_ue(*q) for q in W03_RING] +             offset(axis, lambda k: GAUGE / 2 + GAUGE * self._bump(k, len(axis) - 1, 25))[::-1] +             [(cx + 1.0 * RADIUS, cy - 2.2 * RADIUS), (cx + 1.8 * RADIUS, cy - 0.6 * RADIUS), (cx + 1.7 * RADIUS, cy + 0.8 * RADIUS)] + [move(pb, hb, -k * SPACING) for k in range(STEADY, -1, -1)]
+        line, marks = self._stops(relax(whole, 7, 3), [("posad", (0, -141))])
+        line[0], line[-1] = pa, pb
+        self._chain("w03", "в Угольный Край", line, marks, "castle_out", "w04_join", "W03", {"posad": "Капище Углей"})
 
     def _border(self):
         fork, east = self.ends["fork"], self.ends["east"]
@@ -349,11 +372,11 @@ class Network:
         return bad
 
 
-def draw(net, path, box=(-960, -280, 2156, 1193)):
+def draw(net, path, box=(west.X_MIN, west.Y_MIN, west.X_MAX - west.X_MIN, west.Y_MAX - west.Y_MIN)):
     """Пути поверх карт провинций; box в пикселях карты W05."""
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="%d %d %d %d" style="background:#bcd">' % box]
     tiles = os.path.join(west.ROOT, "docs", "assets", "maps", "provinces").replace(os.sep, "/")
-    for code, (w, h) in (("W05", (1195, 912)), ("W06", (388, 204)), ("W04", (1012, 911))):
+    for code, (w, h) in (("W05", (1195, 912)), ("W06", (388, 204)), ("W04", (1012, 911)), ("W03", (832, 598)), ("W02", (1375, 923)), ("W01", (1337, 744))):
         out.append('<image href="file:///%s/%s.png" x="%d" y="%d" width="%d" height="%d"/>' % (tiles, code, *west.OFFSETS[code], w, h))
     wide = box[2] / 1400.0
     for name, l in net.lines.items():
@@ -379,4 +402,4 @@ if __name__ == "__main__":
     print("петли:", {k: [round(c) for c in prov.to_map(*v)] for k, v in net.loops.items()})
     print("замечания:", net.check() or "нет")
     if len(sys.argv) > 1:
-        draw(net, sys.argv[1])
+        draw(net, sys.argv[1], *[tuple(map(int, sys.argv[2:6]))] if len(sys.argv) > 5 else [])

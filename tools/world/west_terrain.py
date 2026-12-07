@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Рельеф запада (W05, W06, W04) по данным west.py: берег, обрывы, холмы, долины рек, полотно железной дороги.
+"""Рельеф западного материка по данным west.py: берег, обрывы, горы, фьорды, ледник, озеро, дюны, долины рек, полотно железной дороги.
 
   python tools/world/west_terrain.py out.ppm     посчитать рельеф и нарисовать его с тенями
 
@@ -20,11 +20,16 @@ SEA = -4500.0
 QUAD = 800.0                    # клетка ландшафта
 UPSAMPLE = 3                    # высоты считаются через 24 м, между ними сглаживание
 COMPONENT = 126 * QUAD          # 1008 м
-X0, Y0 = -41 * COMPONENT, -20 * COMPONENT
-NX, NY = 61, 34                 # участков по 1008 м
+X0, Y0 = -41 * COMPONENT, -41 * COMPONENT
+NX, NY = 61, 55                 # участков по 1008 м
 STEP = QUAD * UPSAMPLE
 GW, GH = NX * 126 // UPSAMPLE + 1, NY * 126 // UPSAMPLE + 1
+LAKE = SEA + 16.0 * (4.0 + sum(math.dist(a, b) for a, b in zip(west.OUTLET, west.OUTLET[1:])))      # уровень озера: выше устья на длину стока
+PEAK = 22000.0                  # выше горы сжимаются: предел ландшафта 384 м
 MARGIN = 80                     # поля вокруг карты в её пикселях
+
+
+DUNE_ZONE = west.CODES.index("W01") + 1
 
 
 def _hash(ix, iy, seed):
@@ -120,6 +125,8 @@ class Terrain:
         self.p = west.Province()
         self._coast()
         self._near_cliff = Nearest([[(*self.p.to_ue(*q), 0.0) for q in c] for c in west.CLIFFS], 40000.0)
+        self._near_lake = Nearest([[(*self.p.to_ue(*q), 0.0) for q in west.LAKE + west.LAKE[:1]]], 90000.0)
+        self._near_ice = [(Nearest([spline([(*self.p.to_ue(*q[:2]), SEA + q[2]) for q in line], 3000.0)], 60000.0), half * self.p.cm) for line, half in west.GLACIERS]
         self.rivers = self._rivers()
         self._near_river = Nearest(self.rivers, 60000.0)
         self._near_rail = None
@@ -159,6 +166,19 @@ class Terrain:
         u, v, k, d = u - i, v - j, j * self.w + i, self.dist
         return (d[k] * (1 - u) + d[k + 1] * u) * (1 - v) + (d[k + self.w] * (1 - u) + d[k + self.w + 1] * u) * v
 
+    def lake(self, x, y):
+        """Сантиметров до берега озера: меньше нуля в воде, у острова снова больше нуля."""
+        d = self._near_lake(x, y)[0]
+        if d >= 90000.0 and not west.inside(self._lake_box, *self.p.to_map(x, y)):
+            return d
+        px, py = self.p.to_map(x, y)
+        if not west.inside(west.LAKE, px, py):
+            return d
+        return max([-d] + [(r - math.dist((px, py), (ix, iy))) * self.p.cm for ix, iy, r, _ in west.ISLES])
+
+    _lake_box = [(min(q[0] for q in west.LAKE), min(q[1] for q in west.LAKE)), (max(q[0] for q in west.LAKE), min(q[1] for q in west.LAKE)),
+                 (max(q[0] for q in west.LAKE), max(q[1] for q in west.LAKE)), (min(q[0] for q in west.LAKE), max(q[1] for q in west.LAKE))]
+
     def _rivers(self):
         """Вода течёт к устью: высота растёт вместе с длиной пути по руслу от моря или от границы провинции."""
         links, ends = {}, {}
@@ -174,7 +194,11 @@ class Terrain:
 
         def inland(q):
             return 4.0 + 170.0 * smooth(3, 60, self.coast(*q))
-        up, heap = {}, [(4.0, q) for q in mouths] + [(inland(q), q) for q in border]
+        level = (LAKE - SEA) / 16.0
+        shore = [q for q in ends if west.to_line(q, west.LAKE + west.LAKE[:1]) < 8 and q != west.OUTLET[0]]      # реки, впадающие в озеро
+        mouths = [q for q in mouths if q not in shore]
+        border = [q for q in border if q not in shore]
+        up, heap = {}, [(level, q) for q in shore] + [(4.0, q) for q in mouths] + [(inland(q), q) for q in border]
         heapq.heapify(heap)
 
         def flood():
@@ -217,10 +241,22 @@ class Terrain:
         wood = self.p.forest(px, py)
         h += smooth(4, 45, d) * (15000 * (fbm(x / 230000, y / 230000, 3, 40) - 0.42) + 3200 * wood * fbm(x / 70000, y / 70000, 3, 71))
         h += smooth(1, 14, d) * 900 * fbm(x / 14000, y / 14000, 3, 3)
-        for hx, hy, r, top in west.HILLS:
+        if self.p.zone_at(px, py) == DUNE_ZONE and west.inside(west.DUNES, px, py):     # гряды поперёк ветра с моря
+            wave = 1 - abs(2 * noise(x / 60000 + 1.2 * fbm(x / 120000, y / 120000, 2, 33), y / 22000, 31) - 1)
+            h += smooth(1, 10, d) * 1500 * wave * wave
+        for hx, hy, r, top in west.near_hills(px, py):
             if abs(px - hx) < r and abs(py - hy) < r:
                 k = 1 - smooth(0.0, 1.0, math.hypot(px - hx, py - hy) / r)
-                h += smooth(2, 12, d) * k * top * (0.55 + 0.9 * abs(fbm(x / 26000, y / 26000, 3, 90) - 0.5) * 2 + 0.3 * k)
+                wave = 26000 if r < 40 else 52000
+                ridge = 1.0 if r >= 100 else 0.55 + 0.9 * abs(fbm(x / wave, y / wave, 3, 90) - 0.5) * 2 + 0.3 * k      # нагорье гладкое, у гор гребни
+                h += smooth(2, 12, d) * k * top * ridge
+        if h > PEAK:
+            h = PEAK + 13000 * (1 - math.exp((PEAK - h) / 13000))
+        for near, half in self._near_ice:       # ледник заполняет долину ровным языком
+            di, zi = near(x, y)
+            if di < 60000:
+                zi += 500 * fbm(x / 9000, y / 9000, 2, 51)
+                h = h + (zi - h) * (1 - smooth(half, half + 22000, di)) * smooth(0.5, 4, d)
         cliff = self._near_cliff(x, y)[0]
         if cliff < 40000:               # обрыв: берег сразу встаёт стеной
             h = max(h, SEA + 60 + (1 - smooth(9000, 40000, cliff)) * smooth(1.2, 3.0, d) * (2300 + 1400 * fbm(x / 30000, y / 30000, 3, 61)))
@@ -235,8 +271,24 @@ class Terrain:
             if dt < 60000:
                 h = z + (h - z) * smooth(2500, 60000, dt)
                 wide = 9000.0 + 51000.0 * smooth(3000, 50000, dt)
+        dl = self.lake(x, y)
+        if dl < 60000:
+            h = self._lakeside(h, dl, x, y)
         dr, z = self._near_river(x, y)
+        if dl < 0:
+            return h
         return z + 170 + (h - z - 170) * smooth(1800, wide, dr) if dr < wide else h
+
+    def _lakeside(self, h, dl, x, y):
+        """Дно озера, пологий берег выше воды, скала острова."""
+        if dl < 0:
+            return LAKE - 60 - 2200 * smooth(0, 28000, -dl)
+        px, py = self.p.to_map(x, y)
+        for ix, iy, r, top in west.ISLES:
+            if math.dist((px, py), (ix, iy)) < r:
+                return LAKE + 60 + top * smooth(0, 0.55 * r * self.p.cm, dl) * (0.85 + 0.3 * fbm(x / 6000, y / 6000, 3, 81))
+        floor = LAKE + 60 + 650 * smooth(0, 16000, dl)
+        return floor + (max(h, floor) - floor) * smooth(0, 60000, dl) + min(0.0, h - floor) * smooth(30000, 60000, dl)
 
     def _level(self, s):
         if not hasattr(self, "_levels"):
@@ -249,7 +301,7 @@ class Terrain:
     def _rails(self):
         """Высоты путей по всей сети сразу: сглаженная земля, уклон до 1,2 %, над рекой не ниже 7 м, перроны и развязки ровные."""
         def fits(x, y):
-            return self.coast(*self.p.to_map(x, y)) > 5 and self._near_river(x, y)[0] > 5000
+            return self.coast(*self.p.to_map(x, y)) > 5 and self.lake(x, y) > 5000 and self._near_river(x, y)[0] > 5000
         self.network = net = west_rails.Network(self.p, fits)
         limit, pts, index, links = 0.012, [], {}, []
         for name, line in net.lines.items():
@@ -286,6 +338,8 @@ class Terrain:
         for _ in range(320):
             z = [(z[i] + sum(z[n] for n in links[i]) + beside[i][1] * z[beside[i][0]]) / (1 + len(links[i]) + beside[i][1]) for i in range(len(z))]
         for i, (x, y) in enumerate(pts):
+            if 0 < self.lake(x, y) < 60000:
+                z[i] = max(z[i], LAKE + 500)
             d, water = self._near_river(x, y)
             if d < 4000:
                 z[i] = min(max(z[i], water + 700), water + 1300)
@@ -343,8 +397,8 @@ def draw(t, h, path):
             dx = h[j * GW + min(i + 1, GW - 1)] - h[j * GW + max(i - 1, 0)]
             dy = h[min(j + 1, GH - 1) * GW + i] - h[max(j - 1, 0) * GW + i]
             s = min(1.4, max(0.4, 1.0 - (dx + dy) / (2 * STEP) * 4))
-            k = min(1.0, max(0.0, (v - SEA) / 14000))
-            c = (60, 100, 170) if v < SEA else (90 + 130 * k, 130 + 60 * k, 70 + 90 * k)
+            k = min(1.0, max(0.0, (v - SEA) / 30000))
+            c = (60, 100, 170) if v < SEA or v < LAKE and t.lake(X0 + i * STEP, Y0 + j * STEP) < 0 else (90 + 130 * k, 130 + 60 * k, 70 + 90 * k)
             img += bytes(min(255, int(q * s)) for q in c)
     for lines, c in ((t.rivers, (20, 60, 255)), (t.roads, (240, 210, 60)), (t.rails.values(), (220, 0, 0))):
         for line in lines:

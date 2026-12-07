@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Лес, вереск, споровые низины и луга Province_West через PCG (docs/41 §5.3, §6.4).
+"""Лес, вереск, споровые низины, луга, тайга и камни севера на Province_West через PCG (docs/41 §5.3, §6.4).
 
 Запуск при закрытом редакторе, после build_west_settlements.py (он заполняет карту природы):
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_west_nature.py" -RenderOffscreen -SCCProvider=None -unattended
@@ -27,15 +27,19 @@ MAP_ASSET, GRAPH_ASSET = DIR + "/BM_West", DIR + "/PCG_West_Nature"
 A = base.MESH_DIR + "/SM_Ashwood_"
 P = w.MESH_DIR + "/SM_W05_"
 N = wm.MESH_DIR + "/SM_West_"
-BOR, HEATH, SPORE, MEADOW = 1, 2, 4, 8     # биты UHoePlantingSettings::Biomes
-NEW = HEATH | SPORE | MEADOW
+BOR, HEATH, SPORE, MEADOW, TAIGA, SNOW, DUNE, BEECH = (1 << k for k in range(8))     # биты UHoePlantingSettings::Biomes
+BARE = 8                                   # озеро: там ничего не растёт
+NEW = HEATH | SPORE | MEADOW | BEECH
 TREES = [(A + "Larch_A", 40), (A + "Larch_B", 28), (A + "Larch_C", 25), (A + "LarchDead", 3)]
 TREE = dict(biomes=BOR, place="FOREST", step_cm=560, salt=11, min_clear_cm=350, min_scale=0.75, max_scale=1.3, tilt=2.5)
 OAKS = [(N + "Oak_A", 40), (N + "Oak_B", 35), (N + "Oak_C", 25)]
 OAK = dict(biomes=NEW, place="FOREST", step_cm=1000, salt=111, min_clear_cm=600, min_scale=0.75, max_scale=1.2, tilt=2)
+SPRUCES = [(N + "Spruce_A", 45), (N + "Spruce_B", 30), (N + "Spruce_C", 25)]
+SPRUCE = dict(biomes=TAIGA, place="FOREST", step_cm=640, salt=211, min_clear_cm=350, min_scale=0.75, max_scale=1.25, tilt=2)
 SHROOMS = [(N + "Mushroom_A", 2), (N + "Mushroom_B", 5)]
 SHROOM = dict(biomes=SPORE, place="OPEN", step_cm=2600, salt=141, fill=0.55, min_clear_cm=500, min_scale=0.7, max_scale=1.35, tilt=3)
 M = 100
+GREAT_FAN = 24000           # вокруг Великого Осколка лес лежит веером: build_west_settlements.py
 
 # Слой: имя, ячейка PCG в метрах, радиус посадки в метрах, посадка, модели с весами, настройки экземпляров.
 LAYERS = [
@@ -74,6 +78,20 @@ LAYERS = [
     ("MushroomTrunks", 64, 130, dict(SHROOM, on_server=True), SHROOMS, dict(solid=True, hidden=True)),
     ("Toadstools", 64, 130, dict(biomes=SPORE, place="ANYWHERE", step_cm=640, salt=191, fill=0.5, min_clear_cm=100, min_scale=0.6, max_scale=1.6, tilt=6, follow_slope=0.8),
      [(N + "Toadstools", 1)], dict(end=120, shadow=False)),
+    # Веерная Тайга: ельник, на снегу и дюнах только камни.
+    ("Spruces", 256, 620, SPRUCE, SPRUCES, dict(end=600)),
+    ("SpruceTrunks", 64, 130, dict(SPRUCE, on_server=True), SPRUCES, dict(solid=True, hidden=True)),
+    ("MidSpruces", 1024, 3200, dict(biomes=TAIGA, place="FOREST", step_cm=4000, salt=221, jitter=0.1, min_clear_cm=200, footprint_cm=1700, min_scale=0.9,
+                                    max_scale=1.12, tilt=0, follow_slope=1, max_slope=1.0), [(N + "SpruceMid_A", 1), (N + "SpruceMid_B", 1)], dict(start=570, end=3000)),
+    ("FarSpruces", 2048, 14000, dict(biomes=TAIGA, place="FOREST", step_cm=16000, salt=231, jitter=0.1, min_clear_cm=0, footprint_cm=5800, min_scale=0.95,
+                                     max_scale=1.1, tilt=0, follow_slope=1, max_slope=1.0), [(N + "SpruceFar_A", 1), (N + "SpruceFar_B", 1)],
+     dict(start=2900, end=40000, shadow=False)),
+    ("TaigaFloor", 128, 230, dict(biomes=TAIGA, place="ANYWHERE", step_cm=760, salt=241, fill=0.5, min_clear_cm=150, min_scale=0.6, max_scale=1.4, tilt=4, follow_slope=0.7),
+     [(N + "SpruceSapling", 40), (N + "Shrub", 25), (A + "FallenLog", 8), (A + "Stump", 5), (A + "Rock_A", 6), (A + "Rock_B", 12)], dict(end=210, shadow_near=True)),
+    ("TaigaGrass", 32, 64, dict(biomes=TAIGA, place="ANYWHERE", step_cm=140, salt=251, fill=0.6, min_clear_cm=60, min_scale=0.7, max_scale=1.4, tilt=6, follow_slope=1,
+                                max_slope=0.8), [(N + "Meadow", 1)], dict(end=60, shadow=False)),
+    ("NorthRocks", 256, 620, dict(biomes=SNOW | DUNE, place="ANYWHERE", step_cm=3400, salt=261, fill=0.35, min_clear_cm=200, min_scale=0.8, max_scale=3.5, tilt=8, follow_slope=0.8,
+                                  max_slope=1.5), [(A + "Rock_A", 1), (A + "Rock_B", 1)], dict(end=600)),
 ]
 
 
@@ -101,8 +119,9 @@ def stroke(pts, half, strength=1.0):
 
 
 def forest_cover(t):
-    """Лес с карт провинций и биом каждой точки. В бору вне лесных пятен остаются перелески, у соседей открытое место; у моря леса нет."""
+    """Лес с карт провинций и биом каждой точки. В бору и тайге вне лесных пятен остаются перелески, у соседей открытое место; у моря, в озере, на снегу и дюнах леса нет."""
     out, kinds, known = [], [], {}
+    lake = [f(q[k] for q in w.west.LAKE) + pad for f, pad in ((min, -3), (max, 3)) for k in (0, 1)]
     for j in range(wt.GH):
         for i in range(wt.GW):
             px, py = t.p.to_map(wt.X0 + i * wt.STEP, wt.Y0 + j * wt.STEP)
@@ -113,8 +132,15 @@ def forest_cover(t):
             cell = (int(px * 2), int(py * 2))
             if cell not in known:
                 known[cell] = t.p.biome(px, py)
-            kinds.append(known[cell])
-            bor = t.p.zone_at(px, py) == 1
+            kind = known[cell]
+            x, y = wt.X0 + i * wt.STEP, wt.Y0 + j * wt.STEP
+            if lake[0] < px < lake[2] and lake[1] < py < lake[3] and t.lake(x, y) < 1500:
+                kind = BARE
+            kinds.append(kind)
+            if kind in (BARE, w.west.SNOW, w.west.DUNE):
+                out.append(0.0)
+                continue
+            bor = t.p.zone_at(px, py) == 1 or kind == w.west.TAIGA
             shore = wt.smooth(2.0, 7.0, t.coast(px, py))
             out.append(shore * (max(0.26, min(1.0, 0.24 + 1.1 * t.p.forest(px, py))) if bor else min(1.0, 1.1 * t.p.forest(px, py))))
     return out, kinds
@@ -123,7 +149,9 @@ def forest_cover(t):
 def fill_map(world, t, plans):
     obstacles = [stroke(r, 500) for r in t.roads] + [stroke(r, 900) for r in t.rails.values()] + [stroke(r, 2300) for r in t.rivers]
     obstacles += [stroke([t.p.to_ue(q[0], q[1])], q[2] * t.p.cm) for q in w.west.TAR_PITS]
-    obstacles += [stroke([t.p.to_ue(*q)], 6000) for q in w.west.SHARDS] + [stroke([t.p.to_ue(*q)], 2500) for q in w.west.KILNS]
+    obstacles += [stroke([t.p.to_ue(*q)], GREAT_FAN if t.p.code(*q) == "W01" else 6000) for q in w.west.SHARDS]
+    obstacles += [stroke([t.p.to_ue(*q[:2])], 5000) for q in w.west.ISLES]
+    obstacles += [stroke([t.p.to_ue(*q)], 2500) for q in w.west.KILNS]
     for p in plans:
         obstacles += [stroke([p.to_ue(*q) for q in pts], half * M) for pts, half in p.clear + [(s[0], s[1] + 1.5) for s in p.streets]]
     asset = base.eal.load_asset(MAP_ASSET) if base.eal.does_asset_exist(MAP_ASSET) else None
@@ -142,7 +170,7 @@ def fill_map(world, t, plans):
 # ---------------------------------------------------------------------------
 # Модели: саженец и куртины дальнего леса
 # ---------------------------------------------------------------------------
-def patch(seed, size, step, sides, tiers, trunk):
+def patch(seed, size, step, sides, tiers, trunk, leaf="Needles"):
     """Кусок леса size x size см из простых деревьев с тем же шагом и ростом, что у настоящих."""
     m, rng = base.Mesh(seed), random.Random(seed)
     n = int(size / step)
@@ -159,7 +187,7 @@ def patch(seed, size, step, sides, tiers, trunk):
             ring = [(x + r * math.cos(off + 6.2832 * q / sides), y + r * math.sin(off + 6.2832 * q / sides), lo) for q in range(sides)]
             shade = rng.uniform(0.6, 0.95)
             for q in range(sides):
-                m.face("Needles", [ring[q], ring[(q + 1) % sides], (x, y, hi)], (x, y, lo), shade)
+                m.face(leaf, [ring[q], ring[(q + 1) % sides], (x, y, hi)], (x, y, lo), shade)
     return m
 
 
@@ -169,6 +197,15 @@ MESHES = {
     "SM_W05_ForestMid_B": (lambda: patch(73, 4000, 600, 5, 3, True), "none"),
     "SM_W05_ForestFar_A": (lambda: patch(74, 16000, 1000, 4, 1, False), "none"),
     "SM_W05_ForestFar_B": (lambda: patch(75, 16000, 1000, 4, 1, False), "none"),
+}
+
+
+TAIGA_MESHES = {
+    "SM_West_SpruceSapling": (lambda: wm.spruce(281, 380, 6, 8, 0.06, 0.20), "none"),
+    "SM_West_SpruceMid_A": (lambda: patch(282, 4000, 680, 5, 3, True, "Spruce"), "none"),
+    "SM_West_SpruceMid_B": (lambda: patch(283, 4000, 680, 5, 3, True, "Spruce"), "none"),
+    "SM_West_SpruceFar_A": (lambda: patch(284, 16000, 1000, 4, 1, False, "Spruce"), "none"),
+    "SM_West_SpruceFar_B": (lambda: patch(285, 16000, 1000, 4, 1, False, "Spruce"), "none"),
 }
 
 
@@ -303,7 +340,7 @@ def build():
     if not os.environ.get("HOE_GRAPH_ONLY"):
         materials = wm.build_materials()
         build_meshes({k: v for k, v in MESHES.items() if not base.eal.does_asset_exist(w.MESH_DIR + "/" + k)}, materials)
-        wm.build(wm.NATURE, materials)
+        wm.build({**wm.NATURE, **TAIGA_MESHES}, materials)
     graph = build_graph(base.eal.load_asset(MAP_ASSET))
     if os.environ.get("HOE_GRAPH_ONLY"):
         return

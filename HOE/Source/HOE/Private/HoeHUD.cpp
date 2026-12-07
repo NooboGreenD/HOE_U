@@ -23,10 +23,14 @@
 #include "Interaction/HoeInteractableRegistry.h"
 #include "UI/HoeUiArt.h"
 #include "UI/SHoeBook.h"
+#include "UI/SHoeMap.h"
+#include "Train/HoeRailNetwork.h"
 #include "World/HoeDistrictMap.h"
 
 #include "CanvasItem.h"
 #include "Components/InputComponent.h"
+#include "CanvasItem.h"
+#include "Components/PrimitiveComponent.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
@@ -77,6 +81,7 @@ void AHoeHUD::BeginPlay()
 		if (InputComponent)
 		{
 			InputComponent->BindKey(EKeys::F1, IE_Pressed, this, &AHoeHUD::ToggleBook);
+			InputComponent->BindKey(EKeys::M, IE_Pressed, this, &AHoeHUD::ToggleMap);
 			InputComponent->BindKey(EKeys::F2, IE_Pressed, this, &AHoeHUD::ToggleDebugLines);
 		}
 	}
@@ -85,6 +90,7 @@ void AHoeHUD::BeginPlay()
 void AHoeHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	CloseBook();
+	CloseMap();
 	GAreScreenMessagesEnabled = true;
 	Super::EndPlay(EndPlayReason);
 }
@@ -114,6 +120,7 @@ void AHoeHUD::OpenBook(EHoeBookPage Page)
 		return;
 	}
 
+	CloseMap();
 	bBookHintDone = true;
 	SAssignNew(Book, SHoeBook, Character, Page)
 		.District_Lambda([this]()
@@ -122,31 +129,76 @@ void AHoeHUD::OpenBook(EHoeBookPage Page)
 			return Map && Map->Districts.IsValidIndex(CurrentDistrict) ? Map->Districts[CurrentDistrict].Title : FString();
 		})
 		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseBook));
-	Viewport->AddViewportWidgetContent(Book.ToSharedRef(), 10);
+	ShowWindow(Book.ToSharedRef());
+}
+
+void AHoeHUD::ShowWindow(const TSharedRef<SWidget>& Window)
+{
+	GetWorld()->GetGameViewport()->AddViewportWidgetContent(Window, 10);
 
 	// Зажатые клавиши отпускаем: иначе персонаж продолжил бы бежать или держать блок.
 	PlayerOwner->FlushPressedKeys();
 	FInputModeUIOnly Mode;
-	Mode.SetWidgetToFocus(Book);
+	Mode.SetWidgetToFocus(Window);
 	PlayerOwner->SetInputMode(Mode);
 	PlayerOwner->SetShowMouseCursor(true);
 }
 
-void AHoeHUD::CloseBook()
+void AHoeHUD::HideWindow(const TSharedRef<SWidget>& Window)
 {
-	if (!Book.IsValid())
-	{
-		return;
-	}
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
 	{
-		Viewport->RemoveViewportWidgetContent(Book.ToSharedRef());
+		Viewport->RemoveViewportWidgetContent(Window);
 	}
-	Book.Reset();
 	if (PlayerOwner)
 	{
 		PlayerOwner->SetShowMouseCursor(false);
 		PlayerOwner->SetInputMode(FInputModeGameOnly());
+	}
+}
+
+const AHoeDistrictMap* AHoeHUD::FindDistrictMap()
+{
+	if (!DistrictMap.IsValid())
+	{
+		DistrictMap = AHoeDistrictMap::Find(GetWorld());
+	}
+	return DistrictMap.Get();
+}
+
+void AHoeHUD::ToggleMap()
+{
+	if (MapWindow.IsValid())
+	{
+		CloseMap();
+		return;
+	}
+	APawn* Pawn = GetOwningPawn();
+	const AHoeDistrictMap* Map = FindDistrictMap();
+	if (!Pawn || !Map || !Map->HasMap() || !GetWorld()->GetGameViewport() || !PlayerOwner || Book.IsValid())
+	{
+		return;
+	}
+	SAssignNew(MapWindow, SHoeMap, Pawn, Map, MapGoal)
+		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseMap));
+	ShowWindow(MapWindow.ToSharedRef());
+}
+
+void AHoeHUD::CloseMap()
+{
+	if (MapWindow.IsValid())
+	{
+		HideWindow(MapWindow.ToSharedRef());
+		MapWindow.Reset();
+	}
+}
+
+void AHoeHUD::CloseBook()
+{
+	if (Book.IsValid())
+	{
+		HideWindow(Book.ToSharedRef());
+		Book.Reset();
 	}
 }
 
@@ -174,7 +226,7 @@ void AHoeHUD::DrawHUD()
 
 	// NB: GetOwningPlayerPawn не существует — канонический путь у AHUD это GetOwningPawn() (docs UE 5.8 AHUD).
 	APawn* Pawn = GetOwningPawn();
-	if (!Pawn || !Canvas || Book.IsValid())
+	if (!Pawn || !Canvas || Book.IsValid() || MapWindow.IsValid())
 	{
 		return;
 	}
@@ -185,6 +237,7 @@ void AHoeHUD::DrawHUD()
 	}
 	else if (AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn))
 	{
+		DrawMinimap(*Pawn);
 		DrawPlayerHud(*Character);
 	}
 	DrawDistrictTitle(*Pawn);
@@ -320,7 +373,7 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	}
 	if (!bBookHintDone)
 	{
-		DrawLabel(TEXT("F1: дорожная книга и все клавиши"), 13, 40.0f, 852.0f, Normal);
+		DrawLabel(TEXT("F1: дорожная книга и все клавиши, M: карта"), 13, 40.0f, 852.0f, Normal);
 	}
 
 	// Справа внизу доска с оружием, инструментом и его нагревом.
@@ -341,7 +394,9 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	DrawLabel(Weapon, 18, 1750.0f, 944.0f, FLinearColor(0.95f, 0.88f, 0.70f), 1.0f);
 	DrawLabel(Tool, 16, 1750.0f, 984.0f, Tools.IsOverheated() ? Alarm : Vein, 1.0f);
 
-	// Справа вверху: взятое задание.
+	// Справа вверху, под малой картой: взятое задание.
+	const AHoeDistrictMap* Map = FindDistrictMap();
+	const float NoteTop = Map && Map->HasMap() ? 350.0f : 36.0f;
 	const UHoeSocialEconomyComponent& Econ = *Character.Economy;
 	if (!Econ.GetActiveContractId().IsEmpty())
 	{
@@ -356,10 +411,10 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		constexpr float NoteText = 340.0f;
 		const float TitleHeight = MeasureLabel(ContractTitle, 18, NoteText).Y;
 		const float NoteHeight = TitleHeight + MeasureLabel(Goal, 13, NoteText).Y + 34.0f;
-		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.5f), GetAnchoredX(1503.0f, 1.0f), 39.0f * Scale, 384.0f * Scale, (NoteHeight + 3.0f) * Scale);
-		DrawArt(TEXT("Book"), 1500.0f, 36.0f, 384.0f, NoteHeight, 1.0f, 1.0f, 0.0f, FBox2D(FVector2D(0.60, 0.55), FVector2D(0.86, 0.55 + NoteHeight / 1250.0)));
-		DrawLabel(ContractTitle, 18, 1862.0f, 48.0f, HoeUiArt::Ink, 1.0f, NoteText);
-		DrawLabel(Goal, 13, 1862.0f, 54.0f + TitleHeight, bReady ? FLinearColor(0.24f, 0.065f, 0.008f) : HoeUiArt::Ink, 1.0f, NoteText);
+		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.5f), GetAnchoredX(1503.0f, 1.0f), (NoteTop + 3.0f) * Scale, 384.0f * Scale, (NoteHeight + 3.0f) * Scale);
+		DrawArt(TEXT("Book"), 1500.0f, NoteTop, 384.0f, NoteHeight, 1.0f, 1.0f, 0.0f, FBox2D(FVector2D(0.60, 0.55), FVector2D(0.86, 0.55 + NoteHeight / 1250.0)));
+		DrawLabel(ContractTitle, 18, 1862.0f, NoteTop + 12.0f, HoeUiArt::Ink, 1.0f, NoteText);
+		DrawLabel(Goal, 13, 1862.0f, NoteTop + 18.0f + TitleHeight, bReady ? FLinearColor(0.24f, 0.065f, 0.008f) : HoeUiArt::Ink, 1.0f, NoteText);
 	}
 
 	// Слева вверху: только то, что требует внимания, под ним лента сообщений.
@@ -699,6 +754,127 @@ void AHoeHUD::DrawCrosshair(const APawn& Pawn)
 	}
 }
 
+void AHoeHUD::DrawMinimap(const APawn& Pawn)
+{
+	const AHoeDistrictMap* Map = FindDistrictMap();
+	UTexture2D* Sheet = Map && Map->HasMap() ? HoeUiArt::Get(*Map->MapArt) : nullptr;
+	if (!Sheet || !Sheet->GetResource())
+	{
+		return;
+	}
+	constexpr float Radius = 112.0f;
+	constexpr float Rim = 14.0f;
+	constexpr float MiddleX = 1920.0f - 36.0f - Radius - Rim;
+	constexpr float MiddleY = 36.0f + Radius + Rim;
+	constexpr int32 Sides = 48;
+
+	// В поезде видно дальше: на ходу 600 м мелькнули бы за полминуты.
+	const UPrimitiveComponent* Floor = Pawn.GetMovementBase();
+	const double Speed = FMath::Max(Pawn.GetVelocity().Size2D(), Floor && Floor->GetOwner() ? Floor->GetOwner()->GetVelocity().Size2D() : 0.0);
+	MinimapReachCm = FMath::FInterpTo(MinimapReachCm, Speed > 1200.0 ? 280000.0 : 120000.0, static_cast<double>(GetWorld()->GetDeltaSeconds()), 1.5);
+
+	const float Scale = GetUiScale();
+	const FVector2D Middle(GetAnchoredX(MiddleX, 1.0f), MiddleY * Scale);
+	const FVector2D Here(Pawn.GetActorLocation());
+	const double PixelsPerCm = Radius * Scale / MinimapReachCm;
+	const auto ToUv = [Map](const FVector2D& World) { return (World - Map->MapOrigin) / Map->MapSize; };
+	const auto Edge = [](int32 Corner)
+	{
+		const double Angle = UE_DOUBLE_TWO_PI * Corner / Sides;
+		return FVector2D(FMath::Cos(Angle), FMath::Sin(Angle));
+	};
+
+	// Круг из треугольников: холст не умеет обрезать картинку по кругу.
+	TArray<FCanvasUVTri> Fan;
+	for (int32 Index = 0; Index < Sides; ++Index)
+	{
+		FCanvasUVTri& Tri = Fan.AddDefaulted_GetRef();
+		Tri.V0_Pos = Middle;
+		Tri.V1_Pos = Middle + Edge(Index) * Radius * Scale;
+		Tri.V2_Pos = Middle + Edge(Index + 1) * Radius * Scale;
+		Tri.V0_UV = ToUv(Here);
+		Tri.V1_UV = ToUv(Here + Edge(Index) * MinimapReachCm);
+		Tri.V2_UV = ToUv(Here + Edge(Index + 1) * MinimapReachCm);
+		Tri.V0_Color = Tri.V1_Color = Tri.V2_Color = FLinearColor::White;
+	}
+	FCanvasTriangleItem Disc(Fan, Sheet->GetResource());
+	Disc.BlendMode = SE_BLEND_Opaque;
+	Canvas->DrawItem(Disc);
+
+	if (const AHoeRailNetwork* Network = AHoeRailNetwork::Find(GetWorld()))
+	{
+		const FVector2D Shift = FVector2D(Network->GetActorLocation()) - Here;
+		const double ReachSq = FMath::Square(MinimapReachCm * 0.98);
+		for (const FHoeRailLine& Line : Network->Lines)
+		{
+			for (int32 Index = 1; Index < Line.Points.Num(); ++Index)
+			{
+				const FVector2D A = FVector2D(Line.Points[Index - 1]) + Shift;
+				const FVector2D B = FVector2D(Line.Points[Index]) + Shift;
+				if (A.SizeSquared() < ReachSq && B.SizeSquared() < ReachSq)
+				{
+					const FVector2D From = Middle + A * PixelsPerCm;
+					const FVector2D To = Middle + B * PixelsPerCm;
+					DrawLine(From.X, From.Y, To.X, To.Y, FLinearColor(0.16f, 0.02f, 0.012f), 2.2f * Scale);
+				}
+			}
+		}
+	}
+
+	const auto DrawIcon = [this, Scale](const TCHAR* Art, const FVector2D& At, float Size, float Rotation)
+	{
+		if (UTexture2D* Texture = HoeUiArt::Get(Art))
+		{
+			DrawTexture(Texture, At.X - Size * Scale * 0.5, At.Y - Size * Scale * 0.5, Size * Scale, Size * Scale, 0.0f, 0.0f, 1.0f, 1.0f,
+				FLinearColor::White, BLEND_Translucent, 1.0f, false, Rotation, FVector2D(0.5, 0.5));
+		}
+	};
+	DrawIcon(TEXT("MapRing"), Middle, (Radius + Rim) * 2.0f, 0.0f);
+
+	TArray<FHoeMapItem> Items = HoeMap::Gather(*GetWorld(), *Map);
+	if (MapGoal->IsSet())
+	{
+		Items.Add({ FString(), EHoeMapMarkKind::Goal, MapGoal->GetValue() });
+	}
+	const FHoeMapItem* NearStation = nullptr;
+	for (const FHoeMapItem& Item : Items)
+	{
+		if (Item.Kind == EHoeMapMarkKind::Station
+			&& (!NearStation || FVector2D::DistSquared(Item.Location, Here) < FVector2D::DistSquared(NearStation->Location, Here)))
+		{
+			NearStation = &Item;
+		}
+	}
+	for (const FHoeMapItem& Item : Items)
+	{
+		const FVector2D Offset = Item.Location - Here;
+		const double Distance = Offset.Size();
+		const bool bPinned = &Item == NearStation || Item.Kind == EHoeMapMarkKind::Train || Item.Kind == EHoeMapMarkKind::Goal;
+		if (Distance > MinimapReachCm * 0.94 && !bPinned)
+		{
+			continue;
+		}
+		const double Along = FMath::Min(Distance, MinimapReachCm * 0.97);
+		DrawIcon(HoeMap::GetArt(Item.Kind), Middle + Offset.GetSafeNormal() * Along * PixelsPerCm, Distance > Along ? 20.0f : 26.0f, 0.0f);
+	}
+	DrawIcon(TEXT("MapPlayer"), Middle, 30.0f, Pawn.GetViewRotation().Yaw + 90.0f);
+
+	// Подписи прижаты к правому краю экрана вместе с картой, поэтому середину считаем сами.
+	float Y = MiddleY + Radius + Rim + 2.0f;
+	const auto DrawCaption = [this, &Y](const FString& Text, int32 Size, EHoeUiTone Tone)
+	{
+		Y += DrawLabel(Text, Size, MiddleX + MeasureLabel(Text, Size).X * 0.5f, Y, HoeBook::GetToneColor(Tone), 1.0f);
+	};
+	if (Map->Districts.IsValidIndex(CurrentDistrict))
+	{
+		DrawCaption(Map->Districts[CurrentDistrict].Title, 16, EHoeUiTone::Normal);
+	}
+	if (MapGoal->IsSet())
+	{
+		DrawCaption(TEXT("До метки ") + HoeMap::FormatDistance(FVector2D::Distance(Here, MapGoal->GetValue())), 13, EHoeUiTone::Good);
+	}
+}
+
 void AHoeHUD::DrawDistrictTitle(const APawn& Pawn)
 {
 	constexpr double CheckPeriod = 0.5;
@@ -710,11 +886,7 @@ void AHoeHUD::DrawDistrictTitle(const APawn& Pawn)
 	if (Now >= NextDistrictCheck)
 	{
 		NextDistrictCheck = Now + CheckPeriod;
-		if (!DistrictMap.IsValid())
-		{
-			DistrictMap = AHoeDistrictMap::Find(GetWorld());
-		}
-		if (const AHoeDistrictMap* Map = DistrictMap.Get())
+		if (const AHoeDistrictMap* Map = FindDistrictMap())
 		{
 			const int32 District = Map->FindDistrict(Pawn.GetActorLocation(), CurrentDistrict);
 			if (District != CurrentDistrict)

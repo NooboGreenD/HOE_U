@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Поселения, гавань и заставы Province_West по планировкам tools/world/west_settlements.py (правило: docs/41 §5.4, §6.3).
+"""Поселения, гавань, заставы, Осколки и шпиль Капища на Province_West по планировкам tools/world/west_settlements.py (правило: docs/41 §5.4, §6.3).
 
 Запуск при закрытом редакторе:
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_west_settlements.py" -RenderOffscreen -SCCProvider=None -unattended
@@ -289,7 +289,7 @@ for _k, _b in HOUSE.items():
 MESHES["SM_W05_IzbaShut"] = (lambda: bm.shell(HOUSE["Izba"], True), "complex")
 A, L, K = base.MESH_DIR + "/SM_Ashwood_", prov.MESH_DIR + "/SM_Landmark_", prov.KIT + "SM_Kit_"
 PATHS = {k[7:]: nature.w.MESH_DIR + "/" + k for k in MESHES}
-PATHS.update({k: A + k for k in ("Cabin", "OpenShed", "SawBench", "LogPile", "PlankStack", "TarBarrel", "LampPost", "Cart", "Stump")})
+PATHS.update({k: A + k for k in ("Cabin", "OpenShed", "SawBench", "LogPile", "PlankStack", "TarBarrel", "LampPost", "Cart", "Stump", "LarchDead")})
 PATHS.update({k[8:]: wm.MESH_DIR + "/" + k for k in wm.TOWN})
 PATHS.update(Fence=A + "WattleFence", Lookout=L + "Lookout", Kiln=L + "ClayKiln", Still=L + "Still", ShardEgg=L + "ShardEgg",
              VeinRoots=L + "VeinRootsCalm", Brazier=L + "Brazier", WaterCrane=L + "WaterCrane", StationHouse=K + "StationHouse")
@@ -440,6 +440,60 @@ def build_plan(plan, meshes, ground):
     log("%s «%s»: предметов %d" % (plan.code, plan.title, len(plan.items)))
 
 
+def put_landmark(mesh, label, x, y, sink, scale, ground, reach):
+    """Крупный ориентир виден издалека, поэтому загружен всегда. Стоит по самой низкой земле под собой."""
+    z = min(ground(x + reach * math.cos(k), y + reach * math.sin(k)) for k in range(6)) - sink
+    a = nature.w.always_loaded(mark(base.place_mesh(mesh, label, "", (x, y, z)), "Landmarks"))
+    a.set_actor_scale3d(unreal.Vector(scale, scale, scale))
+    return z
+
+
+def build_landmarks(t, plans, meshes, ground):
+    west, spot = nature.w.west, type("Spot", (), {"code": "Landmarks"})
+    done = [p.to_ue(i[1], i[2]) for p in plans for i in p.items if i[0] == "ShardEgg"]
+    for k, q in enumerate(west.SHARDS):
+        x, y = t.p.to_ue(*q)
+        if any(math.dist((x, y), d) < 40000 for d in done):
+            continue
+        great, label = t.p.code(*q) == "W01", "Shard_%02d" % k
+        scale = 7.7 if great else 1.1
+        z = put_landmark(meshes["ShardEgg"], label, x, y, 100 * scale, scale, ground, 400 * scale)
+        if t.lake(x, y) > 0:
+            mark(base.place_mesh(meshes["VeinRoots"], label + "_Roots", "", (x, y, ground(x, y))), "Landmarks").set_actor_scale3d(
+                unreal.Vector(min(scale, 5.0), min(scale, 5.0), min(scale, 3.0)))
+        glow(spot, label + "_Glow", (x + 620 * scale, y, z + 500 * scale), CYAN, 26 * scale * scale, 1700 * scale, 14000.0 * scale)
+        if great:                   # лес лёг вершинами от Осколка
+            rng, fan = base.random.Random(71), []
+            while len(fan) < 420:
+                a, r = rng.uniform(0, 6.2832), math.sqrt(rng.uniform(0.09, 1.0)) * nature.GREAT_FAN * 1.04
+                px, py = x + r * math.cos(a), y + r * math.sin(a)
+                if t._near_river(px, py)[0] > 2400 and all(math.dist((px, py), o[:2]) > 480 for o in fan):
+                    fan.append((px, py, math.degrees(a) + rng.uniform(-7, 7), rng.uniform(0.8, 1.35), rng.uniform(-87, -82)))
+            base.height = lambda u, v: ground(u, v) + 45
+            mark(base.place_instances(meshes["LarchDead"], label + "_Fan", "", fan, True, 90000), "Landmarks")
+            base.height = ground
+    for k, q in enumerate(west.ISLES):
+        x, y = t.p.to_ue(*q[:2])
+        z = put_landmark(meshes["Spire"], "EmberSpire_%d" % k, x, y, -120, 1.0, ground, 2600)
+        glow(spot, "EmberSpire_%d_Glow" % k, (x + 3000, y, z + 1500), AMBER, 300, 6000, 300000.0)
+    # Кольцо огней-молелен вдоль берега: от него имя края.
+    line, fires, run = [t.p.to_ue(*q) for q in west.LAKE], [], 0.0
+    for a, b in zip(line, line[1:] + line[:1]):
+        seg = math.dist(a, b)
+        while run < seg:
+            x, y = a[0] + (b[0] - a[0]) * run / seg, a[1] + (b[1] - a[1]) * run / seg
+            run += 42000
+            near = [(x + 3200 * math.cos(c), y + 3200 * math.sin(c)) for c in (n * 0.2618 for n in range(24))]
+            x, y = max(near, key=lambda u: t.lake(*u))
+            if t._near_rail(x, y)[0] > 1500 and t._near_river(x, y)[0] > 2600 and t.p.is_land(*t.p.to_map(x, y)):
+                fires.append((x, y, 0.0, 1.6))
+        run -= seg
+    mark(base.place_instances(meshes["Brazier"], "EmberRing", "", fires, True), "Landmarks")
+    for k, (x, y, _, _) in enumerate(fires):
+        light(spot, "EmberRing_%02d" % k, x, y, 260, AMBER, 60, 2200, ground)
+    log("ориентиры поставлены, огней вокруг озера %d" % len(fires))
+
+
 def clean():
     old = [a for a in base.actors.get_all_level_actors() if a.actor_has_tag(TAG)]
     for a in old:
@@ -453,6 +507,8 @@ def build():
     nature.build_meshes({k: v for k, v in MESHES.items() if again or not base.eal.does_asset_exist(nature.w.MESH_DIR + "/" + k)}, materials)
     if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/SM_West_Barrier"):
         wm.build(wm.TOWN, materials)
+    elif not base.eal.does_asset_exist(wm.MESH_DIR + "/SM_West_Spire"):
+        wm.build({"SM_West_Spire": wm.TOWN["SM_West_Spire"]}, materials)
     for b in HOUSE.values():       # место трубы считает оболочка, даже если готовая модель не пересобиралась
         bm.shell(b)
     meshes = {k: base.eal.load_asset(p) for k, p in PATHS.items()}
@@ -476,6 +532,7 @@ def build():
         sign = base.by_label("Place_Settlement_" + p.code) if p.code.startswith("S") else None
         if sign:
             sign.set_actor_location(unreal.Vector(*p.origin, ground(*p.origin)), False, True)
+    build_landmarks(t, plans, meshes, ground)
     nature.save()
 
 

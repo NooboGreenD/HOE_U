@@ -516,7 +516,7 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugGrantResources, EKeys::C);
 	ProtoIMC->MapKey(IA_DebugAddTaint, EKeys::X);
 	ProtoIMC->MapKey(IA_DebugSpawnNodeBrass, EKeys::N);
-	ProtoIMC->MapKey(IA_DebugSpawnNodeVein, EKeys::M);
+	ProtoIMC->MapKey(IA_DebugSpawnNodeVein, EKeys::F4);   // M занята картой материка
 	ProtoIMC->MapKey(IA_DebugSpawnBotSwarm, EKeys::B);
 	ProtoIMC->MapKey(IA_DebugSpawnZones, EKeys::V);
 	ProtoIMC->MapKey(IA_DebugSpawnStress, EKeys::T);

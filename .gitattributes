@@ -83,3 +83,5 @@ docs/assets/settlements/*.jpg !filter !diff !merge -text
 docs/assets/buildings/*.jpg !filter !diff !merge -text
 # Eternal Train interiors and plans (AI concepts) — plain Git, no LFS.
 docs/assets/train/*.jpg !filter !diff !merge -text
+# transport/ — иллюстрации транспорта (док 22), без LFS, как train/
+docs/assets/transport/*.jpg !filter !diff !merge -text

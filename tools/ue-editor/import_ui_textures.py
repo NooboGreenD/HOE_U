@@ -4,7 +4,7 @@
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../import_ui_textures.py" -SCCProvider=None -unattended
 
 Детали окна рисует tools/ui/make_ui_textures.py, табличка входа в зону берётся из docs/assets/ui/labels.
-HOE_UI_LABELS: другая папка с табличками.
+HOE_UI_LABELS: другая папка с табличками. HOE_UI_READY: папка с уже готовыми картинками, переносятся только они; лист карты рисуется несколько минут.
 """
 import os
 import shutil
@@ -14,6 +14,7 @@ import unreal
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "ui"))
+import make_map_texture  # noqa: E402
 import make_ui_textures  # noqa: E402
 
 DEST = "/Game/HOE/Art/UI"
@@ -21,9 +22,13 @@ DEST = "/Game/HOE/Art/UI"
 
 def run():
     src = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_intermediate_dir()), "HoeUi")
-    make_ui_textures.make(src)
-    labels = os.environ.get("HOE_UI_LABELS") or os.path.join(ROOT, "docs", "assets", "ui", "labels")
-    shutil.copyfile(os.path.join(labels, "label-zone-banner-west.png"), os.path.join(src, "T_UI_BannerWest.png"))
+    if os.environ.get("HOE_UI_READY"):
+        src = os.environ["HOE_UI_READY"]
+    else:
+        make_ui_textures.make(src)
+        make_map_texture.make(src)
+        labels = os.environ.get("HOE_UI_LABELS") or os.path.join(ROOT, "docs", "assets", "ui", "labels")
+        shutil.copyfile(os.path.join(labels, "label-zone-banner-west.png"), os.path.join(src, "T_UI_BannerWest.png"))
     tasks = []
     for name in sorted(os.listdir(src)):
         t = unreal.AssetImportTask()

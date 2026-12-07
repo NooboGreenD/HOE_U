@@ -1,4 +1,4 @@
-"""Картинки интерфейса по примерам docs/assets/ui: книга, латунные таблички, циферблаты, штамп, полоса сил.
+"""Картинки интерфейса по примерам docs/assets/ui: книга, латунные таблички, циферблаты, штамп, полоса сил, знаки карты.
 
 Запуск: python tools/ui/make_ui_textures.py <папка>. Нужен только Python, результат всегда одинаковый.
 В проект картинки переносит tools/ue-editor/import_ui_textures.py.
@@ -239,6 +239,83 @@ def book(path, w, h):
     save(path, w, h, pixel)
 
 
+def ring(path, s):
+    """Обод малой карты: латунь, деления и буква С на севере; середина прозрачная."""
+    n, c, r = Noise(s, s, 40, 4, 41), s / 2, s / 2 - 3
+    inner = r * 112.0 / 126.0
+
+    def pixel(x, y):
+        q, a = math.hypot(x - c, y - c), math.degrees(math.atan2(x - c, c - y))
+        p = over((0, 0, 0, 0), (10, 7, 4), 0.7 * cover(q - r - 2))
+        p = over(p, brass(x, y, n, 0.34 * (c - y) / r), cover(q - r))
+        p = over(p, (28, 18, 10), cover(q - inner - 2.5))
+        near = round(a / 15) * 15
+        off = math.radians(a - near) * q
+        big = near % 90 == 0
+        p = over(p, INK, cover(abs(off) - (2.2 if big else 0.8)) * cover(abs(q - (r + inner) / 2) - (r - inner) * (0.40 if big else 0.22)))
+        for k in range(4):
+            b = math.radians(k * 90 + 45)
+            p = rivet(p, x, y, c + (r + inner) / 2 * math.sin(b), c - (r + inner) / 2 * math.cos(b), (r - inner) * 0.22)
+        # Латунный кружок с буквой С.
+        cy = c - (r + inner) / 2
+        k = (r - inner) * 0.62
+        e = math.hypot(x - c, y - cy)
+        p = over(p, INK, cover(e - k - 1.5))
+        p = over(p, (238, 224, 188), cover(e - k))
+        if x < c + k * 0.22:
+            p = over(p, (150, 34, 24), cover(abs(e - k * 0.52) - k * 0.15))
+        hole = cover(q - inner)
+        return p[:3] + (p[3] * (1 - hole * (0 if e < k + 2 else 1)),)
+    save(path, s, s, pixel)
+
+
+def polygon(pts):
+    """Расстояние до многоугольника: внутри меньше нуля."""
+    def dist(x, y):
+        best, hit = 1e9, False
+        for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+            dx, dy = bx - ax, by - ay
+            t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))
+            best = min(best, math.hypot(x - ax - t * dx, y - ay - t * dy))
+            if (ay > y) != (by > y) and x < ax + (y - ay) * dx / dy:
+                hit = not hit
+        return -best if hit else best
+    return dist
+
+
+def icon(path, parts, s=64):
+    """Значок карты: части (расстояние, цвет) на общей бумажной кайме, чтобы читался на любом месте."""
+    def pixel(x, y):
+        d = min(f(x, y) for f, _ in parts)
+        p = over((0, 0, 0, 0), (240, 226, 190), 0.9 * cover(d - 3.5))
+        p = over(p, (30, 20, 14), cover(d - 1.6))
+        for f, color in parts:
+            p = over(p, color, cover(f(x, y)))
+        return p
+    save(path, s, s, pixel)
+
+
+def map_icons(f):
+    def disc(cx, cy, r):
+        return lambda x, y: math.hypot(x - cx, y - cy) - r
+
+    def rect(cx, cy, hx, hy, r=1.0):
+        return lambda x, y: box(x, y, cx, cy, hx, hy, r)
+    gold, red, dark, white = (204, 158, 78), (160, 38, 26), (44, 32, 26), (244, 232, 204)
+    icon(f("MapPlayer"), [(polygon([(32, 6), (50, 54), (32, 43), (14, 54)]), red), (polygon([(32, 14), (32, 39), (20, 48)]), (214, 92, 66))])
+    icon(f("MapStation"), [(disc(32, 22, 17), gold), (polygon([(17, 30), (47, 30), (32, 59)]), gold), (disc(32, 22, 11), white),
+                           (rect(32, 20, 6, 5.5), dark), (rect(32, 28, 8, 1.4), dark)])
+    icon(f("MapTrain"), [(rect(32, 32, 26, 26, 9), red), (rect(26, 30, 12, 7, 5), white), (rect(42, 27, 6, 10), white), (rect(19, 20, 3, 5), white),
+                         (disc(20, 43, 5), white), (disc(32, 43, 5), white), (disc(44, 43, 5), white)])
+    icon(f("MapTown"), [(rect(32, 42, 22, 10), gold), (rect(15, 34, 6, 18), gold), (rect(49, 34, 6, 18), gold), (polygon([(21, 32), (43, 32), (32, 10)]), red),
+                        (rect(32, 46, 4.5, 6), dark)])
+    icon(f("MapVillage"), [(rect(32, 42, 15, 11), white), (polygon([(11, 33), (53, 33), (32, 12)]), (128, 74, 44)), (rect(32, 46, 4, 7), dark)])
+    icon(f("MapShard"), [(lambda x, y: math.hypot((x - 32) / 0.68, (y - 33) / (1.05 if y < 33 else 0.85)) - 24, (24, 24, 28)),
+                         (polygon([(25, 16), (30, 13), (26, 36), (22, 34)]), (70, 190, 196))])
+    icon(f("MapLandmark"), [(polygon([(32, 6), (39, 25), (58, 32), (39, 39), (32, 58), (25, 39), (6, 32), (25, 25)]), gold), (disc(32, 32, 5), dark)])
+    icon(f("MapGoal"), [(rect(17, 34, 2.6, 25), dark), (polygon([(20, 9), (54, 19), (20, 33)]), (34, 120, 128))])
+
+
 def make(out):
     os.makedirs(out, exist_ok=True)
     f = lambda name: os.path.join(out, "T_UI_%s.png" % name)
@@ -251,6 +328,8 @@ def make(out):
     bar(f("Bar"), 460, 32)
     stamp(f("Stamp"), 128, 56)
     book(f("Book"), 1440, 880)
+    ring(f("MapRing"), 320)
+    map_icons(f)
 
 
 if __name__ == "__main__":
