@@ -4,7 +4,7 @@
 **Канон v0.2:** non-target бой, 3PP-основной вид, интерактивность окружения — влияние на картинку ниже ([04 §1–3](04_gameplay_systems.md)).
 **Строительные киты по биомам** (состав конструкций, палитры, ландмарки, тримы) — [13_biome_visual_construction.md](13_biome_visual_construction.md).
 **Галерея концепт-арта биомов** (8 образов кит-карт) — [assets/concepts/README.md](assets/concepts/README.md).
-Все референсы лежат в [`assets/references/`](assets/references/README.md): `ref-01…ref-10` — оригиналы из брифа пользователя, `ref-11…ref-32` — ИИ-референсы v2 (§4.1).
+Все референсы лежат в [`assets/references/`](assets/references/README.md): `ref-01…ref-10` — оригиналы из брифа пользователя, `ref-11…ref-38` — ИИ-референсы v2 (§4.1); карты мира — [`assets/maps/`](assets/maps/README.md).
 
 ---
 
@@ -44,9 +44,9 @@
 | [ref-09](assets/references/ref-09-material-forge-mini.jpg) кузница-миниатюра | **планка качества материалов** | эталон износа камня/дерева/черепицы; кузнечный модуль |
 | [ref-10](assets/references/ref-10-capital-walls.jpg) столица за стенами | **Валт**, дальние вида столицы | силуэтная иерархия: стены → шпили → дым; красная черепица низа, белые шпили власти |
 
-### 4.1 Референсы v2 (`ref-11…ref-32`, ИИ-направление)
+### 4.1 Референсы v2 (`ref-11…ref-38`, ИИ-направление)
 
-22 образа по «правилу трёх слоёв» закрывают пробелы [13 §16](13_biome_visual_construction.md). Полный каталог с канон-ролями — [assets/references/README.md](assets/references/README.md).
+28 образов по «правилу трёх слоёв» закрывают пробелы [13 §16](13_biome_visual_construction.md). Полный каталог с канон-ролями — [assets/references/README.md](assets/references/README.md).
 
 | Группа | Референсы | Что задают |
 |---|---|---|
@@ -55,6 +55,7 @@
 | Поселения | [ref-17](assets/references/ref-17-echo-village-gate.png) Эхо-деревня, [ref-18](assets/references/ref-18-ashwood-tar-farmstead.png) смолокурня, [ref-19](assets/references/ref-19-marsh-stilt-village.png) свайная деревня, [ref-20](assets/references/ref-20-walt-podmostki-day.png) Подмостки днём, [ref-21](assets/references/ref-21-dune-caravan-camp.png) караван дюн | быт по биомам: бор, марши, Валт, дюны, низины |
 | Механизмы | [ref-23](assets/references/ref-23-locomotive-cab.png) кабина локомотива, [ref-24](assets/references/ref-24-marsh-crane-pump.png) «журавль», [ref-25](assets/references/ref-25-dune-crab-mine.png) шахта-«краб», [ref-26](assets/references/ref-26-steam-armour-frame.png) паровой панцирь, [ref-27](assets/references/ref-27-resonance-device-slot.png) слот жилы | словарь прикладной техники; «латунь + жила» в одном предмете |
 | Наследие / окружение | [ref-28](assets/references/ref-28-shard-sprout-field.png) пятно прорастания, [ref-29](assets/references/ref-29-vein-tunnel.png) туннель-Жила, [ref-30](assets/references/ref-30-venets-drop-crater.png) «капля Венца», [ref-31](assets/references/ref-31-crossing-ferry-station.png) Переправа, [ref-32](assets/references/ref-32-seam-inverted-land.png) Шов | чужая физика без магии: вода вверх, парящие камни, память металла, «недошитый» ландшафт |
+| Небо: Венец и Мельница | [ref-33](assets/references/ref-33-venets-night-ashwood.png)…[ref-38](assets/references/ref-38-venets-meteor-shower-dunes.png): ночь, день, закат, прилив Мельницы, Валт в дыму, звездопад | кольцо читается дугой от горизонта до горизонта (не «Сатурн снаружи»); Мельница — неправильной формы, крупная; «капли» = метеоры с огненным следом |
 
 ## 5. Палитры (базовые)
 
@@ -96,7 +97,7 @@
 ## 9. UI/UX
 
 - **Принцип:** диегетика там, где возможно. Билеты, лицензии, штампы Синода; приборная доска вагона как меню crafting.
-- **Карта мира:** «казённая карта Державы» (стиль ref-04: пастель провинций, рельсы чернилами).
+- **Карта мира:** «казённая карта Державы» (стиль ref-04: пастель провинций, рельсы чернилами) — образец [map-01](assets/maps/map-01-imperial-official-map.png); фракционные варианты (Синод, Резчики, Вечный Состав) — [assets/maps/](assets/maps/README.md).
 - **Цвет статусов:** тёплый латунь = человек/безопасно; циан-пульс = жила/риск; красный — только урон/тревога.
 - **Шрифт:** гротеск с засечками «типографская вагонная табличка»; RU/EN параллельно.
 - **HUD-минимализм:** здоровье/стамина — на теле персонажа (одежда/протезы), числа — по запросу (реализм).
