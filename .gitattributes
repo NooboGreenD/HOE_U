@@ -71,3 +71,11 @@ docs/assets/references/ref-[2-9][0-9]-*.jpg !filter !diff !merge -text
 # Province map tiles (RGBA, alpha = exact province mask) — plain Git, no LFS.
 docs/assets/maps/provinces/*.png !filter !diff !merge -text
 docs/assets/maps/provinces/*.jpg !filter !diff !merge -text
+# UI mockups (AI concept screens) — plain Git, no LFS.
+docs/assets/ui/*.jpg !filter !diff !merge -text
+# Map/UI label backgrounds (RGBA cartouches) — plain Git, no LFS.
+docs/assets/ui/labels/*.png !filter !diff !merge -text
+docs/assets/ui/labels/*.jpg !filter !diff !merge -text
+docs/assets/ui/labels/province/*.png !filter !diff !merge -text
+# Settlement/city plans (AI concept maps) — plain Git, no LFS.
+docs/assets/settlements/*.jpg !filter !diff !merge -text
