@@ -4,7 +4,7 @@
 **Канон v0.2:** non-target бой, 3PP-основной вид, интерактивность окружения — влияние на картинку ниже ([04 §1–3](04_gameplay_systems.md)).
 **Строительные киты по биомам** (состав конструкций, палитры, ландмарки, тримы) — [13_biome_visual_construction.md](13_biome_visual_construction.md).
 **Галерея концепт-арта биомов** (8 образов кит-карт) — [assets/concepts/README.md](assets/concepts/README.md).
-Все референсы лежат в [`assets/references/`](assets/references/README.md) с каталожными именами `ref-01…ref-10` (оригиналы из брифа пользователя).
+Все референсы лежат в [`assets/references/`](assets/references/README.md): `ref-01…ref-10` — оригиналы из брифа пользователя, `ref-11…ref-32` — ИИ-референсы v2 (§4.1).
 
 ---
 
@@ -43,6 +43,18 @@
 | [ref-08](assets/references/ref-08-guild-courtyard.jpg) подворье с арками | **Подворье Весов** (гильд-квартал); палитра богатых кварталов | кирпич, арки, стяги; солнце как статус (богатым — свет) |
 | [ref-09](assets/references/ref-09-material-forge-mini.jpg) кузница-миниатюра | **планка качества материалов** | эталон износа камня/дерева/черепицы; кузнечный модуль |
 | [ref-10](assets/references/ref-10-capital-walls.jpg) столица за стенами | **Валт**, дальние вида столицы | силуэтная иерархия: стены → шпили → дым; красная черепица низа, белые шпили власти |
+
+### 4.1 Референсы v2 (`ref-11…ref-32`, ИИ-направление)
+
+22 образа по «правилу трёх слоёв» закрывают пробелы [13 §16](13_biome_visual_construction.md). Полный каталог с канон-ролями — [assets/references/README.md](assets/references/README.md).
+
+| Группа | Референсы | Что задают |
+|---|---|---|
+| Постройки | [ref-11](assets/references/ref-11-station-borpassazh-tar-skin.png), [ref-12](assets/references/ref-12-station-dune-brass-skin.png) станция (2 скина), [ref-13](assets/references/ref-13-synod-chapel-at-shard.png) молельня у Осколка, [ref-15](assets/references/ref-15-steppe-windmill-ring.png) мельница-кольцо, [ref-16](assets/references/ref-16-harbour-customs-redoubt.png) таможня-редут | стандарт станции + биомные кожи; ландмарки Степи и Пристани; «камень → тёмный металл» Синода |
+| Интерьеры | [ref-14](assets/references/ref-14-tinkers-surgery-workshop.png) цех-лазарет Жестянщиков, [ref-22](assets/references/ref-22-train-tavern-car-interior.png) вагон-таверна | тесный масштаб, тёплый свет, «ремонт человека» |
+| Поселения | [ref-17](assets/references/ref-17-echo-village-gate.png) Эхо-деревня, [ref-18](assets/references/ref-18-ashwood-tar-farmstead.png) смолокурня, [ref-19](assets/references/ref-19-marsh-stilt-village.png) свайная деревня, [ref-20](assets/references/ref-20-walt-podmostki-day.png) Подмостки днём, [ref-21](assets/references/ref-21-dune-caravan-camp.png) караван дюн | быт по биомам: бор, марши, Валт, дюны, низины |
+| Механизмы | [ref-23](assets/references/ref-23-locomotive-cab.png) кабина локомотива, [ref-24](assets/references/ref-24-marsh-crane-pump.png) «журавль», [ref-25](assets/references/ref-25-dune-crab-mine.png) шахта-«краб», [ref-26](assets/references/ref-26-steam-armour-frame.png) паровой панцирь, [ref-27](assets/references/ref-27-resonance-device-slot.png) слот жилы | словарь прикладной техники; «латунь + жила» в одном предмете |
+| Наследие / окружение | [ref-28](assets/references/ref-28-shard-sprout-field.png) пятно прорастания, [ref-29](assets/references/ref-29-vein-tunnel.png) туннель-Жила, [ref-30](assets/references/ref-30-venets-drop-crater.png) «капля Венца», [ref-31](assets/references/ref-31-crossing-ferry-station.png) Переправа, [ref-32](assets/references/ref-32-seam-inverted-land.png) Шов | чужая физика без магии: вода вверх, парящие камни, память металла, «недошитый» ландшафт |
 
 ## 5. Палитры (базовые)
 
