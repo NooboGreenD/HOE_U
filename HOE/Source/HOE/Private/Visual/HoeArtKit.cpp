@@ -33,6 +33,7 @@ UStaticMeshComponent* FHoeArtKit::Dress(
 	Visual->SetMobility(EComponentMobility::Movable);
 	Visual->SetStaticMesh(Mesh);
 	Visual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Visual->SetGenerateOverlapEvents(false);
 	Visual->SetCanEverAffectNavigation(false);
 	Visual->SetUsingAbsoluteScale(true);
 	Visual->SetupAttachment(Parent);

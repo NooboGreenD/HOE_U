@@ -38,6 +38,7 @@ void UHoeSmokeTrailComponent::BeginPlay()
 	Puffs->SetMaterial(0, Material);
 	Puffs->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Puffs->SetCanEverAffectNavigation(false);
+	Puffs->SetGenerateOverlapEvents(false);
 	Puffs->SetCastShadow(false);
 	Puffs->SetVisibleInRayTracing(false);
 	Puffs->SetNumCustomDataFloats(1);

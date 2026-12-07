@@ -50,6 +50,8 @@ private:
 
 	// --- Погоня (сервер) ---
 	void TickChase();
+	/** Вдали от игроков спокойный враг обновляется 4 раза в секунду, а не каждый кадр. */
+	void UpdateTickRate(bool bIdle);
 	APawn* FindVisiblePlayer() const;
 	bool IsValidTarget(const APawn* Pawn) const;
 	void StopChaseMove();

@@ -36,6 +36,8 @@ AHoeTrainCar::AHoeTrainCar()
 		Comp->SetCollisionResponseToAllChannels(ECR_Block);
 		Comp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Comp->SetCanEverAffectNavigation(false);
+		// Событий пересечения у вагонов нет, а их пересчёт на ходу стоил до 2 мс на кадр.
+		Comp->SetGenerateOverlapEvents(false);
 		Comp->SetVisibility(false);
 		Parts.Add(Comp);
 	}
@@ -207,6 +209,7 @@ void AHoeTrainCar::BuildRunningGear()
 		Wheels->SetStaticMesh(Mesh);
 		Wheels->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Wheels->SetCanEverAffectNavigation(false);
+		Wheels->SetGenerateOverlapEvents(false);
 		Wheels->SetCastShadow(false);
 		Wheels->SetVisibleInRayTracing(false);
 		Wheels->SetupAttachment(RootComponent);

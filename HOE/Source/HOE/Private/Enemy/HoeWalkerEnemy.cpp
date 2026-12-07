@@ -185,6 +185,29 @@ void AHoeWalkerEnemy::StopChaseMove()
 	}
 }
 
+void AHoeWalkerEnemy::UpdateTickRate(bool bIdle)
+{
+	constexpr double FarCm = 10000.0;
+	bool bFar = bIdle;
+	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); bFar && It; ++It)
+	{
+		const APawn* Pawn = It->IsValid() ? (*It)->GetPawn() : nullptr;
+		bFar = !Pawn || FVector::DistSquared(Pawn->GetActorLocation(), GetActorLocation()) > FMath::Square(FarCm);
+	}
+
+	const float Interval = bFar ? 0.25f : 0.0f;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (Move && Move->GetComponentTickInterval() != Interval)
+	{
+		Move->SetComponentTickIntervalAndCooldown(Interval);
+		GetMesh()->SetComponentTickIntervalAndCooldown(Interval);
+		if (AController* AI = GetController())
+		{
+			AI->SetActorTickInterval(Interval);
+		}
+	}
+}
+
 void AHoeWalkerEnemy::TickChase()
 {
 	AAIController* AI = Cast<AAIController>(GetController());
@@ -201,6 +224,8 @@ void AHoeWalkerEnemy::TickChase()
 		AlertTo(Health->GetLastAttackerPawn());
 	}
 	LastSeenHealth = CurrentHealth;
+	UpdateTickRate(!ChaseTarget.IsValid() && !bReturningHome && !bAttacksPaused && !Move->IsFalling()
+		&& AI->GetMoveStatus() != EPathFollowingStatus::Moving);
 
 	// Ослеплён паром, сбит толчком или занёс удар: стоит на месте.
 	if (bAttacksPaused || GetWorldTimerManager().IsTimerActive(StrikeTimerHandle) || Move->IsFalling())

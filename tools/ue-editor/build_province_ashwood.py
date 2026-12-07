@@ -30,7 +30,7 @@ KIT = "/Game/HOE/Art/Kit/Meshes/"
 HALF = 201600.0
 GRID, STEP = 505, 800.0
 CELL = 51200.0
-LOADING_RANGE = 204800  # дальний лес виден целиком, пока нет HLOD
+LOADING_RANGE = 204800  # до шага build_province_far_view.py лес виден целиком
 smooth, fbm = base.smooth, base.fbm
 
 # ---------------------------------------------------------------------------

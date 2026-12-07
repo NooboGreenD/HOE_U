@@ -10,6 +10,7 @@
 #include "Modules/ModuleManager.h"
 #include "UObject/Package.h"
 #include "UObject/UnrealType.h"
+#include "WorldPartition/HLOD/HLODLayer.h"
 #include "WorldPartition/WorldPartition.h"
 #include "WorldPartition/WorldPartitionRuntimeHash.h"
 #include "WorldPartition/RuntimeHashSet/RuntimePartition.h"
@@ -138,7 +139,7 @@ ALandscape* UHoeWorldBuilderLibrary::CreateProvinceLandscape(UObject* WorldConte
 	return Landscape;
 }
 
-bool UHoeWorldBuilderLibrary::SetStreamingGrid(UObject* WorldContext, int32 CellSizeCm, int32 LoadingRangeCm)
+bool UHoeWorldBuilderLibrary::SetStreamingGrid(UObject* WorldContext, int32 CellSizeCm, int32 LoadingRangeCm, const UHLODLayer* FarLayer)
 {
 	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
 	UWorldPartition* Partition = World ? World->GetWorldPartition() : nullptr;
@@ -153,13 +154,23 @@ bool UHoeWorldBuilderLibrary::SetStreamingGrid(UObject* WorldContext, int32 Cell
 	{
 		return false;
 	}
-	URuntimePartition* Main = reinterpret_cast<FRuntimePartitionDesc*>(List.GetRawPtr(0))->MainLayer;
+	FRuntimePartitionDesc& Desc = *reinterpret_cast<FRuntimePartitionDesc*>(List.GetRawPtr(0));
+	URuntimePartition* Main = Desc.MainLayer;
 	const FUInt32Property* CellProperty = Main ? FindFProperty<FUInt32Property>(Main->GetClass(), TEXT("CellSize")) : nullptr;
 	if (!CellProperty)
 	{
 		return false;
 	}
+	Hash->Modify();
 	Main->Modify();
+	if (FarLayer)
+	{
+		// Раздел «загружен всегда» движок достраивает сам при открытии карты (FixupHLODSetup).
+		Desc.HLODSetups.Empty();
+		FRuntimePartitionHLODSetup& Setup = Desc.HLODSetups.AddDefaulted_GetRef();
+		Setup.HLODLayers.Add(FarLayer);
+		Setup.bIsSpatiallyLoaded = false;
+	}
 	Main->LoadingRange = LoadingRangeCm;
 	CellProperty->SetPropertyValue_InContainer(Main, static_cast<uint32>(CellSizeCm));
 	Main->MarkPackageDirty();

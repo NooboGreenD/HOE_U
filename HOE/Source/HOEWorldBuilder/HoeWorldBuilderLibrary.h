@@ -38,7 +38,10 @@ public:
 	static ALandscape* CreateProvinceLandscape(UObject* WorldContext, UMaterialInterface* Material, const FString& LayerPackage,
 		const TArray<float>& HeightsCm, const TArray<FHoeTrackStroke>& Strokes);
 
-	/** Размер ячейки и радиус подгрузки основной сетки World Partition (из Python эти настройки закрыты). */
+	/**
+	 * Размер ячейки и радиус подгрузки основной сетки World Partition (из Python эти настройки закрыты).
+	 * FarLayer: слой HLOD, который загружен всегда; он заменяет сетки HLOD из шаблона карты.
+	 */
 	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
-	static bool SetStreamingGrid(UObject* WorldContext, int32 CellSizeCm, int32 LoadingRangeCm);
+	static bool SetStreamingGrid(UObject* WorldContext, int32 CellSizeCm, int32 LoadingRangeCm, const class UHLODLayer* FarLayer = nullptr);
 };

@@ -1,0 +1,537 @@
+{
+ "axes": "X на восток, Y на юг, километры от северо-западного угла ref-04",
+ "size_km": [
+  4000.0,
+  2019.4
+ ],
+ "km_per_map_pixel": 2.5924,
+ "land_km2": 2484929,
+ "levels": {
+  "Province_Ashwood": {
+   "province": "W05",
+   "origin_km": [
+    1173.69,
+    1437.46
+   ]
+  }
+ },
+ "provinces": [
+  {
+   "id": "W01",
+   "continent": "Дикобережье",
+   "biome": "Кайма ржавых дюн",
+   "biome_status": "draft",
+   "map_signs": "север Дикобережья, гряды у берега",
+   "area_km2": 210419,
+   "center_km": [
+    727.1,
+    743.7
+   ],
+   "bounds_km": [
+    350.0,
+    505.5,
+    1215.8,
+    987.7
+   ],
+   "coastal": true,
+   "neighbours": [
+    "W02",
+    "W03"
+   ]
+  },
+  {
+   "id": "W02",
+   "continent": "Дикобережье",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 244760,
+   "center_km": [
+    1222.0,
+    943.7
+   ],
+   "bounds_km": [
+    679.2,
+    632.5,
+    1571.0,
+    1231.4
+   ],
+   "coastal": true,
+   "neighbours": [
+    "W01",
+    "W03"
+   ]
+  },
+  {
+   "id": "W03",
+   "continent": "Дикобережье",
+   "biome": "Капище Углей",
+   "biome_status": "canon",
+   "map_signs": "город со шпилем над озером",
+   "area_km2": 117108,
+   "center_km": [
+    849.7,
+    1152.6
+   ],
+   "bounds_km": [
+    596.2,
+    961.8,
+    1135.5,
+    1348.0
+   ],
+   "coastal": true,
+   "neighbours": [
+    "W01",
+    "W02",
+    "W04",
+    "W05"
+   ]
+  },
+  {
+   "id": "W04",
+   "continent": "Дикобережье",
+   "biome": "Грибные низины",
+   "biome_status": "draft",
+   "map_signs": "юго-запад, три Осколка с корнями, топи",
+   "area_km2": 171589,
+   "center_km": [
+    575.4,
+    1284.4
+   ],
+   "bounds_km": [
+    228.1,
+    979.9,
+    884.0,
+    1571.0
+   ],
+   "coastal": true,
+   "neighbours": [
+    "W03",
+    "W05",
+    "W06"
+   ]
+  },
+  {
+   "id": "W05",
+   "continent": "Дикобережье",
+   "biome": "Пепельный бор",
+   "biome_status": "canon",
+   "map_signs": "хвойный лес, печи-курни, смоляные ямы, узел путей",
+   "area_km2": 186468,
+   "center_km": [
+    1209.2,
+    1425.4
+   ],
+   "bounds_km": [
+    847.7,
+    1158.8,
+    1622.8,
+    1749.8
+   ],
+   "coastal": true,
+   "neighbours": [
+    "W03",
+    "W04",
+    "W06"
+   ]
+  },
+  {
+   "id": "W06",
+   "continent": "Дикобережье",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 21505,
+   "center_km": [
+    976.2,
+    1619.8
+   ],
+   "bounds_km": [
+    847.7,
+    1555.4,
+    1099.2,
+    1687.6
+   ],
+   "coastal": true,
+   "neighbours": [
+    "W04",
+    "W05"
+   ]
+  },
+  {
+   "id": "E01",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 54515,
+   "center_km": [
+    2842.5,
+    528.9
+   ],
+   "bounds_km": [
+    2709.0,
+    386.3,
+    3007.1,
+    751.8
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E02",
+    "E03",
+    "E04"
+   ]
+  },
+  {
+   "id": "E02",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 17876,
+   "center_km": [
+    2946.4,
+    582.3
+   ],
+   "bounds_km": [
+    2869.7,
+    482.2,
+    3038.2,
+    676.6
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E01",
+    "E04"
+   ]
+  },
+  {
+   "id": "E03",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 119883,
+   "center_km": [
+    2620.6,
+    669.3
+   ],
+   "bounds_km": [
+    2291.6,
+    365.5,
+    2867.1,
+    847.7
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E01",
+    "E04",
+    "E06",
+    "E09",
+    "E10"
+   ]
+  },
+  {
+   "id": "E04",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 78527,
+   "center_km": [
+    3097.5,
+    670.8
+   ],
+   "bounds_km": [
+    2864.5,
+    492.5,
+    3274.1,
+    821.8
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E01",
+    "E02",
+    "E03",
+    "E05",
+    "E06",
+    "E07"
+   ]
+  },
+  {
+   "id": "E05",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 96006,
+   "center_km": [
+    3328.1,
+    592.6
+   ],
+   "bounds_km": [
+    3061.6,
+    326.6,
+    3572.3,
+    832.1
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E04",
+    "E07",
+    "E08"
+   ]
+  },
+  {
+   "id": "E06",
+   "continent": "Колыбель",
+   "biome": "Око",
+   "biome_status": "canon",
+   "map_signs": "центральное озеро континента",
+   "area_km2": 86282,
+   "center_km": [
+    2822.4,
+    1048.2
+   ],
+   "bounds_km": [
+    2644.2,
+    775.1,
+    2960.5,
+    1265.1
+   ],
+   "coastal": false,
+   "neighbours": [
+    "E03",
+    "E04",
+    "E07",
+    "E10",
+    "E13"
+   ]
+  },
+  {
+   "id": "E07",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 105589,
+   "center_km": [
+    3126.5,
+    900.1
+   ],
+   "bounds_km": [
+    2890.5,
+    741.4,
+    3364.9,
+    1065.5
+   ],
+   "coastal": false,
+   "neighbours": [
+    "E04",
+    "E05",
+    "E06",
+    "E08",
+    "E11",
+    "E13"
+   ]
+  },
+  {
+   "id": "E08",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 44643,
+   "center_km": [
+    3415.6,
+    935.0
+   ],
+   "bounds_km": [
+    3276.7,
+    803.6,
+    3559.3,
+    1073.2
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E05",
+    "E07",
+    "E11"
+   ]
+  },
+  {
+   "id": "E09",
+   "continent": "Колыбель",
+   "biome": "Туманные марши и Мглистая Пристань",
+   "biome_status": "canon",
+   "map_signs": "порт на западном берегу, болота, путь на восток",
+   "area_km2": 123499,
+   "center_km": [
+    2316.9,
+    1059.1
+   ],
+   "bounds_km": [
+    2151.7,
+    775.1,
+    2506.8,
+    1381.7
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E03",
+    "E10",
+    "E12"
+   ]
+  },
+  {
+   "id": "E10",
+   "continent": "Колыбель",
+   "biome": "Валт",
+   "biome_status": "canon",
+   "map_signs": "столица, к которой сходятся дороги",
+   "area_km2": 179640,
+   "center_km": [
+    2634.7,
+    1107.3
+   ],
+   "bounds_km": [
+    2382.4,
+    793.3,
+    2991.6,
+    1407.6
+   ],
+   "coastal": false,
+   "neighbours": [
+    "E03",
+    "E06",
+    "E09",
+    "E12",
+    "E13"
+   ]
+  },
+  {
+   "id": "E11",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 60005,
+   "center_km": [
+    3276.1,
+    1136.3
+   ],
+   "bounds_km": [
+    3069.3,
+    1018.8,
+    3494.5,
+    1272.8
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E07",
+    "E08",
+    "E13",
+    "E14"
+   ]
+  },
+  {
+   "id": "E12",
+   "continent": "Колыбель",
+   "biome": "Степь Колесниц",
+   "biome_status": "canon",
+   "map_signs": "мельницы, курганы, кратеры",
+   "area_km2": 220607,
+   "center_km": [
+    2606.2,
+    1508.7
+   ],
+   "bounds_km": [
+    2195.7,
+    1298.8,
+    2942.3,
+    1755.0
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E09",
+    "E10",
+    "E13",
+    "E15"
+   ]
+  },
+  {
+   "id": "E13",
+   "continent": "Колыбель",
+   "biome": "Шов",
+   "biome_status": "canon",
+   "map_signs": "разлом на юго-восток",
+   "area_km2": 227522,
+   "center_km": [
+    3116.7,
+    1416.8
+   ],
+   "bounds_km": [
+    2823.1,
+    1018.8,
+    3455.6,
+    1736.9
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E06",
+    "E07",
+    "E10",
+    "E11",
+    "E12",
+    "E14",
+    "E15"
+   ]
+  },
+  {
+   "id": "E14",
+   "continent": "Колыбель",
+   "biome": null,
+   "biome_status": "open",
+   "map_signs": null,
+   "area_km2": 58944,
+   "center_km": [
+    3447.2,
+    1425.2
+   ],
+   "bounds_km": [
+    3279.3,
+    1218.4,
+    3624.1,
+    1726.5
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E11",
+    "E13"
+   ]
+  },
+  {
+   "id": "E15",
+   "continent": "Колыбель",
+   "biome": "Сады (юг Шва)",
+   "biome_status": "draft",
+   "map_signs": "крайний юг, гряды и вышки",
+   "area_km2": 59542,
+   "center_km": [
+    2829.6,
+    1783.7
+   ],
+   "bounds_km": [
+    2582.0,
+    1661.7,
+    3154.9,
+    1983.1
+   ],
+   "coastal": true,
+   "neighbours": [
+    "E12",
+    "E13"
+   ]
+  }
+ ]
+}
