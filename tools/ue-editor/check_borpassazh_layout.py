@@ -30,7 +30,7 @@ TOL_DEG = 1.0
 TOL_SCALE = 0.01
 ONE = (1.0, 1.0, 1.0)
 
-YAW_BY_ROT = {"FacePlayer": 180.0, "Forward.Rotation()": 0.0, "FRotator::ZeroRotator": 0.0}
+YAW_BY_ROT = {"FacePlayer": 180.0, "Forward.Rotation()": 0.0, "Right.Rotation()": 90.0, "FRotator::ZeroRotator": 0.0}
 
 
 def _scale(s):

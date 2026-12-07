@@ -100,6 +100,8 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void HandleDied() override;
+	/** Узел-Хранитель привязан к своим пилонам. */
+	virtual bool WantsToChase() const override { return false; }
 	virtual void AttackCycle() override;
 	virtual void ExecuteStrike() override;
 

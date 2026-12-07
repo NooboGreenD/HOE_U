@@ -15,6 +15,7 @@
 #include "Security/HoeAntiCheatSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Components/PrimitiveComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/SplineComponent.h"
 #include "Engine/DamageEvents.h"
@@ -85,10 +86,17 @@ void AHoeTrainSegment::BeginPlay()
 	LocalDistanceCm = ReplicatedDistanceCm;
 	TrainState = EHoeTrainState::Docked;
 
-	// Спавн 4 вагонов сегмента «Вечного Состава» (0: Касса, 1: Таверна+Летописец S1, 2: Лазарет+Цех, 3: Купе VWS+Платформа цеха).
+	// Вагоны 0..11, затем тендер и паровоз. Рабочие вагоны сегмента «Вечного Состава» (0: Касса, 1: Таверна+Летописец S1, 2: Лазарет+Цех, 3: Купе VWS+Платформа цеха).
 	UHoeSeasonSubsystem::EnsureSeasonDirectors(World);
 	Cars.Reset();
-	for (int32 Index = 0; Index < 4; ++Index)
+	TArray<int32> Roles;
+	for (int32 Index = 0; Index < AHoeTrainCar::NumCars; ++Index)
+	{
+		Roles.Add(Index);
+	}
+	Roles.Add(AHoeTrainCar::TenderRole);
+	Roles.Add(AHoeTrainCar::LocomotiveRole);
+	for (const int32 CarRole : Roles)
 	{
 		AHoeTrainCar* Car = World->SpawnActorDeferred<AHoeTrainCar>(
 			AHoeTrainCar::StaticClass(),
@@ -99,14 +107,14 @@ void AHoeTrainSegment::BeginPlay()
 		if (Car)
 		{
 			Car->SetFlags(RF_Transient);
-			Car->InitCarRole(Index);
+			Car->InitCarRole(CarRole);
 			Car->SetOwningSegment(this);
 			Car->FinishSpawning(GetActorTransform());
 			Cars.Add(Car);
 		}
 	}
 
-	// Выставляем все 4 вагона вдоль перрона до прикрепления интерактивов.
+	// Выставляем состав вдоль пути до прикрепления интерактивов.
 	UpdateCarsAlongSpline(LocalDistanceCm, 0.0f);
 
 	FActorSpawnParameters SpawnParams;
@@ -122,7 +130,7 @@ void AHoeTrainSegment::BeginPlay()
 		if (Lever)
 		{
 			Lever->AttachToActor(Cars[0], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Lever->SetActorRelativeLocation(FVector(250.0f, 95.0f, 90.0f));
+			Lever->SetActorRelativeLocation(FVector(620.0f, 170.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 			Lever->SetTrainSegment(this);
 		}
 
@@ -131,7 +139,7 @@ void AHoeTrainSegment::BeginPlay()
 		{
 			SpawnedBoard->bAlwaysRelevant = true;
 			SpawnedBoard->AttachToActor(Cars[0], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			SpawnedBoard->SetActorRelativeLocation(FVector(-220.0f, 95.0f, 90.0f));
+			SpawnedBoard->SetActorRelativeLocation(FVector(400.0f, 190.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 		}
 	}
 
@@ -142,7 +150,7 @@ void AHoeTrainSegment::BeginPlay()
 		if (Tavern)
 		{
 			Tavern->AttachToActor(Cars[1], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Tavern->SetActorRelativeLocation(FVector(120.0f, 95.0f, 90.0f));
+			Tavern->SetActorRelativeLocation(FVector(450.0f, 180.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 			Tavern->SetLinkedBoard(SpawnedBoard);
 		}
 
@@ -150,7 +158,8 @@ void AHoeTrainSegment::BeginPlay()
 		if (Chronicle)
 		{
 			Chronicle->AttachToActor(Cars[1], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Chronicle->SetActorRelativeLocation(FVector(-230.0f, 95.0f, 90.0f));
+			Chronicle->SetActorRelativeLocation(FVector(-450.0f, -190.0f, AHoeTrainCar::DeckHeightCm + 65.0f));
+			Chronicle->SetActorRelativeRotation(FRotator(0.0f, 90.0f, 0.0f));
 		}
 	}
 
@@ -161,7 +170,7 @@ void AHoeTrainSegment::BeginPlay()
 		if (Infirmary)
 		{
 			Infirmary->AttachToActor(Cars[2], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Infirmary->SetActorRelativeLocation(FVector(220.0f, 95.0f, 90.0f));
+			Infirmary->SetActorRelativeLocation(FVector(450.0f, 180.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 		}
 
 		AHoeCraftingBench* Bench = World->SpawnActor<AHoeCraftingBench>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
@@ -169,7 +178,8 @@ void AHoeTrainSegment::BeginPlay()
 		{
 			Bench->bAlwaysRelevant = true;
 			Bench->AttachToActor(Cars[2], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Bench->SetActorRelativeLocation(FVector(-240.0f, 95.0f, 90.0f));
+			Bench->SetActorRelativeLocation(FVector(-450.0f, -190.0f, AHoeTrainCar::DeckHeightCm));
+			Bench->SetActorRelativeRotation(FRotator(0.0f, 90.0f, 0.0f));
 		}
 	}
 
@@ -180,22 +190,41 @@ void AHoeTrainSegment::BeginPlay()
 		if (Compartment)
 		{
 			Compartment->AttachToActor(Cars[3], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Compartment->SetActorRelativeLocation(FVector(210.0f, 95.0f, 84.0f));
+			Compartment->SetActorRelativeLocation(FVector(450.0f, 180.0f, AHoeTrainCar::DeckHeightCm + 48.0f));
 		}
 
 		AHoeGuildPlatformAnvil* GuildAnvil = World->SpawnActor<AHoeGuildPlatformAnvil>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
 		if (GuildAnvil)
 		{
 			GuildAnvil->AttachToActor(Cars[3], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			GuildAnvil->SetActorRelativeLocation(FVector(-215.0f, 95.0f, 84.0f));
+			GuildAnvil->SetActorRelativeLocation(FVector(-450.0f, -190.0f, AHoeTrainCar::DeckHeightCm + 48.0f));
+			GuildAnvil->SetActorRelativeRotation(FRotator(0.0f, 90.0f, 0.0f));
 		}
 	}
 
-	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (4 вагона: Касса / Таверна+Летописец S1 / Лазарет+Цех / Купе VWS) подан к перрону"));
+	// Мебель едет вместе с вагонами: иначе навмеш перестраивался бы под поездом на всём пути.
+	for (const AHoeTrainCar* Car : Cars)
+	{
+		TArray<AActor*> Furniture;
+		if (Car)
+		{
+			Car->GetAttachedActors(Furniture, true, true);
+		}
+		for (const AActor* Item : Furniture)
+		{
+			TInlineComponentArray<UPrimitiveComponent*> Primitives(Item);
+			for (UPrimitiveComponent* Primitive : Primitives)
+			{
+				Primitive->SetCanEverAffectNavigation(false);
+			}
+		}
+	}
+
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна+Летописец S1 / Лазарет+Цех / Купе VWS) подан к перрону"));
 	if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(161, 5.0f, FColor::Cyan,
-			TEXT("Станция: подан Вечный Состав (4 вагона: Касса / Таверна+Летописец S1 / Лазарет / Купе VWS)"));
+			TEXT("Станция: подан Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна / Лазарет / Купе VWS)"));
 	}
 }
 
@@ -414,16 +443,16 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 	UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
 }
 
+FVector AHoeTrainSegment::GetTrackLocation(float DistanceCm) const
+{
+	const USplineComponent* Spline = StationHub->GetRailSpline();
+	return Spline->GetLocationAtDistanceAlongSpline(
+		WrapSplineDistance(DistanceCm, Spline->GetSplineLength()), ESplineCoordinateSpace::World);
+}
+
 void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec)
 {
-	if (!StationHub || !StationHub->GetRailSpline())
-	{
-		return;
-	}
-
-	const USplineComponent* Spline = StationHub->GetRailSpline();
-	const float LoopLen = Spline->GetSplineLength();
-	if (LoopLen <= 1.0f)
+	if (!StationHub || !StationHub->GetRailSpline() || StationHub->GetRailSpline()->GetSplineLength() <= 1.0f)
 	{
 		return;
 	}
@@ -436,12 +465,42 @@ void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float S
 			continue;
 		}
 
-		const float CarDist = WrapSplineDistance(HeadSplineDistanceCm - Index * CarSpacingCm, LoopLen);
-		const FVector WorldLoc = Spline->GetLocationAtDistanceAlongSpline(CarDist, ESplineCoordinateSpace::World);
-		const FRotator WorldRot = Spline->GetRotationAtDistanceAlongSpline(CarDist, ESplineCoordinateSpace::World);
+		// Обе тележки стоят на рельсах, корпус идёт по хорде между ними: длинный вагон не срезает дугу.
+		const float CarDist = HeadSplineDistanceCm + GetTrackOffsetCm(Car->GetCarRoleIndex());
+		const float BogieCm = Car->GetHalfLengthCm() * 0.68f;
+		const FVector Front = GetTrackLocation(CarDist + BogieCm);
+		const FVector Rear = GetTrackLocation(CarDist - BogieCm);
+		const FVector WorldLoc = (Front + Rear) * 0.5f;
+		const FRotator WorldRot = (Front - Rear).Rotation();
 		const FVector WorldVel = WorldRot.Vector() * SpeedCmPerSec;
 		Car->MoveCarAlongTrack(WorldLoc, WorldRot, WorldVel);
 	}
+}
+
+float AHoeTrainSegment::GetTrackOffsetCm(int32 RoleIndex)
+{
+	constexpr float TenderOffset = AHoeTrainCar::CarHalfLengthCm + AHoeTrainCar::CarGapCm + 400.0f;
+	if (RoleIndex == AHoeTrainCar::TenderRole)
+	{
+		return TenderOffset;
+	}
+	if (RoleIndex == AHoeTrainCar::LocomotiveRole)
+	{
+		return TenderOffset + 400.0f + 80.0f + 950.0f;
+	}
+	return -RoleIndex * (AHoeTrainCar::CarHalfLengthCm * 2.0f + AHoeTrainCar::CarGapCm);
+}
+
+AHoeTrainCar* AHoeTrainSegment::FindLocomotive() const
+{
+	for (AHoeTrainCar* Car : Cars)
+	{
+		if (Car && Car->GetCarRoleIndex() == AHoeTrainCar::LocomotiveRole)
+		{
+			return Car;
+		}
+	}
+	return nullptr;
 }
 
 void AHoeTrainSegment::SweepAndClearTrackObstacles()
@@ -486,7 +545,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 				return;
 			}
 			const FVector LocalPos = Car->GetActorTransform().InverseTransformPosition(HitChar->GetActorLocation());
-			if (LocalPos.X < 405.0f)
+			if (LocalPos.X < Car->GetHalfLengthCm())
 			{
 				return;
 			}
@@ -509,9 +568,9 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 		const FVector CarForward = Car->GetActorForwardVector();
 
 		FVector SafeWorldPos = Car->GetActorLocation()
-			+ CarForward * FMath::Clamp(LocalHit.X, -420.0f, 480.0f)
-			+ CarRight * (SideSign * 275.0f)
-			+ FVector(0.0f, 0.0f, 115.0f);
+			+ CarForward * FMath::Clamp(LocalHit.X, -Car->GetHalfLengthCm(), Car->GetHalfLengthCm() + 150.0f)
+			+ CarRight * (SideSign * (AHoeTrainCar::CarHalfWidthCm + 110.0f))
+			+ FVector(0.0f, 0.0f, AHoeTrainCar::DeckHeightCm + 95.0f);
 		HitChar->SetActorLocation(SafeWorldPos, false, nullptr, ETeleportType::TeleportPhysics);
 		UHoeAntiCheatSubsystem::NotifyLegalTeleport(HitChar, TEXT("Cowcatcher"));  // Спринт 30: хвост F4.4 — отбойник не даёт ложный teleport
 
@@ -530,10 +589,10 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 		}
 	};
 
-	// 1) Носовой скотосбрасыватель перед головным вагоном (X = +350..+550 см — ловит любую цель заранее до входа в корпус).
-	if (const AHoeTrainCar* HeadCar = Cars[0])
+	// 1) Носовой скотосбрасыватель перед паровозом (ловит любую цель заранее до входа в корпус).
+	if (const AHoeTrainCar* HeadCar = FindLocomotive())
 	{
-		const FVector NoseCenter = HeadCar->GetActorTransform().TransformPosition(FVector(450.0f, 0.0f, 110.0f));
+		const FVector NoseCenter = HeadCar->GetActorTransform().TransformPosition(FVector(HeadCar->GetHalfLengthCm() + 150.0f, 0.0f, 120.0f));
 		const FQuat NoseRot = HeadCar->GetActorQuat();
 		TArray<FHitResult> NoseHits;
 		if (World->SweepMultiByChannel(
@@ -542,7 +601,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 				NoseCenter,
 				NoseRot,
 				ECC_Pawn,
-				FCollisionShape::MakeBox(FVector(100.0f, 195.0f, 115.0f)),
+				FCollisionShape::MakeBox(FVector(130.0f, 240.0f, 115.0f)),
 				Params))
 		{
 			for (const FHitResult& Hit : NoseHits)
@@ -562,7 +621,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 				NoseCenter,
 				NoseRot,
 				ECC_WorldDynamic,
-				FCollisionShape::MakeBox(FVector(105.0f, 195.0f, 115.0f)),
+				FCollisionShape::MakeBox(FVector(135.0f, 240.0f, 115.0f)),
 				Params))
 		{
 			for (const FHitResult& DHit : DynamicNoseHits)
@@ -575,7 +634,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 		}
 	}
 
-	// 2) Габарит всех 3 вагонов (на случай спавна/входа AI-врага сбоку или между вагонами на ходу).
+	// 2) Габарит всего состава (на случай спавна/входа AI-врага сбоку или между вагонами на ходу).
 	for (const AHoeTrainCar* Car : Cars)
 	{
 		if (!Car)
@@ -591,7 +650,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 				HullCenter,
 				Car->GetActorQuat(),
 				ECC_Pawn,
-				FCollisionShape::MakeBox(FVector(410.0f, 185.0f, 115.0f)),
+				FCollisionShape::MakeBox(FVector(Car->GetHalfLengthCm() + 10.0f, AHoeTrainCar::CarHalfWidthCm + 25.0f, 115.0f)),
 				Params))
 		{
 			for (const FHitResult& Hit : HullHits)
@@ -702,7 +761,7 @@ void AHoeTrainSegment::OnRep_SubzoneIndex()
 		return;
 	}
 
-	const FString Msg = FString::Printf(TEXT("Вечный Состав -> подзона %d/3: %s (E на рычаге Вагона 1 — стоп-кран)"),
+	const FString Msg = FString::Printf(TEXT("Вечный Состав -> подзона %d/3: %s (E на рычаге в вагоне-кассе — стоп-кран)"),
 		CurrentSubzoneIndex, GetSubzoneName(CurrentSubzoneIndex));
 	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] %s"), *Msg);
 	if (GEngine)

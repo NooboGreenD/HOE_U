@@ -2,6 +2,7 @@
 #include "Craft/HoeCraftLibrary.h"
 #include "Interaction/HoeInteractableRegistry.h"
 #include "Interaction/HoeResourceNode.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/StaticMeshComponent.h"
@@ -28,6 +29,7 @@ void AHoeInteractable::BeginPlay()
 	Super::BeginPlay();
 	RegisterInWorld();
 	ApplyGreyboxPalette();
+	FHoeArtKit::DressInteractable(this);
 }
 
 void AHoeInteractable::ApplyGreyboxPalette()

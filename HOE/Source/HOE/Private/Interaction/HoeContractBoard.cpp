@@ -27,7 +27,7 @@ AHoeContractBoard::AHoeContractBoard()
 	if (CubeMesh.Succeeded())
 	{
 		BodyMesh->SetStaticMesh(CubeMesh.Object);
-		BodyMesh->SetRelativeScale3D(FVector(0.6f, 1.2f, 0.9f));
+		BodyMesh->SetRelativeScale3D(FVector(1.3f, 0.6f, 0.9f));
 	}
 	// Коллизия интерактива (паттерн ноды, плейтест PR #29): QueryOnly + WorldDynamic.
 	BodyMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);

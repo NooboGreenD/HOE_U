@@ -6,7 +6,7 @@
 class AHoeStationHub;
 class AHoeTrainCar;
 
-/** Состояние рейса 3-вагонного сегмента «Вечного Состава» (спринт 11). */
+/** Состояние рейса состава «Вечного Состава» (спринт 11). */
 UENUM(BlueprintType)
 enum class EHoeTrainState : uint8
 {
@@ -18,7 +18,8 @@ enum class EHoeTrainState : uint8
 };
 
 /**
- * Поезд-сегмент «Вечного Состава» из 3 вагонов (docs/07 §3, docs/02 §6.7, docs/04 §12).
+ * «Вечный Состав», передвижной город: паровоз, тендер и 12 вагонов в 2–3 этажа, около 240 м (docs/02 §6.7, docs/04 §12).
+ * В Cars сначала идут вагоны 0..11, затем тендер и паровоз.
  * Вагон 0: касса контрактов + барометр Резонанса / рычаг хода + скотосбрасыватель.
  * Вагон 1: вагон-таверна (rumor-движок -> процедурные контракты в кассу + сбитень).
  * Вагон 2: вагон-лазарет (Агра и Отец Медь: HP + очистка Тлена) + верстак цеха.
@@ -61,6 +62,12 @@ private:
 	UFUNCTION()
 	void OnRep_SubzoneIndex();
 
+	/**
+	 * Точка пути на расстоянии DistanceCm. Вагоны узнают о пути только отсюда:
+	 * сейчас это тестовое кольцо станции, а сеть со стрелками вернёт здесь точку маршрута.
+	 */
+	FVector GetTrackLocation(float DistanceCm) const;
+
 	void UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec);
 	void SweepAndClearTrackObstacles();
 	static float WrapSplineDistance(float DistanceCm, float LoopLengthCm);
@@ -92,5 +99,7 @@ private:
 	float DockDwellElapsed = 0.0f;
 	bool bClientDistanceInitialized = false;
 
-	static constexpr float CarSpacingCm = 920.0f;
+	/** Смещение центра единицы состава вдоль пути от центра вагона 0 (паровоз и тендер впереди). */
+	static float GetTrackOffsetCm(int32 RoleIndex);
+	AHoeTrainCar* FindLocomotive() const;
 };

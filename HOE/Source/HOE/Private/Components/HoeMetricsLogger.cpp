@@ -299,8 +299,39 @@ void UHoeMetricsLogger::UpdateCohortProfileOnExport(double SessionMinutes)
 		JsonDurations.Add(MakeShared<FJsonValueNumber>(Dur));
 	}
 
+	// Спринт 31 / F4.6 (гейт G4, docs/16 §7.3): дни активности тестера (UTC, без повторов) — по ним агрегатор G4
+	// считает классические D1/D7. Старые профили без массива дополняются first_seen/today.
+	TArray<FString> ActiveDays;
+	const TArray<TSharedPtr<FJsonValue>>* PrevDaysArr = nullptr;
+	if (TesterObj->TryGetArrayField(TEXT("active_days_utc"), PrevDaysArr) && PrevDaysArr)
+	{
+		for (const TSharedPtr<FJsonValue>& Val : *PrevDaysArr)
+		{
+			if (Val.IsValid())
+			{
+				const FString Day = Val->AsString();
+				if (!Day.IsEmpty())
+				{
+					ActiveDays.AddUnique(Day);
+				}
+			}
+		}
+	}
+	if (!FirstSeenUtcDate.IsEmpty())
+	{
+		ActiveDays.AddUnique(FirstSeenUtcDate);
+	}
+	ActiveDays.AddUnique(TodayUtc);
+	ActiveDays.Sort();
+	TArray<TSharedPtr<FJsonValue>> JsonActiveDays;
+	for (const FString& Day : ActiveDays)
+	{
+		JsonActiveDays.Add(MakeShared<FJsonValueString>(Day));
+	}
+
 	TesterObj->SetStringField(TEXT("tester_uuid"), TesterUuid);
 	TesterObj->SetStringField(TEXT("first_seen_utc"), FirstSeenUtcDate);
+	TesterObj->SetArrayField(TEXT("active_days_utc"), JsonActiveDays);
 	TesterObj->SetStringField(TEXT("last_seen_utc"), TodayUtc);
 	TesterObj->SetNumberField(TEXT("total_sessions"), AllDurations.Num());
 	TesterObj->SetBoolField(TEXT("d1_retained"), bCohortD1Retained);

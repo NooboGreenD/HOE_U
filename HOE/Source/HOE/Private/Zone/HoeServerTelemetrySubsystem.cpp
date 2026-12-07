@@ -27,7 +27,7 @@ namespace HoeShardTelemetry
 {
 	constexpr double WindowSeconds = 5.0;
 	constexpr double ReportEverySeconds = 30.0;
-	constexpr int32 MaxSamples = 720;          // 1 час при окне 5 с
+	constexpr int32 MaxSamples = 2880;         // 4 часа при окне 5 с (лестница шард-теста G4, Спринт 31)
 	constexpr int32 HistogramBuckets = 1001;   // 0..999 мс + «>= 1000 мс»
 	constexpr float HitchBudgetMultiplier = 2.0f;
 
@@ -215,8 +215,10 @@ void UHoeServerTelemetrySubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	float CmdExitAfterMin = 0.0f;
 	if (InWorld.WorldType == EWorldType::Game && FParse::Value(FCommandLine::Get(), TEXT("HoeExitAfterMin="), CmdExitAfterMin) && CmdExitAfterMin > 0.0f)
 	{
-		ExitAfterSec = static_cast<double>(CmdExitAfterMin) * 60.0;
-		UE_LOG(LogHoeShard, Display, TEXT("[HOE SHARD] Штатный выход через %.1f мин (-HoeExitAfterMin)"), CmdExitAfterMin);
+		// Отсчёт от первого игрового мира процесса: handoff грузит карту заново и не должен продлевать жизнь клиента.
+		static const double FirstGameWorldReal = SessionStartReal;
+		ExitAfterSec = FMath::Max(1.0, static_cast<double>(CmdExitAfterMin) * 60.0 - (SessionStartReal - FirstGameWorldReal));
+		UE_LOG(LogHoeShard, Display, TEXT("[HOE SHARD] Штатный выход через %.1f мин (-HoeExitAfterMin)"), ExitAfterSec / 60.0);
 	}
 
 	int32 CmdBots = 0;

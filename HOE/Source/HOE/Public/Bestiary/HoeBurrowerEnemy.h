@@ -26,6 +26,7 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual bool WantsToChase() const override { return bProvoked; }
 	virtual void AttackCycle() override;
 
 private:

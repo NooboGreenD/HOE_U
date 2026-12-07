@@ -4,6 +4,7 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Craft/HoeCraftLibrary.h"
 #include "Interaction/HoeResourceNode.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/CapsuleComponent.h"
@@ -41,6 +42,10 @@ AHoeBurrowerEnemy::AHoeBurrowerEnemy()
 void AHoeBurrowerEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+	if (bHasSilhouette)
+	{
+		ClawsMesh->SetHiddenInGame(true);
+	}
 
 	if (HasAuthority())
 	{

@@ -8,6 +8,7 @@
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Persistence/HoePersistenceSubsystem.h"
+#include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 
 #include "Components/PointLightComponent.h"
@@ -118,6 +119,7 @@ void AHoeCompartmentRack::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 void AHoeCompartmentRack::BeginPlay()
 {
 	Super::BeginPlay();
+	FHoeArtKit::SwapMesh(BerthFrameMesh, TEXT("SM_Kit_Berth"), FTransform(FVector(-35.0f, 0.0f, -48.0f)));
 	RefreshCompartmentVisuals();
 }
 

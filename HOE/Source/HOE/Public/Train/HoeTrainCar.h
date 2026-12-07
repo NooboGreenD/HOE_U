@@ -8,8 +8,11 @@ class UPointLightComponent;
 class UStaticMeshComponent;
 
 /**
- * Отдельный вагон сегмента «Вечного Состава» (8.0 x 3.2 м, реализм масштаба docs/03 §1).
- * Роли: 0 = Вагон-касса и пост хода (+скотосбрасыватель), 1 = Вагон-таверна, 2 = Вагон-лазарет и цех.
+ * Единица «Вечного Состава», передвижного города (docs/assets/concepts/concept-07-eternal-train.png).
+ * Роли 0..3: рабочие вагоны (касса, таверна+летописец, лазарет+цех, купе VWS), открыты два этажа с лестницей.
+ * Роли 4..NumCars-1: жилые вагоны, по первому этажу идёт сквозная улица-коридор.
+ * TenderRole и LocomotiveRole: тендер и паровоз перед вагоном 0.
+ * Коллизию даёт набор кубов Parts (его заполняет ApplyCarRoleConfig), он же служит грейбоксом без моделей.
  * Включён PrimaryActorTick + зависимость от AHoeTrainSegment, чтобы CMC гарантированно тикал после вагона.
  */
 UCLASS()
@@ -19,6 +22,23 @@ class HOE_API AHoeTrainCar : public AActor
 
 public:
 	AHoeTrainCar();
+
+	static constexpr int32 NumServiceCars = 4;
+	static constexpr int32 NumCars = 12;
+	static constexpr int32 TenderRole = 100;
+	static constexpr int32 LocomotiveRole = 101;
+
+	/** Габарит вагона, см. Верх пола совпадает с верхом перрона AHoeStationHub. */
+	static constexpr float CarHalfLengthCm = 800.0f;
+	static constexpr float CarHalfWidthCm = 260.0f;
+	static constexpr float DeckHeightCm = 110.0f;
+	static constexpr float UpperDeckHeightCm = 430.0f;
+	static constexpr float CarGapCm = 150.0f;
+
+	/** Этажность вагона: 2 или 3. */
+	static int32 GetStoreys(int32 RoleIndex);
+	static float GetHalfLengthCm(int32 RoleIndex);
+	float GetHalfLengthCm() const { return GetHalfLengthCm(CarRoleIndex); }
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void Tick(float DeltaTime) override;
@@ -43,6 +63,7 @@ private:
 	void OnRep_OwningSegment();
 
 	void ApplyCarRoleConfig();
+	void RefreshKitVisual();
 	void RefreshTickDependency();
 
 	UPROPERTY(ReplicatedUsing = OnRep_CarRoleIndex)
@@ -51,45 +72,18 @@ private:
 	UPROPERTY(ReplicatedUsing = OnRep_OwningSegment)
 	TObjectPtr<AHoeTrainSegment> OwningSegment;
 
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> FloorMesh;
+	static constexpr int32 MaxParts = 34;
 
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> GangwayMesh;
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> KitVisual;
 
+	/** Кубы корпуса. Имена стабильны: по ним сеть находит базу движения пешки. */
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> CowcatcherMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> FarWallMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> DoorFrontWallMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> DoorRearWallMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> FrontGuardMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> RearGuardMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> RoofMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> PostFL;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> PostFR;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> PostRL;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
-	TObjectPtr<UStaticMeshComponent> PostRR;
+	TArray<TObjectPtr<UStaticMeshComponent>> Parts;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
 	TObjectPtr<UPointLightComponent> CabinLantern;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UPointLightComponent> UpperLantern;
 };
