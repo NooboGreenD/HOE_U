@@ -27,6 +27,16 @@
 | `bld-gov-chambers.jpg` | Казённые палаты (`e-gov-chambers`) | губернский город |
 | `bld-stuzhen-turf-house.jpg` | Дерновый дом (`w-stuzhen-turf-house`) | Стужень |
 | `bld-bor-izba.jpg` | Изба-пятистенок (`w-bor-izba`) | Пепельный бор |
+| `bld-bor-tar-kiln.jpg` | Смолокурня (`w-bor-tar`) | Пепельный бор, Смоляной хутор |
+| `bld-dunes-headframe-crab.jpg` | Надшахтное «Краб» (`w-dunes-headframe`) | Кайма ржавых дюн; копёр не похож на «краба» |
+| `bld-lowlands-boiling-house.jpg` | Выпарной цех (`w-lowlands-boiling`) | Грибные низины |
+| `bld-barony-pirate-tavern.jpg` | Трактир-склад бухты (`w-barony-pirate-tavern`) | Вольные Баронства |
+| `bld-pristan-fire-redoubt.jpg` | Пожарный редут (`e-pristan-fire-redoubt`) | Мглистая Пристань; звезда неправильная |
+| `bld-pristan-customs-redoubt.jpg` | Таможня-редут (`e-pristan-customs`) | Мглистая Пристань |
+| `bld-oko-lake-monastery.jpg` | Молельня-монастырь (`e-oko-monastery`) | Око |
+| `bld-crossing-culvert-portal.jpg` | Портал дюкера (`e-crossing-portal`) | Переправа |
+| `bld-crossing-island-fort.jpg` | Островная станция-форт (`e-crossing-island-fort`) | Переправа |
+| `bld-gov-blast-furnace.jpg` | Доменный цех (`e-gov-foundry`) | губернский заводской город |
 
 Перегенерация планов:
 
