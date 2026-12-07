@@ -632,7 +632,7 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 	}
 
 	OutMessage = FString::Printf(
-		TEXT("Учреждён «%s» (-%d колёс пошлины, Жестянщики +2)! Склад открыт: H — вклад, E — выдача"),
+		TEXT("Учреждён «%s» (-%d колёс пошлины, Жестянщики +2)! Склад открыт"),
 		*NewGuild.GuildName, CreationFee);
 	return true;
 }

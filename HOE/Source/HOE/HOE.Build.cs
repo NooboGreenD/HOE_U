@@ -14,6 +14,9 @@ public class HOE : ModuleRules
 		// Спринт 6: HTTP — опрос метасервера погоды; Json — разбор ответа {"state": N}.
 		PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperSettings", "HTTP", "Json" });
 
+		// Интерфейс (docs/20): окно «Дорожная книга» и шрифты HUD.
+		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
+
 		// Погоня врагов по навмешу (AAIController, проекция точек появления).
 		PrivateDependencyModuleNames.AddRange(new string[] { "AIModule", "NavigationSystem" });
 

@@ -1,4 +1,5 @@
 #include "Train/HoeTrainSegment.h"
+#include "Character/HoeCharacter.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Campaign/HoeCampaignChronicleBoard.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
@@ -239,7 +240,7 @@ void AHoeTrainSegment::BeginPlay()
 	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна+Летописец S1 / Лазарет+Цех / Купе VWS) подан к перрону"));
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(161, 5.0f, FColor::Cyan,
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 161, 5.0f, FColor::Cyan,
 			TEXT("Станция: подан Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна / Лазарет / Купе VWS)"));
 	}
 }
@@ -487,12 +488,16 @@ void AHoeTrainSegment::ApplySwitches()
 	auto SectionAt = [this, LoopLen, NumSections](float DistanceCm)
 	{
 		const float Wrapped = WrapSplineDistance(DistanceCm, LoopLen);
-		int32 Section = NumSections - 1;
-		while (Section > 0 && SectionStartsCm[Section] > Wrapped)
+		int32 Best = 0;
+		for (int32 Section = 1; Section < NumSections; ++Section)
 		{
-			--Section;
+			const float StartCm = SectionStartsCm[Section];
+			if (StartCm >= 0.0f && StartCm <= Wrapped && StartCm > SectionStartsCm[Best])
+			{
+				Best = Section;
+			}
 		}
-		return Section;
+		return Best;
 	};
 
 	// Перегоны под составом с запасом: под вагонами стрелку не переводят.
@@ -516,8 +521,19 @@ void AHoeTrainSegment::ApplySwitches()
 
 	const int32 CurrentSection = SectionAt(TripStartCm);
 	const float OffsetCm = TripStartCm - SectionStartsCm[CurrentSection];
+	const TArray<uint8> Previous = RouteSwitches;
 	RouteSwitches = Wanted;
 	RefreshRoute();
+	// Новый маршрут идёт мимо места, где стоит состав: стрелка подействует, когда он вернётся к развязке.
+	for (const int32 Section : Occupied)
+	{
+		if (SectionStartsCm[Section] < 0.0f)
+		{
+			RouteSwitches = Previous;
+			RefreshRoute();
+			break;
+		}
+	}
 	TripStartCm = SectionStartsCm[CurrentSection] + OffsetCm;
 	ReplicatedDistanceCm = TripStartCm;
 	LocalDistanceCm = TripStartCm;
@@ -709,7 +725,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 			*GetNameSafe(HitChar), ImpactDamage);
 		if (GEngine)
 		{
-			GEngine->AddOnScreenDebugMessage(165, 2.5f, FColor::Orange,
+			AHoeCharacter::PushLocalPlayerToast(GetWorld(), 165, 2.5f, FColor::Orange,
 				FString::Printf(TEXT("Скотосбрасыватель состава сбил с путей: %s (-%.0f HP)"), *HitChar->GetName(), ImpactDamage));
 		}
 	};
@@ -875,7 +891,7 @@ void AHoeTrainSegment::OnRep_TrainState()
 	if (GEngine)
 	{
 		const FColor Color = (TrainState == EHoeTrainState::Docked) ? FColor::Green : FColor::Cyan;
-		GEngine->AddOnScreenDebugMessage(161, 4.0f, Color, Msg);
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 161, 4.0f, Color, Msg);
 	}
 }
 
@@ -891,6 +907,6 @@ void AHoeTrainSegment::OnRep_SubzoneIndex()
 	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] %s"), *Msg);
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(161, 4.0f, FColor::Turquoise, Msg);
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 161, 4.0f, FColor::Turquoise, Msg);
 	}
 }

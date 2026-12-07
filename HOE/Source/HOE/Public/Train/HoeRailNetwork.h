@@ -17,9 +17,13 @@ struct FHoeRailLine
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Rail")
 	FString Title;
 
-	/** Номер перегона. Несколько линий с одним номером: варианты, между которыми выбирает стрелка. */
+	/** Стрелка, с которой линия начинается. Несколько линий с одним номером: варианты, между которыми она выбирает. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Rail", meta = (ClampMin = "0"))
 	int32 Section = 0;
+
+	/** Стрелка, в которой линия кончается. -1: следующая по номеру, последняя смыкается с нулевой. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Rail", meta = (ClampMin = "-1"))
+	int32 NextSection = INDEX_NONE;
 
 	/** Точки по ходу движения в осях актора, примерно через 20 м. Линии перегона начинаются и кончаются в общих точках стрелок. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Rail", meta = (MakeEditWidget = true))
@@ -27,7 +31,8 @@ struct FHoeRailLine
 };
 
 /**
- * Сеть путей провинции (docs/17 §4). Маршрут поезда: по одной линии каждого перегона подряд, последний смыкается с первым.
+ * Сеть путей провинции (docs/19 §4): направленный граф без тупиков, по линии ездят только вперёд.
+ * Маршрут поезда: от стрелки 0 по выбранным линиям, пока он снова не придёт в стрелку 0.
  * Положение стрелок хранит сервер; поезд принимает его, когда отходит от станции, и реплицирует вместе со своей дистанцией.
  */
 UCLASS()
@@ -57,7 +62,7 @@ public:
 	/** Сервер: перевести стрелку перегона на следующий вариант. */
 	void CycleSwitch(int32 Section);
 
-	/** Собрать замкнутый маршрут. OutSectionStarts: дистанция начала каждого перегона. */
+	/** Собрать замкнутый маршрут. OutSectionStarts: дистанция начала каждого перегона, -1 для тех, что не попали в маршрут. */
 	void BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<float>& OutSectionStarts) const;
 
 protected:
@@ -66,6 +71,9 @@ protected:
 private:
 	const FHoeRailLine* FindLine(int32 Section, int32 Variant) const;
 	int32 CountVariants(int32 Section) const;
+
+	/** Линии маршрута по порядку; пусто, если выбранные линии не возвращаются в стрелку 0. */
+	TArray<const FHoeRailLine*> WalkRoute(const TArray<uint8>& Variants) const;
 
 	/** Выбранный вариант каждого перегона. */
 	UPROPERTY(Replicated)

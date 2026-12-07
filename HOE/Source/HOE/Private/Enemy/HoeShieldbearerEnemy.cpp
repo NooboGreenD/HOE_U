@@ -1,4 +1,5 @@
 #include "Enemy/HoeShieldbearerEnemy.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Settings/HoeCombatSettings.h"
 
@@ -100,7 +101,7 @@ void AHoeShieldbearerEnemy::OnPlayerLightAttack(bool bHeavy, int32 Hits)
 		UE_LOG(LogHoeShield, Log, TEXT("[HOE] Shieldbearer %s: ЩИТ СЛОМАН! Окно 3-4 с — бей свободно"), *GetName());
 		if (GEngine)
 		{
-			GEngine->AddOnScreenDebugMessage(110, 2.0f, FColor::Green, TEXT("Щит сломан — окно!"));
+			AHoeCharacter::PushLocalPlayerToast(GetWorld(), 110, 2.0f, FColor::Green, TEXT("Щит сломан — окно!"));
 		}
 #if ENABLE_DRAW_DEBUG
 		DrawDebugBox(GetWorld(), GetActorLocation() + FVector(0.0f, 0.0f, 100.0f), FVector(40.0f, 40.0f, 40.0f), FQuat::Identity, FColor::Green, false, 2.0f, 0, 4.0f);

@@ -626,8 +626,7 @@ void AHoeManifestationSite::ResolveSite(APawn* Resolver)
 	UE_LOG(LogHoeManifestation, Log, TEXT("[HOE] Публичное Явление «%s» успешно разрешено"), GetTypeName(ManifestationType));
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(
-			151,
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 151,
 			4.0f,
 			FColor::Green,
 			FString::Printf(TEXT("Мир: Явление «%s» утихло"), GetTypeName(ManifestationType)));
@@ -659,8 +658,7 @@ void AHoeManifestationSite::ExpireUnresolved()
 	UE_LOG(LogHoeManifestation, Log, TEXT("[HOE] Явление «%s» ушло обратно в Шов по таймеру"), GetTypeName(ManifestationType));
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(
-			151,
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 151,
 			3.5f,
 			FColor::Silver,
 			FString::Printf(TEXT("Мир: Явление «%s» рассеялось в бору"), GetTypeName(ManifestationType)));

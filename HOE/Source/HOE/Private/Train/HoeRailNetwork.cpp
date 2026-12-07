@@ -82,6 +82,26 @@ void AHoeRailNetwork::CycleSwitch(int32 Section)
 	}
 }
 
+TArray<const FHoeRailLine*> AHoeRailNetwork::WalkRoute(const TArray<uint8>& Variants) const
+{
+	TArray<const FHoeRailLine*> Route;
+	const int32 Num = GetNumSections();
+	int32 Section = 0;
+	do
+	{
+		const FHoeRailLine* Line = FindLine(Section, Variants.IsValidIndex(Section) ? Variants[Section] : 0);
+		if (!Line || Line->Points.Num() < 2 || Route.Num() >= Num)
+		{
+			UE_LOG(LogHoeRail, Error, TEXT("[HOE] Маршрут не замкнут: тупик или круг мимо начала у стрелки %d"), Section);
+			return {};
+		}
+		Route.Add(Line);
+		Section = (Line->NextSection == INDEX_NONE) ? (Section + 1) % Num : Line->NextSection;
+	}
+	while (Section != 0);
+	return Route;
+}
+
 void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<float>& OutSectionStarts) const
 {
 	OutSectionStarts.Reset();
@@ -92,13 +112,13 @@ void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent
 
 	const FTransform ToWorld = GetActorTransform();
 	TArray<int32> FirstPoints;
+	FirstPoints.Init(INDEX_NONE, GetNumSections());
 	OutRoute->ClearSplinePoints(false);
-	for (int32 Section = 0; Section < GetNumSections(); ++Section)
+	for (const FHoeRailLine* Line : WalkRoute(Variants))
 	{
-		const FHoeRailLine* Line = FindLine(Section, Variants.IsValidIndex(Section) ? Variants[Section] : 0);
-		FirstPoints.Add(OutRoute->GetNumberOfSplinePoints());
-		// Последняя точка линии совпадает с первой точкой следующего перегона.
-		for (int32 Index = 0; Line && Index < Line->Points.Num() - 1; ++Index)
+		FirstPoints[Line->Section] = OutRoute->GetNumberOfSplinePoints();
+		// Последняя точка линии совпадает с первой точкой следующей.
+		for (int32 Index = 0; Index < Line->Points.Num() - 1; ++Index)
 		{
 			OutRoute->AddSplinePoint(ToWorld.TransformPosition(Line->Points[Index]), ESplineCoordinateSpace::World, false);
 		}
@@ -107,7 +127,7 @@ void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent
 	OutRoute->UpdateSpline();
 	for (const int32 Point : FirstPoints)
 	{
-		OutSectionStarts.Add(OutRoute->GetDistanceAlongSplineAtSplinePoint(Point));
+		OutSectionStarts.Add(Point == INDEX_NONE ? -1.0f : OutRoute->GetDistanceAlongSplineAtSplinePoint(Point));
 	}
 }
 
@@ -153,6 +173,7 @@ void AHoeRailNetwork::BeginPlay()
 			Track->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 			Track->SetCanEverAffectNavigation(false);
 			Track->SetCastShadow(false);
+			Track->SetCullDistances(0, 250000);
 			Track->bAffectDynamicIndirectLighting = false;
 			Track->bAffectDistanceFieldLighting = false;
 			Track->SetVisibleInRayTracing(false);

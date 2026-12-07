@@ -220,7 +220,7 @@ void AHoeWeatherDirector::ApplyState()
 			CurrentState == EHoeResonanceState::Calm     ? TEXT("птицы-звонари поют · гравитация 1.0 · добыча ×1") :
 			CurrentState == EHoeResonanceState::Alarm    ? TEXT("звонари смолкли · жила ×1.5 · сбои швов при Тлене ≥25") :
 			                                               TEXT("аномальная тяга · добыча ×3 · пробуждение Явлений");
-		GEngine->AddOnScreenDebugMessage(150, 3.5f, Color,
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 150, 3.5f, Color,
 			FString::Printf(TEXT("Резонанс: %s (%s)"), GetStateName(CurrentState), EffectNote));
 	}
 
@@ -422,7 +422,7 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] %s"), *Announce);
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(151, 5.0f, FColor::Cyan, Announce);
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 151, 5.0f, FColor::Cyan, Announce);
 	}
 	// Очаг встаёт вдали от игроков, поэтому о нём узнают все, а не только вызвавший.
 	for (FConstPlayerControllerIterator It = World->GetPlayerControllerIterator(); It; ++It)

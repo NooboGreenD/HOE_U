@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Вся провинция W05 «Пепельный бор» по карте docs/assets/maps/provinces/W05.png: /Game/HOE/Maps/Province_W05 (docs/17 §5.1).
+"""Вся провинция W05 «Пепельный бор» по карте docs/assets/maps/provinces/W05.png: /Game/HOE/Maps/Province_W05 (docs/19 §5.1).
 
 Запуск при закрытом редакторе, с видеокартой:
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_province_w05.py" -RenderOffscreen -SCCProvider=None -unattended
 
-Готовую карту скрипт не трогает. Чтобы собрать её заново (ручные правки пропадут), сначала удалите при закрытом
+Готовую карту скрипт не трогает, кроме районов и вывесок станций: с переменной среды HOE_W05_DISTRICTS=1 он обновляет на ней только их.
+Чтобы собрать её заново (ручные правки пропадут), сначала удалите при закрытом
 редакторе Content/HOE/Maps/Province_W05.umap и папки Province_W05 в Content/__ExternalActors__/HOE/Maps
 и Content/__ExternalObjects__/HOE/Maps.
 
-Первый слой: земля, море, реки, дороги и железнодорожное полотно, редкий лес, дома поселений и метки мест.
-Рельеф считает tools/world/w05_terrain.py, данные карты лежат в tools/world/province_w05.py.
+На карте: земля, море, реки, дороги, железная дорога с мостами и станциями, редкий лес, дома поселений и метки мест.
+Рельеф считает tools/world/w05_terrain.py, пути tools/world/w05_rails.py, данные карты лежат в tools/world/province_w05.py.
 """
 import math
 import os
@@ -24,6 +25,7 @@ sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "world")]
 import build_province_ashwood as prov  # noqa: E402
 import dress_borpassazh_level as base  # noqa: E402
 import province_w05 as w05  # noqa: E402
+import w05_districts as wd  # noqa: E402
 import w05_terrain as wt  # noqa: E402
 
 MAP_PATH = "/Game/HOE/Maps/Province_W05"
@@ -60,6 +62,109 @@ class Ground:
         return math.hypot(self(x + 800, y) - self(x - 800, y), self(x, y + 800) - self(x, y - 800)) / 1600.0
 
 
+def on_bridge(t, q):
+    """Над долиной реки путь идёт по эстакаде, насыпи там нет."""
+    return t._near_river(q[0], q[1])[0] < 11000 and q[2] - t.ground(q[0], q[1]) > 150
+
+
+def embankments(t):
+    out = []
+    for line in t.rails.values():
+        run = []
+        for q in line:
+            if on_bridge(t, q):
+                out.append(run)
+                run = []
+            else:
+                run.append(q)
+        out.append(run)
+    return [r for r in out if len(r) > 1]
+
+
+def build_railway(t):
+    bad = t.network.check()
+    if bad:
+        raise RuntimeError("пути не прошли проверку: " + "; ".join(bad))
+    net = always_loaded(actor(unreal.HoeRailNetwork, "RailNetwork_W05", "Rails", (0, 0, 0)))
+    lines = []
+    for name, src in t.network.lines.items():
+        line = unreal.HoeRailLine()
+        for k, v in (("title", src["title"]), ("section", src["node"]), ("next_section", src["next"]),
+                     ("points", [unreal.Vector(*q) for q in t.rails[name]])):
+            line.set_editor_property(k, v)
+        lines.append(line)
+    net.set_editor_property("lines", lines)
+    actor(unreal.HoeRailSwitch, "RailSwitch_BorPassazh", "Rails", (960, -1200, 164), 180)
+
+    for k, (title, s) in enumerate(t.network.stations.items()):
+        (x, y), h = s["dock"], s["heading"]
+        z = min((q for r in t.rails.values() for q in r), key=lambda q: math.dist(q[:2], (x, y)))[2]
+        # Место стоянки в осях станции: 20 м назад и 5,45 м вправо (AHoeStationHub::GetDockLocation).
+        hx, hy = x + h[0] * 2000 + h[1] * 545, y + h[1] * 2000 - h[0] * 545
+        hub = always_loaded(actor(unreal.HoeStationHub, "Station_%d" % k, "Stations", (hx, hy, z), math.degrees(math.atan2(h[1], h[0]))))
+        hub.set_editor_property("station_title", title)
+        hub.set_editor_property("home_station", k == 0)
+        hub.set_editor_property("canopy_mesh", CANOPIES[title])
+
+    sm, bays, seen = base.eal.load_asset(prov.KIT + "SM_Kit_Trestle"), 0, set()
+    for line in t.rails.values():
+        run = 0.0
+        for a, b in zip(line, line[1:]):
+            seg = math.dist(a, b)
+            rot = unreal.Rotator(roll=0, pitch=math.degrees(math.asin((b[2] - a[2]) / seg)), yaw=math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])))
+            while run < seg:
+                q = tuple(a[i] + (b[i] - a[i]) * run / seg for i in range(3))
+                run += 1200.0
+                if not (on_bridge(t, q) or on_bridge(t, a) or on_bridge(t, b)):
+                    continue
+                cell = (round(q[0] / 400), round(q[1] / 400))       # у стрелок пути совпадают, второй пролёт не нужен
+                if cell in seen:
+                    continue
+                seen.add(cell)
+                c = base.spawn(unreal.StaticMeshActor, "Trestle_%03d" % bays, "Rails")
+                c.set_actor_transform(unreal.Transform(unreal.Vector(*q), rot, unreal.Vector(1, 1, 1)), False, True)
+                c.static_mesh_component.set_static_mesh(sm)
+                bays += 1
+            run -= seg
+    log("линий %d, станций %d, пролётов эстакады %d" % (len(lines), len(t.network.stations), bays))
+
+
+# Вывеска станции вылеплена на навесе (build_kit_meshes.py).
+CANOPIES = {"Бор-Пассаж": "SM_Kit_StationCanopy", "Западная": "SM_Kit_StationCanopyWest",
+            "Северо-восточная": "SM_Kit_StationCanopyNorthEast", "Южная": "SM_Kit_StationCanopySouth"}
+
+
+def build_districts(p):
+    bad, _ = wd.check(p)
+    if bad:
+        raise RuntimeError("районы не прошли проверку: " + "; ".join(bad))
+    a = base.by_label("Districts_W05") or always_loaded(actor(unreal.HoeDistrictMap, "Districts_W05", "Places", (0, 0, 0)))
+    out = []
+    for code, title, subtitle, points in wd.DISTRICTS:
+        d = unreal.HoeDistrict()
+        for k, v in (("id", code), ("title", title), ("subtitle", subtitle), ("points", [unreal.Vector2D(*p.to_ue(*q)) for q in points])):
+            d.set_editor_property(k, v)
+        out.append(d)
+    a.modify()
+    a.set_editor_property("province_title", "Пепельный бор")
+    a.set_editor_property("districts", out)
+    log("районов: %d" % len(out))
+
+
+def update_districts():
+    if not unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(MAP_PATH):
+        raise RuntimeError("не открыта карта " + MAP_PATH)
+    base.actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    build_districts(w05.Province())
+    for hub in base.actors.get_all_level_actors():
+        if isinstance(hub, unreal.HoeStationHub):
+            hub.modify()
+            hub.set_editor_property("canopy_mesh", CANOPIES[hub.get_editor_property("station_title")])
+            log("вывеска: " + hub.get_editor_property("canopy_mesh"))
+    if not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
+        raise RuntimeError("карта не сохранена")
+
+
 def build_landscape(world, t, heights):
     grid = unreal.HoeLandscapeGrid()
     for k, v in (("coarse_x", wt.GW), ("coarse_y", wt.GH), ("upsample", wt.UPSAMPLE), ("quad_cm", wt.QUAD),
@@ -80,7 +185,7 @@ def build_landscape(world, t, heights):
         s.set_editor_property("strength", strength)
         return s
     # Сначала полотно, потом русла: на переправах остаётся проём под мост.
-    carves = [carve(r, 0, 700, 2600) for r in t.rails.values()] + [carve(r, -280, 900, 800) for r in t.rivers]
+    carves = [carve(r, 0, 700, 2600) for r in embankments(t)] + [carve(r, -280, 900, 800) for r in t.rivers]
     strokes = [stroke(r, 450, 1.0) for r in t.roads] + [stroke(r, 600, 0.8) for r in t.rails.values()]
     land = unreal.HoeWorldBuilderLibrary.create_landscape(
         world, base.eal.load_asset(base.MAT_DIR + "/M_Ashwood_Landscape"), base.MAT_DIR + "/LI_Track", grid, heights, carves, strokes)
@@ -130,8 +235,8 @@ def build_environment(ground):
         always_loaded(actor(cls, label, "Sky", (0, 0, z)))
     base.build_lighting()
     always_loaded(base.by_label("PPV_AshwoodSunset"))
-    x, y = -6000.0, 5000.0
-    always_loaded(actor(unreal.PlayerStart, "PlayerStart_Node", "", (x, y, ground(x, y) + 200), -90))
+    x, y = -600.0, 0.0
+    always_loaded(actor(unreal.PlayerStart, "PlayerStart_BorPassazh", "", (x, y, ground(x, y) + 120)))
     w, h = wt.NX * wt.COMPONENT / 2, wt.NY * wt.COMPONENT / 2
     cx, cy = wt.X0 + w, wt.Y0 + h
     for k, (dx, dy, sx, sy) in enumerate(((w, 0, 1000, h), (-w, 0, 1000, h), (0, h, w, 1000), (0, -h, w, 1000))):
@@ -216,6 +321,8 @@ def build():
     build_landscape(world, t, heights)
     build_environment(ground)
     build_water(t)
+    build_railway(t)
+    build_districts(t.p)
     busy = build_places(t, ground, meshes, rng)
     build_forest(t, ground, meshes, busy, rng)
     if not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
@@ -224,4 +331,4 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    update_districts() if os.environ.get("HOE_W05_DISTRICTS") else build()

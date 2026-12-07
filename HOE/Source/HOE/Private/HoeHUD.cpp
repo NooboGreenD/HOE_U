@@ -15,12 +15,31 @@
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeVwsCompartmentComponent.h"
+#include "Weather/HoeManifestationSite.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "World/HoeBiomeManager.h"
+#include "Contracts/HoeContractLibrary.h"
+#include "Interaction/HoeInteractable.h"
+#include "Interaction/HoeInteractableRegistry.h"
+#include "UI/HoeUiArt.h"
+#include "UI/SHoeBook.h"
+#include "World/HoeDistrictMap.h"
 
+#include "CanvasItem.h"
+#include "Components/InputComponent.h"
 #include "Engine/Canvas.h"
+#include "Engine/Engine.h"
+#include "Engine/Font.h"
+#include "Engine/Texture2D.h"
+#include "Engine/GameViewportClient.h"
+#include "Fonts/FontMeasure.h"
+#include "Framework/Application/SlateApplication.h"
+#include "GameFramework/PlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
+#include "UObject/ConstructorHelpers.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogHoeDistrict, Log, All);
 
 namespace
 {
@@ -40,20 +59,386 @@ namespace
 	}
 }
 
+AHoeHUD::AHoeHUD()
+{
+	static ConstructorHelpers::FObjectFinder<UFont> Font(TEXT("/Engine/EngineFonts/Roboto.Roboto"));
+	LabelFont = Font.Object;
+}
+
+void AHoeHUD::BeginPlay()
+{
+	Super::BeginPlay();
+
+	// Сообщения движка на экране игроку не нужны, F2 их возвращает.
+	GAreScreenMessagesEnabled = bDebugLines;
+	if (PlayerOwner && PlayerOwner->IsLocalController())
+	{
+		EnableInput(PlayerOwner);
+		if (InputComponent)
+		{
+			InputComponent->BindKey(EKeys::F1, IE_Pressed, this, &AHoeHUD::ToggleBook);
+			InputComponent->BindKey(EKeys::F2, IE_Pressed, this, &AHoeHUD::ToggleDebugLines);
+		}
+	}
+}
+
+void AHoeHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	CloseBook();
+	GAreScreenMessagesEnabled = true;
+	Super::EndPlay(EndPlayReason);
+}
+
+bool AHoeHUD::OpenStand(const AHoeInteractable& Stand)
+{
+	const EHoeBookPage Page = HoeBook::GetStandPage(Stand);
+	if (Page == EHoeBookPage::Count)
+	{
+		return false;
+	}
+	OpenBook(Page);
+	return true;
+}
+
+void AHoeHUD::OpenBook(EHoeBookPage Page)
+{
+	AHoeCharacter* Character = Cast<AHoeCharacter>(GetOwningPawn());
+	UGameViewportClient* Viewport = GetWorld()->GetGameViewport();
+	if (Book.IsValid())
+	{
+		Book->ShowPage(Page);
+		return;
+	}
+	if (!Character || !Viewport || !PlayerOwner)
+	{
+		return;
+	}
+
+	bBookHintDone = true;
+	SAssignNew(Book, SHoeBook, Character, Page)
+		.District_Lambda([this]()
+		{
+			const AHoeDistrictMap* Map = DistrictMap.Get();
+			return Map && Map->Districts.IsValidIndex(CurrentDistrict) ? Map->Districts[CurrentDistrict].Title : FString();
+		})
+		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseBook));
+	Viewport->AddViewportWidgetContent(Book.ToSharedRef(), 10);
+
+	// Зажатые клавиши отпускаем: иначе персонаж продолжил бы бежать или держать блок.
+	PlayerOwner->FlushPressedKeys();
+	FInputModeUIOnly Mode;
+	Mode.SetWidgetToFocus(Book);
+	PlayerOwner->SetInputMode(Mode);
+	PlayerOwner->SetShowMouseCursor(true);
+}
+
+void AHoeHUD::CloseBook()
+{
+	if (!Book.IsValid())
+	{
+		return;
+	}
+	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
+	{
+		Viewport->RemoveViewportWidgetContent(Book.ToSharedRef());
+	}
+	Book.Reset();
+	if (PlayerOwner)
+	{
+		PlayerOwner->SetShowMouseCursor(false);
+		PlayerOwner->SetInputMode(FInputModeGameOnly());
+	}
+}
+
+void AHoeHUD::ToggleBook()
+{
+	if (Book.IsValid())
+	{
+		CloseBook();
+	}
+	else
+	{
+		OpenBook(EHoeBookPage::Character);
+	}
+}
+
+void AHoeHUD::ToggleDebugLines()
+{
+	bDebugLines = !bDebugLines;
+	GAreScreenMessagesEnabled = bDebugLines;
+}
+
 void AHoeHUD::DrawHUD()
 {
 	Super::DrawHUD();
 
 	// NB: GetOwningPlayerPawn не существует — канонический путь у AHUD это GetOwningPawn() (docs UE 5.8 AHUD).
 	APawn* Pawn = GetOwningPawn();
-	if (!Pawn || !Canvas)
+	if (!Pawn || !Canvas || Book.IsValid())
 	{
 		return;
 	}
 
-	const UHoeHealthComponent* Health = Pawn->FindComponentByClass<UHoeHealthComponent>();
-	const UHoeStaminaComponent* Stamina = Pawn->FindComponentByClass<UHoeStaminaComponent>();
-	const UHoeCombatComponent* Combat = Pawn->FindComponentByClass<UHoeCombatComponent>();
+	if (bDebugLines)
+	{
+		DrawDebugLines(*Pawn);
+	}
+	else if (AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn))
+	{
+		DrawPlayerHud(*Character);
+	}
+	DrawDistrictTitle(*Pawn);
+	DrawCrosshair(*Pawn);
+}
+
+float AHoeHUD::GetUiScale() const
+{
+	return Canvas->SizeY / 1080.0f;
+}
+
+FSlateFontInfo AHoeHUD::GetLabelFont(int32 Size) const
+{
+	return HoeUiArt::GetFont(Size >= 16, FMath::Max(7, FMath::RoundToInt(Size * GetUiScale())));
+}
+
+float AHoeHUD::GetAnchoredX(float X, float Align) const
+{
+	// Ширина экрана бывает разной: X отсчитан от того края, к которому прижат рисунок.
+	return Align * Canvas->SizeX + (X - Align * 1920.0f) * GetUiScale();
+}
+
+TArray<FString> AHoeHUD::WrapLabel(const FString& Text, int32 Size, float WrapWidth) const
+{
+	if (WrapWidth <= 0.0f)
+	{
+		return { Text };
+	}
+	const FSlateFontInfo Font = GetLabelFont(Size);
+	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+	TArray<FString> Words;
+	TArray<FString> Lines;
+	Text.ParseIntoArray(Words, TEXT(" "));
+	for (const FString& Word : Words)
+	{
+		const FString Longer = Lines.Num() > 0 ? Lines.Last() + TEXT(" ") + Word : Word;
+		if (Lines.Num() > 0 && Measure->Measure(Longer, Font).X <= WrapWidth * GetUiScale())
+		{
+			Lines.Last() = Longer;
+		}
+		else
+		{
+			Lines.Add(Word);
+		}
+	}
+	return Lines;
+}
+
+FVector2D AHoeHUD::MeasureLabel(const FString& Text, int32 Size, float WrapWidth) const
+{
+	const FSlateFontInfo Font = GetLabelFont(Size);
+	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+	FVector2D Result = FVector2D::ZeroVector;
+	for (const FString& Line : WrapLabel(Text, Size, WrapWidth))
+	{
+		Result.X = FMath::Max(Result.X, static_cast<double>(Measure->Measure(Line, Font).X));
+		Result.Y += Measure->GetMaxCharacterHeight(Font);
+	}
+	return Result / GetUiScale();
+}
+
+float AHoeHUD::DrawLabel(const FString& Text, int32 Size, float X, float Y, const FLinearColor& Color, float Align, float WrapWidth)
+{
+	const float Scale = GetUiScale();
+	const FSlateFontInfo Font = GetLabelFont(Size);
+	const TSharedRef<FSlateFontMeasure> Measure = FSlateApplication::Get().GetRenderer()->GetFontMeasureService();
+	const TArray<FString> Lines = WrapLabel(Text, Size, WrapWidth);
+	const float AnchorX = GetAnchoredX(X, Align);
+	const float LineHeight = Measure->GetMaxCharacterHeight(Font);
+	for (int32 Index = 0; Index < Lines.Num(); ++Index)
+	{
+		const float Width = Measure->Measure(Lines[Index], Font).X;
+		// Холст рисует текст, только если задан UFont; сам шрифт берётся из SlateFontInfo.
+		FCanvasTextItem Item(FVector2D(AnchorX - Width * Align, Y * Scale + LineHeight * Index), FText::FromString(Lines[Index]), LabelFont, Color);
+		Item.SlateFontInfo = Font;
+		Item.BlendMode = SE_BLEND_Translucent;
+		// Чернилам на бумаге тень не нужна.
+		if (Color.GetLuminance() > 0.1f)
+		{
+			Item.EnableShadow(FLinearColor(0.0f, 0.0f, 0.0f, Color.A * 0.85f), FVector2D(1.5, 1.5));
+		}
+		Canvas->DrawItem(Item);
+	}
+	return LineHeight * Lines.Num() / Scale;
+}
+
+void AHoeHUD::DrawArt(const TCHAR* Name, float X, float Y, float Width, float Height, float Align, float Alpha, float Rotation, const FBox2D& Uv)
+{
+	if (UTexture2D* Texture = HoeUiArt::Get(Name))
+	{
+		const float Scale = GetUiScale();
+		const FVector2D UvSize = Uv.GetSize();
+		DrawTexture(Texture, GetAnchoredX(X, Align), Y * Scale, Width * Scale, Height * Scale, Uv.Min.X, Uv.Min.Y, UvSize.X, UvSize.Y,
+			FLinearColor(1.0f, 1.0f, 1.0f, Alpha), BLEND_Translucent, 1.0f, false, Rotation, FVector2D(0.5, 0.5));
+	}
+}
+
+void AHoeHUD::DrawPlate(const TCHAR* Name, float X, float Y, float Width, float Align)
+{
+	// Табличка 96 × 52: края по 24 не тянутся.
+	constexpr float Height = 52.0f;
+	constexpr float Edge = 24.0f;
+	DrawArt(Name, X, Y, Edge, Height, Align, 1.0f, 0.0f, FBox2D(FVector2D(0.0, 0.0), FVector2D(0.25, 1.0)));
+	DrawArt(Name, X + Edge, Y, Width - 2.0f * Edge, Height, Align, 1.0f, 0.0f, FBox2D(FVector2D(0.25, 0.0), FVector2D(0.75, 1.0)));
+	DrawArt(Name, X + Width - Edge, Y, Edge, Height, Align, 1.0f, 0.0f, FBox2D(FVector2D(0.75, 0.0), FVector2D(1.0, 1.0)));
+}
+
+void AHoeHUD::DrawGauge(const TCHAR* Dial, float X, float Y, float Size, float Ratio, float Align)
+{
+	DrawArt(Dial, X, Y, Size, Size, Align);
+	DrawArt(TEXT("Needle"), X, Y, Size, Size, Align, 1.0f, -135.0f + 270.0f * FMath::Clamp(Ratio, 0.0f, 1.0f));
+}
+
+void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
+{
+	const float Scale = GetUiScale();
+	const FLinearColor Normal = HoeBook::GetToneColor(EHoeUiTone::Normal);
+	const FLinearColor Brass = HoeBook::GetToneColor(EHoeUiTone::Good);
+	const FLinearColor Vein = HoeBook::GetToneColor(EHoeUiTone::Vein);
+	const FLinearColor Alarm = HoeBook::GetToneColor(EHoeUiTone::Alarm);
+
+	// Слева внизу манометр здоровья, по центру силы. Числа есть в книге (docs/03 §9).
+	const float HealthRatio = Character.Health->GetMax() > 0.0f ? Character.Health->GetCurrent() / Character.Health->GetMax() : 0.0f;
+	const float StaminaRatio = Character.Stamina->GetMax() > 0.0f ? Character.Stamina->GetCurrent() / Character.Stamina->GetMax() : 0.0f;
+	DrawGauge(TEXT("GaugeHealth"), 36.0f, 884.0f, 160.0f, HealthRatio, 0.0f);
+	DrawBar(GetAnchoredX(749.0f, 0.5f), 1021.0f * Scale, 422.0f * Scale, 14.0f * Scale, StaminaRatio, FLinearColor(0.80f, 0.60f, 0.28f), FLinearColor(0.0f, 0.0f, 0.0f, 0.6f));
+	DrawArt(TEXT("Bar"), 730.0f, 1012.0f, 460.0f, 32.0f, 0.5f);
+	const int32 TaintValue = Character.Taint->GetTaint();
+	if (TaintValue > 0)
+	{
+		DrawPlate(TEXT("Plate"), 204.0f, 984.0f, 140.0f, 0.0f);
+		DrawLabel(FString::Printf(TEXT("Тлен %d"), TaintValue), 16, 228.0f, 997.0f, Vein);
+	}
+	if (!bBookHintDone)
+	{
+		DrawLabel(TEXT("F1: дорожная книга и все клавиши"), 13, 40.0f, 852.0f, Normal);
+	}
+
+	// Справа внизу доска с оружием, инструментом и его нагревом.
+	const UHoeCombatComponent& Combat = *Character.Combat;
+	FString Weapon = UHoeCombatComponent::GetWeaponDisplayName(Combat.GetWeaponClass());
+	if (Combat.GetWeaponClass() == EHoeWeaponClass::SteamRifle)
+	{
+		Weapon += Combat.IsRifleReloading() ? FString(TEXT("  перезарядка")) : FString::Printf(TEXT("  %d / %d"), Combat.GetRifleAmmo(), Combat.GetMaxRifleAmmo());
+	}
+	const UHoeResonanceToolComponent& Tools = *Character.ResonanceTools;
+	FString Tool = UHoeResonanceToolComponent::GetToolDisplayName(Tools.GetActiveTool());
+	if (Tools.IsOverheated())
+	{
+		Tool += TEXT("  перегрев");
+	}
+	DrawArt(TEXT("Panel"), 1484.0f, 914.0f, 400.0f, 132.0f, 1.0f);
+	DrawGauge(TEXT("GaugeHeat"), 1766.0f, 928.0f, 104.0f, Tools.GetHeatPct() / 100.0f, 1.0f);
+	DrawLabel(Weapon, 18, 1750.0f, 944.0f, FLinearColor(0.95f, 0.88f, 0.70f), 1.0f);
+	DrawLabel(Tool, 16, 1750.0f, 984.0f, Tools.IsOverheated() ? Alarm : Vein, 1.0f);
+
+	// Справа вверху: взятое задание.
+	const UHoeSocialEconomyComponent& Econ = *Character.Economy;
+	if (!Econ.GetActiveContractId().IsEmpty())
+	{
+		FHoeContractDef Contract;
+		const bool bKnown = FHoeContractLibrary::FindById(Econ.GetActiveContractId(), Contract);
+		const bool bReady = Econ.IsActiveContractReady(Character.Inventory);
+		const FString ContractTitle = bKnown ? Contract.Title.ToString() : FString(TEXT("Слух из таверны"));
+		const FString Goal = bReady ? FString(TEXT("Готово, сдайте в кассу контрактов"))
+			: bKnown ? FHoeContractLibrary::FormatRequirement(Contract, Econ.GetActiveContractProgress(), Character.Inventory)
+			: FString::Printf(TEXT("Счёт: %d"), Econ.GetActiveContractProgress());
+		// Записка на обрывке бумаги.
+		constexpr float NoteText = 340.0f;
+		const float TitleHeight = MeasureLabel(ContractTitle, 18, NoteText).Y;
+		const float NoteHeight = TitleHeight + MeasureLabel(Goal, 13, NoteText).Y + 34.0f;
+		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.5f), GetAnchoredX(1503.0f, 1.0f), 39.0f * Scale, 384.0f * Scale, (NoteHeight + 3.0f) * Scale);
+		DrawArt(TEXT("Book"), 1500.0f, 36.0f, 384.0f, NoteHeight, 1.0f, 1.0f, 0.0f, FBox2D(FVector2D(0.60, 0.55), FVector2D(0.86, 0.55 + NoteHeight / 1250.0)));
+		DrawLabel(ContractTitle, 18, 1862.0f, 48.0f, HoeUiArt::Ink, 1.0f, NoteText);
+		DrawLabel(Goal, 13, 1862.0f, 54.0f + TitleHeight, bReady ? FLinearColor(0.24f, 0.065f, 0.008f) : HoeUiArt::Ink, 1.0f, NoteText);
+	}
+
+	// Слева вверху: только то, что требует внимания, под ним лента сообщений.
+	// Тёмная подложка: светлый текст теряется на небе и окнах.
+	const FLinearColor Backing(0.012f, 0.008f, 0.005f, 0.72f);
+	float Y = 40.0f;
+	const auto DrawAlert = [this, &Y, &Backing, Scale](const FString& Text, const FLinearColor& Color)
+	{
+		const FVector2D Size = MeasureLabel(Text, 15);
+		DrawRect(Backing, 28.0f * Scale, (Y - 3.0f) * Scale, (Size.X + 24.0f) * Scale, (Size.Y + 6.0f) * Scale);
+		Y += DrawLabel(Text, 15, 40.0f, Y, Color) + 9.0f;
+	};
+	if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
+	{
+		if (Weather->GetState() != EHoeResonanceState::Calm)
+		{
+			const FString Site = Weather->GetActiveManifestation() != EHoeManifestationType::None
+				? FString::Printf(TEXT(" · %s"), AHoeManifestationSite::GetTypeName(Weather->GetActiveManifestation())) : FString();
+			DrawAlert(FString::Printf(TEXT("Резонанс: %s%s"), AHoeWeatherDirector::GetStateName(Weather->GetState()), *Site), Vein);
+		}
+	}
+	const UHoePvpTerritoryComponent& Pvp = *Character.PvpTerritory;
+	if (Pvp.IsInSeamFullLoot())
+	{
+		DrawAlert(TEXT("Шов: при гибели теряется вся сумка"), Alarm);
+	}
+	if (Pvp.IsPvpFlagged())
+	{
+		DrawAlert(TEXT("Флаг PvP поднят"), Alarm);
+	}
+	if (Pvp.GetBloodBountyWheels() > 0)
+	{
+		DrawAlert(FString::Printf(TEXT("Кровяные: %d колёс"), Pvp.GetBloodBountyWheels()), Alarm);
+	}
+	if (Econ.GetReadyMailCount() > 0)
+	{
+		DrawAlert(FString::Printf(TEXT("Почта: %d"), Econ.GetReadyMailCount()), Brass);
+	}
+
+	Y += 12.0f;
+	TArray<FHoeHudToast> Toasts;
+	Character.GatherActiveHudToasts(Toasts);
+	const double RealNow = FPlatformTime::Seconds();
+	for (const FHoeHudToast& Toast : Toasts)
+	{
+		const float Alpha = static_cast<float>(FMath::Clamp((Toast.ExpireRealTime - RealNow) / 0.6, 0.0, 1.0));
+		const FVector2D Size = MeasureLabel(Toast.Text, 13, 560.0f);
+		// Цвет игры приглушён к бумажному, чтобы лента не спорила с тревогой.
+		const FLinearColor Color = FMath::Lerp(Normal, Toast.Color, 0.35f).CopyWithNewOpacity(Alpha);
+		DrawRect(Backing.CopyWithNewOpacity(Backing.A * Alpha), 28.0f * Scale, (Y - 4.0f) * Scale, (Size.X + 24.0f) * Scale, (Size.Y + 8.0f) * Scale);
+		Y += DrawLabel(Toast.Text, 13, 40.0f, Y, Color, 0.0f, 560.0f) + 12.0f;
+	}
+
+	// Внизу по центру: что сделает E.
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (Now >= NextTargetCheck)
+	{
+		NextTargetCheck = Now + 0.15;
+		const UHoeInteractableRegistry* Registry = GetWorld()->GetSubsystem<UHoeInteractableRegistry>();
+		AHoeInteractable* Target = Registry ? Registry->FindNearest(Character.GetActorLocation(), 300.0f) : nullptr;
+		NearbyTarget = Target && Target->CanInteract(&Character) ? Target : nullptr;
+	}
+	if (const AHoeInteractable* Target = NearbyTarget.Get())
+	{
+		const FString Prompt = HoeBook::GetPrompt(*Target);
+		const float PlateWidth = MeasureLabel(Prompt, 18).X + 60.0f;
+		const float Left = 960.0f - (PlateWidth + 60.0f) * 0.5f;
+		DrawPlate(TEXT("PlateLit"), Left, 846.0f, 56.0f, 0.5f);
+		DrawLabel(TEXT("E"), 18, Left + 28.0f, 858.0f, HoeUiArt::Ink, 0.5f);
+		DrawPlate(TEXT("Plate"), Left + 60.0f, 846.0f, PlateWidth, 0.5f);
+		DrawLabel(Prompt, 18, Left + 60.0f + PlateWidth * 0.5f, 858.0f, Normal, 0.5f);
+	}
+}
+
+void AHoeHUD::DrawDebugLines(APawn& Pawn)
+{
+	const UHoeHealthComponent* Health = Pawn.FindComponentByClass<UHoeHealthComponent>();
+	const UHoeStaminaComponent* Stamina = Pawn.FindComponentByClass<UHoeStaminaComponent>();
+	const UHoeCombatComponent* Combat = Pawn.FindComponentByClass<UHoeCombatComponent>();
 
 	constexpr float Margin = 20.0f;
 	constexpr float BarWidth = 320.0f;
@@ -78,7 +463,7 @@ void AHoeHUD::DrawHUD()
 		Y += BarHeight + BarGap;
 	}
 
-	const UHoeResonanceToolComponent* ResTools = Pawn->FindComponentByClass<UHoeResonanceToolComponent>();
+	const UHoeResonanceToolComponent* ResTools = Pawn.FindComponentByClass<UHoeResonanceToolComponent>();
 	if (Combat || ResTools)
 	{
 		const float HeatRatio = ResTools ? (ResTools->GetHeatPct() / 100.0f) : 0.0f;
@@ -163,7 +548,7 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// Крафт и контур имплантов (спринты 8, 12 — эпик E5): ресурсы, выбранный чертёж (Z/R), слоты тела и вес жилы.
-	if (const UHoeInventoryComponent* Inventory = Pawn->FindComponentByClass<UHoeInventoryComponent>())
+	if (const UHoeInventoryComponent* Inventory = Pawn.FindComponentByClass<UHoeInventoryComponent>())
 	{
 		const FHoeItemDef* Selected = FHoeCraftLibrary::Find(Inventory->GetSelectedRecipeId());
 		const FString RecipeStr = Selected
@@ -178,7 +563,7 @@ void AHoeHUD::DrawHUD()
 				*RecipeStr),
 			FLinearColor(0.85f, 0.75f, 0.45f), Margin, Y + 50.0f);
 
-		const UHoeMasteryComponent* InvMastery = Pawn->FindComponentByClass<UHoeMasteryComponent>();
+		const UHoeMasteryComponent* InvMastery = Pawn.FindComponentByClass<UHoeMasteryComponent>();
 		const int32 EffMaxWeight = UHoeCombatSettings::Get().MaxVeinWeight
 			+ ((InvMastery && InvMastery->HasActiveTechnique(EHoeMasteryTechnique::CarverPact)) ? 8 : 0);
 		DrawText(
@@ -193,7 +578,7 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// Тлен-шкала 0..100 и Путь Эхо (спринты 8, 12, 20: молельня Синода [E] / обряд [↓] при >=100).
-	if (const UHoeTaintComponent* Taint = Pawn->FindComponentByClass<UHoeTaintComponent>())
+	if (const UHoeTaintComponent* Taint = Pawn.FindComponentByClass<UHoeTaintComponent>())
 	{
 		const int32 Value = Taint->GetTaint();
 		const int32 MaxVal = Taint->GetMaxTaint();
@@ -210,7 +595,7 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// MMO-экономика слайса (спринт 13, эпик E7): колёсы, цех, почта-телеграф и режим стоек [H].
-	if (const UHoeSocialEconomyComponent* Econ = Pawn->FindComponentByClass<UHoeSocialEconomyComponent>())
+	if (const UHoeSocialEconomyComponent* Econ = Pawn.FindComponentByClass<UHoeSocialEconomyComponent>())
 	{
 		const FString GuildStr = Econ->GetGuildId() > 0 ? Econ->GetGuildName() : TEXT("нет");
 		const int32 ReadyMail = Econ->GetReadyMailCount();
@@ -231,15 +616,15 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// Репутация фракций (спринт 10, 14: 25 ступеней): рисуется строго на Canvas локального игрока.
-	if (const UHoeFactionComponent* Factions = Pawn->FindComponentByClass<UHoeFactionComponent>())
+	if (const UHoeFactionComponent* Factions = Pawn.FindComponentByClass<UHoeFactionComponent>())
 	{
 		DrawText(Factions->BuildHudSummaryLine(), FLinearColor(0.78f, 0.82f, 0.90f), Margin, Y + 138.0f);
 	}
 
 	// Контракты «Пепельного бора» (спринт 14, эпик E3: 30 контрактов Collect / Kill / Explore + слухи таверны).
-	if (const UHoeSocialEconomyComponent* Econ = Pawn->FindComponentByClass<UHoeSocialEconomyComponent>())
+	if (const UHoeSocialEconomyComponent* Econ = Pawn.FindComponentByClass<UHoeSocialEconomyComponent>())
 	{
-		const UHoeInventoryComponent* InvForContract = Pawn->FindComponentByClass<UHoeInventoryComponent>();
+		const UHoeInventoryComponent* InvForContract = Pawn.FindComponentByClass<UHoeInventoryComponent>();
 		const bool bReady = Econ->IsActiveContractReady(InvForContract);
 		DrawText(
 			Econ->BuildContractHudLine(InvForContract),
@@ -249,7 +634,7 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// Телеметрия закрытого теста и гейта G2 (спринт 15, эпик E8): KPI слайса и быстрые клавиши [,] [.] [/].
-	if (const UHoeMetricsLogger* Metrics = Pawn->FindComponentByClass<UHoeMetricsLogger>())
+	if (const UHoeMetricsLogger* Metrics = Pawn.FindComponentByClass<UHoeMetricsLogger>())
 	{
 		const FLinearColor KpiColor = Metrics->IsSliceImplantKpiReached()
 			? FLinearColor(0.45f, 0.98f, 0.65f)
@@ -258,13 +643,13 @@ void AHoeHUD::DrawHUD()
 	}
 
 	// Горизонтальное Мастерство 12 промыслов × 100 тиров и 3 слота техник (спринт 20, F3.2).
-	if (const UHoeMasteryComponent* Mastery = Pawn->FindComponentByClass<UHoeMasteryComponent>())
+	if (const UHoeMasteryComponent* Mastery = Pawn.FindComponentByClass<UHoeMasteryComponent>())
 	{
 		DrawText(Mastery->BuildHudSummaryLine(), FLinearColor(0.88f, 0.82f, 0.56f), Margin, Y + 204.0f);
 	}
 
 	// Территориальное PvP, Риск-зона «Шов» и Страхование экспедиций (спринт 21, F3.3).
-	if (const UHoePvpTerritoryComponent* Pvp = Pawn->FindComponentByClass<UHoePvpTerritoryComponent>())
+	if (const UHoePvpTerritoryComponent* Pvp = Pawn.FindComponentByClass<UHoePvpTerritoryComponent>())
 	{
 		FLinearColor PvpColor(0.62f, 0.86f, 0.96f);
 		if (Pvp->IsInSeamFullLoot())
@@ -280,7 +665,7 @@ void AHoeHUD::DrawHUD()
 
 	// Личное купе VWS «Вечного Состава» + Провинциальная кампания S1 «Пепел» (спринт 24, F3.6).
 	{
-		const UHoeVwsCompartmentComponent* VwsHud = Pawn->FindComponentByClass<UHoeVwsCompartmentComponent>();
+		const UHoeVwsCompartmentComponent* VwsHud = Pawn.FindComponentByClass<UHoeVwsCompartmentComponent>();
 		const FString VwsPart = VwsHud ? VwsHud->BuildHudSnippet() : TEXT("Купе VWS [Bksp]");
 		// Спринт 28 / F4.3: строку сезона даёт активный Game Feature-плагин; вне волны — «межсезонье».
 		bool bS1Done = false;
@@ -291,32 +676,14 @@ void AHoeHUD::DrawHUD()
 			Margin,
 			Y + 248.0f);
 	}
+}
 
-	// Персональная лента уведомлений игрока (крафт, Z/R чертёж, аукцион, цех, почта, контракты, бой):
-	// изолирована внутри конкретного вьюпорта клиента — действия Игрока 1 не дублируются на экране Игрока 2.
-	if (AHoeCharacter* HoeChar = Cast<AHoeCharacter>(Pawn))
-	{
-		TArray<FHoeHudToast> ActiveToasts;
-		HoeChar->GatherActiveHudToasts(ActiveToasts);
-
-		float ToastY = Y + 276.0f;
-		constexpr float ToastHeight = 20.0f;
-		constexpr float ToastGap = 4.0f;
-		const float MaxToastWidth = FMath::Max(260.0f, Canvas->SizeX - Margin * 2.0f);
-
-		for (const FHoeHudToast& Toast : ActiveToasts)
-		{
-			const float EstWidth = FMath::Clamp(static_cast<float>(Toast.Text.Len()) * 8.2f + 20.0f, 240.0f, MaxToastWidth);
-			DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.62f), Margin - 4.0f, ToastY - 2.0f, EstWidth, ToastHeight);
-			DrawText(Toast.Text, Toast.Color, Margin + 4.0f, ToastY);
-			ToastY += ToastHeight + ToastGap;
-		}
-	}
-
+void AHoeHUD::DrawCrosshair(const APawn& Pawn)
+{
 	// Прицел в центре экрана (в овер-плечо зуме штуцера — латунное перекрестие Синода).
 	const float CenterX = Canvas->SizeX * 0.5f;
 	const float CenterY = Canvas->SizeY * 0.5f;
-	const AHoeCharacter* AimChar = Cast<AHoeCharacter>(Pawn);
+	const AHoeCharacter* AimChar = Cast<AHoeCharacter>(&Pawn);
 	if (AimChar && AimChar->IsRifleAiming())
 	{
 		const FLinearColor BrassSight(0.98f, 0.78f, 0.28f, 0.92f);
@@ -330,6 +697,50 @@ void AHoeHUD::DrawHUD()
 	{
 		DrawRect(FLinearColor(1.0f, 1.0f, 1.0f, 0.8f), CenterX - 2.0f, CenterY - 2.0f, 4.0f, 4.0f);
 	}
+}
+
+void AHoeHUD::DrawDistrictTitle(const APawn& Pawn)
+{
+	constexpr double CheckPeriod = 0.5;
+	constexpr double FadeIn = 0.6;
+	constexpr double Hold = 4.0;
+	constexpr double FadeOut = 1.2;
+
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (Now >= NextDistrictCheck)
+	{
+		NextDistrictCheck = Now + CheckPeriod;
+		if (!DistrictMap.IsValid())
+		{
+			DistrictMap = AHoeDistrictMap::Find(GetWorld());
+		}
+		if (const AHoeDistrictMap* Map = DistrictMap.Get())
+		{
+			const int32 District = Map->FindDistrict(Pawn.GetActorLocation(), CurrentDistrict);
+			if (District != CurrentDistrict)
+			{
+				CurrentDistrict = District;
+				DistrictShownAt = Now;
+				UE_LOG(LogHoeDistrict, Log, TEXT("Вход в район: %s"), Map->Districts.IsValidIndex(District) ? *Map->Districts[District].Title : TEXT("нет"));
+			}
+		}
+	}
+
+	const AHoeDistrictMap* Map = DistrictMap.Get();
+	const double Age = Now - DistrictShownAt;
+	if (!Map || !Map->Districts.IsValidIndex(CurrentDistrict) || Age > FadeIn + Hold + FadeOut)
+	{
+		return;
+	}
+
+	const float Alpha = static_cast<float>(FMath::Clamp(FMath::Min(Age / FadeIn, (FadeIn + Hold + FadeOut - Age) / FadeOut), 0.0, 1.0));
+	const FHoeDistrict& District = Map->Districts[CurrentDistrict];
+
+	// Табличка входа в зону для запада, docs/assets/ui/labels.
+	DrawArt(TEXT("BannerWest"), 500.0f, 90.0f, 920.0f, 225.0f, 0.5f, Alpha);
+	DrawLabel(District.Title, 38, 960.0f, 158.0f, HoeUiArt::Ink.CopyWithNewOpacity(Alpha), 0.5f);
+	DrawLabel(District.Subtitle.IsEmpty() ? Map->ProvinceTitle : FString::Printf(TEXT("%s · %s"), *Map->ProvinceTitle, *District.Subtitle),
+		17, 960.0f, 230.0f, HoeUiArt::Ink.CopyWithNewOpacity(Alpha), 0.5f);
 }
 
 void AHoeHUD::DrawBar(float X, float Y, float Width, float Height, float Ratio, const FLinearColor& Fill, const FLinearColor& Background)

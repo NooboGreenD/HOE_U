@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import province_w05 as w05  # noqa: E402
+import w05_rails  # noqa: E402
 from world_atlas import Atlas  # noqa: E402
 
 SEA = -4500.0
@@ -233,27 +234,50 @@ class Terrain:
         return self._levels[s[0]]
 
     def _rails(self):
-        """Полотно: сглаженная земля, уклон до 1,2 %, над рекой не ниже 7 м, в узле ровно 0."""
-        out = {}
-        for name, line in w05.RAILS.items():
-            pts = spline([self.p.to_ue(*q) for q in line], 2000.0)
+        """Высоты путей: сглаженная земля, уклон до 1,2 %, над рекой не ниже 7 м, у развязки ровно 0."""
+        def fits(x, y):
+            return self.coast(*self.p.to_map(x, y)) > 5 and self._near_river(x, y)[0] > 5000
+        self.network = net = w05_rails.Network(self.p, fits)
+        limit, out, arms = 0.012, {}, {}
+        for name, line in net.lines.items():
+            if name.startswith("home"):
+                out[name] = [(x, y, 0.0) for x, y in line["points"]]
+        for arm in net.loops:
+            parts = [net.lines[arm + k]["points"] for k in ("_out", "_platform", "_back")]
+            pts = parts[0] + parts[1][1:] + parts[2][1:]
             z = [max(self.ground(x, y), SEA + 500) for x, y in pts]
             z = [sum(z[max(0, i - 30):i + 31]) / len(z[max(0, i - 30):i + 31]) for i in range(len(z))]
             for i, (x, y) in enumerate(pts):
                 d, water = self._near_river(x, y)
                 if d < 4000:
-                    z[i] = max(z[i], water + 700)
-            node = [i for i, q in enumerate(pts) if math.hypot(*q) < 1.0][0]
-            limit = 0.012
-            for order in (range(1, len(z)), range(len(z) - 2, -1, -1)):     # поднять низкое до допустимого уклона
+                    z[i] = min(max(z[i], water + 700), water + 1300)
+            # Соседние пути идут на одной высоте.
+            cells = {}
+            for i, q in enumerate(pts):
+                cells.setdefault((int(q[0] // 8000), int(q[1] // 8000)), []).append(i)
+            level = []
+            for i, q in enumerate(pts):
+                u, v = int(q[0] // 8000), int(q[1] // 8000)
+                other = [k for a in (-1, 0, 1) for b in (-1, 0, 1) for k in cells.get((u + a, v + b), ()) if abs(k - i) > 60]
+                k = min(other, key=lambda m: math.dist(pts[m], q), default=None)
+                w = 0.5 * (1 - smooth(3500, 8000, math.dist(pts[k], q))) if k is not None else 0.0
+                level.append(z[i] + ((z[k] - z[i]) * w if w else 0.0))
+            z = level
+            for order in (range(1, len(z)), range(len(z) - 2, -1, -1)):     # опустить высокое до допустимого уклона
                 for i in order:
                     j = i - 1 if order.step > 0 else i + 1
-                    z[i] = max(z[i], z[j] - limit * math.dist(pts[i], pts[j]))
-            run = [0.0]
-            for a, b in zip(pts, pts[1:]):
-                run.append(run[-1] + math.dist(a, b))
-            z = [min(max(v, -limit * abs(run[i] - run[node])), limit * abs(run[i] - run[node])) for i, v in enumerate(z)]
-            out[name] = [(x, y, v) for (x, y), v in zip(pts, z)]
+                    z[i] = min(z[i], z[j] + limit * math.dist(pts[i], pts[j]))
+            # Развязка лежит на высоте 0, перрон станции ровный.
+            mid = len(parts[0]) - 1 + len(parts[1]) // 2
+            for c, r, zc in ((pts[mid], w05_rails.PLATFORM_HALF, z[mid]), ((0.0, 0.0), w05_rails.HUB_FLAT, 0.0)):
+                for i, q in enumerate(pts):
+                    top = limit * max(0.0, math.dist(q, c) - r)
+                    z[i] = min(max(z[i], zc - top), zc + top)
+            a, b = len(parts[0]), len(parts[0]) + len(parts[1]) - 1
+            full = [(x, y, v) for (x, y), v in zip(pts, z)]
+            arms[arm] = full
+            out[arm + "_out"], out[arm + "_platform"], out[arm + "_back"] = full[:a], full[a - 1:b], full[b - 1:]
+            out[arm + "_bypass"] = [(x, y, q[2]) for (x, y), q in zip(net.lines[arm + "_bypass"]["points"], full[a - 1:b])]
         return out
 
     def heights(self):
@@ -282,8 +306,15 @@ def draw(t, h, path):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     terrain = Terrain()
     grid = terrain.heights()
+    print("замечания к путям:", terrain.network.check() or "нет")
+    for x in terrain.rails.values():
+        for q in x:
+            d, water = terrain._near_river(q[0], q[1])
+            if d < 1500 and q[2] < water + 400:
+                print("мост низко над водой: %.0f см, точка %.0f %.0f" % (q[2] - water, q[0], q[1]))
     print("grid %dx%d, heights %.0f..%.0f cm" % (GW, GH, min(grid), max(grid)))
     for name, r in terrain.rails.items():
         steep = max(abs(b[2] - a[2]) / math.dist(a[:2], b[:2]) for a, b in zip(r, r[1:]) if a[:2] != b[:2])

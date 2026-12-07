@@ -20,6 +20,9 @@ public:
 
 	virtual void Interact(APawn* Interactor) override;
 
+	/** Верстак делает одну заданную вещь, выбирать на нём нечего. */
+	bool HasFixedRecipe() const { return bUseFixedRecipeOverride; }
+
 private:
 	UPROPERTY(VisibleAnywhere, Category = "HOE")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;

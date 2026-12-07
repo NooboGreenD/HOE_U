@@ -500,9 +500,25 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 		return false;
 	}
 
+	// 0) Вещь выбрана в окне: отдаём только её.
+	const bool bRawChosen = ContributeItemId == FHoeCraftLibrary::VeinId() || ContributeItemId == FHoeCraftLibrary::BrassId();
+	if (!ContributeItemId.IsNone() && !bRawChosen)
+	{
+		const FHoeItemDef* Chosen = FHoeCraftLibrary::Find(ContributeItemId);
+		if (!Chosen || Chosen->bImplant || Inventory->CountOf(ContributeItemId) <= 0)
+		{
+			return false;
+		}
+		OutItemId = Chosen->Id;
+		OutCount = 1;
+		OutDisplayName = Chosen->DisplayName;
+		OutSuggestedPriceWheels = EstimateMarketPriceWheels(*Chosen);
+		return true;
+	}
+
 	// 1) Приоритет — выбранный игроком в Z/R чертёж, если такой ремесленный предмет есть в сумке (импланты вживлены и не продаются).
 	const FName SelectedId = Inventory->GetSelectedRecipeId();
-	if (!SelectedId.IsNone() && Inventory->CountOf(SelectedId) > 0)
+	if (!bRawChosen && !SelectedId.IsNone() && Inventory->CountOf(SelectedId) > 0)
 	{
 		if (const FHoeItemDef* SelectedDef = FHoeCraftLibrary::Find(SelectedId))
 		{
@@ -520,7 +536,7 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 	// 2) Любой другой скрафченный не-имплант в инвентаре.
 	for (const FHoeItemDef& Def : FHoeCraftLibrary::GetAll())
 	{
-		if (!Def.bImplant && Inventory->CountOf(Def.Id) > 0)
+		if (!bRawChosen && !Def.bImplant && Inventory->CountOf(Def.Id) > 0)
 		{
 			OutItemId = Def.Id;
 			OutCount = 1;
@@ -531,7 +547,7 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 	}
 
 	// 3) Сырьё: срез живой жилы (скоропорт 48 ч, docs/04 §9) или связка латуни.
-	if (Inventory->CountOf(FHoeCraftLibrary::VeinId()) >= 1)
+	if (ContributeItemId != FHoeCraftLibrary::BrassId() && Inventory->CountOf(FHoeCraftLibrary::VeinId()) >= 1)
 	{
 		OutItemId = FHoeCraftLibrary::VeinId();
 		OutCount = 1;
@@ -540,7 +556,7 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 		return true;
 	}
 
-	if (Inventory->CountOf(FHoeCraftLibrary::BrassId()) >= 2)
+	if (ContributeItemId != FHoeCraftLibrary::VeinId() && Inventory->CountOf(FHoeCraftLibrary::BrassId()) >= 2)
 	{
 		OutItemId = FHoeCraftLibrary::BrassId();
 		OutCount = 2;
@@ -583,6 +599,16 @@ void UHoeSocialEconomyComponent::CycleContractCursor()
 			*Chosen.Title.ToString(),
 			*FHoeContractLibrary::FormatRequirement(Chosen, 0, Inv),
 			*FHoeContractLibrary::FormatReward(Chosen)));
+}
+
+void UHoeSocialEconomyComponent::SelectContract(FName ContractId)
+{
+	const int32 Index = FHoeContractLibrary::GetAvailableContracts().IndexOfByPredicate(
+		[ContractId](const FHoeContractDef& Def) { return FName(*Def.Id) == ContractId; });
+	if (GetOwner() && GetOwner()->HasAuthority() && Index != INDEX_NONE)
+	{
+		SelectedContractCursor = Index;
+	}
 }
 
 void UHoeSocialEconomyComponent::InteractWithContractBoard(

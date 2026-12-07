@@ -1,4 +1,5 @@
 #include "Character/HoeCharacter.h"
+#include "HoeHUD.h"
 #include "Level/HoeLevelBootstrapSubsystem.h"
 
 #include "Audio/HoeAudioTactileSubsystem.h"
@@ -841,6 +842,14 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 	AHoeInteractable* Target = Registry ? Registry->FindNearest(GetActorLocation(), 300.0f) : nullptr;
 	if (Target && Target->CanInteract(this))
 	{
+		// Стойка с выбором открывает страницу книги, действие выполнит её кнопка (docs/20).
+		const APlayerController* PC = Cast<APlayerController>(Controller);
+		AHoeHUD* Hud = PC ? PC->GetHUD<AHoeHUD>() : nullptr;
+		if (Hud && Hud->OpenStand(*Target))
+		{
+			return;
+		}
+
 		// Сеть: действие интерактива выполняет сервер (взрывы/пар/урон живут там).
 		if (HasAuthority())
 		{
@@ -869,6 +878,68 @@ void AHoeCharacter::ServerInteract_Implementation(AHoeInteractable* Target)
 	{
 		Target->Interact(this);
 	}
+}
+
+void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoeEconomyOpMode Mode, FName Id, int32 Number)
+{
+	if (!UHoeAntiCheatSubsystem::AdmitInteract(this, Target) || !Target || !Target->CanInteract(this))
+	{
+		return;
+	}
+
+	if (Mode == EHoeEconomyOpMode::Acquire)
+	{
+		const AHoeRegionEconomyManager* Manager = AHoeRegionEconomyManager::Find(GetWorld());
+		if (Target->IsA<AHoeCraftingBench>())
+		{
+			Inventory->SetSelectedRecipeId(Id);
+		}
+		else if (Target->IsA<AHoeContractBoard>())
+		{
+			Economy->SelectContract(Id);
+		}
+		else if (Target->IsA<AHoeAuctionKiosk>())
+		{
+			// Лоты сдвигаются после каждой покупки, поэтому клиент присылает номер лота, а не место в списке.
+			const int32 Index = Manager ? Manager->GetAuctionLots().IndexOfByPredicate([Number](const FHoeAuctionLot& Lot) { return Lot.LotId == Number; }) : INDEX_NONE;
+			if (Index == INDEX_NONE)
+			{
+				ClientNotifyEconomyMessage(TEXT("Этот лот уже продан"), FColor::Orange);
+				return;
+			}
+			Economy->SetSelectedIndex(Index);
+		}
+		else if (Target->IsA<AHoeGuildChest>() && Economy->GetGuildId() > 0)
+		{
+			const FHoeGuildRecord* Guild = Manager ? Manager->FindGuildById(Economy->GetGuildId()) : nullptr;
+			const int32 Index = Guild ? Guild->Storage.IndexOfByPredicate([Id](const FHoeItemStack& Stack) { return Stack.Id == Id; }) : INDEX_NONE;
+			if (Index == INDEX_NONE)
+			{
+				ClientNotifyEconomyMessage(TEXT("Этой вещи на складе уже нет"), FColor::Orange);
+				return;
+			}
+			Economy->SetSelectedIndex(Index);
+		}
+	}
+
+	// Режим [H] игрока остаётся прежним: окно задаёт свой только на это действие.
+	const bool bSwitchMode = Economy->GetOpMode() != Mode;
+	if (bSwitchMode)
+	{
+		Economy->ToggleOpMode();
+	}
+	Economy->SetContributeItem(Mode == EHoeEconomyOpMode::Contribute ? Id : NAME_None);
+	Target->Interact(this);
+	Economy->SetContributeItem(NAME_None);
+	if (bSwitchMode)
+	{
+		Economy->ToggleOpMode();
+	}
+}
+
+void AHoeCharacter::RequestSeasonSupply()
+{
+	ServerSeasonCampaignSupply();
 }
 
 void AHoeCharacter::SpawnDebugActor(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer)
@@ -1277,6 +1348,15 @@ void AHoeCharacter::PushLocalHudToast(int32 Key, float DurationSeconds, FColor C
 	}
 }
 
+void AHoeCharacter::PushLocalPlayerToast(const UWorld* World, int32 Key, float DurationSeconds, FColor Color, const FString& Message)
+{
+	const APlayerController* PC = World && GEngine ? GEngine->GetFirstLocalPlayerController(World) : nullptr;
+	if (AHoeCharacter* LocalCharacter = PC ? Cast<AHoeCharacter>(PC->GetPawn()) : nullptr)
+	{
+		LocalCharacter->PushLocalHudToast(Key, DurationSeconds, Color, Message);
+	}
+}
+
 void AHoeCharacter::GatherActiveHudToasts(TArray<FHoeHudToast>& OutToasts)
 {
 	const double Now = FPlatformTime::Seconds();
@@ -1354,7 +1434,7 @@ void AHoeCharacter::ServerDebugSpawnEconomyHub_Implementation()
 	SpawnKioskAt(AHoeTelegraphPost::StaticClass(), BaseCenter + Right * 340.0f, 48.0f);
 
 	ClientNotifyEconomyMessage(
-		TEXT("Развёрнут полевой узел MMO-экономики: [Слева: Сундук Цеха] · [Центр: Аукцион] · [Справа: Почта-телеграф] (H — режим, P — витрина, E — действие)"),
+		TEXT("Рядом поставлены сундук цеха, аукцион и почта-телеграф"),
 		FColor::Cyan);
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Audio/HoeAudioCatalogAsset.h"
+#include "Economy/HoeEconomyTypes.h"
 #include "GameFramework/Character.h"
 #include "HoeCharacter.generated.h"
 
@@ -137,6 +138,19 @@ public:
 	static void NotifyActorToast(AActor* TargetActor, int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 	void PushLocalHudToast(int32 Key, float DurationSeconds, FColor Color, const FString& Message);
 	void GatherActiveHudToasts(TArray<FHoeHudToast>& OutToasts);
+
+	/** Сообщение мира (поезд, погода) в ленту игрока за этим экраном; на выделенном сервере ничего не делает. */
+	static void PushLocalPlayerToast(const UWorld* World, int32 Key, float DurationSeconds, FColor Color, const FString& Message);
+
+	/**
+	 * Кнопка окна у стойки (docs/20): выбор и действие приходят серверу одним вызовом.
+	 * Id: чертёж, контракт или вещь; Number: номер лота. Если выбранного уже нет, сервер ничего не делает.
+	 */
+	UFUNCTION(Server, Reliable)
+	void ServerUseStand(AHoeInteractable* Target, EHoeEconomyOpMode Mode, FName Id, int32 Number);
+
+	/** Сдать припасы в сезонную кампанию (то же, что Enter). */
+	void RequestSeasonSupply();
 
 	/** Обновить визуальный скин резонатора по числу имплантов и порогу Тлена (docs/03 §7-8, спринт 16). */
 	void RefreshBodyVisuals();

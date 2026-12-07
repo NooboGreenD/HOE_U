@@ -41,6 +41,11 @@ SURFACES = {
 
 # Кириллица вывески, сетка 5x7.
 GLYPHS = {
+    "В": ("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
+    "Е": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+    "Т": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "Ч": ("10001", "10001", "10001", "01111", "00001", "00001", "00001"),
+    "Ю": ("10010", "10101", "10101", "11101", "10101", "10101", "10010"),
     "Б": ("11111", "10000", "10000", "11110", "10001", "10001", "11110"),
     "О": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
     "Р": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
@@ -213,7 +218,7 @@ def canopy(title="БОР-ПАССАЖ"):
                 m.box("Brass", (cx + dx, y - f * 5, 610), (12, 12, 134))
             for dz in (-66, 66):
                 m.box("Brass", (cx, y - f * 5, 610 + dz), (1030, 12, 10))
-            sign(m, title, (cx, y, 610), 76, f)
+            sign(m, title, (cx, y, 610), min(76, 970 * 7 / (6 * len(title) - 1)), f)
     m.tube("Brass", (-1809, -20, 450), (-1791, -20, 450), 44, 44, 24)
     for s in (-1, 1):
         m.tube("Paper", (-1800 + s * 9, -20, 450), (-1800 + s * 10, -20, 450), 37, 37, 24)
@@ -1533,6 +1538,9 @@ MESHES = {
     "SM_Kit_StationCanopy": (canopy, "none"),
     "SM_Kit_StationCanopyZaimka": (lambda: canopy("СМОЛЯНАЯ ЗАИМКА"), "none"),
     "SM_Kit_StationCanopyKordon": (lambda: canopy("ДАЛЬНИЙ КОРДОН"), "none"),
+    "SM_Kit_StationCanopyWest": (lambda: canopy("ЗАПАДНАЯ"), "none"),
+    "SM_Kit_StationCanopyNorthEast": (lambda: canopy("СЕВЕРО-ВОСТОЧНАЯ"), "none"),
+    "SM_Kit_StationCanopySouth": (lambda: canopy("ЮЖНАЯ"), "none"),
     "SM_Kit_StationHouse": (station_house, "complex"),
     "SM_Kit_TrackSegment": (track_segment, "none"),
     "SM_Kit_Locomotive": (locomotive, "none"),

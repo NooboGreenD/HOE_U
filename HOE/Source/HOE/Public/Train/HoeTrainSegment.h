@@ -45,6 +45,9 @@ public:
 	EHoeTrainState GetTrainState() const { return TrainState; }
 	int32 GetCurrentSubzoneIndex() const { return CurrentSubzoneIndex; }
 
+	/** Станция, у которой стоит или к которой идёт поезд. */
+	const FString& GetStopTitle() const { return StopTitle; }
+
 	/** Станция, у которой стоит поезд; nullptr в пути (сервер). */
 	AHoeStationHub* GetDockedHub() const;
 
