@@ -47,6 +47,15 @@
 | `bld-post-telegraph.jpg` | Почта-телеграф (`arch-post`) | города ранга 3+; без окружения |
 | `bld-cutter-den.jpg` | Тайник Резчиков (`arch-cutter-den`) | трущобы, порты |
 | `bld-gov-workers-barracks.jpg` | Рабочий барак (`e-gov-workers-barracks`) | губернский заводской город |
+| `bld-tinker-infirmary.jpg` | Лазарет Жестянщиков, малый (`arch-infirmary`) | все поселения ранга 2+ |
+| `bld-shop-house.jpg` | Дом-лавка (`arch-shop`) | все поселения |
+| `bld-warehouse-contracts.jpg` | Склад-пакгауз с конторой (`arch-warehouse`) | станции, порты |
+| `bld-guard-barracks.jpg` | Дозорная-казарма (`arch-guard`) | восточный скин Державы |
+| `bld-bor-raft-office.jpg` | Сплавная контора (`w-bor-raft-office`) | Пепельный бор |
+| `bld-walt-quiet-chapel.jpg` | Часовня «тихого кольца» (`e-walt-quiet-chapel`) | Валт, Престол; Жилы показаны как при поломке |
+| `bld-pristan-raft-tavern.jpg` | Кабак на плоту (`e-pristan-raft-tavern`) | Мглистая Пристань, Сваи |
+| `bld-steppe-fort-station.jpg` | Станция-крепость (`e-steppe-fort-station`) | Степь Колесниц; стены средневековые, а не бастионные |
+| `bld-marsh-peat-oven.jpg` | Торфяная печь-амбар (`e-marsh-peat-oven`) | Туманные марши |
 
 Перегенерация планов:
 
