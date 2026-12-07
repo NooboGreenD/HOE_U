@@ -36,5 +36,15 @@
 | `town-governorate-b-factory-town.jpg` | Губернский город | B «Заводской город» | 4 |
 | `city-walt-c-vertical.jpg` | Валт | C «Вертикаль» | 5 |
 | `city-pristan-c-two-tiers.jpg` | Мглистая Пристань | C «Два яруса» | 4 |
+| `city-stuzhen-c-glacier.jpg` | Стужень | C «Город в леднике» | 4 |
+| `city-walt-c-vertical-plan.jpg` | Валт | C — схема ярусов сверху | 5 |
+| `city-pristan-c-two-tiers-plan.jpg` | Мглистая Пристань | C — схема ярусов (разрез) | 4 |
+| `city-pristan-b-delta-islands-v2.jpg` | Мглистая Пристань | B v2 без подписей (основная) | 4 |
+| `district-walt-brass-throne.jpg` | Валт · район | Латунный Престол | — |
+| `district-walt-podmostki.jpg` | Валт · район | Подмостки (кроп 1218×768) | — |
+| `district-walt-podvorye-vesov.jpg` | Валт · район | Подворье Весов | — |
+| `district-walt-iron-gates.jpg` | Валт · район | Железные Врата | — |
+| `district-pristan-crane-gallery.jpg` | Пристань · район | Крановая галерея, Рыбный ряд, Таможня-редут | — |
+| `district-pristan-svai-rat-tunnels.jpg` | Пристань · район | Сваи и крысиные туннели | — |
 
 Хранение: JPG прямо в Git, без LFS (`.gitattributes`).
