@@ -16,5 +16,15 @@
 | `town-steppe-a-kopna-ring.jpg` | Степь Колесниц | A «Копна-городок» | 3 |
 | `village-borpassazh-a-station.jpg` | Пепельный бор | A «Бор-Пассаж» | 2 |
 | `village-bor-b-tar-clearing.jpg` | Пепельный бор | B «Смоляной хутор» | 1 |
+| `village-bor-c-river-rafting.jpg` | Пепельный бор | C «Сплавной посёлок» | 2 |
+| `town-kapishche-b-three-camps.jpg` | Капище Углей | B «Три лагеря» | 3 |
+| `village-dunes-a-crab-mine.jpg` | Кайма ржавых дюн | A «Краб» | 2–3 |
+| `village-dunes-b-caravanserai.jpg` | Кайма ржавых дюн | B «Караван-сарай» | 2 |
+| `village-lowlands-a-echo.jpg` | Грибные низины | A «Эхо-деревня» | 2 |
+| `town-lowlands-b-boiling-works.jpg` | Грибные низины | B «Выпарка» | 3 |
+| `town-barony-a-castle-posad.jpg` | Вольные Баронства | A «Баронский посад» | 3 |
+| `town-barony-b-pirate-cove.jpg` | Вольные Баронства | B «Вольная бухта» | 3 |
+| `village-steppe-b-fort-station.jpg` | Степь Колесниц | B «Станция-крепость» | 2 |
+| `village-steppe-c-mill-hamlet.jpg` | Степь Колесниц | C «Мельничный хутор» | 1 |
 
 Хранение: JPG прямо в Git, без LFS (`.gitattributes`).
