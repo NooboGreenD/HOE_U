@@ -77,3 +77,5 @@ docs/assets/ui/*.jpg !filter !diff !merge -text
 docs/assets/ui/labels/*.png !filter !diff !merge -text
 docs/assets/ui/labels/*.jpg !filter !diff !merge -text
 docs/assets/ui/labels/province/*.png !filter !diff !merge -text
+# Settlement/city plans (AI concept maps) — plain Git, no LFS.
+docs/assets/settlements/*.jpg !filter !diff !merge -text
