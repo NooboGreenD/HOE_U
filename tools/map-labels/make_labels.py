@@ -173,7 +173,7 @@ def previews(man):
     def put(im, cx, cy):
         base.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
     # province plates: code on every province (no canon names except the ones below)
-    canon = {'W01': 'Веерная Тайга', 'W04': 'Засевье', 'W05': 'Пепельный бор', 'W06': 'Лиловая Прибрежь',
+    canon = {'W01': 'Веерная Тайга', 'W02': 'Мостовые Горы', 'W04': 'Засевье', 'W05': 'Пепельный бор', 'W06': 'Лиловая Прибрежь',
              'E09': 'Мглистая Пристань', 'E06': 'Око', 'E10': 'Валт'}
     # W06 is tiny on the map: its plate sits in the sea to the south-west, not over the province
     WIDTH = {'W06': 140}
