@@ -26,5 +26,15 @@
 | `town-barony-b-pirate-cove.jpg` | Вольные Баронства | B «Вольная бухта» | 3 |
 | `village-steppe-b-fort-station.jpg` | Степь Колесниц | B «Станция-крепость» | 2 |
 | `village-steppe-c-mill-hamlet.jpg` | Степь Колесниц | C «Мельничный хутор» | 1 |
+| `village-marsh-a-stilt-town.jpg` | Туманные марши | A «Свайный город» | 2 |
+| `village-marsh-b-pump-station.jpg` | Туманные марши | B «Насосная станция» | 2 |
+| `town-oko-a-shore-ring.jpg` | Око | A «Береговой обвод» | 2 ×16 |
+| `town-oko-b-cathedral-isles.jpg` | Око | B «Остров-собор» | 4 |
+| `town-crossing-a-tunnel-station.jpg` | Переправа | A «Дюкерная станция» | 4 |
+| `village-crossing-b-ferry-chain.jpg` | Переправа | B «Паромная цепь» | 1–3 |
+| `town-governorate-a-parade-grid.jpg` | Губернский город | A «Плац-город» | 3 |
+| `town-governorate-b-factory-town.jpg` | Губернский город | B «Заводской город» | 4 |
+| `city-walt-c-vertical.jpg` | Валт | C «Вертикаль» | 5 |
+| `city-pristan-c-two-tiers.jpg` | Мглистая Пристань | C «Два яруса» | 4 |
 
 Хранение: JPG прямо в Git, без LFS (`.gitattributes`).
