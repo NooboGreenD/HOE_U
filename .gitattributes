@@ -79,3 +79,5 @@ docs/assets/ui/labels/*.jpg !filter !diff !merge -text
 docs/assets/ui/labels/province/*.png !filter !diff !merge -text
 # Settlement/city plans (AI concept maps) — plain Git, no LFS.
 docs/assets/settlements/*.jpg !filter !diff !merge -text
+# Building concepts (AI cutaways) — plain Git, no LFS. Interior plans are SVG (text).
+docs/assets/buildings/*.jpg !filter !diff !merge -text
