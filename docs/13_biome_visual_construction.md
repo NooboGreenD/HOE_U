@@ -175,8 +175,8 @@
 
 | Что | Приоритет | Связь |
 |---|---|---|
-| Шов + Сад + «слышимые»: финал направления (старт в concept-08; ландшафт — [ref-32](assets/references/ref-32-seam-inverted-land.png)) | 🔴 до F3 | [08 Q4](08_open_questions.md) |
-| Вечный Состав: интерьеры вагонов и локомотива (внешник concept-07; ◐ таверна [ref-22](assets/references/ref-22-train-tavern-car-interior.png), кабина [ref-23](assets/references/ref-23-locomotive-cab.png); нужны цех/касса/лазарет) | 🟡 частично | — |
-| Стандарт станции: 9 биомных скинов (◐ 2/9: бор [ref-11](assets/references/ref-11-station-borpassazh-tar-skin.png), дюны [ref-12](assets/references/ref-12-station-dune-brass-skin.png)) | 🟡 до F3 | §5 |
+| Шов + Сад + «слышимые»: финал направления (старт в concept-08; ландшафт — [ref-32](assets/references/ref-32-seam-inverted-land.jpg)) | 🔴 до F3 | [08 Q4](08_open_questions.md) |
+| Вечный Состав: интерьеры вагонов и локомотива (внешник concept-07; ◐ таверна [ref-22](assets/references/ref-22-train-tavern-car-interior.jpg), кабина [ref-23](assets/references/ref-23-locomotive-cab.jpg); нужны цех/касса/лазарет) | 🟡 частично | — |
+| Стандарт станции: 9 биомных скинов (◐ 2/9: бор [ref-11](assets/references/ref-11-station-borpassazh-tar-skin.jpg), дюны [ref-12](assets/references/ref-12-station-dune-brass-skin.jpg)) | 🟡 до F3 | §5 |
 | Импланты/мутации Тлена на теле | 🟡 до F2 | [04 §6–7](04_gameplay_systems.md) |
 | Дюны и низины: 2–3 референса на биом | ✅ дюны ref-12/21/25, низины ref-17 + concept-05 | §11–12 не имеют прямых аналогов в брифе |
