@@ -37,6 +37,16 @@
 | `bld-crossing-culvert-portal.jpg` | Портал дюкера (`e-crossing-portal`) | Переправа |
 | `bld-crossing-island-fort.jpg` | Островная станция-форт (`e-crossing-island-fort`) | Переправа |
 | `bld-gov-blast-furnace.jpg` | Доменный цех (`e-gov-foundry`) | губернский заводской город |
+| `bld-walt-cathedral.jpg` | Собор Латунного Престола (`e-walt-cathedral`) | Валт, Латунный Престол; шпили 2+2 вместо 4 |
+| `bld-walt-guild-court.jpg` | Цеховое подворье (`e-walt-guild-court`) | Валт, Подворье Весов |
+| `bld-kapishche-ostrog.jpg` | Фронтовой острог (`w-kapishche-ostrog`) | Капище Углей, скин Державы |
+| `bld-kapishche-pilgrim-hostel.jpg` | Дом паломников (`w-kapishche-hostel`) | Капище Углей |
+| `bld-dunes-terrace-house.jpg` | Дом-терраса с парусом (`w-dunes-terrace-house`) | Кайма ржавых дюн |
+| `bld-stuzhen-water-forge.jpg` | Водобойная кузня (`w-stuzhen-water-forge`) | Стужень |
+| `bld-stuzhen-chain-tower.jpg` | Башня цепи-бона (`w-stuzhen-chain-tower`) | Стужень, Морские ворота |
+| `bld-post-telegraph.jpg` | Почта-телеграф (`arch-post`) | города ранга 3+; без окружения |
+| `bld-cutter-den.jpg` | Тайник Резчиков (`arch-cutter-den`) | трущобы, порты |
+| `bld-gov-workers-barracks.jpg` | Рабочий барак (`e-gov-workers-barracks`) | губернский заводской город |
 
 Перегенерация планов:
 
