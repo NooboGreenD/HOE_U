@@ -16,6 +16,7 @@ Usage:
   python3 tools/economy/economy_sim.py --config my_knobs.json --json sim.json
   python3 tools/economy/economy_sim.py --sweep                  # ratio table: contract mult x tax
   python3 tools/economy/economy_sim.py --suggest                # contract mult that hits sink/faucet 1.0
+  python3 tools/economy/economy_sim.py --housing                # player housing: share of the sink gap closed
   python3 tools/economy/economy_sim.py --emit-ledger out.jsonl [--inject-dupe] [--inject-drift]
   python3 tools/economy/economy_sim.py --self-test
 
@@ -65,6 +66,26 @@ DEFAULT_KNOBS = {
     "perishable_sale": 24,           # EstimateMarketPriceWheels(vein) ~ 12 + grade bonus
     "synod_tithe": 20,
     "blood_bounty": 30,
+    # --- player housing (docs/19 §1.9) [proposal, off by default: housing_enabled=0] ---
+    # Prices are per Mill cycle (11 world days ~ 22 real hours, docs/06 §5); billed in real time,
+    # so a cohort week (7 real days, hours_per_week of play) pays 168/22 ~ 7.6 cycles.
+    "housing_enabled": 0,
+    "housing_cycle_real_hours": 22,
+    "housing_night": 10,              # tier 0: tavern room, per night
+    "housing_rent_1": 24,           # tier I rent: corner in Podmostki
+    "housing_rent_2": 42,           # tier I+ rent: canal flat with boat shed
+    "housing_buy_own1": 800,         # ownership I: lineman hut, stilt hut, vein den
+    "housing_tax_own1": 16,
+    "housing_buy_own2": 2000,        # ownership II: homestead, workshop, wintering, dune cellar
+    "housing_tax_own2": 32,
+    "housing_buy_fort": 3500,        # III: barony tower house
+    "housing_tax_fort": 40,
+    "housing_fort_repair": 120,       # per raid
+    "housing_buy_mansion": 6000,     # IV: Podvorye mansion
+    "housing_tax_mansion": 92,      # tax + servants per cycle
+    "housing_seal_small": 200,       # Synod seal on the door (I/II)
+    "housing_seal_large": 400,       # (III/IV)
+    "housing_cell_tithe": 8,        # Oko cell: extra tithe per cycle
     # --- tuning multipliers (1.0 = current build) ---
     "contract_reward_mult": 1.0,
     "faucet_mult": 1.0,              # all non-contract faucets
@@ -90,7 +111,15 @@ DEFAULT_RATES = {
     "expedition_insurance": 0.2,
     "vws_style_unlock": 0.05,
     "auction_buy": 0.5,
+    "housing_nights": 0.3,           # tavern nights per player-hour (players without a home)
+    "housing_fort_raid": 0.4,        # raids on a barony tower per real week
 }
+
+# Housing path a player aims for (docs/19 §1.9); shares are assumptions.
+HOUSING_PATHS = [
+    ("night", 0.15), ("rent1", 0.15), ("rent2", 0.15), ("own1", 0.20), ("own2", 0.20),
+    ("fort", 0.06), ("mansion", 0.03), ("cell", 0.06),
+]
 
 DEFAULT_COHORT = {
     "players": 200,
@@ -152,6 +181,12 @@ def simulate(knobs=None, rates=None, cohort=None):
     styles = [0] * players
     guilds = max(1, int(math.ceil(players / float(max(1, c["players_per_guild"])))))
     guild_tier = [0] * guilds          # 0 = not founded, 1..3 = platform tier
+    housing_on = bool(k.get("housing_enabled"))
+    path_names = [p for p, _ in HOUSING_PATHS]
+    path_w = [w for _, w in HOUSING_PATHS]
+    house_goal = [rng.choices(path_names, path_w)[0] for _ in range(players)] if housing_on else ["night"] * players
+    house_owned = [False] * players    # bought / rented and paid up
+    house_sealed = [False] * players
     faucets, sinks = {}, {}
     weekly = []
     hours_total = int(c["weeks"] * c["hours_per_week"])
@@ -233,6 +268,41 @@ def simulate(knobs=None, rates=None, cohort=None):
                     seller = rng.randrange(players)
                     wallets[seller] += price - tax
 
+            if housing_on:
+                goal = house_goal[i]
+                if not house_owned[i]:
+                    for _ in range(_poisson(rng, r["housing_nights"])):
+                        spend(i, "housing_night", k["housing_night"])
+                    buy = {"own1": k["housing_buy_own1"], "own2": k["housing_buy_own2"],
+                           "fort": k["housing_buy_fort"], "mansion": k["housing_buy_mansion"]}.get(goal)
+                    if goal in ("rent1", "rent2", "cell"):
+                        house_owned[i] = True       # first cycle is billed at the week boundary
+                    elif buy is not None and wallets[i] >= buy * 1.2 and spend(i, "housing_purchase", buy):
+                        house_owned[i] = True
+                if house_owned[i] and not house_sealed[i] and goal in ("own1", "own2", "fort", "mansion"):
+                    seal = k["housing_seal_large"] if goal in ("fort", "mansion") else k["housing_seal_small"]
+                    if wallets[i] >= seal * 2 and spend(i, "housing_seal", seal):
+                        house_sealed[i] = True
+
+        if housing_on and (hour + 1) % int(c["hours_per_week"]) == 0:
+            # Mill-cycle billing: rent, Synod tax, tithe, fort repairs. Unpaid -> sealed home (back to tavern nights).
+            cycles = 168.0 / float(k["housing_cycle_real_hours"])
+            for i in range(players):
+                if not house_owned[i]:
+                    continue
+                goal = house_goal[i]
+                if goal in ("rent1", "rent2"):
+                    ok = spend(i, "housing_rent", cycles * k["housing_rent_1" if goal == "rent1" else "housing_rent_2"])
+                elif goal == "cell":
+                    ok = spend(i, "synod_tithe", cycles * k["housing_cell_tithe"])
+                else:
+                    ok = spend(i, "housing_tax", cycles * k["housing_tax_" + goal])
+                    if goal == "fort":
+                        for _ in range(_poisson(rng, r["housing_fort_raid"])):
+                            spend(i, "housing_fort_repair", k["housing_fort_repair"])
+                if not ok and goal in ("rent1", "rent2", "cell"):
+                    house_owned[i] = False
+
         if (hour + 1) % int(c["hours_per_week"]) == 0:
             weekly.append(round(sum(wallets) / float(players), 1))
 
@@ -263,6 +333,11 @@ def simulate(knobs=None, rates=None, cohort=None):
         "median_wallet_end": sorted_w[len(sorted_w) // 2] if sorted_w else 0,
         "min_wallet_end": sorted_w[0] if sorted_w else 0,
         "guilds_founded": sum(1 for t in guild_tier if t > 0),
+        "housing": None if not housing_on else {
+            "homes_by_path": {p: sum(1 for i in range(players) if house_goal[i] == p and house_owned[i]) for p in path_names},
+            "sink_per_player_hour": round(sum(v for key, v in sinks.items() if key.startswith("housing_")) / float(player_hours), 2)
+            if player_hours else None,
+        },
         "faucets": dict(sorted(faucets.items(), key=lambda kv: -kv[1])),
         "sinks": dict(sorted(sinks.items(), key=lambda kv: -kv[1])),
         "knobs": {key: k[key] for key in ("starting_wheels", "auction_tax_pct", "guild_creation_cost",
@@ -284,6 +359,9 @@ def print_result(res):
     print("  wallet end: median %d, min %d; guilds founded %d" % (res["median_wallet_end"], res["min_wallet_end"], res["guilds_founded"]))
     print("  faucets: " + ", ".join("%s=%d" % kv for kv in res["faucets"].items()))
     print("  sinks:   " + ", ".join("%s=%d" % kv for kv in res["sinks"].items()))
+    if res.get("housing"):
+        print("  housing: %s wheels/player-hour; homes held at season end: %s"
+              % (res["housing"]["sink_per_player_hour"], res["housing"]["homes_by_path"]))
     print("VERDICT: %s (target sink/faucet %.2f..%.2f)" % (res["verdict"], RATIO_MIN, RATIO_MAX))
 
 
@@ -328,6 +406,27 @@ def suggest(base_knobs, cohort, target=1.0):
     print("suggest: contract_reward_mult=%.3f -> sink/faucet %s (all else equal)" % (mult, res["sink_to_faucet_ratio"]))
     print("         or add ~%s wheels of sinks per player-hour at the current rewards" % gap)
     return mult
+
+
+def housing_report(base_knobs, cohort, target=(0.25, 0.35)):
+    """Compare the build with and without player housing (docs/19 §1.9): share of the sink gap closed."""
+    off = dict(base_knobs)
+    off["housing_enabled"] = 0
+    on = dict(base_knobs)
+    on["housing_enabled"] = 1
+    a, b = simulate(off, cohort=cohort), simulate(on, cohort=cohort)
+    gap = a["gap_per_player_hour"] or 0.0
+    hs = b["housing"]["sink_per_player_hour"] or 0.0
+    share = hs / gap if gap else 0.0
+    print("housing report (docs/19 §1.9): cohort %d players x %d weeks" % (a["players"], a["weeks"]))
+    print("  without housing: sink/faucet %s, gap %s wheels/player-hour" % (a["sink_to_faucet_ratio"], gap))
+    print("  with housing:    sink/faucet %s, gap %s; housing sinks %s wheels/player-hour"
+          % (b["sink_to_faucet_ratio"], b["gap_per_player_hour"], hs))
+    print("  homes held at season end: %s" % b["housing"]["homes_by_path"])
+    print("  housing sinks by key: " + ", ".join("%s=%d" % kv for kv in b["sinks"].items() if kv[0].startswith("housing_")))
+    ok = target[0] <= share <= target[1]
+    print("HOUSING: %s (closes %.0f%% of the gap; target %.0f..%.0f%%)" % ("PASS" if ok else "FAIL", share * 100, target[0] * 100, target[1] * 100))
+    return 0 if ok else 1
 
 
 # ---------------------------------------------------------------------------- synthetic ledger
@@ -449,6 +548,12 @@ def self_test():
     rich = simulate(knobs={"contract_reward_mult": 1.0}, cohort=small)["sink_to_faucet_ratio"]
     case("lower contract rewards -> higher sink/faucet", cheap > rich)
 
+    h_off = simulate(cohort=small)
+    h_on = simulate(knobs={"housing_enabled": 1}, cohort=small)
+    case("housing off by default (baseline unchanged)", h_off["housing"] is None)
+    case("housing on -> more sink, wallets never negative",
+         h_on["sink_total"] > h_off["sink_total"] and h_on["min_wallet_end"] >= 0)
+
     cpp = read_cpp_defaults()
     mismatch = {key: (DEFAULT_KNOBS[key], val) for key, val in cpp.items() if DEFAULT_KNOBS.get(key) != val}
     case("knob defaults mirror HoeCombatSettings.h (%d parsed)" % len(cpp), len(cpp) == 6 and not mismatch)
@@ -492,6 +597,7 @@ def main(argv=None):
     parser.add_argument("--emit-ledger", metavar="PATH", help="write a synthetic hoe-econ-ledger/1 JSONL")
     parser.add_argument("--inject-dupe", action="store_true", help="with --emit-ledger: repeat the last tx")
     parser.add_argument("--inject-drift", action="store_true", help="with --emit-ledger: wallet change outside the API")
+    parser.add_argument("--housing", action="store_true", help="player housing report: share of the sink gap closed (docs/19 §1.9)")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
 
@@ -533,6 +639,8 @@ def main(argv=None):
     if args.suggest:
         suggest(knobs, cohort)
         return 0
+    if args.housing:
+        return housing_report(knobs, cohort)
 
     res = simulate(knobs, rates, cohort)
     print_result(res)
