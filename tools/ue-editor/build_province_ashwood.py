@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Первая провинция открытого мира «Пепельный бор»: /Game/HOE/Maps/Province_Ashwood (docs/19).
+"""Первая провинция открытого мира «Пепельный бор»: /Game/HOE/Maps/Province_Ashwood (docs/21).
 
 Запуск при закрытом редакторе, с видеокартой (слои ландшафта считает GPU, -nullrhi не подходит):
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_province_ashwood.py" -RenderOffscreen -SCCProvider=None -unattended

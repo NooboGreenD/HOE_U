@@ -1,8 +1,11 @@
 #include "HoeWorldBuilderLibrary.h"
 
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Landscape.h"
 #include "LandscapeDataAccess.h"
+#include "LandscapeEdit.h"
+#include "LandscapeEditLayer.h"
 #include "LandscapeInfo.h"
 #include "LandscapeLayerInfoObject.h"
 #include "LandscapeSubsystem.h"
@@ -11,6 +14,7 @@
 #include "UObject/Package.h"
 #include "UObject/UnrealType.h"
 #include "WorldPartition/HLOD/HLODLayer.h"
+#include "World/HoeBiomeMap.h"
 #include "WorldPartition/WorldPartition.h"
 #include "WorldPartition/WorldPartitionRuntimeHash.h"
 #include "WorldPartition/RuntimeHashSet/RuntimePartition.h"
@@ -203,6 +207,135 @@ ALandscape* UHoeWorldBuilderLibrary::CreateLandscape(UObject* WorldContext, UMat
 	World->GetSubsystem<ULandscapeSubsystem>()->ChangeGridSize(Info, static_cast<uint32>(Grid.ProxyComponents));
 	Landscape->ForceLayersFullUpdate();
 	return Landscape;
+}
+
+bool UHoeWorldBuilderLibrary::ShapeLandscape(UObject* WorldContext, const FString& LayerPackage, const FHoeLandscapeGrid& Grid,
+	const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes)
+{
+	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
+	TActorIterator<ALandscape> It(World);
+	ALandscape* Landscape = World && It ? *It : nullptr;
+	ULandscapeInfo* Info = Landscape ? Landscape->GetLandscapeInfo() : nullptr;
+	const ULandscapeEditLayerBase* EditLayer = Landscape ? Landscape->GetEditLayerConst(0) : nullptr;
+	ULandscapeLayerInfoObject* LayerInfo = LoadObject<ULandscapeLayerInfoObject>(nullptr, *(LayerPackage + TEXT(".") + FPackageName::GetShortName(LayerPackage)));
+	const FFineGrid Fine(Grid);
+	FBox2D Area(ForceInit);
+	for (const FHoeCarveLine& Line : Carves)
+	{
+		for (const FVector& P : Line.Points)
+		{
+			Area += FBox2D(FVector2D(P), FVector2D(P)).ExpandBy(Line.HalfWidthCm + Line.SlopeCm);
+		}
+	}
+	for (const FHoeTrackStroke& Stroke : Strokes)
+	{
+		for (const FVector2D& P : Stroke.Points)
+		{
+			Area += FBox2D(P, P).ExpandBy(Stroke.HalfWidthCm * 2.0);
+		}
+	}
+	if (!Info || !EditLayer || !LayerInfo || !Area.bIsValid)
+	{
+		UE_LOG(LogHoeWorldBuilder, Error, TEXT("ShapeLandscape: нужны ландшафт со слоем правок, слой %s и хотя бы одна линия"), *LayerPackage);
+		return false;
+	}
+	const int32 X0 = FMath::Clamp(FMath::FloorToInt32((Area.Min.X - Grid.Origin.X) / Grid.QuadCm), 0, Fine.SizeX - 1);
+	const int32 Y0 = FMath::Clamp(FMath::FloorToInt32((Area.Min.Y - Grid.Origin.Y) / Grid.QuadCm), 0, Fine.SizeY - 1);
+	const int32 X1 = FMath::Clamp(FMath::CeilToInt32((Area.Max.X - Grid.Origin.X) / Grid.QuadCm), 0, Fine.SizeX - 1);
+	const int32 Y1 = FMath::Clamp(FMath::CeilToInt32((Area.Max.Y - Grid.Origin.Y) / Grid.QuadCm), 0, Fine.SizeY - 1);
+	const int32 Offset = Y0 * Fine.SizeX + X0;
+
+	{
+		FScopedSetLandscapeEditingLayer Scope(Landscape, EditLayer->GetGuid());
+		FLandscapeEditDataInterface Edit(Info);
+		TArray<uint16> Raw;
+		Raw.SetNumZeroed(Fine.SizeX * Fine.SizeY);
+		Edit.GetHeightDataFast(X0, Y0, X1, Y1, Raw.GetData() + Offset, Fine.SizeX);
+		TArray<float> Heights;
+		Heights.SetNumZeroed(Raw.Num());
+		TArray<uint8> Mask;
+		Mask.SetNumZeroed(Raw.Num());
+		Edit.GetWeightDataFast(LayerInfo, X0, Y0, X1, Y1, Mask.GetData() + Offset, Fine.SizeX);
+		for (int32 Y = Y0; Y <= Y1; ++Y)
+		{
+			for (int32 X = X0; X <= X1; ++X)
+			{
+				Heights[Y * Fine.SizeX + X] = static_cast<float>(LandscapeDataAccess::GetLocalHeight(Raw[Y * Fine.SizeX + X]) * ScaleZ);
+			}
+		}
+		for (const FHoeCarveLine& Line : Carves)
+		{
+			Carve(Fine, Line, Heights);
+		}
+		for (const FHoeTrackStroke& Stroke : Strokes)
+		{
+			PaintStroke(Fine, Stroke, Mask);
+		}
+		for (int32 Y = Y0; Y <= Y1; ++Y)
+		{
+			for (int32 X = X0; X <= X1; ++X)
+			{
+				Raw[Y * Fine.SizeX + X] = LandscapeDataAccess::GetTexHeight(static_cast<float>(Heights[Y * Fine.SizeX + X] / ScaleZ));
+			}
+		}
+		Edit.SetHeightData(X0, Y0, X1, Y1, Raw.GetData() + Offset, Fine.SizeX, true);
+		Edit.SetAlphaData(LayerInfo, X0, Y0, X1, Y1, Mask.GetData() + Offset, Fine.SizeX);
+		Edit.Flush();
+	}
+	Landscape->ForceLayersFullUpdate();
+	return true;
+}
+
+bool UHoeWorldBuilderLibrary::FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* Map, const FHoeLandscapeGrid& Grid, const TArray<float>& Forest,
+	const TArray<FHoeTrackStroke>& Obstacles)
+{
+	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
+	TActorIterator<ALandscape> Landscape(World);
+	ULandscapeInfo* Info = World && Landscape ? Landscape->GetLandscapeInfo() : nullptr;
+	const FFineGrid Fine(Grid);
+	if (!Map || !Info || Forest.Num() != Grid.CoarseX * Grid.CoarseY)
+	{
+		UE_LOG(LogHoeWorldBuilder, Error, TEXT("FillBiomeMap: нужны карта, ландшафт и %d x %d значений леса"), Grid.CoarseX, Grid.CoarseY);
+		return false;
+	}
+
+	const int32 Num = Fine.SizeX * Fine.SizeY;
+	TArray<uint16> Raw;
+	Raw.SetNumZeroed(Num);
+	FLandscapeEditDataInterface Edit(Info);
+	Edit.GetHeightDataFast(0, 0, Fine.SizeX - 1, Fine.SizeY - 1, Raw.GetData(), 0);
+	TArray<float> Heights;
+	TArray<uint8> Wood;
+	Heights.SetNumUninitialized(Num);
+	Wood.SetNumUninitialized(Num);
+	const FTransform ToWorld = Landscape->GetActorTransform();
+	for (int32 Y = 0; Y < Fine.SizeY; ++Y)
+	{
+		for (int32 X = 0; X < Fine.SizeX; ++X)
+		{
+			const int32 Index = Y * Fine.SizeX + X;
+			Heights[Index] = static_cast<float>(ToWorld.GetLocation().Z + ToWorld.GetScale3D().Z * LandscapeDataAccess::GetLocalHeight(Raw[Index]));
+			Wood[Index] = static_cast<uint8>(FMath::RoundToInt32(255.0 * FMath::Clamp(SampleHeight(Grid, Forest, X, Y), 0.0, 1.0)));
+		}
+	}
+
+	TArray<uint8> Clear;
+	Clear.Init(MAX_uint8, Num);
+	for (const FHoeTrackStroke& Line : Obstacles)
+	{
+		for (int32 Index = 0; Index < FMath::Max(1, Line.Points.Num() - 1); ++Index)
+		{
+			const FVector2D A = Line.Points[Index];
+			const FVector2D B = Line.Points[FMath::Min(Index + 1, Line.Points.Num() - 1)];
+			Fine.ForEachNear(A, B, Line.HalfWidthCm + UHoeBiomeMap::MaxClearCm, [&Clear, &Line](int32 Cell, double Dist, double)
+			{
+				const double Free = FMath::Clamp((Dist - Line.HalfWidthCm) / UHoeBiomeMap::MaxClearCm, 0.0, 1.0);
+				Clear[Cell] = FMath::Min(Clear[Cell], static_cast<uint8>(FMath::RoundToInt32(Free * 255.0)));
+			});
+		}
+	}
+	Map->Store(Grid.Origin, Grid.QuadCm, Fine.SizeX, Fine.SizeY, Heights, Wood, Clear);
+	return true;
 }
 
 bool UHoeWorldBuilderLibrary::SetStreamingGrid(UObject* WorldContext, int32 CellSizeCm, int32 LoadingRangeCm, const UHLODLayer* FarLayer)

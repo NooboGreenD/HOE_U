@@ -38,6 +38,7 @@
 #include "Settings/HoeCombatSettings.h"
 #include "Security/HoeAntiCheatSubsystem.h"
 #include "World/HoeBiomeManager.h"
+#include "RuntimeGen/GenSources/PCGGenSourceComponent.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "Components/HoeFactionComponent.h"
 #include "Economy/HoeAuctionKiosk.h"
@@ -161,6 +162,18 @@ AHoeCharacter::AHoeCharacter()
 	Mastery = CreateDefaultSubobject<UHoeMasteryComponent>(TEXT("Mastery"));
 	PvpTerritory = CreateDefaultSubobject<UHoePvpTerritoryComponent>(TEXT("PvpTerritory"));
 	VwsCompartment = CreateDefaultSubobject<UHoeVwsCompartmentComponent>(TEXT("VwsCompartment"));
+}
+
+void AHoeCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+
+	// PCG сажает лес только вокруг локальных игроков. Без этого на сервере нет стволов вокруг подключённых (docs/21 §5.3).
+	const APlayerController* Player = Cast<APlayerController>(NewController);
+	if (Player && !Player->IsLocalController() && !FindComponentByClass<UPCGGenSourceComponent>())
+	{
+		NewObject<UPCGGenSourceComponent>(this, TEXT("NatureSource"))->RegisterComponent();
+	}
 }
 
 void AHoeCharacter::BeginPlay()

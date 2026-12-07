@@ -4,6 +4,7 @@
 #include "HoeWorldBuilderLibrary.generated.h"
 
 class ALandscape;
+class UHoeBiomeMap;
 class UMaterialInterface;
 
 /** Ломаная, вдоль которой земля закрашивается слоем «Track» (тропа, дорога, полотно). */
@@ -90,6 +91,23 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
 	static ALandscape* CreateLandscape(UObject* WorldContext, UMaterialInterface* Material, const FString& LayerPackage,
 		const FHoeLandscapeGrid& Grid, const TArray<float>& HeightsCm, const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes);
+
+	/**
+	 * Подровнять готовый ландшафт под поселение и протоптать улицы (docs/21 §5.4). Меняет только землю под линиями.
+	 * Круг задаётся линией из двух почти совпадающих точек.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
+	static bool ShapeLandscape(UObject* WorldContext, const FString& LayerPackage, const FHoeLandscapeGrid& Grid,
+		const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes);
+
+	/**
+	 * Заполнить карту природы (docs/21 §5.3). Высоты берутся с ландшафта открытого мира, вместе с ручными правками.
+	 * Forest: густота леса 0..1 на сетке CoarseX x CoarseY. Obstacles: дороги, рельсы, реки, ограды и дома с их полушириной.
+	 * Одна точка в линии означает круг.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
+	static bool FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* Map, const FHoeLandscapeGrid& Grid, const TArray<float>& Forest,
+		const TArray<FHoeTrackStroke>& Obstacles);
 
 	/**
 	 * Размер ячейки и радиус подгрузки основной сетки World Partition (из Python эти настройки закрыты).

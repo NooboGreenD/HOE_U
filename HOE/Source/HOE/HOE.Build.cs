@@ -17,6 +17,9 @@ public class HOE : ModuleRules
 		// Интерфейс (docs/20): окно «Дорожная книга» и шрифты HUD.
 		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 
+		// Лес и трава вокруг игрока (docs/21 §5.3): свой узел PCG.
+		PrivateDependencyModuleNames.Add("PCG");
+
 		// Погоня врагов по навмешу (AAIController, проекция точек появления).
 		PrivateDependencyModuleNames.AddRange(new string[] { "AIModule", "NavigationSystem" });
 

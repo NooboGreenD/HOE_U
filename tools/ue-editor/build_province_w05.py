@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Вся провинция W05 «Пепельный бор» по карте docs/assets/maps/provinces/W05.png: /Game/HOE/Maps/Province_W05 (docs/19 §5.1).
+"""Вся провинция W05 «Пепельный бор» по карте docs/assets/maps/provinces/W05.png: /Game/HOE/Maps/Province_W05 (docs/21 §5.1).
 
 Запуск при закрытом редакторе, с видеокартой:
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_province_w05.py" -RenderOffscreen -SCCProvider=None -unattended
@@ -9,12 +9,12 @@
 редакторе Content/HOE/Maps/Province_W05.umap и папки Province_W05 в Content/__ExternalActors__/HOE/Maps
 и Content/__ExternalObjects__/HOE/Maps.
 
-На карте: земля, море, реки, дороги, железная дорога с мостами и станциями, редкий лес, дома поселений и метки мест.
+На карте: земля, море, реки, дороги, железная дорога с мостами и станциями и метки мест. Затем запустите
+build_w05_settlements.py (поселения) и build_w05_nature.py (лес).
 Рельеф считает tools/world/w05_terrain.py, пути tools/world/w05_rails.py, данные карты лежат в tools/world/province_w05.py.
 """
 import math
 import os
-import random
 import sys
 
 import unreal  # type: ignore
@@ -32,7 +32,6 @@ MAP_PATH = "/Game/HOE/Maps/Province_W05"
 MESH_DIR = "/Game/HOE/Art/Environment/ProvinceW05/Meshes"
 CELL = 102400.0
 LOADING_RANGE = 307200
-TREE_STEP = 2600.0
 always_loaded, actor = prov.always_loaded, prov.actor
 
 
@@ -57,9 +56,6 @@ class Ground:
         def at(p, q):
             return self.h[min(max(q, 0), wt.GH - 1) * wt.GW + min(max(p, 0), wt.GW - 1)]
         return cub(*[cub(*[at(i + k, j + m) for k in (-1, 0, 1, 2)], u) for m in (-1, 0, 1, 2)], v)
-
-    def slope(self, x, y):
-        return math.hypot(self(x + 800, y) - self(x - 800, y), self(x, y + 800) - self(x, y - 800)) / 1600.0
 
 
 def on_bridge(t, q):
@@ -245,61 +241,13 @@ def build_environment(ground):
         v.set_actor_scale3d(unreal.Vector(sx / ext.x, sy / ext.y, 30000 / ext.z))
 
 
-def build_places(t, ground, meshes, rng):
-    """Дома по карте и метки мест: по меткам потом ставятся станции, промыслы и лагеря."""
-    busy = []
-    to_ue = t.p.to_ue
-    for code, px, py, houses, rail in w05.SETTLEMENTS:
-        cx, cy = to_ue(px, py)
-        placed = 0
-        for i in range(2000):
-            if placed == houses * 4:
-                break
-            a, r = i * 2.4, 900.0 * math.sqrt(i + 2)
-            x, y = cx + r * math.cos(a) + rng.uniform(-250, 250), cy + r * math.sin(a) + rng.uniform(-250, 250)
-            if t._near_rail(x, y)[0] < 3500 or t._near_river(x, y)[0] < 3500 or ground.slope(x, y) > 0.16:
-                continue
-            base.place_mesh(meshes["SM_Ashwood_Cabin"], "%s_Cabin_%02d" % (code, placed), "Settlements/" + code,
-                            (x, y, ground(x, y)), math.degrees(math.atan2(cy - y, cx - x)) + rng.uniform(-12, 12))
-            busy.append((x, y, 1100))
-            placed += 1
-        always_loaded(actor(unreal.TargetPoint, "Place_Settlement_" + code, "Places", (cx, cy, ground(cx, cy))))
-    rest = [("Kiln", q[0], q[1], 60) for q in w05.KILNS] + [("TarPit", q[0], q[1], q[2] * t.p.cm / 100) for q in w05.TAR_PITS]
-    for k, (kind, px, py, radius) in enumerate(rest + [("Shard", q[0], q[1], 150) for q in w05.SHARDS]):
-        x, y = to_ue(px, py)
-        always_loaded(actor(unreal.TargetPoint, "Place_%s_%02d" % (kind, k), "Places", (x, y, ground(x, y))))
-        busy.append((x, y, radius * 100))
-    log("домов: %d" % sum(s[3] * 4 for s in w05.SETTLEMENTS))
-    return busy
-
-
-def build_forest(t, ground, meshes, busy, rng):
-    cells, total = {}, 0
-    near_road = wt.Nearest([[(x, y, 0.0) for x, y in r] for r in t.roads], 3000.0)
-    nx, ny = int(wt.NX * wt.COMPONENT / TREE_STEP), int(wt.NY * wt.COMPONENT / TREE_STEP)
-    for iy in range(ny):
-        for ix in range(nx):
-            x, y = wt.X0 + (ix + rng.uniform(0.05, 0.95)) * TREE_STEP, wt.Y0 + (iy + rng.uniform(0.05, 0.95)) * TREE_STEP
-            px, py = t.p.to_map(x, y)
-            if not t.p.is_land(px, py) or t.coast(px, py) < 3:
-                continue
-            wood = t.p.forest(px, py)
-            if rng.random() > 0.04 + 0.92 * wood:
-                continue
-            if t._near_rail(x, y)[0] < 2500 or t._near_river(x, y)[0] < 2600 or near_road(x, y)[0] < 900:
-                continue
-            if any((x - bx) ** 2 + (y - by) ** 2 < br * br for bx, by, br in busy) or ground.slope(x, y) > 0.9:
-                continue
-            kind = rng.random()
-            key = "Larch_A" if kind < 0.42 else "Larch_B" if kind < 0.70 else "Larch_C" if kind < 0.95 else "LarchDead"
-            cells.setdefault((int(x // CELL), int(y // CELL)), {}).setdefault(key, []).append(
-                (x, y, rng.uniform(0, 360), rng.uniform(0.85, 1.35), rng.uniform(-2, 2)))
-            total += 1
-    for (cx, cy), kinds in sorted(cells.items()):
-        a = None
-        for key, items in sorted(kinds.items()):
-            a = base.place_instances(meshes["SM_Ashwood_" + key], "Forest_%d_%d" % (cx, cy), "Forest", items, actor=a)
-    log("лес: %d деревьев в %d ячейках" % (total, len(cells)))
+def build_places(t, ground):
+    """Метки мест: по ним потом ставятся промыслы и лагеря. Дома ставит build_w05_settlements.py."""
+    places = [("Settlement_" + s[0], s[1], s[2]) for s in w05.SETTLEMENTS]
+    rest = [("Kiln", q) for q in w05.KILNS] + [("TarPit", q) for q in w05.TAR_PITS] + [("Shard", q) for q in w05.SHARDS]
+    for name, px, py in places + [("%s_%02d" % (kind, k), q[0], q[1]) for k, (kind, q) in enumerate(rest)]:
+        x, y = t.p.to_ue(px, py)
+        always_loaded(actor(unreal.TargetPoint, "Place_" + name, "Places", (x, y, ground(x, y))))
 
 
 def build():
@@ -316,15 +264,12 @@ def build():
     base.height = ground
     if not unreal.HoeWorldBuilderLibrary.set_streaming_grid(world, int(CELL), LOADING_RANGE):
         raise RuntimeError("не заданы ячейки подгрузки")
-    meshes = {n: base.eal.load_asset("%s/%s" % (base.MESH_DIR, n)) for n in base.MESHES}
-    rng = random.Random(505)
     build_landscape(world, t, heights)
     build_environment(ground)
     build_water(t)
     build_railway(t)
     build_districts(t.p)
-    busy = build_places(t, ground, meshes, rng)
-    build_forest(t, ground, meshes, busy, rng)
+    build_places(t, ground)
     if not unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
         raise RuntimeError("карта не сохранена")
     log("готово")

@@ -71,7 +71,7 @@ private:
 	TWeakObjectPtr<AHoeInteractable> NearbyTarget;
 	double NextTargetCheck = 0.0;
 
-	/** Название района при входе в него (docs/19 §5.2). */
+	/** Название района при входе в него (docs/21 §5.2). */
 	void DrawDistrictTitle(const APawn& Pawn);
 
 	TWeakObjectPtr<const AHoeDistrictMap> DistrictMap;
