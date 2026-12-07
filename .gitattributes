@@ -68,3 +68,6 @@
 docs/assets/maps/*.jpg !filter !diff !merge -text
 docs/assets/references/ref-1[1-9]-*.jpg !filter !diff !merge -text
 docs/assets/references/ref-[2-9][0-9]-*.jpg !filter !diff !merge -text
+# Province map tiles (RGBA, alpha = exact province mask) — plain Git, no LFS.
+docs/assets/maps/provinces/*.png !filter !diff !merge -text
+docs/assets/maps/provinces/*.jpg !filter !diff !merge -text
