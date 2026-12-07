@@ -17,6 +17,16 @@
 | `bld-pristan-canal-crane-house.jpg` | Канальный дом (`e-pristan-canal-house`) | Мглистая Пристань |
 | `bld-steppe-mill-tower.jpg` | Мельница-башня с жилым кольцом (`e-steppe-mill`) | Степь Колесниц |
 | `bld-marsh-stilt-house.jpg` | Свайный дом (`e-marsh-stilt-house`) | Туманные марши |
+| `bld-tavern.jpg` | Таверна — постоялый двор (`arch-tavern`) | все регионы |
+| `bld-forge.jpg` | Кузня-мастерская (`arch-forge`) | все регионы |
+| `bld-barony-keep.jpg` | Донжон барона (`w-barony-keep`) | Вольные Баронства |
+| `bld-walt-exchange.jpg` | Биржевой зал и Великие весы (`e-walt-exchange`) | Валт, Подворье Весов; на доске котировок псевдо-буквы |
+| `bld-walt-iron-gate-shed.jpg` | Дебаркадер Железных Врат (`e-walt-iron-gate-shed`) | Валт, Железные Врата |
+| `bld-steppe-kopna.jpg` | Дом-копна (`e-steppe-kopna`) | Степь Колесниц |
+| `bld-marsh-pump-station.jpg` | Насосная станция (`e-marsh-pump`) | Туманные марши |
+| `bld-gov-chambers.jpg` | Казённые палаты (`e-gov-chambers`) | губернский город |
+| `bld-stuzhen-turf-house.jpg` | Дерновый дом (`w-stuzhen-turf-house`) | Стужень |
+| `bld-bor-izba.jpg` | Изба-пятистенок (`w-bor-izba`) | Пепельный бор |
 
 Перегенерация планов:
 
