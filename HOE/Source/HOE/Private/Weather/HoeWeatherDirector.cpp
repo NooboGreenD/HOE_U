@@ -123,7 +123,7 @@ void AHoeWeatherDirector::BeginPlay()
 	if (HasAuthority())
 	{
 		AHoeWorldClock::GetOrSpawn(GetWorld());
-		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld(), FTransform::Identity, false);
+		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld());
 	}
 	AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(GetWorld());
 

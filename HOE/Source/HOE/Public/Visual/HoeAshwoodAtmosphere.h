@@ -6,8 +6,6 @@
 
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
-class UInstancedStaticMeshComponent;
-class UPointLightComponent;
 class UMaterialInstanceDynamic;
 class UPostProcessComponent;
 class USkyAtmosphereComponent;
@@ -26,17 +24,13 @@ struct FHoeResonanceLook
 };
 
 /**
- * Визуально-атмосферный контур и диорама ландмарков «Пепельного бора» (спринт 16, F2.2):
+ * Небо, туман и обработка кадра по фазам Резонанса и часам мира (спринт 16, F2.2):
  * 1) Реактивная атмосфера фаз Резонанса (Покой -> Тревога -> Явь) по канону docs/03 §5, §8, §10:
  *    - Покой: тёплый ржаво-янтарный «вечер Синода» (ref-01), мягкий туман, хроматика 0;
  *    - Тревога: сгущающаяся сизо-охристая дымка, усиление виньетки;
  *    - Явь: плотный холодный циан-туман («Звенящий туман») и хроматическая аберрация (строго в Яви).
  * 2) Смена дня и ночи по часам AHoeWorldClock: солнце карты идёт по небу, ночью светит Мельница с Венцом (ref-33, ref-34, ref-44).
  *    Мельница видна и днём, бледная; в прилив она ближе и янтарная.
- * 3) Инстансированные 3D-ландмарки 3 подзон кольца «Бор-Пассажа» (docs/13 §6, §13, всего 7 ISM = минимум draw calls):
- *    - Подзона 1 «Лес Осколков»: лиственницы 22–34 м с неопадающей ржаво-оранжевой хвоей и кольцами Жил;
- *    - Подзона 2 «Смолокуренная вырубка»: кирпичные смолокурни, закопчённые трубы, штабеля тёса и тёплый горн;
- *    - Подзона 3 «Капище-озеро»: тёмное водное зеркало, кольцо обетных огней и 46-метровый готический шпиль Осколка.
  */
 UCLASS()
 class HOE_API AHoeAshwoodAtmosphere : public AActor
@@ -46,11 +40,6 @@ class HOE_API AHoeAshwoodAtmosphere : public AActor
 public:
 	AHoeAshwoodAtmosphere();
 
-	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
-
-	/** Включить построение 3D-ландмарков подзон вокруг кольца станции «Бор-Пассаж» (вызывается до FinishSpawning). */
-	void SetBuildSubzoneLandmarks(bool bInBuild) { bBuildSubzoneLandmarks = bInBuild; }
-
 	/** Применить визуальный профиль текущей фазы Резонанса (вызывается на сервере и клиентах). */
 	void ApplyResonancePhase(EHoeResonanceState State);
 
@@ -58,18 +47,13 @@ public:
 	static void RefreshWorldAtmosphere(UWorld* World);
 
 	/** Найти или создать контроллер атмосферы в мире (на сервере). */
-	static AHoeAshwoodAtmosphere* GetOrSpawn(UWorld* World, const FTransform& Transform, bool bWithLandmarks);
+	static AHoeAshwoodAtmosphere* GetOrSpawn(UWorld* World);
 
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
 private:
-	UFUNCTION()
-	void OnRep_BuildLandmarks();
-
-	void RebuildBiomeLandmarks();
-
 	// --- Небо ---
 	/** Свет и небо карты, модели Мельницы, Венца и звёзд. */
 	void FindSky();
@@ -106,44 +90,4 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Atmosphere")
 	TObjectPtr<UPostProcessComponent> PostProcessComp;
-
-	// --- Инстансированные строительные слои диорамы «Пепельного бора» (NoCollision, 1 draw call на палитру) ---
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> TimberISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> LarchFoliageISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> FieldstoneISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> KilnBrickISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> ShrineMetalISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> LakeWaterISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> WarmEmberISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Landmarks")
-	TObjectPtr<UInstancedStaticMeshComponent> ColdVeinISM;
-
-	// --- Контрастные источники света (docs/03 §2: тёплый огонь человека vs холодный пульс Жилы, без теней для FPS) ---
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Lighting")
-	TObjectPtr<UPointLightComponent> KilnHearthLight;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Lighting")
-	TObjectPtr<UPointLightComponent> ShrineVotiveLight;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Lighting")
-	TObjectPtr<UPointLightComponent> ShrineShardColdLight;
-
-	UPROPERTY(ReplicatedUsing = OnRep_BuildLandmarks)
-	bool bBuildSubzoneLandmarks = false;
-
-	bool bLandmarksBuilt = false;
 };

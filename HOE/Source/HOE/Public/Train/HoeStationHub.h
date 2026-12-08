@@ -4,17 +4,13 @@
 #include "World/HoeBiomeProfile.h"
 #include "HoeStationHub.generated.h"
 
-class UInstancedStaticMeshComponent;
+class UBoxComponent;
 class UPointLightComponent;
-class USplineComponent;
 class UStaticMeshComponent;
 
 /**
- * Станция (спринт 11, docs/07 §3, docs/13 §5-6, docs/14 E1/E4). На карте с AHoeRailNetwork станций может быть несколько,
- * поезд ходит по сети, а собственное тестовое кольцо станции не используется.
- * Собирает грейбокс перрона с навесом, замкнутую ветку USplineComponent
- * через 3 подзоны Пепельного бора (Лес Осколков -> Вырубка -> Капище-озеро)
- * и на сервере спавнит семафор-колокол + «Вечный Состав».
+ * Станция: перрон с навесом, фонари, колокол, аукцион, сундук цеха и телеграф (docs/13 §5, docs/41 §4).
+ * Пути, посёлок, звери и межевые вехи стоят на карте сами по себе. Поезд ходит по AHoeRailNetwork.
  */
 UCLASS()
 class HOE_API AHoeStationHub : public AActor
@@ -23,8 +19,6 @@ class HOE_API AHoeStationHub : public AActor
 
 public:
 	AHoeStationHub();
-
-	USplineComponent* GetRailSpline() const { return RailSpline; }
 
 	/** Название станции для игроков. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
@@ -38,21 +32,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
 	FString CanopyMesh = TEXT("SM_Kit_StationCanopy");
 
-	/**
-	 * Домашняя станция Пепельного бора: подаёт «Вечный Состав» и населяет три подзоны.
-	 * У остальных станций сети только перрон, аукцион, сундук цеха, телеграф и колокол.
-	 */
+	/** Домашняя станция: сюда подают «Вечный Состав», если на карте есть сеть путей. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
 	bool bHomeStation = true;
 
 	/** Где у перрона встаёт центр вагона 0. */
 	FVector GetDockLocation() const;
-
-	/** Дистанция этой точки вдоль пути. */
-	float GetDockDistanceCm(const USplineComponent* Track) const;
-
-	/** Сдвиг подзоны 1..3 к её участку 900-метрового кольца (оси станции). Им же пользуются ландмарки AHoeAshwoodAtmosphere. */
-	static FVector GetSubzoneOffset(int32 SubzoneIndex);
 
 	/** Наложить скин конкретного биома на стандартный кит станции («один кит — девять кож», docs/13 §5). */
 	void ApplyBiomeSkin(EHoeBiomeId BiomeId);
@@ -61,49 +46,28 @@ public:
 	static void RefreshWorldStationSkins(UWorld* World, EHoeBiomeId BiomeId);
 
 protected:
+	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
 
 private:
-	void BuildRailTrackInstances();
+	/** Модели перрона и навеса по именам из PlatformModel и CanopyMesh: видны и в редакторе. */
+	void LoadModels();
 
-	/** Модели набора FHoeArtKit; пусто, если ассетов нет или это dedicated-сервер. */
-	UPROPERTY(Transient)
-	TObjectPtr<UStaticMeshComponent> PlatformKit;
-
-	UPROPERTY(Transient)
-	TObjectPtr<UStaticMeshComponent> CanopyKit;
-
-	bool bTrackFromKit = false;
+	/** По перрону и двум ступеням ходят: модели набора столкновений не держат, на сервере их нет. */
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
+	TObjectPtr<UBoxComponent> PlatformFloor;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> PlatformMesh;
+	TObjectPtr<UBoxComponent> LowerStep;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> StepRampMesh;
+	TObjectPtr<UBoxComponent> UpperStep;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> UpperStepMesh;
+	TObjectPtr<UStaticMeshComponent> PlatformView;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> CanopyRoofMesh;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> PillarLeft;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> PillarCenter;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UStaticMeshComponent> PillarRight;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<USplineComponent> RailSpline;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UInstancedStaticMeshComponent> RailTrackISM;
-
-	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
-	TObjectPtr<UInstancedStaticMeshComponent> SleeperTrackISM;
+	TObjectPtr<UStaticMeshComponent> CanopyView;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Station")
 	TObjectPtr<UPointLightComponent> CanopyLanternLeft;

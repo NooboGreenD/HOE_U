@@ -57,7 +57,6 @@ public:
 	void RequestDepartOrToggleStop();
 
 	EHoeTrainState GetTrainState() const { return TrainState; }
-	int32 GetCurrentSubzoneIndex() const { return CurrentSubzoneIndex; }
 
 	/** Станция, у которой стоит или к которой идёт поезд. */
 	const FString& GetStopTitle() const { return StopTitle; }
@@ -90,7 +89,6 @@ public:
 	AHoeStationHub* GetDockedHub() const;
 
 	static const TCHAR* GetTrainStateName(EHoeTrainState State);
-	static const TCHAR* GetSubzoneName(int32 SubzoneIndex);
 
 protected:
 	virtual void BeginPlay() override;
@@ -105,8 +103,6 @@ private:
 	UFUNCTION()
 	void OnRep_TrainState();
 
-	UFUNCTION()
-	void OnRep_SubzoneIndex();
 
 	/** Замкнутый путь поезда: маршрут по сети путей, а на карте без сети тестовое кольцо станции. */
 	const USplineComponent* GetTrack() const;
@@ -188,8 +184,6 @@ private:
 	UPROPERTY(Replicated)
 	int32 Regulator = 0;
 
-	UPROPERTY(ReplicatedUsing = OnRep_SubzoneIndex)
-	int32 CurrentSubzoneIndex = 0;
 
 	/** Защита от повторного удара скотосбрасывателя в соседнем кадре (сервер). */
 	TMap<TWeakObjectPtr<AActor>, double> LastCowcatcherHitTime;
