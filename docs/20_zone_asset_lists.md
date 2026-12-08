@@ -212,7 +212,7 @@ MI — те же 9, что создаёт `hoe_editor_pipeline.py` для Бор
 
 #### Мглистая Пристань (E09) — 173 / 180 SM
 
-Провинция — E09 «Мглистое Поморье» ([06 §3.16](06_biomes_and_zones.md)). Паромная гавань линии на Полукружье собирается из имеющихся семейств `pier` и `props` (пирс, сарай, весы) и новых SM не требует [предложение]: запас бюджета — всего 7.
+Провинция — E09 «Мглистое Поморье» ([06 §3.16](06_biomes_and_zones.md)). Канон-план — A с верхними мостками и тремя кранами-лифтами (`SM_Crane_Portal` повторно, новых SM нет) ([06 §3.16.1](06_biomes_and_zones.md)). Паромная гавань линии на Полукружье собирается из имеющихся семейств `pier` и `props` (пирс, сарай, весы) и новых SM не требует [предложение]: запас бюджета — всего 7.
 
 `MI_Brass_Bloom` — зелёная патина-«цветение» у воды (13 §4). Лоскутный фасад (камень-низ, кирпич, фахверк-верх) — четыре фасадных модуля `SM_Canal_House_A–D` (13 §8) поверх `wall-brick`, поэтому отдельных `wall-fieldstone` и `wall-timber` в городе нет.
 
@@ -231,6 +231,8 @@ MI — те же 9, что создаёт `hoe_editor_pipeline.py` для Бор
 - **Только в этой зоне (20):** `SM_Crater_Drop`, `SM_Earth_Rampart_400`, `SM_Fort_Station_Bastion_Round`, `SM_Fort_Station_Wall_400`, `SM_Home_Steppe_FeltTambour`, `SM_Ice_Well`, `SM_Kopna_House_A`, `SM_Kopna_House_B`, `SM_Moat_400`, `SM_Nat_Steppe_Boulder_A`, `SM_Nat_Steppe_Boulder_B`, `SM_Nat_Steppe_Crater_Rim`, `SM_Nat_Steppe_Grass_Clump`, `SM_Nat_Steppe_Lone_Tree`, `SM_Sheepfold`, `SM_Signal_Mast`, `SM_Steppe_Mill_LivingRing`, `SM_Steppe_Mill_Sails`, `SM_Steppe_Mill_Tower`, `SM_Wind_Fence`.
 
 #### Туманные марши (E09) — 159 / 180 SM
+
+Ещё в зоне узловая «Поморская Стрелка» (кит станции и стрелочный пост) и посад Валки у озера Оттиск (кит монастырского городка) [предложение]. Отдельных SM не нужно, кроме стрелочного поста: `SM_Signal_Box` +1 → 160 / 180.
 
 Станция — в посёлке B (насосная Державы).
 
