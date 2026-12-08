@@ -12,13 +12,23 @@ AHoeDistrictMap::AHoeDistrictMap()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 }
 
-const AHoeDistrictMap* AHoeDistrictMap::Find(const UWorld* World, const FVector& Place)
+const AHoeDistrictMap* AHoeDistrictMap::Find(const UWorld* World, const FVector& Place, const AHoeDistrictMap* Known)
 {
 	const AHoeDistrictMap* Best = nullptr;
 	double BestDistance = TNumericLimits<double>::Max();
 	for (TActorIterator<AHoeDistrictMap> It(World); It; ++It)
 	{
-		const double Distance = It->GetDistanceTo(FVector2D(Place));
+		if (It->IsSeaSheet())
+		{
+			const double ReachSq = FMath::Square(static_cast<double>(It->SeaReachCm));
+			if (It->SeaPoints.ContainsByPredicate([&](const FVector2D& Point) { return FVector2D::DistSquared(Point, FVector2D(Place)) < ReachSq; }))
+			{
+				return *It;
+			}
+			continue;
+		}
+		// Показанный лист чуть ближе остальных: на перекрытии остаётся он.
+		const double Distance = It->GetDistanceTo(FVector2D(Place)) - (*It == Known ? 1.0 : 0.0);
 		if (!Best || Distance < BestDistance)
 		{
 			Best = *It;
@@ -26,6 +36,18 @@ const AHoeDistrictMap* AHoeDistrictMap::Find(const UWorld* World, const FVector&
 		}
 	}
 	return Best;
+}
+
+const AHoeDistrictMap* AHoeDistrictMap::FindSea(const UWorld* World)
+{
+	for (TActorIterator<AHoeDistrictMap> It(World); It; ++It)
+	{
+		if (It->IsSeaSheet() && It->HasMap())
+		{
+			return *It;
+		}
+	}
+	return nullptr;
 }
 
 double AHoeDistrictMap::GetDistanceTo(const FVector2D& Place) const

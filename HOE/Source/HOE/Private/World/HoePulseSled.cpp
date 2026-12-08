@@ -17,7 +17,6 @@
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/GameStateBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "Net/UnrealNetwork.h"
@@ -37,10 +36,6 @@ namespace
 	constexpr float CalmWaveSeconds = 3.0f;
 	constexpr float CableSpeedCm = 1200.0f;
 	constexpr float CableRampCm = 1500.0f;
-	/** Паром: палуба над водой, разгон на километр с лишним, у причала малый ход. */
-	constexpr float FerrySeatHeight = 330.0f;
-	constexpr float FerryRampCm = 120000.0f;
-	constexpr float FerrySlowCm = 500.0f;
 	constexpr float StallOnMissSeconds = 2.5f;
 	constexpr double LagGraceSeconds = 0.15;
 	constexpr float SqueezeEverySeconds = 5.0f;
@@ -112,11 +107,6 @@ void AHoePulseSledStop::Interact(APawn* Interactor)
 	{
 		return;
 	}
-	if (bFerry)
-	{
-		BoardFerry(*Char);
-		return;
-	}
 	if (IsSqueezed())
 	{
 		AHoeCharacter::NotifyActorToast(Char, 230, 4.0f, FColor::Red, bCableway ? TEXT("Явь: канатка стоит, пока не стихнет") : TEXT("Явь: стенки туннеля сжались, сани не пойдут"));
@@ -160,36 +150,6 @@ void AHoePulseSledStop::Interact(APawn* Interactor)
 		bFriend ? TEXT("Своих Резчики возят даром.") : *FString::Printf(TEXT("Плата Резчикам: %d колёс."), TollWheels)));
 }
 
-void AHoePulseSledStop::BoardFerry(ACharacter& Char)
-{
-	if (IsSqueezed())
-	{
-		AHoeCharacter::NotifyActorToast(&Char, 230, 4.0f, FColor::Red, TEXT("Явь: паром не выйдет, пока не стихнет"));
-		return;
-	}
-	UHoeSocialEconomyComponent* Economy = Char.FindComponentByClass<UHoeSocialEconomyComponent>();
-	if (FerryFare > 0 && (!Economy || Economy->GetWheels() < FerryFare))
-	{
-		AHoeCharacter::NotifyActorToast(&Char, 230, 4.0f, FColor::Orange, FString::Printf(TEXT("Палубный билет стоит %d колёс"), FerryFare));
-		return;
-	}
-	FActorSpawnParameters Params;
-	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	AHoePulseSled* Ferry = GetWorld()->SpawnActor<AHoePulseSled>(AHoePulseSled::StaticClass(), Route[0], (Route[1] - Route[0]).Rotation(), Params);
-	if (!Ferry)
-	{
-		return;
-	}
-	if (FerryFare > 0)
-	{
-		Economy->TrySpendWheels(FerryFare, TEXT("FerryTicket"));
-	}
-	Ferry->LaunchFerry(&Char, Route, FerrySeconds, FerryLanding);
-	AHoeCharacter::NotifyActorToast(&Char, 230, 6.0f, FColor::Yellow, FString::Printf(TEXT("%s В пути около %d мин"),
-		FerryFare > 0 ? *FString::Printf(TEXT("Палубный билет, %d колёс: %s."), FerryFare, *FerryTitle) : *FString::Printf(TEXT("Досмотр пройден: %s."), *FerryTitle),
-		FMath::RoundToInt32(FerrySeconds / 60.0f)));
-}
-
 // ------------------------------------------------------------------ сани
 
 AHoePulseSled::AHoePulseSled()
@@ -221,7 +181,6 @@ void AHoePulseSled::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLif
 	DOREPLIFETIME(AHoePulseSled, Rider);
 	DOREPLIFETIME_CONDITION(AHoePulseSled, Route, COND_InitialOnly);
 	DOREPLIFETIME_CONDITION(AHoePulseSled, bCableway, COND_InitialOnly);
-	DOREPLIFETIME_CONDITION(AHoePulseSled, bFerry, COND_InitialOnly);
 	DOREPLIFETIME(AHoePulseSled, Distance);
 	DOREPLIFETIME(AHoePulseSled, SpeedCm);
 	DOREPLIFETIME(AHoePulseSled, WaveStart);
@@ -252,28 +211,6 @@ void AHoePulseSled::Launch(ACharacter* InRider, const TArray<FVector>& InRoute, 
 	UE_LOG(LogHoePulseSled, Log, TEXT("[HOE] Пульс-сани: выезд, %s"), *GetNameSafe(InRider));
 }
 
-void AHoePulseSled::LaunchFerry(ACharacter* InRider, const TArray<FVector>& InRoute, float Seconds, const FVector& InLanding)
-{
-	bFerry = true;
-	FerryLanding = InLanding;
-	double Total = 0.0;
-	for (int32 i = 0; i + 1 < InRoute.Num(); ++i)
-	{
-		Total += FVector::Dist(InRoute[i], InRoute[i + 1]);
-	}
-	// На разгоне ход растёт с расстоянием, поэтому время разгона зависит от полного хода через логарифм: несколько приближений.
-	const double Ramp = FMath::Min<double>(FerryRampCm, Total * 0.5);
-	double Cruise = FMath::Max<double>(Total / Seconds, FerrySlowCm);
-	for (int32 Step = 0; Step < 8; ++Step)
-	{
-		Cruise = FMath::Max<double>((Total + 2.0 * Ramp * FMath::Loge(Cruise / FerrySlowCm)) / Seconds, FerrySlowCm);
-	}
-	FerryCruiseCm = static_cast<float>(Cruise);
-	Launch(InRider, InRoute, false);
-	SpeedCm = FerrySlowCm;
-	UE_LOG(LogHoePulseSled, Log, TEXT("[HOE] Паром: %.1f км, полный ход %.0f м/с"), Total / 100000.0, Cruise / 100.0);
-}
-
 void AHoePulseSled::OnRep_Rider(ACharacter* Old)
 {
 	if (Old && Old != Rider)
@@ -301,17 +238,12 @@ void AHoePulseSled::Seat(ACharacter* Char)
 		// Камера и меш клиента не должны доезжать за капсулой со сглаживанием.
 		Move->NetworkSmoothingMode = ENetworkSmoothingMode::Disabled;
 	}
-	if (USpringArmComponent* Boom = bFerry ? Char->FindComponentByClass<USpringArmComponent>() : nullptr)
-	{
-		// На полном ходу камера отстала бы внутрь надстройки; на земле её вернёт AHoeCharacter::BaseChange.
-		Boom->bEnableCameraLag = false;
-	}
 	Char->GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	if (HasAuthority())
 	{
 		const float Half = Char->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		Char->AttachToActor(this, FAttachmentTransformRules::KeepWorldTransform);
-		Char->SetActorRelativeLocation(bFerry ? FVector(900.0f, 0.0f, FerrySeatHeight + Half) : FVector(-20.0f, 0.0f, SeatHeight + Half));
+		Char->SetActorRelativeLocation(FVector(-20.0f, 0.0f, SeatHeight + Half));
 		Char->SetActorRelativeRotation(FRotator::ZeroRotator);
 	}
 }
@@ -358,7 +290,7 @@ void AHoePulseSled::PlaceOnRoute()
 			const FVector Dir = Share < 0.5f
 				? FMath::Lerp(Prev.GetSafeNormal() + Step.GetSafeNormal(), 2.0 * Step.GetSafeNormal(), Share * 2.0f)
 				: FMath::Lerp(2.0 * Step.GetSafeNormal(), Next.GetSafeNormal() + Step.GetSafeNormal(), Share * 2.0f - 1.0f);
-			SetActorLocationAndRotation(Route[i] + Step * Share, IsSmooth() ? FRotator(0.0f, Dir.Rotation().Yaw, 0.0f) : Dir.Rotation(), false, nullptr, ETeleportType::TeleportPhysics);
+			SetActorLocationAndRotation(Route[i] + Step * Share, bCableway ? FRotator(0.0f, Dir.Rotation().Yaw, 0.0f) : Dir.Rotation(), false, nullptr, ETeleportType::TeleportPhysics);
 			return;
 		}
 		Left -= Length;
@@ -405,17 +337,13 @@ void AHoePulseSled::Tick(float DeltaSeconds)
 			// Плавный разгон и остановка у станций.
 			SpeedCm = FMath::Clamp(CableSpeedCm * FMath::Min(Distance, Total - Distance) / CableRampCm, 150.0f, CableSpeedCm);
 		}
-		else if (bFerry)
-		{
-			SpeedCm = FMath::Clamp(FerryCruiseCm * FMath::Min(Distance, Total - Distance) / FMath::Min(FerryRampCm, Total * 0.5f), FerrySlowCm, FerryCruiseCm);
-		}
 		StallSeconds = FMath::Max(0.0f, StallSeconds - DeltaSeconds);
 		if (StallSeconds <= 0.0f)
 		{
 			Distance += SpeedCm * DeltaSeconds;
 		}
 		const double Now = ServerNow();
-		if (!IsSmooth() && Now > WaveStart + WaveSeconds + LagGraceSeconds)
+		if (!bCableway && Now > WaveStart + WaveSeconds + LagGraceSeconds)
 		{
 			NextWave(Now);
 		}
@@ -424,7 +352,7 @@ void AHoePulseSled::Tick(float DeltaSeconds)
 			GraceSeconds = 0.4f;
 			UHoeAntiCheatSubsystem::NotifyLegalTeleport(Rider, TEXT("PulseSled"));
 		}
-		if (!IsSmooth() && WeatherAt(this) == EHoeResonanceState::Manifest && (SqueezeSeconds += DeltaSeconds) >= SqueezeEverySeconds)
+		if (!bCableway && WeatherAt(this) == EHoeResonanceState::Manifest && (SqueezeSeconds += DeltaSeconds) >= SqueezeEverySeconds)
 		{
 			SqueezeSeconds = 0.0f;
 			if (UHoeTaintComponent* Taint = Rider->FindComponentByClass<UHoeTaintComponent>())
@@ -437,14 +365,9 @@ void AHoePulseSled::Tick(float DeltaSeconds)
 		{
 			Distance = Total;
 			PlaceOnRoute();
-			AHoeCharacter::NotifyActorToast(Rider, 230, 5.0f, FColor::Cyan, bFerry ? FString(TEXT("Паром у причала")) : bCableway ? FString(TEXT("Приехали"))
+			AHoeCharacter::NotifyActorToast(Rider, 230, 5.0f, FColor::Cyan, bCableway ? FString(TEXT("Приехали"))
 				: FString::Printf(TEXT("Приехали. Поймано волн: %d из %d"), Caught, Waves + (bHooked ? 1 : 0)));
-			ACharacter* Passenger = Rider;
 			Finish();
-			if (bFerry && !FerryLanding.IsZero())
-			{
-				Passenger->SetActorLocation(FerryLanding, false, nullptr, ETeleportType::TeleportPhysics);
-			}
 			return;
 		}
 	}
@@ -460,10 +383,10 @@ void AHoePulseSled::Tick(float DeltaSeconds)
 	{
 		if (!Ring)
 		{
-			Ring = FHoeArtKit::Dress(this, RootComponent, bFerry ? TEXT("SM_Kit_Ferry") : bCableway ? TEXT("SM_Kit_CableCabin") : TEXT("SM_Kit_PulseRing"), FTransform::Identity, {});
-			if (IsSmooth())
+			Ring = FHoeArtKit::Dress(this, RootComponent, bCableway ? TEXT("SM_Kit_CableCabin") : TEXT("SM_Kit_PulseRing"), FTransform::Identity, {});
+			if (bCableway)
 			{
-				// Кабина или паром вместо саней: модель саней, поставленную при рождении, прячем.
+				// Кабина вместо саней: модель саней, поставленную при рождении, прячем.
 				TInlineComponentArray<UStaticMeshComponent*> Meshes(this);
 				for (UStaticMeshComponent* Mesh : Meshes)
 				{
@@ -471,7 +394,7 @@ void AHoePulseSled::Tick(float DeltaSeconds)
 				}
 			}
 		}
-		if (IsSmooth())
+		if (bCableway)
 		{
 			WaveLight->SetIntensity(0.0f);
 			return;
@@ -488,7 +411,7 @@ void AHoePulseSled::Tick(float DeltaSeconds)
 
 bool AHoePulseSled::CanInteract(const APawn* Interactor) const
 {
-	return Super::CanInteract(Interactor) && Interactor && Interactor == Rider && !bHooked && !IsSmooth();
+	return Super::CanInteract(Interactor) && Interactor && Interactor == Rider && !bHooked && !bCableway;
 }
 
 void AHoePulseSled::Interact(APawn* Interactor)

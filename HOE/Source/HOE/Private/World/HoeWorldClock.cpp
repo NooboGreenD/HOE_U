@@ -186,6 +186,11 @@ EHoeResonanceState AHoeWorldClock::GetScheduledResonance(double WorldDays)
 	return static_cast<EHoeResonanceState>(Step);
 }
 
+FString AHoeWorldClock::FormatTimeOf(double WorldDays)
+{
+	return FormatHour(WorldDays);
+}
+
 FString AHoeWorldClock::FormatTime() const
 {
 	return FormatHour(GetWorldDays());

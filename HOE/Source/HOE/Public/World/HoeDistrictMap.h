@@ -17,7 +17,9 @@ enum class EHoeMapMarkKind : uint8
 	/** Метка, которую поставил игрок. */
 	Goal,
 	/** Промысел: точки добычи сырья (AHoeHarvestPoint). */
-	Craft
+	Craft,
+	/** Паром на линии (AHoeFerry). */
+	Ferry
 };
 
 USTRUCT(BlueprintType)
@@ -75,8 +77,23 @@ class HOE_API AHoeDistrictMap : public AActor
 public:
 	AHoeDistrictMap();
 
-	/** Лист, на котором лежит это место, а в море между листами ближайший. */
-	static const AHoeDistrictMap* Find(const UWorld* World, const FVector& Place);
+	/**
+	 * Лист этого места. В открытом море морской лист, на нём только очертания материков; у берега местный, а вне листов ближайший.
+	 * Known: лист, который уже показан. Где местные листы перекрываются, он остаётся.
+	 */
+	static const AHoeDistrictMap* Find(const UWorld* World, const FVector& Place, const AHoeDistrictMap* Known = nullptr);
+
+	/** Морской лист: действует не дальше SeaReachCm от точек SeaPoints, без путей, станций и поезда. Пусто: местный лист. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
+	TArray<FVector2D> SeaPoints;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map", meta = (Units = "cm"))
+	float SeaReachCm = 100000.0f;
+
+	/** Морской лист мира, где бы ни стоял игрок. */
+	static const AHoeDistrictMap* FindSea(const UWorld* World);
+
+	bool IsSeaSheet() const { return !SeaPoints.IsEmpty(); }
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
 	FString ProvinceTitle;

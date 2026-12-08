@@ -1810,18 +1810,18 @@ def build_smoke_material():
     base.eal.save_loaded_asset(mat, False)
 
 
-def build_map_material():
-    """M_Kit_MapWest для AHoeTrainMap: лист карты материка на стене вагона."""
+def build_map_material(sheet):
+    """M_Kit_<лист>: карта материка на стене вагона (AHoeTrainMap) и карта пролива у касс парома (AHoeFerryMap)."""
     U, P = unreal, unreal.MaterialProperty
     mel, e = base.mel, base._expr
-    tex = base.eal.load_asset("/Game/HOE/Art/UI/T_UI_MapWest")
+    tex = base.eal.load_asset("/Game/HOE/Art/UI/T_UI_" + sheet)
     if tex is None:
-        unreal.log_warning("[KIT] нет T_UI_MapWest: сначала запустите import_ui_textures.py")
+        unreal.log_warning("[KIT] нет T_UI_%s: сначала запустите import_ui_textures.py" % sheet)
         return
-    path = KIT + "/Materials/M_Kit_MapWest"
+    path = KIT + "/Materials/M_Kit_" + sheet
     mat = base.eal.load_asset(path) if base.eal.does_asset_exist(path) else None
     if mat is None:
-        mat = U.AssetToolsHelpers.get_asset_tools().create_asset("M_Kit_MapWest", KIT + "/Materials", U.Material, U.MaterialFactoryNew())
+        mat = U.AssetToolsHelpers.get_asset_tools().create_asset("M_Kit_" + sheet, KIT + "/Materials", U.Material, U.MaterialFactoryNew())
     mel.delete_all_material_expressions(mat)
     s = e(mat, U.MaterialExpressionTextureSample, -400, 0, texture=tex, sampler_type=base._sampler(tex))
     mel.connect_material_property(s, "RGB", P.MP_BASE_COLOR)
@@ -1849,7 +1849,7 @@ def build():
     """HOE_KIT_ONLY="Locomotive,Wheel": пересобрать только меши, в имени которых есть одна из подстрок."""
     only = [w for w in os.environ.get("HOE_KIT_ONLY", "").split(",") if w]
     build_smoke_material()
-    build_map_material()
+    build_map_material("MapWest")
     materials = build_materials()
     import train_interiors
     cars = {"SM_Kit_TrainIn_%02d" % role: role for role in range(12)}

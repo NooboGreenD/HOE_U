@@ -32,6 +32,8 @@
 #include "World/HoeBiomeManager.h"
 #include "World/HoeEmberPillar.h"
 #include "World/HoePulseSled.h"
+#include "Interaction/HoeBench.h"
+#include "World/HoeFerry.h"
 #include "World/HoeHarvestPoint.h"
 #include "World/HoeVeinCut.h"
 #include "World/HoeWorldClock.h"
@@ -167,6 +169,14 @@ namespace
 		{
 			return TEXT("Свеча Синода");
 		}
+		if (Id == AHoeFerry::TicketId())
+		{
+			return TEXT("Палубный билет на паром");
+		}
+		if (Id == AHoeFerry::TransferId())
+		{
+			return TEXT("Талон на пересадку");
+		}
 		if (Id == AHoeVeinCut::LicenceId())
 		{
 			return TEXT("Лицензия на срез: отметки");
@@ -185,6 +195,14 @@ namespace
 
 	FString DescribeItem(FName Id)
 	{
+		if (Id == AHoeFerry::TicketId())
+		{
+			return TEXT("Поморская пароходная компания, дорога через Пролив Пепла с пересадкой на Таможенном острове. Погасят при отходе.");
+		}
+		if (Id == AHoeFerry::TransferId())
+		{
+			return TEXT("Выдан на Таможенном острове вместо погашенного билета. Годен на любой паром с острова, в том числе на следующий рейс.");
+		}
 		if (Id == AHoeEmberPillar::CandleId())
 		{
 			return TEXT("Ставится в огонь-молельню на берегу озера Углей. Горящий огонь держит вокруг Покой. Продаётся на Свечном торге.");
@@ -356,7 +374,7 @@ namespace
 				AddRow(Page, Raw.Id, Raw.Name, FString::FromInt(Count));
 			}
 		}
-		for (const FName Id : { AHoeEmberPillar::CandleId(), AHoeVeinCut::LicenceId(), AHoeVeinCut::ForgedLicenceId() })
+		for (const FName Id : { AHoeFerry::TicketId(), AHoeFerry::TransferId(), AHoeEmberPillar::CandleId(), AHoeVeinCut::LicenceId(), AHoeVeinCut::ForgedLicenceId() })
 		{
 			if (const int32 Count = C.Inventory->CountOf(Id); Count > 0)
 			{
@@ -901,6 +919,7 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeTrainControlLever", TEXT("Рычаг хода") },
 		{ "HoeDriverSeat", TEXT("Сесть за регулятор") },
 		{ "HoeTrainMap", TEXT("Карта путей: выбрать станцию") },
+		{ "HoeFerryMap", TEXT("Карта пролива: где сейчас паромы") },
 		{ "HoeResourceNodeVein", TEXT("Добыть жилу") },
 		{ "HoeResourceNode", TEXT("Добыть латунь") },
 		{ "HoeSteamBarrel", TEXT("Взорвать бочку") },
@@ -926,14 +945,16 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	{
 		return Cut->GetCutsLeft() <= 0 ? TEXT("Жила зарастает") : Cut->IsQuiet() ? TEXT("Резать жилу") : TEXT("Жила горит: ждите, пока погаснет");
 	}
+	if (const AHoeFerryStop* Booth = Cast<AHoeFerryStop>(&Target))
+	{
+		return Booth->GetPromptText();
+	}
+	if (const AHoeBench* Bench = Cast<AHoeBench>(&Target))
+	{
+		return Bench->GetPromptText();
+	}
 	if (const AHoePulseSledStop* Stop = Cast<AHoePulseSledStop>(&Target))
 	{
-		if (Stop->bFerry)
-		{
-			return Stop->IsSqueezed() ? FString(TEXT("Явь: паром не выйдет"))
-				: Stop->FerryFare > 0 ? FString::Printf(TEXT("Паром: %s, %d колёс"), *Stop->FerryTitle, Stop->FerryFare)
-				: FString::Printf(TEXT("Паром: %s, досмотр пройден"), *Stop->FerryTitle);
-		}
 		if (Stop->bCableway)
 		{
 			return Stop->IsSqueezed() ? FString(TEXT("Явь: канатка стоит")) : FString::Printf(TEXT("Канатка: ехать, %d колёс"), AHoePulseSledStop::TollWheels);

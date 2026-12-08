@@ -35,8 +35,10 @@ namespace HoeMap
 class SHoeMap : public SLeafWidget
 {
 public:
-	SLATE_BEGIN_ARGS(SHoeMap) : _WallMap(nullptr) {}
+	SLATE_BEGIN_ARGS(SHoeMap) : _WallMap(nullptr), _FixedSheet(false) {}
 		SLATE_ARGUMENT(const AHoeTrainMap*, WallMap)
+		/** Лист выбран заранее и не меняется по месту игрока: карта у кассы парома. */
+		SLATE_ARGUMENT(bool, FixedSheet)
 		SLATE_EVENT(FSimpleDelegate, OnClose)
 	SLATE_END_ARGS()
 
@@ -69,6 +71,7 @@ private:
 	};
 
 	FView GetView(const FGeometry& Geometry) const;
+	void ShowPlayer();
 	void ClampCenter(const FGeometry& Geometry);
 	const FSlateBrush* GetBrush(EHoeMapMarkKind Kind) const;
 
@@ -78,6 +81,7 @@ private:
 
 	TWeakObjectPtr<const AHoeTrainMap> WallMap;
 	bool bChoosing = false;
+	bool bFixedSheet = false;
 	FString Pointed;
 	/** Поезд уже стоит у Pointed. */
 	bool bPointedHere = false;

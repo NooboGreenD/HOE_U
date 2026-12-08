@@ -1,6 +1,6 @@
 """Лист карты западного материка для окна карты и малой карты (docs/40 §5): карты провинций W01-W06 на старой бумаге.
 
-Запуск: python tools/ui/make_map_texture.py <папка> [east]; со словом east рисует второй лист, T_UI_MapEast (Пролив Пепла и Поморье). Нужен только Python. Края листа совпадают с краями ландшафта Province_West,
+Запуск: python tools/ui/make_map_texture.py <папка> [east]; со словом east рисует второй лист, T_UI_MapEast (Пролив Пепла и Поморье), со словом sea морской, T_UI_MapSea (очертания материков). Нужен только Python. Края листа совпадают с краями ландшафта Province_West,
 поэтому место игрока на листе считается простым делением. Пути, станции и метки рисует игра поверх листа.
 """
 import math
@@ -94,8 +94,8 @@ def make_east(out):
     stain, grain, wave = ui.Noise(w, h, 300, 5, 64), ui.Noise(w, h, 4, 2, 65), ui.Noise(w, h, 40, 3, 66)
     city = next(q for q in es.build(et.Terrain()) if q.code == "P0")
     dots = set()                                    # паромная линия: точки через 14 пикселей
-    for line in es.ferries(city, es.build_isles(rocks)[2])[::2]:
-        way, run = [p.to_map(*q[:2]) for q in line[6]], 0.0
+    for line in es.ferry_ways(city, es.build_isles(rocks)[2]):
+        way, run = [p.to_map(*q) for q in line], 0.0
         for a, b in zip(way, way[1:]):
             seg = math.dist(a, b)
             while run < seg:
@@ -136,5 +136,57 @@ def make_east(out):
     ui.save(os.path.join(out, "T_UI_MapEast.png"), w, h, pixel)
 
 
+def make_sea(out):
+    """Морской лист: только очертания материков и паромная линия. Игра показывает его в открытом море."""
+    import east
+    import east_settlements as es
+    import east_terrain as et
+    (x0, y0, x1, y1), w = east.SEA_SHEET, 2048
+    k = (x1 - x0) / w
+    h = round((y1 - y0) / k)
+    p, coast, rocks = east.Province(), es.shores(), et.Isles()
+    x0e, y0e, y1e = 1800.0, -592.0, 300.0
+    isles = [(*p.to_map(*q[1:3]), q) for q in rocks.isles]
+    stain, grain, wave = ui.Noise(w, h, 300, 5, 67), ui.Noise(w, h, 4, 2, 68), ui.Noise(w, h, 40, 3, 69)
+    city = next(q for q in es.build(et.Terrain()) if q.code == "P0")
+    cells = {}
+    for line in es.ferry_ways(city, es.build_isles(rocks)[2]):
+        run = 0.0
+        for a, b in zip(line, line[1:]):
+            a, b = ([(v - o) / k for v, o in zip(p.to_map(*q), (x0, y0))] for q in (a, b))
+            seg = math.dist(a, b)
+            while run < seg:
+                q = a[0] + (b[0] - a[0]) * run / seg, a[1] + (b[1] - a[1]) * run / seg
+                for i in (-1, 0, 1):
+                    for j in (-1, 0, 1):
+                        cells.setdefault((int(q[0] // 8) + i, int(q[1] // 8) + j), []).append(q)
+                run += 11.0
+            run -= seg
+
+    def pixel(x, y):
+        px, py = x0 + x * k, y0 + y * k
+        paper = ui.mix(PAPER, DARK, ui.clamp((stain(x, y) - 0.40) * 2.0))
+        d = coast(px, py)
+        if any(math.dist((px, py), q[:2]) < 130 for q in isles):
+            d = max(d, rocks.coast(px, py))
+        d /= k
+        if d > 0:
+            c = ui.mix(paper, (206, 190, 150), 0.45 + 0.35 * math.exp(-d / 16.0))
+        else:
+            c = ui.mix(paper, SEA, 0.35 + 0.55 * math.exp(d / 26.0))
+            for line in (5.0, 10.0, 16.0):
+                c = ui.mix(c, INK, 0.2 * ui.clamp(1.2 - abs(-d - line - 1.5 * wave(x, y))))
+        if abs(d) < 1.8:
+            c = ui.mix(c, INK, 0.85 * ui.clamp(1.8 - abs(d)))
+        past = max(0.0, y0e - py, py - y1e) if px > x0e else 0.0
+        c = ui.mix(c, ui.mix(paper, SEA, 0.3), ui.clamp(past / 70.0))     # дальше берег Колыбели ещё не снят с карты мира
+        for q in cells.get((int(x // 8), int(y // 8)), ()):
+            c = ui.mix(c, INK, 0.7 * ui.cover(math.dist((x, y), q) - 1.8))
+        shade = 1.0 + 0.05 * (grain(x, y) - 0.5) - 0.35 * math.exp(-min(x, y, w - x, h - y) / 26.0)
+        return tuple(v * shade for v in c) + (1.0,)
+    os.makedirs(out, exist_ok=True)
+    ui.save(os.path.join(out, "T_UI_MapSea.png"), w, h, pixel)
+
+
 if __name__ == "__main__":
-    (make_east if "east" in sys.argv[2:] else make)(sys.argv[1])
+    (make_east if "east" in sys.argv[2:] else make_sea if "sea" in sys.argv[2:] else make)(sys.argv[1])

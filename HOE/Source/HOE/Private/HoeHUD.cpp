@@ -27,6 +27,8 @@
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeDriverSeat.h"
+#include "Interaction/HoeBench.h"
+#include "World/HoeFerry.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
 #include "World/HoeWorldClock.h"
@@ -107,6 +109,11 @@ bool AHoeHUD::OpenStand(const AHoeInteractable& Stand)
 		OpenMap(WallMap);
 		return true;
 	}
+	if (Stand.IsA<AHoeFerryMap>())
+	{
+		OpenMap(nullptr, AHoeDistrictMap::FindSea(GetWorld()));
+		return true;
+	}
 	const EHoeBookPage Page = HoeBook::GetStandPage(Stand);
 	if (Page == EHoeBookPage::Count)
 	{
@@ -171,15 +178,11 @@ const AHoeDistrictMap* AHoeHUD::FindDistrictMap()
 {
 	const APawn* Pawn = GetOwningPawn();
 	const AHoeDistrictMap* Known = DistrictMap.Get();
-	// Лист меняется, только когда игрок сошёл с прежнего.
-	if (!Known || (Pawn && Known->GetDistanceTo(FVector2D(Pawn->GetActorLocation())) > 0.0))
+	const AHoeDistrictMap* Found = AHoeDistrictMap::Find(GetWorld(), Pawn ? Pawn->GetActorLocation() : FVector::ZeroVector, Known);
+	if (Found != Known)
 	{
-		const AHoeDistrictMap* Found = AHoeDistrictMap::Find(GetWorld(), Pawn ? Pawn->GetActorLocation() : FVector::ZeroVector);
-		if (Found != Known)
-		{
-			DistrictMap = Found;
-			CurrentDistrict = INDEX_NONE;
-		}
+		DistrictMap = Found;
+		CurrentDistrict = INDEX_NONE;
 	}
 	return DistrictMap.Get();
 }
@@ -191,19 +194,20 @@ void AHoeHUD::ToggleMap()
 		CloseMap();
 		return;
 	}
-	OpenMap(nullptr);
+	OpenMap();
 }
 
-void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap)
+void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap, const AHoeDistrictMap* Sheet)
 {
 	APawn* Pawn = GetOwningPawn();
-	const AHoeDistrictMap* Map = FindDistrictMap();
+	const AHoeDistrictMap* Map = Sheet ? Sheet : FindDistrictMap();
 	if (!Pawn || !Map || !Map->HasMap() || !GetWorld()->GetGameViewport() || !PlayerOwner || Book.IsValid() || MapWindow.IsValid())
 	{
 		return;
 	}
 	SAssignNew(MapWindow, SHoeMap, Pawn, Map, MapGoal)
 		.WallMap(WallMap)
+		.FixedSheet(Sheet != nullptr)
 		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseMap));
 	ShowWindow(MapWindow.ToSharedRef());
 }
@@ -512,13 +516,26 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		Y += DrawLabel(Toast.Text, 13, 40.0f, Y, Color, 0.0f, 560.0f) + 12.0f;
 	}
 
+	// Пассажиру парома: куда идёт судно и когда придёт.
+	if (const AHoeFerry* Ferry = AHoeFerry::FindUnder(&Character))
+	{
+		const FString Text = Ferry->GetBoardText();
+		const float Width = MeasureLabel(Text, 16).X + 60.0f;
+		DrawPlate(TEXT("Plate"), 960.0f - Width * 0.5f, 786.0f, Width, 0.5f);
+		DrawLabel(Text, 16, 960.0f, 800.0f, Brass, 0.5f);
+	}
+
 	// Внизу по центру: что сделает E.
 	const double Now = GetWorld()->GetTimeSeconds();
 	if (Now >= NextTargetCheck)
 	{
 		NextTargetCheck = Now + 0.15;
 		const UHoeInteractableRegistry* Registry = GetWorld()->GetSubsystem<UHoeInteractableRegistry>();
-		AHoeInteractable* Target = Registry ? Registry->FindNearest(Character.GetActorLocation(), 300.0f) : nullptr;
+		AHoeInteractable* Target = AHoeBench::FindUnder(&Character);
+		if (!Target && Registry)
+		{
+			Target = Registry->FindNearest(Character.GetActorLocation(), 300.0f);
+		}
 		// Машинисту подсказывает его панель.
 		NearbyTarget = Target && !Seat && Target->CanInteract(&Character) ? Target : nullptr;
 	}
@@ -816,7 +833,8 @@ void AHoeHUD::DrawMinimap(const APawn& Pawn)
 	// В поезде видно дальше: на ходу 600 м мелькнули бы за полминуты.
 	const UPrimitiveComponent* Floor = Pawn.GetMovementBase();
 	const double Speed = FMath::Max(Pawn.GetVelocity().Size2D(), Floor && Floor->GetOwner() ? Floor->GetOwner()->GetVelocity().Size2D() : 0.0);
-	MinimapReachCm = FMath::FInterpTo(MinimapReachCm, Speed > 1200.0 ? 280000.0 : 120000.0, static_cast<double>(GetWorld()->GetDeltaSeconds()), 1.5);
+	// В море на малой карте должен быть виден хотя бы один берег.
+	MinimapReachCm = FMath::FInterpTo(MinimapReachCm, Map->IsSeaSheet() ? 1200000.0 : Speed > 1200.0 ? 280000.0 : 120000.0, static_cast<double>(GetWorld()->GetDeltaSeconds()), 1.5);
 
 	const float Scale = GetUiScale();
 	const FVector2D Middle(GetAnchoredX(MiddleX, 1.0f), MiddleY * Scale);
@@ -846,7 +864,7 @@ void AHoeHUD::DrawMinimap(const APawn& Pawn)
 	Disc.BlendMode = SE_BLEND_Opaque;
 	Canvas->DrawItem(Disc);
 
-	if (const AHoeRailNetwork* Network = AHoeRailNetwork::Find(GetWorld()))
+	if (const AHoeRailNetwork* Network = Map->IsSeaSheet() ? nullptr : AHoeRailNetwork::Find(GetWorld()))
 	{
 		const FVector2D Shift = FVector2D(Network->GetActorLocation()) - Here;
 		const double ReachSq = FMath::Square(MinimapReachCm * 0.98);

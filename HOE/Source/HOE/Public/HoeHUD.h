@@ -45,8 +45,8 @@ protected:
 private:
 	void ToggleBook();
 	void ToggleMap();
-	/** WallMap: карта путей в вагоне, по ней выбирают станцию; nullptr: обычная карта. */
-	void OpenMap(const AHoeTrainMap* WallMap);
+	/** WallMap: карта путей в вагоне, по ней выбирают станцию. Sheet: лист, который не меняется по месту игрока. Без них обычная карта. */
+	void OpenMap(const AHoeTrainMap* WallMap = nullptr, const AHoeDistrictMap* Sheet = nullptr);
 	void CloseMap();
 	void ToggleDebugLines();
 

@@ -48,6 +48,8 @@
 #include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Train/HoeDriverSeat.h"
+#include "Interaction/HoeBench.h"
+#include "World/HoeFerry.h"
 #include "Train/HoeTrainMap.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Contracts/HoeSurveyBeacon.h"
@@ -356,6 +358,18 @@ void AHoeCharacter::BaseChange()
 			}
 		}
 	}
+	else if (AHoeFerry* Ferry = Cast<AHoeFerry>(BaseActor))
+	{
+		// Паром сам переносит пассажиров в своём тике: шаг и камера считаются после него.
+		bOnTrainDeck = false;
+		GetCharacterMovement()->AddTickPrerequisiteActor(Ferry);
+		if (CameraBoom)
+		{
+			CameraBoom->AddTickPrerequisiteActor(Ferry);
+			CameraBoom->AddTickPrerequisiteComponent(GetCharacterMovement());
+			CameraBoom->bEnableCameraLag = false;
+		}
+	}
 	else if (BaseActor != nullptr)
 	{
 		bOnTrainDeck = false;
@@ -653,6 +667,10 @@ void AHoeCharacter::Jump()
 		Seat->HandleWhistleInput();
 		return;
 	}
+	if (const AHoeFerry* Ferry = AHoeFerry::FindUnder(this); Ferry && Ferry->IsFast())
+	{
+		return;
+	}
 	Super::Jump();
 }
 
@@ -847,7 +865,8 @@ void AHoeCharacter::OnParry(const FInputActionValue& Value)
 
 void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 {
-	if (!AHoeDriverSeat::FindUnder(this))
+	const AHoeFerry* Ferry = AHoeFerry::FindUnder(this);
+	if (!AHoeDriverSeat::FindUnder(this) && !AHoeBench::FindUnder(this) && !(Ferry && Ferry->IsFast()))
 	{
 		Combat->TryDodge(GetLastMovementInputVector());
 	}
@@ -893,7 +912,11 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 
 	// Контекстное кольцо: ближайший интерактив в 3 м (диегетика без этикеток — docs/03 §9).
 	const UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>();
-	AHoeInteractable* Target = Registry ? Registry->FindNearest(GetActorLocation(), 300.0f) : nullptr;
+	AHoeInteractable* Target = AHoeBench::FindUnder(this);
+	if (!Target && Registry)
+	{
+		Target = Registry->FindNearest(GetActorLocation(), 300.0f);
+	}
 	if (Target && Target->CanInteract(this))
 	{
 		// Стойка с выбором открывает страницу книги, действие выполнит её кнопка (docs/40).

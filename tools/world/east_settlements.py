@@ -9,6 +9,7 @@
   customs    таможенный остров: форт, посёлок, маяк и мачта на террасе, внизу причал парома
 Остальное собирают образцы запада из settlements.py, дома заменяет dress().
 """
+import bisect
 import math
 import os
 import sys
@@ -17,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import east  # noqa: E402
 import east_terrain as et  # noqa: E402
 import settlements as st  # noqa: E402
+import west  # noqa: E402
 import west_crafts as cr  # noqa: E402
 import west_settlements as ws  # noqa: E402
 import west_terrain as wt  # noqa: E402
@@ -111,7 +113,6 @@ def port(p, houses):
     p.add("Ship", *polar(20, R - 12), 110)
     p.add("Ship", *polar(42, R - 12), 132)
     p.add("Ship", *polar(330, 70), -70)
-    p.add("Ferry", *polar(-28, R - BOW - 1.5), -28 - 90)         # второй паром ждёт рейса
     for k in range(13):
         g = 20.0 + 11.5 * k + p.rng.uniform(-2, 2)
         if min(abs(g - x) for x in ROADS + CUTS) > 3.5:
@@ -420,38 +421,174 @@ def level(t, p):
 
 
 # ---------------------------------------------------------------------------
-# Паром: (код причала, куда, место будки и её угол, плата, секунды, путь в сантиметрах UE)
+# Паром: две линии с пересадкой на острове, на западной четыре судна, на восточной два. Ходят по часам мира (AHoeFerry).
+# Минуты здесь мировые, одна идёт 5 секунд: западный рейс 70 минут игрока в пути, восточный 30, у причала 10.
+# Судно западной линии отходит раз в 960, восточной раз в 480 (AHoeFerry::GetSlotMinutes), вторая западная пара на 480 позже первой: у острова линии всегда сходятся.
 # ---------------------------------------------------------------------------
+FERRY = dict(sail=(840.0, 360.0), dock=120.0, key=0.4)         # ход по линиям, стоянка, шаг записи пути
+SHIPS = (("Мгла", "Вереск", "Прибой", "Бакен"), ("Чайка", "Поморка"))   # суда по линиям с запада на восток; в каноне есть только «Мгла» и «Вереск», остальные имена предложены
+SLOW = 6.0                                  # малый ход у причала, м/с
+TURN = 6.0                                  # поворот на ходу, градусов в секунду
+LANE = 110.0                                # расхождение встречных судов: сдвиг каждого вправо от оси, м
+BERTH, BOOTH = 206.0, 199.5                 # места судна и кассы на моле, градусы
+MAP_GAP = 3.9                               # от кассы до карты паромов, м
+SHORE_KM = 2.0                              # дальше от берега открытое море
+ISLE_U = (-40.0, 40.0)                      # причалы острова: западная линия и восточная; середина судна
+
+
 def smooth_way(pts):
     """Срезать углы (Чайкин): сплайн с длинным плечом рядом с коротким выносит путь на берег."""
     for _ in range(5):
         pts = pts[:1] + [(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f) for a, b in zip(pts, pts[1:]) for f in (0.25, 0.75)] + pts[-1:]
     out = pts[:1]
     for q in pts[1:-1]:
-        if math.dist(q, out[-1]) > 600 and math.dist(q, pts[-1]) > 600:
+        if math.dist(q, out[-1]) > 300 and math.dist(q, pts[-1]) > 300:
             out.append(q)
-    return [(x, y, SEA) for x, y in out + pts[-1:]]
+    return out + pts[-1:]
 
 
-def ferries(city, isle):
-    to = isle.to_ue
-    half = st.Plan("L1", "Полукружье", "harbour", 3, 0).place(east.Province().to_ue(*ws.HARBOUR[2]), 0.0, -1)
-    px = east.Province().to_ue
+def west_harbour():
+    return st.Plan("L1", "Полукружье", "harbour", 3, 0).place(east.Province().to_ue(*ws.HARBOUR[2]), 0.0, -1)
 
-    def berth(plan, g):
-        """Паром у внутренней стенки мола, носом к выходу."""
-        return [plan.to_ue(*polar(g, R - BOW)), plan.to_ue(*polar(g + 10, R - BOW - 1)), plan.to_ue(*polar(g + 24, R - 26)), plan.to_ue(*polar(g + 46, R - 48))]
-    west_out = berth(half, 206) + [half.to_ue(8, -R - 60), half.to_ue(30, -R - 900), px(345, 905), px(520, 940), px(800, 945), px(1060, 920), px(1260, 800), px(1390, 500), px(1470, 100), px(1540, -300)]
-    west_in = [to(-340, 560), to(-190, 400), to(-110, 290), to(-70, 229 + BOW), to(-30, 229 + BOW)]
-    east_out = berth(city, 206) + [city.to_ue(8, -R - 60), city.to_ue(30, -R - 700), px(1960, -190), px(1800, -330)]
-    east_in = [to(420, 620), to(230, 420), to(130, 290), to(76, 229 + BOW), to(36, 229 + BOW)]
-    a, b = smooth_way(west_out + west_in), smooth_way(east_out + east_in)
 
-    def stand(plan, g):
-        u, v = polar(g, R + 4.0)
-        return plan.to_ue(u, v), plan.yaw(g + 180)
-    return [("L1", "Таможенный остров", *stand(half, 203), 15, 360.0, a), ("T2w", "Полукружье", to(-30, 224.0), isle.yaw(90), 0, 360.0, a[::-1]),
-            ("P0", "Таможенный остров", *stand(city, 203), 15, 240.0, b), ("T2e", "Мглистая Пристань", to(36, 224.0), isle.yaw(90), 0, 240.0, b[::-1])]
+def ferry_ways(city, isle):
+    """Оси пути: Полукружье - остров, остров - Пристань."""
+    to, half, px = isle.to_ue, west_harbour(), east.Province().to_ue
+
+    def berth(plan):
+        g = BERTH
+        return [plan.to_ue(*polar(g, R - BOW)), plan.to_ue(*polar(g + 10, R - BOW - 3)), plan.to_ue(*polar(g + 24, R - 32)), plan.to_ue(*polar(g + 46, R - 56))]
+    quay = 229 + BOW
+    a = berth(half) + [half.to_ue(8, -R - 60), half.to_ue(30, -R - 900), px(345, 905), px(520, 940), px(800, 945), px(1060, 920), px(1260, 800), px(1390, 500), px(1470, 100), px(1540, -300),
+                       to(-340, 560), to(-190, 400), to(-150, 290), to(-95, quay), to(ISLE_U[0], quay)]
+    b = berth(city) + [city.to_ue(8, -R - 60), city.to_ue(30, -R - 700), px(1960, -190), px(1800, -330), to(420, 620), to(230, 420), to(150, 290), to(95, quay), to(ISLE_U[1], quay)]
+    return smooth_way(a), smooth_way(b)[::-1]
+
+
+def shores():
+    """Расстояние до берега любого материка, в пикселях карты: больше нуля на суше."""
+    lands = []
+    for kind, province in ((wt.Terrain, west.Province()), (et.Terrain, east.Province())):
+        s = type("Shape", (kind,), {"__init__": lambda self: None})()
+        s.p = province
+        s._coast()
+        lands.append(s)
+    return lambda px, py: max(s.coast(px, py) - math.hypot(max(s.x0 - px, 0, px - s.x0 - s.w), max(s.y0 - py, 0, py - s.y0 - s.h)) for s in lands)
+
+
+def open_sea(city, isle):
+    """Точки паромной линии через 500 м, где до материков дальше SHORE_KM, а до острова 2 км: здесь карта показывает только очертания."""
+    coast, p, out = shores(), east.Province(), []
+    for way in ferry_ways(city, isle):
+        run = 0.0
+        for a, b in zip(way, way[1:]):
+            seg = math.dist(a, b)
+            while run < seg:
+                q = (a[0] + (b[0] - a[0]) * run / seg, a[1] + (b[1] - a[1]) * run / seg)
+                if coast(*p.to_map(*q)) * p.cm < -SHORE_KM * 1e5 and math.dist(q, isle.origin) > 200000:
+                    out.append(q)
+                run += 50000.0
+            run -= seg
+    return out
+
+
+def ferry_booths(city, isle):
+    """Кассы и карты у них: (линия, восточный ли конец, место кассы, угол, место карты). Лицом к судну, карта с той стороны, где нет трапа."""
+    half, rows = west_harbour(), []
+    for line, east_end, plan in ((0, False, half), (0, True, None), (1, False, None), (1, True, city)):
+        if plan:
+            at, yaw = plan.to_ue(*polar(BOOTH, R + 4.0)), plan.yaw(BOOTH + 180)
+            board = plan.to_ue(*polar(BOOTH + math.degrees(MAP_GAP / (R + 4.0)), R + 4.0))
+        else:
+            u = ISLE_U[line]
+            at, yaw = isle.to_ue(u, 224.0), isle.yaw(90)
+            board = isle.to_ue(u + (MAP_GAP if line else -MAP_GAP), 224.0)
+        rows.append((line, east_end, at, yaw, board))
+    return rows
+
+
+def ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def ferry_leg(way, minutes):
+    """Путь одного перехода: точки (x, y, курс) через FERRY["key"] минут. Судно отходит кормой и разворачивается в гавани."""
+    run = [0.0]
+    for a, b in zip(way, way[1:]):
+        run.append(run[-1] + math.dist(a, b) / 100)
+    total, seconds = run[-1], minutes * 5.0
+
+    def axis(s):
+        s = min(max(s, 0.0), total)
+        lo = min(max(bisect.bisect_right(run, s) - 1, 0), len(run) - 2)
+        f = (s - run[lo]) / (run[lo + 1] - run[lo])
+        return way[lo][0] + (way[lo + 1][0] - way[lo][0]) * f, way[lo][1] + (way[lo + 1][1] - way[lo][1]) * f
+
+    def heading(s, reach=12.0):
+        a, b = axis(s - reach), axis(s + reach)
+        n = math.dist(a, b)
+        return (b[0] - a[0]) / n, (b[1] - a[1]) / n
+
+    def place(s):
+        side = LANE * 100 * min(ease((s - 400) / 700), ease((total - s - 400) / 700))
+        (x, y), h = axis(s), heading(s, 60.0 if side else 12.0)
+        return x - h[1] * side, y + h[0] * side
+
+    # На дуге ход такой, чтобы палуба поворачивала не быстрее TURN; перед дугой сбавляет заранее.
+    turns = [heading(5.0 * i, 25.0) for i in range(int(total / 5) + 2)]
+    caps = [math.radians(TURN) * 5.0 / max(1e-5, abs(math.asin(max(-1.0, min(1.0, a[0] * b[1] - a[1] * b[0]))))) for a, b in zip(turns, turns[1:])]
+    for order in (range(1, len(caps)), range(len(caps) - 2, -1, -1)):
+        back = -1 if order.step > 0 else 1
+        for i in order:
+            caps[i] = min(caps[i], caps[i + back] + 0.5)
+
+    def speed(s, top):
+        v = min(top, max(SLOW, caps[min(int(s / 5), len(caps) - 1)]))
+        for d in (s, total - s):
+            v = min(v, SLOW + (top - SLOW) * max(0.0, d - 260.0) / 1500.0, math.sqrt(0.5 * d + 0.01) if d < 80 else top)
+        return v
+
+    def trip(top):
+        s, t, out = 0.0, 0.0, [(0.0, 0.0)]
+        while total - s > 1e-6:
+            ds = min(0.5 if min(s, total - s) < 60 else 5.0, total - s)
+            t += ds / speed(s + ds / 2, top)
+            s += ds
+            out.append((t, s))
+        return out
+    lo, hi = SLOW, 400.0
+    for _ in range(26):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if trip(mid)[-1][0] > seconds else (lo, mid)
+    line = trip(hi)
+    times = [q[0] for q in line]
+    n, keys, yaw = round(minutes / FERRY["key"]), [], None
+    a, b = heading(70.0), heading(240.0)        # разворот против изгиба пути: вместе они кружили бы палубу вдвое быстрее
+    spin = 180.0 if a[0] * b[1] - a[1] * b[0] > 0 else -180.0
+    for k in range(n + 1):
+        t = times[-1] * k / n
+        i = min(max(bisect.bisect_right(times, t) - 1, 0), len(line) - 2)
+        s = line[i][1] + (line[i + 1][1] - line[i][1]) * (t - times[i]) / (times[i + 1] - times[i])
+        if 12.0 < s < total - 12.0:
+            a, b = place(s - 10.0), place(s + 10.0)
+        else:                               # у стенки курс вдоль неё
+            a, b = (axis(0), axis(12.0)) if s <= 12.0 else (axis(total - 12.0), axis(total))
+        turn = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        turn += spin * (1 - ease((s - 70.0) / 170.0))
+        yaw = turn if yaw is None else yaw + (turn - yaw + 180.0) % 360.0 - 180.0
+        keys.append((*place(s), yaw))
+    return keys, hi
+
+
+def ferry_keys(city, isle):
+    """По линиям: (путь на восток, путь на запад), и полный ход на каждом, м/с."""
+    out, tops = [], []
+    for way, minutes in zip(ferry_ways(city, isle), FERRY["sail"]):
+        (there, v0), (back, v1) = ferry_leg(way, minutes), ferry_leg(way[::-1], minutes)
+        out.append((there, back))
+        tops.append((v0, v1))
+    return out, tops
 
 
 # ---------------------------------------------------------------------------
@@ -483,19 +620,53 @@ def check(t, plans):
     return bad
 
 
-def check_ferries(lands, lines):
-    """Паром не идёт по суше. lands: рельефы, под которыми лежит путь."""
-    bad = []
-    for code, title, _, _, _, _, way in lines[::2]:
-        line = [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for a, b in zip(way, way[1:]) for n in [math.ceil(math.dist(a, b) / 5000)] for k in range(n)]
-        for q in line:
-            if min(math.dist(q, way[0][:2]), math.dist(q, way[-1][:2])) < 22000:     # у причалов вода вырезана площадками
-                continue
-            for t in lands:
-                if t.coast(*t.p.to_map(*q[:2])) * t.p.cm > -1500 and getattr(t, "inside", lambda *_: True)(*q[:2]):
-                    bad.append("паром %s «%s» задевает берег у (%.0f, %.0f)" % (code, title, *t.p.to_map(*q[:2])))
-                    break
-    return bad
+HULL = ((2300, 0), (-2300, 370), (-2300, -370), (900, 430), (900, -430), (-540, 690), (-540, -690), (-900, 690), (-900, -690))
+
+
+def check_ferries(lands, rocks, city, isle, lines):
+    """Суда не идут по суше, не задевают стенок и друг друга, рейсы сходятся у причалов."""
+    bad, harbours = [], (city, west_harbour())
+    ends = [way[k] for pair in lines for way in pair for k in (0, -1)]
+    for line, pair in enumerate(lines):
+        for name, way in zip(("%d на восток" % line, "%d на запад" % line), pair):
+            for k, (x, y, yaw) in enumerate(way):
+                c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+                for plan in (*harbours, isle):
+                    if math.dist((x, y), plan.origin) > (90000 if plan is isle else 30000):
+                        continue
+                    for u, v in HULL:
+                        hx, hy = x + u * c - v * s, y + u * s + v * c
+                        dx, dy = (hx - plan.origin[0]) / 100, (hy - plan.origin[1]) / 100
+                        pu, pv = dx * math.cos(plan.angle) + dy * math.sin(plan.angle), plan.flip * (dy * math.cos(plan.angle) - dx * math.sin(plan.angle))
+                        if plan is isle:            # вода у причала вырезана площадкой, дальше естественный берег
+                            dug = pv > 229.5 and math.hypot(pu - min(95, max(-95, pu)), pv - 277) < 47.5
+                            if not dug and rocks.coast(*rocks.p.to_map(hx, hy)) * rocks.p.cm > -400:
+                                bad.append("паром %s у острова на мели: минута %.1f, (%.0f, %.0f)" % (name, k * FERRY["key"], pu, pv))
+                            continue
+                        g = math.degrees(math.atan2(pv, pu))
+                        if math.hypot(pu, pv) > R - 0.3 and not -116.0 < g < -60.0 and math.hypot(pu, pv) < R + 25:
+                            bad.append("паром %s задевает стенку %s: минута %.1f" % (name, plan.code, k * FERRY["key"]))
+                if min(math.dist((x, y), q[:2]) for q in ends) < 22000:      # у причалов вода вырезана площадками
+                    continue
+                for t in lands:
+                    if t.coast(*t.p.to_map(x, y)) * t.p.cm > -1500 and getattr(t, "inside", lambda *_: True)(x, y):
+                        bad.append("паром %s задевает берег у (%.0f, %.0f)" % (name, *t.p.to_map(x, y)))
+                        break
+        for a, b in ((pair[0][0], pair[1][-1]), (pair[0][-1], pair[1][0])):
+            if math.dist(a[:2], b[:2]) > 5 or abs((a[2] - b[2] + 180) % 360 - 180) > 0.5:
+                bad.append("рейсы линии %d не сходятся у причала: %.0f см, %.1f градуса" % (line, math.dist(a[:2], b[:2]), (a[2] - b[2] + 180) % 360 - 180))
+    # Полный круг: западное судно туда и обратно, восточное дважды.
+    wait = round(FERRY["dock"] / FERRY["key"])
+    (a, b), (c, d) = [[way + way[-1:] * (wait - 1) for way in pair] for pair in lines]
+    half = len(a) // 2
+    late = [w[half:] + w[:half] for w in (a + b, b + a)]
+    ways = [a + b, b + a, *late, (c + d) * 2, (d + c) * 2]
+    if len({len(w) for w in ways}) > 1:
+        bad.append("рейсы линий не кратны друг другу")
+    gap = min((math.dist(p[k][:2], q[k][:2]) / 100, k * FERRY["key"]) for n, p in enumerate(ways) for q in ways[n + 1:] for k in range(min(len(p), len(q))))
+    if gap[0] < 70:
+        bad.append("паромы сходятся на %.0f м" % gap[0])
+    return bad, gap
 
 
 if __name__ == "__main__":
@@ -507,12 +678,14 @@ if __name__ == "__main__":
         print("%s «%s» %s, домов %d, предметов %d, мостков %d, площадки %s" % (s.code, s.title, s.kind, len(s.houses()), len(s.items), len(s.deck_line),
                                                                            [round((z - SEA) / 100, 1) for z in s.levels if not isinstance(z, list)]))
     print("мостов через реки %d, не поместилось домов Пристани %d" % (own[-1].count, own[0].left))
-    lines = ferries(own[0], far[2])
-    for f in lines:
-        print("паром %s -> %s: %.1f км, %.0f с" % (f[0], f[1], sum(math.dist(a, b) for a, b in zip(f[6], f[6][1:])) / 1e5, f[5]))
+    keys, tops = ferry_keys(own[0], far[2])
+    for way, what in zip(ferry_ways(own[0], far[2]), ("Полукружье - остров", "остров - Пристань")):
+        print("паром %s: %.1f км" % (what, sum(math.dist(a, b) for a, b in zip(way, way[1:])) / 1e5))
     shape = wt.Terrain()
     shape.inside = lambda x, y: shape.p.to_map(x, y)[0] < 1245
-    problems = check(land, own) + check(rocks, far) + check_ferries([land, rocks, shape], lines)
+    wrong, gap = check_ferries([land, rocks, shape], rocks, own[0], far[2], keys)
+    print("полный ход %s м/с, ближе всего суда сходятся на %.0f м в минуту %.1f" % ([round(v) for pair in tops for v in pair], *gap))
+    problems = check(land, own) + check(rocks, far) + wrong
     if len(sys.argv) > 1:
         st.draw_svg(own + far, sys.argv[1])
     print("\n".join(problems) or "правило соблюдено")

@@ -348,95 +348,239 @@ def peat_stack():
 # ---------------------------------------------------------------------------
 # Паром
 # ---------------------------------------------------------------------------
-def rail(m, pts, z):
+# Размеры знает AHoeFerry: палубы, калитки, скамьи и колёса. Менять вместе.
+DECK, UPPER, TOP = 330.0, 607.0, 863.0
+GATE_X, GATE_Y = 900.0, 404.0
+FERRY_BENCHES = [(60, -296, DECK, 90), (300, -296, DECK, 90), (60, 296, DECK, -90), (300, 296, DECK, -90), (-195, 0, DECK, 0), (-1020, -296, DECK, 90), (-1020, 296, DECK, -90),
+                 (-895, 0, DECK, 180), (-40, -216, UPPER, 90), (-40, 216, UPPER, -90), (187, -175, UPPER, 0), (187, 175, UPPER, 0), (-545, -45, TOP, -90), (-545, 45, TOP, 90), (-915, 0, TOP, 180)]
+
+
+def rail(m, pts, z=0.0):
+    """Леер по точкам (x, y) на высоте z или (x, y, z)."""
+    pts = [q if len(q) == 3 else (*q, z) for q in pts]
     for a, b in zip(pts, pts[1:]):
         for dz in (50, 104):
-            m.tube("PaintCream", (*a, z + dz), (*b, z + dz), 3, 3, 4)
-        n = max(1, round(math.dist(a, b) / 170))
-        for k in range(n):
-            x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
-            m.box("PaintCream", (x, y, z + 52), (6, 6, 104))
+            m.tube("PaintCream", (a[0], a[1], a[2] + dz), (b[0], b[1], b[2] + dz), 3, 3, 4)
+        n = max(1, round(math.dist(a[:2], b[:2]) / 170))
+        for k in range(n + 1):
+            x, y, h = (a[i] + (b[i] - a[i]) * k / n for i in range(3))
+            m.box("PaintCream", (x, y, h + 52), (6, 6, 104))
+
+
+def bench(m, x, y, z, yaw, soft):
+    """Скамья на троих лицом на +X, 190 см."""
+    b = Mesh(int(x) % 97)
+    for s in (-1, 0, 1):
+        b.box("CabWood", (0, s * 88, 20), (42, 6, 40))
+    b.box("CabWood", (0, 0, 41), (46, 192, 6))
+    b.box("CabWood", (-23, 0, 74), (6, 192, 62))
+    if soft:
+        for k in (-1, 0, 1):
+            b.box("RedCloth", (2, k * 62, 47), (42, 58, 8))
+            b.box("RedCloth", (-18, k * 62, 78), (6, 58, 44))
+    for s in (-1, 1):
+        b.box("Brass", (4, s * 94, 62), (40, 5, 5))
+        b.box("Brass", (22, s * 94, 51), (5, 5, 24))
+    kit.merge(m, b, (x, y, z), yaw)
+
+
+def cabin(m, x0, x1, half, z, h, n, casing):
+    """Салон с проходом насквозь: стены с окнами, двери в торцах, кожух машины посередине."""
+    side, w = (x1 - x0) / n, 96.0
+    for s in (-1, 1):
+        wins = [x0 + (k + 0.5) * side for k in range(n)]
+        kit.slab_wall(m, "PaintCream", x0, x1, s * half, z, z + h, [(x - w / 2, x + w / 2, z + 92, z + 192) for x in wins])
+        for x in wins:
+            for dx in (-w / 2, 0, w / 2):
+                m.box("CabWood", (x + dx, s * half, z + 142), (6, 22, 106))
+            for dz in (92, 166, 192):
+                m.box("CabWood", (x, s * half, z + dz), (w + 10, 22, 6))
+        a, b = x0 + 8, x1 - 8                                # панель изнутри
+        m.box("CabWood", ((a + b) / 2, s * (half - 10), z + 42), (b - a, 4, 84))
+        m.box("Brass", ((a + b) / 2, s * (half - 11), z + 86), (b - a, 6, 4))
+    for x, o in ((x0, -1), (x1, 1)):
+        for s in (-1, 1):
+            y0, y1 = 60.0, half + 8
+            win = (y0 + y1) / 2 + 12
+            for lo, hi, za, zb in ((y0, win - 40, 0, h), (win + 40, y1, 0, h), (win - 40, win + 40, 0, 92), (win - 40, win + 40, 192, h)):
+                m.box("PaintCream", (x, s * (lo + hi) / 2, z + (za + zb) / 2), (16, hi - lo, zb - za))
+            for dy in (-40, 40):
+                m.box("CabWood", (x, s * (win + dy), z + 142), (22, 6, 106))
+            for dz in (92, 192):
+                m.box("CabWood", (x, s * win, z + dz), (22, 86, 6))
+            m.box("CabWood", (x, s * 62, z + 105), (24, 8, 210))
+        m.box("PaintCream", (x, 0, z + (h + 212) / 2), (16, 120, h - 212))
+        m.box("Brass", (x + o * 12, 0, z + 218), (8, 130, 10))
+        m.box("CabWood", (x + o * 52, 64, z + 102), (100, 6, 200))      # распахнутая дверь
+        m.box("Glow", (x + o * 52, 64, z + 145), (56, 8, 70))
+    c0, c1, ch = casing
+    m.box("CabWood", ((c0 + c1) / 2, 0, z + h / 2), (c1 - c0, 2 * ch, h))
+    for s in (-1, 1):
+        for x in (c0 + 120, (c0 + c1) / 2, c1 - 120):
+            m.box("PaintTeal", (x, s * (ch + 2), z + 130), (130, 4, 150))
+            kit.ring(m, "Brass", (x, s * (ch + 6), z + 150), 30, 4, 12, "y")
+            m.tube("Paper", (x, s * (ch + 1), z + 150), (x, s * (ch + 6), z + 150), 28, 28, 12)
+            m.box("Coal", (x + 6, s * (ch + 8), z + 158), (4, 3, 22), 0, 30)
+    m.box("RedCloth", ((c1 + x1) / 2, 0, z + 9), (x1 - c1 - 30, 96, 3))
+    m.box("RedCloth", ((c0 + x0) / 2, 0, z + 9), (c0 - x0 - 30, 96, 3))
+
+
+def table(m, x, y, z, r=24):
+    m.tube("BlackMetal", (x, y, z), (x, y, z + 6), r * 0.8, r * 0.7, 10)
+    m.tube("Brass", (x, y, z), (x, y, z + 70), 4, 4, 8)
+    m.tube("CabWood", (x, y, z + 70), (x, y, z + 75), r, r, 14)
+    m.tube("PaintCream", (x + 8, y, z + 75), (x + 8, y, z + 84), 4, 5, 8)
+    m.box("Paper", (x - 8, y + 4, z + 76), (18, 24, 1), 20)
 
 
 def ferry():
-    """Колёсный паром 46 м: нос на +X, начало на воде, палуба на 3,3 м. Пассажир стоит на баке у x = 900 (AHoePulseSled)."""
-    m, deck = Mesh(721), 330.0
+    """Колёсный паром 46 м (ref-101): нос на +X, начало на воде. Палуба с салоном, над ней прогулочная с малым салоном, наверху смотровая площадка и рубка."""
+    m, deck = Mesh(721), DECK
     ribs = wm.hull(m, 4600, 940, -240, deck + 26, "Coal", 0.36, 18)
     for a, b in zip(ribs, ribs[1:]):                # латунный пояс по борту
         for s in (2, 4):
             m.tube("Brass", (a[s][0], a[s][1] * 1.01, a[s][2] - 30), (b[s][0], b[s][1] * 1.01, b[s][2] - 30), 7, 7, 5)
             m.tube("PaintRust", (a[s][0], a[s][1] * 0.80, 6), (b[s][0], b[s][1] * 0.80, 6), 10, 10, 5)
-    for s in (2, 4):
-        rail(m, [(r[s][0], r[s][1] * 0.95) for r in ribs], deck + 14)
+    for s in (2, 4):                                # леер с проёмом под калитку
+        line = [(r[s][0], r[s][1] * 0.95, r[s][2] - 12) for r in ribs]
 
-    def house(x0, x1, half, z, h, n):
-        mid = (x0 + x1) / 2
-        m.box("PaintCream", (mid, 0, z + h / 2), (x1 - x0, 2 * half, h))
+        def at(x):
+            a, b = next((a, b) for a, b in zip(line, line[1:]) if a[0] <= x <= b[0])
+            return tuple(a[i] + (b[i] - a[i]) * (x - a[0]) / (b[0] - a[0]) for i in range(3))
+        rail(m, [q for q in line if q[0] < GATE_X - 90] + [at(GATE_X - 90)])
+        rail(m, [at(GATE_X + 90)] + [q for q in line if q[0] > GATE_X + 90])
+    rail(m, [(ribs[0][2][0] + 6, ribs[0][2][1] * 0.95, ribs[0][2][2] - 12), (ribs[0][4][0] + 6, ribs[0][4][1] * 0.95, ribs[0][4][2] - 12)])
+    casing = (-860.0, -230.0, 110.0)
+    cabin(m, -1500, 480, 330, deck, 262, 11, casing)
+    m.box("FreshWood", (-430, 0, UPPER - 8), (2140, 880, 16))
+    m.box("PaintCream", (-510, 0, UPPER - 17), (1964, 644, 4))
+    rail(m, [(-1495, 190), (-1495, -435), (635, -435), (635, 435), (-1495, 435), (-1495, 310)], UPPER)
+    for x in range(-1470, 620, 298):
         for s in (-1, 1):
-            for k in range(n):
-                em.pane(m, x0 + (k + 0.5) * (x1 - x0) / n, s * (half + 2), z + h * 0.55, "y", s, 80, 90)
-        for x, o in ((x0, -1), (x1, 1)):
-            for y in (-half * 0.6, half * 0.6):
-                em.pane(m, x + o * 2, y, z + h * 0.55, "x", o, 80, 90)
-            m.box("CabWood", (x + o * 6, 0, z + 100), (12, 110, 200))
-    house(-1750, 480, 330, deck, 260, 9)
-    m.box("FreshWood", (-620, 0, deck + 268), (2520, 880, 18))
-    edge = [(-1870, -430), (630, -430), (630, 430), (-1870, 430), (-1870, -430)]
-    rail(m, edge, deck + 277)
-    for x in range(-1800, 620, 300):
+            m.tube("PaintCream", (x, s * 428, deck), (x, s * 428, UPPER - 16), 6, 6, 6)
+            m.box("Brass", (x, s * 428, UPPER - 30), (40, 12, 12))
+    bm.stairs(m, ((-1864, 250), (1, 0), 112, 14, 26), UPPER - 280)
+    cabin(m, -1000, 150, 250, UPPER, 240, 7, casing)
+    m.box("FreshWood", (-270, 0, TOP - 8), (1560, 620, 16))
+    m.box("PaintCream", (-425, 0, TOP - 17), (1134, 484, 3))
+    rail(m, [(-1045, -240), (-1045, -305), (505, -305), (505, 305), (-1045, 305), (-1045, -120)], TOP)
+    for x in (270, 490):
         for s in (-1, 1):
-            m.tube("PaintCream", (x, s * 425, deck), (x, s * 425, deck + 262), 6, 6, 6)
-            m.box("Brass", (x, s * 425, deck + 246), (40, 12, 12))
-    house(-1300, 300, 250, deck + 277, 240, 6)
-    m.box("FreshWood", (-500, 0, deck + 525), (1800, 620, 16))
-    rail(m, [(-1390, -300), (390, -300), (390, 300), (-1390, 300), (-1390, -300)], deck + 533)
-    m.box("CabWood", (180, 0, deck + 650), (260, 340, 230))      # рубка
-    for y in (-110, 0, 110):
-        m.box("Glow", (312, y, deck + 690), (6, 90, 100))
+            m.tube("PaintCream", (x, s * 296, UPPER), (x, s * 296, TOP - 16), 6, 6, 6)
     for s in (-1, 1):
-        m.box("Glow", (180, s * 172, deck + 690), (200, 6, 100))
-    m.box("Tar", (180, 0, deck + 774), (330, 410, 18))
-    for x in (-760, -330):                                        # две трубы
-        m.tube("Brass", (x, 0, deck + 520), (x, 0, deck + 1180), 88, 82, 18)
-        m.tube("Coal", (x, 0, deck + 1180), (x, 0, deck + 1340), 86, 88, 18)
-        kit.ring(m, "BlackMetal", (x, 0, deck + 1170), 90, 8, 18)
-    for s in (-1, 1):                                             # колёса в кожухах
-        y0, y1, cx, r = s * 462, s * 690, -540, 400
+        m.tube("PaintCream", (-1036, s * 296, UPPER), (-1036, s * 296, TOP - 16), 6, 6, 6)
+    bm.stairs(m, ((-1388, -180), (1, 0), 112, 13, 26), TOP - 260)
+    # Салон: буфет, столики, лампы.
+    m.box("CabWood", (-1330, 262, deck + 52), (230, 46, 104))
+    m.box("Brass", (-1330, 262, deck + 106), (240, 56, 5))
+    m.tube("Brass", (-1380, 262, deck + 108), (-1380, 262, deck + 158), 17, 13, 12)
+    for k in range(5):
+        m.tube("PaintCream", (-1330 + 22 * k, 258, deck + 108), (-1330 + 22 * k, 258, deck + 118), 4, 5, 8)
+    m.box("CabWood", (-1330, 312, deck + 160), (220, 14, 8))
+    for k in range(9):
+        m.tube("PaintTeal" if k % 3 else "Glow", (-1425 + 23 * k, 312, deck + 164), (-1425 + 23 * k, 312, deck + 188), 5, 3, 7)
+    for y in (-292, 292):
+        table(m, 180, y, deck)
+    table(m, -1390, -250, deck, 34)
+    table(m, 100, 205, UPPER, 22)
+    table(m, 100, -205, UPPER, 22)
+    for x, y, z in ((130, 0, deck + 210), (330, -170, deck + 210), (330, 170, deck + 210), (-1180, 0, deck + 210), (-545, -220, deck + 210), (-545, 220, deck + 210), (-40, 0, UPPER + 190)):
+        kit.lantern(m, x, y, z, 16)
+    for n, (x, y, z, yaw) in enumerate(FERRY_BENCHES):
+        bench(m, x, y, z, yaw, n < 10)
+    # Рубка и трубы.
+    m.box("CabWood", (180, 0, TOP + 50), (260, 340, 100))
+    m.box("CabWood", (180, 0, TOP + 215), (260, 340, 30))
+    for y in (-110, 0, 110):
+        m.box("Glow", (306, y, TOP + 150), (6, 92, 100))
+    for s in (-1, 1):
+        m.box("Glow", (180, s * 166, TOP + 150), (200, 6, 100))
+        for x in (60, 180, 300):
+            m.box("CabWood", (x, s * 164, TOP + 150), (16, 14, 100))
+    for y in (-163, -55, 55, 163):
+        m.box("CabWood", (302, y, TOP + 150), (16, 14, 100))
+    m.box("CabWood", (56, 0, TOP + 150), (12, 340, 100))
+    m.box("PaintTeal", (48, 0, TOP + 104), (6, 100, 200))
+    m.box("Tar", (180, 0, TOP + 238), (330, 410, 16))
+    for x in (-760, -330):
+        m.tube("Brass", (x, 0, TOP - 10), (x, 0, 1510), 88, 82, 18)
+        m.tube("Coal", (x, 0, 1510), (x, 0, 1670), 86, 88, 18)
+        kit.ring(m, "BlackMetal", (x, 0, 1500), 90, 8, 18)
+    for s in (-1, 1):                                             # подзорные трубы на смотровой площадке
+        for x in (-960, 460):
+            m.tube("BlackMetal", (x, s * 262, TOP), (x, s * 262, TOP + 118), 12, 5, 8)
+            m.tube("Brass", (x - 14, s * 250, TOP + 124), (x + 10, s * 300, TOP + 134), 5, 9, 10)
+        y0, y1, cx, r = s * 462, s * 690, -540, 400                # кожухи колёс, сами колёса крутит AHoeFerry
         n = 16
-        arc = [(cx - r * math.cos(math.pi * k / n), 300 + r * math.sin(math.pi * k / n)) for k in range(n + 1)]
+        arc = [(cx - r * math.cos(math.pi * k / n), 200 + r * math.sin(math.pi * k / n)) for k in range(n + 1)]
         for (xa, za), (xb, zb) in zip(arc, arc[1:]):
-            m.face("PaintCream", [(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)], (cx, (y0 + y1) / 2, 300), 0.9)
-        m.face("Coal", [(x, y1, z) for x, z in arc], (cx, 0, 300))
-        m.box("Coal", (cx, (y0 + y1) / 2, 290), (2 * r + 260, abs(y1 - y0), 24))
+            m.face("PaintCream", [(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)], (cx, (y0 + y1) / 2, 200), 0.9)
+        m.face("Coal", [(x, y1, z) for x, z in arc], (cx, 0, 200))
+        m.face("PaintCream", [(x, y0, z) for x, z in arc], (cx, s * 900, 200), 0.8)
+        for d in (-1, 1):
+            m.box("Coal", (cx + d * (r + 65), (y0 + y1) / 2, 290), (130, abs(y1 - y0), 24))
         for k in range(1, 12):
             a = math.pi * k / 12
-            m.tube("Brass", (cx - 90 * math.cos(a), y1 + s * 5, 300 + 90 * math.sin(a)), (cx - 350 * math.cos(a), y1 + s * 5, 300 + 350 * math.sin(a)), 7, 5, 5)
+            m.tube("Brass", (cx - 90 * math.cos(a), y1 + s * 5, 200 + 90 * math.sin(a)), (cx - 350 * math.cos(a), y1 + s * 5, 200 + 350 * math.sin(a)), 7, 5, 5)
         for a0, b0 in zip(arc, arc[1:]):
             m.tube("Brass", (a0[0], y1 + s * 4, a0[1]), (b0[0], y1 + s * 4, b0[1]), 10, 10, 5)
-        for k in range(14):
-            a = 2 * math.pi * k / 14
-            x, z = cx + 330 * math.cos(a), 120 + 330 * math.sin(a)
-            if z < 290:
-                m.box("PaintRust", (x, (y0 + y1) / 2, z), (90, 190, 10), 0, math.degrees(a))
-                m.tube("BlackMetal", (cx, y0 + s * 40, 120), (x, y0 + s * 40, z), 7, 7, 5)
-                m.tube("BlackMetal", (cx, y1 - s * 40, 120), (x, y1 - s * 40, z), 7, 7, 5)
     m.tube("FreshWood", (1500, 0, deck), (1500, 0, 1750), 17, 9, 8)      # мачта с флагом
     m.box("RedCloth", (1390, 0, 1660), (200, 4, 130))
-    m.tube("Coal", (1500, 0, 1700), (2240, 0, 470), 2.5, 2.5, 4)
+    m.tube("Coal", (1500, 0, 1700), (2240, 0, 500), 2.5, 2.5, 4)
     m.tube("Coal", (1500, 0, 1700), (-330, 0, 1500), 2.5, 2.5, 4)
-    for x, y in ((700, -250), (700, 250), (1300, -220), (1300, 220), (-2000, -230), (-2000, 230)):
+    for x, y in ((700, -250), (700, 250), (1300, -220), (1300, 220), (-2000, -230), (-2000, 120)):
         m.tube("BlackMetal", (x, y, deck), (x, y, deck + 200), 5, 4, 6)
         kit.lantern(m, x, y, deck + 250, 4)
-    for x, y, k in ((1080, 260, 0), (1150, -270, 1), (1600, 130, 2), (-2000, 0, 3)):     # груз на баке
+    for x, y, k in ((1230, 140, 0), (1330, -160, 1), (1660, 90, 2), (-2080, -60, 3)):     # груз на баке
         for j in range(3):
-            m.box("FreshWood" if (j + k) % 2 else "Canvas", (x + 70 * (j % 2), y + (30 if j == 2 else 0), deck + 36 + 66 * (j // 2)), (66, 66, 64), 9 * j + 20 * k)
+            m.box("FreshWood" if (j + k) % 2 else "Canvas", (x + 70 * (j % 2), y + (30 if j == 2 else 0), deck + 46 + 66 * (j // 2)), (66, 66, 64), 9 * j + 20 * k)
+    return m
+
+
+def ferry_wheel():
+    """Гребное колесо: ось вдоль Y, начало в середине."""
+    m = Mesh(723)
+    m.tube("BlackMetal", (0, -110, 0), (0, 110, 0), 20, 20, 10)
+    for k in range(14):
+        a = 2 * math.pi * k / 14
+        x, z = 330 * math.cos(a), 330 * math.sin(a)
+        m.box("PaintRust", (x, 0, z), (90, 190, 10), 0, math.degrees(a))
+        for y in (-74, 74):
+            m.tube("BlackMetal", (0, y, 0), (x, y, z), 7, 6, 5)
+    for y in (-74, 74):
+        kit.ring(m, "BlackMetal", (0, y, 0), 300, 7, 14, "y")
+    return m
+
+
+def ferry_gate():
+    """Калитка леера, 180 см вдоль X."""
+    m = Mesh(724)
+    for z in (16, 60, 104):
+        m.box("Brass", (0, 0, z), (172, 5, 6))
+    for x in (-84, -28, 28, 84):
+        m.box("PaintTeal", (x, 0, 60), (6, 7, 92))
+    m.box("PaintTeal", (0, 0, 60), (60, 4, 60))
+    return m
+
+
+def ferry_gangway():
+    """Трап от борта на причал: начало у борта, длина 475 вдоль +X, спускается на 38 см."""
+    m, n = Mesh(725), 475.0
+    deg = -math.degrees(math.atan2(38, n))
+    m.box("FreshWood", (n / 2, 0, -13), (n + 6, 150, 8), 0, deg)
+    for k in range(1, 16):
+        m.box("Timber", (n * k / 16, 0, 10 - 38 * k / 16 - 1), (5, 140, 5), 0, deg)
     for s in (-1, 1):
-        m.box("CabWood", (620, s * 120, deck + 44), (46, 180, 8))
+        m.box("Timber", (n / 2, s * 72, -14), (n, 8, 16), 0, deg)
+        for k in range(4):
+            x = 20 + k * 130
+            m.tube("Brass", (x, s * 72, 6 - 38 * x / n), (x, s * 72, 106 - 38 * x / n), 3, 3, 6)
+        m.tube("Canvas", (20, s * 72, 102), (410, s * 72, 72), 2.5, 2.5, 5)
     return m
 
 
 def ferry_stop():
-    """Касса парома: будка, колокол, столб с расписанием, трап к борту."""
+    """Касса парома: будка, колокол, столб с расписанием."""
     m = Mesh(722)
     m.box("CabWood", (-60, 0, 118), (150, 190, 236))
     m.box("Brass", (18, 0, 96), (12, 150, 8))
@@ -455,6 +599,25 @@ def ferry_stop():
     return m
 
 
+def ferry_map():
+    """Карта пролива у кассы: щит на двух столбах под козырьком, лицом к +Y. Лист внутри рамы кладёт AHoeFerryMap (260 x 146, центр Z 160)."""
+    m = Mesh(731)
+    for s in (-1, 1):
+        m.tube("Timber", (s * 140, 0, 0), (s * 140, 0, 262), 8, 7, 8)
+        m.box("Stone", (s * 140, 0, 6), (34, 34, 12))
+        m.box("Timber", (s * 133, 6, 160), (8, 12, 162))
+        m.box("Timber", (0, 6, 160 + s * 77), (274, 12, 8))
+        m.box("Brass", (0, 9, 160 + s * 72.5), (262, 4, 2))
+        m.box("Brass", (s * 129, 9, 160), (2, 4, 147))
+        m.tube("Brass", (s * 70, 6, 250), (s * 70, 34, 252), 1.6, 1.6, 6)
+        m.tube("BlackMetal", (s * 70, 34, 254), (s * 70, 34, 244), 4, 11, 10)
+        m.blob("Glow", (s * 70, 34, 243), (6, 6, 4), 8, 5, 0)
+    m.box("PaintTeal", (0, 2, 160), (272, 6, 158))
+    m.box("PaintTeal", (0, 4, 66), (272, 5, 18))
+    m.box("Tar", (0, 8, 268), (320, 90, 6))
+    return m
+
+
 POMOR = {
     "SM_West_CanalHouseA": (lambda: canal_house(701, 900, 660, 2, 1, "Tar"), "complex"), "SM_West_CanalHouseB": (lambda: canal_house(730, 980, 860, 1, 2, "PaintRust"), "complex"),
     "SM_West_TallCrane": (tall_crane, "complex"), "SM_West_CanalBridge": (canal_bridge, "complex"), "SM_West_StarFort": (star_fort, "complex"), "SM_West_AirMast": (air_mast, "complex"),
@@ -462,4 +625,5 @@ POMOR = {
     "SM_West_BrickWall": (lambda: recolour(sm.stone_wall, {"Stone": "Brick"}), "complex"), "SM_West_BrickTower": (lambda: recolour(sm.stone_tower, {"Stone": "Brick"}), "complex"),
     "SM_West_BrickGate": (lambda: recolour(sm.stone_gate, {"Stone": "Brick"}), "complex"),
 }
-KIT = {"SM_Kit_Ferry": (ferry, "complex"), "SM_Kit_FerryStop": (ferry_stop, "none")}
+KIT = {"SM_Kit_Ferry": (ferry, "complex"), "SM_Kit_FerryStop": (ferry_stop, "none"), "SM_Kit_FerryMap": (ferry_map, "none"), "SM_Kit_FerryWheel": (ferry_wheel, "none"), "SM_Kit_FerryGate": (ferry_gate, "complex"),
+       "SM_Kit_FerryGangway": (ferry_gangway, "complex")}

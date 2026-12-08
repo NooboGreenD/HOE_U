@@ -56,6 +56,7 @@ public:
 	FString FormatDate() const;
 	/** Когда Резонанс сменится по расписанию и когда прилив Мельницы. */
 	FString FormatForecast() const;
+	static FString FormatTimeOf(double WorldDays);
 	static const TCHAR* GetDayPartName(EHoeDayPart Part);
 
 	/** Проверка и события (сервер): hoe.Time, hoe.Day, hoe.TimeSpeed. */

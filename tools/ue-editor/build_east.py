@@ -37,7 +37,7 @@ SHEET = (1250.0, -700.0, 2640.0, 960.0)     # лист карты в пиксе�
 MARSH, MEADOW, HEATH = 1 << east.MARSH, nature.MEADOW, nature.HEATH
 N, A = nature.N, nature.A
 town.PATHS.update({k[8:]: wm.MESH_DIR + "/" + k for k in pm.POMOR})
-town.PATHS.update(Boardwalk=wm.MESH_DIR + "/SM_West_Causeway", Ferry=prov.KIT + "SM_Kit_Ferry")
+town.PATHS.update(Boardwalk=wm.MESH_DIR + "/SM_West_Causeway")
 
 OAK = dict(nature.OAK, biomes=MEADOW | HEATH)
 CAP = dict(biomes=MARSH, place="ANYWHERE", step_cm=5200, salt=341, fill=0.35, min_clear_cm=300, min_scale=0.45, max_scale=0.95, tilt=4)
@@ -100,6 +100,7 @@ def build_models():
         wm.build(lack({**table, **pm.KIT}, kits), materials)
     finally:
         wm.MESH_DIR = old
+    town.kit.build_map_material("MapSea")
     log("модели готовы")
 
 
@@ -256,22 +257,31 @@ def build_rails(t):
 
 
 def build_ferry(city, isle):
-    lines = es.ferries(city, isle)
-    for k, (code, title, at, yaw, fare, seconds, way) in enumerate(lines):
-        to, turn = lines[k ^ 1][2], math.radians(lines[k ^ 1][3])           # рейс и обратный рейс стоят парой
-        land = unreal.Vector(to[0] + 200 * math.cos(turn), to[1] + 200 * math.sin(turn), wt.SEA + 450.0)
-        stop = own(w.actor(unreal.HoePulseSledStop, "Ferry_" + code, "", (*at, wt.SEA + 330.0), yaw), "Ferry")
-        nature.put(stop, ferry=True, ferry_title=title, ferry_fare=fare, ferry_seconds=seconds, ferry_landing=land, route=[unreal.Vector(*q) for q in way])
+    """Кассы с картами у причалов двух линий и шесть судов: их ведёт AHoeFerry по часам мира."""
+    lands = ([], [])
+    spot = type("Spot", (), {"code": "Ferry"})
+    for k, (line, east_end, at, yaw, board) in enumerate(es.ferry_booths(city, isle)):
         a = math.radians(yaw)
-        spot = type("Spot", (), {"code": "Ferry"})
-        town.glow(spot, "Ferry_%s_Light" % code, (at[0] + 80 * math.cos(a), at[1] + 80 * math.sin(a), wt.SEA + 600), town.AMBER, 30, 1600, 60000.0)
-    log("паром: 4 причала")
+        stop = own(w.actor(unreal.HoeFerryStop, "Ferry_Stop_%d" % k, "", (*at, wt.SEA + 330.0), yaw), "Ferry")
+        nature.put(stop, line=line, east_end=east_end)
+        own(w.actor(unreal.HoeFerryMap, "Ferry_Map_%d" % k, "", (*board, wt.SEA + 330.0), yaw - 90), "Ferry")
+        lands[line].append(unreal.Vector(at[0] + 200 * math.cos(a), at[1] + 200 * math.sin(a), wt.SEA + 335.0))
+        town.glow(spot, "Ferry_Stop_%d_Light" % k, (at[0] + 80 * math.cos(a), at[1] + 80 * math.sin(a), wt.SEA + 600), town.AMBER, 30, 1600, 60000.0)
+        town.glow(spot, "Ferry_Map_%d_Light" % k, (board[0] + 110 * math.cos(a), board[1] + 110 * math.sin(a), wt.SEA + 590), town.AMBER, 2.5, 500, 20000.0)
+    for line, ((out, back), names) in enumerate(zip(es.ferry_keys(city, isle)[0], es.SHIPS)):
+        for k, (name, way) in enumerate(zip(names, (out, back) * 2)):
+            x, y, yaw = way[0]
+            ship = own(w.always_loaded(w.actor(unreal.HoeFerry, "Ferry_Ship_%d%d" % (line, k), "", (x, y, wt.SEA), yaw)), "Ferry")
+            nature.put(ship, ship_name=name, line=line, ship_index=k, eastbound=[unreal.Vector(*q) for q in out], westbound=[unreal.Vector(*q) for q in back], landings=lands[line],
+                       sail_minutes=es.FERRY["sail"][line])
+            ship.hull.set_static_mesh(base.eal.load_asset(prov.KIT + "SM_Kit_Ferry"))
+    log("паром: 4 причала, судов %d" % sum(map(len, es.SHIPS)))
 
 
 def build_districts(t, rocks, plans, far):
     p = t.p
     a = own(w.always_loaded(w.actor(unreal.HoeDistrictMap, "Districts_East", "", (*plans[0].origin, 0))), "Places")
-    strait = [es.ferries(plans[0], far[2])[k][6] for k in (0, 2)]
+    strait = es.ferry_ways(plans[0], far[2])
     # У берега и в городах район свой, в море всё ближе точки пролива.
     sea = [q[:2] for way in strait for q in way[::4] if all(math.dist(q[:2], c) > 60000 for c in (plans[0].origin, far[2].origin))]
     rows = [(code, title, "Мглистое Поморье", sub, [p.to_ue(*east.moved(q)) for q in pts]) for code, title, sub, pts in east.DISTRICTS]
@@ -289,6 +299,17 @@ def build_districts(t, rocks, plans, far):
     nature.put(a, province_title=east.TITLE, districts=out, own_climate=True, climate=unreal.HoeBiomeId.MISTY_HARBOUR, map_art="MapEast", map_title="Пролив Пепла и Поморье", map_origin=unreal.Vector2D(x0, y0),
                map_size=unreal.Vector2D(x1 - x0, y1 - y0), marks=marks, provinces=names)
     log("районов %d, меток %d" % (len(out), len(marks)))
+    # Морской лист: в открытом море видны только очертания материков, порты линии и остров.
+    s = own(w.always_loaded(w.actor(unreal.HoeDistrictMap, "Districts_Sea", "", (*far[2].origin, 0))), "Places")
+    points = es.open_sea(plans[0], far[2])
+    d = unreal.HoeDistrict()
+    nature.put(d, id="ash_strait", title="Пролив Пепла", province="Морской путь", subtitle="паромная линия двух материков", points=[unreal.Vector2D(*points[len(points) // 2])])
+    (x0, y0), (x1, y1) = p.to_ue(*east.SEA_SHEET[:2]), p.to_ue(*east.SEA_SHEET[2:])
+    ports = [w.map_mark(title, "TOWN", at) for title, at in (("Полукружье", es.west_harbour().origin), ("Таможенный остров", far[2].origin), ("Мглистая Пристань", plans[0].origin))]
+    names = [w.map_mark(title, "LANDMARK", p.to_ue(*at)) for title, at in (("Дикобережье", (150, -60)), ("Пролив Пепла", (1640, -330)), ("Колыбель", (2300, -150)))]
+    nature.put(s, province_title="Пролив Пепла", districts=[d], own_climate=True, climate=unreal.HoeBiomeId.MISTY_HARBOUR, map_art="MapSea", map_title="Пролив Пепла",
+               map_origin=unreal.Vector2D(x0, y0), map_size=unreal.Vector2D(x1 - x0, y1 - y0), marks=ports, provinces=names, sea_points=[unreal.Vector2D(*q) for q in points])
+    log("морской лист: точек моря %d" % len(points))
 
 
 def build_fog(t, plans):
@@ -350,7 +371,7 @@ def build():
     if os.environ.get("HOE_EAST_PLACES"):
         nature.open_map()
         for a in base.actors.get_all_level_actors():
-            if TAG in [str(q) for q in a.tags] and (a.get_actor_label() == "Districts_East" or a.get_actor_label().endswith("_Fog") or a.get_actor_label().startswith("Ferry_")):
+            if TAG in [str(q) for q in a.tags] and (a.get_actor_label() in ("Districts_East", "Districts_Sea") or a.get_actor_label().endswith("_Fog") or a.get_actor_label().startswith("Ferry_")):
                 base.actors.destroy_actor(a)
         build_ferry(plans[0], far[2])
         build_districts(t, rocks, plans, far)
@@ -378,6 +399,7 @@ def build():
         graph = nature.build_graph(biome, "%s/PCG_%s_Nature" % (nature.DIR, name), layers)
         nature.place_volume(graph, "Nature_" + name, (land.grid.x0, land.grid.y0, *land.grid.size))
     sea = base.by_label("Sea")                      # одна гладь на оба материка
+    sea.modify()
     sea.set_actor_location(unreal.Vector(1000000.0, -800000.0, wt.SEA), False, True)
     sea.set_actor_scale3d(unreal.Vector(180000, 180000, 1))
     nature.save()

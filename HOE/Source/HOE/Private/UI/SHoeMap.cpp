@@ -10,6 +10,7 @@
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
+#include "World/HoeFerry.h"
 
 #include "Engine/Texture2D.h"
 #include "Engine/World.h"
@@ -31,7 +32,7 @@ namespace
 	const FLinearColor MapPaper(0.80f, 0.70f, 0.50f);
 
 	constexpr EHoeMapMarkKind Legend[] = { EHoeMapMarkKind::Train, EHoeMapMarkKind::Station, EHoeMapMarkKind::Town, EHoeMapMarkKind::Village, EHoeMapMarkKind::Shard,
-		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Goal };
+		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Ferry, EHoeMapMarkKind::Goal };
 
 	TSharedPtr<FSlateImageBrush> MakeBrush(const TCHAR* Name, const FVector2D& Size)
 	{
@@ -41,7 +42,7 @@ namespace
 
 	bool IsMainMark(EHoeMapMarkKind Kind)
 	{
-		return Kind == EHoeMapMarkKind::Station || Kind == EHoeMapMarkKind::Train || Kind == EHoeMapMarkKind::Goal;
+		return Kind == EHoeMapMarkKind::Station || Kind == EHoeMapMarkKind::Train || Kind == EHoeMapMarkKind::Ferry || Kind == EHoeMapMarkKind::Goal;
 	}
 
 	/** Издали такие метки слились бы в пятно. */
@@ -62,6 +63,18 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 	for (const FHoeMapMark& Mark : Map.Marks)
 	{
 		Out.Add({ Mark.Title, Mark.Kind, Mark.Location });
+	}
+	for (TActorIterator<AHoeFerry> It(&World); It; ++It)
+	{
+		const FVector2D Place(It->GetActorLocation());
+		if (Map.HasMap() && Map.GetDistanceTo(Place) <= 0.0)
+		{
+			Out.Add({ It->GetBoardText(), EHoeMapMarkKind::Ferry, Place });
+		}
+	}
+	if (Map.IsSeaSheet())
+	{
+		return Out;
 	}
 	for (TActorIterator<AHoeStationHub> It(&World); It; ++It)
 	{
@@ -99,6 +112,7 @@ const TCHAR* HoeMap::GetArt(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Train:    return TEXT("MapTrain");
 		case EHoeMapMarkKind::Goal:     return TEXT("MapGoal");
 		case EHoeMapMarkKind::Craft:    return TEXT("MapCraft");
+		case EHoeMapMarkKind::Ferry:    return TEXT("MapFerry");
 		default:                    return TEXT("MapLandmark");
 	}
 }
@@ -114,6 +128,7 @@ const TCHAR* HoeMap::GetKindTitle(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Train:    return TEXT("Вечный Состав");
 		case EHoeMapMarkKind::Goal:     return TEXT("Ваша метка");
 		case EHoeMapMarkKind::Craft:    return TEXT("Промысел");
+		case EHoeMapMarkKind::Ferry:    return TEXT("Паром");
 		default:                    return TEXT("Приметное место");
 	}
 }
@@ -135,6 +150,7 @@ void SHoeMap::Construct(const FArguments& InArgs, APawn* InPawn, const AHoeDistr
 	OnClose = InArgs._OnClose;
 	WallMap = InArgs._WallMap;
 	bChoosing = InArgs._WallMap != nullptr;
+	bFixedSheet = InArgs._FixedSheet;
 	SetClipping(EWidgetClipping::ClipToBounds);
 
 	const UHoeHealthComponent* Health = InPawn->FindComponentByClass<UHoeHealthComponent>();
@@ -167,9 +183,14 @@ void SHoeMap::Construct(const FArguments& InArgs, APawn* InPawn, const AHoeDistr
 			}
 		}
 	}
-	// Сразу видно окрестности игрока и соседние провинции.
-	Center = FVector2D(InPawn->GetActorLocation());
-	Zoom = bChoosing ? 1.0 : 2.5;
+	ShowPlayer();
+}
+
+void SHoeMap::ShowPlayer()
+{
+	// Сразу видно окрестности игрока и соседние провинции, в море оба материка.
+	Center = FVector2D(Pawn->GetActorLocation());
+	Zoom = bChoosing || Map->IsSeaSheet() ? 1.0 : 2.5;
 }
 
 FString SHoeMap::FindStation(const FGeometry& Geometry) const
@@ -265,6 +286,15 @@ void SHoeMap::Tick(const FGeometry& Geometry, const double Now, const float Delt
 	if (Now >= NextGather)
 	{
 		NextGather = Now + 0.25;
+		// Паром вышел в море или подошёл к берегу: лист меняется и в открытом окне.
+		const AHoeDistrictMap* Here = bChoosing || bFixedSheet ? nullptr : AHoeDistrictMap::Find(Owner->GetWorld(), Owner->GetActorLocation(), Map.Get());
+		if (Here && Here != Map.Get() && Here->HasMap())
+		{
+			Map = Here;
+			Sheet = MakeBrush(*Here->MapArt, FVector2D(1024.0, 1024.0));
+			ShowPlayer();
+			ClampCenter(Geometry);
+		}
 		Items = HoeMap::Gather(*Owner->GetWorld(), *Map);
 		if (bChoosing)
 		{
@@ -324,7 +354,7 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	for (const TArray<FVector2D>& Path : Rails)
 	{
 		// Пути другого материка стоят на своём листе.
-		if (Path.IsEmpty() || Data->GetDistanceTo(Path[0]) > 0.0)
+		if (Path.IsEmpty() || Data->IsSeaSheet() || Data->GetDistanceTo(Path[0]) > 0.0)
 		{
 			continue;
 		}
