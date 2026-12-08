@@ -60,6 +60,7 @@ private:
 	void DrawPlayerHud(AHoeCharacter& Character);
 	void DrawDebugLines(APawn& Pawn);
 	void DrawCrosshair(const APawn& Pawn);
+	void DrawHookMark(const class AHoeCharacter& Character, float X, float Y);
 
 	/** Размеры даны для экрана высотой 1080. Align: 0 слева, 0.5 по центру, 1 справа от X. Возвращает высоту текста. */
 	float DrawLabel(const FString& Text, int32 Size, float X, float Y, const FLinearColor& Color, float Align = 0.0f, float WrapWidth = 0.0f);

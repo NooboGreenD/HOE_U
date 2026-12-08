@@ -166,12 +166,12 @@ namespace HoeGearCatalog
 	};
 
 	const FImplantOwner ImplantOwners[] = {
-		{ TEXT("ImplEyeShard"), Carvers },
-		{ TEXT("ImplEarEcho"), Echo },
-		{ TEXT("ImplHeartFurnace"), Train },
-		{ TEXT("ImplHeartArk"), Echo },
-		{ TEXT("CoreFrame"), Tinkers },
-		{ TEXT("ImplSpineSeam"), Carvers },
+		{ TEXT("ImplEyeAmber"), Train }, { TEXT("ImplEyeFog"), Tinkers }, { TEXT("ImplEyeShard"), Carvers }, { TEXT("ImplEyeSynod"), Synod },
+		{ TEXT("ImplEar"), Carvers }, { TEXT("ImplEarBell"), Synod }, { TEXT("ImplEarEcho"), Echo }, { TEXT("ImplEarValve"), Train },
+		{ TEXT("ImplGrip"), Empire }, { TEXT("ImplScar"), Carvers }, { TEXT("ImplHandPiston"), Barons }, { TEXT("ImplHandCleaver"), Tinkers },
+		{ TEXT("ImplLungs"), Barons }, { TEXT("ImplHeartBellows"), Tinkers }, { TEXT("ImplHeartFurnace"), Train }, { TEXT("ImplHeartArk"), Echo },
+		{ TEXT("CoreFrame"), Tinkers }, { TEXT("ImplSpineRail"), Train }, { TEXT("ImplSpineBuffer"), Synod }, { TEXT("ImplSpineSeam"), Carvers },
+		{ TEXT("ImplLegQuiet"), Carvers }, { TEXT("ImplLegSpring"), Train }, { TEXT("ImplLegPiston"), Empire }, { TEXT("ImplLegStrut"), Synod },
 	};
 
 	const TCHAR* GetExtraId(EExtra Extra)
@@ -341,6 +341,65 @@ namespace HoeGearCatalog
 		return D;
 	}
 
+	/** Сила импланта растёт, его изъян остаётся прежним. */
+	void ScaleImplant(FHoeItemDef& D, float Scale)
+	{
+		for (float* Value : { &D.DamageBonusPct, &D.RegenBonusPct, &D.MoveBonusPct, &D.JumpBonusPct, &D.CarryBonus })
+		{
+			*Value = *Value > 0.0f ? *Value * Scale : *Value;
+		}
+	}
+
+	FHoeItemDef MakeImplantGrade(const FHoeItemDef& Base, EHoeItemGrade Grade)
+	{
+		static constexpr float Power[] = { 1.0f, 1.25f, 1.5f, 1.8f, 2.15f };
+		const int32 To = static_cast<int32>(Grade);
+		const int32 From = static_cast<int32>(Base.Grade);
+		FHoeItemDef D = Base;
+		D.Pattern = Base.Id;
+		D.Look = Base.Id;
+		// Код исходного качества не меняется: он уже лежит в сохранениях.
+		D.Id = To == From ? Base.Id : FHoeCraftLibrary::MakeGradeId(Base.Id, Grade);
+		D.DisplayName.RemoveFromStart(TEXT("Имплант: "));
+		D.Grade = Grade;
+		D.MinCraftTier = FHoeCraftLibrary::GetGradeCraftTier(Grade);
+		D.BrassCost = FMath::Max(1, Base.BrassCost + To - From);
+		D.VeinCost = FMath::Max(1, Base.VeinCost + (To - From) / 2);
+		ScaleImplant(D, Power[To] / Power[From]);
+		switch (Grade)
+		{
+			case EHoeItemGrade::Samovar:      D.RawCost = { { "LiveOre", 1 } }; break;
+			case EHoeItemGrade::Skilled:      D.RawCost = { { "LiveOre", 2 }, { "HeatherHoney", 1 } }; break;
+			case EHoeItemGrade::Guild:        D.RawCost = { { "LiveOre", 2 }, { "FishGlue", 1 } }; break;
+			case EHoeItemGrade::Ligature:     D.RawCost = { { "LiveLigature", 1 }, { "FishGlue", 1 } }; break;
+			case EHoeItemGrade::SynodStamped: D.RawCost = { { "LiveLigature", 2 }, { "FishGlue", 2 }, { "DeadSteel", 1 } }; break;
+		}
+		// Протез конечности крупнее: в нём есть и металл.
+		if (D.ImplantSlot == EHoeImplantSlot::Hands || D.ImplantSlot == EHoeImplantSlot::Legs)
+		{
+			AddMetal(D.RawCost, To, 1);
+		}
+		const FImplantOwner* Owner = Algo::FindByPredicate(ImplantOwners, [&Base](const FImplantOwner& Item) { return Base.Id == FName(Item.Id); });
+		if (ensure(Owner))
+		{
+			D.RequiredFactionId = FName(Owner->Faction);
+			D.MinFactionStep = GetGradeFactionStep(Grade);
+		}
+		return D;
+	}
+
+	FHoeItemDef MakeFittedImplant(const FHoeItemDef& Fresh, int32 Fit)
+	{
+		// Три притирки дают 18%: чуть меньше, чем следующее качество.
+		FHoeItemDef D = Fresh;
+		D.Fit = Fit;
+		D.Id = FName(*FString::Printf(TEXT("%s+%d"), *Fresh.Id.ToString(), Fit));
+		D.DisplayName += FString::Printf(TEXT(" +%d"), Fit);
+		D.MinCraftTier = FMath::Min(100, Fresh.MinCraftTier + 3 * Fit);
+		ScaleImplant(D, 1.0f + 0.06f * Fit);
+		return D;
+	}
+
 	FHoeItemDef MakePart(const TCHAR* Id, const TCHAR* Name, EHoeItemGrade Grade, int32 Tier, const TCHAR* Note, FCost Cost)
 	{
 		FHoeItemDef D;
@@ -387,29 +446,25 @@ void FHoeCraftLibrary::AddGearCatalog(TArray<FHoeItemDef>& C)
 		}
 	}
 
-	// Импланты: ступень Жестянщика и сырьё по грейду, редкие чертежи у своих фракций.
-	for (FHoeItemDef& D : C)
+	// Импланты: из образца в исходном качестве выводятся все пять, из каждого качества три притирки.
+	TArray<FHoeItemDef> Implants;
+	for (int32 Index = C.Num() - 1; Index >= 0; --Index)
 	{
-		if (!D.bImplant)
+		if (C[Index].bImplant)
 		{
-			continue;
+			Implants.Insert(C[Index], 0);
+			C.RemoveAt(Index);
 		}
-		D.DisplayName.RemoveFromStart(TEXT("Имплант: "));
-		D.MinCraftTier = GetGradeCraftTier(D.Grade);
-		switch (D.Grade)
+	}
+	for (const FHoeItemDef& Implant : Implants)
+	{
+		for (int32 Grade = 0; Grade < GradeCount; ++Grade)
 		{
-			case EHoeItemGrade::Samovar:      D.RawCost = { { "LiveOre", 1 } }; break;
-			case EHoeItemGrade::Skilled:      D.RawCost = { { "LiveOre", 2 }, { "HeatherHoney", 1 } }; break;
-			case EHoeItemGrade::Guild:        D.RawCost = { { "LiveOre", 2 }, { "FishGlue", 1 } }; break;
-			case EHoeItemGrade::Ligature:     D.RawCost = { { "LiveLigature", 1 }, { "FishGlue", 1 } }; break;
-			case EHoeItemGrade::SynodStamped: D.RawCost = { { "LiveLigature", 2 }, { "FishGlue", 2 }, { "DeadSteel", 1 } }; break;
-		}
-		for (const FImplantOwner& Owner : ImplantOwners)
-		{
-			if (D.Id == FName(Owner.Id))
+			const FHoeItemDef Fresh = MakeImplantGrade(Implant, static_cast<EHoeItemGrade>(Grade));
+			C.Add(Fresh);
+			for (int32 Fit = 1; Fit <= MaxFit; ++Fit)
 			{
-				D.RequiredFactionId = FName(Owner.Faction);
-				D.MinFactionStep = GetGradeFactionStep(D.Grade);
+				C.Add(MakeFittedImplant(Fresh, Fit));
 			}
 		}
 	}

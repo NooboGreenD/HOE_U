@@ -107,9 +107,10 @@ def atlas(path, w, h):
                capsule(44, 450, 48, 540, 22, 15), capsule(66, 450, 62, 540, 10, 8), capsule(52, 566, 52, 574, 13, 13), capsule(60, 600, 58, 670, 12, 7), capsule(40, 600, 46, 660, 9, 6),
                capsule(13, 100, 17, 100, 8, 8), capsule(0, 128, 8, 128, 2.5, 1.5)]
     ear = capsule(43, 100, 43, 110, 8, 6)
-    # От гнёзд по краям листа к глазам, ушам и кистям.
+    # От гнёзд по краям листа к глазам, ушам, кистям и голеням.
     leads = [capsule(110, 82, 258, 101, 0, 0), capsule(110, 176, 260, 104, 0, 0), capsule(450, 82, 326, 103, 0, 0), capsule(450, 176, 326, 108, 0, 0),
-             capsule(62, 372, 106, 466, 0, 0), capsule(498, 372, 454, 466, 0, 0)]
+             capsule(62, 372, 106, 466, 0, 0), capsule(498, 372, 454, 466, 0, 0),
+             capsule(126, 612, 226, 622, 0, 0), capsule(434, 612, 334, 622, 0, 0)]
 
     def pixel(x, y):
         p, d = paper(x, y, w, h, stain, tear)
@@ -292,13 +293,6 @@ def icons(f):
     icon(f("Item_Paper"), [(polygon([(14, 34), (74, 22), (82, 62), (22, 74)]), BONE), (line(26, 43, 66, 35, 1.2, 1.2), DARK), (line(28, 52, 58, 46, 1, 1), DARK), (line(30, 61, 50, 57, 1, 1), DARK), (disc(70, 54, 7), RED)])
     icon(f("Item_Kit"), [(line(28, 72, 64, 34, 6, 6), STEEL), (lambda x, y: max(math.hypot(x - 69, y - 28) - 16, -box(x, y, 76, 20, 8, 8, 1)), STEEL), (rect(30, 76, 18, 5, 2), WOOD), (disc(69, 29, 5), GOLD)])
     icon(f("Item_Lamp"), [(hoop(48, 24, 10, 1.6), GOLD), (rect(48, 34, 13, 4, 2), GOLD), (rect(48, 56, 15, 18, 5), (44, 124, 130)), (rect(48, 56, 5, 12, 4), (180, 244, 244)), (rect(48, 78, 18, 5, 2), GOLD)])
-    icon(f("Item_Implant1"), [(lambda x, y: max(math.hypot(x - 48, y - 78) - 46, math.hypot(x - 48, y - 18) - 46), BONE), (cog(48, 48, 16, 10, 0), GOLD), (disc(48, 48, 10), (30, 108, 114)), (disc(48, 48, 4.5), DARK), (disc(44, 44, 2.2), (230, 250, 250))])
-    icon(f("Item_Implant2"), [(lambda x, y: min(oval(50, 38, 22, 26)(x, y), oval(44, 66, 13, 17)(x, y)), (206, 158, 122)), (lambda x, y: abs(oval(50, 39, 13, 17)(x, y)) - 2.2, GOLD), (cog(47, 46, 7, 7, 0), (30, 108, 114)), (line(44, 60, 42, 82, 2.4, 1.6), GOLD)])
-    icon(f("Item_Implant3"), [(rect(48, 60, 17, 16, 5), GOLD), (rect(48, 84, 12, 7, 2), STEEL), (line(34, 46, 30, 22, 4.5, 3.5), GOLD), (line(43, 44, 42, 14, 4.5, 3.5), GOLD), (line(53, 44, 55, 15, 4.5, 3.5), GOLD), (line(62, 48, 68, 24, 4.5, 3.5), GOLD), (line(32, 66, 16, 48, 5, 3.5), GOLD),
-                              (disc(48, 60, 8), (30, 108, 114)), (disc(48, 60, 3.5), CYAN)])
-    icon(f("Item_Implant4"), [(lambda x, y: min(disc(37, 42, 18)(x, y), disc(59, 42, 18)(x, y), polygon([(20, 48), (76, 48), (48, 84)])(x, y)), (140, 44, 40)), (line(40, 26, 38, 12, 5, 5), GOLD), (line(56, 26, 60, 14, 4, 4), GOLD), (hoop(48, 48, 13, 2.4), GOLD), (disc(48, 48, 9), (30, 108, 114)), (disc(48, 48, 4), CYAN)])
-    spine = [(rect(48, 14 + 14 * k, 13 - k % 2, 4.6, 2), BONE if k % 2 else GOLD) for k in range(6)]
-    icon(f("Item_Implant5"), [(line(48, 8, 48, 90, 3.4, 3.4), CYAN)] + spine + [(both(line(62, 14 + 28 * k, 74, 20 + 28 * k, 2.6, 1.4)), STEEL) for k in range(3)])
 
     silhouette(f("Place_Weapon"), [line(24, 74, 76, 16, 3.4, 2.2), line(22, 56, 42, 74, 3, 3), line(16, 82, 28, 69, 4, 3.4)])
     silhouette(f("Place_Shield"), [polygon([(20, 18), (48, 10), (76, 18), (74, 54), (48, 88), (22, 54)])])

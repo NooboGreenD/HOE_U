@@ -157,7 +157,7 @@ namespace
 			C.Inventory->GetTotalDamageBonusPct(), C.Inventory->GetTotalRegenBonusPct()));
 
 		AddHeader(Page, FString::Printf(TEXT("Импланты · вес жилы %d / %d"), C.Inventory->GetTotalVeinWeight(), C.Inventory->GetMaxVeinWeight()));
-		for (const EHoeImplantSlot Slot : { EHoeImplantSlot::Eyes, EHoeImplantSlot::Ears, EHoeImplantSlot::Hands, EHoeImplantSlot::Heart, EHoeImplantSlot::Spine })
+		for (const EHoeImplantSlot Slot : { EHoeImplantSlot::Eyes, EHoeImplantSlot::Ears, EHoeImplantSlot::Hands, EHoeImplantSlot::Heart, EHoeImplantSlot::Spine, EHoeImplantSlot::Legs })
 		{
 			const int32 Used = C.Inventory->GetImplantCountInSlot(Slot);
 			AddRow(Page, SlotRowId(Slot), FHoeCraftLibrary::GetSlotName(Slot),
@@ -248,13 +248,17 @@ namespace
 				const FHoeItemDef* Def = FHoeCraftLibrary::Find(Implant);
 				if (Def && Id == SlotRowId(Def->ImplantSlot))
 				{
-					Page.DetailText += FString::Printf(TEXT("%s\nурон %+.0f%%, стамина %+.0f%%, вес жилы %d\n\n"),
-						*Def->DisplayName, Def->DamageBonusPct, Def->RegenBonusPct, Def->VeinWeight);
+					Page.DetailText += FHoeCraftLibrary::GetFullName(*Def);
+					for (const FHoeItemStat& Stat : HoeItemText::GetStats(*Def))
+					{
+						Page.DetailText += FString::Printf(TEXT("\n%s: %s"), Stat.Name, *HoeItemText::FormatStat(Stat));
+					}
+					Page.DetailText += TEXT("\n\n");
 				}
 			}
 			if (Page.DetailText.IsEmpty())
 			{
-				Page.DetailText = TEXT("Пусто. Импланты делают на верстаке, а вживляют в лазарете: в поселении или в третьем вагоне Состава.");
+				Page.DetailText = TEXT("Пусто. Импланты делают на верстаке, а вживляют и улучшают в лазарете: в поселении или в третьем вагоне Состава.");
 			}
 		}
 	}
@@ -283,7 +287,7 @@ namespace
 		{
 			const EHoeCraftCategory Category = static_cast<EHoeCraftCategory>(Index);
 			TArray<const FHoeItemDef*> Defs;
-			FHoeCraftLibrary::GetRecipesByCategory(Category, Defs);
+			FHoeCraftLibrary::GetRecipesByCategory(Category, Defs, true);
 			Defs.RemoveAll([&C](const FHoeItemDef* Def) { return C.Inventory->CountOf(Def->Id) <= 0; });
 			if (Defs.Num() > 0)
 			{
@@ -333,7 +337,7 @@ namespace
 				FString Ignored;
 				const int32 Next = static_cast<int32>(Def->Grade) + 1;
 				const FHoeItemDef* Better = Def->Pattern.IsNone() || Def->bUnique || Next >= FHoeCraftLibrary::GradeCount ? nullptr
-					: FHoeCraftLibrary::Find(FHoeCraftLibrary::MakeGradeId(Def->Pattern, static_cast<EHoeItemGrade>(Next)));
+					: FHoeCraftLibrary::FindGrade(Def->Pattern, static_cast<EHoeItemGrade>(Next));
 				const bool bGraded = !Def->Pattern.IsNone() && !Def->bUnique;
 				return bGraded && ((Next > 1 && !C.Inventory->HasCraftRights(*Def, Ignored)) || (Better && C.Inventory->HasCraftRights(*Better, Ignored)));
 			});

@@ -82,7 +82,7 @@ void SHoeOutfit::FollowPicked(const UHoeInventoryComponent& Bag)
 			case EHoeItemStore::Bag:  return Bag.CountOf(Id) > 0;
 			case EHoeItemStore::Used: return Bag.GetUsedGear().IsValidIndex(Ref.Index) && Bag.GetUsedGear()[Ref.Index].Id == Id;
 			case EHoeItemStore::Worn: return Bag.GetGear(static_cast<EHoeGearPlace>(Ref.Index)).Id == Id;
-			default:                  return Bag.GetImplants().IsValidIndex(Ref.Index) && Bag.GetImplants()[Ref.Index] == Id;
+			default:                  return Bag.GetImplant(Ref.Index) == Id;
 		}
 	};
 	if (Id.IsNone() || IsHere(Picked))
@@ -202,17 +202,18 @@ TSharedRef<SWidget> SHoeOutfit::BuildBody(AHoeCharacter& Owner)
 	TSharedRef<SHorizontalBox> Implants = SNew(SHorizontalBox);
 	for (int32 Index = 0; Index < FHoeCraftLibrary::TotalBodySlots; ++Index)
 	{
-		const bool bFull = Bag.GetImplants().IsValidIndex(Index);
+		const FName Id = Bag.GetImplant(Index);
 		Implants->AddSlot()
 		.AutoWidth()
 		.Padding(1.0f, 0.0f)
 		[
-			bFull ? StaticCastSharedRef<SWidget>(SNew(SHoeCell)
-				.Id(Bag.GetImplants()[Index])
-				.Size(62.0f)
-				.Selected(IsPicked(MakeRef(EHoeItemStore::Body, Index, Bag.GetImplants()[Index])))
-				.OnPick(FSimpleDelegate::CreateLambda([this, Ref = MakeRef(EHoeItemStore::Body, Index, Bag.GetImplants()[Index])]() { Pick(Ref); })))
-				: StaticCastSharedRef<SWidget>(SNew(SHoeCell).Size(62.0f).Hint(TEXT("Свободный слот импланта. Вживляют в лазарете.")))
+			!Id.IsNone() ? StaticCastSharedRef<SWidget>(SNew(SHoeCell)
+				.Id(Id)
+				.Size(50.0f)
+				.Selected(IsPicked(MakeRef(EHoeItemStore::Body, Index, Id)))
+				.OnPick(FSimpleDelegate::CreateLambda([this, Ref = MakeRef(EHoeItemStore::Body, Index, Id)]() { Pick(Ref); })))
+				: StaticCastSharedRef<SWidget>(SNew(SHoeCell).Size(50.0f)
+					.Hint(FString::Printf(TEXT("%s: свободно. Вживляют в лазарете."), FHoeCraftLibrary::GetSlotName(FHoeCraftLibrary::GetSocketSlot(Index)))))
 		];
 	}
 
@@ -465,7 +466,7 @@ TSharedRef<SWidget> SHoeOutfit::BuildTag(AHoeCharacter& Owner)
 		AddAction(Bag, TEXT("Разобрать"), EHoeItemAction::Salvage, EHoeGearPlace::Count, true);
 		if (Def->bImplant)
 		{
-			Add(HoeDesk::MakeText(TEXT("Вживляют и вынимают в лазарете."), 13, HoeDesk::Blood, true), 8.0f);
+			Add(HoeDesk::MakeText(TEXT("Вживляют, вынимают и улучшают в лазарете."), 13, HoeDesk::Blood, true), 8.0f);
 		}
 	}
 	AddAction(Bag, TEXT("Выбросить"), EHoeItemAction::Drop);

@@ -1,12 +1,12 @@
 #pragma once
 
 #include "Components/ActorComponent.h"
+#include "Craft/HoeCraftLibrary.h"
 #include "HoeBodyComponent.generated.h"
 
 class USkeletalMesh;
 class USkeletalMeshComponent;
 class UStaticMeshComponent;
-struct FHoeItemDef;
 
 /**
  * Внешность персонажа (docs/42 §5): тело, надетые доспехи, оружие в руках и за спиной, вживлённые импланты.
@@ -42,9 +42,9 @@ private:
 	void Hold(int32 Slot, const FHoeItemDef* Def, bool bInHand);
 	static void Paint(class UMeshComponent* Mesh, int32 Grade);
 
-	/** Голова, торс, руки, ноги, затем импланты. */
+	/** Голова, торс, руки, ноги, затем импланты по гнёздам тела. */
 	static constexpr int32 ArmourSlots = 4;
-	static constexpr int32 ImplantSlots = 8;
+	static constexpr int32 ImplantSlots = FHoeCraftLibrary::TotalBodySlots;
 
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<USkeletalMeshComponent>> Skinned;

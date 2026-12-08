@@ -23,20 +23,33 @@
 
 namespace
 {
-	/** Гнёзда на листе T_UI_Atlas (560 × 760): выноски к ним рисует make_gear_textures.py. */
+	/** Гнёзда тела по порядку на листе T_UI_Atlas (560 × 760): выноски к ним рисует make_gear_textures.py. */
 	struct FAtlasSlot
 	{
-		EHoeImplantSlot Slot;
 		FVector2D Center;
 		double Size;
 	};
 	const FAtlasSlot AtlasSlots[] = {
-		{ EHoeImplantSlot::Eyes, FVector2D(80.0, 76.0), 84.0 }, { EHoeImplantSlot::Eyes, FVector2D(80.0, 182.0), 84.0 },
-		{ EHoeImplantSlot::Ears, FVector2D(480.0, 76.0), 84.0 }, { EHoeImplantSlot::Ears, FVector2D(480.0, 182.0), 84.0 },
-		{ EHoeImplantSlot::Hands, FVector2D(62.0, 342.0), 84.0 }, { EHoeImplantSlot::Hands, FVector2D(498.0, 342.0), 84.0 },
-		{ EHoeImplantSlot::Heart, FVector2D(302.0, 252.0), 78.0 }, { EHoeImplantSlot::Spine, FVector2D(280.0, 352.0), 78.0 } };
+		{ FVector2D(80.0, 76.0), 84.0 }, { FVector2D(80.0, 182.0), 84.0 }, { FVector2D(480.0, 76.0), 84.0 }, { FVector2D(480.0, 182.0), 84.0 },
+		{ FVector2D(62.0, 342.0), 84.0 }, { FVector2D(498.0, 342.0), 84.0 }, { FVector2D(302.0, 252.0), 78.0 }, { FVector2D(280.0, 352.0), 78.0 },
+		{ FVector2D(86.0, 606.0), 84.0 }, { FVector2D(474.0, 606.0), 84.0 } };
+	static_assert(UE_ARRAY_COUNT(AtlasSlots) == FHoeCraftLibrary::TotalBodySlots);
 
 	const FVector2D AtlasSize(560.0, 760.0);
+
+	/** Всё, что имплант даёт, одной строкой. */
+	FString ListBonuses(const FHoeItemDef& Def)
+	{
+		TArray<FString> Parts;
+		for (const FHoeItemStat& Stat : HoeItemText::GetStats(Def))
+		{
+			if (Stat.Better > 0)
+			{
+				Parts.Add(FString::Printf(TEXT("%s %s"), Stat.Name, *HoeItemText::FormatStat(Stat)));
+			}
+		}
+		return FString::Join(Parts, TEXT(", "));
+	}
 
 	FHoeItemRef MakeImplantRef(EHoeItemStore Store, int32 Index, FName Id)
 	{
@@ -64,11 +77,24 @@ TSharedRef<SWidget> SHoeSurgery::BuildContent(AHoeCharacter& Owner)
 {
 	// После операции имплант переходит между сумкой и телом: выбор идёт за ним.
 	const UHoeInventoryComponent& Bag = *Owner.Inventory;
-	const int32 InBody = Bag.GetImplants().IndexOfByKey(Picked.Id);
-	if (!Picked.Id.IsNone() && (Picked.Store == EHoeItemStore::Bag ? Bag.CountOf(Picked.Id) <= 0 : InBody != Picked.Index))
+	if (!Picked.Id.IsNone() && (Picked.Store == EHoeItemStore::Bag ? Bag.CountOf(Picked.Id) <= 0 : Bag.GetImplant(Picked.Index) != Picked.Id))
 	{
-		Picked = InBody != INDEX_NONE ? MakeImplantRef(EHoeItemStore::Body, InBody, Picked.Id)
-			: Bag.CountOf(Picked.Id) > 0 ? MakeImplantRef(EHoeItemStore::Bag, 0, Picked.Id) : FHoeItemRef();
+		const FHoeItemDef* Old = FHoeCraftLibrary::Find(Picked.Id);
+		const FHoeItemDef* Better = Old ? FHoeCraftLibrary::GetUpgrade(*Old) : nullptr;
+		const int32 InBody = Bag.GetImplants().IndexOfByKey(Picked.Id);
+		if (Picked.Store == EHoeItemStore::Body && !Bag.GetImplant(Picked.Index).IsNone())
+		{
+			Picked.Id = Bag.GetImplant(Picked.Index);
+		}
+		else if (Picked.Store == EHoeItemStore::Bag && Better && Bag.CountOf(Better->Id) > 0)
+		{
+			Picked.Id = Better->Id;
+		}
+		else
+		{
+			Picked = Picked.Store == EHoeItemStore::Bag && InBody != INDEX_NONE ? MakeImplantRef(EHoeItemStore::Body, InBody, Picked.Id)
+				: Bag.CountOf(Picked.Id) > 0 ? MakeImplantRef(EHoeItemStore::Bag, 0, Picked.Id) : FHoeItemRef();
+		}
 	}
 	return SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot()
@@ -135,17 +161,17 @@ TSharedRef<SWidget> SHoeSurgery::BuildCards(AHoeCharacter& Owner)
 				+ SVerticalBox::Slot()
 				.AutoHeight()
 				[
-					HoeDesk::MakeText(FString::Printf(TEXT("%s · вес жилы %d"), FHoeCraftLibrary::GetSlotName(Def->ImplantSlot), Def->VeinWeight), 12, HoeUiArt::Ink)
+					HoeDesk::MakeText(FString::Printf(TEXT("%s · %s"), FHoeCraftLibrary::GetSlotName(Def->ImplantSlot), FHoeCraftLibrary::GetQualityName(*Def)), 12, HoeItemText::GetGradeInk(*Def))
 				]
 				+ SVerticalBox::Slot()
 				.AutoHeight()
 				[
-					HoeDesk::MakeText(FString::Printf(TEXT("Урон %+.0f%%, стамина %+.0f%%"), Def->DamageBonusPct, Def->RegenBonusPct), 12, HoeUiArt::Ink)
+					HoeDesk::MakeText(ListBonuses(*Def), 12, HoeUiArt::Ink, true)
 				]
 				+ SVerticalBox::Slot()
 				.AutoHeight()
 				[
-					HoeDesk::MakeSign(bSealed ? TEXT("Печать Синода") : TEXT("Без печати Синода"), 11, bSealed ? HoeDesk::Blood : HoeUiArt::Ink.CopyWithNewOpacity(0.5f))
+					HoeDesk::MakeSign(FString::Printf(TEXT("Вес жилы %d%s"), Def->VeinWeight, bSealed ? TEXT(" · печать Синода") : TEXT("")), 11, bSealed ? HoeDesk::Blood : HoeUiArt::Ink.CopyWithNewOpacity(0.6f))
 				]
 			];
 		Scroll->AddSlot()
@@ -186,25 +212,15 @@ TSharedRef<SWidget> SHoeSurgery::BuildCards(AHoeCharacter& Owner)
 
 TSharedRef<SWidget> SHoeSurgery::BuildAtlas(AHoeCharacter& Owner)
 {
-	const TArray<FName>& Implants = Owner.Inventory->GetImplants();
 	const FHoeItemDef* Wanted = Picked.Store == EHoeItemStore::Bag ? FHoeCraftLibrary::Find(Picked.Id) : nullptr;
-	TSet<int32> Placed;
 	TSharedRef<SCanvas> Canvas = SNew(SCanvas);
-	for (const FAtlasSlot& Place : AtlasSlots)
+	for (int32 Socket = 0; Socket < FHoeCraftLibrary::TotalBodySlots; ++Socket)
 	{
-		const FHoeItemDef* Def = nullptr;
-		FHoeItemRef Ref;
-		for (int32 Index = 0; Index < Implants.Num() && !Def; ++Index)
-		{
-			const FHoeItemDef* Found = FHoeCraftLibrary::Find(Implants[Index]);
-			if (Found && Found->ImplantSlot == Place.Slot && !Placed.Contains(Index))
-			{
-				Def = Found;
-				Ref = MakeImplantRef(EHoeItemStore::Body, Index, Implants[Index]);
-				Placed.Add(Index);
-			}
-		}
-		const bool bGoal = !Def && Wanted && Wanted->ImplantSlot == Place.Slot;
+		const FAtlasSlot& Place = AtlasSlots[Socket];
+		const EHoeImplantSlot Slot = FHoeCraftLibrary::GetSocketSlot(Socket);
+		const FHoeItemRef Ref = MakeImplantRef(EHoeItemStore::Body, Socket, Owner.Inventory->GetImplant(Socket));
+		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Ref.Id);
+		const bool bGoal = !Def && Wanted && Wanted->ImplantSlot == Slot;
 		const bool bPicked = Def && Picked.Store == EHoeItemStore::Body && Picked.Index == Ref.Index;
 		TSharedRef<SOverlay> Ring = SNew(SOverlay)
 			+ SOverlay::Slot()
@@ -219,7 +235,7 @@ TSharedRef<SWidget> SHoeSurgery::BuildAtlas(AHoeCharacter& Owner)
 			.HAlign(HAlign_Center)
 			.VAlign(VAlign_Center)
 			[
-				HoeDesk::MakeImage(HoeItemText::GetIcon(Def->Id), FVector2D(Place.Size * 0.48, Place.Size * 0.48))
+				HoeDesk::MakeImage(HoeItemText::GetIcon(Def->Id), FVector2D(Place.Size * 0.62, Place.Size * 0.62))
 			];
 		}
 		TSharedRef<SButton> Button = SNew(SButton)
@@ -237,7 +253,7 @@ TSharedRef<SWidget> SHoeSurgery::BuildAtlas(AHoeCharacter& Owner)
 			[
 				Ring
 			];
-		Button->SetToolTipText(FText::FromString(Def ? Def->DisplayName : FString(FHoeCraftLibrary::GetSlotName(Place.Slot)) + TEXT(": свободно")));
+		Button->SetToolTipText(FText::FromString(Def ? FHoeCraftLibrary::GetFullName(*Def) : FString(FHoeCraftLibrary::GetSlotName(Slot)) + TEXT(": свободно")));
 		Canvas->AddSlot()
 		.Position(Place.Center - FVector2D(Place.Size, Place.Size) * 0.5)
 		.Size(FVector2D(Place.Size, Place.Size))
@@ -254,7 +270,7 @@ TSharedRef<SWidget> SHoeSurgery::BuildAtlas(AHoeCharacter& Owner)
 				SNew(SBox)
 				.HAlign(HAlign_Center)
 				[
-					HoeDesk::MakeText(FHoeCraftLibrary::GetSlotName(Place.Slot), 11, HoeUiArt::Ink)
+					HoeDesk::MakeText(FHoeCraftLibrary::GetSlotName(Slot), 11, HoeUiArt::Ink)
 				]
 			];
 		}
@@ -400,15 +416,55 @@ TSharedRef<SWidget> SHoeSurgery::BuildNotes(AHoeCharacter& Owner)
 			}
 		};
 		Actions.Add(MoveTemp(Button));
+
+		Add(HoeDesk::MakeLine(), 10.0f);
+		if (const FHoeItemDef* Next = FHoeCraftLibrary::GetUpgrade(*Def))
+		{
+			// Притирка не меняет качества, переборка поднимает его и начинает притирку заново.
+			const bool bFit = Next->Grade == Def->Grade;
+			Add(HoeDesk::MakeText(bFit ? FString::Printf(TEXT("Притирка %d из %d"), Next->Fit, FHoeCraftLibrary::MaxFit)
+				: FString::Printf(TEXT("Переборка: будет %s"), FHoeCraftLibrary::GetQualityName(*Next)), 14, HoeItemText::GetGradeInk(*Next), true), 6.0f);
+			const TArray<FHoeItemStat> After = HoeItemText::GetStats(*Next);
+			for (const FHoeItemStat& Stat : HoeItemText::GetStats(*Def))
+			{
+				const FHoeItemStat* Other = After.FindByPredicate([&Stat](const FHoeItemStat& Item) { return FCString::Strcmp(Item.Name, Stat.Name) == 0; });
+				if (Other && !FMath::IsNearlyEqual(Other->Value, Stat.Value, 0.01f))
+				{
+					Add(HoeDesk::MakeText(FString::Printf(TEXT("%s: %s, станет %s"), Stat.Name, *HoeItemText::FormatStat(Stat), *HoeItemText::FormatStat(*Other)), 13, HoeDesk::Leaf, true), 2.0f);
+				}
+			}
+			TArray<FString> Needs;
+			for (const TPair<FName, int32>& Cost : FHoeCraftLibrary::GetUpgradeCost(*Def, *Next))
+			{
+				Needs.Add(FString::Printf(TEXT("%s %d/%d"), *FHoeCraftLibrary::GetItemName(Cost.Key).ToLower(), Bag.CountOf(Cost.Key), Cost.Value));
+			}
+			Add(HoeDesk::MakeText(TEXT("Нужно: ") + FString::Join(Needs, TEXT(", ")), 13, HoeUiArt::Ink, true), 4.0f);
+			FHoeBookAction Better;
+			Better.Label = bFit ? TEXT("Притереть") : TEXT("Перебрать");
+			Bag.CanDo(EHoeItemAction::Upgrade, Picked, EHoeGearPlace::Count, Better.Blocked);
+			Better.Run = [this, Ref = Picked]()
+			{
+				if (AHoeCharacter* Pawn = Character.Get())
+				{
+					Pawn->Inventory->RequestAction(EHoeItemAction::Upgrade, Ref);
+					Rebuild();
+				}
+			};
+			Actions.Add(MoveTemp(Better));
+		}
+		else
+		{
+			Add(HoeDesk::MakeText(TEXT("Лучше этот имплант уже не сделать."), 13, HoeUiArt::Ink, true), 6.0f);
+		}
 	}
 	else
 	{
 		Add(HoeDesk::MakeSign(TEXT("Лист больного"), 18, HoeUiArt::Ink), 0.0f);
 		Add(HoeDesk::MakeLine(), 5.0f);
-		Add(HoeDesk::MakeText(TEXT("Чтобы вживить имплант, выберите его карточку. Чтобы вынуть, выберите гнездо на листе.\n\nВживление прибавляет Тлен. Вынутый имплант вернётся в сумку, Тлен останется."), 14, HoeUiArt::Ink, true), 10.0f);
+		Add(HoeDesk::MakeText(TEXT("Чтобы вживить имплант, выберите его карточку. Чтобы вынуть или улучшить, выберите гнездо на листе.\n\nТри притирки делают имплант сильнее, потом его можно перебрать в следующее качество.\n\nВживление прибавляет Тлен. Вынутый имплант вернётся в сумку, Тлен останется."), 14, HoeUiArt::Ink, true), 10.0f);
 	}
 
-	Add(HoeDesk::MakeLine(), 16.0f);
+	Add(HoeDesk::MakeLine(), 10.0f);
 	Add(HoeDesk::MakeText(FString::Printf(TEXT("Здоровье: %.0f из %.0f"), Owner.Health->GetCurrent(), Owner.Health->GetMax()), 14, HoeUiArt::Ink), 8.0f);
 	Add(HoeDesk::MakeText(FString::Printf(TEXT("Тлен: %d"), Owner.Taint->GetTaint()), 14, HoeUiArt::Ink), 2.0f);
 	Add(HoeDesk::MakeText(FString::Printf(TEXT("Латуни в сумке: %d"), Bag.CountOf(FHoeCraftLibrary::BrassId())), 14, HoeUiArt::Ink), 2.0f);

@@ -51,9 +51,7 @@ namespace
 		float DamageBonusPct,
 		float RegenBonusPct,
 		int32 VeinWeight,
-		const TCHAR* MasterNote,
-		const TCHAR* RequiredFaction = nullptr,
-		int32 MinStep = 0)
+		const TCHAR* MasterNote)
 	{
 		FHoeItemDef D;
 		D.Id = FName(Id);
@@ -68,9 +66,17 @@ namespace
 		D.bImplant = true;
 		D.ImplantSlot = Slot;
 		D.VeinWeight = VeinWeight;
-		D.RequiredFactionId = (RequiredFaction && *RequiredFaction) ? FName(RequiredFaction) : NAME_None;
-		D.MinFactionStep = MinStep;
 		D.MasterNote = MasterNote ? MasterNote : TEXT("");
+		return D;
+	}
+
+	FHoeItemDef MakeLegItem(const TCHAR* Id, const TCHAR* Name, EHoeItemGrade Grade, int32 BrassCost, int32 VeinCost, int32 TaintGain, int32 VeinWeight,
+		float MovePct, float JumpPct, float CarryKg, float RegenPct, const TCHAR* MasterNote)
+	{
+		FHoeItemDef D = MakeImplantItem(Id, Name, EHoeImplantSlot::Legs, Grade, BrassCost, VeinCost, TaintGain, 0.0f, RegenPct, VeinWeight, MasterNote);
+		D.MoveBonusPct = MovePct;
+		D.JumpBonusPct = JumpPct;
+		D.CarryBonus = CarryKg;
 		return D;
 	}
 
@@ -224,8 +230,8 @@ namespace
 			TEXT("Вбивается в скалу у воды, чтобы Явь не снесла мостки")));
 
 		// =========================================================================
-		// 6. НЕЙРО-ИМПЛАНТЫ (Implants — ровно 20 шт., #41..#60; 5 групп × 4)
-		// Слоты тела (docs/04 §5): Глаза ×2, Уши ×2, Руки ×2, Сердце ×1, Позвоночник ×1
+		// 6. НЕЙРО-ИМПЛАНТЫ: 24 образца в исходном качестве. Остальные качества и притирку выводит HoeGearCatalog.cpp (docs/42 §7)
+		// Слоты тела (docs/04 §5, D24): Глаза ×2, Уши ×2, Руки ×2, Сердце ×1, Позвоночник ×1, Ноги ×2
 		// =========================================================================
 
 		// --- Глаза (Eyes, макс. 2 слота): #41..#44 ---
@@ -240,8 +246,7 @@ namespace
 			TEXT("Острая фокусировка ценой рези в висках")));
 		C.Add(MakeImplantItem(TEXT("ImplEyeSynod"), TEXT("Имплант: Печатное око Синода"),
 			EHoeImplantSlot::Eyes, EHoeItemGrade::SynodStamped, 5, 2, 1, 5.f, 4.f, 2,
-			TEXT("Сертифицированная оптика дознавателей (Синод ≥13)"),
-			TEXT("LatunSynod"), 13));
+			TEXT("Сертифицированная оптика дознавателей")));
 
 		// --- Уши (Ears, макс. 2 слота): #45..#48 ---
 		C.Add(MakeImplantItem(TEXT("ImplEar"), TEXT("Имплант: Слух жил"),
@@ -269,8 +274,7 @@ namespace
 			TEXT("Возвратная пружина Агры ускоряет смену стойки")));
 		C.Add(MakeImplantItem(TEXT("ImplHandCleaver"), TEXT("Имплант: Кисть Жестянщика"),
 			EHoeImplantSlot::Hands, EHoeItemGrade::Ligature, 5, 3, 3, 11.f, -3.f, 4,
-			TEXT("Цеховой привод под тяжёлый обвес (Жестянщики ≥13)"),
-			TEXT("TinkersGuild"), 13));
+			TEXT("Цеховой привод под тяжёлый обвес")));
 
 		// --- Сердце (Heart, макс. 1 слот): #53..#56 ---
 		C.Add(MakeImplantItem(TEXT("ImplLungs"), TEXT("Имплант: Мельничные лёгкие"),
@@ -299,6 +303,20 @@ namespace
 		C.Add(MakeImplantItem(TEXT("ImplSpineSeam"), TEXT("Имплант: Шовный проводник"),
 			EHoeImplantSlot::Spine, EHoeItemGrade::SynodStamped, 5, 4, 5, 12.f, -6.f, 5,
 			TEXT("Прямой мост к резонансу Шва: предельная мощь на грани Тлена")));
+
+		// --- Ноги (Legs, макс. 2 слота) ---
+		C.Add(MakeLegItem(TEXT("ImplLegQuiet"), TEXT("Имплант: Костяная голень Резчика"),
+			EHoeItemGrade::Samovar, 1, 1, 2, 2, 2.f, 5.f, 0.f, 3.f,
+			TEXT("Кость чужая, жила своя. По Шву ступает без стука")));
+		C.Add(MakeLegItem(TEXT("ImplLegSpring"), TEXT("Имплант: Рессорная стопа"),
+			EHoeItemGrade::Skilled, 3, 1, 1, 2, 2.5f, 15.f, 0.f, 0.f,
+			TEXT("Лист вагонной рессоры вместо стопы. Артель прыгает с крыши на крышу")));
+		C.Add(MakeLegItem(TEXT("ImplLegPiston"), TEXT("Имплант: Поршневая нога Державы"),
+			EHoeItemGrade::Guild, 4, 2, 2, 3, 0.f, 4.f, 5.f, 0.f,
+			TEXT("Сама несёт броню. Хозяин несёт только ногу")));
+		C.Add(MakeLegItem(TEXT("ImplLegStrut"), TEXT("Имплант: Опора паломника"),
+			EHoeItemGrade::Ligature, 5, 2, 2, 3, 4.f, 8.f, 2.f, 4.f,
+			TEXT("Латунная ферма от бедра до земли. Синод ведёт счёт её шагам")));
 
 		// =========================================================================
 		// 7. ИЗДЕЛИЯ ИЗ СЫРЬЯ ПРОВИНЦИЙ (docs/41 §6.10): за полным набором надо объехать запад
@@ -452,7 +470,7 @@ FString FHoeCraftLibrary::GetItemName(FName Id)
 
 FString FHoeCraftLibrary::GetFullName(const FHoeItemDef& Def)
 {
-	return Def.IsGear() ? FString::Printf(TEXT("%s, %s"), *Def.DisplayName, GetQualityName(Def)) : Def.DisplayName;
+	return Def.IsGear() || Def.bImplant ? FString::Printf(TEXT("%s, %s"), *Def.DisplayName, GetQualityName(Def)) : Def.DisplayName;
 }
 
 FName FHoeCraftLibrary::MakeGradeId(FName Pattern, EHoeItemGrade Grade)
@@ -460,6 +478,63 @@ FName FHoeCraftLibrary::MakeGradeId(FName Pattern, EHoeItemGrade Grade)
 	// Без «_1» на конце: FName прочёл бы это как номер.
 	static const TCHAR* Suffixes[GradeCount] = { TEXT("Common"), TEXT("Uncommon"), TEXT("Rare"), TEXT("Epic"), TEXT("Legendary") };
 	return FName(*FString::Printf(TEXT("%s-%s"), *Pattern.ToString(), Suffixes[static_cast<int32>(Grade)]));
+}
+
+const FHoeItemDef* FHoeCraftLibrary::FindGrade(FName Pattern, EHoeItemGrade Grade)
+{
+	if (const FHoeItemDef* Def = Find(MakeGradeId(Pattern, Grade)))
+	{
+		return Def;
+	}
+	// Имплант своего исходного качества сохранил старый код без приставки: он лежит в сохранениях игроков.
+	const FHoeItemDef* Def = Find(Pattern);
+	return Def && Def->Grade == Grade ? Def : nullptr;
+}
+
+const FHoeItemDef* FHoeCraftLibrary::GetUpgrade(const FHoeItemDef& Def)
+{
+	if (!Def.bImplant || Def.Pattern.IsNone())
+	{
+		return nullptr;
+	}
+	if (Def.Fit < MaxFit)
+	{
+		const FHoeItemDef* Fresh = FindGrade(Def.Pattern, Def.Grade);
+		return Fresh ? Find(FName(*FString::Printf(TEXT("%s+%d"), *Fresh->Id.ToString(), Def.Fit + 1))) : nullptr;
+	}
+	const int32 Next = static_cast<int32>(Def.Grade) + 1;
+	return Next < GradeCount ? FindGrade(Def.Pattern, static_cast<EHoeItemGrade>(Next)) : nullptr;
+}
+
+TMap<FName, int32> FHoeCraftLibrary::GetUpgradeCost(const FHoeItemDef& Def, const FHoeItemDef& Next)
+{
+	TMap<FName, int32> Cost;
+	const int32 Grade = static_cast<int32>(Def.Grade);
+	if (Next.Grade == Def.Grade)
+	{
+		Cost.Add(BrassId(), (Grade + 1) * Next.Fit);
+		Cost.Add("LiveOre", Next.Fit + Grade / 2);
+		if (Next.Fit == MaxFit)
+		{
+			Cost.Add(Grade >= 2 ? FName("LiveLigature") : FName("FishGlue"), 1);
+		}
+		return Cost;
+	}
+	// Переборка в следующее качество: половина новой работы, корпус уже есть.
+	const auto AddHalf = [&Cost](FName Id, int32 Count)
+	{
+		if (Count > 0)
+		{
+			Cost.Add(Id, FMath::DivideAndRoundUp(Count, 2));
+		}
+	};
+	AddHalf(BrassId(), Next.BrassCost);
+	AddHalf(VeinId(), Next.VeinCost);
+	for (const TPair<FName, int32>& Raw : Next.RawCost)
+	{
+		AddHalf(Raw.Key, Raw.Value);
+	}
+	return Cost;
 }
 
 int32 FHoeCraftLibrary::GetGradeCraftTier(EHoeItemGrade Grade)
@@ -541,12 +616,12 @@ const TCHAR* FHoeCraftLibrary::GetTraitText(EHoeGearTrait Trait)
 	}
 }
 
-void FHoeCraftLibrary::GetRecipesByCategory(EHoeCraftCategory Category, TArray<const FHoeItemDef*>& OutRecipes)
+void FHoeCraftLibrary::GetRecipesByCategory(EHoeCraftCategory Category, TArray<const FHoeItemDef*>& OutRecipes, bool bWithFitted)
 {
 	OutRecipes.Reset();
 	for (const FHoeItemDef& Item : GetAll())
 	{
-		if (Item.Category == Category)
+		if (Item.Category == Category && (Item.Fit == 0 || bWithFitted))
 		{
 			OutRecipes.Add(&Item);
 		}
@@ -576,6 +651,7 @@ const TCHAR* FHoeCraftLibrary::GetSlotName(EHoeImplantSlot Slot)
 		case EHoeImplantSlot::Hands: return TEXT("Руки");
 		case EHoeImplantSlot::Heart: return TEXT("Сердце");
 		case EHoeImplantSlot::Spine: return TEXT("Позвоночник");
+		case EHoeImplantSlot::Legs:  return TEXT("Ноги");
 		default:                     return TEXT("—");
 	}
 }
@@ -589,8 +665,16 @@ int32 FHoeCraftLibrary::GetSlotMaxCount(EHoeImplantSlot Slot)
 		case EHoeImplantSlot::Hands: return 2;
 		case EHoeImplantSlot::Heart: return 1;
 		case EHoeImplantSlot::Spine: return 1;
+		case EHoeImplantSlot::Legs:  return 2;
 		default:                     return 0;
 	}
+}
+
+EHoeImplantSlot FHoeCraftLibrary::GetSocketSlot(int32 Socket)
+{
+	using S = EHoeImplantSlot;
+	static constexpr S Sockets[TotalBodySlots] = { S::Eyes, S::Eyes, S::Ears, S::Ears, S::Hands, S::Hands, S::Heart, S::Spine, S::Legs, S::Legs };
+	return Socket >= 0 && Socket < TotalBodySlots ? Sockets[Socket] : S::None;
 }
 
 const TCHAR* FHoeCraftLibrary::GetGradeName(EHoeItemGrade Grade)

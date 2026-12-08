@@ -14,6 +14,7 @@
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeHookComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
@@ -64,7 +65,6 @@
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeShardSubsystem.h"
 #include "Zone/HoeStressTest.h"
-#include "Zone/HoeZonePairTest.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeResourceNodeVein.h"
 #include "Persistence/HoePersistenceSubsystem.h"
@@ -134,6 +134,7 @@ AHoeCharacter::AHoeCharacter()
 	Stamina = CreateDefaultSubobject<UHoeStaminaComponent>(TEXT("Stamina"));
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
 	ResonanceTools = CreateDefaultSubobject<UHoeResonanceToolComponent>(TEXT("ResonanceTools"));
+	Hook = CreateDefaultSubobject<UHoeHookComponent>(TEXT("Hook"));
 	Health = CreateDefaultSubobject<UHoeHealthComponent>(TEXT("Health"));
 	Metrics = CreateDefaultSubobject<UHoeMetricsLogger>(TEXT("Metrics"));
 	Factions = CreateDefaultSubobject<UHoeFactionComponent>(TEXT("Factions"));
@@ -596,6 +597,11 @@ void AHoeCharacter::Jump()
 	}
 	if (const AHoeFerry* Ferry = AHoeFerry::FindUnder(this); Ferry && Ferry->IsFast())
 	{
+		return;
+	}
+	if (Hook->IsActive())
+	{
+		Hook->RequestRelease();
 		return;
 	}
 	Super::Jump();
@@ -2190,6 +2196,8 @@ void AHoeCharacter::ApplyCameraAimState()
 	if (UCharacterMovementComponent* Move = GetCharacterMovement())
 	{
 		Move->MaxWalkSpeed = (bRifleAiming ? 240.0f : (bSprinting ? SprintSpeed : WalkSpeed)) * (Inventory ? Inventory->GetMoveSpeedMultiplier() : 1.0f);
+		// Высота прыжка растёт как квадрат скорости.
+		Move->JumpZVelocity = GetDefault<AHoeCharacter>()->GetCharacterMovement()->JumpZVelocity * FMath::Sqrt(1.0f + (Inventory ? Inventory->GetJumpBonusPct() : 0.0f) * 0.01f);
 	}
 }
 
@@ -2265,10 +2273,7 @@ void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)
 	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
 	{
 		Seat->ToggleView();
-		return;
 	}
-	// Сеть: спавн пары зон — сервер; пройти из зоны в зону = handoff.
-	SpawnDebugActorOrServer(AHoeZonePairTest::StaticClass(), 450.0f, false);
 }
 
 void AHoeCharacter::OnDebugSpawnCliff(const FInputActionValue& Value)

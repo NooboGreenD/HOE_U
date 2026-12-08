@@ -184,33 +184,25 @@ void UHoeBodyComponent::Refresh()
 		Wear(Index, Def ? Def->Look.ToString() : Index == 0 ? FString(TEXT("Head")) : FString(), Def ? GetGradeLook(*Def) : 0);
 	}
 
-	int32 Slot = ArmourSlots;
-	int32 Used[8] = {};
-	for (const FName Id : Inventory->GetImplants())
+	// Протез занимает место живой руки или ноги: материал тела и одежды срезает всё ниже сустава.
+	// Порядок: правая рука, левая рука, правая нога, левая нога. 1: от локтя или колена, 2: от плеча или бедра.
+	FVector4 Cut(0.0, 0.0, 0.0, 0.0);
+	for (int32 Socket = 0; Socket < ImplantSlots; ++Socket)
 	{
-		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
-		if (!Def || Slot >= Skinned.Num())
+		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Inventory->GetImplant(Socket));
+		const EHoeImplantSlot Place = FHoeCraftLibrary::GetSocketSlot(Socket);
+		const bool bPair = FHoeCraftLibrary::GetSlotMaxCount(Place) == 2;
+		Wear(ArmourSlots + Socket, !Def ? FString() : bPair ? FString::Printf(TEXT("%s_%d"), *Def->Look.ToString(), Socket % 2) : Def->Look.ToString(), Def ? GetGradeLook(*Def) : 0);
+		if (Def && (Place == EHoeImplantSlot::Hands || Place == EHoeImplantSlot::Legs))
 		{
-			continue;
-		}
-		const TCHAR* Name = nullptr;
-		switch (Def->ImplantSlot)
-		{
-			case EHoeImplantSlot::Eyes:  Name = TEXT("ImplEyes"); break;
-			case EHoeImplantSlot::Ears:  Name = TEXT("ImplEars"); break;
-			case EHoeImplantSlot::Hands: Name = TEXT("ImplHands"); break;
-			case EHoeImplantSlot::Heart: Name = TEXT("ImplHeart"); break;
-			case EHoeImplantSlot::Spine: Name = TEXT("ImplSpine"); break;
-			default: break;
-		}
-		if (Name)
-		{
-			Wear(Slot++, FString::Printf(TEXT("%s_%d"), Name, Used[static_cast<int32>(Def->ImplantSlot)]++), GetGradeLook(*Def));
+			const bool bWhole = Def->Look == TEXT("ImplHandCleaver") || Def->Look == TEXT("ImplLegStrut");
+			Cut[(Place == EHoeImplantSlot::Legs ? 2 : 0) + Socket % 2] = bWhole ? 2.0 : 1.0;
 		}
 	}
-	for (; Slot < Skinned.Num(); ++Slot)
+	GetBody()->SetCustomPrimitiveDataVector4(0, Cut);
+	for (int32 Index = 0; Index < ArmourSlots; ++Index)
 	{
-		Wear(Slot, FString(), 0);
+		Skinned[Index]->SetCustomPrimitiveDataVector4(0, Cut);
 	}
 
 	const bool bSpare = Inventory->IsSpareInHands();

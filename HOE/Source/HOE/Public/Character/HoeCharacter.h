@@ -69,6 +69,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
 	TObjectPtr<UHoeResonanceToolComponent> ResonanceTools;
 
+	UPROPERTY(VisibleAnywhere, Category = "HOE")
+	TObjectPtr<class UHoeHookComponent> Hook;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Health")
 	TObjectPtr<UHoeHealthComponent> Health;
 

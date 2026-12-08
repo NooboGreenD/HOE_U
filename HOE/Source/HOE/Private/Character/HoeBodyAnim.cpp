@@ -8,6 +8,7 @@
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeHookComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -209,6 +210,9 @@ private:
 	float HitTime = 10.0f;
 	float LastHealth = -1.0f;
 	float ArmsFree = 0.0f;
+	float HookAlpha = 0.0f;
+	/** От плеч к зацепу, в осях тела. */
+	FVector HookDir = FVector::UpVector;
 
 	uint16 BonesSerial = MAX_uint16;
 	FCompactPoseBoneIndex Bone[BoneCount] = {
@@ -247,6 +251,13 @@ void FHoeBodyProxy::PreUpdate(UAnimInstance* Instance, float DeltaSeconds)
 	{
 		Character->Body->SetHandsFree(bSitting);
 	}
+	const bool bHooked = bAlive && Character->Hook->IsActive();
+	HookAlpha = FMath::FInterpConstantTo(HookAlpha, bHooked ? 1.0f : 0.0f, DeltaSeconds, 9.0f);
+	if (bHooked)
+	{
+		const FVector Local = Character->GetMesh()->GetComponentTransform().InverseTransformPosition(Character->Hook->GetPoint());
+		HookDir = (Local - BodyPoint(0.0, -18.0, 143.0)).GetSafeNormal(UE_SMALL_NUMBER, FVector::UpVector);
+	}
 	UpdateLegs(*Character, DeltaSeconds, bAlive, Character->Combat->GetState() == EHoeCombatState::Dodging);
 	UpdateHands(*Character, DeltaSeconds);
 	ArmsFree = bAlive ? FMath::FInterpConstantTo(ArmsFree, bSitting ? 1.0f : 0.0f, DeltaSeconds, 5.0f) : 1.0f;
@@ -258,7 +269,7 @@ void FHoeBodyProxy::UpdateLegs(const AHoeCharacter& Character, float DeltaSecond
 	const FVector Local = Character.GetActorRotation().UnrotateVector(Move->Velocity);
 	Velocity = FMath::Vector2DInterpTo(Velocity, FVector2D(Local.X, Local.Y), DeltaSeconds, 14.0f);
 	const float Speed = static_cast<float>(Velocity.Size());
-	const bool bAir = Move->IsFalling();
+	const bool bAir = Move->IsFalling() || Move->IsFlying();
 	AirTime = bAir ? AirTime + DeltaSeconds : 0.0f;
 	IdleTime += DeltaSeconds;
 
@@ -646,6 +657,13 @@ bool FHoeBodyProxy::Evaluate(FPoseContext& Output)
 	if (Alive > 0.0f)
 	{
 		HoldWeapon(Output.Pose);
+		if (HookAlpha > 0.0f)
+		{
+			// Левая рука тянется за тросом.
+			const FVector Shoulder = InBody(Output.Pose, Bone[UpperArmL]).GetLocation();
+			const FTransform Hand(InBody(Output.Pose, Bone[HandL]).GetRotation(), Shoulder + HookDir * 52.0);
+			ReachFor(Output.Pose, UpperArmL, LowerArmL, HandL, Hand, BodyPoint(-0.2, -0.8, -0.5).GetSafeNormal(), HookAlpha);
+		}
 		if (SitAlpha > 0.0f)
 		{
 			Sit(Output.Pose);

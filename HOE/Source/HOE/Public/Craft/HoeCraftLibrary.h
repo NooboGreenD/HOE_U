@@ -15,7 +15,7 @@ enum class EHoeCraftCategory : uint8
 	Implants    UMETA(DisplayName = "Нейро-импланты")
 };
 
-/** Анатомические слоты нейро-имплантов (docs/04 §5: глаза ×2, уши ×2, руки ×2, сердце ×1, позвоночник ×1 = 8 слотов). */
+/** Анатомические слоты нейро-имплантов (docs/04 §5: глаза ×2, уши ×2, руки ×2, сердце ×1, позвоночник ×1; ноги ×2 добавлены решением D24). */
 UENUM(BlueprintType)
 enum class EHoeImplantSlot : uint8
 {
@@ -24,7 +24,8 @@ enum class EHoeImplantSlot : uint8
 	Ears  UMETA(DisplayName = "Уши"),
 	Hands UMETA(DisplayName = "Руки"),
 	Heart UMETA(DisplayName = "Сердце"),
-	Spine UMETA(DisplayName = "Позвоночник")
+	Spine UMETA(DisplayName = "Позвоночник"),
+	Legs  UMETA(DisplayName = "Ноги")
 };
 
 /**
@@ -147,6 +148,20 @@ struct HOE_API FHoeItemDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (EditCondition = "bImplant", ClampMin = "0", ClampMax = "20"))
 	int32 VeinWeight = 0;
 
+	/** Притирка импланта: 0..MaxFit. Притёртый имплант не делают на верстаке, его доводят в лазарете. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (EditCondition = "bImplant", ClampMin = "0", ClampMax = "3"))
+	int32 Fit = 0;
+
+	/** Импланты ног: скорость и высота прыжка в процентах, сколько килограммов снаряжения несёт сама нога. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (EditCondition = "bImplant"))
+	float MoveBonusPct = 0.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (EditCondition = "bImplant"))
+	float JumpBonusPct = 0.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (EditCondition = "bImplant"))
+	float CarryBonus = 0.0f;
+
 	/** Фракционный допуск к чертежу (NAME_None = открыт всем; иначе ступень 0..24 в UHoeFactionComponent). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
 	FName RequiredFactionId = NAME_None;
@@ -234,11 +249,14 @@ public:
 
 	static const FHoeItemDef* Find(FName Id);
 
-	static void GetRecipesByCategory(EHoeCraftCategory Category, TArray<const FHoeItemDef*>& OutRecipes);
+	/** bWithFitted: вместе с притёртыми имплантами. Чертежей у них нет, но в сумке они лежат. */
+	static void GetRecipesByCategory(EHoeCraftCategory Category, TArray<const FHoeItemDef*>& OutRecipes, bool bWithFitted = false);
 
 	static const TCHAR* GetCategoryName(EHoeCraftCategory Category);
 	static const TCHAR* GetSlotName(EHoeImplantSlot Slot);
 	static int32 GetSlotMaxCount(EHoeImplantSlot Slot);
+	/** Гнёзда тела по порядку. В паре первым идёт правое: так же пронумерованы модели _0 и _1. */
+	static EHoeImplantSlot GetSocketSlot(int32 Socket);
 	/** Имя грейда у мастеров: «самовар», «цеховой». */
 	static const TCHAR* GetGradeName(EHoeItemGrade Grade);
 	/** Имя качества для игрока: «обычное», «легендарное», «уникальное». */
@@ -254,6 +272,11 @@ public:
 	static FString GetFullName(const FHoeItemDef& Def);
 	/** Код той же вещи другого качества. */
 	static FName MakeGradeId(FName Pattern, EHoeItemGrade Grade);
+	static const FHoeItemDef* FindGrade(FName Pattern, EHoeItemGrade Grade);
+	/** Чем станет имплант после улучшения: следующая притирка, после последней следующее качество. Нечем: nullptr. */
+	static const FHoeItemDef* GetUpgrade(const FHoeItemDef& Def);
+	/** Что уйдёт на улучшение, вместе с латунью и жилой. */
+	static TMap<FName, int32> GetUpgradeCost(const FHoeItemDef& Def, const FHoeItemDef& Next);
 	/** Ступень мастера, с которой берутся за грейд, и ступень, после которой он уже почти не учит. */
 	static int32 GetGradeCraftTier(EHoeItemGrade Grade);
 	static int32 GetGradeTeachCap(EHoeItemGrade Grade);
@@ -265,7 +288,8 @@ public:
 	static constexpr int32 PlaceCount = static_cast<int32>(EHoeGearPlace::Count);
 
 	static constexpr int32 CategoryCount = 6;
-	static constexpr int32 TotalBodySlots = 8;
+	static constexpr int32 TotalBodySlots = 10;
+	static constexpr int32 MaxFit = 3;
 
 private:
 	/** Детали, образцы фракций всех качеств и уникальные вещи (HoeGearCatalog.cpp). */

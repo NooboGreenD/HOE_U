@@ -7,6 +7,7 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
+#include "Components/HoeHookComponent.h"
 #include "Components/HoeResonanceToolComponent.h"
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
@@ -886,6 +887,51 @@ void AHoeHUD::DrawCrosshair(const APawn& Pawn)
 	{
 		DrawRect(FLinearColor(1.0f, 1.0f, 1.0f, 0.8f), CenterX - 2.0f, CenterY - 2.0f, 4.0f, 4.0f);
 	}
+	if (AimChar && AimChar->ResonanceTools->GetActiveTool() == EHoeResonanceToolType::PullHook && !AimChar->ResonanceTools->IsOverheated())
+	{
+		DrawHookMark(*AimChar, CenterX, CenterY);
+	}
+}
+
+void AHoeHUD::DrawHookMark(const AHoeCharacter& Character, float X, float Y)
+{
+	// Скобы вокруг прицела: крюк достаёт. Под ними, чем кончится рывок.
+	FVector Origin;
+	FRotator View;
+	Character.GetActorEyesViewPoint(Origin, View);
+	if (const APlayerCameraManager* Camera = PlayerOwner ? PlayerOwner->PlayerCameraManager : nullptr)
+	{
+		Origin = Camera->GetCameraLocation();
+		View = Camera->GetCameraRotation();
+	}
+	const FHoeHookAim Aim = Character.Hook->FindHold(Origin, View.Vector());
+	const TCHAR* Word = nullptr;
+	switch (Aim.Hold)
+	{
+		case EHoeHookHold::Floor: Word = TEXT("встать"); break;
+		case EHoeHookHold::Ledge: Word = TEXT("залезть"); break;
+		case EHoeHookHold::Wall:  Word = TEXT("повиснуть"); break;
+		case EHoeHookHold::Body:  Word = TEXT("рывок"); break;
+		default: return;
+	}
+	const double Distance = FVector::Dist(Aim.Point, Character.GetActorLocation());
+	// Под ногами подсказка только мешает.
+	if (Distance < 350.0)
+	{
+		return;
+	}
+	const float Scale = GetUiScale();
+	const FLinearColor Color = Aim.Hold == EHoeHookHold::Body ? FLinearColor(0.95f, 0.35f, 0.20f, 0.9f) : FLinearColor(0.30f, 0.92f, 0.88f, 0.9f);
+	const float Gap = 15.0f * Scale;
+	const float Arm = 7.0f * Scale;
+	const float Thick = FMath::Max(1.0f, 2.0f * Scale);
+	for (const float Side : { -1.0f, 1.0f })
+	{
+		DrawRect(Color, X + Side * Gap - Thick * 0.5f, Y - Arm, Thick, Arm * 2.0f);
+		DrawRect(Color, Side < 0.0f ? X - Gap : X + Gap - Arm, Y - Arm, Arm, Thick);
+		DrawRect(Color, Side < 0.0f ? X - Gap : X + Gap - Arm, Y + Arm - Thick, Arm, Thick);
+	}
+	DrawLabel(FString::Printf(TEXT("%s, %.0f м"), Word, Distance / 100.0), 13, 960.0f, 562.0f, Color, 0.5f);
 }
 
 void AHoeHUD::DrawMinimap(const APawn& Pawn)

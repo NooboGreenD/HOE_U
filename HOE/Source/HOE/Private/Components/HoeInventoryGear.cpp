@@ -188,22 +188,35 @@ float UHoeInventoryComponent::GetGearLoad() const
 	return Total;
 }
 
+float UHoeInventoryComponent::SumImplants(float FHoeItemDef::* Field) const
+{
+	float Total = 0.0f;
+	for (const FName Id : Implants)
+	{
+		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
+		Total += Def ? Def->*Field : 0.0f;
+	}
+	return Total;
+}
+
+float UHoeInventoryComponent::GetExtraLoad() const
+{
+	return HasTrait(EHoeGearTrait::SteamFrame) ? 0.0f : FMath::Max(0.0f, GetGearLoad() - FreeLoad - SumImplants(&FHoeItemDef::CarryBonus));
+}
+
 float UHoeInventoryComponent::GetMoveSpeedMultiplier() const
 {
-	if (HasTrait(EHoeGearTrait::SteamFrame))
-	{
-		return 1.0f;
-	}
-	return 1.0f - FMath::Min(0.16f, FMath::Max(0.0f, GetGearLoad() - FreeLoad) * 0.006f);
+	return 1.0f - FMath::Min(0.16f, GetExtraLoad() * 0.006f) + SumImplants(&FHoeItemDef::MoveBonusPct) * 0.01f;
+}
+
+float UHoeInventoryComponent::GetJumpBonusPct() const
+{
+	return SumImplants(&FHoeItemDef::JumpBonusPct);
 }
 
 float UHoeInventoryComponent::GetDodgeCostMultiplier() const
 {
-	if (HasTrait(EHoeGearTrait::SteamFrame))
-	{
-		return 1.0f;
-	}
-	return 1.0f + FMath::Min(0.5f, FMath::Max(0.0f, GetGearLoad() - FreeLoad) * 0.018f);
+	return 1.0f + FMath::Min(0.5f, GetExtraLoad() * 0.018f);
 }
 
 float UHoeInventoryComponent::GetFoodSecondsLeft() const
@@ -218,12 +231,7 @@ float UHoeInventoryComponent::GetFoodRegenPct() const
 
 float UHoeInventoryComponent::GetTotalDamageBonusPct() const
 {
-	float Total = 0.0f;
-	for (const FName Id : Implants)
-	{
-		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
-		Total += Def ? Def->DamageBonusPct : 0.0f;
-	}
+	float Total = SumImplants(&FHoeItemDef::DamageBonusPct);
 	const FHoeGear& Weapon = GetWeaponInHands();
 	const FHoeItemDef* WeaponDef = Weapon.GetDef();
 	if (WeaponDef && !Weapon.IsBroken())
@@ -237,12 +245,7 @@ float UHoeInventoryComponent::GetTotalDamageBonusPct() const
 
 float UHoeInventoryComponent::GetTotalRegenBonusPct() const
 {
-	float Total = GetFoodRegenPct();
-	for (const FName Id : Implants)
-	{
-		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
-		Total += Def ? Def->RegenBonusPct : 0.0f;
-	}
+	float Total = GetFoodRegenPct() + SumImplants(&FHoeItemDef::RegenBonusPct);
 	for (const FHoeGear& Gear : Worn)
 	{
 		const FHoeItemDef* Def = Gear.GetDef();
@@ -257,7 +260,32 @@ float UHoeInventoryComponent::GetTotalRegenBonusPct() const
 
 int32 UHoeInventoryComponent::GetEquippedImplantCount() const
 {
-	return Implants.Num();
+	return Implants.FilterByPredicate([](FName Id) { return !Id.IsNone(); }).Num();
+}
+
+int32 UHoeInventoryComponent::FindFreeSocket(EHoeImplantSlot Slot) const
+{
+	for (int32 Socket = 0; Socket < FHoeCraftLibrary::TotalBodySlots; ++Socket)
+	{
+		if (FHoeCraftLibrary::GetSocketSlot(Socket) == Slot && GetImplant(Socket).IsNone())
+		{
+			return Socket;
+		}
+	}
+	return INDEX_NONE;
+}
+
+bool UHoeInventoryComponent::PutImplant(const FHoeItemDef& Def, int32 Wanted)
+{
+	const bool bWantedFits = FHoeCraftLibrary::GetSocketSlot(Wanted) == Def.ImplantSlot && GetImplant(Wanted).IsNone();
+	const int32 Socket = bWantedFits ? Wanted : FindFreeSocket(Def.ImplantSlot);
+	if (Socket == INDEX_NONE)
+	{
+		return false;
+	}
+	Implants.SetNum(FHoeCraftLibrary::TotalBodySlots);
+	Implants[Socket] = Def.Id;
+	return true;
 }
 
 int32 UHoeInventoryComponent::GetImplantCountInSlot(EHoeImplantSlot Slot) const
@@ -431,12 +459,7 @@ bool UHoeInventoryComponent::CanDo(EHoeItemAction Action, const FHoeItemRef& Ref
 				OutReason = TEXT("Вживляют только в лазарете: в поселении или в третьем вагоне Состава");
 				return false;
 			}
-			if (Implants.Contains(Def->Id))
-			{
-				OutReason = TEXT("Такой имплант уже вживлён");
-				return false;
-			}
-			if (GetImplantCountInSlot(Def->ImplantSlot) >= FHoeCraftLibrary::GetSlotMaxCount(Def->ImplantSlot))
+			if (FindFreeSocket(Def->ImplantSlot) == INDEX_NONE)
 			{
 				OutReason = FString::Printf(TEXT("Слот занят: %s. Сначала выньте старый имплант"), *FString(FHoeCraftLibrary::GetSlotName(Def->ImplantSlot)).ToLower());
 				return false;
@@ -476,6 +499,34 @@ bool UHoeInventoryComponent::CanDo(EHoeItemAction Action, const FHoeItemRef& Ref
 				return false;
 			}
 			return true;
+
+		case EHoeItemAction::Upgrade:
+		{
+			const FHoeItemDef* Next = Def ? FHoeCraftLibrary::GetUpgrade(*Def) : nullptr;
+			if (!Next)
+			{
+				OutReason = TEXT("Лучше этот имплант уже не сделать");
+				return false;
+			}
+			if (!IsStandNear(AHoeInfirmaryTable::StaticClass()))
+			{
+				OutReason = TEXT("Улучшают только в лазарете");
+				return false;
+			}
+			if (!HasCraftRights(*Next, OutReason))
+			{
+				return false;
+			}
+			for (const TPair<FName, int32>& Cost : FHoeCraftLibrary::GetUpgradeCost(*Def, *Next))
+			{
+				if (CountOf(Cost.Key) < Cost.Value)
+				{
+					OutReason = FString::Printf(TEXT("Не хватает: %s %d/%d"), *FHoeCraftLibrary::GetItemName(Cost.Key).ToLower(), CountOf(Cost.Key), Cost.Value);
+					return false;
+				}
+			}
+			return true;
+		}
 	}
 	return false;
 }
@@ -535,6 +586,9 @@ void UHoeInventoryComponent::ServerItemAction_Implementation(EHoeItemAction Acti
 			break;
 		case EHoeItemAction::Extract:
 			Extract(Ref, *Def);
+			break;
+		case EHoeItemAction::Upgrade:
+			Upgrade(Ref, *Def);
 			break;
 	}
 	AfterGearChange(TEXT("Gear"));
@@ -730,7 +784,7 @@ void UHoeInventoryComponent::Install(const FHoeItemDef& Def)
 	AActor* OwnerActor = GetOwner();
 	TryConsume(FHoeCraftLibrary::BrassId(), UHoeCombatSettings::Get().InfirmaryBrassCost);
 	TryConsume(Def.Id, 1);
-	Implants.Add(Def.Id);
+	PutImplant(Def, INDEX_NONE);
 
 	const UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
 	const int32 TaintGain = FMath::Max(0, Def.TaintGain - (Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::SurgicalSeam) ? 1 : 0));
@@ -740,7 +794,7 @@ void UHoeInventoryComponent::Install(const FHoeItemDef& Def)
 	}
 	if (UHoeMetricsLogger* Metrics = OwnerActor->FindComponentByClass<UHoeMetricsLogger>())
 	{
-		Metrics->LogItemCrafted(Def.Id, Def.DisplayName, true, Implants.Num(), GetTotalVeinWeight());
+		Metrics->LogItemCrafted(Def.Id, Def.DisplayName, true, GetEquippedImplantCount(), GetTotalVeinWeight());
 	}
 	if (UHoeVwsCompartmentComponent* Compartment = OwnerActor->FindComponentByClass<UHoeVwsCompartmentComponent>())
 	{
@@ -754,9 +808,34 @@ void UHoeInventoryComponent::Install(const FHoeItemDef& Def)
 void UHoeInventoryComponent::Extract(const FHoeItemRef& Ref, const FHoeItemDef& Def)
 {
 	TryConsume(FHoeCraftLibrary::BrassId(), UHoeCombatSettings::Get().InfirmaryBrassCost);
-	Implants.RemoveAt(Ref.Index);
+	Implants[Ref.Index] = NAME_None;
 	AddItem(Ref.Id, 1);
 	AHoeCharacter::NotifyActorToast(GetOwner(), 155, 4.0f, FColor::Green, FString::Printf(TEXT("Вынуто: %s. Имплант в сумке, Тлен остался"), *Def.DisplayName));
+}
+
+void UHoeInventoryComponent::Upgrade(const FHoeItemRef& Ref, const FHoeItemDef& Def)
+{
+	const FHoeItemDef& Next = *FHoeCraftLibrary::GetUpgrade(Def);
+	for (const TPair<FName, int32>& Cost : FHoeCraftLibrary::GetUpgradeCost(Def, Next))
+	{
+		TryConsume(Cost.Key, Cost.Value);
+	}
+	if (Ref.Store == EHoeItemStore::Body)
+	{
+		Implants[Ref.Index] = Next.Id;
+	}
+	else
+	{
+		TryConsume(Def.Id, 1);
+		AddItem(Next.Id, 1);
+	}
+	if (UHoeMasteryComponent* Mastery = GetOwner()->FindComponentByClass<UHoeMasteryComponent>())
+	{
+		const bool bTeaches = Mastery->GetProfessionTier(EHoeProfessionId::TinkerSurgeon) < FHoeCraftLibrary::GetGradeTeachCap(Next.Grade);
+		Mastery->GrantProfessionXp(EHoeProfessionId::TinkerSurgeon, bTeaches ? 6 + 2 * static_cast<int32>(Next.Grade) : 1);
+	}
+	UHoeAudioTactileSubsystem::NotifyActorFeedback(GetOwner(), EHoeSoundCue::BrassAntlerRing, EHoeTactileImpulse::ParrySpark, 0.6f);
+	AHoeCharacter::NotifyActorToast(GetOwner(), 155, 4.0f, FColor::Green, FString::Printf(TEXT("Улучшено: %s"), *FHoeCraftLibrary::GetFullName(Next)));
 }
 
 void UHoeInventoryComponent::WearGear(EHoeGearPlace Place, int32 Amount)
@@ -905,9 +984,8 @@ void UHoeInventoryComponent::RestoreSnapshot(const TArray<FHoeItemStack>& InItem
 			continue;
 		}
 		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id);
-		if (!InGear && Def && Def->bImplant && GetImplantCountInSlot(Def->ImplantSlot) < FHoeCraftLibrary::GetSlotMaxCount(Def->ImplantSlot))
+		if (!InGear && Def && Def->bImplant && PutImplant(*Def, INDEX_NONE))
 		{
-			Implants.Add(Stack.Id);
 			continue;
 		}
 		Items.Add(Stack);
@@ -924,12 +1002,13 @@ void UHoeInventoryComponent::RestoreSnapshot(const TArray<FHoeItemStack>& InItem
 			}
 		}
 		UsedGear = InGear->Used.FilterByPredicate(IsKnownGear);
-		for (const FName Id : InGear->Implants)
+		// В старых профилях импланты шли подряд, без пустых гнёзд: тогда место ищется заново.
+		for (int32 Index = 0; Index < InGear->Implants.Num(); ++Index)
 		{
-			const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
+			const FHoeItemDef* Def = FHoeCraftLibrary::Find(InGear->Implants[Index]);
 			if (Def && Def->bImplant)
 			{
-				Implants.Add(Id);
+				PutImplant(*Def, Index);
 			}
 		}
 		bSpareInHands = InGear->bSpareInHands;
@@ -941,5 +1020,5 @@ void UHoeInventoryComponent::RestoreSnapshot(const TArray<FHoeItemStack>& InItem
 	SelectedRecipeId = FHoeCraftLibrary::Find(InSelectedRecipeId) ? InSelectedRecipeId : FName(TEXT("BrassRivets"));
 	AfterGearChange(nullptr);
 	UE_LOG(LogHoeGear, Log, TEXT("[HOE] Экипировка восстановлена: оружие %s, имплантов %d, броня %.0f%%, вес %.1f кг"),
-		*GetWeaponInHands().Id.ToString(), Implants.Num(), GetArmourPct(), GetGearLoad());
+		*GetWeaponInHands().Id.ToString(), GetEquippedImplantCount(), GetArmourPct(), GetGearLoad());
 }

@@ -122,6 +122,11 @@ bool UHoeInventoryComponent::CanCraftRecipe(FName RecipeId, FString& OutFailureR
 		return false;
 	}
 
+	if (Def->Fit > 0)
+	{
+		OutFailureReason = TEXT("Притёртый имплант не делают на верстаке: его доводят в лазарете");
+		return false;
+	}
 	if (!HasCraftRights(*Def, OutFailureReason))
 	{
 		return false;

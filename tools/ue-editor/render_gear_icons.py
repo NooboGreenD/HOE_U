@@ -48,9 +48,12 @@ def scene():
 def items():
     for path in sorted(U.EditorAssetLibrary.list_assets(ART, True)):
         name = path.split(".")[-1]
-        if name.startswith("SK_Gear_") and "Impl" not in name and name != "SK_Gear_Head":
+        if "Impl" in name:  # у парных имплантов значок один, с левой стороны
+            if not name.endswith("_0"):
+                yield name[8:].replace("_1", ""), path, False
+        elif name.startswith("SK_Gear_") and name != "SK_Gear_Head":
             yield name[8:], path, False
-        elif name.startswith("SM_Gear_"):
+        elif name.startswith("SM_Gear_") and name != "SM_Gear_HookClaw":
             yield name[8:], path, True
 
 
@@ -63,7 +66,8 @@ def place(path, weapon):
         # Оружие плоской стороной к камере, та смотрит вдоль -Y.
         a.set_actor_rotation(U.Rotator(roll=0, pitch=0, yaw=75), False)
     else:
-        a = spawn(U.SkeletalMeshActor, (0, 0, 0), (0, 0, -22))
+        back = "Spine" in path or "CoreFrame" in path
+        a = spawn(U.SkeletalMeshActor, (0, 0, 0), (0, 0, 158 if back else -22))
         c = a.skeletal_mesh_component
         c.set_skinned_asset_and_update(U.load_asset(path))
     for i, slot in enumerate(c.get_material_slot_names()):
@@ -135,7 +139,7 @@ class Job:
             roll = 45 if tall else -45 if wide else 0
             side = (max(w, h) * 0.74 + min(w, h) * 0.7) if roll else max(w, h)
             self.step = 1
-            self.aim(cx, cz, side * 1.08, roll if self.weapon else 0)
+            self.aim(cx, cz, max(side * 1.08, 14.0), roll if self.weapon else 0)
             return
 
         def pixel(x, y):

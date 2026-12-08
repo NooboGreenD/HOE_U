@@ -578,7 +578,8 @@ void UHoeAntiCheatSubsystem::CheckCharacter(ACharacter* Char, FHoeAcPlayerTrack&
 	}
 	const bool bLaunched = Now < Track.LaunchUntil;
 
-	float Allowed = S.MaxGroundSpeedCm;
+	// Импланты ног поднимают потолок бега. MaxWalkSpeed здесь серверный: клиент его не подделает.
+	float Allowed = FMath::Max(S.MaxGroundSpeedCm, Move ? Move->MaxWalkSpeed : 0.0f);
 	if (bLaunched)
 	{
 		Allowed = FMath::Max(Allowed, Track.LaunchSpeed);

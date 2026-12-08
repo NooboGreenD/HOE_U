@@ -74,6 +74,18 @@ TArray<FHoeItemStat> HoeItemText::GetStats(const FHoeItemDef& Def)
 	{
 		Stats.Add({ TEXT("Восстановление стамины"), Def.RegenBonusPct, TEXT("%"), 1 });
 	}
+	if (Def.MoveBonusPct > 0.0f)
+	{
+		Stats.Add({ TEXT("Скорость"), Def.MoveBonusPct, TEXT("%"), 1 });
+	}
+	if (Def.JumpBonusPct > 0.0f)
+	{
+		Stats.Add({ TEXT("Высота прыжка"), Def.JumpBonusPct, TEXT("%"), 1 });
+	}
+	if (Def.CarryBonus > 0.0f)
+	{
+		Stats.Add({ TEXT("Несёт снаряжения"), Def.CarryBonus, TEXT(" кг"), 1 });
+	}
 	if (Def.HealAmount > 0.0f)
 	{
 		Stats.Add({ TEXT("Здоровье"), Def.HealAmount, TEXT(""), 1 });
@@ -102,7 +114,7 @@ TArray<FHoeItemStat> HoeItemText::GetStats(const FHoeItemDef& Def)
 FString HoeItemText::FormatStat(const FHoeItemStat& Stat)
 {
 	const bool bWhole = FMath::IsNearlyEqual(Stat.Value, FMath::RoundToFloat(Stat.Value), 0.05f);
-	const bool bSigned = Stat.Unit[0] == TEXT('%') && (Stat.Value < 0.0f || FCString::Strcmp(Stat.Name, TEXT("Урон")) == 0 || FCString::Strncmp(Stat.Name, TEXT("Восст"), 5) == 0);
+	const bool bSigned = Stat.Unit[0] == TEXT('%') && (Stat.Value < 0.0f || (FCString::Strncmp(Stat.Name, TEXT("Блок"), 4) != 0 && FCString::Strncmp(Stat.Name, TEXT("Снимает"), 7) != 0));
 	return (bSigned && Stat.Value > 0.0f ? TEXT("+") : TEXT("")) + (bWhole ? FString::Printf(TEXT("%.0f"), Stat.Value) : FString::Printf(TEXT("%.1f"), Stat.Value)) + Stat.Unit;
 }
 
@@ -181,13 +193,9 @@ FString HoeItemText::GetIcon(FName Id)
 	{
 		return Id == AHoeEmberPillar::CandleId() ? TEXT("Item_Candle") : TEXT("Item_Paper");
 	}
-	if (Def->IsGear())
+	if (Def->IsGear() || Def->bImplant)
 	{
 		return TEXT("Gear_") + Def->Look.ToString();
-	}
-	if (Def->bImplant)
-	{
-		return FString::Printf(TEXT("Item_Implant%d"), static_cast<int32>(Def->ImplantSlot));
 	}
 	return Def->Category == EHoeCraftCategory::StationKit ? TEXT("Item_Kit") : Def->Category == EHoeCraftCategory::Consumables ? TEXT("Item_Bottle") : TEXT("Item_Parts");
 }

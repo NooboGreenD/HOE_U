@@ -5,10 +5,13 @@
 HOE_GEAR_ONLY="Empire,Staff": только вещи, в имени которых есть одна из подстрок.
 
 Одежда и доспехи: скиннед-меши на скелете манекена. Форма снята с поверхности тела со сдвигом наружу,
-веса костей перенесены с него же, поэтому вещь гнётся вместе с телом. Имя: SK_Gear_<Look>.
+веса костей взяты у тех же вершин, поэтому вещь гнётся вместе с телом. Имя: SK_Gear_<Look>.
+Железо не гнётся: каждая пластина целиком сидит на одной кости (skin_weights).
 Оружие: статик-меши SM_Gear_<Look>. Ноль в ладони, +Z вдоль клинка или древка, лезвие и ствол на +Y.
 Щит: ноль у ручки, лицом на +X, верх +Z.
 Слот Accent перекрашивает C++ по качеству вещи.
+Импланты: SK_Gear_<код образца>, у парных правый _0 и левый _1. Протезы рук и ног стоят на месте живых:
+тело и одежду под ними срезает cut_mask() по custom primitive data 0..3, которую пишет HoeBodyComponent.
 
 Пространство тела: стоит лицом на +Y, правая рука на -X, пол Z=0.
 """
@@ -51,6 +54,7 @@ SURFACES = {
     "Black": ((0.006, 0.006, 0.007), 0.30, 0, 0),
     "Vein": ((0.060, 0.950, 0.880), 0.40, 0, 3.0),
     "Fire": ((1.000, 0.200, 0.030), 0.60, 0, 4.0),
+    "Amber": ((1.000, 0.420, 0.050), 0.25, 0, 1.6),
     "Accent": ((0.200, 0.185, 0.170), 0.50, 1, 0),
 }
 # Отделка по качеству: обычное, необычное, редкое, эпическое, легендарное, уникальное.
@@ -83,6 +87,55 @@ def noise_node(mat, scale, y):
     s = base._expr(mat, U.MaterialExpressionTextureSample, -900, y, texture=tex, sampler_type=base._sampler(tex))
     base._link(uv, s, "UVs")
     return (s, "R")
+
+
+CUT_HLSL = """
+float3 q = float3(abs(P.x), P.y, P.z);
+float arm = P.x < 0 ? C.x : C.y;
+float leg = P.x < 0 ? C.z : A;
+if (arm > 0.5 && q.x > 29 && q.z > 80 && dot(q - float3(35, -1.9, 120.9), float3(0.470, 0.646, -0.602)) > 1.5) return 0;
+if (arm > 1.5)
+{
+    float3 d = q - float3(19, -2.6, 143.6), u = float3(0.576, 0.025, -0.817);
+    float t = dot(d, u);
+    if (t > 8.5 && t < 30 && length(d - u * t) < 10) return 0;
+}
+if (leg > 0.5)
+{
+    float3 d = q - float3(12.3, 2.6, 50.3), u = float3(0.043, -0.085, -0.995);
+    float t = dot(d, u), r = length(d - u * t);
+    if (t > 2 && r < (q.z < 13 ? 26 : 13)) return 0;
+}
+if (leg > 1.5)
+{
+    float3 d = q - float3(10, 2.6, 93.5), u = float3(0.053, 0, -0.9986);
+    float t = dot(d, u);
+    if (t > 14 && t < 46 && length(d - u * t) < 11.5) return 0;
+}
+return 1;
+"""
+
+
+def cut_mask(mat):
+    """Срезать руку ниже локтя (1) или плеча (2) и ногу ниже колена (1) или бедра (2): там стоит протез."""
+    ex = base._expr
+    mat.set_editor_property("blend_mode", U.BlendMode.BLEND_MASKED)
+    pos = ex(mat, U.MaterialExpressionPreSkinnedPosition, -2000, 1500)
+    via = ex(mat, U.MaterialExpressionVertexInterpolator, -1800, 1500)
+    base._link(pos, via, "")
+    cut = ex(mat, U.MaterialExpressionVectorParameter, -1800, 1650, parameter_name="Cut", default_value=U.LinearColor(0, 0, 0, 0),
+             use_custom_primitive_data=True, primitive_data_index=0)
+    node = ex(mat, U.MaterialExpressionCustom, -1400, 1500, code=CUT_HLSL, output_type=U.CustomMaterialOutputType.CMOT_FLOAT1, description="HoeCut")
+    pins = []
+    for name in ("P", "C", "A"):
+        pin = U.CustomInput()
+        pin.set_editor_property("input_name", name)
+        pins.append(pin)
+    node.set_editor_property("inputs", pins)
+    base._link(via, node, "P")
+    base._link(cut, node, "C")
+    base._link((cut, "A"), node, "A")
+    base.mel.connect_material_property(node, "", U.MaterialProperty.MP_OPACITY_MASK)
 
 
 def build_body_material():
@@ -126,6 +179,7 @@ def build_body_material():
     glow = op(mat, U.MaterialExpressionMultiply, -300, 1000, op(mat, U.MaterialExpressionMultiply, -400, 1000, vein, taint), tone)
     mel.connect_material_property(op(mat, U.MaterialExpressionMultiply, -150, 1000, glow, None, const_b=4.0), "", P.MP_EMISSIVE_COLOR)
     mel.connect_material_property(op(mat, U.MaterialExpressionLinearInterpolate, -80, 300, None, None, bare, const_a=0.9, const_b=0.55), "", P.MP_ROUGHNESS)
+    cut_mask(mat)
     mel.recompile_material(mat)
     base.eal.save_loaded_asset(mat, False)
 
@@ -142,6 +196,7 @@ def build_materials():
     mel.connect_material_property(ex(mat, U.MaterialExpressionScalarParameter, -500, 560, parameter_name="Metallic", default_value=0.0), "", P.MP_METALLIC)
     glow = ex(mat, U.MaterialExpressionScalarParameter, -500, 660, parameter_name="EmissiveStrength", default_value=0.0)
     mel.connect_material_property(op(mat, U.MaterialExpressionMultiply, -300, 640, color, glow), "", P.MP_EMISSIVE_COLOR)
+    cut_mask(mat)
     mel.recompile_material(mat)
     base.eal.save_loaded_asset(mat, False)
 
@@ -211,6 +266,17 @@ def label_of(bone):
     return "torso"
 
 
+def mix(items):
+    """Сложить веса костей [(веса, доля)] и привести сумму к единице."""
+    out = {}
+    for w, k in items:
+        for bone, v in w.items():
+            out[bone] = out.get(bone, 0.0) + v * k
+    top = sorted(out.items(), key=lambda e: -e[1])[:8]
+    total = sum(v for _, v in top) or 1.0
+    return {bone: v / total for bone, v in top if v > 0.004 * total}
+
+
 class Body:
     """Вершины манекена: точка, нормаль, часть тела и доля длины кости."""
 
@@ -232,6 +298,11 @@ class Body:
         for i in range(len(self.V)):
             w = self.pick(self.dyn.get_largest_vertex_bone_weight(i), U.GeometryScriptBoneWeight)
             self.L.append(label_of(names.get(w.get_editor_property("bone_index"), "spine")))
+        self.bones = {n: i for i, n in names.items()}
+        self.W = []
+        for i in range(len(self.V)):
+            got = self.pick(self.dyn.get_vertex_bone_weights(i), U.Array)
+            self.W.append(mix([({names[w.get_editor_property("bone_index")]: w.get_editor_property("weight") for w in got}, 1.0)]))
         for _ in range(4):
             self.split(2.6)
         for lab, p in zip(self.L, self.V):
@@ -262,6 +333,7 @@ class Body:
                     mid[key] = len(self.V)
                     self.V.append(add(self.V[b], d, 0.5))
                     self.L.append(self.L[a])
+                    self.W.append(mix([(self.W[a], 1.0), (self.W[b], 1.0)]))
             return mid[key]
         out = []
         for a, b, c in self.T:
@@ -313,6 +385,7 @@ class Wear(Mesh):
     def __init__(self, body, seed=1):
         Mesh.__init__(self, seed)
         self.b = body
+        self.src = {}  # материал -> {вершина: номер вершины тела или готовые веса}
 
     def shell(self, mat, where, off, smooth=9, rim=1.2, shade=0.9):
         """where(часть, доля, точка) выбирает поверхность, off: сдвиг наружу (число или функция с теми же аргументами)."""
@@ -367,11 +440,14 @@ class Wear(Mesh):
         part[1].extend(nrm)
         part[2].extend(shade * (0.86 + 0.14 * math.sin(p[0] * 0.31 + p[2] * 0.23 + p[1] * 0.4)) for p in pos)
         part[3].extend((a + start, c + start, d + start) for a, c, d in T)
+        src = self.src.setdefault(mat, {})
+        src.update((start + k, i) for k, i in enumerate(used))
         # Толщина края до тела.
         for a, c in border:
             ia, ic = low[a], low[c]
             n = unit(add(cross(sub(ic, P[a]), sub(P[c], P[a])), (0, 0, 0)))
             k = len(part[0])
+            src.update({k: a, k + 1: c, k + 2: c, k + 3: a})
             part[0].extend((P[a], P[c], ic, ia))
             part[1].extend((tuple(-v for v in n),) * 4)
             part[2].extend((shade * 0.6,) * 4)
@@ -402,6 +478,7 @@ class Wear(Mesh):
 
     def skirt_cloth(self, mat, z0, z1, r0, r1, arc=(0.0, 360.0), y=1.5, folds=9, steps=5, sides=40):
         """Полы: рваный на складки конус от пояса вниз. Двусторонний."""
+        start = len(self.parts[mat][0]) if mat in self.parts else 0
         rows = []
         for s in range(steps + 1):
             f = s / float(steps)
@@ -421,6 +498,20 @@ class Wear(Mesh):
                 inner = [add(p, unit((p[0], p[1] - y, 0)), -0.7) for p in q]
                 far = (q[0][0] * 9, y + (q[0][1] - y) * 9, q[0][2])
                 self.face(mat, inner, far, 0.4)
+        # Полы ведут обе ноги: посередине поровну, к бокам своя, у пояса таз.
+        src, pos = self.src.setdefault(mat, {}), self.parts[mat][0]
+        for k in range(start, len(pos)):
+            f = min(1.0, max(0.0, (z0 - pos[k][2]) / 45.0))
+            u = min(1.0, max(0.0, (pos[k][0] + 15.0) / 30.0))
+            leg, left = 0.85 * f * (2 - f), u * u * (3 - 2 * u)
+            src[k] = {"pelvis": 1 - leg, "thigh_l": leg * left, "thigh_r": leg * (1 - left)}
+
+    def hold(self, weights, fn):
+        """Всё, что построит fn, сидит на этих костях."""
+        was = {mat: len(p[0]) for mat, p in self.parts.items()}
+        fn()
+        for mat, p in self.parts.items():
+            self.src.setdefault(mat, {}).update((k, weights) for k in range(was.get(mat, 0), len(p[0])))
 
     def rivets(self, mat, pts, r=0.7):
         for p in pts:
@@ -683,13 +774,15 @@ def empire_helm(m):
 
 def pauldron(m, mat, s, size, rim="Accent"):
     c = (s * 22.5, -2.5, 147)
-    for k in range(3):
+    side = "_l" if s > 0 else "_r"
+    for k in range(3):  # верхняя пластина на ключице, нижняя на плече
         f = 1 - 0.13 * k
-        m.blob(mat, (c[0] + s * 3.4 * k, c[1], c[2] - 5.0 * k), (size * f, size * 1.08 * f, size * 0.66 * f), 14, 8, 0)
+        m.hold(mix([({"clavicle" + side: 1.0}, 2 - k), ({"upperarm" + side: 1.0}, k)]),
+               lambda: m.blob(mat, (c[0] + s * 3.4 * k, c[1], c[2] - 5.0 * k), (size * f, size * 1.08 * f, size * 0.66 * f), 14, 8, 0))
     for k in range(9):
         a, b2 = math.radians(-75 + 150 * k / 9.0), math.radians(-75 + 150 * (k + 1) / 9.0)
         p = [(c[0] + s * (6.6 + size * 0.72 * math.cos(v)), c[1] + size * 0.95 * math.sin(v), c[2] - 12.5) for v in (a, b2)]
-        m.tube(rim, p[0], p[1], 0.8, 0.8, 5)
+        m.hold({"upperarm" + side: 1.0}, lambda: m.tube(rim, p[0], p[1], 0.8, 0.8, 5))
 
 
 def empire_cuirass(m):
@@ -784,67 +877,329 @@ def synod_greaves(m):
 
 
 # --- Импланты: видны и поверх одежды ---------------------------------------
-def impl_eye(side):
+def spot(m, bone, t, angle, r, s):
+    """Точка вокруг оси конечности: доля длины, угол, радиус. Слева зеркально."""
+    a, c = JOINTS[bone]
+    d = unit(sub(c, a))
+    u = unit(cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (0, 1, 0)))
+    v = cross(d, u)
+    p = add(add(add(a, sub(c, a), t), u, r * math.cos(angle)), v, r * math.sin(angle))
+    return (p[0] * s, p[1], p[2])
+
+
+def rods(m, mat, bone, t0, t1, n, r0, r1, thick, s, turn=0.0):
+    for k in range(n):
+        a = 2 * math.pi * k / n + turn
+        m.tube(mat, spot(m, bone, t0, a, r0, s), spot(m, bone, t1, a, r1, s), thick, thick, 7)
+
+
+def coil(m, mat, bone, t0, t1, turns, r, thick, s, r1=None):
+    n = int(turns * 9)
+    pts = [spot(m, bone, t0 + (t1 - t0) * k / n, 2 * math.pi * turns * k / n, r + ((r1 or r) - r) * k / n, s) for k in range(n + 1)]
+    for p, q in zip(pts, pts[1:]):
+        m.tube(mat, p, q, thick, thick, 5)
+
+
+def strip(m, mat, pts, width, thick, x):
+    """Лист рессоры: полоса шириной width по точкам (y, z)."""
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+        ln = math.hypot(y1 - y0, z1 - z0) or 1.0
+        ny, nz = -(z1 - z0) / ln * thick / 2, (y1 - y0) / ln * thick / 2
+        mid = (x, (y0 + y1) / 2, (z0 + z1) / 2)
+        l, r = x - width / 2, x + width / 2
+        for k in (1, -1):
+            m.face(mat, [(l, y0 + ny * k, z0 + nz * k), (r, y0 + ny * k, z0 + nz * k), (r, y1 + ny * k, z1 + nz * k), (l, y1 + ny * k, z1 + nz * k)], mid, 0.95)
+        for e in (l, r):
+            m.face(mat, [(e, y0 + ny, z0 + nz), (e, y0 - ny, z0 - nz), (e, y1 - ny, z1 - nz), (e, y1 + ny, z1 + nz)], mid, 0.7)
+
+
+def on_side(p, s):
+    return p[0] * s > 0
+
+
+def arm_socket(m, s, mat="DarkLeather"):
+    m.shell(mat, lambda l, t, p: on_side(p, s) and ((l == "upperarm" and t > 0.80) or (l == "lowerarm" and t < 0.14)), 1.7, 3)
+    m.cuff("Accent", "lowerarm", 0.06, 5.9, 0.07, s)
+
+
+def hand_shell(m, s, palm, fingers, off=0.4):
+    m.shell(palm, lambda l, t, p: on_side(p, s) and (l == "hand" or (l == "lowerarm" and t > 0.90)), off, 1)
+    m.shell(fingers, lambda l, t, p: on_side(p, s) and l == "finger", off * 0.8, 0)
+
+
+def hand_grip(s):
+    """Стальная хватка: гладкая сталь Державы."""
     def make(m):
-        y = max(p[1] for i, p in enumerate(m.b.V) if m.b.L[i] == "head" and 164 < p[2] < 169)
-        x = 3.3 * side
-        m.tube("Brass", (x, y - 3, 167.6), (x * 1.04, y + 1.6, 167.6), 2.5, 2.1, 14)
-        m.tube("Vein", (x * 1.04, y + 1.5, 167.6), (x * 1.04, y + 2.0, 167.6), 1.5, 1.3, 12)
-        m.tube("Copper", (x * 1.6, y - 1.6, 168.5), (side * 8.6, 4.5, 171), 0.5, 0.5, 6)
-        for k in range(3):
-            a = 2 * math.pi * k / 3
-            m.box("Steel", (x + 2.3 * math.cos(a), y + 0.2, 167.6 + 2.3 * math.sin(a)), (0.8, 1.2, 0.8))
+        arm_socket(m, s)
+        m.shell("Steel", lambda l, t, p: on_side(p, s) and l == "lowerarm" and 0.08 < t < 0.62, 0.9, 6)
+        m.shell("DarkSteel", lambda l, t, p: on_side(p, s) and l == "lowerarm" and t > 0.55, 0.0, 4)
+        hand_shell(m, s, "Steel", "DarkSteel", 0.6)
+        rods(m, "Steel", "lowerarm", 0.50, 0.98, 3, 4.6, 3.5, 0.65, s, 0.5)
+        m.cuff("Accent", "lowerarm", 0.58, 5.2, 0.06, s)
+        m.cuff("Accent", "lowerarm", 0.95, 3.9, 0.05, s)
     return make
 
 
-def impl_ear(side):
+def hand_scar(s):
+    """Шовный шрам: кость и сырая жила вместо предплечья."""
     def make(m):
-        x = side * 8.4
-        m.tube("Brass", (x - side, 1.2, 166), (x + side * 2.6, 0.6, 166), 3.0, 2.2, 14)
-        m.tube("Vein", (x + side * 2.5, 0.6, 166), (x + side * 2.9, 0.6, 166), 1.2, 1.2, 10)
-        m.tube("Copper", (x + side, -1.5, 168), (x + side * 2, -6, 177), 0.45, 0.3, 6)
-        m.blob("Brass", (x + side * 2, -6, 177.4), (0.8, 0.8, 0.8), 8, 5, 0)
-        m.tube("Copper", (x, -1, 163.6), (side * 5.5, -5.5, 154), 0.6, 0.6, 6)
+        arm_socket(m, s, "Leather")
+        rods(m, "Bone", "lowerarm", 0.02, 1.0, 3, 2.9, 2.1, 1.05, s, 0.4)
+        m.tube("Black", m.limb("lowerarm", 0.0, s), m.limb("lowerarm", 1.0, s), 1.3, 1.1, 8)
+        coil(m, "Vein", "lowerarm", 0.10, 0.96, 2.6, 2.5, 0.62, s, 2.0)
+        for t in (0.34, 0.64):
+            m.cuff("DarkLeather", "lowerarm", t, 4.4 - t, 0.05, s)
+        hand_shell(m, s, "DarkLeather", "Bone", 0.3)
+        m.cuff("Accent", "lowerarm", 0.92, 3.7, 0.07, s)
+        m.tube("Vein", spot(m, "lowerarm", 0.95, 1.2, 2.4, s), spot(m, "hand", 0.42, 1.2, 1.9, s), 0.5, 0.35, 6)
     return make
 
 
-def impl_hand(side):
+def hand_piston(s):
+    """Латунное сухожилие: сквозная рука с возвратной пружиной."""
     def make(m):
-        on = lambda p: p[0] * side > 0
-        m.shell("DarkSteel", lambda l, t, p: on(p) and l in ("hand", "finger"), 0.9, 0)
-        m.shell("Brass", lambda l, t, p: on(p) and l == "lowerarm" and t > 0.5, 3.4, 3)
-        for k in range(3):
-            a = 2 * math.pi * k / 3 + 0.6
-            o = (3.9 * math.cos(a) * 0.8, 3.9 * math.sin(a), 3.9 * math.cos(a) * 0.6)
-            m.tube("Vein" if k == 0 else "Copper", add(m.limb("lowerarm", 0.42, side), o, 1.5), add(m.limb("lowerarm", 1.02, side), o, 1.15), 0.75, 0.6, 7)
-        m.cuff("Steel", "lowerarm", 0.5, 7.2, 0.06, side)
-        m.cuff("Steel", "lowerarm", 0.92, 6.0, 0.06, side)
+        arm_socket(m, s)
+        m.tube("Brass", m.limb("lowerarm", 0.04, s), m.limb("lowerarm", 0.40, s), 3.4, 2.7, 14)
+        m.tube("Steel", m.limb("lowerarm", 0.38, s), m.limb("lowerarm", 1.0, s), 1.1, 1.1, 10)
+        coil(m, "Copper", "lowerarm", 0.42, 0.86, 6, 2.4, 0.42, s)
+        rods(m, "Brass", "lowerarm", 0.12, 0.96, 2, 4.0, 3.0, 0.6, s, 1.2)
+        m.cuff("Accent", "lowerarm", 0.38, 3.9, 0.05, s)
+        m.cuff("Accent", "lowerarm", 0.86, 3.6, 0.07, s)
+        hand_shell(m, s, "Brass", "Brass", 0.3)
     return make
 
 
-def impl_heart(m):
-    z, x = 133.0, 5.5
-    y = m.b.surf(x, z) + 4.2
-    m.tube("Brass", (x, y - 5, z), (x, y + 2.4, z), 5.2, 4.6, 18)
-    m.tube("DarkSteel", (x, y + 2.2, z), (x, y + 2.8, z), 3.9, 3.9, 16)
-    m.tube("Fire", (x, y + 2.7, z), (x, y + 3.1, z), 2.7, 2.5, 14)
-    for k in range(6):
-        a = 2 * math.pi * k / 6
-        m.box("Steel", (x + 4.5 * math.cos(a), y + 2.4, z + 4.5 * math.sin(a)), (1.1, 1.1, 1.1), 45)
-    for dx, dz in ((-9, 10), (8, 11), (-8, -11)):
-        m.tube("Copper", (x + dx * 0.4, y, z + dz * 0.4), (x + dx, m.b.surf(x + dx, z + dz) + 2.5, z + dz), 0.9, 0.8, 7)
+def hand_cleaver(s):
+    """Кисть Жестянщика: вся рука от плеча, с приводом на локте."""
+    def make(m):
+        m.shell("DarkLeather", lambda l, t, p: on_side(p, s) and l == "upperarm" and 0.12 < t < 0.42, 1.8, 3)
+        m.cuff("Accent", "upperarm", 0.36, 7.4, 0.07, s)
+        m.shell("DarkSteel", lambda l, t, p: on_side(p, s) and ((l == "upperarm" and t > 0.34) or (l == "lowerarm" and t < 0.2)), 0.8, 6)
+        rods(m, "Copper", "upperarm", 0.42, 0.90, 3, 6.4, 6.0, 0.85, s)
+        m.shell("Copper", lambda l, t, p: on_side(p, s) and l == "lowerarm" and 0.12 < t < 0.94, lambda l, t, p: 2.9 - 0.8 * t, 6)
+        e = m.limb("lowerarm", 0.0, s)
+        for dx, mat, r in ((5.0, "Brass", 5.0), (6.6, "Accent", 3.6)):
+            m.tube(mat, (e[0] + s * (dx - 1.4), e[1] - 1.5, e[2]), (e[0] + s * dx, e[1] - 1.5, e[2]), r, r, 16)
+        for k in range(10):
+            a = 2 * math.pi * k / 10
+            m.box("Brass", (e[0] + s * 4.3, e[1] - 1.5 + 5.4 * math.cos(a), e[2] + 5.4 * math.sin(a)), (1.4, 1.5, 1.5))
+        for t in (0.24, 0.5, 0.76):
+            m.rivets("Steel", [spot(m, "lowerarm", t, 2 * math.pi * k / 7, 7.3 - 1.8 * t, s) for k in range(7)], 0.55)
+        m.cuff("Accent", "lowerarm", 0.90, 5.6, 0.08, s)
+        hand_shell(m, s, "DarkSteel", "Steel", 1.4)
+    return make
 
 
-def impl_spine(m):
-    for k in range(9):
-        z = 104 + k * 5.2
-        y = m.b.surf(0, z, -1) - 3.4
-        m.box("Brass", (0, y, z), (5.2 - 0.12 * k, 4.0, 3.2))
-        m.box("Vein", (0, y - 2.2, z), (1.2, 0.8, 1.8))
-        for s in (1, -1):
-            m.tube("Steel", (s * 2.4, y, z), (s * 6.6, y + 2.6, z - 1.2), 0.7, 0.4, 6)
-    for s in (1, -1):
-        m.tube("Copper", (s * 3.4, m.b.surf(0, 106, -1) - 3.6, 104), (s * 3.2, m.b.surf(0, 144, -1) - 3.6, 146), 0.6, 0.6, 6)
+def leg_socket(m, s, mat="DarkLeather"):
+    m.shell(mat, lambda l, t, p: on_side(p, s) and ((l == "thigh" and t > 0.80) or (l == "calf" and t < 0.12)), 1.9, 3)
+    m.cuff("Accent", "calf", 0.05, 7.6, 0.06, s)
+    m.cuff("Steel", "thigh", 0.82, 8.6, 0.03, s)
+
+
+def foot_shell(m, s, mat, sole, off=0.5):
+    m.shell(mat, lambda l, t, p: on_side(p, s) and (l == "foot" or (l == "calf" and t > 0.90)), off, 2)
+    m.shell(sole, lambda l, t, p: on_side(p, s) and l == "foot" and p[2] < 2.8, off + 0.5, 1)
+
+
+def leg_quiet(s):
+    """Костяная голень Резчика: кость, жила, войлочная подошва."""
+    def make(m):
+        leg_socket(m, s, "Leather")
+        rods(m, "Bone", "calf", 0.04, 0.96, 3, 3.6, 2.3, 1.35, s, 0.5)
+        m.tube("Black", m.limb("calf", 0.0, s), m.limb("calf", 0.96, s), 1.5, 1.2, 8)
+        coil(m, "Vein", "calf", 0.10, 0.90, 3.0, 2.9, 0.6, s, 2.0)
+        for t in (0.30, 0.55, 0.78):
+            m.cuff("DarkLeather", "calf", t, 5.4 - 1.6 * t, 0.035, s)
+        foot_shell(m, s, "DarkLeather", "Felt", 0.5)
+        m.cuff("Accent", "calf", 0.90, 4.6, 0.05, s)
+    return make
+
+
+def leg_spring(s):
+    """Рессорная стопа артели: листы вагонной рессоры вместо голени и ступни."""
+    def make(m):
+        leg_socket(m, s)
+        x = 13.2 * s
+        m.tube("DarkSteel", m.limb("calf", 0.04, s), m.limb("calf", 0.34, s), 4.8, 3.8, 14)
+        m.cuff("Accent", "calf", 0.30, 4.8, 0.06, s)
+        curve = [(1.5, 38), (-2.0, 32), (-5.8, 25), (-7.6, 18), (-6.6, 11), (-2.5, 5.5), (4.0, 2.0), (11.0, 1.0), (17.0, 1.9)]
+        strip(m, "Steel", curve, 6.4, 1.1, x)
+        strip(m, "DarkSteel", [(y + 1.2, z + 0.9) for y, z in curve[1:7]], 5.6, 0.9, x)
+        strip(m, "Steel", [(y + 2.4, z + 1.8) for y, z in curve[1:5]], 4.8, 0.9, x)
+        strip(m, "DarkLeather", [(y, z - 0.9) for y, z in curve[6:]], 6.8, 0.6, x)
+        for y, z in ((-2.0, 32.6), (-6.2, 18.6)):
+            m.box("Accent", (x, y, z), (7.6, 4.4, 2.0))
+    return make
+
+
+def leg_piston(s):
+    """Поршневая нога Державы: цилиндр, шток, стальной сапог."""
+    def make(m):
+        leg_socket(m, s)
+        m.shell("Steel", lambda l, t, p: on_side(p, s) and ((l == "thigh" and t > 0.9) or (l == "calf" and t < 0.14)) and p[1] > 2, 3.6, 3)
+        m.tube("Steel", m.limb("calf", 0.05, s), m.limb("calf", 0.54, s), 6.0, 5.6, 18)
+        m.tube("DarkSteel", m.limb("calf", 0.52, s), m.limb("calf", 0.58, s), 6.4, 6.4, 18)
+        m.tube("Brass", m.limb("calf", 0.56, s), m.limb("calf", 0.95, s), 2.7, 2.7, 14)
+        rods(m, "Copper", "calf", 0.12, 0.92, 2, 7.0, 5.0, 0.9, s)
+        m.rivets("DarkSteel", [spot(m, "calf", 0.16, 2 * math.pi * k / 9, 6.1, s) for k in range(9)], 0.5)
+        m.cuff("Accent", "calf", 0.34, 6.4, 0.06, s)
+        foot_shell(m, s, "Steel", "Black", 1.5)
+        m.cuff("Accent", "calf", 0.90, 5.4, 0.05, s)
+    return make
+
+
+def leg_strut(s):
+    """Опора паломника: латунная ферма от бедра."""
+    def make(m):
+        m.shell("DarkLeather", lambda l, t, p: on_side(p, s) and l == "thigh" and 0.16 < t < 0.46, 1.7, 3)
+        m.cuff("Accent", "thigh", 0.40, 9.4, 0.05, s)
+        m.tube("DarkSteel", m.limb("thigh", 0.34, s), m.limb("thigh", 1.0, s), 2.2, 2.2, 10)
+        rods(m, "Brass", "thigh", 0.42, 0.98, 4, 7.2, 4.4, 1.0, s, math.pi / 4)
+        for t, r in ((0.60, 7.0), (0.78, 6.0)):
+            m.cuff("Brass", "thigh", t, r, 0.025, s, 16)
+        k = m.limb("calf", 0.0, s)
+        m.tube("DarkSteel", (k[0] - 5.5, k[1], k[2]), (k[0] + 5.5, k[1], k[2]), 4.2, 4.2, 16)
+        m.cog_sign("Accent", (k[0], k[1] + 5.6, k[2]), 4.0)
+        m.tube("DarkSteel", m.limb("calf", 0.04, s), m.limb("calf", 0.96, s), 1.9, 1.6, 10)
+        rods(m, "Brass", "calf", 0.06, 0.94, 4, 4.4, 2.8, 0.9, s, math.pi / 4)
+        for t, r in ((0.30, 4.8), (0.56, 4.3), (0.80, 3.8)):
+            m.cuff("Brass", "calf", t, r, 0.025, s, 16)
+        foot_shell(m, s, "Brass", "DarkSteel", 0.6)
+        m.cuff("Accent", "calf", 0.92, 4.2, 0.05, s)
+    return make
+
+
+def eye(kind):
+    def side(s):
+        def make(m):
+            y = max(p[1] for i, p in enumerate(m.b.V) if m.b.L[i] == "head" and 164 < p[2] < 169)
+            x, z = 3.4 * s, 167.6
+            deep = {"Amber": 1.0, "Fog": 4.2, "Shard": 2.0, "Synod": 1.2}[kind]
+            lens = {"Amber": "Amber", "Fog": "Bone", "Shard": "Vein", "Synod": "Black"}[kind]
+            m.tube("Accent", (x, y - 3, z), (x, y + 0.6, z), 2.7, 2.5, 16)
+            m.tube("Brass" if kind != "Fog" else "DarkSteel", (x, y + 0.4, z), (x, y + deep, z), 2.2, 1.8, 14)
+            m.tube(lens, (x, y + deep - 0.1, z), (x, y + deep + 0.35, z), 1.5, 1.2, 12)
+            if kind == "Fog":
+                m.tube("Accent", (x, y + 2.2, z), (x, y + 2.9, z), 2.3, 2.3, 14)
+            elif kind == "Shard":
+                for k in range(3):
+                    a = 2 * math.pi * k / 3 + 0.5
+                    m.tube("Steel", (x + 2.2 * math.cos(a), y, z + 2.2 * math.sin(a)), (x + 3.4 * math.cos(a), y + 2.6, z + 3.4 * math.sin(a)), 0.45, 0.1, 5)
+            elif kind == "Synod":
+                for k in range(11):
+                    a = 2 * math.pi * k / 11
+                    m.box("Accent", (x + 2.9 * math.cos(a), y - 0.2, z + 2.9 * math.sin(a)), (0.8, 1.2, 0.8))
+            m.tube("Copper", (x * 1.6, y - 1.6, z + 0.9), (s * 8.6, 4.5, 171), 0.5, 0.5, 6)
+        return make
+    return side
+
+
+def ear(kind):
+    def side(s):
+        def make(m):
+            x, y, z = s * 8.4, 0.9, 166
+            m.tube("Accent", (x - s, y, z), (x + s * 1.4, y, z), 3.2, 2.9, 16)
+            if kind == "Vein":
+                m.tube("Brass", (x + s, y, z), (x + s * 2.6, y, z), 2.4, 1.8, 14)
+                m.tube("Vein", (x + s * 2.5, y, z), (x + s * 2.9, y, z), 1.2, 1.2, 10)
+                m.tube("Copper", (x + s, -1.5, 168), (x + s * 2, -6, 177), 0.45, 0.3, 6)
+            elif kind == "Bell":
+                m.tube("Copper", (x + s * 1.2, y, z), (x + s * 2.4, y, z + 0.5), 0.8, 0.8, 8)
+                m.tube("Brass", (x + s * 2.4, y, z + 1.2), (x + s * 2.4, y, z - 3.4), 0.9, 2.2, 14)
+                m.blob("Steel", (x + s * 2.4, y, z - 3.9), (0.7, 0.7, 0.7), 8, 5, 0)
+            elif kind == "Echo":
+                pts = [(x + s * (1.4 + 0.10 * k), y + (2.9 - 0.12 * k) * math.cos(k * 0.6), z + (2.9 - 0.12 * k) * math.sin(k * 0.6)) for k in range(22)]
+                for k, (p, q) in enumerate(zip(pts, pts[1:])):
+                    m.tube("Bone", p, q, 0.95 - 0.03 * k, 0.92 - 0.03 * k, 6)
+                m.blob("Vein", pts[-1], (0.7, 0.7, 0.7), 8, 5, 0)
+            else:
+                m.tube("Brass", (x + s, y, z), (x + s * 3.0, y, z), 0.8, 0.8, 8)
+                for k in range(12):
+                    a, c = 2 * math.pi * k / 12, 2 * math.pi * (k + 1) / 12
+                    m.tube("Steel", (x + s * 3, y + 2.3 * math.cos(a), z + 2.3 * math.sin(a)), (x + s * 3, y + 2.3 * math.cos(c), z + 2.3 * math.sin(c)), 0.4, 0.4, 5)
+                for k in range(3):
+                    a = math.pi * k / 3
+                    m.tube("Steel", (x + s * 3, y - 2.3 * math.cos(a), z - 2.3 * math.sin(a)), (x + s * 3, y + 2.3 * math.cos(a), z + 2.3 * math.sin(a)), 0.3, 0.3, 4)
+            m.tube("Copper", (x, -1, 163.6), (s * 5.5, -5.5, 154), 0.6, 0.6, 6)
+        return make
+    return side
+
+
+def heart(kind):
+    def make(m):
+        z, x = 133.0, 5.5
+        if kind == "Lungs":
+            for s in (1, -1):
+                y = m.b.surf(s * 7, z) + 3.6
+                m.tube("DarkSteel", (s * 7, y - 4, z), (s * 7, y + 0.8, z), 5.0, 4.6, 16)
+                for k in range(4):
+                    m.box("Brass", (s * 7, y + 1.0, z - 3 + 2 * k), (7.6 - abs(k - 1.5), 1.0, 0.9))
+            y = m.b.surf(0, z + 6) + 3.4
+            m.tube("Copper", (-7, y, z + 5), (7, y, z + 5), 1.0, 1.0, 8)
+            m.tube("Accent", (0, y, z + 5), (0, y + 1.8, z + 5), 2.2, 1.8, 12)
+            return
+        y = m.b.surf(x, z) + 4.2
+        for dx, dz in ((-9, 10), (8, 11), (-8, -11)):
+            m.tube("Copper", (x + dx * 0.4, y, z + dz * 0.4), (x + dx, m.b.surf(x + dx, z + dz) + 2.5, z + dz), 0.9, 0.8, 7)
+        m.tube("Accent", (x, y - 5, z), (x, y + 1.0, z), 5.6, 5.2, 20)
+        if kind == "Bellows":
+            for k in range(4):
+                m.tube("Leather" if k % 2 else "Brass", (x, y + 1.0 * k + 0.8, z), (x, y + 1.0 * k + 1.8, z), 4.4 - 0.5 * (k % 2), 4.4 - 0.5 * (k % 2), 16)
+            m.tube("Brass", (x, y + 4.6, z), (x, y + 5.2, z), 2.0, 1.6, 10)
+        elif kind == "Furnace":
+            m.tube("DarkSteel", (x, y + 0.9, z), (x, y + 2.4, z), 4.6, 4.4, 18)
+            m.tube("Fire", (x, y + 2.3, z), (x, y + 2.7, z), 3.2, 3.0, 14)
+            for k in range(3):
+                m.box("DarkSteel", (x - 2 + 2 * k, y + 2.9, z), (0.7, 0.7, 6.4))
+        else:
+            m.tube("DarkSteel", (x, y + 0.9, z), (x, y + 1.8, z), 4.4, 4.4, 18)
+            m.blob("Vein", (x, y + 2.0, z), (2.3, 1.6, 2.3), 12, 8, 0)
+            for k in range(8):
+                a = 2 * math.pi * k / 8
+                m.tube("Bone", (x + 4.4 * math.cos(a), y + 1.2, z + 4.4 * math.sin(a)), (x + 2.2 * math.cos(a), y + 3.0, z + 2.2 * math.sin(a)), 0.7, 0.3, 6)
+    return make
+
+
+def spine(kind):
+    def make(m):
+        back = lambda z: m.b.surf(0, z, -1) - 3.4
+        if kind == "Rail":
+            for s in (1, -1):
+                for k in range(8):
+                    z0, z1 = 104 + k * 5.4, 104 + (k + 1) * 5.4
+                    m.tube("Steel", (s * 2.6, back(z0) - 1.2, z0), (s * 2.6, back(z1) - 1.2, z1), 0.9, 0.9, 6)
+            for k in range(9):
+                m.box("Wood" if k % 4 else "Accent", (0, back(104 + k * 5.4), 104 + k * 5.4), (9.0, 2.4, 2.2))
+            return
+        for k in range(9):
+            z = 104 + k * 5.2
+            y = back(z)
+            if kind == "Frame":
+                m.box("Accent" if k % 2 else "Brass", (0, y, z), (6.6 - 0.2 * k, 4.4, 4.2))
+                for s in (1, -1):
+                    m.tube("Brass", (s * 3, y, z), (s * 8.4, y + 3.2, z + 1.0), 0.9, 0.6, 6)
+            elif kind == "Buffer":
+                m.box("DarkSteel", (0, y, z), (4.4, 3.0, 1.6))
+                if k < 8:
+                    m.tube("Copper", (0, y - 0.6, z + 0.8), (0, back(z + 5.2) - 0.6, z + 4.4), 1.7, 1.7, 10)
+                    m.tube("Accent", (0, y - 0.6, z + 2.2), (0, y - 0.6, z + 3.0), 2.1, 2.1, 10)
+            else:
+                m.box("DarkSteel", (0, y, z), (4.6, 3.4, 3.0))
+                m.box("Vein", (0, y - 2.0, z), (1.4, 0.9, 3.4))
+                m.tube("Bone", (0, y - 1.6, z + 1.2), (0, y - 5.4, z + 3.4), 0.9, 0.15, 6)
+                for s in (1, -1):
+                    m.tube("Vein" if k % 3 == 0 else "Accent", (s * 2.2, y, z), (s * 6.8, y + 2.6, z - 1.4), 0.6, 0.3, 6)
+        if kind == "Frame":
+            m.tube("Vein", (0, back(106) - 2.6, 104), (0, back(144) - 2.6, 146), 0.8, 0.8, 8)
+    return make
+
+
+IMPLANT_PAIRS = {
+    "ImplEyeAmber": eye("Amber"), "ImplEyeFog": eye("Fog"), "ImplEyeShard": eye("Shard"), "ImplEyeSynod": eye("Synod"),
+    "ImplEar": ear("Vein"), "ImplEarBell": ear("Bell"), "ImplEarEcho": ear("Echo"), "ImplEarValve": ear("Valve"),
+    "ImplGrip": hand_grip, "ImplScar": hand_scar, "ImplHandPiston": hand_piston, "ImplHandCleaver": hand_cleaver,
+    "ImplLegQuiet": leg_quiet, "ImplLegSpring": leg_spring, "ImplLegPiston": leg_piston, "ImplLegStrut": leg_strut,
+}
 
 
 WORN = {
@@ -855,9 +1210,11 @@ WORN = {
     "TrackCap": track_cap, "TrackBrigandine": track_brigandine, "TrackGauntlets": track_gauntlets, "TrackBoots": track_boots,
     "EmpireHelm": empire_helm, "EmpireCuirass": empire_cuirass, "EmpireGauntlets": empire_gauntlets, "EmpireGreaves": empire_greaves,
     "SynodHelm": synod_helm, "SynodPlate": synod_plate, "SynodGauntlets": synod_gauntlets, "SynodGreaves": synod_greaves,
-    "ImplEyes_0": impl_eye(-1), "ImplEyes_1": impl_eye(1), "ImplEars_0": impl_ear(-1), "ImplEars_1": impl_ear(1),
-    "ImplHands_0": impl_hand(-1), "ImplHands_1": impl_hand(1), "ImplHeart_0": impl_heart, "ImplSpine_0": impl_spine,
+    "ImplLungs": heart("Lungs"), "ImplHeartBellows": heart("Bellows"), "ImplHeartFurnace": heart("Furnace"), "ImplHeartArk": heart("Ark"),
+    "CoreFrame": spine("Frame"), "ImplSpineRail": spine("Rail"), "ImplSpineBuffer": spine("Buffer"), "ImplSpineSeam": spine("Seam"),
 }
+for _name, _make in IMPLANT_PAIRS.items():
+    WORN[_name + "_0"], WORN[_name + "_1"] = _make(-1), _make(1)
 
 
 # ---------------------------------------------------------------------------
@@ -1108,21 +1465,143 @@ def w_empire_rifle():
     return m
 
 
+def w_hook_claw():
+    """Крюк «Тяги»: ноль там, где трос упёрся в опору, +Z в неё."""
+    m = Mesh(1)
+    m.tube("DarkSteel", (0, 0, -16), (0, 0, -3), 1.3, 2.0, 10)
+    m.tube("Accent", (0, 0, -18), (0, 0, -15), 1.9, 1.9, 10)
+    for k in range(3):
+        a = 2 * math.pi * k / 3
+        c, s = math.cos(a), math.sin(a)
+        pts = [(1.2 * c, 1.2 * s, -4), (6.0 * c, 6.0 * s, -6), (9.0 * c, 9.0 * s, -2), (8.0 * c, 8.0 * s, 4)]
+        for i, (p, q) in enumerate(zip(pts, pts[1:])):
+            m.tube("Steel", p, q, 1.2 - 0.25 * i, 0.95 - 0.35 * i, 6)
+    return m
+
+
 WEAPONS = {
     "SynodSword": w_synod_sword, "BaronSabre": w_baron_sabre, "CarverKnife": w_carver_knife, "ResonatorBlade": w_resonator,
     "TrackMaul": w_track_maul, "BaronAxe": w_baron_axe, "EmpirePike": w_empire_pike, "EchoStaff": w_echo_staff,
     "ChaplainStaff": w_chaplain_staff, "BoilerShield": w_boiler_shield, "WheelShield": w_wheel_shield,
-    "SynodRifle": w_synod_rifle, "EmpireRifle": w_empire_rifle,
+    "SynodRifle": w_synod_rifle, "EmpireRifle": w_empire_rifle, "HookClaw": w_hook_claw,
 }
 
 
 # ---------------------------------------------------------------------------
 # Запись
 # ---------------------------------------------------------------------------
+HARD = ("Steel", "DarkSteel", "Brass", "Copper", "Bone", "Accent")
+
+
+def plate_bone(weights):
+    """Кость, на которой пластина сидит целиком. Кисть и стопа гнутся по суставам: None."""
+    total = {}
+    for w in weights:
+        for bone, v in w.items():
+            part = label_of(bone)
+            if part in ("finger", "foot"):
+                key = None
+            elif part == "pelvis" or bone == "spine_01":
+                key = "pelvis"
+            elif part in ("torso", "neck"):
+                key = "spine_04"
+            elif part == "head":
+                key = "head"
+            else:
+                key = part + bone[-2:]
+            total[key] = total.get(key, 0.0) + v
+    return None if total.get(None, 0.0) > 0.2 * sum(total.values()) else max((k for k in total if k), key=total.get)
+
+
+def islands(pos, tris):
+    """Связные куски: вершины с одной точкой считаются одной."""
+    up = {}
+
+    def root(k):
+        while up.setdefault(k, k) != k:
+            up[k] = up[up[k]]
+            k = up[k]
+        return k
+    key = [tuple(round(v, 2) for v in p) for p in pos]
+    for t in tris:
+        for k in t[1:]:
+            up[root(key[k])] = root(key[t[0]])
+    out = {}
+    for i, k in enumerate(key):
+        out.setdefault(root(k), []).append(i)
+    return out.values()
+
+
+class Nearby:
+    """Ближайшая из точек, у которых веса уже известны."""
+    CELL = 4.0
+
+    def __init__(self, items):
+        self.grid = {}
+        for p, w in items:
+            self.grid.setdefault(tuple(int(v // self.CELL) for v in p), []).append((p, w))
+
+    def find(self, p, reach):
+        c = [int(v // self.CELL) for v in p]
+        best, got = reach * reach, None
+        n = int(reach // self.CELL) + 1
+        for x in range(c[0] - n, c[0] + n + 1):
+            for y in range(c[1] - n, c[1] + n + 1):
+                for z in range(c[2] - n, c[2] + n + 1):
+                    for q, w in self.grid.get((x, y, z), ()):
+                        d = sub(p, q)
+                        d = dot(d, d)
+                        if d < best:
+                            best, got = d, w
+        return got
+
+
+def skin_weights(mesh, body):
+    """Веса всех вершин вещи по материалам. Ткань берёт их у тела, железо и мелкие детали жёсткие."""
+    out, done, loose = {}, [], []
+    for mat, (pos, _, _, tris) in mesh.parts.items():
+        src = mesh.src.get(mat, {})
+        out[mat] = got = [None] * len(pos)
+        for isle in islands(pos, tris):
+            if any(k not in src for k in isle):
+                loose.append((mat, isle))
+                continue
+            for k in isle:
+                got[k] = src[k] if isinstance(src[k], dict) else body.W[src[k]]
+            if mat in HARD and not any(isinstance(src[k], dict) for k in isle):
+                bone = plate_bone([got[k] for k in isle])
+                if bone:
+                    for k in isle:
+                        got[k] = {bone: 1.0}
+            done += [(pos[k], got[k]) for k in isle]
+    # Заклёпки, пряжки, трубки: жёсткие, едут с тем, на чём лежат.
+    own, skin = Nearby(done), None
+    for mat, isle in loose:
+        pos = mesh.parts[mat][0]
+        some = isle[::max(1, len(isle) // 24)]
+        near = [w for w in (own.find(pos[k], 6.0) for k in some) if w]
+        if not near:
+            skin = skin or Nearby(zip(body.V, body.W))
+            near = [w for w in (skin.find(pos[k], 12.0) or skin.find(pos[k], 40.0) for k in some) if w]
+        w = mix([(v, 1.0) for v in near])
+        for k in isle:
+            out[mat][k] = w
+    return out
+
+
 def write_skinned(name, mesh, body, skeleton, materials):
     dyn, slots = base.to_dynamic(mesh)
+    weights = skin_weights(mesh, body)
     body.dyn.copy_bones_from_mesh(dyn)
     body.dyn.transfer_bone_weights_from_mesh(dyn)
+    flat = [w for s in slots for w in weights[s]]
+    if len(flat) != dyn.get_vertex_count():
+        raise RuntimeError("%s: вершин %d, весов %d" % (name, dyn.get_vertex_count(), len(flat)))
+    ready = {}
+    for i, w in enumerate(flat):
+        if id(w) not in ready:
+            ready[id(w)] = [U.GeometryScriptBoneWeight(bone_index=body.bones[b], weight=v) for b, v in w.items()]
+        dyn.set_vertex_bone_weights(i, ready[id(w)])
     path = "%s/Gear/SK_Gear_%s" % (ART, name)
     if base.eal.does_asset_exist(path):
         base.eal.delete_asset(path)

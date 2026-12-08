@@ -156,6 +156,10 @@ TSharedRef<SWidget> SHoeWorkshop::BuildList()
 	const FHoeItemDef* Current = FHoeCraftLibrary::Find(Shown);
 	for (const FHoeItemDef& Def : FHoeCraftLibrary::GetAll())
 	{
+		if (Def.Fit > 0)
+		{
+			continue;
+		}
 		const int32 Place = GetSection(Def);
 		// Образец стоит одной строкой, качество выбирают штампом. Образцы фракций идут раньше именных вещей.
 		if (!First.Contains(Place) || (IsGradedPattern(Def) && !IsGradedPattern(*FHoeCraftLibrary::Find(First[Place]))))
@@ -278,10 +282,10 @@ TSharedRef<SWidget> SHoeWorkshop::BuildSheet(AHoeCharacter& Owner, const FHoeIte
 	Add(HoeDesk::MakeText(FString::Printf(TEXT("В сумке: %d"), Bag.CountOf(Def.Id)), 13, HoeUiArt::Ink), 10.0f);
 	if (Def.bImplant)
 	{
-		Add(HoeDesk::MakeText(TEXT("Готовый имплант ляжет в сумку. Вживляют его в лазарете."), 13, HoeUiArt::Ink, true), 6.0f);
+		Add(HoeDesk::MakeText(TEXT("Готовый имплант ляжет в сумку. Вживляют и улучшают его в лазарете."), 13, HoeUiArt::Ink, true), 6.0f);
 	}
 
-	const double Side = Def.IsGear() ? 300.0 : 200.0;
+	const double Side = Def.IsGear() || Def.bImplant ? 300.0 : 200.0;
 	return SNew(SVerticalBox)
 		+ SVerticalBox::Slot()
 		.AutoHeight()
@@ -345,7 +349,7 @@ TSharedRef<SWidget> SHoeWorkshop::BuildStamps(AHoeCharacter& Owner, const FHoeIt
 	for (int32 Index = 0; Index < FHoeCraftLibrary::GradeCount; ++Index)
 	{
 		const EHoeItemGrade Grade = static_cast<EHoeItemGrade>(Index);
-		const FHoeItemDef* Target = IsGradedPattern(Def) ? FHoeCraftLibrary::Find(FHoeCraftLibrary::MakeGradeId(Def.Pattern, Grade)) : Def.Grade == Grade && !Def.bUnique ? &Def : nullptr;
+		const FHoeItemDef* Target = IsGradedPattern(Def) ? FHoeCraftLibrary::FindGrade(Def.Pattern, Grade) : Def.Grade == Grade && !Def.bUnique ? &Def : nullptr;
 		FString Reason;
 		const bool bOpen = Target && Owner.Inventory->HasCraftRights(*Target, Reason);
 		const bool bLit = Target && Target->Id == Def.Id;

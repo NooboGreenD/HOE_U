@@ -38,7 +38,7 @@ enum class EHoeItemStore : uint8
 	Used,
 	/** На теле: номер места EHoeGearPlace. */
 	Worn,
-	/** Вживлённый имплант: место в списке. */
+	/** Вживлённый имплант: номер гнезда, см. FHoeCraftLibrary::GetSocketSlot. */
 	Body
 };
 
@@ -66,7 +66,9 @@ enum class EHoeItemAction : uint8
 	Salvage,
 	/** В лазарете. */
 	Install,
-	Extract
+	Extract,
+	/** Притереть имплант или перебрать его в следующее качество: в сумке или прямо в теле. */
+	Upgrade
 };
 
 /** Всё, что надето и вживлено: для сохранения профиля. */
@@ -138,7 +140,11 @@ public:
 
 	const FHoeGear& GetGear(EHoeGearPlace Place) const;
 	const TArray<FHoeGear>& GetUsedGear() const { return UsedGear; }
+	/** По гнёздам тела, в пустом гнезде NAME_None. До первого вживления список может быть пустым. */
 	const TArray<FName>& GetImplants() const { return Implants; }
+	FName GetImplant(int32 Socket) const { return Implants.IsValidIndex(Socket) ? Implants[Socket] : NAME_None; }
+	/** Надбавка имплантов ног к высоте прыжка, проценты. */
+	float GetJumpBonusPct() const;
 	bool IsSpareInHands() const { return bSpareInHands; }
 	/** Оружие в руках. Пусто: кулаки. */
 	const FHoeGear& GetWeaponInHands() const { return GetGear(bSpareInHands ? EHoeGearPlace::SpareWeapon : EHoeGearPlace::Weapon); }
@@ -226,6 +232,13 @@ private:
 	void Salvage(const FHoeItemRef& Ref, const FHoeItemDef& Def);
 	void Install(const FHoeItemDef& Def);
 	void Extract(const FHoeItemRef& Ref, const FHoeItemDef& Def);
+	void Upgrade(const FHoeItemRef& Ref, const FHoeItemDef& Def);
+	/** Вставить имплант в гнездо Wanted, а если оно чужое или занято, в первое свободное. */
+	bool PutImplant(const FHoeItemDef& Def, int32 Wanted);
+	int32 FindFreeSocket(EHoeImplantSlot Slot) const;
+	float SumImplants(float FHoeItemDef::* Field) const;
+	/** Сколько килограммов снаряжения мешают двигаться. */
+	float GetExtraLoad() const;
 	/** Вынуть вещь из хранилища. Из стопки берётся одна штука. */
 	FHoeGear Take(const FHoeItemRef& Ref);
 	bool IsRefValid(const FHoeItemRef& Ref) const;
