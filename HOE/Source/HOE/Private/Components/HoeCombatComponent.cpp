@@ -24,6 +24,7 @@
 #include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
 #include "Engine/NetSerialization.h"
+#include "Engine/OverlapResult.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -67,17 +68,22 @@ void UHoeCombatComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 	DOREPLIFETIME(UHoeCombatComponent, EquippedWeapon);
 	DOREPLIFETIME(UHoeCombatComponent, RifleAmmo);
 	DOREPLIFETIME(UHoeCombatComponent, bRifleReloading);
+	DOREPLIFETIME(UHoeCombatComponent, State);
+	DOREPLIFETIME(UHoeCombatComponent, bHeavyAttack);
+	DOREPLIFETIME(UHoeCombatComponent, StateSeconds);
 }
 
 const TCHAR* UHoeCombatComponent::GetWeaponDisplayName(EHoeWeaponClass Weapon)
 {
 	switch (Weapon)
 	{
-		case EHoeWeaponClass::SwordAndShield: return TEXT("Клинок и щит");
-		case EHoeWeaponClass::Polearm:        return TEXT("Алебарда");
-		case EHoeWeaponClass::HeavyTwoHander: return TEXT("Двуручный колун");
+		case EHoeWeaponClass::SwordAndShield: return TEXT("Меч");
+		case EHoeWeaponClass::Polearm:        return TEXT("Древковое");
+		case EHoeWeaponClass::HeavyTwoHander: return TEXT("Двуручное");
 		case EHoeWeaponClass::SteamRifle:     return TEXT("Пар-винтовка");
-		case EHoeWeaponClass::ResonatorBlade: return TEXT("Клинок-резонатор");
+		case EHoeWeaponClass::ResonatorBlade: return TEXT("Клинок");
+		case EHoeWeaponClass::Staff:          return TEXT("Посох");
+		case EHoeWeaponClass::Unarmed:        return TEXT("Кулаки");
 		default:                              return TEXT("Оружие");
 	}
 }
@@ -137,29 +143,45 @@ void UHoeCombatComponent::OnRep_EquippedWeapon()
 	}
 }
 
-void UHoeCombatComponent::RestoreEquippedWeapon(EHoeWeaponClass InWeapon)
+int32 UHoeCombatComponent::GetMaxRifleAmmo() const
 {
-	EquippedWeapon = InWeapon;
-	OnRep_EquippedWeapon();
+	return Inventory.IsValid() && Inventory->HasTrait(EHoeGearTrait::ThirdShot) ? 3 : 2;
+}
+
+void UHoeCombatComponent::SetState(EHoeCombatState NewState, float Seconds)
+{
+	State = NewState;
+	StateSeconds = Seconds;
 }
 
 void UHoeCombatComponent::CycleWeaponClass()
 {
-	if (!IsServerPath())
+	if (Inventory.IsValid() && IsOwnerAlive())
 	{
-		ServerCycleWeaponClass();
-		return;
+		Inventory->SwapWeapons();
 	}
-	ServerCycleWeaponClass_Implementation();
 }
 
-void UHoeCombatComponent::ServerCycleWeaponClass_Implementation()
+void UHoeCombatComponent::RefreshWeapon()
 {
-	if (!IsOwnerAlive())
+	const UHoeInventoryComponent* Items = GetOwner() ? GetOwner()->FindComponentByClass<UHoeInventoryComponent>() : nullptr;
+	const FHoeItemDef* Def = Items ? Items->GetWeaponInHands().GetDef() : nullptr;
+	EHoeWeaponClass NewWeapon = EHoeWeaponClass::Unarmed;
+	switch (Def ? Def->WeaponKind : EHoeWeaponKind::None)
 	{
+		case EHoeWeaponKind::Sword:      NewWeapon = EHoeWeaponClass::SwordAndShield; break;
+		case EHoeWeaponKind::Blade:      NewWeapon = EHoeWeaponClass::ResonatorBlade; break;
+		case EHoeWeaponKind::TwoHanded:  NewWeapon = EHoeWeaponClass::HeavyTwoHander; break;
+		case EHoeWeaponKind::Polearm:    NewWeapon = EHoeWeaponClass::Polearm; break;
+		case EHoeWeaponKind::Staff:      NewWeapon = EHoeWeaponClass::Staff; break;
+		case EHoeWeaponKind::SteamRifle: NewWeapon = EHoeWeaponClass::SteamRifle; break;
+		default: break;
+	}
+	if (NewWeapon == EquippedWeapon)
+	{
+		RifleAmmo = FMath::Min(RifleAmmo, GetMaxRifleAmmo());
 		return;
 	}
-
 	if (UWorld* World = GetWorld())
 	{
 		World->GetTimerManager().ClearTimer(StateTimerHandle);
@@ -167,39 +189,14 @@ void UHoeCombatComponent::ServerCycleWeaponClass_Implementation()
 	}
 	bRifleReloading = false;
 	bBlockHeld = false;
-	State = EHoeCombatState::Idle;
+	bInvulnerable = false;
+	SetState(EHoeCombatState::Idle);
 	if (Stamina.IsValid())
 	{
 		Stamina->SetRegenPaused(false);
 	}
-
-	const uint8 NextIdx = (static_cast<uint8>(EquippedWeapon) + 1) % 5;
-	EquippedWeapon = static_cast<EHoeWeaponClass>(NextIdx);
+	EquippedWeapon = NewWeapon;
 	OnRep_EquippedWeapon();
-
-	const TCHAR* Spec = TEXT("");
-	switch (EquippedWeapon)
-	{
-		case EHoeWeaponClass::SwordAndShield:
-			Spec = TEXT("1/5 Клинок и щит: баланс, конус блока 120°, финт [F/Ctrl] в замахе");
-			break;
-		case EHoeWeaponClass::Polearm:
-			Spec = TEXT("2/5 Алебарда забойщика: дальность +75% (контроль коридоров), урон ×1.15");
-			break;
-		case EHoeWeaponClass::HeavyTwoHander:
-			Spec = TEXT("3/5 Двуручный колун: урон ×1.48, сносит щиты и проламывает переборки 1 ударом");
-			break;
-		case EHoeWeaponClass::SteamRifle:
-			Spec = TEXT("4/5 Пар-винтовка Синода: [F] прицел ×2.2, [ЛКМ] выстрел 45 м (голова ×1.5), [ПКМ] перезарядка 4.5 с");
-			break;
-		case EHoeWeaponClass::ResonatorBlade:
-		default:
-			Spec = TEXT("5/5 Клинок-резонатор: быстрый замах, урон до ×1.45 в Яви и срыв латунных рогов");
-			break;
-	}
-
-	UHoeAudioTactileSubsystem::NotifyActorFeedback(GetOwner(), EHoeSoundCue::ParryClang, EHoeTactileImpulse::None, 0.45f);
-	AHoeCharacter::NotifyActorToast(GetOwner(), 198, 4.2f, FColor::Yellow, FString::Printf(TEXT("[Арсенал «Tab»] %s"), Spec));
 }
 
 float UHoeCombatComponent::GetWeaponWindUpMultiplier() const
@@ -209,6 +206,8 @@ float UHoeCombatComponent::GetWeaponWindUpMultiplier() const
 		case EHoeWeaponClass::Polearm:        return 1.12f;
 		case EHoeWeaponClass::HeavyTwoHander: return 1.32f;
 		case EHoeWeaponClass::ResonatorBlade: return 0.82f;
+		case EHoeWeaponClass::Unarmed:        return 0.75f;
+		case EHoeWeaponClass::Staff:          return 1.08f;
 		default:                              return 1.0f;
 	}
 }
@@ -219,7 +218,9 @@ float UHoeCombatComponent::GetWeaponRangeMultiplier() const
 	{
 		case EHoeWeaponClass::Polearm:        return 1.75f;
 		case EHoeWeaponClass::HeavyTwoHander: return 1.22f;
-		case EHoeWeaponClass::ResonatorBlade: return 1.08f;
+		case EHoeWeaponClass::ResonatorBlade: return 0.95f;
+		case EHoeWeaponClass::Staff:          return 1.45f;
+		case EHoeWeaponClass::Unarmed:        return 0.75f;
 		default:                              return 1.0f;
 	}
 }
@@ -234,40 +235,58 @@ float UHoeCombatComponent::GetWeaponRadiusMultiplier() const
 	}
 }
 
+float UHoeCombatComponent::GetResonanceMultiplier() const
+{
+	if (const UWorld* World = GetWorld())
+	{
+		if (const AHoeWeatherDirector* Dir = Cast<AHoeWeatherDirector>(
+				UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
+		{
+			const EHoeResonanceState Weather = GetOwner() ? Dir->GetStateAt(GetOwner()->GetActorLocation()) : Dir->GetState();
+			if (Weather == EHoeResonanceState::Manifest) return 1.45f;
+			if (Weather == EHoeResonanceState::Alarm)    return 1.25f;
+		}
+	}
+	return 1.0f;
+}
+
 float UHoeCombatComponent::GetWeaponDamageMultiplier() const
 {
+	const FHoeItemDef* Def = Inventory.IsValid() ? Inventory->GetWeaponInHands().GetDef() : nullptr;
+	float Multiplier = 1.0f;
 	switch (EquippedWeapon)
 	{
-		case EHoeWeaponClass::Polearm:        return 1.15f;
-		case EHoeWeaponClass::HeavyTwoHander: return 1.48f;
-		case EHoeWeaponClass::ResonatorBlade:
-		{
-			if (const UWorld* World = GetWorld())
-			{
-				if (const AHoeWeatherDirector* Dir = Cast<AHoeWeatherDirector>(
-						UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
-				{
-					const EHoeResonanceState Weather = GetOwner() ? Dir->GetStateAt(GetOwner()->GetActorLocation()) : Dir->GetState();
-					if (Weather == EHoeResonanceState::Manifest) return 1.45f;
-					if (Weather == EHoeResonanceState::Alarm)    return 1.25f;
-				}
-			}
-			return 1.02f;
-		}
-		default:
-			return 1.0f;
+		case EHoeWeaponClass::Polearm:        Multiplier = 1.15f; break;
+		case EHoeWeaponClass::HeavyTwoHander: Multiplier = 1.48f; break;
+		case EHoeWeaponClass::Staff:          Multiplier = 0.85f; break;
+		case EHoeWeaponClass::Unarmed:        Multiplier = 0.45f; break;
+		// Обычный нож бьёт ровно всегда, клинок с жилой слушает Резонанс.
+		case EHoeWeaponClass::ResonatorBlade: Multiplier = Def && Def->Look == TEXT("ResonatorBlade") ? GetResonanceMultiplier() : 1.08f; break;
+		default: break;
 	}
+	if (Inventory.IsValid())
+	{
+		Multiplier *= Inventory->GetWeaponInHands().IsBroken() ? 0.6f : 1.0f;
+		Multiplier *= bHeavyAttack && Inventory->HasTrait(EHoeGearTrait::Breaker) ? 1.25f : 1.0f;
+	}
+	return Multiplier;
 }
 
 float UHoeCombatComponent::GetWeaponBlockHalfAngleDeg() const
 {
 	const float BaseHalf = UHoeCombatSettings::Get().BlockConeHalfAngleDeg;
+	if (Inventory.IsValid() && Inventory->GetShieldInHands())
+	{
+		return BaseHalf;
+	}
 	switch (EquippedWeapon)
 	{
 		case EHoeWeaponClass::Polearm:        return BaseHalf * 0.78f;
 		case EHoeWeaponClass::HeavyTwoHander: return BaseHalf * 0.68f;
-		case EHoeWeaponClass::ResonatorBlade: return BaseHalf * 0.85f;
-		default:                              return BaseHalf;
+		case EHoeWeaponClass::Staff:          return BaseHalf * 0.78f;
+		case EHoeWeaponClass::Unarmed:        return BaseHalf * 0.45f;
+		// Полный конус даёт только щит.
+		default:                              return BaseHalf * 0.65f;
 	}
 }
 
@@ -407,6 +426,14 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 	}
 
 	--RifleAmmo;
+	if (Inventory.IsValid())
+	{
+		Inventory->WearGear(Inventory->IsSpareInHands() ? EHoeGearPlace::SpareWeapon : EHoeGearPlace::Weapon, 1);
+	}
+	// Тело показывает отдачу этим же состоянием; на следующий выстрел оно не влияет.
+	bHeavyAttack = false;
+	SetState(EHoeCombatState::Active, 0.22f);
+	World->GetTimerManager().SetTimer(StateTimerHandle, this, &UHoeCombatComponent::FinishToIdle, 0.22f, false);
 
 	// Гром штуцера + облако порохового пара + отдача (docs/04 §2.1).
 	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
@@ -438,14 +465,18 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 	}
 
 #if ENABLE_DRAW_DEBUG
-	DrawDebugLine(World, TraceStart, bHitAnything ? Hit.ImpactPoint : TraceEnd, FColor::Yellow, false, 0.8f, 0, 1.8f);
+	// Вместе с остальной отладкой: F2.
+	if (GAreScreenMessagesEnabled)
+	{
+		DrawDebugLine(World, TraceStart, bHitAnything ? Hit.ImpactPoint : TraceEnd, FColor::Yellow, false, 0.8f, 0, 1.8f);
+	}
 #endif
 
 	int32 HitCount = 0;
 	if (bHitAnything && Hit.GetActor() && Hit.GetActor() != Pawn)
 	{
 		AActor* Target = Hit.GetActor();
-		float ShotDamage = 62.0f;
+		float ShotDamage = 62.0f * (Inventory.IsValid() && Inventory->GetWeaponInHands().IsBroken() ? 0.6f : 1.0f);
 		if (UHoeTaintComponent* TaintComp = Taint.Get())
 		{
 			ShotDamage *= TaintComp->GetDamageMultiplier();
@@ -501,12 +532,12 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 			101,
 			bHeadshot ? FColor::Yellow : FColor::Orange,
 			bHeadshot
-				? FString::Printf(TEXT("[Штуцер: В ГОЛОВУ ×1.5!] %.0f урона · патронов %d/%d"), ShotDamage, RifleAmmo, MaxRifleAmmo)
-				: FString::Printf(TEXT("[Штуцер: попадание] %.0f урона · патронов %d/%d"), ShotDamage, RifleAmmo, MaxRifleAmmo));
+				? FString::Printf(TEXT("[Штуцер: В ГОЛОВУ ×1.5!] %.0f урона · патронов %d/%d"), ShotDamage, RifleAmmo, GetMaxRifleAmmo())
+				: FString::Printf(TEXT("[Штуцер: попадание] %.0f урона · патронов %d/%d"), ShotDamage, RifleAmmo, GetMaxRifleAmmo()));
 	}
 	else
 	{
-		ScreenMsg(101, FColor::Silver, FString::Printf(TEXT("[Штуцер: промах · дым] Патронов %d/%d"), RifleAmmo, MaxRifleAmmo));
+		ScreenMsg(101, FColor::Silver, FString::Printf(TEXT("[Штуцер: промах · дым] Патронов %d/%d"), RifleAmmo, GetMaxRifleAmmo()));
 	}
 
 	if (UHoeMetricsLogger* Metrics = Pawn->FindComponentByClass<UHoeMetricsLogger>())
@@ -528,7 +559,7 @@ void UHoeCombatComponent::FireSteamRifle(const FVector& AimOrigin, const FVector
 void UHoeCombatComponent::StartRifleReload()
 {
 	UWorld* World = GetWorld();
-	if (!World || bRifleReloading || RifleAmmo >= MaxRifleAmmo)
+	if (!World || bRifleReloading || RifleAmmo >= GetMaxRifleAmmo())
 	{
 		return;
 	}
@@ -544,9 +575,9 @@ void UHoeCombatComponent::StartRifleReload()
 void UHoeCombatComponent::FinishRifleReload()
 {
 	bRifleReloading = false;
-	RifleAmmo = MaxRifleAmmo;
+	RifleAmmo = GetMaxRifleAmmo();
 	UHoeAudioTactileSubsystem::NotifyActorFeedback(GetOwner(), EHoeSoundCue::ParryClang, EHoeTactileImpulse::None, 0.55f);
-	ScreenMsg(101, FColor::Green, FString::Printf(TEXT("[Пар-винтовка заряжена] Камора %d/%d готова к бою"), RifleAmmo, MaxRifleAmmo));
+	ScreenMsg(101, FColor::Green, FString::Printf(TEXT("[Пар-винтовка заряжена] Камора %d/%d готова к бою"), RifleAmmo, GetMaxRifleAmmo()));
 }
 
 void UHoeCombatComponent::TryHeavyAttack()
@@ -564,13 +595,13 @@ void UHoeCombatComponent::TryHeavyAttack()
 
 	if (EquippedWeapon == EHoeWeaponClass::SteamRifle)
 	{
-		if (RifleAmmo < MaxRifleAmmo)
+		if (RifleAmmo < GetMaxRifleAmmo())
 		{
 			StartRifleReload();
 		}
 		else
 		{
-			ScreenMsg(101, FColor::Silver, TEXT("[Пар-винтовка] Камора полна (2/2) — [F] прицел, [ЛКМ] выстрел"));
+			ScreenMsg(101, FColor::Silver, TEXT("[Пар-винтовка] Камора полна: [F] прицел, [ЛКМ] выстрел"));
 		}
 		return;
 	}
@@ -600,9 +631,8 @@ void UHoeCombatComponent::EnterWindUp(bool bHeavy)
 {
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	bHeavyAttack = bHeavy;
-	State = EHoeCombatState::WindUp;
-
 	const float WindUp = (bHeavy ? S.WindUpHeavy : S.WindUpLight) * GetWeaponWindUpMultiplier();
+	SetState(EHoeCombatState::WindUp, WindUp);
 	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EnterActive), WindUp, false);
 	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] WindUp (%s, %s) %.2f c"),
 		GetWeaponDisplayName(EquippedWeapon),
@@ -613,32 +643,103 @@ void UHoeCombatComponent::EnterWindUp(bool bHeavy)
 void UHoeCombatComponent::EnterActive()
 {
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	State = EHoeCombatState::Active;
+	const float Active = bHeavyAttack ? S.ActiveHeavy : S.ActiveLight;
+	SetState(EHoeCombatState::Active, Active);
 
 	const float Damage = (bHeavyAttack ? S.DamageHeavy : S.DamageLight) * GetWeaponDamageMultiplier();
-	PerformHitSweep(Damage);
+	if (bHeavyAttack && EquippedWeapon == EHoeWeaponClass::Staff)
+	{
+		PerformStaffWave(Damage);
+	}
+	else
+	{
+		PerformHitSweep(Damage);
+	}
 
-	const float Active = bHeavyAttack ? S.ActiveHeavy : S.ActiveLight;
 	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EnterRecovery), Active, false);
 }
 
 void UHoeCombatComponent::EnterRecovery()
 {
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	State = EHoeCombatState::Recovery;
-
 	const float Recovery = bHeavyAttack ? S.RecoveryHeavy : S.RecoveryLight;
+	SetState(EHoeCombatState::Recovery, Recovery);
 	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::FinishToIdle), Recovery, false);
 }
 
 void UHoeCombatComponent::FinishToIdle()
 {
-	State = EHoeCombatState::Idle;
+	SetState(EHoeCombatState::Idle);
 
 	if (bBlockHeld && EquippedWeapon != EHoeWeaponClass::SteamRifle)
 	{
-		State = EHoeCombatState::Blocking;
+		SetState(EHoeCombatState::Blocking);
 	}
+}
+
+void UHoeCombatComponent::PerformStaffWave(float Damage)
+{
+	APawn* Pawn = OwnerPawn.Get();
+	UWorld* World = GetWorld();
+	if (!Pawn || !World)
+	{
+		return;
+	}
+	float WaveDamage = Damage * GetResonanceMultiplier();
+	WaveDamage *= Taint.IsValid() ? Taint->GetDamageMultiplier() : 1.0f;
+	WaveDamage *= Inventory.IsValid() ? 1.0f + Inventory->GetTotalDamageBonusPct() / 100.0f : 1.0f;
+	const float Reach = 600.0f * (Inventory.IsValid() && Inventory->HasTrait(EHoeGearTrait::ArkVoice) ? 1.5f : 1.0f);
+
+	const FVector Origin = Pawn->GetActorLocation();
+	const FVector Forward = Pawn->GetActorForwardVector().GetSafeNormal2D();
+	TArray<FOverlapResult> Overlaps;
+	const FCollisionQueryParams Params(TEXT("HoeStaffWave"), false, Pawn);
+	World->OverlapMultiByObjectType(Overlaps, Origin, FQuat::Identity, FCollisionObjectQueryParams(ECC_Pawn), FCollisionShape::MakeSphere(Reach), Params);
+	int32 HitCount = 0;
+	TSet<AActor*> Done;
+	for (const FOverlapResult& Overlap : Overlaps)
+	{
+		ACharacter* Target = Cast<ACharacter>(Overlap.GetActor());
+		if (!Target || Done.Contains(Target))
+		{
+			continue;
+		}
+		Done.Add(Target);
+		const FVector To = (Target->GetActorLocation() - Origin).GetSafeNormal2D();
+		FHitResult Wall;
+		// По каналу, а не по типу объекта: иначе стеной стала бы и невидимая зона предмета, у которого стоит игрок.
+		FCollisionQueryParams WallParams = Params;
+		WallParams.AddIgnoredActor(Target);
+		// Веер 100 градусов, стены волну держат.
+		if (FVector::DotProduct(Forward, To) < 0.64f
+			|| World->LineTraceSingleByChannel(Wall, Origin, Target->GetActorLocation(), ECC_Visibility, WallParams))
+		{
+			continue;
+		}
+		++HitCount;
+		const float Falloff = 1.0f - 0.4f * static_cast<float>(FVector::Dist2D(Origin, Target->GetActorLocation())) / Reach;
+		Target->TakeDamage(WaveDamage * Falloff, FDamageEvent(), Pawn->GetController(), Pawn);
+		if (AHoeDummyEnemy* Enemy = Cast<AHoeDummyEnemy>(Target))
+		{
+			Enemy->OnShovedByPlayer(Pawn);
+			Target->LaunchCharacter(To * 420.0f + FVector(0.0f, 0.0f, 130.0f), true, false);
+		}
+	}
+	if (Inventory.IsValid())
+	{
+		Inventory->WearGear(Inventory->IsSpareInHands() ? EHoeGearPlace::SpareWeapon : EHoeGearPlace::Weapon, 2);
+	}
+	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(World, EHoeSoundCue::BrassAntlerRing, Origin + Forward * 120.0f, 1.2f, EHoeTactileImpulse::ResonanceTremor, 900.0f);
+	if (AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn))
+	{
+		Character->MulticastStaffWave(Reach);
+	}
+	if (HitCount > 0 && Mastery.IsValid())
+	{
+		Mastery->GrantProfessionXp(EHoeProfessionId::Duelist, 5);
+	}
+	ScreenMsg(101, FColor::Cyan, HitCount > 0 ? FString::Printf(TEXT("[Посох] Волна задела: %d"), HitCount) : FString(TEXT("[Посох] Волна ушла в пустоту")));
+	OnAttackPerformed.Broadcast(true, HitCount);
 }
 
 void UHoeCombatComponent::PerformHitSweep(float Damage)
@@ -702,6 +803,10 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 					FinalTargetDmg *= 1.15f;
 				}
 
+				if (Target->IsA<APawn>() && Health.IsValid() && Inventory.IsValid() && Inventory->HasTrait(EHoeGearTrait::LiveSeam))
+				{
+					Health->RestoreCurrentHealth(FMath::Min(Health->GetMax(), Health->GetCurrent() + 3.0f));
+				}
 				if (EquippedWeapon == EHoeWeaponClass::ResonatorBlade)
 				{
 					if (AHoeDummyEnemy* Dummy = Cast<AHoeDummyEnemy>(Target))
@@ -776,13 +881,21 @@ void UHoeCombatComponent::PerformHitSweep(float Damage)
 	}
 
 #if ENABLE_DRAW_DEBUG
-	DrawDebugSphere(World, End, RadiusCm, 12, FColor::Orange, false, 0.5f, 0, 1.0f);
+	// Вместе с остальной отладкой: F2.
+	if (GAreScreenMessagesEnabled)
+	{
+		DrawDebugSphere(World, End, RadiusCm, 12, FColor::Orange, false, 0.5f, 0, 1.0f);
+	}
 #endif
 
 	const bool bCountsHeavyForShield = bHeavyAttack || (EquippedWeapon == EHoeWeaponClass::HeavyTwoHander);
 
 	if (HitCount > 0)
 	{
+		if (Inventory.IsValid())
+		{
+			Inventory->WearGear(Inventory->IsSpareInHands() ? EHoeGearPlace::SpareWeapon : EHoeGearPlace::Weapon, bHeavyAttack ? 2 : 1);
+		}
 		ApplyHitStop(bCountsHeavyForShield);
 		UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
 			World,
@@ -841,7 +954,7 @@ void UHoeCombatComponent::PressBlock()
 
 		GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
 		bBlockHeld = true;
-		State = EHoeCombatState::Blocking;
+		SetState(EHoeCombatState::Blocking);
 
 		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 		if (Stamina.IsValid() && S.bPauseRegenWhileBlocking)
@@ -873,7 +986,7 @@ void UHoeCombatComponent::ReleaseBlock()
 
 	if (State == EHoeCombatState::Blocking)
 	{
-		State = EHoeCombatState::Idle;
+		SetState(EHoeCombatState::Idle);
 		if (Stamina.IsValid())
 		{
 			Stamina->SetRegenPaused(false);
@@ -890,7 +1003,7 @@ void UHoeCombatComponent::BreakBlock()
 {
 	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Блок пробит!"));
 	bBlockHeld = false;
-	State = EHoeCombatState::Idle;
+	SetState(EHoeCombatState::Idle);
 	if (Stamina.IsValid())
 	{
 		Stamina->SetRegenPaused(false);
@@ -933,7 +1046,7 @@ void UHoeCombatComponent::ServerParry_Implementation()
 void UHoeCombatComponent::EnterParry()
 {
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	State = EHoeCombatState::Parrying;
+	SetState(EHoeCombatState::Parrying, S.ParryWindowSeconds);
 	OnParryWindowOpened.Broadcast();
 
 	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EndParry), S.ParryWindowSeconds, false);
@@ -970,7 +1083,8 @@ void UHoeCombatComponent::TryDodge(const FVector& Direction)
 	}
 
 	const bool bIronShoulder = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::IronShoulder);
-	if (!SpendStamina(S.CostDodge * (bIronShoulder ? 0.75f : 1.0f)))
+	const float LoadCost = Inventory.IsValid() ? Inventory->GetDodgeCostMultiplier() : 1.0f;
+	if (!SpendStamina(S.CostDodge * (bIronShoulder ? 0.75f : 1.0f) * LoadCost))
 	{
 		return;
 	}
@@ -1101,7 +1215,7 @@ void UHoeCombatComponent::EnterDodge(const FVector& Direction)
 	}
 
 	GetWorld()->GetTimerManager().ClearTimer(StateTimerHandle);
-	State = EHoeCombatState::Dodging;
+	SetState(EHoeCombatState::Dodging, S.DodgeRecoverySeconds);
 	bInvulnerable = true;
 
 	GetWorld()->GetTimerManager().SetTimer(StateTimerHandle, FTimerDelegate::CreateUObject(this, &UHoeCombatComponent::EndInvulnerable), S.DodgeInvulnerableSeconds, false);
@@ -1183,7 +1297,15 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 		if (Dot >= FMath::Cos(FMath::DegreesToRadians(GetWeaponBlockHalfAngleDeg())))
 		{
 			const bool bIronShoulder = Mastery.IsValid() && Mastery->HasActiveTechnique(EHoeMasteryTechnique::IronShoulder);
-			const float BlockCost = S.CostBlockHit * (bIronShoulder ? 0.75f : 1.0f);
+			// Без щита блок дороже, хороший щит делает его дешевле.
+			const FHoeItemDef* Shield = Inventory.IsValid() ? Inventory->GetShieldInHands() : nullptr;
+			float BlockCost = S.CostBlockHit * (bIronShoulder ? 0.75f : 1.0f) * (Shield ? 1.0f - Shield->Armour / 100.0f : 1.3f);
+			BlockCost *= Shield && Shield->Trait == EHoeGearTrait::CarDoor ? 0.5f : 1.0f;
+			if (Inventory.IsValid())
+			{
+				const EHoeGearPlace Held = Inventory->IsSpareInHands() ? EHoeGearPlace::SpareWeapon : EHoeGearPlace::Weapon;
+				Inventory->WearGear(Shield ? EHoeGearPlace::Shield : Held, 1);
+			}
 			if (!SpendStamina(BlockCost))
 			{
 				BreakBlock();
@@ -1195,12 +1317,12 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 					EHoeTactileImpulse::GuardBreak,
 					360.0f);
 				ScreenMsg(102, FColor::Red, TEXT("Блок ПРОБИТ!"));
-				Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
+				TakeArmouredDamage(Damage);
 				return;
 			}
 			UHoeAudioTactileSubsystem::NotifyActorFeedback(Pawn, EHoeSoundCue::ParryClang, EHoeTactileImpulse::HeavyStrike, 0.55f);
-			UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака заблокирована (-%.0f стамины)"), S.CostBlockHit);
-			ScreenMsg(102, FColor::Silver, FString::Printf(TEXT("Блок: -%.0f стамины"), S.CostBlockHit));
+			UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Атака заблокирована (-%.0f стамины)"), BlockCost);
+			ScreenMsg(102, FColor::Silver, FString::Printf(TEXT("Блок: -%.0f стамины"), BlockCost));
 			return;
 		}
 	}
@@ -1211,7 +1333,20 @@ void UHoeCombatComponent::NotifyIncomingHit(const FVector& FromDirection, float 
 		EHoeSoundCue::HeavyImpact,
 		Damage >= 18.0f ? EHoeTactileImpulse::GuardBreak : EHoeTactileImpulse::HeavyStrike,
 		FMath::Clamp(Damage / 25.0f, 0.55f, 1.25f));
-	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Урон получен: %.1f"), Damage);
-	ScreenMsg(102, FColor::Red, FString::Printf(TEXT("Урон: %.0f"), Damage));
-	Pawn->TakeDamage(Damage, FDamageEvent(), nullptr, nullptr);
+	TakeArmouredDamage(Damage);
+}
+
+void UHoeCombatComponent::TakeArmouredDamage(float Damage)
+{
+	const float Armour = Inventory.IsValid() ? Inventory->GetArmourPct() : 0.0f;
+	const float Final = Damage * (1.0f - Armour / 100.0f);
+	UE_LOG(LogHoeCombat, Log, TEXT("[HOE] Урон получен: %.1f из %.1f (броня %.0f%%)"), Final, Damage, Armour);
+	ScreenMsg(102, FColor::Red, Armour > 0.0f
+		? FString::Printf(TEXT("Урон: %.0f, броня сняла %.0f"), Final, Damage - Final)
+		: FString::Printf(TEXT("Урон: %.0f"), Final));
+	if (Inventory.IsValid())
+	{
+		Inventory->WearRandomArmour();
+	}
+	OwnerPawn->TakeDamage(Final, FDamageEvent(), nullptr, nullptr);
 }

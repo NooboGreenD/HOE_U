@@ -9,6 +9,7 @@ class AHoeCharacter;
 class AHoeInteractable;
 class AHoeTrainMap;
 class SHoeBook;
+class SHoeDesk;
 class SHoeMap;
 class SWidget;
 enum class EHoeBookPage : uint8;
@@ -19,7 +20,7 @@ class UHoeStaminaComponent;
 
 /**
  * Экран игрока (docs/40): здоровье, стамина, оружие, задание, тревоги, подсказка у предмета и название района.
- * F1 открывает «Дорожную книгу», M карту материка, F2 показывает прежние отладочные строки.
+ * F1 открывает «Дорожную книгу», I сумку, M карту материка, F2 показывает прежние отладочные строки.
  * Рисуется локально на каждом клиенте из реплицированных значений — сеть-совместим.
  */
 UCLASS()
@@ -33,7 +34,7 @@ public:
 	virtual void DrawHUD() override;
 
 	/** Открыть страницу стойки. false: у стойки нет страницы, она срабатывает сразу. */
-	bool OpenStand(const AHoeInteractable& Stand);
+	bool OpenStand(AHoeInteractable& Stand);
 
 	void OpenBook(EHoeBookPage Page);
 	void CloseBook();
@@ -45,6 +46,12 @@ protected:
 private:
 	void ToggleBook();
 	void ToggleMap();
+	void ToggleBag();
+	/** Сумка, верстак или операционная: открыта бывает одна. */
+	void OpenDesk(const TSharedRef<SHoeDesk>& Window);
+	void CloseDesk();
+	/** Персонаж, которому можно показать окно, или nullptr. */
+	AHoeCharacter* GetWindowOwner() const;
 	/** WallMap: карта путей в вагоне, по ней выбирают станцию. Sheet: лист, который не меняется по месту игрока. Без них обычная карта. */
 	void OpenMap(const AHoeTrainMap* WallMap = nullptr, const AHoeDistrictMap* Sheet = nullptr);
 	void CloseMap();
@@ -81,6 +88,7 @@ private:
 
 	TSharedPtr<SHoeBook> Book;
 	TSharedPtr<SHoeMap> MapWindow;
+	TSharedPtr<SHoeDesk> Desk;
 	TSharedRef<TOptional<FVector2D>> MapGoal = MakeShared<TOptional<FVector2D>>();
 	double MinimapReachCm = 120000.0;
 	bool bDebugLines = false;

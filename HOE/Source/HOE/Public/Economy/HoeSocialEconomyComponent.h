@@ -80,8 +80,6 @@ public:
 		int32& OutSuggestedPriceWheels) const;
 
 	// --- Контур контрактов «Пепельного бора» (спринт 14, эпик E3: 30 контрактов Collect / Kill / Explore) ---
-	void CycleContractCursor();
-
 	/** Поставить выбор кассы на контракт с этим кодом (сервер). */
 	void SelectContract(FName ContractId);
 

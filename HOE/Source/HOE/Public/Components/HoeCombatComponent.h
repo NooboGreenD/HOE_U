@@ -11,15 +11,17 @@ class UHoeResonanceToolComponent;
 class UHoeStaminaComponent;
 class UHoeTaintComponent;
 
-/** Пять канонических классов оружия резонатора (спринт 19, фаза F3.1 — docs/04 §2.1). */
+/** Приёмы боя. Какой из них сейчас, решает оружие в руках (docs/04 §2.2, docs/42 §3). */
 UENUM(BlueprintType)
 enum class EHoeWeaponClass : uint8
 {
-	SwordAndShield  UMETA(DisplayName = "Клинок и щит"),
-	Polearm         UMETA(DisplayName = "Алебарда забойщика"),
-	HeavyTwoHander  UMETA(DisplayName = "Двуручный колун"),
-	SteamRifle      UMETA(DisplayName = "Пар-винтовка Синода"),
-	ResonatorBlade  UMETA(DisplayName = "Клинок-резонатор")
+	SwordAndShield  UMETA(DisplayName = "Меч"),
+	Polearm         UMETA(DisplayName = "Древковое"),
+	HeavyTwoHander  UMETA(DisplayName = "Двуручное"),
+	SteamRifle      UMETA(DisplayName = "Пар-винтовка"),
+	ResonatorBlade  UMETA(DisplayName = "Клинок"),
+	Staff           UMETA(DisplayName = "Посох"),
+	Unarmed         UMETA(DisplayName = "Кулаки")
 };
 
 /** Состояния боевой машины (docs/10 §3 — окна анимации). */
@@ -41,7 +43,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHoeOnAttackPerformed, bool, bHeavy
 
 /**
  * Non-target сервер-авторитетная боевая компонента (docs/04 §2, docs/10).
- * Спринт 19 (F3.1): 5 классов оружия [Tab], слабые точки головы ×1.5, финт отмены замаха,
+ * Приём боя задаёт надетое оружие, [Tab] берёт запасное. Слабые точки головы ×1.5, финт отмены замаха,
  * баллистика и перезарядка 4.5 с пар-винтовки Синода, связка с «Памятью щита».
  */
 UCLASS(ClassGroup = (HOE), meta = (BlueprintSpawnableComponent))
@@ -66,7 +68,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") EHoeCombatState GetState() const { return State; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") EHoeWeaponClass GetWeaponClass() const { return EquippedWeapon; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") int32 GetRifleAmmo() const { return RifleAmmo; }
-	UFUNCTION(BlueprintPure, Category = "HOE|Combat") int32 GetMaxRifleAmmo() const { return MaxRifleAmmo; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Combat") int32 GetMaxRifleAmmo() const;
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleReloading() const { return bRifleReloading; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsBlocking() const { return State == EHoeCombatState::Blocking; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsInParryWindow() const { return State == EHoeCombatState::Parrying; }
@@ -74,13 +76,18 @@ public:
 
 	static const TCHAR* GetWeaponDisplayName(EHoeWeaponClass Weapon);
 
+	/** Для анимации: тяжёлый ли удар и сколько секунд длится текущее состояние. */
+	bool IsHeavyAttack() const { return bHeavyAttack; }
+	float GetStateSeconds() const { return StateSeconds; }
+
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	/** Сменить класс оружия по кругу [Tab] (5 классов — docs/04 §2.1). */
+	/** Взять в руки запасное оружие [Tab]. */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
 	void CycleWeaponClass();
 
-	void RestoreEquippedWeapon(EHoeWeaponClass InWeapon);
+	/** Руки держат другую вещь: взять её приём боя (сервер). Зовёт инвентарь. */
+	void RefreshWeapon();
 
 	/** Лёгкий удар / выстрел пар-винтовки (ЛКМ). */
 	UFUNCTION(BlueprintCallable, Category = "HOE|Combat")
@@ -123,7 +130,6 @@ private:
 	UFUNCTION()
 	void OnRep_EquippedWeapon();
 
-	UFUNCTION(Server, Reliable) void ServerCycleWeaponClass();
 	UFUNCTION(Server, Reliable) void ServerLightAttack(FVector AimOrigin, FVector_NetQuantizeNormal AimDir);
 	UFUNCTION(Server, Reliable) void ServerHeavyAttack();
 	UFUNCTION(Server, Reliable) void ServerPressBlock();
@@ -156,7 +162,14 @@ private:
 	void EndDodge();
 	void BreakBlock();
 	void PerformHitSweep(float Damage);
+	/** Тяжёлый удар посоха: волна Резонанса веером перед собой, отбрасывает и бьёт. */
+	void PerformStaffWave(float Damage);
+	/** Множитель живой жилы в оружии: сильнее в Тревогу и Явь. */
+	float GetResonanceMultiplier() const;
+	void SetState(EHoeCombatState NewState, float Seconds = 0.0f);
 	bool SpendStamina(float Amount);
+	/** Удар дошёл до тела: доспех снимает свою долю и изнашивается. */
+	void TakeArmouredDamage(float Damage);
 	void ApplyHitStop(bool bHeavy);
 	void ScreenMsg(int32 Key, const FColor& Color, const FString& Text);
 	void GatherAimRay(FVector& OutOrigin, FVector& OutDir) const;
@@ -178,11 +191,18 @@ private:
 	UPROPERTY(Replicated)
 	bool bRifleReloading = false;
 
-	static constexpr int32 MaxRifleAmmo = 2;
 	static constexpr float RifleReloadSeconds = 4.5f;
 
+	/** Состояние видят все: по нему двигается тело. */
+	UPROPERTY(Replicated)
 	EHoeCombatState State = EHoeCombatState::Idle;
+
+	UPROPERTY(Replicated)
 	bool bHeavyAttack = false;
+
+	UPROPERTY(Replicated)
+	float StateSeconds = 0.0f;
+
 	bool bInvulnerable = false;
 	bool bBlockHeld = false;
 	FVector CachedAimOrigin = FVector::ZeroVector;

@@ -113,7 +113,6 @@ TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(c
 	const UHoeInventoryComponent* Inv = Character->FindComponentByClass<UHoeInventoryComponent>();
 	const UHoeTaintComponent* Taint = Character->FindComponentByClass<UHoeTaintComponent>();
 	const UHoeFactionComponent* Factions = Character->FindComponentByClass<UHoeFactionComponent>();
-	const UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>();
 	const UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>();
 	const UHoeMasteryComponent* Mastery = Character->FindComponentByClass<UHoeMasteryComponent>();
 	const UHoePvpTerritoryComponent* Pvp = Character->FindComponentByClass<UHoePvpTerritoryComponent>();
@@ -126,7 +125,6 @@ TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(c
 	Root->SetStringField(TEXT("callsign"), Econ ? Econ->GetCallsign() : SlotSlug);
 	Root->SetNumberField(TEXT("taint"), Taint ? Taint->GetTaint() : 0);
 	Root->SetBoolField(TEXT("echo_path_active"), Taint ? Taint->IsEchoPathActive() : false);
-	Root->SetNumberField(TEXT("equipped_weapon"), Combat ? static_cast<int32>(Combat->GetWeaponClass()) : 0);
 	Root->SetNumberField(TEXT("active_tool"), ResTools ? static_cast<int32>(ResTools->GetActiveTool()) : 0);
 
 	// Мастерство (спринт 20, F3.2): 12 профессий × 100 тиров и 3 слота техник
@@ -172,6 +170,32 @@ TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(c
 			}
 		}
 		Root->SetArrayField(TEXT("items"), ItemsArr);
+
+		// Экипировка, ношеные вещи и импланты в теле (docs/42). Пустое место тоже пишется: номер места это номер в списке.
+		const auto WriteGear = [](const TArray<FHoeGear>& List)
+		{
+			TArray<TSharedPtr<FJsonValue>> Out;
+			for (const FHoeGear& Gear : List)
+			{
+				TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+				Obj->SetStringField(TEXT("id"), Gear.IsEmpty() ? FString() : Gear.Id.ToString());
+				Obj->SetNumberField(TEXT("wear"), Gear.Wear);
+				Out.Add(MakeShared<FJsonValueObject>(Obj));
+			}
+			return Out;
+		};
+		const FHoeGearSnapshot Gear = Inv->GetGearSnapshot();
+		TSharedRef<FJsonObject> GearObj = MakeShared<FJsonObject>();
+		GearObj->SetArrayField(TEXT("worn"), WriteGear(Gear.Worn));
+		GearObj->SetArrayField(TEXT("used"), WriteGear(Gear.Used));
+		TArray<TSharedPtr<FJsonValue>> ImplantArr;
+		for (const FName Id : Gear.Implants)
+		{
+			ImplantArr.Add(MakeShared<FJsonValueString>(Id.ToString()));
+		}
+		GearObj->SetArrayField(TEXT("implants"), ImplantArr);
+		GearObj->SetBoolField(TEXT("spare_in_hands"), Gear.bSpareInHands);
+		Root->SetObjectField(TEXT("gear"), GearObj);
 	}
 
 	// 2. Репутация фракций (25 ступеней)
@@ -358,7 +382,42 @@ bool UHoePersistenceSubsystem::ApplyCharacterSnapshotObject(AHoeCharacter* Chara
 				}
 			}
 		}
-		Inv->RestoreSnapshot(RestoredItems, SavedRecipe);
+
+		FHoeGearSnapshot Gear;
+		const TSharedPtr<FJsonObject>* GearPtr = nullptr;
+		const bool bHasGear = Root->TryGetObjectField(TEXT("gear"), GearPtr) && GearPtr && GearPtr->IsValid();
+		if (bHasGear)
+		{
+			const auto ReadGear = [GearPtr](const TCHAR* Field, TArray<FHoeGear>& Out)
+			{
+				const TArray<TSharedPtr<FJsonValue>>* List = nullptr;
+				if (!(*GearPtr)->TryGetArrayField(Field, List))
+				{
+					return;
+				}
+				for (const TSharedPtr<FJsonValue>& Val : *List)
+				{
+					FHoeGear& Item = Out.AddDefaulted_GetRef();
+					const TSharedPtr<FJsonObject>* Obj = nullptr;
+					FString IdStr;
+					if (Val.IsValid() && Val->TryGetObject(Obj) && (*Obj)->TryGetStringField(TEXT("id"), IdStr) && !IdStr.IsEmpty())
+					{
+						Item.Id = FName(*IdStr);
+						(*Obj)->TryGetNumberField(TEXT("wear"), Item.Wear);
+					}
+				}
+			};
+			ReadGear(TEXT("worn"), Gear.Worn);
+			ReadGear(TEXT("used"), Gear.Used);
+			TArray<FString> ImplantIds;
+			(*GearPtr)->TryGetStringArrayField(TEXT("implants"), ImplantIds);
+			for (const FString& Id : ImplantIds)
+			{
+				Gear.Implants.Add(FName(*Id));
+			}
+			(*GearPtr)->TryGetBoolField(TEXT("spare_in_hands"), Gear.bSpareInHands);
+		}
+		Inv->RestoreSnapshot(RestoredItems, SavedRecipe, bHasGear ? &Gear : nullptr);
 	}
 
 	// 2. Тлен + Путь Эхо + выбранный класс оружия / Резонанс-инструмент (спринты 19–21, F3.1–F3.3)
@@ -429,15 +488,6 @@ bool UHoePersistenceSubsystem::ApplyCharacterSnapshotObject(AHoeCharacter* Chara
 			bInsured,
 			FMath::Max(0, static_cast<int32>(BountyVal)),
 			ProtItemStr.IsEmpty() || ProtItemStr.Equals(TEXT("None"), ESearchCase::IgnoreCase) ? NAME_None : FName(*ProtItemStr));
-	}
-	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
-	{
-		double SavedWeapon = 0.0;
-		if (Root->TryGetNumberField(TEXT("equipped_weapon"), SavedWeapon))
-		{
-			const int32 ClampedW = FMath::Clamp(static_cast<int32>(SavedWeapon), 0, 4);
-			Combat->RestoreEquippedWeapon(static_cast<EHoeWeaponClass>(ClampedW));
-		}
 	}
 	if (UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>())
 	{
@@ -617,10 +667,6 @@ bool UHoePersistenceSubsystem::WipeCharacterSnapshot(AHoeCharacter* Character)
 	{
 		Taint->SetTaintDirect(0);
 		Taint->SetEchoPathDirect(false);
-	}
-	if (UHoeCombatComponent* Combat = Character->FindComponentByClass<UHoeCombatComponent>())
-	{
-		Combat->RestoreEquippedWeapon(EHoeWeaponClass::SwordAndShield);
 	}
 	if (UHoeResonanceToolComponent* ResTools = Character->FindComponentByClass<UHoeResonanceToolComponent>())
 	{

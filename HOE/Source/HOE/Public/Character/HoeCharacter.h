@@ -55,17 +55,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Camera")
 	TObjectPtr<UCameraComponent> FollowCamera;
 
-	/** Грейбокс-корпус: у кодового персонажа нет меша — без него «себя не видно» (фидбек плейтеста). */
+	/** Тело, доспехи, оружие и импланты на виду (docs/42 §5). */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
-	TObjectPtr<UStaticMeshComponent> BodyMesh;
-
-	/** «Нос» — индикатор направления (блок 120° и парирование решают ориентацией). */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
-	TObjectPtr<UStaticMeshComponent> NoseMesh;
-
-	/** Визуальный силуэт активного оружия из 5 классов арсенала (спринт 19, F3.1 — docs/04 §2.1). */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Body")
-	TObjectPtr<UStaticMeshComponent> WeaponMesh;
+	TObjectPtr<class UHoeBodyComponent> Body;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Combat")
 	TObjectPtr<UHoeStaminaComponent> Stamina;
@@ -157,8 +149,15 @@ public:
 	/** Сдать припасы в сезонную кампанию (то же, что Enter). */
 	void RequestSeasonSupply();
 
-	/** Обновить визуальный скин резонатора по числу имплантов и порогу Тлена (docs/03 §7-8, спринт 16). */
+	/** Обновить внешность: надетое, импланты, Тлен. */
 	void RefreshBodyVisuals();
+
+	/** Камера и скорость хода по прицелу, спринту и весу экипировки. */
+	void ApplyCameraAimState();
+
+	/** Волна посоха видна всем. */
+	UFUNCTION(NetMulticast, Unreliable)
+	void MulticastStaffWave(float Reach);
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
@@ -210,7 +209,6 @@ private:
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnEconomyHub;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_ToggleEconomyMode;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleEconomySlot;
-	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_CycleContractCursor;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_TriggerManifestation;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DebugSpawnSurveyBeacon;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_DeploySliceShowcase;
@@ -280,7 +278,6 @@ private:
 	void OnDebugSpawnEconomyHub(const FInputActionValue& Value);
 	void OnToggleEconomyMode(const FInputActionValue& Value);
 	void OnCycleEconomySlot(const FInputActionValue& Value);
-	void OnCycleContractCursor(const FInputActionValue& Value);
 	void OnTriggerManifestation(const FInputActionValue& Value);
 	void OnDebugSpawnSurveyBeacon(const FInputActionValue& Value);
 	void OnDeploySliceShowcase(const FInputActionValue& Value);
@@ -345,9 +342,6 @@ private:
 	/** Спринт 13: перелистывание выбранного лота аукциона и слота склада цеха (P). */
 	UFUNCTION(Server, Reliable)
 	void ServerCycleEconomySlot();
-	/** Спринт 14 (E3): перелистывание выбранного контракта из 30 контрактов кассы + слухов (I). */
-	UFUNCTION(Server, Reliable)
-	void ServerCycleContractCursor();
 	/** Спринт 14 (E6): запуск/смена следующего из 6 публичных «Явлений» Резонанса (O). */
 	UFUNCTION(Server, Reliable)
 	void ServerTriggerManifestation();
@@ -389,7 +383,6 @@ private:
 
 	void TickTactileCameraSpring();
 	void GetDesiredCameraBase(FVector& OutOffset, float& OutFov) const;
-	void ApplyCameraAimState();
 
 	void SpawnDebugActorOrServer(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);
 	void SpawnDebugActor(TSubclassOf<AActor> ActorClass, float ForwardOffsetCm, bool bFacePlayer);

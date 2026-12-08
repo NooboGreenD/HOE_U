@@ -1,4 +1,5 @@
 #include "Character/HoeCharacter.h"
+#include "Character/HoeBodyComponent.h"
 #include "HoeHUD.h"
 #include "Level/HoeLevelBootstrapSubsystem.h"
 
@@ -20,6 +21,7 @@
 #include "Components/HoeStaminaComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Craft/HoeCraftLibrary.h"
+#include "UI/HoeItemText.h"
 #include "Enemy/HoeCrowdManager.h"
 #include "Enemy/HoeDummyEnemy.h"
 #include "Enemy/HoePressurerEnemy.h"
@@ -70,7 +72,8 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
-#include "Components/StaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "DrawDebugHelpers.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/Engine.h"
 #include "Engine/StaticMesh.h"
@@ -123,37 +126,10 @@ AHoeCharacter::AHoeCharacter()
 	FollowCamera->bUsePawnControlRotation = false;
 	FollowCamera->SetFieldOfView(70.0f);
 
-	// Грейбокс-тело (фидбек плейтеста: «персонажа самого не видно»): капсула + нос-указатель.
-	// Клетка 100 см: корпус 70x50x120 см на уровне -80..+40, нос спереди на высоте груди.
-	BodyMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BodyMesh"));
-	BodyMesh->SetupAttachment(GetCapsuleComponent());
-	BodyMesh->SetMobility(EComponentMobility::Movable);
-	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	BodyMesh->SetRelativeLocation(FVector(0.0f, 0.0f, -20.0f));
-	BodyMesh->SetRelativeScale3D(FVector(0.7f, 0.5f, 1.2f));
-
-	NoseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("NoseMesh"));
-	NoseMesh->SetupAttachment(BodyMesh);
-	NoseMesh->SetMobility(EComponentMobility::Movable);
-	NoseMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	NoseMesh->SetRelativeLocation(FVector(45.0f, 0.0f, 25.0f));
-	NoseMesh->SetRelativeScale3D(FVector(0.18f, 0.18f, 0.18f));
-
-	WeaponMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WeaponMesh"));
-	WeaponMesh->SetupAttachment(GetCapsuleComponent());
-	WeaponMesh->SetMobility(EComponentMobility::Movable);
-	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	WeaponMesh->SetRelativeLocation(FVector(42.0f, 34.0f, 8.0f));
-	WeaponMesh->SetRelativeRotation(FRotator(38.0f, -8.0f, 12.0f));
-	WeaponMesh->SetRelativeScale3D(FVector(0.08f, 0.08f, 0.92f));
-
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
-	if (CubeMesh.Succeeded())
-	{
-		BodyMesh->SetStaticMesh(CubeMesh.Object);
-		NoseMesh->SetStaticMesh(CubeMesh.Object);
-		WeaponMesh->SetStaticMesh(CubeMesh.Object);
-	}
+	// Тело манекена стоит лицом на +Y и ногами в нуле.
+	GetMesh()->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, -91.0f), FRotator(0.0f, -90.0f, 0.0f));
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Body = CreateDefaultSubobject<UHoeBodyComponent>(TEXT("Body"));
 
 	Stamina = CreateDefaultSubobject<UHoeStaminaComponent>(TEXT("Stamina"));
 	Combat = CreateDefaultSubobject<UHoeCombatComponent>(TEXT("Combat"));
@@ -215,6 +191,11 @@ void AHoeCharacter::BeginPlay()
 		}
 	}
 
+	// Новичок без профиля; загруженному профилю экипировку уже вернули.
+	if (HasAuthority() && Inventory)
+	{
+		Inventory->GiveStarterKit();
+	}
 	RefreshBodyVisuals();
 
 	UE_LOG(LogHoeCharacter, Log, TEXT("[HOE] Резонатор готов: стамина %.0f/%.0f, HP %.0f/%.0f"), Stamina->GetCurrent(), Stamina->GetMax(), Health->GetCurrent(), Health->GetMax());
@@ -244,84 +225,33 @@ void AHoeCharacter::RefreshBodyVisuals()
 		return;
 	}
 
-	const int32 CurTaint = Taint ? Taint->GetTaint() : 0;
-	const bool bEchoPath = Taint && Taint->IsEchoPathActive();
-	const int32 Implants = Inventory ? Inventory->GetEquippedImplantCount() : 0;
+	if (Body)
+	{
+		Body->Build();
+		Body->Refresh();
+	}
+}
 
-	// Слой 1/3 на корпусе резонатора (docs/03 §7-8, docs/04 §7): холст -> «Знак Эхо» (>=25) -> «Тлен» (>=50) -> «Шёпот» (>=75) -> «Путь Эхо».
-	FLinearColor CoatColor(0.145f, 0.118f, 0.078f, 1.0f);
-	float CoatRoughness = 0.78f;
-	if (bEchoPath)
+void AHoeCharacter::MulticastStaffWave_Implementation(float Reach)
+{
+#if ENABLE_DRAW_DEBUG
+	if (GetNetMode() == NM_DedicatedServer)
 	{
-		CoatColor = FLinearColor(0.085f, 0.540f, 0.580f, 1.0f);
-		CoatRoughness = 0.22f;
+		return;
 	}
-	else if (CurTaint >= 75)
+	// Черновик эффекта: три дуги веера. Настоящая волна появится вместе с эффектами.
+	const FVector Origin = GetActorLocation() - FVector(0.0f, 0.0f, 30.0f);
+	const float Yaw = static_cast<float>(GetActorRotation().Yaw);
+	for (int32 Ring = 1; Ring <= 3; ++Ring)
 	{
-		CoatColor = FLinearColor(0.240f, 0.032f, 0.360f, 1.0f);
-		CoatRoughness = 0.28f;
-	}
-	else if (CurTaint >= 50)
-	{
-		CoatColor = FLinearColor(0.155f, 0.048f, 0.245f, 1.0f);
-		CoatRoughness = 0.38f;
-	}
-	else if (CurTaint >= 25)
-	{
-		CoatColor = FLinearColor(0.045f, 0.135f, 0.165f, 1.0f);
-		CoatRoughness = 0.52f;
-	}
-	FHoePaletteHelper::ApplyCustomColor(BodyMesh, CoatColor, CoatRoughness);
-
-	// Визор/накладки направления: тёплая латунь -> полированная латунь (>=3 импл.) -> сияющее золото Эхо-братств.
-	const FLinearColor VisorColor = bEchoPath
-		? FLinearColor(1.35f, 0.92f, 0.28f, 1.0f)
-		: ((Implants >= 3) ? FLinearColor(1.15f, 0.68f, 0.18f, 1.0f) : FLinearColor(0.480f, 0.285f, 0.075f, 1.0f));
-	FHoePaletteHelper::ApplyCustomColor(NoseMesh, VisorColor, bEchoPath ? 0.14f : ((Implants >= 3) ? 0.18f : 0.28f));
-
-	// Силуэт оружия правой руки по 5 каноническим классам арсенала (спринт 19, docs/04 §2.1).
-	if (WeaponMesh)
-	{
-		const EHoeWeaponClass WClass = Combat ? Combat->GetWeaponClass() : EHoeWeaponClass::SwordAndShield;
-		switch (WClass)
+		const float Radius = Reach * Ring / 3.0f;
+		for (int32 Step = -5; Step < 5; ++Step)
 		{
-			case EHoeWeaponClass::Polearm:
-				WeaponMesh->SetRelativeLocation(FVector(58.0f, 36.0f, 24.0f));
-				WeaponMesh->SetRelativeRotation(FRotator(54.0f, -6.0f, 8.0f));
-				WeaponMesh->SetRelativeScale3D(FVector(0.06f, 0.06f, 2.05f));
-				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::TarredTimber);
-				break;
-
-			case EHoeWeaponClass::HeavyTwoHander:
-				WeaponMesh->SetRelativeLocation(FVector(48.0f, 34.0f, 20.0f));
-				WeaponMesh->SetRelativeRotation(FRotator(34.0f, -14.0f, 18.0f));
-				WeaponMesh->SetRelativeScale3D(FVector(0.24f, 0.10f, 1.48f));
-				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::RailSteel);
-				break;
-
-			case EHoeWeaponClass::SteamRifle:
-				WeaponMesh->SetRelativeLocation(FVector(62.0f, 32.0f, 24.0f));
-				WeaponMesh->SetRelativeRotation(FRotator(88.0f, 0.0f, 0.0f));
-				WeaponMesh->SetRelativeScale3D(FVector(0.09f, 0.09f, 1.38f));
-				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::WornBrass);
-				break;
-
-			case EHoeWeaponClass::ResonatorBlade:
-				WeaponMesh->SetRelativeLocation(FVector(46.0f, 34.0f, 10.0f));
-				WeaponMesh->SetRelativeRotation(FRotator(44.0f, -8.0f, 10.0f));
-				WeaponMesh->SetRelativeScale3D(FVector(0.07f, 0.04f, 1.05f));
-				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::ColdVeinPulse);
-				break;
-
-			case EHoeWeaponClass::SwordAndShield:
-			default:
-				WeaponMesh->SetRelativeLocation(FVector(42.0f, 34.0f, 8.0f));
-				WeaponMesh->SetRelativeRotation(FRotator(38.0f, -8.0f, 12.0f));
-				WeaponMesh->SetRelativeScale3D(FVector(0.08f, 0.05f, 0.92f));
-				FHoePaletteHelper::ApplySwatch(WeaponMesh, EHoePaletteSwatch::RailSteel);
-				break;
+			DrawDebugLine(GetWorld(), Origin + FRotator(0.0f, Yaw + Step * 10.0f, 0.0f).Vector() * Radius,
+				Origin + FRotator(0.0f, Yaw + (Step + 1) * 10.0f, 0.0f).Vector() * Radius, FColor(60, 235, 220), false, 0.12f + 0.1f * Ring, 0, 5.0f);
 		}
 	}
+#endif
 }
 
 void AHoeCharacter::BaseChange()
@@ -453,7 +383,6 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	IA_DebugSpawnEconomyHub = MakeAxis1D(TEXT("IA_DebugSpawnEconomyHub"));
 	IA_ToggleEconomyMode = MakeAxis1D(TEXT("IA_ToggleEconomyMode"));
 	IA_CycleEconomySlot = MakeAxis1D(TEXT("IA_CycleEconomySlot"));
-	IA_CycleContractCursor = MakeAxis1D(TEXT("IA_CycleContractCursor"));
 	IA_TriggerManifestation = MakeAxis1D(TEXT("IA_TriggerManifestation"));
 	IA_DebugSpawnSurveyBeacon = MakeAxis1D(TEXT("IA_DebugSpawnSurveyBeacon"));
 	IA_DeploySliceShowcase = MakeAxis1D(TEXT("IA_DeploySliceShowcase"));
@@ -545,7 +474,6 @@ void AHoeCharacter::EnsureProtoInputAssets()
 	ProtoIMC->MapKey(IA_DebugSpawnEconomyHub, EKeys::J);
 	ProtoIMC->MapKey(IA_ToggleEconomyMode, EKeys::H);
 	ProtoIMC->MapKey(IA_CycleEconomySlot, EKeys::P);
-	ProtoIMC->MapKey(IA_CycleContractCursor, EKeys::I);
 	ProtoIMC->MapKey(IA_TriggerManifestation, EKeys::O);
 	ProtoIMC->MapKey(IA_DebugSpawnSurveyBeacon, EKeys::L);
 	ProtoIMC->MapKey(IA_DeploySliceShowcase, EKeys::Comma);
@@ -615,7 +543,6 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 	Input->BindAction(IA_DebugSpawnEconomyHub, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnEconomyHub);
 	Input->BindAction(IA_ToggleEconomyMode, ETriggerEvent::Started, this, &AHoeCharacter::OnToggleEconomyMode);
 	Input->BindAction(IA_CycleEconomySlot, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleEconomySlot);
-	Input->BindAction(IA_CycleContractCursor, ETriggerEvent::Started, this, &AHoeCharacter::OnCycleContractCursor);
 	Input->BindAction(IA_TriggerManifestation, ETriggerEvent::Started, this, &AHoeCharacter::OnTriggerManifestation);
 	Input->BindAction(IA_DebugSpawnSurveyBeacon, ETriggerEvent::Started, this, &AHoeCharacter::OnDebugSpawnSurveyBeacon);
 	Input->BindAction(IA_DeploySliceShowcase, ETriggerEvent::Started, this, &AHoeCharacter::OnDeploySliceShowcase);
@@ -1325,18 +1252,15 @@ void AHoeCharacter::ApplySelectedCraftRecipe()
 		}
 
 		const FString Card = FString::Printf(
-			TEXT("[Раздел %d/%d: %s | %d/%d] %s (%s)%s — латунь %d, жила %d, Тлен +%d%s | %s"),
+			TEXT("[Раздел %d/%d: %s | %d/%d] %s%s: %s%s | %s"),
 			CurrentCraftCategoryIndex + 1,
 			FHoeCraftLibrary::CategoryCount,
 			FHoeCraftLibrary::GetCategoryName(Cat),
 			CurrentCraftRecipeIndex + 1,
 			RecipesInCat.Num(),
-			*Chosen->DisplayName,
-			FHoeCraftLibrary::GetGradeName(Chosen->Grade),
+			*FHoeCraftLibrary::GetFullName(*Chosen),
 			*SlotInfo,
-			Chosen->BrassCost,
-			Chosen->VeinCost,
-			Chosen->TaintGain,
+			*HoeItemText::FormatCost(*Chosen),
 			*BonusInfo,
 			*Chosen->MasterNote);
 
@@ -1610,32 +1534,6 @@ void AHoeCharacter::ServerCycleEconomySlot_Implementation()
 	if (Manager)
 	{
 		ClientNotifyEconomyMessage(Manager->BuildShowcaseSummaryFor(Economy), FColor::Yellow);
-	}
-}
-
-void AHoeCharacter::OnCycleContractCursor(const FInputActionValue& Value)
-{
-	if (HasAuthority())
-	{
-		ServerCycleContractCursor_Implementation();
-	}
-	else
-	{
-		ServerCycleContractCursor();
-	}
-}
-
-void AHoeCharacter::ServerCycleContractCursor_Implementation()
-{
-	// Спринт 29 / F4.4: частота UI-RPC на игрока (docs/16 §5).
-	if (!UHoeAntiCheatSubsystem::AdmitRpc(this, EHoeAcRpcChannel::Ui, TEXT("ServerCycleContractCursor")))
-	{
-		return;
-	}
-
-	if (Economy)
-	{
-		Economy->CycleContractCursor();
 	}
 }
 
@@ -2291,7 +2189,7 @@ void AHoeCharacter::ApplyCameraAimState()
 	}
 	if (UCharacterMovementComponent* Move = GetCharacterMovement())
 	{
-		Move->MaxWalkSpeed = bRifleAiming ? 240.0f : (bSprinting ? SprintSpeed : WalkSpeed);
+		Move->MaxWalkSpeed = (bRifleAiming ? 240.0f : (bSprinting ? SprintSpeed : WalkSpeed)) * (Inventory ? Inventory->GetMoveSpeedMultiplier() : 1.0f);
 	}
 }
 

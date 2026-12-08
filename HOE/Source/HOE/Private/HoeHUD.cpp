@@ -24,6 +24,12 @@
 #include "UI/HoeUiArt.h"
 #include "UI/SHoeBook.h"
 #include "UI/SHoeMap.h"
+#include "UI/HoeItemText.h"
+#include "UI/SHoeOutfit.h"
+#include "UI/SHoeSurgery.h"
+#include "UI/SHoeWorkshop.h"
+#include "Interaction/HoeCraftingBench.h"
+#include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeDriverSeat.h"
@@ -88,6 +94,7 @@ void AHoeHUD::BeginPlay()
 		if (InputComponent)
 		{
 			InputComponent->BindKey(EKeys::F1, IE_Pressed, this, &AHoeHUD::ToggleBook);
+			InputComponent->BindKey(EKeys::I, IE_Pressed, this, &AHoeHUD::ToggleBag);
 			InputComponent->BindKey(EKeys::M, IE_Pressed, this, &AHoeHUD::ToggleMap);
 			InputComponent->BindKey(EKeys::F2, IE_Pressed, this, &AHoeHUD::ToggleDebugLines);
 		}
@@ -98,12 +105,68 @@ void AHoeHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	CloseBook();
 	CloseMap();
+	CloseDesk();
 	GAreScreenMessagesEnabled = true;
 	Super::EndPlay(EndPlayReason);
 }
 
-bool AHoeHUD::OpenStand(const AHoeInteractable& Stand)
+AHoeCharacter* AHoeHUD::GetWindowOwner() const
 {
+	return PlayerOwner && GetWorld()->GetGameViewport() ? Cast<AHoeCharacter>(GetOwningPawn()) : nullptr;
+}
+
+void AHoeHUD::ToggleBag()
+{
+	AHoeCharacter* Character = GetWindowOwner();
+	if (Desk.IsValid() || !Character || !Character->Health->IsAlive())
+	{
+		CloseDesk();
+		return;
+	}
+	OpenDesk(SNew(SHoeOutfit, Character).OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseDesk)));
+}
+
+void AHoeHUD::OpenDesk(const TSharedRef<SHoeDesk>& Window)
+{
+	CloseBook();
+	CloseMap();
+	CloseDesk();
+	Desk = Window;
+	ShowWindow(Window);
+}
+
+void AHoeHUD::CloseDesk()
+{
+	if (Desk.IsValid())
+	{
+		HideWindow(Desk.ToSharedRef());
+		Desk.Reset();
+	}
+}
+
+bool AHoeHUD::OpenStand(AHoeInteractable& Stand)
+{
+	if (AHoeCharacter* Character = GetWindowOwner())
+	{
+		const FSimpleDelegate OnClose = FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseDesk);
+		const AHoeCraftingBench* Bench = Cast<AHoeCraftingBench>(&Stand);
+		if (Bench && !Bench->HasFixedRecipe())
+		{
+			OpenDesk(SNew(SHoeWorkshop, Character, &Stand)
+				.OnClose(OnClose)
+				.OnBag(FSimpleDelegate::CreateWeakLambda(this, [this]()
+				{
+					CloseDesk();
+					ToggleBag();
+				})));
+			return true;
+		}
+		if (Stand.IsA<AHoeInfirmaryTable>())
+		{
+			OpenDesk(SNew(SHoeSurgery, Character, &Stand).OnClose(OnClose));
+			return true;
+		}
+	}
 	if (const AHoeTrainMap* WallMap = Cast<AHoeTrainMap>(&Stand))
 	{
 		OpenMap(WallMap);
@@ -138,6 +201,7 @@ void AHoeHUD::OpenBook(EHoeBookPage Page)
 	}
 
 	CloseMap();
+	CloseDesk();
 	bBookHintDone = true;
 	SAssignNew(Book, SHoeBook, Character, Page)
 		.District_Lambda([this]()
@@ -201,7 +265,7 @@ void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap, const AHoeDistrictMap* Sheet)
 {
 	APawn* Pawn = GetOwningPawn();
 	const AHoeDistrictMap* Map = Sheet ? Sheet : FindDistrictMap();
-	if (!Pawn || !Map || !Map->HasMap() || !GetWorld()->GetGameViewport() || !PlayerOwner || Book.IsValid() || MapWindow.IsValid())
+	if (!Pawn || !Map || !Map->HasMap() || !GetWorld()->GetGameViewport() || !PlayerOwner || Book.IsValid() || MapWindow.IsValid() || Desk.IsValid())
 	{
 		return;
 	}
@@ -254,7 +318,7 @@ void AHoeHUD::DrawHUD()
 
 	// NB: GetOwningPlayerPawn не существует — канонический путь у AHUD это GetOwningPawn() (docs UE 5.8 AHUD).
 	APawn* Pawn = GetOwningPawn();
-	if (!Pawn || !Canvas || Book.IsValid() || MapWindow.IsValid())
+	if (!Pawn || !Canvas || Book.IsValid() || MapWindow.IsValid() || Desk.IsValid())
 	{
 		return;
 	}
@@ -401,15 +465,16 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	}
 	if (!bBookHintDone)
 	{
-		DrawLabel(TEXT("F1: дорожная книга и все клавиши, M: карта"), 13, 40.0f, 852.0f, Normal);
+		DrawLabel(TEXT("F1: дорожная книга и все клавиши, I: сумка, M: карта"), 13, 40.0f, 852.0f, Normal);
 	}
 
 	// Справа внизу доска с оружием, инструментом и его нагревом.
 	const UHoeCombatComponent& Combat = *Character.Combat;
-	FString Weapon = UHoeCombatComponent::GetWeaponDisplayName(Combat.GetWeaponClass());
+	const FString Weapon = HoeItemText::GetWeaponInHands(*Character.Inventory);
+	FString Ammo;
 	if (Combat.GetWeaponClass() == EHoeWeaponClass::SteamRifle)
 	{
-		Weapon += Combat.IsRifleReloading() ? FString(TEXT("  перезарядка")) : FString::Printf(TEXT("  %d / %d"), Combat.GetRifleAmmo(), Combat.GetMaxRifleAmmo());
+		Ammo = Combat.IsRifleReloading() ? FString(TEXT("перезарядка")) : FString::Printf(TEXT("патроны %d / %d"), Combat.GetRifleAmmo(), Combat.GetMaxRifleAmmo());
 	}
 	const UHoeResonanceToolComponent& Tools = *Character.ResonanceTools;
 	FString Tool = UHoeResonanceToolComponent::GetToolDisplayName(Tools.GetActiveTool());
@@ -419,8 +484,15 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	}
 	DrawArt(TEXT("Panel"), 1484.0f, 914.0f, 400.0f, 132.0f, 1.0f);
 	DrawGauge(TEXT("GaugeHeat"), 1766.0f, 928.0f, 104.0f, Tools.GetHeatPct() / 100.0f, 1.0f);
-	DrawLabel(Weapon, 18, 1750.0f, 944.0f, FLinearColor(0.95f, 0.88f, 0.70f), 1.0f);
-	DrawLabel(Tool, 16, 1750.0f, 984.0f, Tools.IsOverheated() ? Alarm : Vein, 1.0f);
+	// Имя может занять две строки, остальное встаёт под ним.
+	const FLinearColor Plate(0.95f, 0.88f, 0.70f);
+	float LineY = 930.0f;
+	LineY += DrawLabel(Weapon, 16, 1750.0f, LineY, Plate, 1.0f, 236.0f) + 2.0f;
+	if (!Ammo.IsEmpty())
+	{
+		LineY += DrawLabel(Ammo, 14, 1750.0f, LineY, Plate, 1.0f) + 2.0f;
+	}
+	DrawLabel(Tool, 15, 1750.0f, LineY, Tools.IsOverheated() ? Alarm : Vein, 1.0f);
 
 	// Машинист видит ход состава над полосой сил.
 	const AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(&Character);
@@ -831,8 +903,8 @@ void AHoeHUD::DrawMinimap(const APawn& Pawn)
 	constexpr int32 Sides = 48;
 
 	// В поезде видно дальше: на ходу 600 м мелькнули бы за полминуты.
-	const UPrimitiveComponent* Floor = Pawn.GetMovementBase();
-	const double Speed = FMath::Max(Pawn.GetVelocity().Size2D(), Floor && Floor->GetOwner() ? Floor->GetOwner()->GetVelocity().Size2D() : 0.0);
+	const AActor* Floor = APawn::GetMovementBaseActor(&Pawn);
+	const double Speed = FMath::Max(Pawn.GetVelocity().Size2D(), Floor ? Floor->GetVelocity().Size2D() : 0.0);
 	// В море на малой карте должен быть виден хотя бы один берег.
 	MinimapReachCm = FMath::FInterpTo(MinimapReachCm, Map->IsSeaSheet() ? 1200000.0 : Speed > 1200.0 ? 280000.0 : 120000.0, static_cast<double>(GetWorld()->GetDeltaSeconds()), 1.5);
 

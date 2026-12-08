@@ -27,7 +27,10 @@ enum class EHoeImplantSlot : uint8
 	Spine UMETA(DisplayName = "Позвоночник")
 };
 
-/** 5 грейдов ремесла (docs/04 §6): Самовар → Опытный → Цеховой → Лигатурный → Печатный Синода. */
+/**
+ * Качество вещи: 5 грейдов ремесла (docs/04 §6) и их понятные имена (docs/42 §2).
+ * Обычное (самовар) → необычное (опытный) → редкое (цеховой) → эпическое (лигатурный) → легендарное (печатный). Уникальное: FHoeItemDef::bUnique.
+ */
 UENUM(BlueprintType)
 enum class EHoeItemGrade : uint8
 {
@@ -36,6 +39,57 @@ enum class EHoeItemGrade : uint8
 	Guild        UMETA(DisplayName = "Цеховой"),
 	Ligature     UMETA(DisplayName = "Лигатурный"),
 	SynodStamped UMETA(DisplayName = "Печатный Синода")
+};
+
+/** Виды оружия (docs/04 §2.2, docs/42 §3). */
+UENUM(BlueprintType)
+enum class EHoeWeaponKind : uint8
+{
+	None       UMETA(DisplayName = "Нет"),
+	Sword      UMETA(DisplayName = "Меч"),
+	Blade      UMETA(DisplayName = "Клинок"),
+	TwoHanded  UMETA(DisplayName = "Двуручное"),
+	Polearm    UMETA(DisplayName = "Древковое"),
+	Staff      UMETA(DisplayName = "Посох"),
+	Shield     UMETA(DisplayName = "Щит"),
+	SteamRifle UMETA(DisplayName = "Пар-винтовка")
+};
+
+UENUM(BlueprintType)
+enum class EHoeArmourClass : uint8
+{
+	None   UMETA(DisplayName = "Нет"),
+	Light  UMETA(DisplayName = "Лёгкий"),
+	Medium UMETA(DisplayName = "Средний"),
+	Heavy  UMETA(DisplayName = "Тяжёлый")
+};
+
+/** Места экипировки на теле. Импланты живут отдельно: в слотах EHoeImplantSlot. */
+UENUM(BlueprintType)
+enum class EHoeGearPlace : uint8
+{
+	Weapon      UMETA(DisplayName = "Оружие"),
+	SpareWeapon UMETA(DisplayName = "Запасное оружие"),
+	Shield      UMETA(DisplayName = "Щит"),
+	Head        UMETA(DisplayName = "Голова"),
+	Chest       UMETA(DisplayName = "Торс"),
+	Hands       UMETA(DisplayName = "Руки"),
+	Legs        UMETA(DisplayName = "Ноги"),
+	Count       UMETA(Hidden)
+};
+
+/** Особое свойство уникальной вещи. */
+UENUM(BlueprintType)
+enum class EHoeGearTrait : uint8
+{
+	None        UMETA(DisplayName = "Нет"),
+	ThirdShot   UMETA(DisplayName = "Третий патрон в каморе"),
+	SteamFrame  UMETA(DisplayName = "Вес доспеха не замедляет"),
+	LiveSeam    UMETA(DisplayName = "Удар возвращает здоровье"),
+	TaintEdge   UMETA(DisplayName = "Урон растёт вместе с Тленом"),
+	Breaker     UMETA(DisplayName = "Тяжёлый удар сильнее на четверть"),
+	ArkVoice    UMETA(DisplayName = "Волна бьёт дальше"),
+	CarDoor     UMETA(DisplayName = "Блок вдвое дешевле")
 };
 
 /**
@@ -67,7 +121,7 @@ struct HOE_API FHoeItemDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (ClampMin = "0"))
 	int32 VeinCost = 0;
 
-	/** Сырьё провинций (FHoeRawMaterials): код и сколько. */
+	/** Сырьё провинций (FHoeRawMaterials) и готовые детали из этого же каталога: код и сколько. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
 	TMap<FName, int32> RawCost;
 
@@ -75,11 +129,11 @@ struct HOE_API FHoeItemDef
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (ClampMin = "0"))
 	int32 TaintGain = 0;
 
-	/** Пассивный бонус к урону в % (импланты суммируются; оружие — лучшее в инвентаре). */
+	/** Бонус к урону в %: импланты складываются, у оружия считается только то, что в руках. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
 	float DamageBonusPct = 0.0f;
 
-	/** Пассивный бонус к регену стамины в % (импланты суммируются; оснастка — лучшая в инвентаре). */
+	/** Бонус к регену стамины в %: импланты и надетые доспехи складываются. У еды и питья действует FoodSeconds после применения. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
 	float RegenBonusPct = 0.0f;
 
@@ -99,6 +153,61 @@ struct HOE_API FHoeItemDef
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (ClampMin = "0", ClampMax = "24"))
 	int32 MinFactionStep = 0;
+
+	// --- Экипировка (docs/42) ---
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	EHoeWeaponKind WeaponKind = EHoeWeaponKind::None;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	EHoeArmourClass ArmourClass = EHoeArmourClass::None;
+
+	/** Куда надевают доспех: Head, Chest, Hands или Legs. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	EHoeGearPlace ArmourPlace = EHoeGearPlace::Chest;
+
+	/** Сколько процентов урона снимает доспех. У щита: на сколько процентов дешевле блок. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	float Armour = 0.0f;
+
+	/** Вес в килограммах: лишний вес замедляет и удорожает рывок. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	float Load = 0.0f;
+
+	/** Прочность новой вещи. 0: не изнашивается. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	int32 Durability = 0;
+
+	/** Модель на теле: /Game/HOE/Art/Character/Gear/SM_Gear_<Look>. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	FName Look = NAME_None;
+
+	/** Образец: общий код вещей, которые отличаются только качеством. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	FName Pattern = NAME_None;
+
+	/** Уникальная вещь: одна на человека, с особым свойством. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	bool bUnique = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Gear")
+	EHoeGearTrait Trait = EHoeGearTrait::None;
+
+	/** Ступень мастера: Кузнец для вещей, Жестянщик для имплантов. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (ClampMin = "0", ClampMax = "100"))
+	int32 MinCraftTier = 0;
+
+	/** Применение расходника: сколько вернёт здоровья и снимет Тлена. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Use")
+	float HealAmount = 0.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Use")
+	int32 TaintCleanse = 0;
+
+	bool IsWeapon() const { return WeaponKind != EHoeWeaponKind::None; }
+	bool IsArmour() const { return ArmourClass != EHoeArmourClass::None; }
+	bool IsGear() const { return IsWeapon() || IsArmour(); }
+	bool IsUsable() const { return Category == EHoeCraftCategory::Consumables && (HealAmount > 0.0f || TaintCleanse > 0 || RegenBonusPct > 0.0f); }
+	bool FitsPlace(EHoeGearPlace Place) const;
 
 	/** Ремарка мастера на листе чертежа (docs/11 §7). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
@@ -130,8 +239,35 @@ public:
 	static const TCHAR* GetCategoryName(EHoeCraftCategory Category);
 	static const TCHAR* GetSlotName(EHoeImplantSlot Slot);
 	static int32 GetSlotMaxCount(EHoeImplantSlot Slot);
+	/** Имя грейда у мастеров: «самовар», «цеховой». */
 	static const TCHAR* GetGradeName(EHoeItemGrade Grade);
+	/** Имя качества для игрока: «обычное», «легендарное», «уникальное». */
+	static const TCHAR* GetQualityName(const FHoeItemDef& Def);
+	static const TCHAR* GetQualityName(EHoeItemGrade Grade);
+	static const TCHAR* GetWeaponKindName(EHoeWeaponKind Kind);
+	static const TCHAR* GetArmourClassName(EHoeArmourClass Class);
+	static const TCHAR* GetPlaceName(EHoeGearPlace Place);
+	static const TCHAR* GetTraitText(EHoeGearTrait Trait);
+	/** Имя вещи, детали или сырья. */
+	static FString GetItemName(FName Id);
+	/** Имя вместе с качеством, если оно у вещи есть: «Палаш Синода, редкое». */
+	static FString GetFullName(const FHoeItemDef& Def);
+	/** Код той же вещи другого качества. */
+	static FName MakeGradeId(FName Pattern, EHoeItemGrade Grade);
+	/** Ступень мастера, с которой берутся за грейд, и ступень, после которой он уже почти не учит. */
+	static int32 GetGradeCraftTier(EHoeItemGrade Grade);
+	static int32 GetGradeTeachCap(EHoeItemGrade Grade);
+
+	static constexpr int32 UniqueCraftTier = 90;
+	/** Еда и питьё держатся десять минут. */
+	static constexpr float FoodSeconds = 600.0f;
+	static constexpr int32 GradeCount = 5;
+	static constexpr int32 PlaceCount = static_cast<int32>(EHoeGearPlace::Count);
 
 	static constexpr int32 CategoryCount = 6;
 	static constexpr int32 TotalBodySlots = 8;
+
+private:
+	/** Детали, образцы фракций всех качеств и уникальные вещи (HoeGearCatalog.cpp). */
+	static void AddGearCatalog(TArray<FHoeItemDef>& Catalog);
 };

@@ -190,9 +190,20 @@ void UHoePvpTerritoryComponent::ServerBuyInsuranceOrSelectNode_Implementation()
 		for (const FHoeItemStack& Stack : Inv->GetItemsSnapshot())
 		{
 			const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id);
-			if (Stack.Count > 0 && Def && !Def->bImplant)
+			if (Stack.Count > 0 && Def)
 			{
 				Candidates.Add(Stack.Id);
+			}
+		}
+		const FHoeGearSnapshot Gear = Inv->GetGearSnapshot();
+		for (const TArray<FHoeGear>* List : { &Gear.Worn, &Gear.Used })
+		{
+			for (const FHoeGear& Item : *List)
+			{
+				if (!Item.IsEmpty())
+				{
+					Candidates.AddUnique(Item.Id);
+				}
 			}
 		}
 		if (Candidates.Num() > 0)
@@ -361,6 +372,8 @@ void UHoePvpTerritoryComponent::HandleOwnerDeathConsequences(const FVector& Deat
 	{
 		TArray<FHoeItemStack> Dropped;
 		bool bProtectedSaved = false;
+		// Надетое падает вместе с сумкой. Вживлённые импланты лежат не в сумке и остаются в теле.
+		const TArray<FHoeGear> LostGear = Inv->StripForLoot(ProtectedNodeItemId, bProtectedSaved);
 		const TArray<FHoeItemStack> Snapshot = Inv->GetItemsSnapshot();
 
 		for (const FHoeItemStack& Stack : Snapshot)
@@ -370,10 +383,6 @@ void UHoePvpTerritoryComponent::HandleOwnerDeathConsequences(const FVector& Deat
 				continue;
 			}
 			const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id);
-			if (Def && Def->bImplant)
-			{
-				continue; // Вживлённые в тело импланты остаются в корпусе резонатора.
-			}
 
 			int32 DropCount = Stack.Count;
 			const bool bIsChosenProtected = (!ProtectedNodeItemId.IsNone() && Stack.Id == ProtectedNodeItemId);
@@ -400,14 +409,14 @@ void UHoePvpTerritoryComponent::HandleOwnerDeathConsequences(const FVector& Deat
 			Econ->TrySpendWheels(DroppedCoins, TEXT("SeamFullLootDrop"));
 		}
 
-		if (Dropped.Num() > 0 || DroppedCoins > 0)
+		if (Dropped.Num() > 0 || LostGear.Num() > 0 || DroppedCoins > 0)
 		{
 			FActorSpawnParameters SpawnParams;
 			SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 			SpawnParams.ObjectFlags |= RF_Transient;
 			if (AHoeLootSatchel* Satchel = World->SpawnActor<AHoeLootSatchel>(DeathLocation, FRotator::ZeroRotator, SpawnParams))
 			{
-				Satchel->InitializeDroppedLoot(MyCallsign, Dropped, DroppedCoins, true);
+				Satchel->InitializeDroppedLoot(MyCallsign, Dropped, DroppedCoins, true, LostGear);
 			}
 		}
 

@@ -3,7 +3,7 @@
 Запуск при закрытом редакторе:
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../import_ui_textures.py" -SCCProvider=None -unattended
 
-Детали окна рисует tools/ui/make_ui_textures.py, табличка входа в зону берётся из docs/assets/ui/labels.
+Детали окон рисуют tools/ui/make_ui_textures.py и make_gear_textures.py, значки снаряжения снимает с моделей render_gear_icons.py, табличка входа в зону берётся из docs/assets/ui/labels.
 HOE_UI_LABELS: другая папка с табличками. HOE_UI_READY: папка с уже готовыми картинками, переносятся только они; лист карты рисуется несколько минут.
 """
 import os
@@ -14,6 +14,7 @@ import unreal
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "ui"))
+import make_gear_textures  # noqa: E402
 import make_map_texture  # noqa: E402
 import make_ui_textures  # noqa: E402
 
@@ -26,6 +27,7 @@ def run():
         src = os.environ["HOE_UI_READY"]
     else:
         make_ui_textures.make(src)
+        make_gear_textures.make(src)
         make_map_texture.make(src)
         make_map_texture.make_east(src)
         make_map_texture.make_sea(src)
@@ -44,7 +46,7 @@ def run():
         if tex is None:
             raise RuntimeError("не перенесена картинка " + path)
         for k, v in (("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON), ("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI),
-                     ("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS), ("never_stream", True), ("srgb", True)):
+                     ("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE if "/T_UI_Gear_" in path else unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS), ("never_stream", True), ("srgb", True)):
             tex.set_editor_property(k, v)
         if not unreal.EditorAssetLibrary.save_loaded_asset(tex, False):
             raise RuntimeError("не сохранена картинка " + path)

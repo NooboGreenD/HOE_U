@@ -1,5 +1,6 @@
 #include "UI/HoeBookPages.h"
 #include "Craft/HoeRawMaterials.h"
+#include "UI/HoeItemText.h"
 
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
@@ -43,25 +44,6 @@
 
 namespace
 {
-	FString FormatCost(const FHoeItemDef& Def)
-	{
-		TArray<FString> Parts;
-		if (Def.BrassCost > 0)
-		{
-			Parts.Add(FString::Printf(TEXT("латунь %d"), Def.BrassCost));
-		}
-		if (Def.VeinCost > 0)
-		{
-			Parts.Add(FString::Printf(TEXT("жила %d"), Def.VeinCost));
-		}
-		for (const TPair<FName, int32>& Cost : Def.RawCost)
-		{
-			const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Cost.Key);
-			Parts.Add(FString::Printf(TEXT("%s %d"), Raw ? *FString(Raw->Name).ToLower() : *Cost.Key.ToString(), Cost.Value));
-		}
-		return FString::Join(Parts, TEXT(" · "));
-	}
-
 	constexpr double StandRangeCm = 300.0;
 
 	template <typename T>
@@ -155,99 +137,9 @@ namespace
 		return FName(TEXT("slot"), static_cast<int32>(Slot) + 1);
 	}
 
-	FString ItemName(FName Id)
-	{
-		if (Id == FHoeCraftLibrary::BrassId())
-		{
-			return TEXT("Латунный лом");
-		}
-		if (Id == FHoeCraftLibrary::VeinId())
-		{
-			return TEXT("Живая жила");
-		}
-		if (Id == AHoeEmberPillar::CandleId())
-		{
-			return TEXT("Свеча Синода");
-		}
-		if (Id == AHoeFerry::TicketId())
-		{
-			return TEXT("Палубный билет на паром");
-		}
-		if (Id == AHoeFerry::TransferId())
-		{
-			return TEXT("Талон на пересадку");
-		}
-		if (Id == AHoeVeinCut::LicenceId())
-		{
-			return TEXT("Лицензия на срез: отметки");
-		}
-		if (Id == AHoeVeinCut::ForgedLicenceId())
-		{
-			return TEXT("Поддельная лицензия: отметки");
-		}
-		if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Id))
-		{
-			return Raw->Name;
-		}
-		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
-		return Def ? Def->DisplayName : Id.ToString();
-	}
-
-	FString DescribeItem(FName Id)
-	{
-		if (Id == AHoeFerry::TicketId())
-		{
-			return TEXT("Поморская пароходная компания, дорога через Пролив Пепла с пересадкой на Таможенном острове. Погасят при отходе.");
-		}
-		if (Id == AHoeFerry::TransferId())
-		{
-			return TEXT("Выдан на Таможенном острове вместо погашенного билета. Годен на любой паром с острова, в том числе на следующий рейс.");
-		}
-		if (Id == AHoeEmberPillar::CandleId())
-		{
-			return TEXT("Ставится в огонь-молельню на берегу озера Углей. Горящий огонь держит вокруг Покой. Продаётся на Свечном торге.");
-		}
-		if (Id == AHoeVeinCut::LicenceId())
-		{
-			return TEXT("Синод разрешает резать живую жилу. Один срез тратит одну отметку, чистый срез радует Синод. Режьте, пока жила тёмная.");
-		}
-		if (Id == AHoeVeinCut::ForgedLicenceId())
-		{
-			return TEXT("Отметки работы Резчиков. Каждый четвёртый раз подделку узнают: остаток отберут, выпишут штраф.");
-		}
-		if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Id))
-		{
-			return Raw->Text;
-		}
-		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
-		if (!Def)
-		{
-			return TEXT("Сырьё для верстака. Добывается ударом по залежи или клавишей E рядом с ней.");
-		}
-		FString Text = FString::Printf(TEXT("%s · %s"), FHoeCraftLibrary::GetCategoryName(Def->Category), FHoeCraftLibrary::GetGradeName(Def->Grade));
-		if (Def->bImplant)
-		{
-			Text += FString::Printf(TEXT("\nИмплант: %s, вес жилы %d"), FHoeCraftLibrary::GetSlotName(Def->ImplantSlot), Def->VeinWeight);
-		}
-		if (!FMath::IsNearlyZero(Def->DamageBonusPct))
-		{
-			Text += FString::Printf(TEXT("\nУрон %+.0f%%"), Def->DamageBonusPct);
-		}
-		if (!FMath::IsNearlyZero(Def->RegenBonusPct))
-		{
-			Text += FString::Printf(TEXT("\nВосстановление стамины %+.0f%%"), Def->RegenBonusPct);
-		}
-		if (!Def->MasterNote.IsEmpty())
-		{
-			Text += TEXT("\n\n") + Def->MasterNote;
-		}
-		return Text;
-	}
-
 	void BuildCharacter(FHoeBookContent& Page, AHoeCharacter& C, FName Wanted)
 	{
 		const UHoePvpTerritoryComponent& Pvp = *C.PvpTerritory;
-		const int32 MaxVeinWeight = UHoeCombatSettings::Get().MaxVeinWeight + (C.Mastery->HasActiveTechnique(EHoeMasteryTechnique::CarverPact) ? 8 : 0);
 		Page.Summary = C.Economy->GetCallsign();
 
 		AddHeader(Page, TEXT("Тело"));
@@ -258,12 +150,13 @@ namespace
 			C.Taint->GetTaint() >= 25 ? EHoeUiTone::Vein : EHoeUiTone::Normal);
 
 		AddHeader(Page, TEXT("Снаряжение"));
-		AddRow(Page, "weapon", TEXT("Оружие"), UHoeCombatComponent::GetWeaponDisplayName(C.Combat->GetWeaponClass()));
+		AddRow(Page, "weapon", TEXT("Оружие"), HoeItemText::GetWeaponInHands(*C.Inventory));
+		AddRow(Page, "armour", TEXT("Доспехи"), FString::Printf(TEXT("снимают %.0f%% урона"), C.Inventory->GetArmourPct()));
 		AddRow(Page, "tool", TEXT("Инструмент"), UHoeResonanceToolComponent::GetToolDisplayName(C.ResonanceTools->GetActiveTool()));
 		AddRow(Page, "build", TEXT("Бонусы вещей"), FString::Printf(TEXT("урон %+.0f%%, стамина %+.0f%%"),
 			C.Inventory->GetTotalDamageBonusPct(), C.Inventory->GetTotalRegenBonusPct()));
 
-		AddHeader(Page, FString::Printf(TEXT("Импланты · вес жилы %d / %d"), C.Inventory->GetTotalVeinWeight(), MaxVeinWeight));
+		AddHeader(Page, FString::Printf(TEXT("Импланты · вес жилы %d / %d"), C.Inventory->GetTotalVeinWeight(), C.Inventory->GetMaxVeinWeight()));
 		for (const EHoeImplantSlot Slot : { EHoeImplantSlot::Eyes, EHoeImplantSlot::Ears, EHoeImplantSlot::Hands, EHoeImplantSlot::Heart, EHoeImplantSlot::Spine })
 		{
 			const int32 Used = C.Inventory->GetImplantCountInSlot(Slot);
@@ -307,7 +200,12 @@ namespace
 		else if (Id == "weapon")
 		{
 			Page.DetailText = TEXT("Левая кнопка мыши: лёгкий удар или выстрел.\nПравая: тяжёлый удар или перезарядка.");
-			Page.Actions.Add(CharacterAction(C, TEXT("Сменить оружие"), [](AHoeCharacter& Target) { Target.Combat->CycleWeaponClass(); }));
+			Page.Actions.Add(CharacterAction(C, TEXT("Сменить оружие"), [](AHoeCharacter& Target) { Target.Inventory->SwapWeapons(); }));
+		}
+		else if (Id == "armour")
+		{
+			Page.DetailText = FString::Printf(TEXT("Вес снаряжения %.1f кг: скорость ×%.2f, рывок дороже в %.2f раза.\n\nНадевают и снимают в сумке, клавиша I."),
+				C.Inventory->GetGearLoad(), C.Inventory->GetMoveSpeedMultiplier(), C.Inventory->GetDodgeCostMultiplier());
 		}
 		else if (Id == "tool")
 		{
@@ -316,7 +214,7 @@ namespace
 		}
 		else if (Id == "build")
 		{
-			Page.DetailText = TEXT("Импланты складываются. Из оружия и оснастки считается только лучшая вещь.");
+			Page.DetailText = TEXT("Складываются импланты, доспехи и еда. Из оружия считается то, что в руках.");
 		}
 		else if (Id == "flag")
 		{
@@ -328,7 +226,7 @@ namespace
 		else if (Id == "insurance")
 		{
 			const FName Protected = Pvp.GetProtectedNodeItemId();
-			const FString ProtectedName = Protected.IsNone() ? FString(TEXT("выберется сама")) : ItemName(Protected);
+			const FString ProtectedName = Protected.IsNone() ? FString(TEXT("выберется сама")) : HoeItemText::GetName(Protected);
 			Page.DetailText = FString::Printf(TEXT("Полис сохраняет сумку при гибели вне Шва.\nВ Шве сохраняется одна вещь: %s."), *ProtectedName);
 			const FString Label = Pvp.IsExpeditionInsured() ? FString(TEXT("Сменить вещь для Шва"))
 				: FString::Printf(TEXT("Оформить за %d колёс"), UHoePvpTerritoryComponent::InsurancePolicyCostWheels);
@@ -345,10 +243,10 @@ namespace
 		}
 		else
 		{
-			for (const FHoeItemStack& Stack : C.Inventory->GetItemsSnapshot())
+			for (const FName Implant : C.Inventory->GetImplants())
 			{
-				const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id);
-				if (Def && Def->bImplant && Stack.Count > 0 && Id == SlotRowId(Def->ImplantSlot))
+				const FHoeItemDef* Def = FHoeCraftLibrary::Find(Implant);
+				if (Def && Id == SlotRowId(Def->ImplantSlot))
 				{
 					Page.DetailText += FString::Printf(TEXT("%s\nурон %+.0f%%, стамина %+.0f%%, вес жилы %d\n\n"),
 						*Def->DisplayName, Def->DamageBonusPct, Def->RegenBonusPct, Def->VeinWeight);
@@ -356,7 +254,7 @@ namespace
 			}
 			if (Page.DetailText.IsEmpty())
 			{
-				Page.DetailText = TEXT("Пусто. Импланты делают на верстаке: страница «Чертежи», раздел «Нейро-импланты».");
+				Page.DetailText = TEXT("Пусто. Импланты делают на верстаке, а вживляют в лазарете: в поселении или в третьем вагоне Состава.");
 			}
 		}
 	}
@@ -365,8 +263,8 @@ namespace
 	{
 		Page.Summary = FString::Printf(TEXT("Колёсы: %d"), C.Economy->GetWheels());
 		AddHeader(Page, TEXT("Сырьё"));
-		AddRow(Page, FHoeCraftLibrary::BrassId(), ItemName(FHoeCraftLibrary::BrassId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::BrassId())));
-		AddRow(Page, FHoeCraftLibrary::VeinId(), ItemName(FHoeCraftLibrary::VeinId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::VeinId())), EHoeUiTone::Vein);
+		AddRow(Page, FHoeCraftLibrary::BrassId(), HoeItemText::GetName(FHoeCraftLibrary::BrassId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::BrassId())));
+		AddRow(Page, FHoeCraftLibrary::VeinId(), HoeItemText::GetName(FHoeCraftLibrary::VeinId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::VeinId())), EHoeUiTone::Vein);
 		for (const FHoeRawMaterial& Raw : FHoeRawMaterials::GetAll())
 		{
 			if (const int32 Count = C.Inventory->CountOf(Raw.Id); Count > 0)
@@ -378,7 +276,7 @@ namespace
 		{
 			if (const int32 Count = C.Inventory->CountOf(Id); Count > 0)
 			{
-				AddRow(Page, Id, ItemName(Id), FString::FromInt(Count));
+				AddRow(Page, Id, HoeItemText::GetName(Id), FString::FromInt(Count));
 			}
 		}
 		for (int32 Index = 0; Index < FHoeCraftLibrary::CategoryCount; ++Index)
@@ -393,20 +291,14 @@ namespace
 			}
 			for (const FHoeItemDef* Def : Defs)
 			{
-				AddRow(Page, Def->Id, Def->DisplayName, Def->bImplant ? FString(TEXT("вживлён")) : FString::FromInt(C.Inventory->CountOf(Def->Id)),
-					Def->bImplant ? EHoeUiTone::Vein : EHoeUiTone::Normal);
+				AddRow(Page, Def->Id, FHoeCraftLibrary::GetFullName(*Def), FString::FromInt(C.Inventory->CountOf(Def->Id)), Def->bImplant ? EHoeUiTone::Vein : EHoeUiTone::Normal);
 			}
 		}
 		ResolveSelection(Page, Wanted);
 
 		const FName Id = Page.Selected;
-		Page.DetailTitle = ItemName(Id);
-		Page.DetailText = DescribeItem(Id);
-		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
-		if (Def && Def->bImplant)
-		{
-			return;
-		}
+		Page.DetailTitle = HoeItemText::GetName(Id);
+		Page.DetailText = HoeItemText::Describe(Id);
 		Page.Actions.Add(StandAction(C, FindStand<AHoeAuctionKiosk>(C), TEXT("Выставить на торг"), TEXT("Подойдите к киоску аукциона"), EHoeEconomyOpMode::Contribute, Id));
 		Page.Actions.Add(StandAction(C, FindStand<AHoeTelegraphPost>(C), TEXT("Отправить посылкой"), TEXT("Подойдите к почте-телеграфу"), EHoeEconomyOpMode::Contribute, Id));
 		Page.Actions.Add(StandAction(C, FindStand<AHoeGuildChest>(C), TEXT("Сдать на склад цеха"), TEXT("Подойдите к сундуку цеха"), EHoeEconomyOpMode::Contribute, Id));
@@ -435,9 +327,19 @@ namespace
 			AddHeader(Page, FHoeCraftLibrary::GetCategoryName(Category));
 			TArray<const FHoeItemDef*> Defs;
 			FHoeCraftLibrary::GetRecipesByCategory(Category, Defs);
+			// Образец стоит одной строкой, в лучшем качестве из доступных. Все пять качеств показывает верстак.
+			Defs.RemoveAll([&C](const FHoeItemDef* Def)
+			{
+				FString Ignored;
+				const int32 Next = static_cast<int32>(Def->Grade) + 1;
+				const FHoeItemDef* Better = Def->Pattern.IsNone() || Def->bUnique || Next >= FHoeCraftLibrary::GradeCount ? nullptr
+					: FHoeCraftLibrary::Find(FHoeCraftLibrary::MakeGradeId(Def->Pattern, static_cast<EHoeItemGrade>(Next)));
+				const bool bGraded = !Def->Pattern.IsNone() && !Def->bUnique;
+				return bGraded && ((Next > 1 && !C.Inventory->HasCraftRights(*Def, Ignored)) || (Better && C.Inventory->HasCraftRights(*Better, Ignored)));
+			});
 			for (const FHoeItemDef* Def : Defs)
 			{
-				AddRow(Page, Def->Id, Def->DisplayName, FormatCost(*Def),
+				AddRow(Page, Def->Id, FHoeCraftLibrary::GetFullName(*Def), HoeItemText::FormatCost(*Def),
 					C.Inventory->CanCraftRecipe(Def->Id, Reason) ? EHoeUiTone::Normal : EHoeUiTone::Muted);
 			}
 		}
@@ -448,14 +350,14 @@ namespace
 		{
 			return;
 		}
-		Page.DetailTitle = Def->DisplayName;
-		Page.DetailText = DescribeItem(Def->Id) + TEXT("\n\nНужно: ") + FormatCost(*Def);
+		Page.DetailTitle = FHoeCraftLibrary::GetFullName(*Def);
+		Page.DetailText = HoeItemText::Describe(Def->Id) + TEXT("\n\nНужно: ") + HoeItemText::FormatCost(*Def);
 		if (Def->TaintGain > 0)
 		{
 			Page.DetailText += FString::Printf(TEXT("\nТлен +%d"), Def->TaintGain);
 		}
 		Page.DetailText += FString::Printf(TEXT("\nВ сумке: %d"), C.Inventory->CountOf(Def->Id));
-		FHoeBookAction Make = StandAction(C, FindStand<AHoeCraftingBench>(C), Def->bImplant ? TEXT("Вживить") : TEXT("Сделать"),
+		FHoeBookAction Make = StandAction(C, FindStand<AHoeCraftingBench>(C), TEXT("Сделать"),
 			TEXT("Подойдите к верстаку"), EHoeEconomyOpMode::Acquire, Def->Id);
 		if (!C.Inventory->CanCraftRecipe(Def->Id, Reason))
 		{
@@ -582,7 +484,7 @@ namespace
 			return;
 		}
 		const bool bOwn = Lot->SellerCallsign == C.Economy->GetCallsign();
-		Page.DetailText = FString::Printf(TEXT("%s\n\nПродавец: %s\nЦена: %d колёс"), *DescribeItem(Lot->ItemId), *Lot->SellerCallsign, Lot->PriceWheels);
+		Page.DetailText = FString::Printf(TEXT("%s\n\nПродавец: %s\nЦена: %d колёс"), *HoeItemText::Describe(Lot->ItemId), *Lot->SellerCallsign, Lot->PriceWheels);
 		FHoeBookAction Buy = StandAction(C, FindStand<AHoeAuctionKiosk>(C), bOwn ? TEXT("Снять с торга") : TEXT("Купить"),
 			TEXT("Подойдите к киоску аукциона"), EHoeEconomyOpMode::Acquire, NAME_None, LotId);
 		if (!bOwn && Lot->PriceWheels > C.Economy->GetWheels())
@@ -625,10 +527,10 @@ namespace
 		AddHeader(Page, TEXT("Склад"));
 		for (const FHoeItemStack& Stack : Guild->Storage)
 		{
-			AddRow(Page, Stack.Id, ItemName(Stack.Id), FString::FromInt(Stack.Count));
+			AddRow(Page, Stack.Id, HoeItemText::GetName(Stack.Id), FString::FromInt(Stack.Count));
 		}
 		ResolveSelection(Page, Wanted);
-		Page.DetailText = DescribeItem(Page.Selected) + TEXT("\n\n") + About;
+		Page.DetailText = HoeItemText::Describe(Page.Selected) + TEXT("\n\n") + About;
 		Page.Actions.Add(StandAction(C, Chest, TEXT("Забрать одну"), Where, EHoeEconomyOpMode::Acquire, Page.Selected));
 	}
 
@@ -815,7 +717,7 @@ namespace
 			{ TEXT("Блок, прицел винтовки"), TEXT("F") }, { TEXT("Парирование"), TEXT("Q") }, { TEXT("Толчок"), TEXT("G") },
 			{ TEXT("Сменить оружие"), TEXT("Tab") }, { TEXT("Сменить инструмент"), TEXT("=") }, { TEXT("Применить инструмент"), TEXT("средняя кнопка или −") } };
 		static const FHoeKeyHint Windows[] = {
-			{ TEXT("Действие с предметом"), TEXT("E") }, { TEXT("Карта материка"), TEXT("M") }, { TEXT("Дорожная книга"), TEXT("F1") }, { TEXT("Отладочный экран"), TEXT("F2") } };
+			{ TEXT("Действие с предметом"), TEXT("E") }, { TEXT("Сумка и снаряжение"), TEXT("I") }, { TEXT("Карта материка"), TEXT("M") }, { TEXT("Дорожная книга"), TEXT("F1") }, { TEXT("Отладочный экран"), TEXT("F2") } };
 		static const FHoeKeyHint Test[] = {
 			{ TEXT("Выдать сырьё"), TEXT("C") }, { TEXT("Прибавить Тлен"), TEXT("X") }, { TEXT("Следующая погода Резонанса"), TEXT("0") }, { TEXT("Явление"), TEXT("O") },
 			{ TEXT("Враги"), TEXT("1 – 5") }, { TEXT("Обрыв, огонь, бочка, пар"), TEXT("6 – 9") },
@@ -891,10 +793,6 @@ FHoeBookContent HoeBook::Build(EHoeBookPage Page, AHoeCharacter& Character, FNam
 
 EHoeBookPage HoeBook::GetStandPage(const AHoeInteractable& Stand)
 {
-	if (const AHoeCraftingBench* Bench = Cast<AHoeCraftingBench>(&Stand))
-	{
-		return Bench->HasFixedRecipe() ? EHoeBookPage::Count : EHoeBookPage::Recipes;
-	}
 	return Stand.IsA<AHoeContractBoard>() ? EHoeBookPage::Contracts
 		: Stand.IsA<AHoeAuctionKiosk>() ? EHoeBookPage::Auction
 		: Stand.IsA<AHoeGuildChest>() ? EHoeBookPage::Guild
@@ -912,7 +810,7 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeTelegraphPost", TEXT("Почта-телеграф") },
 		{ "HoeCompartmentRack", TEXT("Купе: отдохнуть") },
 		{ "HoeGuildPlatformAnvil", TEXT("Цеховая платформа") },
-		{ "HoeInfirmaryTable", TEXT("Лазарет: лечиться") },
+		{ "HoeInfirmaryTable", TEXT("Лазарет: лечение и импланты") },
 		{ "HoeTavernCounter", TEXT("Таверна: послушать слухи") },
 		{ "HoeRailSwitch", TEXT("Перевести стрелку") },
 		{ "HoeStationSignal", TEXT("Колокол станции") },

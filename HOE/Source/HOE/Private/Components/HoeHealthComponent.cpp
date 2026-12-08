@@ -1,5 +1,6 @@
 #include "Components/HoeHealthComponent.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Components/HoeTaintComponent.h"
@@ -85,6 +86,11 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 			{
 				return;
 			}
+		}
+		if (UHoeInventoryComponent* VictimItems = DamagedChar->FindComponentByClass<UHoeInventoryComponent>())
+		{
+			Damage *= 1.0f - VictimItems->GetArmourPct() / 100.0f;
+			VictimItems->WearRandomArmour();
 		}
 	}
 

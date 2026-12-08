@@ -4,9 +4,9 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Craft/HoeCraftLibrary.h"
-#include "Settings/HoeCombatSettings.h"
 
 #include "Engine/Engine.h"
+#include "Engine/StaticMesh.h"
 #include "GameFramework/Pawn.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -69,19 +69,7 @@ void AHoeCraftingBench::Interact(APawn* Interactor)
 
 	if (Inventory->TryCraft(TargetRecipeId, &FailureReason))
 	{
-		const FString SuccessMsg = Def->bImplant
-			? FString::Printf(TEXT("Вживлено: %s [%s, вес жилы %d/%d, имплантов %d/8, Тлен +%d]"),
-				*Def->DisplayName,
-				FHoeCraftLibrary::GetSlotName(Def->ImplantSlot),
-				Inventory->GetTotalVeinWeight(),
-				UHoeCombatSettings::Get().MaxVeinWeight,
-				Inventory->GetEquippedImplantCount(),
-				Def->TaintGain)
-			: FString::Printf(TEXT("Скрафчено: %s (%s, Тлен +%d)"),
-				*Def->DisplayName,
-				FHoeCraftLibrary::GetGradeName(Def->Grade),
-				Def->TaintGain);
-
+		const FString SuccessMsg = FString::Printf(TEXT("Готово: %s%s"), *FHoeCraftLibrary::GetFullName(*Def), Def->bImplant ? TEXT(". Вживляют в лазарете") : TEXT(""));
 		AHoeCharacter::NotifyActorToast(Interactor, 155, 3.5f, FColor::Green, SuccessMsg);
 	}
 	else
