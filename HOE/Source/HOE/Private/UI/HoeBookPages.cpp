@@ -1,4 +1,5 @@
 #include "UI/HoeBookPages.h"
+#include "Craft/HoeRawMaterials.h"
 
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
@@ -31,6 +32,7 @@
 #include "World/HoeBiomeManager.h"
 #include "World/HoeEmberPillar.h"
 #include "World/HoePulseSled.h"
+#include "World/HoeHarvestPoint.h"
 #include "World/HoeVeinCut.h"
 #include "World/HoeWorldClock.h"
 
@@ -49,6 +51,11 @@ namespace
 		if (Def.VeinCost > 0)
 		{
 			Parts.Add(FString::Printf(TEXT("жила %d"), Def.VeinCost));
+		}
+		for (const TPair<FName, int32>& Cost : Def.RawCost)
+		{
+			const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Cost.Key);
+			Parts.Add(FString::Printf(TEXT("%s %d"), Raw ? *FString(Raw->Name).ToLower() : *Cost.Key.ToString(), Cost.Value));
 		}
 		return FString::Join(Parts, TEXT(" · "));
 	}
@@ -168,6 +175,10 @@ namespace
 		{
 			return TEXT("Поддельная лицензия: отметки");
 		}
+		if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Id))
+		{
+			return Raw->Name;
+		}
 		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
 		return Def ? Def->DisplayName : Id.ToString();
 	}
@@ -185,6 +196,10 @@ namespace
 		if (Id == AHoeVeinCut::ForgedLicenceId())
 		{
 			return TEXT("Отметки работы Резчиков. Каждый четвёртый раз подделку узнают: остаток отберут, выпишут штраф.");
+		}
+		if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Id))
+		{
+			return Raw->Text;
 		}
 		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
 		if (!Def)
@@ -334,6 +349,13 @@ namespace
 		AddHeader(Page, TEXT("Сырьё"));
 		AddRow(Page, FHoeCraftLibrary::BrassId(), ItemName(FHoeCraftLibrary::BrassId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::BrassId())));
 		AddRow(Page, FHoeCraftLibrary::VeinId(), ItemName(FHoeCraftLibrary::VeinId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::VeinId())), EHoeUiTone::Vein);
+		for (const FHoeRawMaterial& Raw : FHoeRawMaterials::GetAll())
+		{
+			if (const int32 Count = C.Inventory->CountOf(Raw.Id); Count > 0)
+			{
+				AddRow(Page, Raw.Id, Raw.Name, FString::FromInt(Count));
+			}
+		}
 		for (const FName Id : { AHoeEmberPillar::CandleId(), AHoeVeinCut::LicenceId(), AHoeVeinCut::ForgedLicenceId() })
 		{
 			if (const int32 Count = C.Inventory->CountOf(Id); Count > 0)
@@ -896,6 +918,10 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeEchoMercyInteractable", TEXT("Обряд милосердия") },
 		{ "HoeGuardianConduitPylon", TEXT("Перебить контур стража") },
 	};
+	if (const AHoeHarvestPoint* Point = Cast<AHoeHarvestPoint>(&Target))
+	{
+		return Point->GetPromptText();
+	}
 	if (const AHoeVeinCut* Cut = Cast<AHoeVeinCut>(&Target))
 	{
 		return Cut->GetCutsLeft() <= 0 ? TEXT("Жила зарастает") : Cut->IsQuiet() ? TEXT("Резать жилу") : TEXT("Жила горит: ждите, пока погаснет");

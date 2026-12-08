@@ -1,4 +1,5 @@
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "Craft/HoeRawMaterials.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
@@ -28,7 +29,12 @@ namespace
 {
 	int32 EstimateMarketPriceWheels(const FHoeItemDef& Def)
 	{
-		const int32 RawVal = Def.BrassCost * 6 + Def.VeinCost * 12 + Def.TaintGain * 4;
+		int32 RawVal = Def.BrassCost * 6 + Def.VeinCost * 12 + Def.TaintGain * 4;
+		for (const TPair<FName, int32>& Cost : Def.RawCost)
+		{
+			const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Cost.Key);
+			RawVal += Raw ? Raw->PriceWheels * Cost.Value : 0;
+		}
 		int32 GradeBonus = 4;
 		switch (Def.Grade)
 		{
@@ -501,6 +507,14 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 	}
 
 	// 0) Вещь выбрана в окне: отдаём только её.
+	if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(ContributeItemId))
+	{
+		OutItemId = Raw->Id;
+		OutCount = 1;
+		OutDisplayName = Raw->Name;
+		OutSuggestedPriceWheels = Raw->PriceWheels;
+		return Inventory->CountOf(Raw->Id) > 0;
+	}
 	const bool bRawChosen = ContributeItemId == FHoeCraftLibrary::VeinId() || ContributeItemId == FHoeCraftLibrary::BrassId();
 	if (!ContributeItemId.IsNone() && !bRawChosen)
 	{

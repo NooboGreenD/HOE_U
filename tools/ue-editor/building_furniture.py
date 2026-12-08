@@ -539,3 +539,128 @@ def f_rug(m):
         m.box("Paper", (s * 92, 0, 0.8), (8, 300, 1.4))
         m.box("Paper", (0, s * 146, 0.8), (190, 8, 1.4))
     m.box("PaintCream", (0, 0, 0.9), (70, 110, 1.4))
+
+
+def f_ticket(m):
+    """Окно кассира: прилавок, латунная решётка, колокольчик, ящик с билетами."""
+    m.box("Timber", (-8, 0, 52), (70, 216, 104))
+    for k in range(5):
+        m.box("FreshWood", (28, -86 + k * 43, 52), (4, 36, 84))
+    m.box("Brass", (-4, 0, 106), (86, 220, 5))
+    m.box("Timber", (-30, 0, 214), (30, 220, 22))
+    for s in (-1, 1):
+        m.box("Timber", (-30, s * 102, 160), (26, 16, 110))
+    for k in range(13):
+        m.tube("Brass", (-30, -90 + k * 15, 124 if abs(k - 6) < 3 else 108), (-30, -90 + k * 15, 204), 1.8, 1.8, 5)
+    m.box("Brass", (-30, 0, 124), (6, 90, 4))
+    m.box("Glow", (-42, 0, 158), (3, 184, 92))
+    m.tube("Brass", (18, 66, 108), (18, 66, 118), 11, 2, 10)
+    m.box("PaintRust", (12, -66, 114), (30, 44, 12))
+    for k in range(3):
+        m.box("Paper", (12, -78 + k * 12, 122), (20, 8, 5))
+
+
+def f_telegraph(m):
+    """Стол с ключом, лентой и ячейками для писем."""
+    m.box("FreshWood", (-18, 0, 79), (72, 168, 6))
+    for s in (-1, 1):
+        m.box("Timber", (-18, s * 74, 38), (60, 12, 76))
+    m.box("Timber", (-44, 0, 130), (22, 166, 94))
+    for r in range(4):
+        for k in range(7):
+            m.box("Coal", (-32, -69 + k * 23, 96 + r * 22), (3, 19, 18))
+            if (r * 5 + k * 3) % 4:
+                m.box("Paper", (-30, -69 + k * 23, 92 + r * 22), (4, 15, 8))
+    m.box("Timber", (-6, -22, 85), (22, 44, 5))
+    m.tube("Brass", (-6, -38, 92), (-6, -6, 92), 2.4, 2.4, 6)
+    m.tube("Coal", (-6, -8, 92), (-6, -8, 100), 5, 6, 8)
+    m.tube("Brass", (-6, 40, 84), (-6, 40, 100), 13, 13, 12)
+    m.tube("Paper", (-18, 40, 106), (6, 40, 106), 12, 12, 14)
+    for k in range(6):
+        m.box("Paper", (14 + 3 * k, 40 + 5 * k, 83.5 - (k > 4) * 8), (14, 5, 1), 24 * k)
+    candle(m, -10, 68, 82)
+    m.tube("Timber", (40, 0, 0), (40, 0, 42), 13, 8, 6)
+    m.box("Leather", (40, 0, 45), (36, 36, 7))
+
+
+def f_timetable(m):
+    """Доска поездов: рисунки станций и латунные бирки."""
+    m.box("Timber", (-3, 0, 160), (6, 226, 140))
+    m.box("PaintGreen", (1, 0, 158), (3, 208, 120))
+    m.box("Brass", (2, 0, 236), (6, 230, 8))
+    for r in range(5):
+        m.box("Paper", (3, -66, 204 - r * 22), (2, 60, 15))
+        for k in range(4):
+            m.box("Brass" if (r + k) % 3 else "PaintCream", (3, -14 + k * 32, 204 - r * 22), (3, 22, 12))
+
+
+def f_maptable(m):
+    """Стол с картой: латунные грузы, циркуль, свёртки."""
+    legs(m, 62, 108, 80, 11)
+    m.box("FreshWood", (0, 0, 83), (156, 256, 8))
+    m.box("Paper", (0, 0, 88), (128, 214, 1.4))
+    for k in range(9):
+        m.box(("PaintTeal", "PaintGreen", "FurLight")[k % 3], (m.rng.uniform(-46, 46), m.rng.uniform(-84, 84), 89), (m.rng.uniform(14, 40), m.rng.uniform(18, 50), 0.8), m.rng.uniform(0, 90))
+    for k in range(5):
+        m.tube("RedCloth", (-50 + k * 22, -88 + k * 36, 90), (-28 + k * 22, -52 + k * 36, 90), 0.9, 0.9, 4)
+    for x, y in ((56, 98), (-56, 98), (56, -98), (-56, -98)):
+        m.tube("Brass", (x, y, 88), (x, y, 96), 7, 5, 10)
+    for s in (-1, 1):
+        m.tube("Brass", (10, 20, 112), (10 + s * 13, 20, 89), 1.6, 0.6, 5)
+    for k in range(4):
+        m.tube("Paper", (-70 + k * 9, -120, 92), (-70 + k * 9, -70, 92), 4, 4, 8)
+    m.tube("Brass", (0, 118, 87), (0, 118, 108), 12, 4, 8)
+    m.tube("Glow", (0, 118, 108), (0, 118, 126), 7, 8, 8)
+
+
+def samovar(m, x, y, z, s=1.0):
+    m.tube("Brass", (x, y, z), (x, y, z + 8 * s), 13 * s, 8 * s, 10)
+    m.tube("Brass", (x, y, z + 8 * s), (x, y, z + 40 * s), 12 * s, 19 * s, 14)
+    m.tube("Brass", (x, y, z + 40 * s), (x, y, z + 50 * s), 19 * s, 9 * s, 14)
+    m.tube("Brass", (x, y, z + 50 * s), (x, y, z + 62 * s), 7 * s, 9 * s, 10)
+    m.tube("Brass", (x, y, z + 20 * s), (x + 24 * s, y, z + 17 * s), 2.6 * s, 2 * s, 6)
+    for k in (-1, 1):
+        m.tube("Coal", (x, y + k * 18 * s, z + 34 * s), (x, y + k * 27 * s, z + 34 * s), 3 * s, 3 * s, 6)
+
+
+def f_buffet(m):
+    """Буфет: самовар, хлеб, кружки, наверху полка."""
+    m.box("Timber", (-4, 0, 48), (62, 236, 96))
+    for k in range(6):
+        m.box("FreshWood", (28, -98 + k * 39, 48), (4, 33, 78))
+    m.box("PaintCream", (0, 0, 99), (74, 240, 6))
+    samovar(m, -4, -78, 102)
+    for k in range(4):
+        m.blob("FurLight", (4, -22 + k * 28, 108), (13, 11, 8), 8, 5, 0.06)
+    for k in range(6):
+        m.tube("Patina" if k % 2 else "Brick", (20, 62 + (k % 3) * 17, 102 + (k // 3) * 11), (20, 62 + (k % 3) * 17, 112 + (k // 3) * 11), 5.5, 6, 8)
+    m.box("Timber", (-28, 0, 150), (20, 236, 5))
+    for k in range(9):
+        jug(m, -28, -100 + k * 25, 153, 6)
+
+
+def f_cages(m):
+    """Стеллаж с латунными клетками: в них растут ячейки Жилы."""
+    for y in (-92, 92):
+        m.box("Timber", (0, y, 98), (58, 8, 196))
+    for z in (14, 76, 138, 196):
+        m.box("Timber", (0, 0, z), (60, 190, 6))
+    for r in range(3):
+        for k in range(3):
+            y, z = -60 + k * 60, 18 + r * 62
+            for i in range(5):
+                m.tube("Brass", (26, y - 22 + i * 11, z), (26, y - 22 + i * 11, z + 50), 1.3, 1.3, 4)
+            m.box("Brass", (0, y, z + 50), (54, 50, 3))
+            m.blob("Flesh", (0, y, z + 20), (15, 14, 17), 7, 5, 0.2)
+            m.blob("Vein", (6, y, z + 22), (11, 9, 9), 6, 4, 0.3)
+
+
+def f_luggage(m):
+    """Чемоданы, саквояж, тюк и шляпная коробка."""
+    for k, (y, z, w, h, mat) in enumerate(((-52, 0, 80, 34, "Leather"), (-46, 34, 70, 28, "PaintTeal"), (-54, 62, 56, 24, "PaintRust"), (40, 0, 88, 40, "CabWood"), (36, 40, 66, 26, "Leather"))):
+        m.box(mat, (-8, y, z + h / 2), (48, w, h - 2), m.rng.uniform(-5, 5))
+        for s in (-1, 1):
+            m.box("Brass", (17, y + s * w * 0.3, z + h / 2), (3, 5, h * 0.5))
+        m.box("Coal", (18, y, z + h * 0.62), (5, 16, 4))
+    m.tube("PaintCream", (-8, 40, 66), (-8, 40, 90), 22, 22, 14)
+    m.tube("RedCloth", (-8, 40, 86), (-8, 40, 92), 24, 24, 14)

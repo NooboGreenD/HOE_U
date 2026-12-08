@@ -9,6 +9,8 @@
 #include "Components/SceneComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -42,6 +44,17 @@ AHoeTrainCar::AHoeTrainCar()
 		Comp->SetVisibility(false);
 		Parts.Add(Comp);
 	}
+
+	Interior = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Interior"));
+	Interior->SetupAttachment(RootComponent);
+	Interior->SetMobility(EComponentMobility::Movable);
+	Interior->SetCollisionObjectType(ECC_WorldStatic);
+	Interior->SetCollisionResponseToAllChannels(ECR_Block);
+	Interior->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Interior->SetCanEverAffectNavigation(false);
+	Interior->SetGenerateOverlapEvents(false);
+	// Снаружи обстановку видно только в дверях, с 70 м её уже не разобрать.
+	Interior->SetCullDistance(7000.0f);
 
 	auto CreateLantern = [this](const TCHAR* Name, float Z) -> UPointLightComponent*
 	{
@@ -111,6 +124,10 @@ void AHoeTrainCar::MoveCarAlongTrack(const FVector& WorldLoc, const FRotator& Wo
 		{
 			Part->ComponentVelocity = WorldVelocity;
 		}
+	}
+	if (Interior)
+	{
+		Interior->ComponentVelocity = WorldVelocity;
 	}
 
 	// Скачок длиннее вагона: перестановка состава, а не качение.
@@ -433,7 +450,15 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 			// Подножки со стороны бора (со стороны станции стоит перрон).
 			AddBox(FVector(-130, W, 55), FVector(130, W + 50, 73), Steel);
 			AddBox(FVector(-130, W + 50, 19), FVector(130, W + 100, 37), Steel);
+		}
+		else
+		{
+			// Жилой вагон: глухие борта. Улицу, комнаты и лавки даёт модель Interior.
+			AddBox(FVector(-L + 16, -W, D1), FVector(L - 16, -W + 16, D2 - 20), Wall);
+			AddBox(FVector(-L + 16, W - 16, D1), FVector(L - 16, W, D2 - 20), Wall);
+		}
 
+		{
 			// Пол второго этажа с проёмом лестницы x -700..-250, y 130..244.
 			AddBox(FVector(-L, -W, D2 - 20), FVector(L, 130, D2), Timber);
 			AddBox(FVector(-250, 130, D2 - 20), FVector(L, W, D2), Timber);
@@ -451,13 +476,6 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 			// Перила проёма.
 			AddBox(FVector(-700, 122, D2), FVector(-250, 130, D2 + 95), Brass);
 			AddBox(FVector(-250, 122, D2), FVector(-242, W - 16, D2 + 95), Brass);
-		}
-		else
-		{
-			// Жилой вагон: комнаты по бокам закрыты, посередине улица шириной 200 см.
-			AddBox(FVector(-L + 16, -W, D1), FVector(L - 16, -100, D2 - 20), Wall);
-			AddBox(FVector(-L + 16, 100, D1), FVector(L - 16, W, D2 - 20), Wall);
-			AddBox(FVector(-L, -W, D2 - 20), FVector(L, W, D2), Timber);
 		}
 
 		// Второй этаж, крыша и закрытый третий этаж.
@@ -482,6 +500,19 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 		}
 	}
 
+	// Обстановку грузит и сервер: на ней держатся стены комнат и мебель.
+	if (Interior && World && !HasAnyFlags(RF_ClassDefaultObject))
+	{
+		UStaticMesh* Mesh = nullptr;
+		if (CarRoleIndex >= 0 && CarRoleIndex < NumCars)
+		{
+			const FString Name = FString::Printf(TEXT("SM_Kit_TrainIn_%02d"), CarRoleIndex);
+			Mesh = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/HOE/Art/Kit/Meshes/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
+		}
+		Interior->SetStaticMesh(Mesh);
+		Interior->SetCollisionEnabled(Mesh ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+	}
+
 	// В кабине паровоза эти же фонари служат жаром топки и светом живой Жилы (ref-23).
 	const bool bEngine = CarRoleIndex == LocomotiveRole;
 	if (CabinLantern)
@@ -497,7 +528,7 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 	}
 	if (UpperLantern)
 	{
-		UpperLantern->SetVisibility(bEngine || CarRoleIndex < NumServiceCars);
+		UpperLantern->SetVisibility(bEngine || CarRoleIndex < NumCars);
 		if (bEngine)
 		{
 			UpperLantern->SetRelativeLocation(FVector(-640.0f, 20.0f, CabFloorCm + 175.0f));

@@ -23,14 +23,15 @@ BODY = 42.0                                     # игрок 35 см в ради
 OPEN_AIR = ("outdoor", "water")
 
 # Высота этажа: где возможен бой, не ниже 4 м (docs/19 §1.1).
-HEIGHT = {"arch-tavern": 400, "arch-infirmary": 400, "arch-chapel": 500, "arch-forge": 440, "arch-warehouse": 460, "arch-shop": 320, "w-bor-izba": 310}
+HEIGHT = {"arch-tavern": 400, "arch-infirmary": 400, "arch-chapel": 500, "arch-forge": 440, "arch-warehouse": 460, "arch-shop": 320, "w-bor-izba": 310, "st-small": 400, "st-big": 400}
 # Комнаты под открытым небом, хотя в каталоге они не «двор».
 NO_WALLS = ("Смоляные печи-ямы",)
 # Двери шире обычных: (здание, этаж) -> {номер двери: (ширина, высота)}.
 WIDE = {("arch-tavern", "Этаж 1"): {3: (600, 300)}, ("arch-forge", "Этаж 1"): {0: (340, 320)},
-        ("arch-warehouse", "Этаж 1"): {0: (360, 340), 1: (360, 340)}, ("arch-chapel", "Этаж 1"): {0: (200, 280), 1: (260, 320), 4: (300, 340)}}
+        ("arch-warehouse", "Этаж 1"): {0: (360, 340), 1: (360, 340)}, ("arch-chapel", "Этаж 1"): {0: (200, 280), 1: (260, 320), 4: (300, 340)},
+        ("st-small", "Этаж 1"): {0: (200, 280), 3: (220, 280)}, ("st-big", "Этаж 1"): {0: (240, 300), 5: (240, 300)}}
 # Лестницы: этаж -> (x, y) нижней ступени, направление подъёма, ширина. Подъём 20 см, проступь 27 см.
-STAIRS = {"arch-tavern": ((100, 2265), (0, -1), 150, 27.0), "arch-shop": ((1105, 1470), (0, -1), 130, 22.0)}     # низ марша, куда идёт вверх, ширина, ступень
+STAIRS = {"arch-tavern": ((100, 2265), (0, -1), 150, 27.0), "arch-shop": ((1105, 1470), (0, -1), 130, 22.0), "st-big": ((1250, 912), (-1, 0), 130, 27.0)}     # низ марша, куда идёт вверх, ширина, ступень
 # Поправка каталога: лестница таверны выходит в комнату хозяина, и к остальным комнатам шли бы через неё.
 PATCH = {("arch-tavern", "Этаж 2"): dict(
     rooms=[[0, 3.5, 3, 2.5, "Хозяин", "live"]], into=[[0, 3.5, 1, 2.5, "Лестница", "service"], [1, 3.5, 2, 2.5, "Хозяин", "live"]],
@@ -49,6 +50,8 @@ ITEMS = {
     "weapons": (200, 45, 190, "wall"), "altar": (200, 90, 110, "wall"), "bell": (230, 230, 330, "free"), "woodstack": (250, 110, 170, "wall"),
     "pit": (260, 260, 60, "free"), "vein": (110, 60, 170, "wall"), "corner": (90, 45, 200, "wall"), "cloth": (110, 12, 230, "wall"),
     "post": (40, 40, 400, "free"), "rug": (320, 210, 2, "free"),
+    "ticket": (220, 90, 225, "wall"), "telegraph": (170, 110, 170, "wall"), "timetable": (230, 14, 230, "wall"), "maptable": (260, 160, 95, "free"),
+    "buffet": (240, 75, 160, "wall"), "cages": (190, 65, 200, "wall"), "luggage": (190, 90, 120, "wall"),
     # Игровые предметы: акторы ставит сборка карты.
     "@Tavern": (190, 100, 170, "free"), "@Store": (190, 150, 250, "free"), "@Infirmary": (180, 100, 190, "free"),
     "@Workbench": (170, 110, 200, "wall"), "@Contracts": (150, 90, 190, "wall"), "@Shrine": (190, 190, 260, "free"),
@@ -85,6 +88,12 @@ FURNISH = {
     "Контора сплава": ["desk/table", "desk", "shelf*2", "bench*2", "cupboard", "chest", "coats", "cloth"], "Склад багров": ["tools", "rope*2", "chest/chest"],
     "Причал": ["winch/wheel"], "Караульная": ["desk/npc", "bench*2", "coats"], "Оружейная": ["weapons*3", "chest/chest"],
     "Общая спальня": ["bunk*12", "chest*3", "coats", "bench*2"], "Трапезная": ["table*2", "bench*3", "shelf", "corner"],
+    # Вокзалы (docs/23)
+    "Зал ожидания": ["rstove", "timetable", "ticket", "bench*6", "coats", "luggage*2", "cloth*2"], "Билетная касса": ["@Contracts", "desk", "shelf", "cupboard"],
+    "Телеграфная": ["telegraph*2", "shelf", "bench", "cupboard"], "Буфет": ["buffet*2", "roundtable*2", "table", "shelf*2", "barrels", "bench*2", "cloth"],
+    "Багажная": ["luggage*3", "crates*2", "sacks*2", "scales", "shelf", "chest"], "Картографическая": ["maptable", "shelf*3", "timetable", "desk", "cages"],
+    "Начальник станции": ["bed", "desk", "cupboard", "washstand", "coats", "shelf", "chest"], "Дежурка": ["bunk*4", "table", "chest*2", "coats", "washstand", "weapons"],
+    "Галерея": ["bench*2", "cupboard", "cloth"],
     "Кубрик": ["bunk*8", "chest*2", "bench*2"], "Камера": ["bunk", "bench", "vein/vein"],
 }
 # Запас для остальных зданий каталога: по роли комнаты.
@@ -121,6 +130,7 @@ class Floor:
 class Building:
     def __init__(self, spec, seed=7):
         self.id, self.title, self.rng = spec["id"], spec["title"], random.Random(seed)
+        self.look = spec.get("look", spec["id"])   # кожа: один план может стоять в разных провинциях в разных материалах
         self.floors, self.items, self.lights, self.trouble = [], [], [], []
         self.entry = None
         z, chimneys = 0.0, []
@@ -450,13 +460,32 @@ def hit(p, q, gap=0.0):
     return p[0] < q[2] + gap and q[0] < p[2] + gap and p[1] < q[3] + gap and q[1] < p[3] + gap
 
 
+# Вокзалы: сокращённый arch-station без перрона, он уже стоит отдельно. Глубина 10 м: столько места между перроном и посёлком.
+SMALL = dict(title="Вокзал полустанка", floors=[dict(name="Этаж 1", w=6, h=2.5, marks=[], rooms=[
+    [0, 0, 3, 2.5, "Зал ожидания", "hub"], [3, 0, 1.5, 1.25, "Билетная касса", "hub"], [3, 1.25, 1.5, 1.25, "Телеграфная", "hub"], [4.5, 0, 1.5, 2.5, "Багажная", "store"]],
+    doors=[[1.5, 0, "h", "in"], [3, 0.6, "v"], [3, 1.9, "v"], [5.25, 0, "h"], [0.7, 2.5, "h"]])])
+BIG = dict(title="Узловой вокзал", floors=[dict(name="Этаж 1", w=9, h=2.5, marks=[], rooms=[
+    [0, 0, 3.5, 2.5, "Зал ожидания", "hub"], [3.5, 0, 1.5, 1.25, "Билетная касса", "hub"], [3.5, 1.25, 1.5, 1.25, "Телеграфная", "hub"],
+    [5, 0, 2, 2.5, "Буфет", "hub"], [7, 0, 2, 2.5, "Багажная", "store"]],
+    doors=[[1.75, 0, "h", "in"], [3.5, 0.6, "v"], [5, 1.9, "v"], [3.5, 1.75, "v"], [0.7, 2.5, "h"], [8, 0, "h"], [6, 0, "h"]]),
+    dict(name="Этаж 2", w=9, h=2.5, marks=[], rooms=[
+    [0, 1.25, 6, 1.25, "Галерея", "service"], [0, 0, 3.5, 1.25, "Картографическая", "hub"], [3.5, 0, 2.5, 1.25, "Начальник станции", "live"], [6, 0, 3, 2.5, "Дежурка", "live"]],
+    doors=[[0.7, 1.25, "h"], [4.75, 1.25, "h"], [6, 1.8, "v"]])])
+VOKZAL = {"VokzalHome": ("st-big", "home"), "VokzalWest": ("st-small", "west"), "VokzalNorthEast": ("st-small", "north_east"), "VokzalSouth": ("st-small", "south"),
+          "VokzalBorder": ("st-big", "border"), "VokzalBorderSmall": ("st-small", "border_small"), "VokzalFord": ("st-small", "ford"), "VokzalHarbour": ("st-big", "harbour"),
+          "VokzalMeadow": ("st-big", "meadow"), "VokzalCastle": ("st-small", "castle"), "VokzalPosad": ("st-big", "posad")}
+
+
 def catalog():
     with open(SPEC, encoding="utf-8") as f:
-        return {b["id"]: b for b in json.load(f)["buildings"]}
+        book = {b["id"]: b for b in json.load(f)["buildings"]}
+    book.update({k: dict(SMALL if plan == "st-small" else BIG, id=plan, look="st-" + look) for k, (plan, look) in VOKZAL.items()})
+    return book
 
 
 W05 = {"Izba": "w-bor-izba", "Tavern": "arch-tavern", "Store": "arch-shop", "Infirmary": "arch-infirmary", "Chapel": "arch-chapel", "Forge": "arch-forge",
        "Warehouse": "arch-warehouse", "Hostel": "w-kapishche-hostel", "TarHouse": "w-bor-tar", "RaftOffice": "w-bor-raft-office"}
+W05.update({k: k for k in VOKZAL})
 
 
 def load(table=None):

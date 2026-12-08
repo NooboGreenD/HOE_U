@@ -6,7 +6,7 @@
 
 Порядок: выровнять землю и протоптать улицы, заполнить карту природы (лес обходит дворы), поставить дома.
 Повторный запуск удаляет и ставит заново только акторы с тегом HoeSettlement. После него запустите build_west_nature.py.
-Готовые модели домов не пересобираются; HOE_REBUILD_MESHES=1 собирает их заново.
+Готовые модели домов не пересобираются; HOE_REBUILD_MESHES=1 собирает их заново, HOE_MESHES="Vokzal,Canopy" только часть.
 """
 import math
 import os
@@ -27,6 +27,8 @@ import ember_meshes as em  # noqa: E402
 import hill_meshes as hm  # noqa: E402
 import north_meshes as nm  # noqa: E402
 import shard_meshes as sm  # noqa: E402
+import raw_meshes as rm  # noqa: E402
+import station_meshes as stm  # noqa: E402
 import west_meshes as wm  # noqa: E402
 import west_settlements as ws  # noqa: E402
 import west_terrain as wt  # noqa: E402
@@ -294,7 +296,7 @@ MESHES["SM_W05_IzbaShut"] = (lambda: bm.shell(HOUSE["Izba"], True), "complex")
 A, L, K = base.MESH_DIR + "/SM_Ashwood_", prov.MESH_DIR + "/SM_Landmark_", prov.KIT + "SM_Kit_"
 PATHS = {k[7:]: nature.w.MESH_DIR + "/" + k for k in MESHES}
 PATHS.update({k: A + k for k in ("Cabin", "OpenShed", "SawBench", "LogPile", "PlankStack", "TarBarrel", "LampPost", "Cart", "Stump", "LarchDead")})
-PATHS.update({k[8:]: wm.MESH_DIR + "/" + k for k in list(wm.TOWN) + list(em.EMBER) + list(sm.SHARD) + list(hm.HILL) + list(nm.NORTH)})
+PATHS.update({k[8:]: wm.MESH_DIR + "/" + k for k in list(wm.TOWN) + list(em.EMBER) + list(sm.SHARD) + list(hm.HILL) + list(nm.NORTH) + list(stm.YARD) + list(rm.WEST)})
 PATHS.update(Fence=A + "WattleFence", Lookout=L + "Lookout", Kiln=L + "ClayKiln", Still=L + "Still", ShardEgg=L + "ShardEgg",
              VeinRoots=L + "VeinRootsCalm", Brazier=L + "Brazier", WaterCrane=L + "WaterCrane", StationHouse=K + "StationHouse")
 MANY = ("Fence", "Palisade", "LampPost", "Stump", "Beds", "LogPile", "PlankStack", "TarBarrel", "Brazier", "Rack", "Raft", "Cart", "Quay", "Mole", "NetRack", "Stall",
@@ -307,7 +309,7 @@ SEA_LEVEL = {"Quay": 330.0, "Mole": 330.0, "Lighthouse": 330.0, "Pier": 280.0, "
 ACTORS = {"Contracts": unreal.HoeContractBoard, "CandleShop": unreal.HoeCandleStall, "VeinCut": unreal.HoeVeinCut, "LicenceDesk": unreal.HoeLicenceDesk,
           "ForgerDesk": unreal.HoeLicenceDesk, "PulseStop": unreal.HoePulseSledStop, "TideCentre": unreal.HoeSandTide,
           "DeckTavern": unreal.HoeTavernCounter, "DeckStore": unreal.HoeAuctionKiosk, "DeckContracts": unreal.HoeContractBoard, "DeckBench": unreal.HoeCraftingBench,
-          "DeckInfirmary": unreal.HoeInfirmaryTable}
+          "DeckInfirmary": unreal.HoeInfirmaryTable, "Shrine": unreal.HoeSynodShrine, "BrassNode": unreal.HoeResourceNode}
 # Игровые предметы внутри зданий: класс и поворот, после которого предмет смотрит лицом туда, куда велит план.
 INSIDE = {"@Tavern": (unreal.HoeTavernCounter, 90), "@Contracts": (unreal.HoeContractBoard, 90), "@Store": (unreal.HoeAuctionKiosk, 0),
           "@Workbench": (unreal.HoeCraftingBench, 0), "@Infirmary": (unreal.HoeInfirmaryTable, 0), "@Shrine": (unreal.HoeSynodShrine, 0)}
@@ -417,6 +419,13 @@ def build_plan(plan, meshes, ground):
             many.setdefault(kind, []).append((x, y, yaw, 1.0, tilt))
             continue
         if kind == "Shard":                         # Осколок ставят ориентиры
+            continue
+        if kind.startswith("Raw"):                  # точка добычи: начало на земле
+            mark(prov.actor(unreal.HoeHarvestPoint, label, "", (x, y, z), yaw), plan.code).set_editor_property("raw_id", kind[3:])
+            continue
+        if kind == "Foe":
+            foe = mark(prov.actor(unreal.HoeEnemySpawnPoint, label, "", (x, y, z)), plan.code)
+            nature.put(foe, active_in_calm=False, max_alive=2, spawn_radius_cm=700.0, min_player_distance_cm=2500.0)
             continue
         if kind in ACTORS:
             a = mark(prov.actor(ACTORS[kind], label, "", (x, y, z), yaw), plan.code)
@@ -654,6 +663,23 @@ def build_landmarks(t, plans, meshes, ground):
     log("ориентиры поставлены")
 
 
+def forced():
+    """Какие готовые модели собрать заново. HOE_MESHES="Vokzal,Canopy": только те, в имени которых есть одна из подстрок."""
+    everything = bool(os.environ.get("HOE_REBUILD_MESHES"))
+    words = [w for w in os.environ.get("HOE_MESHES", "").split(",") if w]
+    return lambda name: everything or any(w in name for w in words)
+
+
+def dress_stations():
+    """Перрон и навес каждой станции в коже её провинции."""
+    for a in base.actors.get_all_level_actors():
+        if isinstance(a, unreal.HoeStationHub):
+            style = a.get_actor_label().replace("Station_", "")
+            style = stm.name("border" if style.startswith("border") else style)
+            a.set_editor_property("platform_model", "SM_Kit_Platform" + style)
+            a.set_editor_property("canopy_mesh", "SM_Kit_Canopy" + style)
+
+
 def clean():
     old = [a for a in base.actors.get_all_level_actors() if a.actor_has_tag(TAG)]
     for a in old:
@@ -663,20 +689,20 @@ def clean():
 
 def build():
     materials = wm.build_materials()
-    again = os.environ.get("HOE_REBUILD_MESHES")
-    nature.build_meshes({k: v for k, v in MESHES.items() if again or not base.eal.does_asset_exist(nature.w.MESH_DIR + "/" + k)}, materials)
-    if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/SM_West_Barrier"):
+    again = forced()
+    nature.build_meshes({k: v for k, v in MESHES.items() if again(k) or not base.eal.does_asset_exist(nature.w.MESH_DIR + "/" + k)}, materials)
+    if again("") or not base.eal.does_asset_exist(wm.MESH_DIR + "/SM_West_Barrier"):
         wm.build(wm.TOWN, materials)
     elif not base.eal.does_asset_exist(wm.MESH_DIR + "/SM_West_Spire"):
         wm.build({"SM_West_Spire": wm.TOWN["SM_West_Spire"]}, materials)
-    wm.build({k: v for k, v in em.EMBER.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in em.EMBER.items() if again(k) or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
     old, wm.MESH_DIR = wm.MESH_DIR, kit.KIT + "/Meshes"
-    wm.build({k: v for k, v in em.KIT.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
-    wm.build({k: v for k, v in {**hm.KIT, **nm.KIT}.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
-    wm.build({k: v for k, v in sm.KIT.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in em.KIT.items() if again(k) or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in {**hm.KIT, **nm.KIT, **stm.KIT, **rm.KIT}.items() if again(k) or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in sm.KIT.items() if again(k) or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
     wm.MESH_DIR = old
-    wm.build({k: v for k, v in {**hm.HILL, **nm.NORTH}.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
-    wm.build({k: v for k, v in sm.SHARD.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in {**hm.HILL, **nm.NORTH, **stm.YARD, **rm.WEST}.items() if again(k) or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in sm.SHARD.items() if again(k) or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
     for b in HOUSE.values():       # место трубы считает оболочка, даже если готовая модель не пересобиралась
         bm.shell(b)
     meshes = {k: base.eal.load_asset(p) for k, p in PATHS.items()}
@@ -691,6 +717,7 @@ def build():
         raise RuntimeError("правило поселений нарушено: " + "; ".join(bad))
     world = nature.open_map()
     clean()
+    dress_stations()
     for p in plans:
         shape_ground(world, p)
     log("земля выровнена")
@@ -706,6 +733,9 @@ def build():
     build_cableway(t, code[ws.STUZHEN[0]], code[ws.RIDGE[0]], meshes, ground)
     build_landmarks(t, plans, meshes, ground)
     build_fires(t, plans, fires, ground)
+    sheet = base.by_label("Districts_West")         # новые места сразу на карте игрока
+    sheet.modify()
+    nature.w.build_map_sheet(sheet, t, plans)
     nature.save()
 
 

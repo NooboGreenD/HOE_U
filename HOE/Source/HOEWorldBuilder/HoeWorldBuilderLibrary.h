@@ -104,10 +104,11 @@ public:
 	 * Заполнить карту природы (docs/41 §5.3). Высоты берутся с ландшафта открытого мира, вместе с ручными правками.
 	 * Forest: густота леса 0..1 на сетке CoarseX x CoarseY. Obstacles: дороги, рельсы, реки, ограды и дома с их полушириной.
 	 * Одна точка в линии означает круг. Biomes: номера биомов на той же сетке, пусто, если на карте один бор.
+	 * Water: уровень воды на той же сетке. Затопленная земля считается помехой, поэтому в воде ничего не растёт.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
 	static bool FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* Map, const FHoeLandscapeGrid& Grid, const TArray<float>& Forest,
-		const TArray<FHoeTrackStroke>& Obstacles, const TArray<uint8>& Biomes);
+		const TArray<FHoeTrackStroke>& Obstacles, const TArray<uint8>& Biomes, const TArray<float>& Water);
 
 	/**
 	 * Размер ячейки и радиус подгрузки основной сетки World Partition (из Python эти настройки закрыты).

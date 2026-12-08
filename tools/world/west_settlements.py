@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import province_w05 as w05  # noqa: E402
 import settlements as st  # noqa: E402
 import west  # noqa: E402
+import west_crafts as cr  # noqa: E402
 import west_terrain as wt  # noqa: E402
 
 TITLES = {"S1": "Смольный Двор", "S2": "Малые Печи", "S3": "Двудворье", "S4": "Сплавная", "S5": "Дальний Хутор", "S6": "Угольная Слобода"}
@@ -21,6 +22,8 @@ TITLES = {"S1": "Смольный Двор", "S2": "Малые Печи", "S3": 
 STATIONS = {"home": ("BP", 10, "tar"), "west": ("H1", 0, ""), "south": ("H2", 0, ""), "border_west": ("K1", 8, "customs"), "border_east": ("K2", 0, ""),
             "ford": ("L2", 9, "market"), "harbour": ("H3", 0, ""), "meadow": ("H4", 0, ""), "castle": ("H5", 0, ""),
             "posad": ("E1", 12, "market")}
+# Кожа станции: ключ STYLES в station_meshes.py, вокзал в buildings.VOKZAL (docs/41 §5.6). Остальные совпадают с именем станции.
+STYLE = {"border_west": "border", "border_east": "border_small"}
 HARBOUR = ("L1", "Полукружье", (319, 798.5), 86)    # середина гавани на карте W05; сёла и замок W04, города и сёла W01 и W02 ещё не построены
 TOLLS = [("T1", "Застава Засевья", (62, 599)), ("T2", "Трактовая застава", (120, 622))]
 SHRINES = [("Y1", "Молельный холм", (252, 674)), ("Y2", "Луговая молельня", (19, 193))]
@@ -444,7 +447,7 @@ def build(t=None):
     for k, (name, (code, yards, trade)) in enumerate(STATIONS.items()):
         kind = st.choose(2 if yards else 0, 0, 1e9)
         plan = st.Plan(code, stations[name]["title"], kind, 2 if yards else 0, 500 + k).place(*hub_frame(stations[name]))
-        plans.append(st.station(plan, yards, trade) if yards else st.halt(plan))
+        plans.append(st.station(plan, yards, trade, STYLE.get(name, name)) if yards else st.halt(plan, STYLE.get(name, name)))
     for k, (code, px, py, houses, _) in enumerate(w05.SETTLEMENTS):
         x, y = t.p.to_ue(px, py)
         title, gap = min(((n, math.dist(s["dock"], (x, y))) for n, s in stations.items()), key=lambda q: q[1])
@@ -455,7 +458,7 @@ def build(t=None):
         def new(code=code, kind=kind, rank=rank, k=k):
             return st.Plan(code, TITLES[code], kind, rank, 520 + k)
         if kind == "station":
-            plan = st.station(new().place(*hub_frame(stations[title])), count)
+            plan = st.station(new().place(*hub_frame(stations[title])), count, "tar", STYLE.get(title, title))
         elif kind == "river":
             plan = best_river(t, new, count, x, y)
         else:
@@ -471,6 +474,7 @@ def build(t=None):
     for k, (code, title, at) in enumerate(SHRINES):
         plans.append(st.shrine(st.Plan(code, title, "shrine", 0, 580 + k).place(t.p.to_ue(*at), 0.0)))
     plans += ember(t, near) + zasevye(t, near) + hills(t, near) + north(t, near)
+    plans += cr.build(t, near, plans)
     for plan in plans:
         level(t, plan.clear_doors())
     return plans
@@ -530,8 +534,8 @@ def check(t, plans):
             if {a.code, b.code} == {"K1", "K2"}:       # два перрона одного пункта смотрят друг на друга
                 crowd = [i for i in b.items if any(math.dist(b.to_ue(*i[1:3]), a.to_ue(*q[1:3])) < 1200 for q in a.items)]
                 bad += ["перроны пропускного пункта тесны: %s" % (i,) for i in crowd[:5]]
-            elif math.dist(a.origin, b.origin) < 60000:
-                bad.append("%s и %s ближе 600 м" % (a.code, b.code))
+            elif math.dist(a.origin, b.origin) < (44000 if b.kind in ("craft", "wayside") else 60000):
+                bad.append("%s и %s слишком близко: %.0f м" % (a.code, b.code, math.dist(a.origin, b.origin) / 100))
     return bad
 
 
@@ -544,6 +548,11 @@ if __name__ == "__main__":
             spread(terrain, s)[0] / 100, [round(z / 100, 1) for z in s.levels if not isinstance(z, list)]))
     if len(sys.argv) > 1:
         st.draw_svg(result, sys.argv[1])
+    for where in west.CODES:
+        own = [s for s in result if getattr(s, "province", None) == where]
+        print("%s: промыслов %d (нужно %d), точек добычи %d, придорожных мест %d (нужно %d)" % (
+            where, sum(s.kind == "craft" for s in own), sum(c[2] for c in cr.CRAFTS[where]), sum(i[0].startswith("Raw") for s in own for i in s.items),
+            sum(s.kind == "wayside" for s in own), cr.WAYSIDES[where]))
     problems = check(terrain, result)
     print("\n".join(problems) or "правило соблюдено")
     sys.exit(bool(problems))

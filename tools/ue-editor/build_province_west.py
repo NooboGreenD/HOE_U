@@ -103,7 +103,9 @@ def build_railway(t):
         hub = always_loaded(actor(unreal.HoeStationHub, "Station_" + code, "Stations", (hx, hy, z), math.degrees(math.atan2(h[1], h[0]))))
         hub.set_editor_property("station_title", s["title"])
         hub.set_editor_property("home_station", code == "home")
-        hub.set_editor_property("canopy_mesh", CANOPIES[s["title"]])
+        look = "".join(w.title() for w in ("border" if code.startswith("border") else code).split("_"))      # кожа станции (station_meshes.py)
+        hub.set_editor_property("platform_model", "SM_Kit_Platform" + look)
+        hub.set_editor_property("canopy_mesh", "SM_Kit_Canopy" + look)
         if code in posts:               # пост стрелки на перроне, в том же месте, что в Бор-Пассаже
             u, v = 500.0, 160.0
             post = actor(unreal.HoeRailSwitch, "RailSwitch_" + code, "Rails",
@@ -133,12 +135,6 @@ def build_railway(t):
     log("линий %d, станций %d, пролётов эстакады %d" % (len(lines), len(t.network.stations), bays))
 
 
-# Вывеска станции вылеплена на навесе (build_kit_meshes.py).
-CANOPIES = {"Бор-Пассаж": "SM_Kit_StationCanopy", "Западная": "SM_Kit_StationCanopyWest",
-            "Северо-восточная": "SM_Kit_StationCanopyNorthEast", "Южная": "SM_Kit_StationCanopySouth",
-            "Тройной Кордон": "SM_Kit_StationCanopyBorder", "Посад у Брода": "SM_Kit_StationCanopyFord",
-            "Полукружье": "SM_Kit_StationCanopyHarbour", "Луговое": "SM_Kit_StationCanopyMeadow", "Чернокорье": "SM_Kit_StationCanopyCastle",
-            "Капище Углей": "SM_Kit_StationCanopyPosad"}
 SHARD_TITLES = {"W01": "Великий Осколок"}
 
 
@@ -149,7 +145,7 @@ def map_mark(title, kind, at):
     return m
 
 
-def build_map_sheet(a, t):
+def build_map_sheet(a, t, plans=None):
     """Карта материка: только то, что уже стоит на земле. Станции и поезд игра находит сама."""
     p = t.p
     a.set_editor_property("map_art", MAP_ART)
@@ -158,8 +154,8 @@ def build_map_sheet(a, t):
     a.set_editor_property("map_size", unreal.Vector2D(wt.NX * wt.COMPONENT, wt.NY * wt.COMPONENT))
     kinds = {"ring": "VILLAGE", "river": "VILLAGE", "harbour": "TOWN", "toll": "LANDMARK", "shrine": "LANDMARK",
              "posad": "TOWN", "ostrog": "LANDMARK", "fishers": "VILLAGE", "watch": "LANDMARK",
-             "castle": "TOWN", "croft": "VILLAGE"}
-    marks = [map_mark(s.title, kinds[s.kind], s.origin) for s in ws.build(t) if s.kind in kinds]
+             "castle": "TOWN", "croft": "VILLAGE", "craft": "CRAFT"}
+    marks = [map_mark(s.title, kinds[s.kind], s.origin) for s in plans or ws.build(t) if s.kind in kinds]
     marks += [map_mark(SHARD_TITLES.get(p.code(*q), "Осколок"), "SHARD", p.to_ue(*q)) for q in west.SHARDS]
     marks += [map_mark("Шпиль-реликварий", "LANDMARK", p.to_ue(*q[:2])) for q in west.ISLES]
     a.set_editor_property("marks", marks)

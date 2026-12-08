@@ -287,13 +287,14 @@ bool UHoeWorldBuilderLibrary::ShapeLandscape(UObject* WorldContext, const FStrin
 }
 
 bool UHoeWorldBuilderLibrary::FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* Map, const FHoeLandscapeGrid& Grid, const TArray<float>& Forest,
-	const TArray<FHoeTrackStroke>& Obstacles, const TArray<uint8>& Biomes)
+	const TArray<FHoeTrackStroke>& Obstacles, const TArray<uint8>& Biomes, const TArray<float>& Water)
 {
 	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
 	TActorIterator<ALandscape> Landscape(World);
 	ULandscapeInfo* Info = World && Landscape ? Landscape->GetLandscapeInfo() : nullptr;
 	const FFineGrid Fine(Grid);
-	if (!Map || !Info || Forest.Num() != Grid.CoarseX * Grid.CoarseY || (!Biomes.IsEmpty() && Biomes.Num() != Forest.Num()))
+	if (!Map || !Info || Forest.Num() != Grid.CoarseX * Grid.CoarseY || (!Biomes.IsEmpty() && Biomes.Num() != Forest.Num())
+		|| Water.Num() != Forest.Num())
 	{
 		UE_LOG(LogHoeWorldBuilder, Error, TEXT("FillBiomeMap: нужны карта, ландшафт и %d x %d значений леса"), Grid.CoarseX, Grid.CoarseY);
 		return false;
@@ -334,6 +335,51 @@ bool UHoeWorldBuilderLibrary::FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* 
 			});
 		}
 	}
+
+	// Расстояние до воды: ноль в затопленных клетках, дальше растёт от клетки к клетке (два прохода).
+	constexpr float WetMarginCm = 40.0f;
+	TArray<float> Shore;
+	Shore.SetNumUninitialized(Num);
+	int32 NumWet = 0;
+	for (int32 Index = 0; Index < Num; ++Index)
+	{
+		const int32 CX = FMath::Min((Index % Fine.SizeX + Grid.Upsample / 2) / Grid.Upsample, Grid.CoarseX - 1);
+		const int32 CY = FMath::Min((Index / Fine.SizeX + Grid.Upsample / 2) / Grid.Upsample, Grid.CoarseY - 1);
+		const bool bWet = Heights[Index] < Water[CY * Grid.CoarseX + CX] + WetMarginCm;
+		Shore[Index] = bWet ? 0.0f : UHoeBiomeMap::MaxClearCm * 2.0f;
+		NumWet += bWet;
+	}
+	const float Side = static_cast<float>(Grid.QuadCm);
+	const float Diagonal = Side * UE_SQRT_2;
+	for (const int32 Dir : { 1, -1 })
+	{
+		for (int32 Step = 0; Step < Num; ++Step)
+		{
+			const int32 Index = Dir > 0 ? Step : Num - 1 - Step;
+			const int32 X = Index % Fine.SizeX;
+			const int32 Y = Index / Fine.SizeX;
+			const auto Pull = [&](int32 DX, int32 DY, float Cost)
+			{
+				const int32 NX = X + DX * Dir;
+				const int32 NY = Y + DY * Dir;
+				if (NX >= 0 && NX < Fine.SizeX && NY >= 0 && NY < Fine.SizeY)
+				{
+					Shore[Index] = FMath::Min(Shore[Index], Shore[NY * Fine.SizeX + NX] + Cost);
+				}
+			};
+			Pull(-1, 0, Side);
+			Pull(0, -1, Side);
+			Pull(-1, -1, Diagonal);
+			Pull(1, -1, Diagonal);
+		}
+	}
+	for (int32 Index = 0; Index < Num; ++Index)
+	{
+		const float Free = FMath::Clamp((Shore[Index] - 0.5f * Side) / UHoeBiomeMap::MaxClearCm, 0.0f, 1.0f);
+		Clear[Index] = FMath::Min(Clear[Index], static_cast<uint8>(FMath::RoundToInt32(Free * 255.0f)));
+	}
+	UE_LOG(LogHoeWorldBuilder, Display, TEXT("FillBiomeMap: под водой %d клеток из %d"), NumWet, Num);
+
 	TArray<uint8> Biome;
 	if (!Biomes.IsEmpty())
 	{

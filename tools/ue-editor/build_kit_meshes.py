@@ -313,6 +313,7 @@ def track_segment():
 # ---------------------------------------------------------------------------
 CL, CW, D1, D2, RF = 800.0, 260.0, 110.0, 430.0, 720.0
 RAILTOP = 16.0
+UPPER_WINDOWS = (-678, -498, -286, -106, 106, 286, 498, 678)
 
 # (низ, верх, крыша) по роли. Этажность совпадает с AHoeTrainCar::GetStoreys.
 CAR_LOOK = [
@@ -471,11 +472,11 @@ def train_car(role):
     if service:
         xs = (-640, -430, 280, 470, 660)
     else:
-        xs = (-660, -400, -140, 140, 400, 660)
+        xs = (-663, -513, -271, -121, 121, 271, 513, 663)
     for s in (-1, 1):
         y = s * (CW - 8)
         holes = [(-130, 130, D1, D1 + 235)] if service else []
-        wins = [x for x in xs if not (service and s > 0 and x < -200)]  # за лестницей окон нет
+        wins = [x for x in xs if not (s > 0 and x < -200)] if service or s < 0 else [0, 220, 450, 670]  # за лестницей окон нет
         holes += [(x - 50, x + 50, 205, 315) for x in wins]
         slab_wall(m, low, -CL, CL, y, D1, z1t, holes)
         for x in wins:
@@ -517,35 +518,30 @@ def train_car(role):
                 m.box("BlackMetal", (-CL - 8 - k * 32, s * 94, D1 + 50), (5, 5, 100))
 
     # Перекрытие второго этажа
-    if service:
-        m.box("Timber", (0, -65, D2 - 12), (2 * CL - 4, 2 * 195 - 2, 14))
-        m.box("Timber", (275, 187, D2 - 12), (1050, 113, 14))
-        m.box("Timber", (-750, 187, D2 - 12), (100, 113, 14))
-        for k in range(40):
-            x = -CL + 20 + k * 40
-            hole = -700 < x < -250
-            m.box("FreshWood", (x, -65 if hole else -5, D2 - 3), (38, 386 if hole else 486, 6))
-        for k in range(8):  # балки потолка
-            m.box("Timber", (-700 + k * 200, -65, D2 - 26), (18, 380, 16))
-        for k in range(14):  # ступени
-            t = (k + 0.5) / 14.0
-            m.box("FreshWood", (-250 - 450 * t, 187, D1 + 320 * t - 1), (38, 110, 7))
-        for y in (132, 242):
-            m.tube("Timber", (-250, y, D1 - 4), (-700, y, D2 - 4), 10, 10, 4)
-        m.tube("Brass", (-250, 134, D1 + 92), (-660, 134, D2 + 62), 4, 4, 6)
-        for k in range(10):  # перила проёма
-            m.box("BlackMetal", (-695 + k * 49, 126, D2 + 45), (5, 5, 92))
-        m.box("Timber", (-475, 126, D2 + 93), (458, 10, 8))
-        m.box("Timber", (-246, 185, D2 + 93), (10, 120, 8))
-        for y in (150, 185, 220):
-            m.box("BlackMetal", (-246, y, D2 + 45), (5, 5, 92))
-        interior(m, role)
-    else:
-        m.box("Timber", (0, 0, D2 - 12), (2 * CL - 4, 2 * CW - 4, 18))
-        street(m, role)
+    m.box("Timber", (0, -65, D2 - 12), (2 * CL - 4, 2 * 195 - 2, 14))
+    m.box("Timber", (275, 187, D2 - 12), (1050, 113, 14))
+    m.box("Timber", (-750, 187, D2 - 12), (100, 113, 14))
+    for k in range(40):
+        x = -CL + 20 + k * 40
+        hole = -700 < x < -250
+        m.box("FreshWood", (x, -65 if hole else -5, D2 - 3), (38, 386 if hole else 486, 6))
+    for k in range(8):  # балки потолка
+        m.box("Timber", (-700 + k * 200, -65, D2 - 26), (18, 380, 16))
+    for k in range(14):  # ступени
+        t = (k + 0.5) / 14.0
+        m.box("FreshWood", (-250 - 450 * t, 187, D1 + 320 * t - 1), (38, 110, 7))
+    for y in (132, 242):
+        m.tube("Timber", (-250, y, D1 - 4), (-700, y, D2 - 4), 10, 10, 4)
+    m.tube("Brass", (-250, 134, D1 + 92), (-660, 134, D2 + 62), 4, 4, 6)
+    for k in range(10):  # перила проёма
+        m.box("BlackMetal", (-695 + k * 49, 126, D2 + 45), (5, 5, 92))
+    m.box("Timber", (-475, 126, D2 + 93), (458, 10, 8))
+    m.box("Timber", (-246, 185, D2 + 93), (10, 120, 8))
+    for y in (150, 185, 220):
+        m.box("BlackMetal", (-246, y, D2 + 45), (5, 5, 92))
 
     # Второй этаж
-    xs2 = (-620, -360, -100, 160, 420, 660)
+    xs2 = UPPER_WINDOWS
     for s in (-1, 1):
         y = s * (CW - 8)
         slab_wall(m, high, -CL, CL, y, D2, RF, [(x - 42, x + 42, 530, 640) for x in xs2])
@@ -643,66 +639,13 @@ def train_car(role):
             m.box("BlackMetal", (x, s * (CW + 18), 352), (5, 40, 5))
             lantern(m, x, s * (CW + 34), 318, 8)
     lantern(m, 0, 0, D1 + 245, 24)
-    if service:
-        lantern(m, 0, 0, D2 + 225, 24)
+    lantern(m, 0, 0, D2 + 225, 24)
     if role == 2:  # лазарет
         for s in (-1, 1):
             m.box("PaintCream", (205, s * (CW + 3), 260), (74, 4, 74))
             m.box("RedCloth", (205, s * (CW + 6), 260), (54, 4, 17))
             m.box("RedCloth", (205, s * (CW + 6), 260), (17, 4, 54))
     return m
-
-
-def interior(m, role):
-    """Обстановка рабочих вагонов вдоль стен: проходы и места интерактивов свободны, коллизии нет."""
-    # Второй этаж: стол со скамьями у передней стены, стеллаж у стены перрона.
-    m.box("FreshWood", (560, 170, D2 + 74), (220, 90, 7))
-    for dx in (-90, 90):
-        m.box("Timber", (560 + dx, 170, D2 + 36), (10, 70, 70))
-    m.box("Timber", (560, 222, D2 + 42), (220, 30, 7))
-    for k in range(3):
-        m.box("Timber", (300, -228, D2 + 50 + k * 62), (300, 30, 6))
-        for j in range(7):
-            mat = (("Paper", "Canvas", "Brass"), ("PaintGreen", "Brass", "PaintRust"),
-                   ("Patina", "Paper", "Vein"), ("Canvas", "Brass", "RedCloth"))[role][(j + k) % 3]
-            h = 18 + (j * 7 + k * 5) % 22
-            m.box(mat, (175 + j * 42, -228, D2 + 53 + k * 62 + h / 2.0), (22, 18, h))
-    for dx in (-150, 150):
-        m.box("Timber", (300 + dx, -228, D2 + 100), (7, 32, 200))
-    m.box(("PaintGreen", "RedCloth", "PaintTeal", "Canvas")[role], (150, 0, D2 + 1), (700, 190, 1.2))
-    m.box(("PaintGreen", "RedCloth", "PaintTeal", "Canvas")[role], (430, 0, D1 + 1), (480, 170, 1.2))
-
-
-def street(m, role):
-    """Первый этаж жилого вагона: улица 200 см, двери и окна комнат по сторонам."""
-    rng = m.rng
-    for s in (-1, 1):
-        y = s * 100
-        m.box("PaintCream", (0, s * 106, (D1 + D2 - 20) / 2), (2 * CL - 34, 12, D2 - 20 - D1))
-        m.box("Timber", (0, y, D1 + 40), (2 * CL - 34, 5, 80))
-        m.box("Timber", (0, y, D1 + 284), (2 * CL - 34, 8, 14))
-        for k in range(5):
-            x = -620 + k * 310 + (40 if s > 0 else -30)
-            mat = ("PaintRust", "PaintTeal", "PaintGreen", "FreshWood")[(k + role + (s > 0)) % 4]
-            m.box(mat, (x, s * 98, D1 + 104), (84, 6, 206))
-            for d in (-46, 46):
-                m.box("Timber", (x + d, s * 97, D1 + 106), (9, 9, 214))
-            m.box("Timber", (x, s * 97, D1 + 215), (102, 9, 10))
-            m.box("Brass", (x + 30, s * 93, D1 + 100), (6, 5, 12))
-            m.box("Brass", (x, s * 94, D1 + 168), (22, 2, 12))
-            wx = x + 150
-            if wx < CL - 80:
-                m.box("Glow" if rng.random() < 0.7 else "Coal", (wx, s * 98, D1 + 150), (80, 5, 64))
-                for d in (-42, 0, 42):
-                    m.box("Timber", (wx + d, s * 96, D1 + 150), (6, 8, 72))
-                m.box("Timber", (wx, s * 96, D1 + 114), (96, 12, 6))
-                m.box("FreshWood", (wx, s * 92, D1 + 122), (70, 14, 12))
-                for j in range(4):
-                    m.blob("Needles" if j % 2 else "Grass", (wx - 26 + j * 17, s * 92, D1 + 132), (9, 7, 9), 5, 4, 0.3)
-    for k in range(6):
-        m.box("Timber", (-700 + k * 280, 0, D2 - 28), (16, 200, 14))
-    for x in (-480, 480):
-        lantern(m, x, 0, D1 + 245, 24)
 
 
 def artel_sign(m, x, y, z, w, out, along_x=True):
@@ -1884,30 +1827,52 @@ def build_map_material():
     base.eal.save_loaded_asset(mat, False)
 
 
+def set_boxes(sm, solids):
+    """Простая коллизия из коробок (имя, x0, x1, y0, y1, z0, z1)."""
+    unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).remove_collisions(sm)
+    proxy = unreal.new_object(unreal.DynamicMesh)
+    for _, x0, x1, y0, y1, z0, z1 in solids:
+        at = unreal.Transform(unreal.Vector((x0 + x1) / 2, (y0 + y1) / 2, z0))
+        proxy.append_box(unreal.GeometryScriptPrimitiveOptions(), at, x1 - x0, y1 - y0, z1 - z0)
+    opt = unreal.GeometryScriptCollisionFromMeshOptions()
+    opt.set_editor_property("method", unreal.GeometryScriptCollisionGenerationMethod.ALIGNED_BOXES)
+    opt.set_editor_property("emit_transaction", False)
+    opt.set_editor_property("remove_fully_contained_shapes", False)
+    opt.set_editor_property("max_shape_count", 0)
+    unreal.GeometryScript_Collision.set_static_mesh_collision_from_mesh(proxy, sm, opt)
+
+
 def build():
     """HOE_KIT_ONLY="Locomotive,Wheel": пересобрать только меши, в имени которых есть одна из подстрок."""
     only = [w for w in os.environ.get("HOE_KIT_ONLY", "").split(",") if w]
     build_smoke_material()
     build_map_material()
     materials = build_materials()
+    import train_interiors
+    cars = {"SM_Kit_TrainIn_%02d" % role: role for role in range(12)}
+    table = dict(MESHES, **{name: (None, "solids") for name in cars})
     old = base.MESH_DIR
     base.MESH_DIR = KIT + "/Meshes"
     total = 0
     try:
-        for name, (fn, collision) in MESHES.items():
+        for name, (fn, collision) in table.items():
             if only and not any(w in name for w in only):
                 continue
-            mesh = fn()
+            car = train_interiors.make(cars[name]) if name in cars else None
+            mesh = car.m if car else fn()
             dyn, slots = base.to_dynamic(mesh)
             sm = base.write_static_mesh(name, dyn, materials, slots, collision)
-            base.set_simple_collision(sm, collision, mesh)
+            if car:
+                set_boxes(sm, car.solids)
+            else:
+                base.set_simple_collision(sm, collision, mesh)
             base.eal.save_loaded_asset(sm, False)
             tris = sum(len(p[3]) for p in mesh.parts.values())
             total += tris
             unreal.log("[KIT] %s: %d треугольников, слоты %s" % (name, tris, ",".join(slots)))
     finally:
         base.MESH_DIR = old
-    unreal.log("[KIT] готово: %d мешей, %d треугольников" % (len(MESHES), total))
+    unreal.log("[KIT] готово: %d мешей, %d треугольников" % (len(table), total))
 
 
 if __name__ == "__main__":

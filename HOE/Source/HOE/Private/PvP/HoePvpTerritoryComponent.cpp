@@ -1,4 +1,5 @@
 #include "PvP/HoePvpTerritoryComponent.h"
+#include "Craft/HoeRawMaterials.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
@@ -436,7 +437,11 @@ void UHoePvpTerritoryComponent::HandleOwnerDeathConsequences(const FVector& Deat
 	TArray<FHoeItemStack> TornBagDrop;
 	if (Inv)
 	{
-		const FName RawIds[2] = { FHoeCraftLibrary::BrassId(), FHoeCraftLibrary::VeinId() };
+		TArray<FName> RawIds = { FHoeCraftLibrary::BrassId(), FHoeCraftLibrary::VeinId() };
+		for (const FHoeRawMaterial& Raw : FHoeRawMaterials::GetAll())
+		{
+			RawIds.Add(Raw.Id);
+		}
 		for (const FName RawId : RawIds)
 		{
 			const int32 Have = Inv->CountOf(RawId);

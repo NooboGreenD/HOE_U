@@ -41,9 +41,9 @@ python tools/building-plans/make_kits.py --csv zones.csv   # манифест zo
 | Валт (E10), 4 района · §3.1 | 5 | ⚠️ 165 / 180 | 15 | 141 (85 %) | 24 | 17 | 9 |
 | Мглистая Пристань (E09) · §3.2 | 4 | ⚠️ 173 / 180 | 7 | 153 (88 %) | 20 | 15 | 8 |
 | Степь Колесниц · §3.3 | 3 | ✅ 158 / 180 | 22 | 138 (87 %) | 20 | 13 | 7 |
-| Туманные марши · §3.4 | 2 | ✅ 159 / 180 | 21 | 142 (89 %) | 17 | 12 | 7 |
+| Туманные марши (E09) · §3.4 | 2 | ✅ 159 / 180 | 21 | 142 (89 %) | 17 | 12 | 7 |
 | Око (E06) · §3.5 | 4 | ✅ 149 / 180 | 31 | 138 (93 %) | 11 | 10 | 6 |
-| Переправа · §3.6 | 4 | ⚠️ 164 / 180 | 16 | 155 (95 %) | 9 | 12 | 7 |
+| Переправа (вост. голова в E09) · §3.6 | 4 | ⚠️ 164 / 180 | 16 | 155 (95 %) | 9 | 12 | 7 |
 | Губернский город · §3.7 | 4 | ⚠️ 165 / 180 | 15 | 153 (93 %) | 12 | 13 | 7 |
 
 «Общих» — модули, которые стоят ещё хотя бы в одной зоне (словарь 13 §3 переиспользуется); «только здесь» — ландмарки и региональные модули.
@@ -212,6 +212,8 @@ MI — те же 9, что создаёт `hoe_editor_pipeline.py` для Бор
 
 #### Мглистая Пристань (E09) — 173 / 180 SM
 
+Провинция — E09 «Мглистое Поморье» ([06 §3.16](06_biomes_and_zones.md)). Канон-план — A с верхними мостками и тремя кранами-лифтами (`SM_Crane_Portal` повторно, новых SM нет) ([06 §3.16.1](06_biomes_and_zones.md)). Паромная гавань линии на Полукружье собирается из имеющихся семейств `pier` и `props` (пирс, сарай, весы) и новых SM не требует [предложение]: запас бюджета — всего 7.
+
 `MI_Brass_Bloom` — зелёная патина-«цветение» у воды (13 §4). Лоскутный фасад (камень-низ, кирпич, фахверк-верх) — четыре фасадных модуля `SM_Canal_House_A–D` (13 §8) поверх `wall-brick`, поэтому отдельных `wall-fieldstone` и `wall-timber` в городе нет.
 
 - **Строения (15):** Станция стандарта Вечного Состава (`arch-station`), Таверна — постоялый двор (`arch-tavern`), Лазарет Жестянщиков (малый) (`arch-infirmary`), Молельня Синода — точка стабилизации (`arch-chapel`), Дом-лавка (два этажа) (`arch-shop`), Кузня-мастерская (верстак игрока) (`arch-forge`), Склад-пакгауз с конторой контрактов (`arch-warehouse`), Почта-телеграф (`arch-post`), Дозорная-казарма (`arch-guard`), Тайник Резчиков (врезка в подвал) (`arch-cutter-den`), Канальный дом с балкой-краном (`e-pristan-canal-house`), Пожарный редут (`e-pristan-fire-redoubt`), Таможня-редут (`e-pristan-customs`), Кабак на плоту (`e-pristan-raft-tavern`), Квартира над лодочным сараем (`home-pristan-boat-flat`).
@@ -228,7 +230,9 @@ MI — те же 9, что создаёт `hoe_editor_pipeline.py` для Бор
 - **MI-скины:** `MI_Stone_Boulder`, `MI_Reed_Thatch`, `MI_Felt`, `MI_Timber_Bleached`, `MI_Brass_Worn`, `MI_Rail_Steel`, `MI_Vein_Flesh`.
 - **Только в этой зоне (20):** `SM_Crater_Drop`, `SM_Earth_Rampart_400`, `SM_Fort_Station_Bastion_Round`, `SM_Fort_Station_Wall_400`, `SM_Home_Steppe_FeltTambour`, `SM_Ice_Well`, `SM_Kopna_House_A`, `SM_Kopna_House_B`, `SM_Moat_400`, `SM_Nat_Steppe_Boulder_A`, `SM_Nat_Steppe_Boulder_B`, `SM_Nat_Steppe_Crater_Rim`, `SM_Nat_Steppe_Grass_Clump`, `SM_Nat_Steppe_Lone_Tree`, `SM_Sheepfold`, `SM_Signal_Mast`, `SM_Steppe_Mill_LivingRing`, `SM_Steppe_Mill_Sails`, `SM_Steppe_Mill_Tower`, `SM_Wind_Fence`.
 
-#### Туманные марши — 159 / 180 SM
+#### Туманные марши (E09) — 159 / 180 SM
+
+Ещё в зоне узловая «Поморская Стрелка» (кит станции и стрелочный пост) и посад Валки у озера Оттиск (кит монастырского городка) [предложение]. Отдельных SM не нужно, кроме стрелочного поста: `SM_Signal_Box` +1 → 160 / 180.
 
 Станция — в посёлке B (насосная Державы).
 
@@ -246,7 +250,7 @@ MI — те же 9, что создаёт `hoe_editor_pipeline.py` для Бор
 - **MI-скины:** `MI_Stone_Ashlar_White`, `MI_Brass_Roof`, `MI_Brass_Gilt`, `MI_Roof_Tile_Red`, `MI_Rail_Steel`, `MI_Vein_Flesh`.
 - **Только в этой зоне (11):** `SM_Int_Synod_CellCot`, `SM_Nat_Lake_Cypress`, `SM_Nat_Lake_Reed_Clump`, `SM_Nat_Lake_Rock_Shore`, `SM_Nat_Lake_Willow`, `SM_Oko_Cloister_Arcade_400`, `SM_Oko_Cloister_Corner`, `SM_Oko_Garden_Bed`, `SM_Oko_Ring_Road_Shrine`, `SM_Oko_Ritual_Pier`, `SM_Oko_Seal_Buoy`.
 
-#### Переправа — 164 / 180 SM
+#### Переправа (восточная голова в E09) — 164 / 180 SM
 
 Островной форт — морской валун: мох, соль, ржавые кнехты.
 

@@ -30,7 +30,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
 	FString StationTitle = TEXT("Бор-Пассаж");
 
-	/** Навес с вывеской этой станции (build_kit_meshes.py). */
+	/** Перрон в коже провинции (station_meshes.py). Станция с таким перроном не перекрашивается под активный биом. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
+	FString PlatformModel;
+
+	/** Навес с вывеской этой станции (station_meshes.py, для тестовых карт build_kit_meshes.py). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Station")
 	FString CanopyMesh = TEXT("SM_Kit_StationCanopy");
 

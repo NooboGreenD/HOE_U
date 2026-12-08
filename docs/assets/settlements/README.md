@@ -9,6 +9,7 @@
 | `city-walt-a-concentric.jpg` | Валт (столица) | A «Кольца» | 5 |
 | `city-walt-b-rail-wheel.jpg` | Валт (столица) | B «Колесо» | 5 |
 | `city-pristan-a-canal-fan.jpg` | Мглистая Пристань | A «Веер каналов» | 4 |
+| `city-pristan-canon-ferry-harbour.jpg` | Мглистая Пристань | **канон-план** (2026-12-08): A + Паромная гавань у южного мола, верхние мостки, краны-лифты ([06 §3.16.1](../../06_biomes_and_zones.md)) | 4 |
 | `city-pristan-b-delta-islands.jpg` | Мглистая Пристань | B «Острова дельты» | 4 |
 | `city-stuzhen-a-fjord-terraces.jpg` | Стужень | A «Террасы фьорда» | 4 |
 | `city-stuzhen-b-two-shores.jpg` | Стужень | B «Два берега» | 4 |

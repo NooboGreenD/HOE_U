@@ -40,7 +40,7 @@ enum class EHoeItemGrade : uint8
 
 /**
  * Описание предмета/рецепта каталога «латунь + жила» (спринт 12, эпик E5).
- * Редактируется в UHoeCraftCatalogAsset (UDataAsset) и имеет полный C++ эталон на 60 предметов / 20 имплантов.
+ * Редактируется в UHoeCraftCatalogAsset (UDataAsset) и имеет полный C++ эталон: 60 предметов «латунь + жила», из них 20 имплантов, и изделия из сырья провинций.
  */
 USTRUCT(BlueprintType)
 struct HOE_API FHoeItemDef
@@ -66,6 +66,10 @@ struct HOE_API FHoeItemDef
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (ClampMin = "0"))
 	int32 VeinCost = 0;
+
+	/** Сырьё провинций (FHoeRawMaterials): код и сколько. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft")
+	TMap<FName, int32> RawCost;
 
 	/** Прирост Тлена за ритуал/прошивку (docs/04 §7, docs/07 §3: в слайсе Тлен до 50). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HOE|Craft", meta = (ClampMin = "0"))
@@ -116,7 +120,7 @@ public:
 	/** Активный каталог: Data Asset (если подключён и непуст) либо эталон GetDefaultCatalog(). */
 	static const TArray<FHoeItemDef>& GetAll();
 
-	/** Встроенный C++ эталон слайса: ровно 60 предметов (40 ремесло + 20 имплантов). */
+	/** Встроенный C++ эталон: 60 предметов слайса (40 ремесло + 20 имплантов) и изделия из сырья провинций запада. */
 	static const TArray<FHoeItemDef>& GetDefaultCatalog();
 
 	static const FHoeItemDef* Find(FName Id);

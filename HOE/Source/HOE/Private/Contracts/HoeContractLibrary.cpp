@@ -1,4 +1,5 @@
 #include "Contracts/HoeContractLibrary.h"
+#include "Craft/HoeRawMaterials.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Contracts/HoeContractCatalogAsset.h"
@@ -336,6 +337,29 @@ void FHoeContractLibrary::BuildDefaultCatalog(TArray<FHoeContractDef>& OutContra
 		TEXT("FrontierNodeGuardianRaid"), TEXT("Рейд Класса IV: Узел-Хранитель"), Train,
 		TEXT("Guardian"), 1, 140, 8, 4, 3,
 		TEXT("Разомкнуть 3 пилона-контура и упокоить древний Узел-Хранитель Наследия [Delete]")));
+
+	// Поставки сырья провинций запада (docs/41 §6.10): берут в одной провинции, ждут в другой.
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawResinForYard"), TEXT("Смола для верфи"), Empire, TEXT("LarchResin"), 6, 60, 5, 0, 0,
+		TEXT("Верфь Лиловой Прибрежи смолит борта. Смолу-воск снимают с подсочных лиственниц Пепельного бора")));
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawCoalForTrain"), TEXT("Уголь для Вечного Состава"), Train, TEXT("PitCoal"), 8, 65, 6, 2, 0,
+		TEXT("Тендер ждёт уголь Мостовых Гор: забои ищите у штолен и на осыпях")));
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawSaltForFishers"), TEXT("Соль рыбакам Угольного Края"), Brethren, TEXT("SeaSalt"), 6, 60, 5, 0, 1,
+		TEXT("Без соли улов не доживёт до торга. Соль гребут днём на чеках Лиловой Прибрежи")));
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawHayForPilgrims"), TEXT("Сено к постоялым дворам"), Synod, TEXT("MeadowHay"), 8, 55, 5, 0, 0,
+		TEXT("Паломники спят вповалку. Набрать сена на лугах Угольного Края")));
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawWoolForTaiga"), TEXT("Шерсть в Стужень"), Baronies, TEXT("Wool"), 6, 65, 5, 0, 0,
+		TEXT("Северу нужен войлок. Настриг лежит на козлах у пастбищ Засевья")));
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawSporesForCarvers"), TEXT("Ядра-споры без пошлины"), Carvers, TEXT("SporeCore"), 3, 75, 6, 0, 1,
+		TEXT("Резчики платят за ядра из сырых долин Прибрежи. Срезать лучше в Покой")));
+	OutContracts.Add(FHoeContractDef::MakeCollectItem(
+		TEXT("RawDeadOreForTinkers"), TEXT("Мёртвая руда для Жестянщиков"), UHoeFactionComponent::TinkersFactionId, TEXT("DeadOre"), 5, 85, 6, 2, 0,
+		TEXT("Сталь без Тлена куют только из неё. Пласты открываются в Кайме дюн на севере")));
 }
 
 const TArray<FHoeContractDef>& FHoeContractLibrary::GetBaseCatalog()
@@ -454,7 +478,8 @@ FString FHoeContractLibrary::FormatRequirement(const FHoeContractDef& Contract, 
 		if (!Contract.RequireItemId.IsNone() && Contract.RequireItemCount > 0)
 		{
 			const FHoeItemDef* ItemDef = FHoeCraftLibrary::Find(Contract.RequireItemId);
-			const FString ItemName = ItemDef ? ItemDef->DisplayName : Contract.RequireItemId.ToString();
+			const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Contract.RequireItemId);
+			const FString ItemName = ItemDef ? ItemDef->DisplayName : Raw ? FString(Raw->Name) : Contract.RequireItemId.ToString();
 			if (Inventory)
 			{
 				Parts.Add(FString::Printf(TEXT("%s %d/%d"),

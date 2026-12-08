@@ -29,7 +29,7 @@ A = base.MESH_DIR + "/SM_Ashwood_"
 P = w.MESH_DIR + "/SM_W05_"
 N = wm.MESH_DIR + "/SM_West_"
 BOR, HEATH, SPORE, MEADOW, TAIGA, SNOW, DUNE, BEECH = (1 << k for k in range(8))     # биты UHoePlantingSettings::Biomes
-BARE = 8                                   # озеро: там ничего не растёт
+BARE = 8                                   # озеро и море: там ничего не растёт
 NEW = HEATH | SPORE | MEADOW | BEECH
 TREES = [(A + "Larch_A", 40), (A + "Larch_B", 28), (A + "Larch_C", 25), (A + "LarchDead", 3)]
 TREE = dict(biomes=BOR, place="FOREST", step_cm=560, salt=11, min_clear_cm=350, min_scale=0.75, max_scale=1.3, tilt=2.5)
@@ -121,21 +121,24 @@ def stroke(pts, half, strength=1.0):
 
 def forest_cover(t):
     """Лес с карт провинций и биом каждой точки. В бору и тайге вне лесных пятен остаются перелески, у соседей открытое место; у моря, в озере, на снегу и дюнах леса нет."""
-    out, kinds, known = [], [], {}
+    out, kinds, water, known = [], [], [], {}
     lake = [f(q[k] for q in w.west.LAKE) + pad for f, pad in ((min, -3), (max, 3)) for k in (0, 1)]
     for j in range(wt.GH):
         for i in range(wt.GW):
             px, py = t.p.to_map(wt.X0 + i * wt.STEP, wt.Y0 + j * wt.STEP)
+            by_lake = lake[0] < px < lake[2] and lake[1] < py < lake[3]
+            x, y = wt.X0 + i * wt.STEP, wt.Y0 + j * wt.STEP
+            shore_cm = t.lake(x, y) if by_lake else 1e9
+            water.append(wt.LAKE if shore_cm < 2400 else wt.SEA)
             if not t.p.is_land(px, py):
                 out.append(0.0)
-                kinds.append(0)
+                kinds.append(BARE)
                 continue
             cell = (int(px * 2), int(py * 2))
             if cell not in known:
                 known[cell] = t.p.biome(px, py)
             kind = known[cell]
-            x, y = wt.X0 + i * wt.STEP, wt.Y0 + j * wt.STEP
-            if lake[0] < px < lake[2] and lake[1] < py < lake[3] and t.lake(x, y) < 1500:
+            if shore_cm < 1500:
                 kind = BARE
             kinds.append(kind)
             if kind in (BARE, w.west.SNOW, w.west.DUNE):
@@ -144,7 +147,7 @@ def forest_cover(t):
             bor = t.p.zone_at(px, py) == 1 or kind == w.west.TAIGA
             shore = wt.smooth(2.0, 7.0, t.coast(px, py))
             out.append(shore * (max(0.26, min(1.0, 0.24 + 1.1 * t.p.forest(px, py))) if bor else min(1.0, 1.1 * t.p.forest(px, py))))
-    return out, kinds
+    return out, kinds, water
 
 
 def fill_map(world, t, plans, fires=()):
@@ -165,8 +168,8 @@ def fill_map(world, t, plans, fires=()):
         factory = unreal.DataAssetFactory()
         factory.set_editor_property("data_asset_class", unreal.HoeBiomeMap)
         asset = unreal.AssetToolsHelpers.get_asset_tools().create_asset("BM_West", DIR, unreal.HoeBiomeMap, factory)
-    forest, kinds = forest_cover(t)
-    if not unreal.HoeWorldBuilderLibrary.fill_biome_map(world, asset, grid(), forest, obstacles, kinds):
+    forest, kinds, water = forest_cover(t)
+    if not unreal.HoeWorldBuilderLibrary.fill_biome_map(world, asset, grid(), forest, obstacles, kinds, water):
         raise RuntimeError("карта природы не заполнена")
     base.eal.save_loaded_asset(asset, False)
     log("карта природы: помех %d" % len(obstacles))

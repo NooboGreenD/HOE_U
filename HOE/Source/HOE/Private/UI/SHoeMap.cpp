@@ -6,6 +6,7 @@
 #include "Economy/HoeEconomyTypes.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationHub.h"
+#include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
@@ -30,7 +31,7 @@ namespace
 	const FLinearColor MapPaper(0.80f, 0.70f, 0.50f);
 
 	constexpr EHoeMapMarkKind Legend[] = { EHoeMapMarkKind::Train, EHoeMapMarkKind::Station, EHoeMapMarkKind::Town, EHoeMapMarkKind::Village, EHoeMapMarkKind::Shard,
-		EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Goal };
+		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Goal };
 
 	TSharedPtr<FSlateImageBrush> MakeBrush(const TCHAR* Name, const FVector2D& Size)
 	{
@@ -43,9 +44,15 @@ namespace
 		return Kind == EHoeMapMarkKind::Station || Kind == EHoeMapMarkKind::Train || Kind == EHoeMapMarkKind::Goal;
 	}
 
+	/** Издали такие метки слились бы в пятно. */
+	bool IsSmallMark(EHoeMapMarkKind Kind)
+	{
+		return Kind == EHoeMapMarkKind::Village || Kind == EHoeMapMarkKind::Craft;
+	}
+
 	double GetIconSize(EHoeMapMarkKind Kind)
 	{
-		return IsMainMark(Kind) ? 34.0 : Kind == EHoeMapMarkKind::Village ? 22.0 : 28.0;
+		return IsMainMark(Kind) ? 34.0 : IsSmallMark(Kind) ? 22.0 : 28.0;
 	}
 }
 
@@ -69,9 +76,13 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 			Out.Add({ It->StationTitle, EHoeMapMarkKind::Station, Place });
 		}
 	}
-	for (TActorIterator<AHoeTrainSegment> It(&World); It; ++It)
+	// Сам AHoeTrainSegment стоит на месте, по рельсам едут вагоны: метка идёт за паровозом.
+	for (TActorIterator<AHoeTrainCar> It(&World); It; ++It)
 	{
-		Out.Add({ TEXT("Вечный Состав"), EHoeMapMarkKind::Train, FVector2D(It->GetActorLocation()) });
+		if (It->GetCarRoleIndex() == AHoeTrainCar::LocomotiveRole)
+		{
+			Out.Add({ TEXT("Вечный Состав"), EHoeMapMarkKind::Train, FVector2D(It->GetActorLocation()) });
+		}
 	}
 	return Out;
 }
@@ -86,6 +97,7 @@ const TCHAR* HoeMap::GetArt(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Shard:    return TEXT("MapShard");
 		case EHoeMapMarkKind::Train:    return TEXT("MapTrain");
 		case EHoeMapMarkKind::Goal:     return TEXT("MapGoal");
+		case EHoeMapMarkKind::Craft:    return TEXT("MapCraft");
 		default:                    return TEXT("MapLandmark");
 	}
 }
@@ -100,6 +112,7 @@ const TCHAR* HoeMap::GetKindTitle(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Shard:    return TEXT("Осколок");
 		case EHoeMapMarkKind::Train:    return TEXT("Вечный Состав");
 		case EHoeMapMarkKind::Goal:     return TEXT("Ваша метка");
+		case EHoeMapMarkKind::Craft:    return TEXT("Промысел");
 		default:                    return TEXT("Приметное место");
 	}
 }
@@ -363,8 +376,7 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	for (const FHoeMapItem& Item : Shown)
 	{
 		const FVector2D At = View.ToLocal(Item.Location);
-		// Хутора издали слились бы в пятно.
-		if (!View.Contains(At) || (Zoom < 2.0 && Item.Kind == EHoeMapMarkKind::Village))
+		if (!View.Contains(At) || (Zoom < 2.0 && IsSmallMark(Item.Kind)))
 		{
 			continue;
 		}

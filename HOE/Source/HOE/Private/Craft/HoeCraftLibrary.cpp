@@ -76,7 +76,7 @@ namespace
 	TArray<FHoeItemDef> BuildDefaultCatalog()
 	{
 		TArray<FHoeItemDef> C;
-		C.Reserve(60);
+		C.Reserve(72);
 
 		// =========================================================================
 		// 1. ЛАТУНЬ И ПАР (Parts — 8 предметов, #1..#8)
@@ -299,6 +299,58 @@ namespace
 			EHoeImplantSlot::Spine, EHoeItemGrade::SynodStamped, 5, 4, 5, 12.f, -6.f, 5,
 			TEXT("Прямой мост к резонансу Шва: предельная мощь на грани Тлена")));
 
+		// =========================================================================
+		// 7. ИЗДЕЛИЯ ИЗ СЫРЬЯ ПРОВИНЦИЙ (docs/41 §6.10): за полным набором надо объехать запад
+		// =========================================================================
+		const auto AddFromRaw = [&C](FHoeItemDef Def, TMap<FName, int32> RawCost)
+		{
+			Def.RawCost = MoveTemp(RawCost);
+			C.Add(MoveTemp(Def));
+		};
+		AddFromRaw(MakeCraftItem(TEXT("TarredSleeper"), TEXT("Смолёная шпала"),
+			EHoeCraftCategory::Parts, EHoeItemGrade::Samovar, 0, 0, 0, 0.f, 0.f,
+			TEXT("Бор держит рельс сам: своим деревом и своей смолой")),
+			{ { "LarchLog", 2 }, { "LarchResin", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("HillSteel"), TEXT("Горная сталь"),
+			EHoeCraftCategory::Parts, EHoeItemGrade::Skilled, 1, 0, 0, 0.f, 0.f,
+			TEXT("Три меры руды, две угля, остальное терпение")),
+			{ { "AditOre", 3 }, { "PitCoal", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("OakRib"), TEXT("Дубовый шпангоут"),
+			EHoeCraftCategory::Parts, EHoeItemGrade::Skilled, 2, 0, 0, 0.f, 0.f,
+			TEXT("Гнут паром на верфи Лиловой Прибрежи, пока дуб сырой")),
+			{ { "YardOak", 3 }, { "LarchResin", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("HillPick"), TEXT("Кайло горняка"),
+			EHoeCraftCategory::Weapons, EHoeItemGrade::Skilled, 1, 0, 0, 6.f, 0.f,
+			TEXT("Клюв горной стали, черенок из дуба")),
+			{ { "AditOre", 3 }, { "PitCoal", 2 }, { "YardOak", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("DeadOreBlade"), TEXT("Клинок мёртвой руды"),
+			EHoeCraftCategory::Weapons, EHoeItemGrade::Guild, 3, 0, 0, 9.f, 0.f,
+			TEXT("Сталь Каймы дюн не принимает Тлен и не поёт в Явь")),
+			{ { "DeadOre", 4 }, { "PitCoal", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("ShepherdCloak"), TEXT("Войлочный плащ пастуха"),
+			EHoeCraftCategory::Apparel, EHoeItemGrade::Skilled, 0, 0, 0, 0.f, 7.f,
+			TEXT("Валяют в Засевье, смолят в бору: ветер остаётся снаружи")),
+			{ { "Wool", 4 }, { "LarchResin", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("SporeMask"), TEXT("Маска с ядром-спорой"),
+			EHoeCraftCategory::Apparel, EHoeItemGrade::Guild, 2, 0, 1, 0.f, 10.f,
+			TEXT("Ядро дышит вместе с вами, уголь держит пыльцу")),
+			{ { "SporeCore", 2 }, { "PitCoal", 2 }, { "Wool", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("PilgrimBedroll"), TEXT("Тюфяк паломника"),
+			EHoeCraftCategory::Consumables, EHoeItemGrade::Samovar, 0, 0, 0, 0.f, 3.f,
+			TEXT("Сено Угольного Края и шерсть Засевья: сон в дороге")),
+			{ { "MeadowHay", 4 }, { "Wool", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("SaltedFish"), TEXT("Бочонок солёной рыбы"),
+			EHoeCraftCategory::Consumables, EHoeItemGrade::Samovar, 0, 0, 0, 0.f, 4.f,
+			TEXT("Соль делает из скоропорта товар на всю дорогу")),
+			{ { "Fish", 3 }, { "SeaSalt", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("HeatherMead"), TEXT("Вересковая медовуха"),
+			EHoeCraftCategory::Consumables, EHoeItemGrade::Skilled, 0, 0, 0, 0.f, 6.f,
+			TEXT("Бочка дубовая, мёд горький, дыхание ровное")),
+			{ { "HeatherHoney", 2 }, { "YardOak", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("LiveOreLamp"), TEXT("Лампа живой руды"),
+			EHoeCraftCategory::StationKit, EHoeItemGrade::Skilled, 2, 0, 1, 0.f, 0.f,
+			TEXT("Светит сама, пока руда тёплая; вешают у стрелок")),
+			{ { "LiveOre", 3 }, { "LarchResin", 1 } });
 		return C;
 	}
 }

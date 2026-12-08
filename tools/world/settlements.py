@@ -5,7 +5,7 @@
   A station  станционный посёлок: площадь у перрона, улица с дворами вдоль пути, лесной двор, смолокурня, капище
   B ring     смоляной хутор: дома кольцом лицом к колодцу, частокол с двумя воротами, печи снаружи
   C river    сплавное село: улица вдоль берега, спуск брёвен, плоты, причал, мост к капищу на другом берегу
-  halt       полустанок: сторожка, вышка, водоколонка
+  halt       полустанок: вокзал, вышка или водокачка, двор по промыслу провинции (docs/23 §4, docs/41 §5.6)
 Образцы Прибрежья (ref-40, 42, 43, 45):
   station с промыслом "market"   посад: вместо печей торг, вместо капища башня барона и молельня; "customs": то же с таможенным двором
   harbour    гавань: каменная набережная полукругом, дома дугами лицом к воде, причалы, мол с маяком, башня на холме
@@ -60,6 +60,8 @@ SIZE = {
     "VeinCrates": (1.6, 1.2), "ExpeditionTent": (3.4, 4.4),
     "Headframe": (9.6, 3.2), "OreCart": (3.0, 1.0), "WaterMill": (4.4, 3.6), "PilgrimArch": (2.0, 6.2), "PulseStop": (1.6, 1.0),
     "GuildHall": (6.4, 15.2), "CableStation": (6.8, 4.8), "Siren": (2.0, 2.0),
+    "WaterTowerWood": (3.0, 3.2), "WaterTowerStone": (3.0, 3.2), "WaterTowerWhite": (3.0, 3.2), "SignalBox": (2.6, 3.6), "Turntable": (10.8, 10.8), "EngineShed": (9.8, 7.2),
+    "HandCrane": (1.4, 1.2), "LogRamp": (5.2, 4.2), "SporeSieve": (4.2, 1.2), "SteamTractor": (3.4, 1.5), "TollBooth": (2.2, 2.4), "PictoBoard": (0.4, 1.9),
     "Workbench": (1.2, 0.8), "Keep": (8.6, 8.6), "Stall": (1.9, 1.5), "Crane": (3.0, 1.8), "Lighthouse": (4.2, 4.2), "NetRack": (2.6, 0.7),
 }
 OPEN = tuple(bp.W05)                            # здания с интерьером, размеры берутся из их планов (docs/41 §5.5)
@@ -67,12 +69,12 @@ SIZE.update({k: b.half_size() for k, b in bp.load().items()})
 DOOR = {k: b.local(*b.entry[:2])[1] / 100 for k, b in bp.load().items()}    # сдвиг входа от середины фасада
 SIZE["IzbaShut"] = SIZE["Izba"]                 # та же изба с закрытой дверью, без интерьера
 HOUSES = ("Cabin", "House", "Izba", "IzbaShut")
-BUILT = HOUSES + OPEN[1:] + ("Barn", "GuestHouse", "SealTower", "Cells", "Barrack", "Cottage", "WaterMill", "Headframe", "GuildHall", "CableStation")
+BUILT = HOUSES + OPEN[1:] + ("Barn", "GuestHouse", "SealTower", "Cells", "Barrack", "Cottage", "WaterMill", "Headframe", "GuildHall", "CableStation", "EngineShed", "SignalBox")
 LODGING = HOUSES + ("GuestHouse", "Hostel")        # где живут: и постоялые дворы
 PORCH = 2.2                                     # ступени крыльца выходят за стену
 # Набор узла: без него поселение ранга 2 и выше не принимается (docs/17 §2, docs/19 §1). Алтарь стоит в молельне, верстак в кузне.
 HUB_SET = ("Contracts", "Store", "Tavern", "Infirmary", "Chapel", "Forge")
-TALL = ("GuildHall", "Siren", "CableStation", "PilgrimArch", "VeinPortal", "StoneGate", "Headframe", "WaterMill", "Lookout", "Chapel", "Keep", "Lighthouse", "SealTower", "OstrogTower", "StoneTower", "Shard", "Still")                    # вертикаль, по которой посёлок узнают издали
+TALL = ("WaterTowerWood", "WaterTowerStone", "WaterTowerWhite", "GuildHall", "Siren", "CableStation", "PilgrimArch", "VeinPortal", "StoneGate", "Headframe", "WaterMill", "Lookout", "Chapel", "Keep", "Lighthouse", "SealTower", "OstrogTower", "StoneTower", "Shard", "Still")                    # вертикаль, по которой посёлок узнают издали
 WIND = (0.94, 0.34)                             # куда дует: дым печей уходит от домов
 
 
@@ -310,7 +312,7 @@ class Plan:
             bad.append("домов %d, нужно от %d до %d" % (homes, lo, hi))
         if self.rank >= 2:
             bad += ["нет набора узла: " + k for k in HUB_SET if k not in kinds]
-        if not any(k in kinds for k in TALL):
+        if self.kind != "wayside" and not any(k in kinds for k in TALL):
             bad.append("нет вертикального ориентира")
         if self.rank >= 1 and "Well" not in kinds:
             bad.append("нет колодца")
@@ -372,7 +374,57 @@ def overlap(p, q):
 # ---------------------------------------------------------------------------
 # Образцы
 # ---------------------------------------------------------------------------
-def station(plan, yards, trade="tar"):
+def vokzal(p, style, kind=None):
+    """Вокзал между перроном и посёлком, входом к поезду. Рядом вещи двора, которых требует провинция (docs/23 §4)."""
+    kind = kind or "Vokzal" + "".join(w.title() for w in style.split("_"))
+    p.add(kind, -52.0, 10.8, -90)
+    p.street([(-76.0, 4.4), (-24.0, 4.4)], 0.8)
+    p.add("WaterCrane", 14.0, -1.4, 0)
+    return kind
+
+
+def station_yard(p, style):
+    """Двор большой станции по сторонам от площади. Свободны полосы u 8...60 и v 4...26."""
+    if style == "home":                             # узловая: будка, круг и депо
+        p.add("SignalBox", 11.0, 8.6, -90)
+        p.add("WaterTowerStone", 33.5, 11.0, 0)
+        p.add("Turntable", 50.5, 15.0, 0)
+        p.add("EngineShed", 73.0, 15.0, 180)
+        p.add("LogRamp", -96.0, 9.0, 0)
+        p.pad([(48.0, 16.0), (76.0, 16.0)], 14.0, 22.0)
+    elif style == "north_east":                     # смоляная: рампа, кран, бочки
+        p.add("WaterTowerWood", 33.5, 11.0, 0)
+        p.add("LogRamp", 10.0, 9.4, 0)
+        p.add("HandCrane", 17.5, 7.0, 90)
+        for k in range(12):
+            p.add("TarBarrel", -78.0 - (k % 6) * 0.9, 8.0 + (k // 6) * 0.9, 33 * k)
+    elif style == "border":                         # пропускной пункт: башни, частокол, шлагбаум, досмотр
+        p.add("OstrogTower", 33.5, 11.0, 180)
+        p.add("OstrogTower", -96.0, 10.5, 0)
+        p.add("TollBooth", -13.5, 12.0, -90)
+        p.add("Barrier", -20.0, 16.5, 0)
+        p.add("WaterTowerWood", 12.0, 12.0, 0)
+        for k in range(3):
+            p.add("Palisade", 39.5 + 4.0 * k, 11.0, 0)
+            p.add("Palisade", -102.0 - 4.0 * k, 10.5, 0)
+    elif style == "ford":                           # низины: сита от спор по краю двора
+        p.add("WaterTowerStone", 33.5, 11.0, 0)
+        for k in range(3):
+            p.add("SporeSieve", -86.0 - 9.0 * k, 8.0, 0)
+        p.add("SporeSieve", 10.0, 8.0, 0)
+        p.add("PictoBoard", -26.5, 9.5, -90)
+    elif style == "posad":                          # свечной торг у белой аркады
+        p.add("WaterTowerWhite", 33.5, 11.0, 0)
+        for k in range(4):
+            p.add("CandleStall", -80.0 - 6.0 * k, 9.5, -90)
+        for k in range(2):
+            p.add("CandleStall", 8.5 + 6.0 * k, 9.5, -90)
+        for u in (-30.5, -9.5):
+            p.add("Brazier", u, 7.5, 0)
+        p.add("PictoBoard", -26.5, 9.5, -90)
+
+
+def station(plan, yards, trade="tar", style="home"):
     """A. Начало осей в AHoeStationHub: u по ходу поезда, v от рельсов за перрон. Перрон занимает u от -80 до 8, v до 6."""
     p, street = plan, 62.0
     deck = p.deck(yards)
@@ -386,8 +438,8 @@ def station(plan, yards, trade="tar"):
     p.street([(-20, 8), (-20, street)], 4.0)                                # от перрона к улице
     p.street([(-20, 34), (-20.1, 34)], 9.6)                                 # площадь
     p.street([(-88, 37), (-88, street)], 2.5)                               # к воротам пакгауза
-    p.add("StationHouse", -84.5, -0.7, 0)
-    p.add("WaterCrane", 14.0, -1.4, 0)
+    vokzal(p, style)
+    station_yard(p, style)
     p.add("Lookout", 24.0, 15.0, 0)
     p.add("Well", -20.0, 34.0, 0)
     p.add("Contracts", -28.0, 14.0, 90)
@@ -595,20 +647,74 @@ def river(plan, yards, trade="tar"):
     return p
 
 
-def halt(plan):
-    """Полустанок у перрона: сторожка, сарай, вышка."""
+def halt(plan, style="west"):
+    """Полустанок у перрона: вокзал, двор по промыслу провинции, дом смотрителя."""
     p = plan
-    p.pad([(-40, 22), (0, 22)], 18.0, 25.0)
-    p.street([(-20, 8), (-20, 20)], 3.0)
-    p.add("StationHouse", -84.5, -0.7, 0)
-    p.add("WaterCrane", 14.0, -1.4, 0)
-    p.add("Izba", -33.0, 22.0, 0)
-    p.add("Barn", -6.0, 25.0, 180)
-    p.add("Lookout", 16.0, 16.0, 0)
-    p.add("LogPile", -33.0, 33.0, 0)
+    p.pad([(-62, 23), (14, 23)], 19.0, 25.0)
+    p.street([(-20, 5), (-20, 34)], 3.2)
+    p.street([(-66, 21.5), (12, 21.5)], 2.6)
+    vokzal(p, style)
     p.lamp(-25, 12, 90)
-    p.lamp(-15, 12, 90)
-    p.stumps(-20, 25, 28, 60, 14)
+    p.lamp(-14, 12, 90)
+    p.lamp(-62, 18.2, 90)
+    if style in ("west", "south", "border_small"):
+        p.add("Izba", -44.0, 32.6, -90)
+    if style == "west":                             # лесопогрузка
+        p.add("Lookout", 18.0, 14.0, 0)
+        p.add("LogRamp", -3.0, 9.6, 0)
+        p.add("HandCrane", 6.5, 8.0, 90)
+        p.add("Barn", -4.0, 31.0, -90)
+        for k in range(3):
+            p.add("LogPile", -63.0 + 7.4 * (k - 1), 28.0 if k < 2 else 34.0, 0)
+        p.add("Cart", 12.0, 28.0, 20)
+    elif style == "south":                          # у моста: будка и почтовый двор
+        p.add("SignalBox", -5.0, 9.4, -90)
+        p.add("WaterTowerStone", 12.0, 11.0, 0)
+        p.add("Barn", -4.0, 31.0, -90)
+        p.add("Cart", -62.0, 29.0, 15)
+        p.add("PictoBoard", -27.0, 9.0, -90)
+    elif style == "border_small":                   # вторая сторона пропускного пункта
+        p.add("OstrogTower", 14.0, 10.0, 180)
+        p.add("TollBooth", -10.0, 10.0, -90)
+        p.add("Barrier", -20.0, 15.0, 0)
+        p.add("Barrack", -2.0, 30.0, -90)
+        for k in range(21):
+            p.add("Palisade", -66.0 + 4.0 * k, 41.0, 0)
+    elif style == "harbour":                        # конечная: краны, таможня, рыбный ряд
+        p.add("WaterTowerStone", 16.0, 11.0, 0)
+        p.add("Crane", -6.0, 9.5, -90)
+        p.add("Crane", 4.0, 9.5, -90)
+        p.add("Warehouse", -50.0, 33.0, -90)
+        p.add("TollBooth", -27.0, 10.0, 0)
+        for k in range(4):
+            p.add("Stall", -10.0 + 6.0 * k, 27.5, -90)
+        for k in range(3):
+            p.add("NetRack", -10.0 + 7.0 * k, 35.0, 10 * k)
+    elif style == "meadow":                         # экспедиция к Осколку: тягачи, палатки, клетки с ячейками
+        p.add("WaterTowerWood", 16.0, 11.0, 0)
+        for k in range(3):
+            p.add("SteamTractor", -9.0 + 9.0 * k, 28.0 + 2.0 * (k % 2), 70 + 12 * k)
+        p.add("ExpeditionTent", -58.0, 31.0, -90)
+        p.add("ExpeditionTent", -46.0, 31.0, -90)
+        p.add("ExpeditionTent", -34.0, 31.0, -90)
+        for k in range(4):
+            p.add("VeinCrates", -10.0 + 4.4 * k, 8.5 + (k % 2) * 4.0, 25 * k)
+        p.add("Tripod", 7.0, 35.5, 0)
+        p.add("PictoBoard", -27.0, 9.0, -90)
+    elif style == "castle":                         # пошлина барона у подножия замка
+        p.add("WaterTowerWood", 16.0, 11.0, 0)
+        p.add("TollBooth", -12.5, 12.0, 180)
+        p.add("Barrier", -20.0, 15.0, 0)
+        p.add("PictoBoard", -27.0, 9.0, -90)
+        p.add("Cottage", -44.0, 32.0, -90)
+        p.add("Cart", -6.0, 27.5, 12)
+        p.add("Cart", 2.5, 28.5, -8)
+        for u in (-26.0, -14.0):
+            p.add("Banner", u, 18.0, 90)
+        for k in range(18):
+            if abs(-65.0 + 4.2 * k + 20.0) > 4.5:
+                p.add("DryWall", -65.0 + 4.2 * k, 41.0, 0)
+    p.stumps(-20, 25, 46, 70, 14 if style in ("west", "south", "border_small") else 0)
     return p
 
 

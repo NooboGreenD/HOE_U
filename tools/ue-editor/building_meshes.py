@@ -24,7 +24,20 @@ SKIN = {
     "w-kapishche-hostel": dict(walls=["log"], inner="plank", roof=[(0, 0, 6, 4, 2)], sign="ark"),
     "w-bor-tar": dict(walls=["plank"], inner="plank", roof=[(2, 0, 4, 3, 1)], low=True),
     "w-bor-raft-office": dict(walls=["log"], inner="plank", roof=[(0, 0, 4, 2, 1)]),
+    # Вокзалы: один кит, у каждой провинции своя кожа (docs/23 §4). tint: замена материалов оболочки, cover: кровля вместо досок с хвоей.
+    "st-home": dict(walls=["stone", "frame"], inner="cream", roof=[(0, 0, 9, 2.5, 1)], cover="Tar", needles=True),
+    "st-west": dict(walls=["plank"], inner="plank", roof=[(0, 0, 6, 2.5, 1)], tint={"Timber": "Tar"}, needles=True, cover="Timber"),
+    "st-north_east": dict(walls=["log"], inner="plank", roof=[(0, 0, 6, 2.5, 1)], needles=True, cover="Timber"),
+    "st-south": dict(walls=["frame"], inner="cream", roof=[(0, 0, 6, 2.5, 1)], cover="Tar", needles=True),
+    "st-border": dict(walls=["stone", "log"], inner="plank", roof=[(0, 0, 9, 2.5, 1)], cover="GreyWood", low=True),
+    "st-border_small": dict(walls=["log"], inner="plank", roof=[(0, 0, 6, 2.5, 1)], cover="GreyWood", low=True),
+    "st-ford": dict(walls=["plank"], inner="plank", roof=[], tint={"Timber": "GreyWood", "FreshWood": "Patina"}),
+    "st-harbour": dict(walls=["stone"], inner="cream", roof=[(0, 0, 9, 2.5, 1)], tint={"Stone": "Ashlar"}, cover="Patina", low=True),
+    "st-meadow": dict(walls=["stone", "plank"], inner="plank", roof=[(0, 0, 9, 2.5, 1)], tint={"Timber": "GreyWood"}, cover="GreyWood", low=True),
+    "st-castle": dict(walls=["stone"], inner="plank", roof=[(0, 0, 6, 2.5, 1)], tint={"Timber": "Tar"}, cover="Tar", low=True),
+    "st-posad": dict(walls=["white"], inner="cream", roof=[(0, 0, 9, 2.5, 1)], tint={"PaintCream": "Lime"}, cover="Coal"),
 }
+DECO = {}                                       # украшения вокзалов: их добавляет station_meshes.py
 DEFAULT = dict(walls=["stone"], inner="cream", roof=None)
 BODY = {"log": "Timber", "stone": "Stone", "frame": "PaintCream", "plank": "Timber", "white": "PaintCream", "cream": "PaintCream"}
 STONE_FLOOR = ("Кухня", "Котельная", "Операционная", "Уголь")
@@ -217,7 +230,7 @@ def railing(m, hole, z, stair):
         m.box("FreshWood", ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, z + 98), (abs(q[0] - p[0]) + 8, abs(q[1] - p[1]) + 8, 8))
 
 
-def gable_roof(m, area, z, skin, low):
+def gable_roof(m, area, z, skin, low, cover=None, needles=True):
     x, y, w, h = (v * bp.U for v in area[:4])
     spans, along = area[4], area[2] >= area[3] / area[4]                    # конёк вдоль длинной стороны пролёта
     lx, deep = (w, h / spans) if along else (h, w / spans)
@@ -231,6 +244,10 @@ def gable_roof(m, area, z, skin, low):
     for k in range(spans):
         r = Mesh(m.rng.randrange(10 ** 6))
         base.gable_roof(r, lx, deep, z, rise, 55)
+        if cover:
+            if not needles:
+                r.parts.pop("Needles", None)
+            r.parts[cover + "#"] = r.parts.pop("Timber")                    # решётка: tint эту деталь не перекрасит
         for s in (-1, 1):
             e = s * (lx / 2 + 12)
             r.face(BODY[skin], [(e, -deep / 2 - 14, z - 2), (e, deep / 2 + 14, z - 2), (e, 0, z + rise - 6)], (0, 0, z))
@@ -344,7 +361,7 @@ def spin(b, m):
 
 def shell(b, shut=False):
     """Оболочка. shut: жилой дом с закрытой дверью, нутра у него нет."""
-    s, m, ground = SKIN.get(b.id, DEFAULT), Mesh(sum(map(ord, b.id))), b.floors[0]
+    s, m, ground = SKIN.get(b.look, DEFAULT), Mesh(sum(map(ord, b.look))), b.floors[0]
     for r in ground.rooms:
         if r.type != "water" and r.name not in bp.NO_WALLS:
             e = 0 if r.open else 22
@@ -362,11 +379,11 @@ def shell(b, shut=False):
                 elif main and s.get("sign"):
                     hang(m, s["sign"], w, h[1], w.side * 40, z + h[4] + 20)
     top = peak = FLOOR + b.floors[-1].z + b.floors[-1].height
-    for area in s["roof"] or [(0, 0, b.w / bp.U, b.h / bp.U, max(1, round(min(b.w, b.h) / 1300)))]:
+    for area in s["roof"] if s["roof"] is not None else [(0, 0, b.w / bp.U, b.h / bp.U, max(1, round(min(b.w, b.h) / 1300)))]:
         x, y, w, h = (v * bp.U for v in area[:4])
         q = (x, y, x + w, y + h)
         slab(m, "Timber", (x - 14, y - 14, x + w + 14, y + h + 14), top, top + 8)          # потолок закрывает чердак
-        peak = max(peak, gable_roof(m, area, top, s["walls"][-1], s.get("low")))
+        peak = max(peak, gable_roof(m, area, top, s["walls"][-1], s.get("low"), s.get("cover"), s.get("needles")))
         for r in ground.rooms:                                                              # столбы там, где крыша накрывает двор
             if r.open and bp.hit((r.x0, r.y0, r.x1, r.y1), q):
                 for px in (max(r.x0, q[0]) + 14, min(r.x1, q[2]) - 14):
@@ -388,11 +405,28 @@ def shell(b, shut=False):
             kit.ring(m, "Brass", (b.w + 26, 14, FLOOR + z), r, 8, 14, "x")
         m.tube("Flesh", (b.w + 26, 20, DEEP), (b.w + 26, 16, FLOOR + 240), 13, 4, 7)
         m.tube("Vein", (b.w + 37, 20, 0), (b.w + 33, 16, FLOOR + 200), 3.5, 2, 5)
-    return spin(b, m)
+    tint = s.get("tint", {})
+    for slot in [k for k in m.parts if k in tint or k[-1] == "#"]:
+        pour(m, slot, tint.get(slot) or slot[:-1])
+    out = spin(b, m)
+    if b.look in DECO:
+        DECO[b.look](out, b, top, peak)
+    return out
+
+
+def pour(m, old, new):
+    """Перелить детали из одного материала в другой."""
+    pos, nrm, shade, tris = m.parts.pop(old)
+    to = m.parts.setdefault(new, ([], [], [], []))
+    n = len(to[0])
+    to[0].extend(pos)
+    to[1].extend(nrm)
+    to[2].extend(shade)
+    to[3].extend((a + n, b + n, c + n) for a, b, c in tris)
 
 
 def inside(b):
-    s, m = SKIN.get(b.id, DEFAULT), Mesh(1 + sum(map(ord, b.id)))
+    s, m = SKIN.get(b.look, DEFAULT), Mesh(1 + sum(map(ord, b.look)))
     roof = FLOOR + b.floors[-1].z + b.floors[-1].height
     for n, fl in enumerate(b.floors):
         z = FLOOR + fl.z

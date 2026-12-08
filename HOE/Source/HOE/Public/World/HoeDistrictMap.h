@@ -14,7 +14,9 @@ enum class EHoeMapMarkKind : uint8
 	Station,
 	Train,
 	/** Метка, которую поставил игрок. */
-	Goal
+	Goal,
+	/** Промысел: точки добычи сырья (AHoeHarvestPoint). */
+	Craft
 };
 
 USTRUCT(BlueprintType)

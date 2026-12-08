@@ -1,4 +1,5 @@
 #include "Components/HoeInventoryComponent.h"
+#include "Craft/HoeRawMaterials.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
@@ -185,6 +186,16 @@ bool UHoeInventoryComponent::CanCraftRecipe(FName RecipeId, FString& OutFailureR
 		return false;
 	}
 
+	for (const TPair<FName, int32>& Cost : Def->RawCost)
+	{
+		if (CountOf(Cost.Key) < Cost.Value)
+		{
+			const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Cost.Key);
+			OutFailureReason = FString::Printf(TEXT("Не хватает: %s %d/%d"), Raw ? Raw->Name : *Cost.Key.ToString(), CountOf(Cost.Key), Cost.Value);
+			return false;
+		}
+	}
+
 	OutFailureReason.Reset();
 	return true;
 }
@@ -216,6 +227,10 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 
 	TryConsume(FHoeCraftLibrary::BrassId(), Def->BrassCost);
 	TryConsume(FHoeCraftLibrary::VeinId(), Def->VeinCost);
+	for (const TPair<FName, int32>& Cost : Def->RawCost)
+	{
+		TryConsume(Cost.Key, Cost.Value);
+	}
 	AddItem(Def->Id, 1);
 
 	UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
@@ -410,7 +425,7 @@ int32 UHoeInventoryComponent::GetDistinctItemCount() const
 	int32 CraftedKinds = 0;
 	for (const FHoeItemStack& Stack : Items)
 	{
-		if (Stack.Count > 0 && Stack.Id != Brass && Stack.Id != Vein)
+		if (Stack.Count > 0 && Stack.Id != Brass && Stack.Id != Vein && !FHoeRawMaterials::Find(Stack.Id))
 		{
 			++CraftedKinds;
 		}

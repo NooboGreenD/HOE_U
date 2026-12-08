@@ -189,6 +189,11 @@ void AHoeStationHub::ApplyBiomeSkin(EHoeBiomeId BiomeId)
 		FHoePaletteHelper::ApplySwatch(SleeperTrackISM, Skin.SleeperSwatch);
 	}
 
+	if (!PlatformModel.IsEmpty())
+	{
+		return; // у станции своя кожа
+	}
+
 	// Модели сделаны под «Пепельный бор»; в других биомах перекрашиваются камень перрона, столбы и кровля.
 	auto Skinned = [BiomeId](EHoePaletteSwatch Swatch) -> TOptional<EHoePaletteSwatch>
 	{
@@ -223,7 +228,7 @@ void AHoeStationHub::BeginPlay()
 	Super::BeginPlay();
 
 	// Визуальное рельсовое полотно и биомный скин станции (docs/13 §5: «один кит — девять кож») строятся и на сервере, и на клиентах.
-	PlatformKit = FHoeArtKit::Dress(this, RootComponent, TEXT("SM_Kit_StationPlatform"), FTransform::Identity,
+	PlatformKit = FHoeArtKit::Dress(this, RootComponent, PlatformModel.IsEmpty() ? FString(TEXT("SM_Kit_StationPlatform")) : PlatformModel, FTransform::Identity,
 		{ PlatformMesh.Get(), StepRampMesh.Get(), UpperStepMesh.Get() });
 	CanopyKit = FHoeArtKit::Dress(this, RootComponent, CanopyMesh, FTransform::Identity,
 		{ CanopyRoofMesh.Get(), PillarLeft.Get(), PillarCenter.Get(), PillarRight.Get() });

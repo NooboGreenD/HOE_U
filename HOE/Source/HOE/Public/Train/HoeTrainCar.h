@@ -13,7 +13,7 @@ class UStaticMeshComponent;
 /**
  * Единица «Вечного Состава», передвижного города (docs/assets/concepts/concept-07-eternal-train.png).
  * Роли 0..3: рабочие вагоны (касса, таверна+летописец, лазарет+цех, купе VWS), открыты два этажа с лестницей.
- * Роли 4..NumCars-1: жилые вагоны, по первому этажу идёт сквозная улица-коридор.
+ * Роли 4..NumCars-1: жилые вагоны, внизу сквозная улица с лавками и комнатами, наверху коридор семейных кают.
  * TenderRole и LocomotiveRole: тендер и паровоз перед вагоном 0. В кабину входят по ступеням с обоих бортов или из вагона 0 по мостику тендера.
  * Коллизию даёт набор кубов Parts (его заполняет ApplyCarRoleConfig), он же служит грейбоксом без моделей.
  * Включён PrimaryActorTick + зависимость от AHoeTrainSegment, чтобы CMC гарантированно тикал после вагона.
@@ -113,6 +113,10 @@ private:
 	/** Кубы корпуса. Имена стабильны: по ним сеть находит базу движения пешки. */
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
 	TArray<TObjectPtr<UStaticMeshComponent>> Parts;
+
+	/** Обстановка двух этажей с коллизией: SM_Kit_TrainIn_XX (tools/ue-editor/train_interiors.py). */
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> Interior;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
 	TObjectPtr<UPointLightComponent> CabinLantern;
