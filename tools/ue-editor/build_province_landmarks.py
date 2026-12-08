@@ -177,6 +177,33 @@ def venets(front):
     return m
 
 
+def stars():
+    """Купол звёзд над горизонтом: мелкие четырёхугольники, гуще вдоль Млечного Пути (ref-33)."""
+    rng, m = random.Random(700), Mesh(3)
+    part = m.parts.setdefault("Sky", ([], [], [], []))
+    pole = _direction(40, 35)
+    far = SKY_DISTANCE * 1.4
+    count = 0
+    while count < 3600:
+        p = _unit((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))
+        band = math.exp(-(_dot(p, pole) / 0.16) ** 2)
+        if p[2] < 0.02 or rng.random() > 0.25 + 0.75 * band:
+            continue
+        count += 1
+        power = rng.random() ** 5
+        size = far * math.radians(0.030 + 0.055 * power)
+        shade = (0.14 + 0.86 * power) * smooth(0.02, 0.25, p[2])
+        a = _unit(_cross(p, (0.3, 0.2, 0.93)))
+        b = _cross(p, a)
+        off = len(part[0])
+        for s, q in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            part[0].append(tuple(far * p[i] + size * (s * a[i] + q * b[i]) for i in range(3)))
+            part[1].append((0, 0, 1))
+            part[2].append(shade)
+        part[3].extend(((off, off + 1, off + 2), (off, off + 2, off + 3)))
+    return m
+
+
 def build_sky_material(name, glow, opacity_dark, opacity_gain):
     """Цвет и свет из вершин, без тумана: небо не тонет в дымке земли. Тёмные места пропускают цвет неба."""
     U, P = unreal, unreal.MaterialProperty
@@ -192,8 +219,12 @@ def build_sky_material(name, glow, opacity_dark, opacity_gain):
     lit = op(mat, U.MaterialExpressionMultiply, -550, 100, color, (vc, "R"))
     base.mel.connect_material_property(op(mat, U.MaterialExpressionMultiply, -350, 100, lit, k), "", P.MP_EMISSIVE_COLOR)
     a = op(mat, U.MaterialExpressionMultiply, -550, 400, (vc, "R"), None, const_b=opacity_gain)
-    a = op(mat, U.MaterialExpressionAdd, -400, 400, a, None, const_b=opacity_dark)
-    base.mel.connect_material_property(base._saturate(mat, -250, 400, a), "", P.MP_OPACITY)
+    # Solid: 1 ночью, 0 днём, когда сквозь тёмные места видно небо. Меняет AHoeAshwoodAtmosphere.
+    solid = e(mat, U.MaterialExpressionScalarParameter, -700, 520, parameter_name="Solid", default_value=1.0)
+    a = op(mat, U.MaterialExpressionAdd, -400, 400, a, op(mat, U.MaterialExpressionMultiply, -550, 520, solid, None, const_b=opacity_dark))
+    fade = e(mat, U.MaterialExpressionScalarParameter, -300, 560, parameter_name="Fade", default_value=1.0)
+    a = op(mat, U.MaterialExpressionMultiply, -150, 450, base._saturate(mat, -250, 400, a), fade)
+    base.mel.connect_material_property(a, "", P.MP_OPACITY)
     base.mel.recompile_material(mat)
     base.eal.save_loaded_asset(mat, False)
     return mat
@@ -536,7 +567,7 @@ MESHES = {
     "SM_Landmark_Lookout": (lookout, "complex"),
 }
 SKY = {"SM_Sky_Moon": (moon, "M_Sky_Moon"), "SM_Sky_RingBack": (lambda: venets(False), "M_Sky_Ring"),
-       "SM_Sky_RingFront": (lambda: venets(True), "M_Sky_Ring")}
+       "SM_Sky_RingFront": (lambda: venets(True), "M_Sky_Ring"), "SM_Sky_Stars": (stars, "M_Sky_Stars")}
 
 
 def build_assets():
@@ -544,7 +575,8 @@ def build_assets():
     only = [w for w in os.environ.get("HOE_LANDMARKS_ONLY", "").split(",") if w]
     materials = {s: base.eal.load_asset("%s/%s" % (base.MAT_DIR, v[0])) for s, v in base.SURFACES.items()}
     materials.update({s: base.eal.load_asset("%s/Materials/%s" % (kit.KIT, v[0])) for s, v in kit.SURFACES.items()})
-    sky = {"M_Sky_Moon": build_sky_material("M_Sky_Moon", 0.75, 0.15, 2.2), "M_Sky_Ring": build_sky_material("M_Sky_Ring", 0.70, 0.0, 1.2)}
+    sky = {"M_Sky_Moon": build_sky_material("M_Sky_Moon", 0.75, 0.15, 2.2), "M_Sky_Ring": build_sky_material("M_Sky_Ring", 0.70, 0.0, 1.2),
+           "M_Sky_Stars": build_sky_material("M_Sky_Stars", 1.6, 0.0, 1.6)}
     old, base.MESH_DIR = base.MESH_DIR, prov.MESH_DIR
     base.NO_NANITE = tuple(base.NO_NANITE) + tuple(SKY)
     out = {}
@@ -741,4 +773,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    # HOE_SKY_ONLY=1: только модели и материалы неба, карту не трогать.
+    if os.environ.get("HOE_SKY_ONLY"):
+        os.environ["HOE_LANDMARKS_ONLY"] = "Stars"
+        build_assets()
+        log("небо готово")
+    else:
+        build()

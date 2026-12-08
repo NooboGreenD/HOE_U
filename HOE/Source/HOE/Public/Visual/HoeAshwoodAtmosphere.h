@@ -4,10 +4,26 @@
 #include "Weather/HoeWeatherDirector.h"
 #include "HoeAshwoodAtmosphere.generated.h"
 
+class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
 class UInstancedStaticMeshComponent;
 class UPointLightComponent;
+class UMaterialInstanceDynamic;
 class UPostProcessComponent;
+class USkyAtmosphereComponent;
+class USkyLightComponent;
+class UStaticMeshComponent;
+
+/** Туман и обработка кадра одной фазы Резонанса. */
+struct FHoeResonanceLook
+{
+	FLinearColor FogColor = FLinearColor::Black;
+	FLinearColor Tint = FLinearColor::White;
+	float FogDensity = 0.0f;
+	float FogFalloff = 0.0f;
+	float Fringe = 0.0f;
+	float Vignette = 0.0f;
+};
 
 /**
  * Визуально-атмосферный контур и диорама ландмарков «Пепельного бора» (спринт 16, F2.2):
@@ -15,7 +31,9 @@ class UPostProcessComponent;
  *    - Покой: тёплый ржаво-янтарный «вечер Синода» (ref-01), мягкий туман, хроматика 0;
  *    - Тревога: сгущающаяся сизо-охристая дымка, усиление виньетки;
  *    - Явь: плотный холодный циан-туман («Звенящий туман») и хроматическая аберрация (строго в Яви).
- * 2) Инстансированные 3D-ландмарки 3 подзон кольца «Бор-Пассажа» (docs/13 §6, §13, всего 7 ISM = минимум draw calls):
+ * 2) Смена дня и ночи по часам AHoeWorldClock: солнце карты идёт по небу, ночью светит Мельница с Венцом (ref-33, ref-34, ref-44).
+ *    Мельница видна и днём, бледная; в прилив она ближе и янтарная.
+ * 3) Инстансированные 3D-ландмарки 3 подзон кольца «Бор-Пассажа» (docs/13 §6, §13, всего 7 ISM = минимум draw calls):
  *    - Подзона 1 «Лес Осколков»: лиственницы 22–34 м с неопадающей ржаво-оранжевой хвоей и кольцами Жил;
  *    - Подзона 2 «Смолокуренная вырубка»: кирпичные смолокурни, закопчённые трубы, штабеля тёса и тёплый горн;
  *    - Подзона 3 «Капище-озеро»: тёмное водное зеркало, кольцо обетных огней и 46-метровый готический шпиль Осколка.
@@ -44,12 +62,42 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 
 private:
 	UFUNCTION()
 	void OnRep_BuildLandmarks();
 
 	void RebuildBiomeLandmarks();
+
+	// --- Небо ---
+	/** Свет и небо карты, модели Мельницы, Венца и звёзд. */
+	void FindSky();
+	void UpdateSky();
+	void ApplyLook();
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UStaticMeshComponent>> SkyMeshes;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UMaterialInstanceDynamic>> SkyMaterials;
+
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Lighting")
+	TObjectPtr<UDirectionalLightComponent> MoonLight;
+
+	TWeakObjectPtr<UDirectionalLightComponent> Sun;
+	TWeakObjectPtr<USkyLightComponent> SkyLight;
+	TWeakObjectPtr<USkyAtmosphereComponent> SkyAir;
+	TArray<TWeakObjectPtr<UExponentialHeightFogComponent>> MapFogs;
+	float MapSkyLightIntensity = 1.0f;
+	FLinearColor MapSkyLightColor = FLinearColor::White;
+
+	FHoeResonanceLook Look;
+	FHoeResonanceLook WantedLook;
+	bool bLookKnown = false;
+	/** 1 днём, 0 ночью. */
+	float Daylight = 1.0f;
+	double ShownSunAngle = -1.0;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Atmosphere")
 	TObjectPtr<UExponentialHeightFogComponent> FallbackFogComp;

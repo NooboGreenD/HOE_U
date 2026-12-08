@@ -113,6 +113,11 @@ public:
 
 	/** Спринт 29 / F4.4: любой легальный импульс сообщает анти-читу окно повышенного порога скорости. */
 	virtual void LaunchCharacter(FVector LaunchVelocity, bool bXYOverride, bool bZOverride) override;
+	/** В кресле машиниста пробел даёт свисток. */
+	virtual void Jump() override;
+
+	/** Камера машиниста; nullptr: обычная. */
+	void ApplyDriverView(const class AHoeDriverSeat* Seat);
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleAiming() const { return bRifleAiming; }

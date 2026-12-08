@@ -9,6 +9,7 @@
 #include "Visual/HoeAshwoodAtmosphere.h"
 #include "World/HoeBiomeManager.h"
 #include "World/HoeEmberPillar.h"
+#include "World/HoeWorldClock.h"
 
 #include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
@@ -121,6 +122,7 @@ void AHoeWeatherDirector::BeginPlay()
 	}), 0.5f, true);
 	if (HasAuthority())
 	{
+		AHoeWorldClock::GetOrSpawn(GetWorld());
 		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld(), FTransform::Identity, false);
 	}
 	AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(GetWorld());
@@ -141,25 +143,26 @@ void AHoeWeatherDirector::BeginPlay()
 	}
 	else if (S.bWeatherAutoCycle)
 	{
-		ScheduleCycleTimer();
+		FollowSchedule();
+		GetWorldTimerManager().SetTimer(ScheduleTimerHandle, this, &AHoeWeatherDirector::FollowSchedule, 1.0f, true);
 	}
 }
 
-void AHoeWeatherDirector::ScheduleCycleTimer()
+void AHoeWeatherDirector::FollowSchedule()
+{
+	const AHoeWorldClock* Clock = AHoeWorldClock::Find(GetWorld());
+	if (Clock && GetWorld()->GetTimeSeconds() >= HoldUntil)
+	{
+		SetState(AHoeWorldClock::GetScheduledResonance(Clock->GetWorldDays()));
+	}
+}
+
+void AHoeWeatherDirector::HoldState()
 {
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	float Duration = S.CalmSeconds;
-	if (CurrentState == EHoeResonanceState::Alarm)
-	{
-		Duration = S.AlarmSeconds;
-	}
-	else if (CurrentState == EHoeResonanceState::Manifest)
-	{
-		Duration = S.ManifestSeconds;
-	}
-
-	GetWorldTimerManager().SetTimer(CycleTimerHandle, this, &AHoeWeatherDirector::AdvanceState, Duration, false);
-	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода: «%s» на %.0f с"), GetStateName(CurrentState), Duration);
+	const float Seconds = CurrentState == EHoeResonanceState::Manifest ? S.ForcedManifestSeconds : S.ForcedAlarmSeconds;
+	HoldUntil = GetWorld()->GetTimeSeconds() + Seconds;
+	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода: «%s» вне расписания на %.0f с"), GetStateName(CurrentState), Seconds);
 }
 
 void AHoeWeatherDirector::AdvanceState()
@@ -169,12 +172,16 @@ void AHoeWeatherDirector::AdvanceState()
 		CurrentState == EHoeResonanceState::Calm     ? EHoeResonanceState::Alarm :
 		CurrentState == EHoeResonanceState::Alarm    ? EHoeResonanceState::Manifest :
 		                                               EHoeResonanceState::Calm;
-	SetState(Next);
+	ForceSetState(Next);
 }
 
 void AHoeWeatherDirector::ForceSetState(EHoeResonanceState NewState)
 {
-	SetState(NewState);
+	if (HasAuthority())
+	{
+		SetState(NewState);
+		HoldState();
+	}
 }
 
 void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
@@ -195,23 +202,11 @@ void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
 		NewState = BiomeProf.MinimumResonanceState;
 	}
 
-	// Авто-цикл перезапускается с длительностью нового состояния (без рестарта мира — критерий гейта).
-	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	if (NewState == CurrentState)
+	if (NewState != CurrentState)
 	{
-		if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
-		{
-			ScheduleCycleTimer();
-		}
-		return;
-	}
-
-	CurrentState = NewState;
-	ApplyState();
-
-	if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
-	{
-		ScheduleCycleTimer();
+		CurrentState = NewState;
+		UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода: «%s»"), GetStateName(CurrentState));
+		ApplyState();
 	}
 }
 
@@ -325,11 +320,8 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 		CurrentState = EHoeResonanceState::Manifest;
 		RefreshCharacterGravity(World);
 		OnResonanceChanged.Broadcast(CurrentState);
-		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-		if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
-		{
-			ScheduleCycleTimer();
-		}
+		AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(World);
+		HoldState();
 	}
 
 	if (ActiveSite.IsValid() && !ActiveSite->IsResolved())

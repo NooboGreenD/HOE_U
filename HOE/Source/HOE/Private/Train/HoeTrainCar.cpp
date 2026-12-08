@@ -7,6 +7,7 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "UObject/ConstructorHelpers.h"
@@ -227,7 +228,7 @@ void AHoeTrainCar::BuildRunningGear()
 	if (CarRoleIndex == LocomotiveRole)
 	{
 		AddWheels(TEXT("SM_Kit_WheelDriver"), DriverRadiusCm, { -330.0f, MiddleDriverX, MainDriverX });
-		AddWheels(TEXT("SM_Kit_WheelPilot"), 50.0f, { 440.0f, 600.0f, 760.0f, -620.0f, -780.0f });
+		AddWheels(TEXT("SM_Kit_WheelPilot"), 50.0f, { 550.0f, 720.0f, -620.0f, -780.0f });
 		for (const TCHAR* RodName : { TEXT("SM_Kit_SideRod"), TEXT("SM_Kit_SideRod"), TEXT("SM_Kit_MainRod"), TEXT("SM_Kit_MainRod") })
 		{
 			if (UStaticMeshComponent* Rod = FHoeArtKit::Dress(this, RootComponent, RodName, FTransform::Identity, {}))
@@ -240,8 +241,21 @@ void AHoeTrainCar::BuildRunningGear()
 		{
 			Smoke = NewObject<UHoeSmokeTrailComponent>(this, NAME_None, RF_Transient);
 			Smoke->SetupAttachment(RootComponent);
-			Smoke->SetRelativeLocation(FVector(710.0f, 0.0f, 810.0f));
+			Smoke->SetRelativeLocation(FVector(700.0f, 0.0f, 700.0f));
 			Smoke->RegisterComponent();
+
+			Headlight = NewObject<USpotLightComponent>(this, NAME_None, RF_Transient);
+			Headlight->SetMobility(EComponentMobility::Movable);
+			Headlight->SetupAttachment(RootComponent);
+			Headlight->SetRelativeLocationAndRotation(FVector(905.0f, 0.0f, 530.0f), FRotator(-5.0f, 0.0f, 0.0f));
+			Headlight->SetIntensityUnits(ELightUnits::Candelas);
+			Headlight->SetIntensity(3000.0f);
+			Headlight->SetLightColor(FLinearColor(1.0f, 0.74f, 0.42f));
+			Headlight->SetInnerConeAngle(8.0f);
+			Headlight->SetOuterConeAngle(26.0f);
+			Headlight->SetAttenuationRadius(12000.0f);
+			Headlight->SetCastShadows(false);
+			Headlight->RegisterComponent();
 		}
 	}
 	else
@@ -325,15 +339,54 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 
 	if (CarRoleIndex == LocomotiveRole)
 	{
-		AddBox(FVector(-950, -190, 40), FVector(950, 190, 150), Steel);    // рама
-		AddBox(FVector(-450, -165, 150), FVector(900, 165, 490), Steel);   // котёл
-		AddBox(FVector(-950, -230, 150), FVector(-450, 230, 620), Timber); // будка
-		AddBox(FVector(660, -50, 490), FVector(760, 50, 780), Steel);      // труба
-		AddBox(FVector(950, -230, 20), FVector(1060, 230, 130), Brass);    // отбойник
+		constexpr float F = CabFloorCm;
+		AddBox(FVector(-470, -195, 40), FVector(950, 195, 243), Steel);      // рама и мостики
+		AddBox(FVector(-470, -122, 243), FVector(890, 122, 472), Steel);     // котёл
+		AddBox(FVector(650, -50, 472), FVector(750, 50, 690), Steel);        // труба
+		AddBox(FVector(950, -220, 20), FVector(1060, 220, 150), Brass);      // отбойник
+		AddBox(FVector(-950, -190, F - 30), FVector(-470, 190, F), Timber);  // пол кабины
+		AddBox(FVector(-950, -130, 20), FVector(-470, 130, F - 30), Steel);  // задняя тележка
+		AddBox(FVector(-482, -190, F), FVector(-466, 190, 500), Timber);     // лобовая стенка
+		AddBox(FVector(-572, -122, F), FVector(-482, 122, 475), Steel);      // топка и приборы
+		AddBox(FVector(-1010, -214, 455), FVector(-430, 214, 520), Steel);   // крыша
+		AddBox(FVector(-685, 104, F), FVector(-626, 152, F + 52), Timber);   // кресло
+		for (const double Side : { -1.0, 1.0 })
+		{
+			// Границы для правого борта, левый зеркальный.
+			const auto AddSide = [&AddBox, Side](const FVector& Min, const FVector& Max, EHoePaletteSwatch Swatch)
+			{
+				const double Y0 = Min.Y * Side;
+				const double Y1 = Max.Y * Side;
+				AddBox(FVector(Min.X, FMath::Min(Y0, Y1), Min.Z), FVector(Max.X, FMath::Max(Y0, Y1), Max.Z), Swatch);
+			};
+			AddSide(FVector(-800, 178, F - 26), FVector(-470, 190, 455), Timber);   // борт
+			AddSide(FVector(-950, 178, F), FVector(-934, 190, 455), Timber);        // стойка
+			AddSide(FVector(-950, 90, F), FVector(-940, 190, F + 108), Brass);      // задние перила
+			// Ступени положе, чем у модели: четыре подъёма по 33 см, иначе капсула на них не заходит.
+			for (int32 Step = 1; Step <= 4; ++Step)
+			{
+				AddSide(FVector(-935, 190, 33 * Step - 33), FVector(-805, 190 + 34 * (5 - Step), 33 * Step), Steel);
+			}
+		}
 	}
 	else if (CarRoleIndex == TenderRole)
 	{
-		AddBox(FVector(-400, -225, 40), FVector(400, 225, 380), Steel);
+		constexpr float F = TenderFloorCm;
+		AddBox(FVector(-400, -225, 40), FVector(400, 225, F), Steel);
+		AddBox(FVector(-290, -225, F), FVector(290, 92, 396), Steel);          // бункер и бак
+		AddBox(FVector(-400, 215, F), FVector(400, 225, F + 104), Brass);      // перила мостика
+		for (const float End : { -1.0f, 1.0f })
+		{
+			const float X0 = End > 0.0f ? 390.0f : -400.0f;
+			AddBox(FVector(X0, -225, F), FVector(X0 + 10, -90, F + 104), Brass);
+			AddBox(FVector(X0, 90, F), FVector(X0 + 10, 225, F + 104), Brass);
+			AddBox(FVector(End > 0.0f ? 290 : -400, -225, F), FVector(End > 0.0f ? 400 : -290, -215, F + 104), Brass);
+		}
+		// Переходы в кабину и в вагон 0 с нахлёстом 12 см, как между вагонами.
+		AddBox(FVector(400, -90, F - 14), FVector(492, 90, F - 1), Steel);
+		AddBox(FVector(-400 - CarGapCm - 12, -90, D1 - 14), FVector(-400, 90, D1 - 1), Steel);
+		AddBox(FVector(-400 - CarGapCm + 8, -98, D1), FVector(-400, -90, D1 + 105), Brass);
+		AddBox(FVector(-400 - CarGapCm + 8, 90, D1), FVector(-400, 98, D1 + 105), Brass);
 	}
 	else
 	{
@@ -346,13 +399,13 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 
 		AddBox(FVector(-L, -W, D1 - 24), FVector(L, W, D1), Steel);
 
-		// Торцы первого этажа с проходом 180 см; у крайних вагонов проход закрыт поручнем.
+		// Торцы первого этажа с проходом 180 см; у хвостового вагона проход закрыт поручнем, из вагона 0 выходят на тендер.
 		for (const float End : { -1.0f, 1.0f })
 		{
 			const float X0 = (End > 0.0f) ? L - 16 : -L;
 			AddBox(FVector(X0, -W, D1), FVector(X0 + 16, -90, D2 - 20), Wall);
 			AddBox(FVector(X0, 90, D1), FVector(X0 + 16, W, D2 - 20), Wall);
-			if ((End > 0.0f && CarRoleIndex == 0) || (End < 0.0f && CarRoleIndex == NumCars - 1))
+			if (End < 0.0f && CarRoleIndex == NumCars - 1)
 			{
 				AddBox(FVector(X0, -90, D1), FVector(X0 + 16, 90, D1 + 110), Brass);
 			}
@@ -429,22 +482,28 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 		}
 	}
 
-	const bool bIsCar = CarRoleIndex < NumCars;
+	// В кабине паровоза эти же фонари служат жаром топки и светом живой Жилы (ref-23).
+	const bool bEngine = CarRoleIndex == LocomotiveRole;
 	if (CabinLantern)
 	{
-		CabinLantern->SetVisibility(bIsCar);
-		CabinLantern->SetLightColor(CarRoleIndex == 1 ? FLinearColor(1.0f, 0.48f, 0.14f) : FLinearColor(1.0f, 0.64f, 0.24f));
+		CabinLantern->SetVisibility(bEngine || CarRoleIndex < NumCars);
+		CabinLantern->SetLightColor(bEngine ? FLinearColor(1.0f, 0.30f, 0.07f) : CarRoleIndex == 1 ? FLinearColor(1.0f, 0.48f, 0.14f) : FLinearColor(1.0f, 0.64f, 0.24f));
+		if (bEngine)
+		{
+			CabinLantern->SetRelativeLocation(FVector(-625.0f, -55.0f, CabFloorCm + 70.0f));
+			CabinLantern->SetIntensity(2600.0f);
+			CabinLantern->SetAttenuationRadius(520.0f);
+		}
 	}
 	if (UpperLantern)
 	{
-		// У паровоза этот же фонарь служит прожектором.
-		const bool bHeadlight = CarRoleIndex == LocomotiveRole;
-		UpperLantern->SetVisibility(bHeadlight || CarRoleIndex < NumServiceCars);
-		if (bHeadlight)
+		UpperLantern->SetVisibility(bEngine || CarRoleIndex < NumServiceCars);
+		if (bEngine)
 		{
-			UpperLantern->SetRelativeLocation(FVector(1150.0f, 0.0f, 566.0f));
-			UpperLantern->SetIntensity(26000.0f);
-			UpperLantern->SetAttenuationRadius(2600.0f);
+			UpperLantern->SetRelativeLocation(FVector(-640.0f, 20.0f, CabFloorCm + 175.0f));
+			UpperLantern->SetLightColor(FLinearColor(0.10f, 0.90f, 0.95f));
+			UpperLantern->SetIntensity(1500.0f);
+			UpperLantern->SetAttenuationRadius(420.0f);
 		}
 	}
 }

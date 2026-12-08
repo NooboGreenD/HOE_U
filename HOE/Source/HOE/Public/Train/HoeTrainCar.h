@@ -7,13 +7,14 @@ class AHoeTrainSegment;
 class UHoeSmokeTrailComponent;
 class UInstancedStaticMeshComponent;
 class UPointLightComponent;
+class USpotLightComponent;
 class UStaticMeshComponent;
 
 /**
  * Единица «Вечного Состава», передвижного города (docs/assets/concepts/concept-07-eternal-train.png).
  * Роли 0..3: рабочие вагоны (касса, таверна+летописец, лазарет+цех, купе VWS), открыты два этажа с лестницей.
  * Роли 4..NumCars-1: жилые вагоны, по первому этажу идёт сквозная улица-коридор.
- * TenderRole и LocomotiveRole: тендер и паровоз перед вагоном 0.
+ * TenderRole и LocomotiveRole: тендер и паровоз перед вагоном 0. В кабину входят по ступеням с обоих бортов или из вагона 0 по мостику тендера.
  * Коллизию даёт набор кубов Parts (его заполняет ApplyCarRoleConfig), он же служит грейбоксом без моделей.
  * Включён PrimaryActorTick + зависимость от AHoeTrainSegment, чтобы CMC гарантированно тикал после вагона.
  */
@@ -36,6 +37,9 @@ public:
 	static constexpr float DeckHeightCm = 110.0f;
 	static constexpr float UpperDeckHeightCm = 430.0f;
 	static constexpr float CarGapCm = 150.0f;
+	/** Пол кабины паровоза и мостика тендера: из вагона 1 в кабину ведут две невысокие ступени. */
+	static constexpr float CabFloorCm = 165.0f;
+	static constexpr float TenderFloorCm = 138.0f;
 
 	/** Этажность вагона: 2 или 3. */
 	static int32 GetStoreys(int32 RoleIndex);
@@ -98,6 +102,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UHoeSmokeTrailComponent> Smoke;
+
+	UPROPERTY(Transient)
+	TObjectPtr<USpotLightComponent> Headlight;
 
 	double RolledCm = 0.0;
 	double DrawnRolledCm = -1.0;

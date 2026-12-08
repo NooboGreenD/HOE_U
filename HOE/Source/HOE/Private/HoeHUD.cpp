@@ -26,7 +26,10 @@
 #include "UI/SHoeMap.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeTrainMap.h"
+#include "Train/HoeDriverSeat.h"
+#include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
+#include "World/HoeWorldClock.h"
 
 #include "CanvasItem.h"
 #include "Components/InputComponent.h"
@@ -407,9 +410,25 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	DrawLabel(Weapon, 18, 1750.0f, 944.0f, FLinearColor(0.95f, 0.88f, 0.70f), 1.0f);
 	DrawLabel(Tool, 16, 1750.0f, 984.0f, Tools.IsOverheated() ? Alarm : Vein, 1.0f);
 
+	// Машинист видит ход состава над полосой сил.
+	const AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(&Character);
+	if (const AHoeTrainSegment* Train = Seat ? Seat->GetTrainSegment() : nullptr)
+	{
+		// По канону полный ход около 60 км/ч (docs/22), скорость на карте подогнана под её масштаб.
+		constexpr float FullKmh = 60.0f;
+		const float Share = Train->GetSpeedCm() / Train->GetCruiseSpeedCm();
+		DrawArt(TEXT("Panel"), 690.0f, 858.0f, 540.0f, 132.0f, 0.5f);
+		DrawGauge(TEXT("GaugeHeat"), 708.0f, 872.0f, 104.0f, Share, 0.5f);
+		DrawLabel(FString::Printf(TEXT("%d км/ч   регулятор %d из %d"), FMath::RoundToInt32(Share * FullKmh), Train->GetRegulator(), AHoeTrainSegment::RegulatorNotches),
+			18, 1020.0f, 878.0f, FLinearColor(0.95f, 0.88f, 0.70f), 0.5f);
+		const FString Place = FString(AHoeTrainSegment::GetTrainStateName(Train->GetTrainState())) + TEXT(": ") + Train->GetStopTitle();
+		DrawLabel(Place, 15, 1020.0f, 911.0f, Brass, 0.5f);
+		DrawLabel(TEXT("W, S: ход   Пробел: свисток   V: вид   E: встать"), 12, 1020.0f, 944.0f, Normal, 0.5f);
+	}
+
 	// Справа вверху, под малой картой: взятое задание.
 	const AHoeDistrictMap* Map = FindDistrictMap();
-	const float NoteTop = Map && Map->HasMap() ? 350.0f : 36.0f;
+	const float NoteTop = Map && Map->HasMap() ? 452.0f : 36.0f;
 	const UHoeSocialEconomyComponent& Econ = *Character.Economy;
 	if (!Econ.GetActiveContractId().IsEmpty())
 	{
@@ -492,7 +511,8 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		NextTargetCheck = Now + 0.15;
 		const UHoeInteractableRegistry* Registry = GetWorld()->GetSubsystem<UHoeInteractableRegistry>();
 		AHoeInteractable* Target = Registry ? Registry->FindNearest(Character.GetActorLocation(), 300.0f) : nullptr;
-		NearbyTarget = Target && Target->CanInteract(&Character) ? Target : nullptr;
+		// Машинисту подсказывает его панель.
+		NearbyTarget = Target && !Seat && Target->CanInteract(&Character) ? Target : nullptr;
 	}
 	if (const AHoeInteractable* Target = NearbyTarget.Get())
 	{
@@ -878,10 +898,29 @@ void AHoeHUD::DrawMinimap(const APawn& Pawn)
 
 	// Подписи прижаты к правому краю экрана вместе с картой, поэтому середину считаем сами.
 	float Y = MiddleY + Radius + Rim + 2.0f;
+	const AHoeWorldClock* Clock = AHoeWorldClock::Find(GetWorld());
+	if (Clock)
+	{
+		// В окошке часов крутится диск: днём видно солнце, ночью Мельницу с Венцом.
+		constexpr float Dial = 78.0f;
+		const FVector2D DialAt = Middle + FVector2D(-46.0, Y + Dial * 0.5f - MiddleY) * Scale;
+		DrawIcon(TEXT("DayDisc"), DialAt, Dial * 0.84f, static_cast<float>(Clock->GetSunAngle() - 90.0));
+		DrawIcon(TEXT("DayRim"), DialAt, Dial, 0.0f);
+		const FString Time = Clock->FormatTime();
+		const TCHAR* Part = AHoeWorldClock::GetDayPartName(Clock->GetDayPart());
+		constexpr float TextX = MiddleX + 42.0f;
+		DrawLabel(Time, 24, TextX + MeasureLabel(Time, 24).X * 0.5f, Y + 10.0f, HoeBook::GetToneColor(EHoeUiTone::Normal), 1.0f);
+		DrawLabel(Part, 14, TextX + MeasureLabel(Part, 14).X * 0.5f, Y + 45.0f, HoeBook::GetToneColor(EHoeUiTone::Good), 1.0f);
+		Y += Dial + 2.0f;
+	}
 	const auto DrawCaption = [this, &Y](const FString& Text, int32 Size, EHoeUiTone Tone)
 	{
 		Y += DrawLabel(Text, Size, MiddleX + MeasureLabel(Text, Size).X * 0.5f, Y, HoeBook::GetToneColor(Tone), 1.0f);
 	};
+	if (Clock)
+	{
+		DrawCaption(Clock->FormatDate(), 13, EHoeUiTone::Normal);
+	}
 	if (Map->Districts.IsValidIndex(CurrentDistrict))
 	{
 		DrawCaption(Map->Districts[CurrentDistrict].Title, 16, EHoeUiTone::Normal);

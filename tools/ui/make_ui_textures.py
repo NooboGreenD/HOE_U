@@ -269,6 +269,64 @@ def ring(path, s):
     save(path, s, s, pixel)
 
 
+def day_disc(path, s):
+    """Диск часов: сверху день с солнцем, снизу ночь с Мельницей и Венцом. Игра крутит его за латунным окошком."""
+    c, r = s / 2, s / 2 - 1
+    rng = random.Random(11)
+    stars = [(rng.uniform(0, s), rng.uniform(c + 6, s), rng.uniform(0.6, 1.5)) for _ in range(46)]
+
+    def pixel(x, y):
+        q = math.hypot(x - c, y - c)
+        up = (c - y) / r
+        sky = mix((214, 128, 62), (150, 186, 190), clamp(up * 2.2)) if up > 0 else mix((150, 74, 48), (20, 28, 52), clamp(-up * 3.0))
+        p = over((0, 0, 0, 0), sky, cover(q - r))
+        # Солнце с лучами.
+        sx, sy = c, c - r * 0.56
+        e, a = math.hypot(x - sx, y - sy), math.atan2(y - sy, x - sx)
+        p = over(p, (250, 214, 120), cover(e - r * (0.27 + 0.09 * (1 if math.cos(a * 12) > 0.1 else 0))))
+        p = over(p, (120, 62, 20), cover(abs(e - r * 0.20) - 1.0))
+        p = over(p, (255, 240, 186), cover(e - r * 0.19))
+        # Мельница и кольцо Венца.
+        for tx, ty, k in stars:
+            p = over(p, (226, 230, 240), cover(math.hypot(x - tx, y - ty) - k) * cover(q - r + 2))
+        mx, my = c, c + r * 0.56
+        dx, dy = x - mx, y - my
+        u, v = dx * 0.94 + dy * 0.34, (-dx * 0.34 + dy * 0.94) / 0.30
+        band = cover((abs(math.hypot(u, v) - r * 0.40) - r * 0.055) * 0.6)
+        ball = cover(math.hypot(dx, dy) - r * 0.23)
+        shade = mix((226, 226, 214), (120, 128, 146), clamp(0.5 + (dx + dy) / (r * 0.5)))
+        if v > 0:
+            return over(over(p, (236, 216, 170), band), shade, ball)
+        return over(over(p, shade, ball), (236, 216, 170), band)
+    save(path, s, s, pixel)
+
+
+def day_rim(path, s):
+    """Корпус часов: латунный обод, нижняя половина закрыта пластиной, наверху стрелка."""
+    n, c, r = Noise(s, s, 30, 4, 43), s / 2, s / 2 - 3
+
+    def pixel(x, y):
+        q = math.hypot(x - c, y - c)
+        p = over((0, 0, 0, 0), (10, 7, 4), 0.7 * cover(q - r - 2))
+        p = over(p, brass(x, y, n, 0.34 * (c - y) / r), cover(q - r))
+        window = max(q - r * 0.80, y - c - r * 0.10)
+        p = over(p, (28, 18, 10), cover(window - 2.5))
+        a = math.degrees(math.atan2(x - c, c - y))
+        near = round(a / 22.5) * 22.5
+        if abs(near) <= 90:
+            p = over(p, INK, cover(abs(math.radians(a - near) * q) - 1.0) * cover(abs(q - r * 0.91) - r * 0.05))
+        # Шестерня на пластине.
+        g = math.hypot(x - c, y - c - r * 0.46)
+        b = math.atan2(y - c - r * 0.46, x - c)
+        p = over(p, (64, 44, 22), cover(g - r * (0.25 if math.cos(b * 10) > 0 else 0.20)))
+        p = over(p, brass(x, y, n, 0.25), cover(g - r * 0.12))
+        for cx in (-0.62, 0.62):
+            p = rivet(p, x, y, c + r * cx, c + r * 0.34, r * 0.06)
+        p = p[:3] + (p[3] * (1 - cover(window)),)
+        return over(p, (150, 34, 24), cover(polygon([(c - r * 0.09, c - r * 0.97), (c + r * 0.09, c - r * 0.97), (c, c - r * 0.70)])(x, y)))
+    save(path, s, s, pixel)
+
+
 def polygon(pts):
     """Расстояние до многоугольника: внутри меньше нуля."""
     def dist(x, y):
@@ -330,6 +388,8 @@ def make(out):
     book(f("Book"), 1440, 880)
     ring(f("MapRing"), 320)
     map_icons(f)
+    day_disc(f("DayDisc"), 160)
+    day_rim(f("DayRim"), 192)
 
 
 if __name__ == "__main__":

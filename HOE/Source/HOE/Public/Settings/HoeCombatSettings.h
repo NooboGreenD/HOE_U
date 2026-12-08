@@ -123,10 +123,15 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Stress") int32 StressMaxBots = 1000;
 
 	// --- Резонанс-погода и 6 публичных «Явлений» (docs/02 §73, docs/04 §8, спринты 6, 14) ---
+	/** Сутки мира в минутах реального времени (docs/06 §5: 2 часа, день 70 минут, ночь 50). */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "1.0")) float DayLengthMinutes = 120.0f;
+	/** Час суток при запуске мира для проверки; меньше нуля = время идёт по UTC, одно на всех серверах. */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMax = "23.99")) float StartHour = -1.0f;
+	/** Резонанс идёт по времени суток (AHoeWorldClock): днём Покой, 23:00-03:00 Тревога, в прилив Мельницы на ступень выше. */
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bWeatherAutoCycle = true;
-	UPROPERTY(EditAnywhere, Config, Category = "Weather") float CalmSeconds = 20.0f;
-	UPROPERTY(EditAnywhere, Config, Category = "Weather") float AlarmSeconds = 15.0f;
-	UPROPERTY(EditAnywhere, Config, Category = "Weather") float ManifestSeconds = 10.0f;
+	/** Сколько держится состояние, вызванное не расписанием (docs/04 §8: Тревога 20-60 минут, Явь 10-20). */
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "1.0")) float ForcedAlarmSeconds = 1200.0f;
+	UPROPERTY(EditAnywhere, Config, Category = "Weather", meta = (ClampMin = "1.0")) float ForcedManifestSeconds = 600.0f;
 	/** Пусто = авто-цикл; URL мока (http://127.0.0.1:8080/weather) = HTTP-опрос 1 Гц. */
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") FString MetaServerUrl;
 	UPROPERTY(EditAnywhere, Config, Category = "Weather") bool bSpawnEnemyOnAlarm = true;

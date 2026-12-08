@@ -32,6 +32,7 @@
 #include "World/HoeEmberPillar.h"
 #include "World/HoePulseSled.h"
 #include "World/HoeVeinCut.h"
+#include "World/HoeWorldClock.h"
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -647,6 +648,11 @@ namespace
 		AddRow(Page, "district", TEXT("Район"), District.IsEmpty() ? FString(TEXT("не размечен")) : District);
 		AddRow(Page, "law", TEXT("Закон"), UHoePvpTerritoryComponent::GetSecurityRuleLabel(C.PvpTerritory->GetCurrentSecurityRule()),
 			C.PvpTerritory->IsInSeamFullLoot() ? EHoeUiTone::Alarm : EHoeUiTone::Normal);
+		const AHoeWorldClock* Clock = AHoeWorldClock::Find(World);
+		if (Clock)
+		{
+			AddRow(Page, "time", AHoeWorldClock::GetDayPartName(Clock->GetDayPart()) + FString(TEXT(", ")) + Clock->FormatTime(), Clock->FormatDate());
+		}
 		AddRow(Page, "resonance", TEXT("Резонанс"), AHoeWeatherDirector::GetStateName(Resonance), Resonance == EHoeResonanceState::Calm ? EHoeUiTone::Normal : EHoeUiTone::Vein);
 		int32 LitFires = 0;
 		int32 AllFires = 0;
@@ -679,6 +685,11 @@ namespace
 			Page.DetailTitle = District;
 			Page.DetailText = Biome.GameplaySummary;
 		}
+		else if (Id == "time")
+		{
+			Page.DetailText = TEXT("Сутки идут два часа: день с 06:00 до 20:00 длится 70 минут, ночь 50. Неделя мира называется Мельницей, в ней 11 дней. ")
+				TEXT("Вечером одиннадцатого дня Мельница подходит близко, и до рассвета Резонанс держится на ступень выше.");
+		}
 		else if (Id == "ember")
 		{
 			Page.DetailText = TEXT("Огни-молельни стоят по берегу озера Углей. Горящий огонь держит Покой на 230 м вокруг: там не выходят враги Тревоги, не сбоят швы, тяга обычная. ")
@@ -690,7 +701,12 @@ namespace
 		}
 		else if (Id == "resonance")
 		{
-			Page.DetailText = TEXT("Покой: обычный мир.\nТревога: врагов больше, жилы тоже.\nЯвь: лёгкая гравитация, тройная добыча и Явления.");
+			Page.DetailText = TEXT("Покой: обычный мир.\nТревога: врагов больше, жилы тоже.\nЯвь: лёгкая гравитация, тройная добыча и Явления.\n\n")
+				TEXT("Днём Покой, с 23:00 до 03:00 Тревога. В прилив Мельницы раз в 11 дней ступень выше: ночью приходит Явь.");
+			if (Clock)
+			{
+				Page.DetailText += TEXT("\n\nПрогноз: ") + Clock->FormatForecast() + TEXT(".");
+			}
 			if (Weather && Weather->GetActiveManifestation() != EHoeManifestationType::None)
 			{
 				Page.DetailText += FString::Printf(TEXT("\n\nСейчас идёт Явление: %s"), AHoeManifestationSite::GetTypeName(Weather->GetActiveManifestation()));
@@ -861,6 +877,7 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeRailSwitch", TEXT("Перевести стрелку") },
 		{ "HoeStationSignal", TEXT("Колокол станции") },
 		{ "HoeTrainControlLever", TEXT("Рычаг хода") },
+		{ "HoeDriverSeat", TEXT("Сесть за регулятор") },
 		{ "HoeTrainMap", TEXT("Карта путей: выбрать станцию") },
 		{ "HoeResourceNodeVein", TEXT("Добыть жилу") },
 		{ "HoeResourceNode", TEXT("Добыть латунь") },

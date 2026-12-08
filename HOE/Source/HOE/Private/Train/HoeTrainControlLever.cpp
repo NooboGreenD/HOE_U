@@ -2,6 +2,7 @@
 #include "Character/HoeCharacter.h"
 #include "Train/HoeTrainSegment.h"
 #include "Weather/HoeWeatherDirector.h"
+#include "World/HoeWorldClock.h"
 
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -82,6 +83,10 @@ void AHoeTrainControlLever::Interact(APawn* Interactor)
 			: TEXT("");
 		Forecast = FString::Printf(TEXT("Барометр Резонанса (Дар Межевой): [%s%s] — %s"),
 			AHoeWeatherDirector::GetStateName(State), *ManifPart, Note);
+		if (const AHoeWorldClock* Clock = AHoeWorldClock::Find(GetWorld()))
+		{
+			Forecast += TEXT(". Прогноз: ") + Clock->FormatForecast();
+		}
 	}
 
 	UE_LOG(LogHoeBarometer, Log, TEXT("[HOE] %s"), *Forecast);

@@ -4,6 +4,7 @@
 #include "Campaign/HoeCampaignChronicleBoard.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Train/HoeCompartmentRack.h"
+#include "Train/HoeDriverSeat.h"
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationHub.h"
@@ -65,6 +66,7 @@ void AHoeTrainSegment::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 	DOREPLIFETIME(AHoeTrainSegment, TrainState);
 	DOREPLIFETIME(AHoeTrainSegment, ReplicatedDistanceCm);
 	DOREPLIFETIME(AHoeTrainSegment, ReplicatedSpeedCmPerSec);
+	DOREPLIFETIME(AHoeTrainSegment, Regulator);
 	DOREPLIFETIME(AHoeTrainSegment, CurrentSubzoneIndex);
 }
 
@@ -230,6 +232,15 @@ void AHoeTrainSegment::BeginPlay()
 		}
 	}
 
+	// Кресло машиниста в кабине паровоза.
+	if (AHoeTrainCar* Engine = FindLocomotive())
+	{
+		if (AHoeDriverSeat* Seat = World->SpawnActor<AHoeDriverSeat>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			Seat->AttachToEngine(*this, *Engine);
+		}
+	}
+
 	// Мебель едет вместе с вагонами: иначе навмеш перестраивался бы под поездом на всём пути.
 	for (const AHoeTrainCar* Car : Cars)
 	{
@@ -263,6 +274,7 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 		return;
 	}
 
+	Regulator = RegulatorNotches;
 	if (TrainState == EHoeTrainState::Docked)
 	{
 		bOnWay = bViaHome = false;
@@ -287,6 +299,7 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 	}
 	else if (TrainState == EHoeTrainState::Departing || TrainState == EHoeTrainState::Cruising)
 	{
+		Regulator = 0;
 		TrainState = EHoeTrainState::Halted;
 		OnRep_TrainState();
 		const FVector SoundPos = (Cars.Num() > 0 && Cars[0]) ? Cars[0]->GetActorLocation() : GetActorLocation();
@@ -304,6 +317,33 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 			1.05f,
 			EHoeTactileImpulse::ResonanceTremor,
 			950.0f);
+	}
+}
+
+void AHoeTrainSegment::MoveRegulator(int32 Notches)
+{
+	const int32 Wanted = FMath::Clamp(Regulator + Notches, 0, RegulatorNotches);
+	// К перрону состав подходит сам.
+	if (!HasAuthority() || Wanted == Regulator || TrainState == EHoeTrainState::Braking)
+	{
+		return;
+	}
+	const bool bStart = Regulator == 0;
+	if (bStart || Wanted == 0)
+	{
+		RequestDepartOrToggleStop();
+	}
+	Regulator = Wanted;
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Регулятор: %d из %d"), Regulator, RegulatorNotches);
+}
+
+void AHoeTrainSegment::SetDriven(bool bInDriven)
+{
+	bDriven = bInDriven;
+	// Без машиниста состав идёт полным ходом, как шёл.
+	if (!bDriven && Regulator > 0)
+	{
+		Regulator = RegulatorNotches;
 	}
 }
 
@@ -331,7 +371,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 			ReplicatedSpeedCmPerSec = 0.0f;
 			ReplicatedDistanceCm = TripStartCm;
 			LocalDistanceCm = TripStartCm;
-			if (S.bTrainAutoLoop || !Destination.IsEmpty())
+			if (!bDriven && (S.bTrainAutoLoop || !Destination.IsEmpty()))
 			{
 				DockDwellElapsed += DeltaTime;
 				if (DockDwellElapsed >= FMath::Max(1.0f, S.TrainStationDwellSeconds))
@@ -344,8 +384,11 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		case EHoeTrainState::Departing:
 		case EHoeTrainState::Cruising:
 		{
-			ReplicatedSpeedCmPerSec = FMath::Min(CruiseSpeed, ReplicatedSpeedCmPerSec + Accel * DeltaTime);
-			if (TrainState == EHoeTrainState::Departing && ReplicatedSpeedCmPerSec >= CruiseSpeed * 0.95f)
+			const float Wanted = CruiseSpeed * FMath::Max(1, Regulator) / RegulatorNotches;
+			ReplicatedSpeedCmPerSec = ReplicatedSpeedCmPerSec > Wanted
+				? FMath::Max(Wanted, ReplicatedSpeedCmPerSec - Accel * DeltaTime)
+				: FMath::Min(Wanted, ReplicatedSpeedCmPerSec + Accel * DeltaTime);
+			if (TrainState == EHoeTrainState::Departing && ReplicatedSpeedCmPerSec >= Wanted * 0.95f)
 			{
 				TrainState = EHoeTrainState::Cruising;
 			}
@@ -854,6 +897,7 @@ void AHoeTrainSegment::ArriveAtStop()
 	TripTravelledCm = 0.0f;
 	DockDwellElapsed = 0.0f;
 	ReplicatedSpeedCmPerSec = 0.0f;
+	Regulator = 0;
 	ReplicatedDistanceCm = TripStartCm;
 	LocalDistanceCm = TripStartCm;
 	CurrentSubzoneIndex = 0;

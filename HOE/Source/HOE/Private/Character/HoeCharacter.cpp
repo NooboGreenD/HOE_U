@@ -47,6 +47,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeContractBoard.h"
+#include "Train/HoeDriverSeat.h"
 #include "Train/HoeTrainMap.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Contracts/HoeSurveyBeacon.h"
@@ -637,7 +638,42 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 
 void AHoeCharacter::OnMoveForward(const FInputActionValue& Value)
 {
+	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
+	{
+		Seat->HandleRegulatorInput(Value.Get<float>());
+		return;
+	}
 	AddMovementInput(GetActorForwardVector(), Value.Get<float>());
+}
+
+void AHoeCharacter::Jump()
+{
+	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
+	{
+		Seat->HandleWhistleInput();
+		return;
+	}
+	Super::Jump();
+}
+
+void AHoeCharacter::ApplyDriverView(const AHoeDriverSeat* Seat)
+{
+	if (!CameraBoom)
+	{
+		return;
+	}
+	CameraBoom->TargetArmLength = Seat ? Seat->GetCameraArm() : GetDefault<AHoeCharacter>()->CameraBoom->TargetArmLength;
+	CameraBoom->bDoCollisionTest = Seat == nullptr;
+	CameraBoom->bEnableCameraLag = false;
+	// Из кабины своё тело не загораживает окно.
+	const bool bHideBody = Seat && !Seat->IsOutsideView();
+	ForEachComponent<UPrimitiveComponent>(true, [bHideBody](UPrimitiveComponent* Part) { Part->SetOwnerNoSee(bHideBody); });
+	// Камера считается после того, как паровоз сдвинулся.
+	if (Seat)
+	{
+		CameraBoom->AddTickPrerequisiteActor(Seat->GetAttachParentActor());
+	}
+	ApplyCameraAimState();
 }
 
 void AHoeCharacter::OnMoveRight(const FInputActionValue& Value)
@@ -811,7 +847,10 @@ void AHoeCharacter::OnParry(const FInputActionValue& Value)
 
 void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 {
-	Combat->TryDodge(GetLastMovementInputVector());
+	if (!AHoeDriverSeat::FindUnder(this))
+	{
+		Combat->TryDodge(GetLastMovementInputVector());
+	}
 }
 
 void AHoeCharacter::OnDebugSpawnDummy(const FInputActionValue& Value)
@@ -2195,7 +2234,12 @@ void AHoeCharacter::ApplyLocalTactileImpulse(EHoeTactileImpulse Impulse, float I
 
 void AHoeCharacter::GetDesiredCameraBase(FVector& OutOffset, float& OutFov) const
 {
-	if (bRifleAiming && Combat && Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
+	if (const AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
+	{
+		OutOffset = Seat->GetCameraOffset();
+		OutFov = 78.0f;
+	}
+	else if (bRifleAiming && Combat && Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
 	{
 		// Стрелковый зум ×2.2 от третьего лица (овер-плечо FOV 32°, без 1PP — docs/04 §1).
 		OutOffset = FVector(45.0f, 52.0f, 36.0f);
@@ -2297,6 +2341,11 @@ void AHoeCharacter::TickTactileCameraSpring()
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)
 {
+	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
+	{
+		Seat->ToggleView();
+		return;
+	}
 	// Сеть: спавн пары зон — сервер; пройти из зоны в зону = handoff.
 	SpawnDebugActorOrServer(AHoeZonePairTest::StaticClass(), 450.0f, false);
 }

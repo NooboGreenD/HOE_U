@@ -77,6 +77,15 @@ public:
 	bool FindPlan(const FString& Title, FHoeTrainPlan& Out) const;
 	float GetCruiseSpeedCm() const;
 
+	/** Регулятор паровоза от 0 до RegulatorNotches: доля полного хода. Его двигает машинист (AHoeDriverSeat). */
+	static constexpr int32 RegulatorNotches = 4;
+	int32 GetRegulator() const { return Regulator; }
+	float GetSpeedCm() const { return ReplicatedSpeedCmPerSec; }
+	/** Сервер: сдвинуть регулятор. С нуля состав трогается, на нуле останавливается там, где едет. */
+	void MoveRegulator(int32 Notches);
+	/** Сервер: машинист сел или встал. С машинистом состав сам от перрона не уходит. */
+	void SetDriven(bool bInDriven);
+
 	/** Станция, у которой стоит поезд; nullptr в пути (сервер). */
 	AHoeStationHub* GetDockedHub() const;
 
@@ -152,6 +161,7 @@ private:
 	FString Destination;
 
 	/** Сервер: маршрут уже ведёт к Destination или пока только к узлу Бор-Пассажа. */
+	bool bDriven = false;
 	bool bOnWay = false;
 	bool bViaHome = false;
 	float PlanElapsed = 0.0f;
@@ -174,6 +184,9 @@ private:
 
 	UPROPERTY(Replicated)
 	float ReplicatedSpeedCmPerSec = 0.0f;
+
+	UPROPERTY(Replicated)
+	int32 Regulator = 0;
 
 	UPROPERTY(ReplicatedUsing = OnRep_SubzoneIndex)
 	int32 CurrentSubzoneIndex = 0;

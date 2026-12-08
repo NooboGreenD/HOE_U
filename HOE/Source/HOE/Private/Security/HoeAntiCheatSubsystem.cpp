@@ -538,7 +538,8 @@ void UHoeAntiCheatSubsystem::CheckCharacter(ACharacter* Char, FHoeAcPlayerTrack&
 	const AActor* BaseActor = BaseComp ? BaseComp->GetOwner() : nullptr;
 	const FVector BaseLoc = BaseActor ? BaseActor->GetActorLocation() : FVector::ZeroVector;
 
-	if (!Track.bHasSample || Now < Track.GraceUntil)
+	// Прикреплённого игрока везёт сервер: сани, канатка, кресло машиниста.
+	if (!Track.bHasSample || Now < Track.GraceUntil || Char->GetAttachParentActor())
 	{
 		ResetBaseline(Track, Loc, Now, BaseActor, BaseLoc);
 		return;

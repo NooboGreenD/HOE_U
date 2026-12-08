@@ -57,6 +57,7 @@
 | `bld-steppe-fort-station.jpg` | Станция-крепость (`e-steppe-fort-station`) | Степь Колесниц; стены понижены, бастионы ещё округлые |
 | `bld-marsh-peat-oven.jpg` | Торфяная печь-амбар (`e-marsh-peat-oven`) | Туманные марши |
 | `bld-synod-seal.jpg` | Печать Ковчега — знак Синода | канон [18 §1.5](../../18_building_style_guide.md) |
+| `bld-artel-sign.jpg` | «Колокол в петле» — знак Дорожной артели «Вечный Состав» | канон [18 §1.5](../../18_building_style_guide.md) |
 | `bld-home-lineman-hut.jpg` | Будка обходчика (`home-lineman-hut`) | жильё игрока, магистраль |
 | `bld-home-bor-homestead.jpg` | Хутор-усадьба (`home-bor-homestead`) | жильё игрока, Пепельный бор |
 | `bld-home-stuzhen-workshop.jpg` | Дом-мастерская Жестянщика (`home-stuzhen-workshop`) | жильё игрока, Стужень |
