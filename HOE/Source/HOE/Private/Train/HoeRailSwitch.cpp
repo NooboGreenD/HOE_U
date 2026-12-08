@@ -2,9 +2,11 @@
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Train/HoeRailNetwork.h"
+#include "Train/HoeTrainSegment.h"
 
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -40,6 +42,10 @@ void AHoeRailSwitch::Interact(APawn* Interactor)
 	}
 	Network->CycleSwitch(Section);
 	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(GetWorld(), EHoeSoundCue::StationBell, GetActorLocation(), 0.8f);
+	const TActorIterator<AHoeTrainSegment> Train(GetWorld());
+	const FString Destination = Train ? Train->GetDestination() : FString();
+	const FString When = Destination.IsEmpty() ? FString(TEXT("Поезд пойдёт так со следующего отправления"))
+		: FString::Printf(TEXT("Поезд ведут по карте к станции «%s», стрелка подействует после неё"), *Destination);
 	AHoeCharacter::NotifyActorToast(Interactor, 166, 5.0f, FColor::Cyan,
-		FString::Printf(TEXT("Стрелка переведена: %s. Поезд пойдёт так со следующего отправления"), *Network->GetSelectedTitle(Section)));
+		FString::Printf(TEXT("Стрелка переведена: %s. %s"), *Network->GetSelectedTitle(Section), *When));
 }

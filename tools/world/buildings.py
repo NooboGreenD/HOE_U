@@ -84,6 +84,7 @@ FURNISH = {
     "Сушильный навес": ["woodstack*4"], "Смоляные печи-ямы": ["pit/fire", "pit/fire2", "vein/vein"],
     "Контора сплава": ["desk/table", "desk", "shelf*2", "bench*2", "cupboard", "chest", "coats", "cloth"], "Склад багров": ["tools", "rope*2", "chest/chest"],
     "Причал": ["winch/wheel"], "Караульная": ["desk/npc", "bench*2", "coats"], "Оружейная": ["weapons*3", "chest/chest"],
+    "Общая спальня": ["bunk*12", "chest*3", "coats", "bench*2"], "Трапезная": ["table*2", "bench*3", "shelf", "corner"],
     "Кубрик": ["bunk*8", "chest*2", "bench*2"], "Камера": ["bunk", "bench", "vein/vein"],
 }
 # Запас для остальных зданий каталога: по роли комнаты.
@@ -455,7 +456,7 @@ def catalog():
 
 
 W05 = {"Izba": "w-bor-izba", "Tavern": "arch-tavern", "Store": "arch-shop", "Infirmary": "arch-infirmary", "Chapel": "arch-chapel", "Forge": "arch-forge",
-       "Warehouse": "arch-warehouse", "TarHouse": "w-bor-tar", "RaftOffice": "w-bor-raft-office"}
+       "Warehouse": "arch-warehouse", "Hostel": "w-kapishche-hostel", "TarHouse": "w-bor-tar", "RaftOffice": "w-bor-raft-office"}
 
 
 def load(table=None):

@@ -25,6 +25,7 @@
 #include "UI/SHoeBook.h"
 #include "UI/SHoeMap.h"
 #include "Train/HoeRailNetwork.h"
+#include "Train/HoeTrainMap.h"
 #include "World/HoeDistrictMap.h"
 
 #include "CanvasItem.h"
@@ -41,6 +42,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
+#include "TextureResource.h"
 #include "UObject/ConstructorHelpers.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeDistrict, Log, All);
@@ -97,6 +99,11 @@ void AHoeHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 bool AHoeHUD::OpenStand(const AHoeInteractable& Stand)
 {
+	if (const AHoeTrainMap* WallMap = Cast<AHoeTrainMap>(&Stand))
+	{
+		OpenMap(WallMap);
+		return true;
+	}
 	const EHoeBookPage Page = HoeBook::GetStandPage(Stand);
 	if (Page == EHoeBookPage::Count)
 	{
@@ -173,13 +180,19 @@ void AHoeHUD::ToggleMap()
 		CloseMap();
 		return;
 	}
+	OpenMap(nullptr);
+}
+
+void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap)
+{
 	APawn* Pawn = GetOwningPawn();
 	const AHoeDistrictMap* Map = FindDistrictMap();
-	if (!Pawn || !Map || !Map->HasMap() || !GetWorld()->GetGameViewport() || !PlayerOwner || Book.IsValid())
+	if (!Pawn || !Map || !Map->HasMap() || !GetWorld()->GetGameViewport() || !PlayerOwner || Book.IsValid() || MapWindow.IsValid())
 	{
 		return;
 	}
 	SAssignNew(MapWindow, SHoeMap, Pawn, Map, MapGoal)
+		.WallMap(WallMap)
 		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseMap));
 	ShowWindow(MapWindow.ToSharedRef());
 }
@@ -429,7 +442,11 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	};
 	if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 	{
-		if (Weather->GetState() != EHoeResonanceState::Calm)
+		if (Weather->GetState() != EHoeResonanceState::Calm && Weather->GetStateAt(Character.GetActorLocation()) == EHoeResonanceState::Calm)
+		{
+			DrawAlert(FString::Printf(TEXT("%s вокруг, но огни держат Покой"), AHoeWeatherDirector::GetStateName(Weather->GetState())), FLinearColor(1.0f, 0.62f, 0.22f));
+		}
+		else if (Weather->GetState() != EHoeResonanceState::Calm)
 		{
 			const FString Site = Weather->GetActiveManifestation() != EHoeManifestationType::None
 				? FString::Printf(TEXT(" · %s"), AHoeManifestationSite::GetTypeName(Weather->GetActiveManifestation())) : FString();

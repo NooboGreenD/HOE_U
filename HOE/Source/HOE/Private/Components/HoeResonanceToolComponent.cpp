@@ -621,7 +621,7 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 		if (const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 				UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
 		{
-			if (Director->GetState() != EHoeResonanceState::Calm)
+			if ((GetOwner() ? Director->GetStateAt(GetOwner()->GetActorLocation()) : Director->GetState()) != EHoeResonanceState::Calm)
 			{
 				WeatherHeatMult *= 1.2f;
 				bHighResonance = true;

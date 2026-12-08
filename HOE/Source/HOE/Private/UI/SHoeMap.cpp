@@ -1,9 +1,12 @@
 #include "UI/SHoeMap.h"
 #include "UI/HoeUiArt.h"
 
+#include "Character/HoeCharacter.h"
 #include "Components/HoeHealthComponent.h"
+#include "Economy/HoeEconomyTypes.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationHub.h"
+#include "Train/HoeTrainMap.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
 
@@ -21,6 +24,8 @@ namespace
 	constexpr double MapBorder = 14.0;
 	/** На листе нужна одна точка пути из десяти: они стоят через 20 м. */
 	constexpr int32 RailStep = 10;
+	/** Отошёл от стены дальше: окно закрывается. */
+	constexpr double WallMapReachCm = 450.0;
 	const FLinearColor MapBrass(0.42f, 0.27f, 0.10f);
 	const FLinearColor MapPaper(0.80f, 0.70f, 0.50f);
 
@@ -114,6 +119,8 @@ void SHoeMap::Construct(const FArguments& InArgs, APawn* InPawn, const AHoeDistr
 	Map = InMap;
 	Goal = InGoal;
 	OnClose = InArgs._OnClose;
+	WallMap = InArgs._WallMap;
+	bChoosing = InArgs._WallMap != nullptr;
 	SetClipping(EWidgetClipping::ClipToBounds);
 
 	const UHoeHealthComponent* Health = InPawn->FindComponentByClass<UHoeHealthComponent>();
@@ -148,7 +155,44 @@ void SHoeMap::Construct(const FArguments& InArgs, APawn* InPawn, const AHoeDistr
 	}
 	// Сразу видно окрестности игрока и соседние провинции.
 	Center = FVector2D(InPawn->GetActorLocation());
-	Zoom = 2.5;
+	Zoom = bChoosing ? 1.0 : 2.5;
+}
+
+FString SHoeMap::FindStation(const FGeometry& Geometry) const
+{
+	const FView View = GetView(Geometry);
+	FString Found;
+	double Best = 26.0;
+	for (const FHoeMapItem& Item : Items)
+	{
+		const double Distance = FVector2D::Distance(View.ToLocal(Item.Location), Mouse);
+		if (Item.Kind == EHoeMapMarkKind::Station && View.Contains(Mouse) && Distance < Best)
+		{
+			Best = Distance;
+			Found = Item.Title;
+		}
+	}
+	return Found;
+}
+
+void SHoeMap::RefreshPlan()
+{
+	PlanLines.Reset();
+	PlanCm = 0.0;
+	const AHoeTrainMap* Stand = WallMap.Get();
+	const AHoeTrainSegment* Train = Stand ? Stand->GetTrainSegment() : nullptr;
+	if (!Train)
+	{
+		return;
+	}
+	bPointedHere = !Pointed.IsEmpty() && Train->GetTrainState() == EHoeTrainState::Docked && Train->GetStopTitle() == Pointed;
+	FHoeTrainPlan Plan;
+	if (!bPointedHere && Train->FindPlan(Pointed.IsEmpty() ? Train->GetDestination() : Pointed, Plan))
+	{
+		PlanLines = Plan.Lines;
+		PlanCm = Plan.LengthCm;
+		PlanMinutes = Plan.LengthCm / Train->GetCruiseSpeedCm() / 60.0;
+	}
 }
 
 SHoeMap::FView SHoeMap::GetView(const FGeometry& Geometry) const
@@ -198,11 +242,21 @@ void SHoeMap::Tick(const FGeometry& Geometry, const double Now, const float Delt
 		return;
 	}
 	LastHealth = Health ? Health->GetCurrent() : 0.0f;
+	if (bChoosing && (!WallMap.IsValid() || FVector::Dist(WallMap->GetActorLocation(), Owner->GetActorLocation()) > WallMapReachCm))
+	{
+		OnClose.ExecuteIfBound();
+		return;
+	}
 	ClampCenter(Geometry);
 	if (Now >= NextGather)
 	{
 		NextGather = Now + 0.25;
 		Items = HoeMap::Gather(*Owner->GetWorld(), *Map);
+		if (bChoosing)
+		{
+			Pointed = FindStation(Geometry);
+			RefreshPlan();
+		}
 	}
 }
 
@@ -264,12 +318,26 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 		FSlateDrawElement::MakeLines(Out, Layer + 5, Geometry.ToPaintGeometry(), Points, ESlateDrawEffect::None, FLinearColor(0.55f, 0.05f, 0.03f), true, 2.0f);
 	}
 
+	// Дорога, которой пойдёт состав.
+	for (const int32 Line : PlanLines)
+	{
+		Points.Reset();
+		for (const FVector2D& Point : Rails.IsValidIndex(Line) ? Rails[Line] : TArray<FVector2D>())
+		{
+			Points.Add(FVector2f(View.ToLocal(Point)));
+		}
+		FSlateDrawElement::MakeLines(Out, Layer + 5, Geometry.ToPaintGeometry(), Points, ESlateDrawEffect::None, FLinearColor(0.95f, 0.50f, 0.05f), true, 6.0f);
+	}
+	const AHoeTrainSegment* Train = WallMap.IsValid() ? WallMap->GetTrainSegment() : nullptr;
+	const FString Destination = Train ? Train->GetDestination() : FString();
+
 	// Издали видны провинции, ближе районы.
 	if (Zoom < 5.0)
 	{
 		for (const FHoeMapMark& Title : Data->Provinces)
 		{
-			Label(Layer + 6, View.ToLocal(Title.Location), Title.Title.ToUpper(), true, 18 + FMath::RoundToInt32(Zoom * 2.0), HoeUiArt::Ink, 0.5, true);
+			Label(Layer + 6, View.ToLocal(Title.Location), Title.Title.ToUpper(), true, 18 + FMath::RoundToInt32(Zoom * 2.0),
+				HoeUiArt::Ink.CopyWithNewOpacity(bChoosing ? 0.3f : 1.0f), 0.5, !bChoosing);
 		}
 	}
 	else
@@ -300,10 +368,25 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 		{
 			continue;
 		}
-		Icon(Layer + (IsMainMark(Item.Kind) ? 8 : 7), At, GetIconSize(Item.Kind), GetBrush(Item.Kind));
-		if (Item.Kind == EHoeMapMarkKind::Station && Zoom >= 2.0)
+		const bool bStation = Item.Kind == EHoeMapMarkKind::Station;
+		const bool bMarked = bChoosing && bStation && (Item.Title == Pointed || Item.Title == Destination);
+		// Когда выбирают станцию, остальные метки только мешают.
+		if (bChoosing && !bStation && Item.Kind != EHoeMapMarkKind::Train)
 		{
-			Label(Layer + 8, At + FVector2D(20.0, 0.0), Item.Title, false, 13, HoeUiArt::Ink, 0.0, true);
+			continue;
+		}
+		Icon(Layer + (IsMainMark(Item.Kind) ? 8 : 7), At, GetIconSize(Item.Kind) * (bMarked ? 1.35 : 1.0), GetBrush(Item.Kind));
+		if (bStation && (bChoosing || Zoom >= 2.0))
+		{
+			// Справа вплотную соседняя станция: подпись уходит влево.
+			const bool bLeft = Shown.ContainsByPredicate([&](const FHoeMapItem& Other)
+			{
+				const FVector2D Gap = View.ToLocal(Other.Location) - At;
+				return Other.Kind == EHoeMapMarkKind::Station && Gap.X > 1.0 && Gap.X < 130.0 && FMath::Abs(Gap.Y) < 18.0;
+			});
+			const double Side = bMarked ? 26.0 : 20.0;
+			Label(Layer + 8, At + FVector2D(bLeft ? -Side : Side, 0.0), Item.Title, false, bMarked ? 16 : 13,
+				bChoosing && Item.Title == Destination ? FLinearColor(0.55f, 0.05f, 0.03f) : HoeUiArt::Ink, bLeft ? 1.0 : 0.0, true);
 		}
 		const double Distance = FVector2D::Distance(At, Mouse);
 		if (Distance < HoveredDistance)
@@ -325,7 +408,14 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 
 	if (Hovered)
 	{
-		const FString Text = FString::Printf(TEXT("%s · %s"), *Hovered->Title, *HoeMap::FormatDistance(FVector2D::Distance(Here, Hovered->Location)));
+		FString Text = FString::Printf(TEXT("%s · %s"), *Hovered->Title, *HoeMap::FormatDistance(FVector2D::Distance(Here, Hovered->Location)));
+		if (bChoosing && Hovered->Title == Pointed)
+		{
+			Text = bPointedHere ? FString::Printf(TEXT("%s · состав стоит здесь"), *Pointed)
+				: PlanCm <= 0.0 ? FString::Printf(TEXT("%s · отсюда нет пути"), *Pointed)
+				: FString::Printf(TEXT("%s · путь %s, около %d мин%s"), *Pointed, *HoeMap::FormatDistance(PlanCm), FMath::Max(1, FMath::RoundToInt32(PlanMinutes)),
+					Pointed == Destination ? TEXT(" · щелчок снимет назначение") : TEXT(""));
+		}
 		const FVector2D Extent(Measure->Measure(Text, HoeUiArt::GetFont(false, 14)));
 		FVector2D Min = Mouse + FVector2D(18.0, -14.0 - Extent.Y);
 		Min.X = FMath::Min(Min.X, View.Min.X + View.Size.X - Extent.X - 24.0);
@@ -342,7 +432,13 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	Box(Layer + 10, BannerMin, BannerSize, Banner.Get(), FLinearColor::White);
 	Label(Layer + 11, BannerMin + FVector2D(BannerSize.X * 0.5, 58.0), Data->MapTitle, true, 24, HoeUiArt::Ink, 0.5, false);
 	const int32 Index = Data->FindDistrict(Owner->GetActorLocation());
-	if (Data->Districts.IsValidIndex(Index))
+	if (bChoosing)
+	{
+		Label(Layer + 11, BannerMin + FVector2D(BannerSize.X * 0.5, 90.0),
+			Destination.IsEmpty() ? FString(TEXT("Куда вести состав? Выберите станцию")) : FString::Printf(TEXT("Состав идёт к станции «%s»"), *Destination),
+			false, 13, HoeUiArt::Ink, 0.5, false);
+	}
+	else if (Data->Districts.IsValidIndex(Index))
 	{
 		const FHoeDistrict& District = Data->Districts[Index];
 		Label(Layer + 11, BannerMin + FVector2D(BannerSize.X * 0.5, 90.0), FString::Printf(TEXT("Вы здесь: %s, %s"), *District.Province, *District.Title),
@@ -351,7 +447,8 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 
 	// Условные знаки и масштаб.
 	constexpr double Row = 34.0;
-	const FVector2D KeySize(250.0, 100.0 + Row * (UE_ARRAY_COUNT(Legend) + 1));
+	const int32 Signs = bChoosing ? 2 : UE_ARRAY_COUNT(Legend);     // поезд и станция стоят в списке первыми
+	const FVector2D KeySize(250.0, 100.0 + Row * (Signs + 1));
 	const FVector2D KeyMin = View.Min + View.Size - KeySize - FVector2D(18.0, 18.0);
 	Box(Layer + 10, KeyMin - FVector2D(4.0, 4.0), KeySize + FVector2D(8.0, 8.0), &Fill, MapBrass);
 	Box(Layer + 11, KeyMin, KeySize, Paper.Get(), FLinearColor::White);
@@ -359,7 +456,7 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	FVector2D At = KeyMin + FVector2D(30.0, 60.0);
 	Icon(Layer + 12, At, 30.0, Player.Get());
 	Label(Layer + 12, At + FVector2D(26.0, 0.0), TEXT("Вы"), false, 13, HoeUiArt::Ink, 0.0, false);
-	for (const EHoeMapMarkKind Kind : Legend)
+	for (const EHoeMapMarkKind Kind : MakeArrayView(Legend, Signs))
 	{
 		At.Y += Row;
 		Icon(Layer + 12, At, 28.0, GetBrush(Kind));
@@ -375,14 +472,15 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	Label(Layer + 12, RulerMin + FVector2D(0.0, -12.0), HoeMap::FormatDistance(Ruler), false, 11, HoeUiArt::Ink, 0.0, false);
 
 	Label(Layer + 10, FVector2D(Geometry.GetLocalSize().X * 0.5, View.Min.Y + View.Size.Y + MapBorder + 18.0),
-		TEXT("Колесо: масштаб    Левая кнопка: двигать    Правая: поставить или снять метку    Пробел: к себе    M: закрыть"), false, 12, MapPaper, 0.5, false);
+		bChoosing ? TEXT("Щелчок по станции: вести туда состав    Колесо: масштаб    Левая кнопка: двигать    Пробел: к себе    E: закрыть")
+			: TEXT("Колесо: масштаб    Левая кнопка: двигать    Правая: поставить или снять метку    Пробел: к себе    M: закрыть"), false, 12, MapPaper, 0.5, false);
 	return Layer + 17;
 }
 
 FReply SHoeMap::OnKeyDown(const FGeometry& Geometry, const FKeyEvent& Event)
 {
 	const FKey Key = Event.GetKey();
-	if (Key == EKeys::M || Key == EKeys::Escape)
+	if (Key == EKeys::M || Key == EKeys::Escape || (bChoosing && Key == EKeys::E && !Event.IsRepeat()))
 	{
 		OnClose.ExecuteIfBound();
 	}
@@ -400,12 +498,24 @@ FReply SHoeMap::OnMouseButtonDown(const FGeometry& Geometry, const FPointerEvent
 	FReply Reply = FReply::Handled().SetUserFocus(SharedThis(this), EFocusCause::Mouse);
 	const FView View = GetView(Geometry);
 	const FVector2D Local(Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition()));
+	if (bChoosing && Event.GetEffectingButton() == EKeys::LeftMouseButton)
+	{
+		Mouse = Local;
+		const FString Station = FindStation(Geometry);
+		AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn.Get());
+		if (!Station.IsEmpty() && Character && WallMap.IsValid())
+		{
+			Character->ServerUseStand(const_cast<AHoeTrainMap*>(WallMap.Get()), EHoeEconomyOpMode::Acquire, FName(*Station), 0);
+			OnClose.ExecuteIfBound();
+			return FReply::Handled();
+		}
+	}
 	if (Event.GetEffectingButton() == EKeys::LeftMouseButton)
 	{
 		bDragging = true;
 		Reply.CaptureMouse(SharedThis(this));
 	}
-	else if (Event.GetEffectingButton() == EKeys::RightMouseButton && View.Contains(Local))
+	else if (Event.GetEffectingButton() == EKeys::RightMouseButton && !bChoosing && View.Contains(Local))
 	{
 		// Щелчок по своей метке снимает её.
 		if (Goal->IsSet() && FVector2D::Distance(View.ToLocal(Goal->GetValue()), Local) < 20.0)
@@ -440,6 +550,15 @@ FReply SHoeMap::OnMouseMove(const FGeometry& Geometry, const FPointerEvent& Even
 		ClampCenter(Geometry);
 	}
 	Mouse = Local;
+	if (bChoosing)
+	{
+		const FString Station = FindStation(Geometry);
+		if (Station != Pointed)
+		{
+			Pointed = Station;
+			RefreshPlan();
+		}
+	}
 	return FReply::Handled();
 }
 

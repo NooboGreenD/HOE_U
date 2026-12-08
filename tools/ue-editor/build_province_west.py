@@ -156,7 +156,9 @@ def build_map_sheet(a, t):
     a.set_editor_property("map_title", MAP_TITLE)
     a.set_editor_property("map_origin", unreal.Vector2D(wt.X0, wt.Y0))
     a.set_editor_property("map_size", unreal.Vector2D(wt.NX * wt.COMPONENT, wt.NY * wt.COMPONENT))
-    kinds = {"ring": "VILLAGE", "river": "VILLAGE", "harbour": "TOWN", "toll": "LANDMARK", "shrine": "LANDMARK"}
+    kinds = {"ring": "VILLAGE", "river": "VILLAGE", "harbour": "TOWN", "toll": "LANDMARK", "shrine": "LANDMARK",
+             "posad": "TOWN", "ostrog": "LANDMARK", "fishers": "VILLAGE", "watch": "LANDMARK",
+             "castle": "TOWN", "croft": "VILLAGE"}
     marks = [map_mark(s.title, kinds[s.kind], s.origin) for s in ws.build(t) if s.kind in kinds]
     marks += [map_mark(SHARD_TITLES.get(p.code(*q), "Осколок"), "SHARD", p.to_ue(*q)) for q in west.SHARDS]
     marks += [map_mark("Шпиль-реликварий", "LANDMARK", p.to_ue(*q[:2])) for q in west.ISLES]

@@ -123,7 +123,7 @@ void AHoeMycoBearEnemy::AttackCycle()
 		if (const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 				UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 		{
-			bHighResonance = (Director->GetState() != EHoeResonanceState::Calm);
+			bHighResonance = (Director->GetStateAt(GetActorLocation()) != EHoeResonanceState::Calm);
 		}
 
 		const APawn* Player = FindNearestPlayerPawn();

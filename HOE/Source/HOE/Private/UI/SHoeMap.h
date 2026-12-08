@@ -5,6 +5,7 @@
 #include "Widgets/SLeafWidget.h"
 
 class AHoeDistrictMap;
+class AHoeTrainMap;
 class APawn;
 enum class EHoeMapMarkKind : uint8;
 
@@ -29,11 +30,13 @@ namespace HoeMap
 	FString FormatDistance(double Cm);
 }
 
-/** Карта материка на весь экран (docs/40 §5): колесо меняет масштаб, левая кнопка двигает, правая ставит свою метку. */
+/** Карта материка на весь экран (docs/40 §5): колесо меняет масштаб, левая кнопка двигает, правая ставит свою метку.
+ * У карты путей в вагоне (docs/41 §4.2) щелчок по станции выбирает, куда вести состав. */
 class SHoeMap : public SLeafWidget
 {
 public:
-	SLATE_BEGIN_ARGS(SHoeMap) {}
+	SLATE_BEGIN_ARGS(SHoeMap) : _WallMap(nullptr) {}
+		SLATE_ARGUMENT(const AHoeTrainMap*, WallMap)
 		SLATE_EVENT(FSimpleDelegate, OnClose)
 	SLATE_END_ARGS()
 
@@ -68,6 +71,20 @@ private:
 	FView GetView(const FGeometry& Geometry) const;
 	void ClampCenter(const FGeometry& Geometry);
 	const FSlateBrush* GetBrush(EHoeMapMarkKind Kind) const;
+
+	/** Станция под указателем, когда выбирают назначение поезда. */
+	FString FindStation(const FGeometry& Geometry) const;
+	void RefreshPlan();
+
+	TWeakObjectPtr<const AHoeTrainMap> WallMap;
+	bool bChoosing = false;
+	FString Pointed;
+	/** Поезд уже стоит у Pointed. */
+	bool bPointedHere = false;
+	/** Дорога до Pointed, а без неё до назначения: линии путей, длина и время. */
+	TArray<int32> PlanLines;
+	double PlanCm = 0.0;
+	double PlanMinutes = 0.0;
 
 	TWeakObjectPtr<APawn> Pawn;
 	TWeakObjectPtr<const AHoeDistrictMap> Map;

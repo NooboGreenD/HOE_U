@@ -47,6 +47,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeContractBoard.h"
+#include "Train/HoeTrainMap.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Weather/HoeManifestationSite.h"
@@ -67,6 +68,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/LocalPlayer.h"
 #include "Engine/Engine.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -897,6 +899,12 @@ void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoe
 {
 	if (!UHoeAntiCheatSubsystem::AdmitInteract(this, Target) || !Target || !Target->CanInteract(this))
 	{
+		return;
+	}
+
+	if (AHoeTrainMap* WallMap = Cast<AHoeTrainMap>(Target))
+	{
+		WallMap->ChooseStation(this, Id.IsNone() ? FString() : Id.ToString());
 		return;
 	}
 

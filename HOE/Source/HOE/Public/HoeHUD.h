@@ -7,6 +7,7 @@
 class AHoeDistrictMap;
 class AHoeCharacter;
 class AHoeInteractable;
+class AHoeTrainMap;
 class SHoeBook;
 class SHoeMap;
 class SWidget;
@@ -44,6 +45,8 @@ protected:
 private:
 	void ToggleBook();
 	void ToggleMap();
+	/** WallMap: карта путей в вагоне, по ней выбирают станцию; nullptr: обычная карта. */
+	void OpenMap(const AHoeTrainMap* WallMap);
 	void CloseMap();
 	void ToggleDebugLines();
 

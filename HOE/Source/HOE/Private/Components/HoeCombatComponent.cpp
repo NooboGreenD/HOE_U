@@ -247,8 +247,9 @@ float UHoeCombatComponent::GetWeaponDamageMultiplier() const
 				if (const AHoeWeatherDirector* Dir = Cast<AHoeWeatherDirector>(
 						UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
 				{
-					if (Dir->GetState() == EHoeResonanceState::Manifest) return 1.45f;
-					if (Dir->GetState() == EHoeResonanceState::Alarm)    return 1.25f;
+					const EHoeResonanceState Weather = GetOwner() ? Dir->GetStateAt(GetOwner()->GetActorLocation()) : Dir->GetState();
+					if (Weather == EHoeResonanceState::Manifest) return 1.45f;
+					if (Weather == EHoeResonanceState::Alarm)    return 1.25f;
 				}
 			}
 			return 1.02f;

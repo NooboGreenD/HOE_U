@@ -20,6 +20,7 @@ sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "world")]
 import build_province_west as w  # noqa: E402
 import dress_borpassazh_level as base  # noqa: E402
 import west_meshes as wm  # noqa: E402
+import west_settlements as ws  # noqa: E402
 import west_terrain as wt  # noqa: E402
 
 DIR = "/Game/HOE/World/West"
@@ -146,13 +147,18 @@ def forest_cover(t):
     return out, kinds
 
 
-def fill_map(world, t, plans):
-    obstacles = [stroke(r, 500) for r in t.roads] + [stroke(r, 900) for r in t.rails.values()] + [stroke(r, 2300) for r in t.rivers]
+def fill_map(world, t, plans, fires=()):
+    obstacles = [stroke([q], 900) for q in fires]
+    obstacles += [stroke(r, 500) for r in t.roads] + [stroke(r, 900) for r in t.rails.values()] + [stroke(r, 2300) for r in t.rivers]
     obstacles += [stroke([t.p.to_ue(q[0], q[1])], q[2] * t.p.cm) for q in w.west.TAR_PITS]
     obstacles += [stroke([t.p.to_ue(*q)], GREAT_FAN if t.p.code(*q) == "W01" else 6000) for q in w.west.SHARDS]
     obstacles += [stroke([t.p.to_ue(*q[:2])], 5000) for q in w.west.ISLES]
     obstacles += [stroke([t.p.to_ue(*q)], 2500) for q in w.west.KILNS]
+    code = {p.code: p for p in plans}
+    if {ws.STUZHEN[0], ws.RIDGE[0]} <= set(code):       # просека под канаткой
+        obstacles.append(stroke([q[:2] for q in ws.cable(t, code[ws.STUZHEN[0]], code[ws.RIDGE[0]])], 600))
     for p in plans:
+        obstacles += [stroke(line, 600) for line in p.links]
         obstacles += [stroke([p.to_ue(*q) for q in pts], half * M) for pts, half in p.clear + [(s[0], s[1] + 1.5) for s in p.streets]]
     asset = base.eal.load_asset(MAP_ASSET) if base.eal.does_asset_exist(MAP_ASSET) else None
     if asset is None:

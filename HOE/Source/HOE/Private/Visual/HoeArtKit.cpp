@@ -1,4 +1,5 @@
 #include "Visual/HoeArtKit.h"
+#include "World/HoePulseSled.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -92,11 +93,19 @@ void FHoeArtKit::DressInteractable(AActor* Interactable)
 		{ TEXT("HoeTavernCounter"),          TEXT("SM_Kit_TavernCounter"),    -54.0f, TEXT("") },
 		{ TEXT("HoeInfirmaryTable"),         TEXT("SM_Kit_InfirmaryTable"),   -54.0f, TEXT("") },
 		{ TEXT("HoeTrainControlLever"),      TEXT("SM_Kit_ControlLever"),     -54.0f, TEXT("") },
+		{ TEXT("HoeTrainMap"),               TEXT("SM_Kit_TrainMap"),         0.0f,   TEXT("") },
 		{ TEXT("HoeRailSwitch"),             TEXT("SM_Kit_ControlLever"),     -54.0f, TEXT("") },
 		{ TEXT("HoeStationSignal"),          TEXT("SM_Kit_StationSignal"),    -54.0f, TEXT("") },
 		{ TEXT("HoeCampaignChronicleBoard"), TEXT("SM_Kit_ChronicleBoard"),   -65.0f, TEXT("") },
 		{ TEXT("HoeSurveyBeacon"),           TEXT("SM_Kit_SurveyBeacon"),     0.0f,   TEXT("") },
 		{ TEXT("HoeSynodShrine"),            TEXT("SM_Kit_SynodShrine"),      0.0f,   TEXT("") },
+		{ TEXT("HoeEmberPillar"),            TEXT("SM_Kit_EmberPillar"),      0.0f,   TEXT("") },
+		{ TEXT("HoeCandleStall"),            TEXT("SM_Kit_CandleStall"),      0.0f,   TEXT("") },
+		{ TEXT("HoeLicenceDesk"),            TEXT("SM_Kit_LicenceDesk"),      0.0f,   TEXT("") },
+		{ TEXT("HoeVeinCut"),                TEXT("SM_Kit_VeinCut"),          0.0f,   TEXT("") },
+		{ TEXT("HoePulseSledStop"),          TEXT("SM_Kit_PulseSled"),        0.0f,   TEXT("") },
+		{ TEXT("HoePulseSled"),              TEXT("SM_Kit_PulseSled"),        0.0f,   TEXT("") },
+		{ TEXT("HoeCablewayStop"),           TEXT("SM_Kit_CableCabin"),       0.0f,   TEXT("") },
 		{ TEXT("HoeSteamBarrel"),            TEXT("SM_Kit_SteamBarrel"),      -45.0f, TEXT("") },
 		{ TEXT("HoeSteamVent"),              TEXT("SM_Kit_SteamVent"),        0.0f,   TEXT("") },
 		{ TEXT("HoeResourceNode"),           TEXT("SM_Kit_ResourceNode"),     -30.0f, TEXT("") },
@@ -111,7 +120,11 @@ void FHoeArtKit::DressInteractable(AActor* Interactable)
 	{
 		return;
 	}
-	const FString ClassName = Interactable->GetClass()->GetName();
+	FString ClassName = Interactable->GetClass()->GetName();
+	if (const AHoePulseSledStop* Stop = Cast<AHoePulseSledStop>(Interactable); Stop && Stop->bCableway)
+	{
+		ClassName = TEXT("HoeCablewayStop");        // на канатке ждёт кабина, а не сани
+	}
 	for (const FKitRow& Row : Rows)
 	{
 		if (ClassName != Row.ClassName)

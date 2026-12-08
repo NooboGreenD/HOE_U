@@ -8,6 +8,7 @@
 #include "Train/HoeTrainCar.h"
 #include "Visual/HoeAshwoodAtmosphere.h"
 #include "World/HoeBiomeManager.h"
+#include "World/HoeEmberPillar.h"
 
 #include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
@@ -56,6 +57,11 @@ const TCHAR* AHoeWeatherDirector::GetStateName(EHoeResonanceState State)
 	}
 }
 
+EHoeResonanceState AHoeWeatherDirector::GetStateAt(const FVector& Location) const
+{
+	return (CurrentState != EHoeResonanceState::Calm && AHoeEmberPillar::IsCalmAt(this, Location)) ? EHoeResonanceState::Calm : CurrentState;
+}
+
 void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
 {
 	if (!World)
@@ -66,10 +72,6 @@ void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 		UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()));
-
-	const float BaseScale = (Director && Director->GetState() == EHoeResonanceState::Manifest)
-		? S.ManifestGravityScale
-		: 1.0f;
 
 	TArray<FVector> ShardCenters;
 	for (TActorIterator<AHoeManifestationSite> It(World); It; ++It)
@@ -91,7 +93,7 @@ void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
 			continue;
 		}
 
-		float TargetGravity = BaseScale;
+		float TargetGravity = (Director && Director->GetStateAt(Char->GetActorLocation()) == EHoeResonanceState::Manifest) ? S.ManifestGravityScale : 1.0f;
 		for (const FVector& Center : ShardCenters)
 		{
 			if (FVector::DistSquared(Char->GetActorLocation(), Center) <= DomeRadiusSq)
@@ -109,6 +111,14 @@ void AHoeWeatherDirector::BeginPlay()
 	Super::BeginPlay();
 
 	RefreshCharacterGravity(GetWorld());
+	// В Явь тяга зависит от места: у огней-молелен она обычная.
+	GetWorldTimerManager().SetTimer(GravityTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
+	{
+		if (CurrentState == EHoeResonanceState::Manifest)
+		{
+			RefreshCharacterGravity(GetWorld());
+		}
+	}), 0.5f, true);
 	if (HasAuthority())
 	{
 		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld(), FTransform::Identity, false);

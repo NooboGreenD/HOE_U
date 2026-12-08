@@ -126,7 +126,7 @@ void AHoeBellbirdPerch::SyncWithWeather()
 	if (const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 			UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 	{
-		bShouldSing = (Director->GetState() == EHoeResonanceState::Calm);
+		bShouldSing = (Director->GetStateAt(GetActorLocation()) == EHoeResonanceState::Calm);
 	}
 
 	if (bShouldSing != bFlockSinging)

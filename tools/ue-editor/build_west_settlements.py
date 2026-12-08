@@ -23,6 +23,10 @@ import build_west_nature as nature  # noqa: E402
 import building_meshes as bm  # noqa: E402
 import buildings as bp  # noqa: E402
 import dress_borpassazh_level as base  # noqa: E402
+import ember_meshes as em  # noqa: E402
+import hill_meshes as hm  # noqa: E402
+import north_meshes as nm  # noqa: E402
+import shard_meshes as sm  # noqa: E402
 import west_meshes as wm  # noqa: E402
 import west_settlements as ws  # noqa: E402
 import west_terrain as wt  # noqa: E402
@@ -290,12 +294,20 @@ MESHES["SM_W05_IzbaShut"] = (lambda: bm.shell(HOUSE["Izba"], True), "complex")
 A, L, K = base.MESH_DIR + "/SM_Ashwood_", prov.MESH_DIR + "/SM_Landmark_", prov.KIT + "SM_Kit_"
 PATHS = {k[7:]: nature.w.MESH_DIR + "/" + k for k in MESHES}
 PATHS.update({k: A + k for k in ("Cabin", "OpenShed", "SawBench", "LogPile", "PlankStack", "TarBarrel", "LampPost", "Cart", "Stump", "LarchDead")})
-PATHS.update({k[8:]: wm.MESH_DIR + "/" + k for k in wm.TOWN})
+PATHS.update({k[8:]: wm.MESH_DIR + "/" + k for k in list(wm.TOWN) + list(em.EMBER) + list(sm.SHARD) + list(hm.HILL) + list(nm.NORTH)})
 PATHS.update(Fence=A + "WattleFence", Lookout=L + "Lookout", Kiln=L + "ClayKiln", Still=L + "Still", ShardEgg=L + "ShardEgg",
              VeinRoots=L + "VeinRootsCalm", Brazier=L + "Brazier", WaterCrane=L + "WaterCrane", StationHouse=K + "StationHouse")
-MANY = ("Fence", "Palisade", "LampPost", "Stump", "Beds", "LogPile", "PlankStack", "TarBarrel", "Brazier", "Rack", "Raft", "Cart", "Quay", "Mole", "NetRack", "Stall")
-SEA_LEVEL = {"Quay": 330.0, "Mole": 330.0, "Lighthouse": 330.0, "Pier": 280.0, "Boat": 0.0, "Ship": 0.0}      # высота над морем, см
-ACTORS = {"Contracts": unreal.HoeContractBoard}
+MANY = ("Fence", "Palisade", "LampPost", "Stump", "Beds", "LogPile", "PlankStack", "TarBarrel", "Brazier", "Rack", "Raft", "Cart", "Quay", "Mole", "NetRack", "Stall",
+        "WhiteWall", "TentCone", "TentRidge", "Campfire", "Banner", "Revetment", "Stakes", "Haystack", "Reeds", "CandleStall",
+        "StoneWall", "VeinRun", "BrassFence", "RuinHouse", "Debris", "Tripod", "VeinCrates", "DryWall", "OreCart", "AshGlass", "SeaChain")
+NO_WALK = ("Beds", "Stump", "Campfire", "Banner", "Reeds", "VeinRun", "Debris")       # сквозь эти предметы проходят
+FAR = {"Palisade": 0, "LampPost": 0, "Quay": 0, "Mole": 0, "WhiteWall": 0, "TentCone": 60000, "TentRidge": 60000, "CandleStall": 60000, "Banner": 60000,
+       "StoneWall": 0, "VeinRun": 70000, "RuinHouse": 90000, "Debris": 90000, "BrassFence": 40000, "DryWall": 60000}     # откуда видно, см; 0 всегда
+SEA_LEVEL = {"Quay": 330.0, "Mole": 330.0, "Lighthouse": 330.0, "Pier": 280.0, "Boat": 0.0, "Ship": 0.0, "SeaChain": 0.0}      # высота над морем, см
+ACTORS = {"Contracts": unreal.HoeContractBoard, "CandleShop": unreal.HoeCandleStall, "VeinCut": unreal.HoeVeinCut, "LicenceDesk": unreal.HoeLicenceDesk,
+          "ForgerDesk": unreal.HoeLicenceDesk, "PulseStop": unreal.HoePulseSledStop, "TideCentre": unreal.HoeSandTide,
+          "DeckTavern": unreal.HoeTavernCounter, "DeckStore": unreal.HoeAuctionKiosk, "DeckContracts": unreal.HoeContractBoard, "DeckBench": unreal.HoeCraftingBench,
+          "DeckInfirmary": unreal.HoeInfirmaryTable}
 # Игровые предметы внутри зданий: класс и поворот, после которого предмет смотрит лицом туда, куда велит план.
 INSIDE = {"@Tavern": (unreal.HoeTavernCounter, 90), "@Contracts": (unreal.HoeContractBoard, 90), "@Store": (unreal.HoeAuctionKiosk, 0),
           "@Workbench": (unreal.HoeCraftingBench, 0), "@Infirmary": (unreal.HoeInfirmaryTable, 0), "@Shrine": (unreal.HoeSynodShrine, 0)}
@@ -312,9 +324,11 @@ def shape_ground(world, plan):
         if len(line) == 1:
             line.append((line[0][0] + 10, line[0][1]))
         c = unreal.HoeCarveLine()
-        nature.put(c, points=[unreal.Vector(x, y, z) for x, y in line], half_width_cm=half * M, slope_cm=slope * M)
+        zs = z if isinstance(z, list) else [z] * len(line)
+        nature.put(c, points=[unreal.Vector(x, y, up) for (x, y), up in zip(line, zs)], half_width_cm=half * M, slope_cm=slope * M)
         carves.append(c)
     strokes = [nature.stroke([plan.to_ue(*q) for q in pts], half * M, 0.95) for pts, half in plan.streets]
+    strokes += [nature.stroke(line, 320, 0.95) for line in plan.links]
     if not unreal.HoeWorldBuilderLibrary.shape_landscape(world, base.MAT_DIR + "/LI_Track", nature.grid(), carves, strokes):
         raise RuntimeError("%s: земля не выровнена" % plan.code)
 
@@ -328,6 +342,9 @@ def mark(a, folder):
 def settle(a, z):
     """Поставить низом на землю: у игровых предметов опорная точка в середине."""
     origin, ext = a.get_actor_bounds(True)
+    if ext.z < 1:                   # у верстака и алтаря коллизии нет, а начало уже внизу
+        a.set_actor_location(unreal.Vector(a.get_actor_location().x, a.get_actor_location().y, z), False, True)
+        return
     a.add_actor_world_offset(unreal.Vector(0, 0, z - (origin.z - ext.z)), False, True)
 
 
@@ -393,10 +410,22 @@ def build_plan(plan, meshes, ground):
         n = count[kind] = count.get(kind, 0) + 1
         label = "%s_%s_%02d" % (plan.code, kind, n)
         if kind in MANY and kind != "Raft":
-            many.setdefault(kind, []).append((x, y, yaw, 1.0))
+            tilt = 0.0
+            if kind == "VeinRun":                   # Жила ложится по склону
+                dx, dy = 350 * math.cos(math.radians(yaw)), 350 * math.sin(math.radians(yaw))
+                tilt = math.degrees(math.atan2(ground(x + dx, y + dy) - ground(x - dx, y - dy), 700))
+            many.setdefault(kind, []).append((x, y, yaw, 1.0, tilt))
+            continue
+        if kind == "Shard":                         # Осколок ставят ориентиры
             continue
         if kind in ACTORS:
-            settle(mark(prov.actor(ACTORS[kind], label, "", (x, y, z), yaw), plan.code), z)
+            a = mark(prov.actor(ACTORS[kind], label, "", (x, y, z), yaw), plan.code)
+            if kind == "ForgerDesk":
+                a.set_editor_property("forger", True)
+            if kind.startswith("Deck"):                             # на галерее
+                settle(a, plan.levels[0] + ws.st.DECK * M)
+            elif kind not in ("VeinCut", "LicenceDesk", "ForgerDesk", "PulseStop", "TideCentre"):        # у этих начало уже на земле
+                settle(a, z)
             continue
         pitch = 0.0
         if kind == "Raft":
@@ -404,10 +433,20 @@ def build_plan(plan, meshes, ground):
         elif kind in ("Jetty", "LogSlide"):
             z = plan.levels[0] + 12
         elif kind == "Bridge":                      # от берега до берега с ровным уклоном
-            a, b = plan.levels[3] + 25, plan.levels[0] + 25
+            a, b = plan.levels[-1] + 25, plan.levels[0] + 25
             z, pitch = a + (b - a) * (v + 30) / 54.0, math.degrees(math.atan2(b - a, 5400))
+        elif kind.startswith("Gallery") or kind == "Crab":
+            z = plan.levels[0]
+        elif kind in ("TerraceStair", "Funicular"):
+            z = plan.levels[int((v - 14.0) // ws.st.TERRACE_STEP)]
+        elif kind == "VeinBridge":
+            z = plan.levels[0] + 14
+        elif kind == "VeinPortal":
+            z = plan.levels[1]
         elif kind == "StationHouse":
             z = plan.levels[0] + 70
+        elif kind == "Boat" and plan.kind in ("fishers", "river"):
+            z = plan.water
         elif kind in SEA_LEVEL:
             z = wt.SEA + SEA_LEVEL[kind]
         elif kind in ws.st.BUILT:
@@ -426,18 +465,154 @@ def build_plan(plan, meshes, ground):
         elif kind == "Lighthouse":
             glow(plan, label + "_Fire", (x, y, z + 1820), AMBER, 900, 9000, 400000.0)
             smoke(plan, label + "_Smoke", x, y, z + 1900, 0.5)
+        elif kind == "SealTower":
+            glow(plan, label + "_Seal", (x + 900 * math.cos(math.radians(yaw)), y + 900 * math.sin(math.radians(yaw)), z + 4500), AMBER, 260, 3500, 300000.0)
+        elif kind == "Siren":
+            glow(plan, label + "_Fire", (x, y, z + 1830), (1.0, 0.12, 0.05), 60, 2500, 120000.0)
+        elif kind == "Crab":
+            glow(plan, label + "_Eyes", (*plan.to_ue(9, 3), z - 150), AMBER, 40, 1800, 40000.0)
+            smoke(plan, label + "_Smoke", *plan.to_ue(-3, 1), z + 640, 0.8)
+        elif kind == "GuildHall":
+            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            for dy in (-1050, 350):
+                smoke(plan, "%s_Smoke_%d" % (label, dy), x - 250 * c - dy * s, y - 250 * s + dy * c, z + 1980, 0.5)
+            glow(plan, label + "_Door", (x + 950 * c, y + 950 * s, z + 380), AMBER, 20, 1300, 20000.0)
+        elif kind == "VeinPortal":
+            glow(plan, label + "_Glow", (*plan.to_ue(-11, 0), z + 300), CYAN, 60, 2200, 40000.0)
+        elif kind == "VeinBridge":
+            for side in (-14, 14):
+                glow(plan, "%s_Glow_%d" % (label, side), (*plan.to_ue(side, 0), z - 900), CYAN, 90, 3000, 40000.0)
         elif kind == "ShardEgg":
             light(plan, label + "_Glow", *plan.to_ue(u + 3.5, v), 260, CYAN, 26, 1500, ground)
     for kind, items in sorted(many.items()):
-        solid = kind not in ("Beds", "Stump")
+        solid = kind not in NO_WALK
         if kind in SEA_LEVEL:
             base.height = lambda x, y, up=wt.SEA + SEA_LEVEL[kind]: up
-        a = base.place_instances(meshes[kind], "%s_%s" % (plan.code, kind), "", items, solid, 0 if kind in ("Palisade", "LampPost", "Quay", "Mole") else 26000)
+        a = base.place_instances(meshes[kind], "%s_%s" % (plan.code, kind), "", items, solid, FAR.get(kind, 26000))
         base.height = ground
         mark(a, plan.code)
+    if plan.deck_line:
+        build_causeway(plan, meshes, ground)
+    if plan.kind == "sprout":                       # у пятна всегда неспокойно
+        for k in range(3):
+            x, y = plan.to_ue(82 * math.cos(1.6 + 1.5 * k), 82 * math.sin(1.6 + 1.5 * k))
+            foe = mark(prov.actor(unreal.HoeEnemySpawnPoint, "%s_Foe_%d" % (plan.code, k), "", (x, y, ground(x, y))), plan.code)
+            nature.put(foe, active_in_calm=k == 0, max_alive=2, spawn_radius_cm=900.0, min_player_distance_cm=2500.0)
+    if plan.kind == "ostrog":
+        x, y = plan.to_ue(0, -60)
+        mark(prov.actor(unreal.HoeFrontierZone, plan.code + "_Frontier", "", (x, y, ground(x, y))), plan.code)
     for k, (u, v, z) in enumerate(plan.lamps):
         light(plan, "%s_Lamp_%02d" % (plan.code, k), *plan.to_ue(u, v), z * M, AMBER, 12, 900, ground)
     log("%s «%s»: предметов %d" % (plan.code, plan.title, len(plan.items)))
+
+
+def build_causeway(plan, meshes, ground):
+    """Гать к шпилю и мостки через пролив: настил на 1,9 м над водой, у берегов поднимается до земли. На каждой девятой секции огни."""
+    up, runs, last = plan.water + 190.0, [], None
+    for x, y, yaw in plan.deck_line:
+        if last is None or math.dist(last, (x, y)) > 900:
+            runs.append([])
+        runs[-1].append((x, y, yaw))
+        last = (x, y)
+    for n, run in enumerate(runs):
+        ramp = min(8, max(1, len(run) // 2))
+        ends = [max(ground(*q[:2]) + 8, plan.water + 60) for q in (run[0], run[-1])]
+
+        def deck(k):
+            a, b = max(0.0, 1 - k / ramp), max(0.0, 1 - (len(run) - 1 - k) / ramp)
+            return up + (ends[0] - up) * a + (ends[1] - up) * b
+        fires = []
+        for k, (x, y, yaw) in enumerate(run):
+            lo, hi = max(0, k - 0.5), min(len(run) - 1, k + 0.5)
+            s = mark(base.place_mesh(meshes["Causeway"], "%s_Causeway_%d_%03d" % (plan.code, n, k), "", (x, y, deck(k)), yaw), plan.code)
+            s.set_actor_rotation(unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(deck(hi) - deck(lo), 600 * max(hi - lo, 0.5))), yaw=yaw), True)
+            if k % 9 == 4:
+                fires.append((x, y, yaw, 1.0))
+                glow(plan, "%s_CausewayLight_%d_%03d" % (plan.code, n, k), (x, y, deck(k) + 330), AMBER, 22, 1500, 20000.0)
+        base.height = lambda x, y: up
+        a = base.place_instances(meshes["CausewayFire"], "%s_CausewayFire_%d" % (plan.code, n), "", fires, True, 0)
+        base.height = ground
+        if a:
+            mark(a, plan.code)
+    log("%s: мостки, секций %d" % (plan.code, len(plan.deck_line)))
+
+
+def build_tunnel(t, a, b, meshes):
+    """Туннель-Жила под хребтом: звенья по 40 м от портала до портала, у каждого устья стоянка пульс-саней со своим маршрутом."""
+    axis = ws.tunnel(t, a, b)
+    run = [0.0]
+    for p, q in zip(axis, axis[1:]):
+        run.append(run[-1] + math.dist(p, q))
+
+    def at(d):
+        i = max(0, min(len(axis) - 2, next((k for k, r in enumerate(run) if r > d), len(run)) - 1))
+        f = (d - run[i]) / (run[i + 1] - run[i])
+        return [axis[i][n] + (axis[i + 1][n] - axis[i][n]) * f for n in range(3)]
+    first, last = 2200.0, run[-1] - 2200.0
+    n = math.ceil((last - first) / hm.TUBE)
+    step, chunk, high = (last - first) / n, [], {}
+    for k in range(n):
+        p, q = at(first + k * step), at(first + (k + 1) * step)
+        x, y = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+        high[(x, y)] = (p[2] + q[2]) / 2
+        chunk.append((x, y, math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 1.0, math.degrees(math.atan2(q[2] - p[2], math.dist(p[:2], q[:2])))))
+    old, base.height = base.height, lambda x, y: high[(x, y)]
+    for k in range(0, n, 6):
+        mark(base.place_instances(meshes["VeinTube"], "Tunnel_%s_%02d" % (a.code, k // 6), "", chunk[k:k + 6], True, 0, False), "Tunnel")
+    base.height = old
+    way = [(*a.to_ue(22, 0), a.levels[1] + 4)] + axis + [(*b.to_ue(22, 0), b.levels[1] + 4)]
+    for plan, route, even in ((a, way, True), (b, way[::-1], False)):
+        stop = base.by_label(plan.code + "_PulseStop_01")
+        nature.put(stop, route=[unreal.Vector(*q) for q in route], even_pulse=even)
+    log("туннель %s-%s: %.0f м, звеньев %d" % (a.code, b.code, run[-1] / 100, n))
+
+
+def build_cableway(t, a, b, meshes, ground):
+    """Канатка через хребет: опоры, тросы, у каждой станции место посадки со своим маршрутом. Туда едут под одним тросом, обратно под другим."""
+    line = ws.cable(t, a, b)
+    ends = [next((plan.to_ue(*i[1:3]), math.radians(plan.yaw(i[3]))) for i in plan.items if i[0] == "CableStation") for plan in (a, b)]
+    line[0], line[-1] = (*line[0][:2], floor_level("CableStation", *ends[0][0], math.degrees(ends[0][1]), ground) + 385.0), (
+        *line[-1][:2], floor_level("CableStation", *ends[1][0], math.degrees(ends[1][1]), ground) + 385.0)
+    yaw = math.atan2(line[-1][1] - line[0][1], line[-1][0] - line[0][0])
+    for k, (x, y, z) in enumerate(line[1:-1]):
+        nature.w.always_loaded(mark(base.place_mesh(meshes["CableTower"], "Cable_Tower_%02d" % k, "", (x, y, z - 96), math.degrees(yaw)), "Cableway"))
+    for k, (p, q) in enumerate(zip(line, line[1:])):
+        flat = math.dist(p[:2], q[:2])
+        s = nature.w.always_loaded(mark(base.place_mesh(meshes["CableLine"], "Cable_Line_%02d" % k, "", p, math.degrees(yaw)), "Cableway"))
+        s.set_actor_rotation(unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(q[2] - p[2], flat)), yaw=math.degrees(yaw)), True)
+        s.set_actor_scale3d(unreal.Vector(math.hypot(flat, q[2] - p[2]) / 100.0, 1, 1))
+
+    def under(side, from_a):
+        """Маршрут пола кабины под своим тросом; у станций он кончается на перроне."""
+        nx, ny = -math.sin(yaw) * 190 * side, math.cos(yaw) * 190 * side
+        f, g = 480.0 / math.dist(line[0][:2], line[1][:2]), 480.0 / math.dist(line[-2][:2], line[-1][:2])
+        pts = [[line[0][n] + (line[1][n] - line[0][n]) * f for n in range(3)]] + [list(q) for q in line[1:-1]] + [[line[-1][n] + (line[-2][n] - line[-1][n]) * g for n in range(3)]]
+        pts = [unreal.Vector(x + nx, y + ny, z - 314) for x, y, z in pts]
+        return pts if from_a else pts[::-1]
+    for plan, (spot, turn), z, route in ((a, ends[0], line[0][2], under(1, True)), (b, ends[1], line[-1][2], under(-1, False))):
+        at = (spot[0] + 250 * math.cos(turn), spot[1] + 250 * math.sin(turn), z - 345)
+        stop = mark(prov.actor(unreal.HoePulseSledStop, plan.code + "_CableStop", "", at, math.degrees(turn) + 180), plan.code)
+        nature.put(stop, route=route, cableway=True)
+    log("канатка %s-%s: опор %d" % (a.code, b.code, len(line) - 2))
+
+
+def build_fires(t, plans, fires, ground):
+    """Каждый огонь держит вокруг Покой (AHoeEmberPillar). Четверть кольца к приходу игрока погасла, за каждым вторым огнём в Тревогу и Явь выходят враги."""
+    cx, cy = (sum(q[k] for q in fires) / len(fires) for k in (0, 1))
+    foes = 0
+    for k, (x, y) in enumerate(fires):
+        a = prov.actor(unreal.HoeEmberPillar, "EmberRing_%02d" % k, "", (x, y, ground(x, y)), math.degrees(math.atan2(y - cy, x - cx)))
+        a.set_editor_property("start_fuel_pct", 0 if k % 4 == 2 else 55 + (k * 17) % 45)
+        nature.w.always_loaded(mark(a, "EmberRing"))
+        gx, gy = t.lake(x + 800, y) - t.lake(x - 800, y), t.lake(x, y + 800) - t.lake(x, y - 800)
+        n = math.hypot(gx, gy) or 1.0
+        px, py = x + gx / n * 5200, y + gy / n * 5200
+        if k % 2 == 0 and t.lake(px, py) > 2500 and t._near_rail(px, py)[0] > 2500 and all(math.dist((px, py), p.origin) > 30000 for p in plans):
+            foe = prov.actor(unreal.HoeEnemySpawnPoint, "EmberFoe_%02d" % k, "", (px, py, ground(px, py)))
+            nature.put(foe, active_in_calm=False, max_alive=2, spawn_radius_cm=900.0, min_player_distance_cm=2500.0)
+            mark(foe, "EmberRing")
+            foes += 1
+    log("огней вокруг озера %d, точек врагов %d" % (len(fires), foes))
 
 
 def put_landmark(mesh, label, x, y, sink, scale, ground, reach):
@@ -456,7 +631,7 @@ def build_landmarks(t, plans, meshes, ground):
         if any(math.dist((x, y), d) < 40000 for d in done):
             continue
         great, label = t.p.code(*q) == "W01", "Shard_%02d" % k
-        scale = 7.7 if great else 1.1
+        scale = 7.7 if great else 3.0 if t.p.code(*q) in ("W04", "W02") else 1.1
         z = put_landmark(meshes["ShardEgg"], label, x, y, 100 * scale, scale, ground, 400 * scale)
         if t.lake(x, y) > 0:
             mark(base.place_mesh(meshes["VeinRoots"], label + "_Roots", "", (x, y, ground(x, y))), "Landmarks").set_actor_scale3d(
@@ -476,22 +651,7 @@ def build_landmarks(t, plans, meshes, ground):
         x, y = t.p.to_ue(*q[:2])
         z = put_landmark(meshes["Spire"], "EmberSpire_%d" % k, x, y, -120, 1.0, ground, 2600)
         glow(spot, "EmberSpire_%d_Glow" % k, (x + 3000, y, z + 1500), AMBER, 300, 6000, 300000.0)
-    # Кольцо огней-молелен вдоль берега: от него имя края.
-    line, fires, run = [t.p.to_ue(*q) for q in west.LAKE], [], 0.0
-    for a, b in zip(line, line[1:] + line[:1]):
-        seg = math.dist(a, b)
-        while run < seg:
-            x, y = a[0] + (b[0] - a[0]) * run / seg, a[1] + (b[1] - a[1]) * run / seg
-            run += 42000
-            near = [(x + 3200 * math.cos(c), y + 3200 * math.sin(c)) for c in (n * 0.2618 for n in range(24))]
-            x, y = max(near, key=lambda u: t.lake(*u))
-            if t._near_rail(x, y)[0] > 1500 and t._near_river(x, y)[0] > 2600 and t.p.is_land(*t.p.to_map(x, y)):
-                fires.append((x, y, 0.0, 1.6))
-        run -= seg
-    mark(base.place_instances(meshes["Brazier"], "EmberRing", "", fires, True), "Landmarks")
-    for k, (x, y, _, _) in enumerate(fires):
-        light(spot, "EmberRing_%02d" % k, x, y, 260, AMBER, 60, 2200, ground)
-    log("ориентиры поставлены, огней вокруг озера %d" % len(fires))
+    log("ориентиры поставлены")
 
 
 def clean():
@@ -509,6 +669,14 @@ def build():
         wm.build(wm.TOWN, materials)
     elif not base.eal.does_asset_exist(wm.MESH_DIR + "/SM_West_Spire"):
         wm.build({"SM_West_Spire": wm.TOWN["SM_West_Spire"]}, materials)
+    wm.build({k: v for k, v in em.EMBER.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    old, wm.MESH_DIR = wm.MESH_DIR, kit.KIT + "/Meshes"
+    wm.build({k: v for k, v in em.KIT.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in {**hm.KIT, **nm.KIT}.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in sm.KIT.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.MESH_DIR = old
+    wm.build({k: v for k, v in {**hm.HILL, **nm.NORTH}.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
+    wm.build({k: v for k, v in sm.SHARD.items() if again or not base.eal.does_asset_exist(wm.MESH_DIR + "/" + k)}, materials)
     for b in HOUSE.values():       # место трубы считает оболочка, даже если готовая модель не пересобиралась
         bm.shell(b)
     meshes = {k: base.eal.load_asset(p) for k, p in PATHS.items()}
@@ -517,6 +685,7 @@ def build():
         raise RuntimeError("нет моделей: " + ", ".join(lost))
     t = wt.Terrain()
     plans = ws.build(t)
+    fires = ws.ember_ring(t, plans)
     bad = ws.check(t, plans)
     if bad:
         raise RuntimeError("правило поселений нарушено: " + "; ".join(bad))
@@ -525,14 +694,18 @@ def build():
     for p in plans:
         shape_ground(world, p)
     log("земля выровнена")
-    biome = nature.fill_map(world, t, plans)
+    biome = nature.fill_map(world, t, plans, fires)
     ground = base.height = biome.get_ground_z
     for p in plans:
         build_plan(p, meshes, ground)
         sign = base.by_label("Place_Settlement_" + p.code) if p.code.startswith("S") else None
         if sign:
             sign.set_actor_location(unreal.Vector(*p.origin, ground(*p.origin)), False, True)
+    code = {p.code: p for p in plans}
+    build_tunnel(t, *(code[m[0]] for m in ws.MOUTHS), meshes)
+    build_cableway(t, code[ws.STUZHEN[0]], code[ws.RIDGE[0]], meshes, ground)
     build_landmarks(t, plans, meshes, ground)
+    build_fires(t, plans, fires, ground)
     nature.save()
 
 

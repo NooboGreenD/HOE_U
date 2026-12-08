@@ -1064,6 +1064,24 @@ def control_lever():
     return m
 
 
+def train_map():
+    """Карта путей на стене первого вагона: лицом к +Y, лист внутри рамы кладёт AHoeTrainMap (252 x 227, центр Z 66)."""
+    m = Mesh(143)
+    m.box("Timber", (0, 3, 66), (264, 6, 239))
+    for s in (-1, 1):
+        m.box("Timber", (s * 130, 6, 66), (9, 12, 246))
+        m.box("Brass", (s * 125.5, 9, 66), (2, 4, 229))
+        m.box("Timber", (0, 6, 66 + s * 118), (269, 12, 9))
+        m.box("Brass", (0, 9, 66 + s * 113.5), (253, 4, 2))
+        for t in (-1, 1):
+            m.box("Brass", (s * 130, 12.5, 66 + t * 118), (15, 2, 15))
+    for x in (-70, 70):                     # лампы над листом
+        m.tube("Brass", (x, 6, 190), (x, 30, 196), 1.6, 1.6, 6)
+        m.tube("BlackMetal", (x, 30, 198), (x, 30, 188), 4, 11, 10)
+        m.blob("Glow", (x, 30, 187), (6, 6, 4), 8, 5, 0)
+    return m
+
+
 def station_signal():
     m = Mesh(138)
     m.box("Stone", (0, 0, 8), (50, 50, 16))
@@ -1562,6 +1580,7 @@ MESHES = {
     "SM_Kit_TavernCounter": (tavern_counter, "none"),
     "SM_Kit_InfirmaryTable": (infirmary_table, "none"),
     "SM_Kit_ControlLever": (control_lever, "none"),
+    "SM_Kit_TrainMap": (train_map, "none"),
     "SM_Kit_StationSignal": (station_signal, "none"),
     "SM_Kit_WheelDriver": (lambda: wheelset(104, 146, 12, 42), "none"),
     "SM_Kit_WheelPilot": (lambda: wheelset(50, 142, 8), "none"),
@@ -1657,10 +1676,31 @@ def build_smoke_material():
     base.eal.save_loaded_asset(mat, False)
 
 
+def build_map_material():
+    """M_Kit_MapWest для AHoeTrainMap: лист карты материка на стене вагона."""
+    U, P = unreal, unreal.MaterialProperty
+    mel, e = base.mel, base._expr
+    tex = base.eal.load_asset("/Game/HOE/Art/UI/T_UI_MapWest")
+    if tex is None:
+        unreal.log_warning("[KIT] нет T_UI_MapWest: сначала запустите import_ui_textures.py")
+        return
+    path = KIT + "/Materials/M_Kit_MapWest"
+    mat = base.eal.load_asset(path) if base.eal.does_asset_exist(path) else None
+    if mat is None:
+        mat = U.AssetToolsHelpers.get_asset_tools().create_asset("M_Kit_MapWest", KIT + "/Materials", U.Material, U.MaterialFactoryNew())
+    mel.delete_all_material_expressions(mat)
+    s = e(mat, U.MaterialExpressionTextureSample, -400, 0, texture=tex, sampler_type=base._sampler(tex))
+    mel.connect_material_property(s, "RGB", P.MP_BASE_COLOR)
+    mel.connect_material_property(e(mat, U.MaterialExpressionConstant, -400, 300, r=0.9), "", P.MP_ROUGHNESS)
+    mel.recompile_material(mat)
+    base.eal.save_loaded_asset(mat, False)
+
+
 def build():
     """HOE_KIT_ONLY="Locomotive,Wheel": пересобрать только меши, в имени которых есть одна из подстрок."""
     only = [w for w in os.environ.get("HOE_KIT_ONLY", "").split(",") if w]
     build_smoke_material()
+    build_map_material()
     materials = build_materials()
     old = base.MESH_DIR
     base.MESH_DIR = KIT + "/Meshes"

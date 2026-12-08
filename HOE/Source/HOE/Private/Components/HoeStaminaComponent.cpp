@@ -85,7 +85,7 @@ void UHoeStaminaComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 			if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(
 					UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
 			{
-				if (Weather->GetState() != EHoeResonanceState::Calm)
+				if ((OwnerActor ? Weather->GetStateAt(OwnerActor->GetActorLocation()) : Weather->GetState()) != EHoeResonanceState::Calm)
 				{
 					ImplantRegenPct *= 0.5f;
 				}

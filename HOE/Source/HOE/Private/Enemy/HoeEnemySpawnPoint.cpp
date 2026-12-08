@@ -121,7 +121,7 @@ bool AHoeEnemySpawnPoint::IsActiveInCurrentPhase()
 		Director = Cast<AHoeWeatherDirector>(UGameplayStatics::GetActorOfClass(this, AHoeWeatherDirector::StaticClass()));
 	}
 
-	const EHoeResonanceState Phase = Director.IsValid() ? Director->GetState() : EHoeResonanceState::Calm;
+	const EHoeResonanceState Phase = Director.IsValid() ? Director->GetStateAt(GetActorLocation()) : EHoeResonanceState::Calm;
 	switch (Phase)
 	{
 		case EHoeResonanceState::Alarm:

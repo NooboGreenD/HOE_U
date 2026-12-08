@@ -1,4 +1,5 @@
 #include "Train/HoeRailNetwork.h"
+#include "Train/HoeStationHub.h"
 #include "Visual/HoeArtKit.h"
 
 #include "Components/InstancedStaticMeshComponent.h"
@@ -114,6 +115,239 @@ TArray<const FHoeRailLine*> AHoeRailNetwork::WalkRoute(const TArray<uint8>& Vari
 	}
 	while (Section != 0);
 	return Route;
+}
+
+TArray<int32> AHoeRailNetwork::GetRouteLines(const TArray<uint8>& Variants) const
+{
+	TArray<int32> Out;
+	for (const FHoeRailLine* Line : WalkRoute(Variants))
+	{
+		Out.Add(static_cast<int32>(Line - Lines.GetData()));
+	}
+	return Out;
+}
+
+int32 AHoeRailNetwork::GetLineIndex(int32 Section, int32 Variant) const
+{
+	const FHoeRailLine* Line = FindLine(Section, Variant);
+	return Line ? static_cast<int32>(Line - Lines.GetData()) : INDEX_NONE;
+}
+
+int32 AHoeRailNetwork::GetNextSection(int32 Line) const
+{
+	const int32 Next = Lines[Line].NextSection;
+	return Next == INDEX_NONE ? (Lines[Line].Section + 1) % GetNumSections() : Next;
+}
+
+void AHoeRailNetwork::SelectLines(TConstArrayView<int32> LineIndexes, TArray<uint8>& Variants) const
+{
+	Variants.SetNumZeroed(GetNumSections());
+	for (const int32 Index : LineIndexes)
+	{
+		uint8 Variant = 0;
+		for (int32 Other = 0; Other < Index; ++Other)
+		{
+			Variant += (Lines[Other].Section == Lines[Index].Section) ? 1 : 0;
+		}
+		Variants[Lines[Index].Section] = Variant;
+	}
+}
+
+void AHoeRailNetwork::ThrowSwitches(TConstArrayView<int32> LineIndexes)
+{
+	for (const int32 Index : LineIndexes)
+	{
+		const int32 Section = Lines[Index].Section;
+		const int32 Current = GetLineIndex(Section, Switches.IsValidIndex(Section) ? Switches[Section] : 0);
+		if (HasAuthority() && Current != INDEX_NONE && GetNextSection(Current) != GetNextSection(Index))
+		{
+			// У развилки обход и перрон не встречаются: линия задаёт направление однозначно.
+			SelectLines(MakeArrayView(&Index, 1), Switches);
+		}
+	}
+}
+
+void AHoeRailNetwork::Measure() const
+{
+	if (LineLengthsCm.Num() == Lines.Num())
+	{
+		return;
+	}
+	// Перрон стоит у своей линии, соседний обход проходит в 12 м.
+	constexpr double StopReachCm = 400.0;
+	LineLengthsCm.Reset();
+	Stops.Reset();
+	const FTransform ToWorld = GetActorTransform();
+	for (int32 Index = 0; Index < Lines.Num(); ++Index)
+	{
+		TArray<FVector> Points;
+		for (const FVector& Point : Lines[Index].Points)
+		{
+			Points.Add(ToWorld.TransformPosition(Point));
+		}
+		double Total = 0.0;
+		for (int32 Point = 0; Point + 1 < Points.Num(); ++Point)
+		{
+			Total += FVector::Dist(Points[Point], Points[Point + 1]);
+		}
+		LineLengthsCm.Add(Total);
+		for (TActorIterator<AHoeStationHub> It(GetWorld()); It; ++It)
+		{
+			const FVector Dock = It->GetDockLocation();
+			double Along = 0.0;
+			double Best = StopReachCm;
+			double BestAlong = -1.0;
+			for (int32 Point = 0; Point + 1 < Points.Num(); ++Point)
+			{
+				const FVector Near = FMath::ClosestPointOnSegment(Dock, Points[Point], Points[Point + 1]);
+				const double Distance = FVector::Dist(Near, Dock);
+				if (Distance < Best)
+				{
+					Best = Distance;
+					BestAlong = Along + FVector::Dist(Points[Point], Near);
+				}
+				Along += FVector::Dist(Points[Point], Points[Point + 1]);
+			}
+			if (BestAlong >= 0.0)
+			{
+				Stops.Add({ It->StationTitle, Index, BestAlong });
+			}
+		}
+	}
+}
+
+const TArray<FHoeRailStop>& AHoeRailNetwork::GetStops() const
+{
+	Measure();
+	return Stops;
+}
+
+double AHoeRailNetwork::GetLineLengthCm(int32 Line) const
+{
+	Measure();
+	return LineLengthsCm[Line];
+}
+
+void AHoeRailNetwork::Explore(int32 From, const TSet<int32>& Blocked, TMap<int32, double>& OutCost, TMap<int32, int32>& OutVia) const
+{
+	// Обход на несколько метров длиннее перрона, но там поезд не останавливается.
+	constexpr double StopPenaltyCm = 100000.0;
+	const bool bFromHome = From == 0 && !Blocked.Contains(0);
+	TSet<int32> Done;
+	OutCost.Add(From, 0.0);
+	while (true)
+	{
+		int32 Node = INDEX_NONE;
+		for (const TPair<int32, double>& Item : OutCost)
+		{
+			if (!Done.Contains(Item.Key) && (Node == INDEX_NONE || Item.Value < OutCost[Node]))
+			{
+				Node = Item.Key;
+			}
+		}
+		if (Node == INDEX_NONE)
+		{
+			return;
+		}
+		Done.Add(Node);
+		if (Node == 0 && !bFromHome)
+		{
+			continue;
+		}
+		const double NodeCost = OutCost[Node];
+		for (int32 Index = 0; Index < Lines.Num(); ++Index)
+		{
+			const int32 Next = GetNextSection(Index);
+			if (Lines[Index].Section != Node || Lines[Index].Points.Num() < 2 || Done.Contains(Next) || (Next != 0 && Blocked.Contains(Next)))
+			{
+				continue;
+			}
+			const bool bStop = GetStops().ContainsByPredicate([Index](const FHoeRailStop& Stop) { return Stop.Line == Index; });
+			const double Cost = NodeCost + GetLineLengthCm(Index) + (bStop ? StopPenaltyCm : 0.0);
+			const double* Known = OutCost.Find(Next);
+			if (!Known || Cost < *Known)
+			{
+				OutCost.Add(Next, Cost);
+				OutVia.Add(Next, Index);
+			}
+		}
+	}
+}
+
+TArray<int32> AHoeRailNetwork::Unwind(int32 From, int32 To, const TMap<int32, int32>& Via) const
+{
+	TArray<int32> Out;
+	for (int32 Node = To; Node != From; Node = Lines[Out[0]].Section)
+	{
+		Out.Insert(Via[Node], 0);
+	}
+	return Out;
+}
+
+bool AHoeRailNetwork::FindWay(int32 From, const TSet<int32>& Blocked, const FString& Title, FHoeRailWay& Out) const
+{
+	TMap<int32, double> Cost;
+	TMap<int32, int32> Via;
+	Explore(From, Blocked, Cost, Via);
+	Out = FHoeRailWay();
+	if (Title.IsEmpty())
+	{
+		if (!Cost.Contains(0))
+		{
+			return false;
+		}
+		Out.Lines = Unwind(From, 0, Via);
+		for (const int32 Line : Out.Lines)
+		{
+			Out.LengthCm += GetLineLengthCm(Line);
+		}
+		return true;
+	}
+
+	const bool bFromHome = From == 0 && !Blocked.Contains(0);
+	double BestCost = TNumericLimits<double>::Max();
+	for (const FHoeRailStop& Stop : GetStops())
+	{
+		const int32 Section = Lines[Stop.Line].Section;
+		const double* Reach = Cost.Find(Section);
+		if (Stop.Title != Title || !Reach || *Reach + Stop.AlongCm >= BestCost)
+		{
+			continue;
+		}
+		FHoeRailWay Way;
+		Way.Lines = Unwind(From, Section, Via);
+		const int32 Next = GetNextSection(Stop.Line);
+		// Перрон на линии от стрелки 0: круг уже замкнут. Иначе от перрона должна быть дорога домой.
+		if ((Section != 0 || bFromHome) && Next != 0)
+		{
+			TSet<int32> Used = Blocked;
+			Used.Add(Section);
+			for (const int32 Line : Way.Lines)
+			{
+				Used.Add(Lines[Line].Section);
+			}
+			TMap<int32, double> RestCost;
+			TMap<int32, int32> RestVia;
+			if (!Used.Contains(Next))
+			{
+				Explore(Next, Used, RestCost, RestVia);
+			}
+			if (!RestCost.Contains(0))
+			{
+				continue;
+			}
+			Way.Rest = Unwind(Next, 0, RestVia);
+		}
+		for (const int32 Line : Way.Lines)
+		{
+			Way.LengthCm += GetLineLengthCm(Line);
+		}
+		Way.LengthCm += Stop.AlongCm;
+		Way.Lines.Add(Stop.Line);
+		BestCost = *Reach + Stop.AlongCm;
+		Out = MoveTemp(Way);
+	}
+	return Out.Lines.Num() > 0;
 }
 
 void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<double>& OutSectionStarts,

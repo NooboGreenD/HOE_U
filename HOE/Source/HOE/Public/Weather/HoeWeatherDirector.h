@@ -47,6 +47,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
 	EHoeResonanceState GetState() const { return CurrentState; }
 
+	/** Состояние в точке: у горящего огня-молельни (AHoeEmberPillar) держится Покой. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
+	EHoeResonanceState GetStateAt(const FVector& Location) const;
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
 	EHoeManifestationType GetActiveManifestation() const { return ActiveManifestation; }
 
@@ -105,5 +109,6 @@ private:
 
 	FTimerHandle CycleTimerHandle;
 	FTimerHandle PollTimerHandle;
+	FTimerHandle GravityTimerHandle;
 	double PollStartRealTime = 0.0;
 };

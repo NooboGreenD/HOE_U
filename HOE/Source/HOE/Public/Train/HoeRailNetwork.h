@@ -30,6 +30,25 @@ struct FHoeRailLine
 	TArray<FVector> Points;
 };
 
+/** Перрон на линии: где по ней встаёт центр вагона 0. */
+struct FHoeRailStop
+{
+	FString Title;
+	int32 Line = INDEX_NONE;
+	double AlongCm = 0.0;
+};
+
+/** Дорога по графу до перрона. */
+struct FHoeRailWay
+{
+	/** Номера линий по порядку, последняя с перроном. */
+	TArray<int32> Lines;
+	/** Как ехать дальше, чтобы замкнуть маршрут в стрелке 0. */
+	TArray<int32> Rest;
+	/** От начала первой линии до перрона. */
+	double LengthCm = 0.0;
+};
+
 /**
  * Сеть путей провинции (docs/41 §4): направленный граф без тупиков, по линии ездят только вперёд.
  * Маршрут поезда: от стрелки 0 по выбранным линиям, пока он снова не придёт в стрелку 0. Если стрелка ведёт туда, где поезд
@@ -63,6 +82,29 @@ public:
 	/** Сервер: перевести стрелку перегона на следующий вариант. */
 	void CycleSwitch(int32 Section);
 
+	/** Номера линий замкнутого маршрута от стрелки 0; пусто, если он не замкнут. */
+	TArray<int32> GetRouteLines(const TArray<uint8>& Variants) const;
+
+	/** Поставить стрелки Variants на эти линии. */
+	void SelectLines(TConstArrayView<int32> LineIndexes, TArray<uint8>& Variants) const;
+
+	/** Сервер: поезд прошёл по карте путей, развилки остаются за ним. Выбор между перроном и обходом не меняется. */
+	void ThrowSwitches(TConstArrayView<int32> LineIndexes);
+
+	/**
+	 * Кратчайшая дорога от стрелки From до станции Title (docs/41 §4.1). Станции по дороге поезд минует по обходным путям.
+	 * Blocked: стрелки, уже занятые маршрутом. Стрелка 0 замыкает круг: дальше неё дорога идёт, только если с неё начата.
+	 * Пустой Title: дорога до самой стрелки 0.
+	 */
+	bool FindWay(int32 From, const TSet<int32>& Blocked, const FString& Title, FHoeRailWay& Out) const;
+
+	const TArray<FHoeRailStop>& GetStops() const;
+	double GetLineLengthCm(int32 Line) const;
+	int32 GetNextSection(int32 Line) const;
+
+	/** Линия, на которую ведёт стрелка в этом положении. */
+	int32 GetLineIndex(int32 Section, int32 Variant) const;
+
 	/**
 	 * Собрать замкнутый маршрут. OutSectionStarts: дистанция начала каждого перегона, -1 для тех, что не попали в маршрут.
 	 * OutPointStarts: дистанция каждой точки и длина всего маршрута последним числом. На десятках километров float теряет сантиметры.
@@ -81,6 +123,15 @@ private:
 
 	/** Линии маршрута по порядку; пусто, если выбранные линии не возвращаются в стрелку 0. */
 	TArray<const FHoeRailLine*> WalkRoute(const TArray<uint8>& Variants) const;
+
+	/** Обход графа от From; OutVia: линия, по которой короче всего прийти в стрелку. */
+	void Explore(int32 From, const TSet<int32>& Blocked, TMap<int32, double>& OutCost, TMap<int32, int32>& OutVia) const;
+	TArray<int32> Unwind(int32 From, int32 To, const TMap<int32, int32>& Via) const;
+	void Measure() const;
+
+	/** Считаются один раз: линии и перроны в игре не меняются. */
+	mutable TArray<double> LineLengthsCm;
+	mutable TArray<FHoeRailStop> Stops;
 
 	/** Выбранный вариант каждого перегона. */
 	UPROPERTY(Replicated)

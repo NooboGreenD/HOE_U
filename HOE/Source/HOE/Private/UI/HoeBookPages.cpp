@@ -29,6 +29,9 @@
 #include "Weather/HoeManifestationSite.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "World/HoeBiomeManager.h"
+#include "World/HoeEmberPillar.h"
+#include "World/HoePulseSled.h"
+#include "World/HoeVeinCut.h"
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -152,12 +155,36 @@ namespace
 		{
 			return TEXT("Живая жила");
 		}
+		if (Id == AHoeEmberPillar::CandleId())
+		{
+			return TEXT("Свеча Синода");
+		}
+		if (Id == AHoeVeinCut::LicenceId())
+		{
+			return TEXT("Лицензия на срез: отметки");
+		}
+		if (Id == AHoeVeinCut::ForgedLicenceId())
+		{
+			return TEXT("Поддельная лицензия: отметки");
+		}
 		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
 		return Def ? Def->DisplayName : Id.ToString();
 	}
 
 	FString DescribeItem(FName Id)
 	{
+		if (Id == AHoeEmberPillar::CandleId())
+		{
+			return TEXT("Ставится в огонь-молельню на берегу озера Углей. Горящий огонь держит вокруг Покой. Продаётся на Свечном торге.");
+		}
+		if (Id == AHoeVeinCut::LicenceId())
+		{
+			return TEXT("Синод разрешает резать живую жилу. Один срез тратит одну отметку, чистый срез радует Синод. Режьте, пока жила тёмная.");
+		}
+		if (Id == AHoeVeinCut::ForgedLicenceId())
+		{
+			return TEXT("Отметки работы Резчиков. Каждый четвёртый раз подделку узнают: остаток отберут, выпишут штраф.");
+		}
 		const FHoeItemDef* Def = FHoeCraftLibrary::Find(Id);
 		if (!Def)
 		{
@@ -306,6 +333,13 @@ namespace
 		AddHeader(Page, TEXT("Сырьё"));
 		AddRow(Page, FHoeCraftLibrary::BrassId(), ItemName(FHoeCraftLibrary::BrassId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::BrassId())));
 		AddRow(Page, FHoeCraftLibrary::VeinId(), ItemName(FHoeCraftLibrary::VeinId()), FString::FromInt(C.Inventory->CountOf(FHoeCraftLibrary::VeinId())), EHoeUiTone::Vein);
+		for (const FName Id : { AHoeEmberPillar::CandleId(), AHoeVeinCut::LicenceId(), AHoeVeinCut::ForgedLicenceId() })
+		{
+			if (const int32 Count = C.Inventory->CountOf(Id); Count > 0)
+			{
+				AddRow(Page, Id, ItemName(Id), FString::FromInt(Count));
+			}
+		}
 		for (int32 Index = 0; Index < FHoeCraftLibrary::CategoryCount; ++Index)
 		{
 			const EHoeCraftCategory Category = static_cast<EHoeCraftCategory>(Index);
@@ -607,13 +641,20 @@ namespace
 		TActorIterator<AHoeTrainSegment> TrainIt(World);
 		const AHoeWeatherDirector* Weather = WeatherIt ? *WeatherIt : nullptr;
 		const AHoeTrainSegment* Train = TrainIt ? *TrainIt : nullptr;
-		const EHoeResonanceState Resonance = Weather ? Weather->GetState() : EHoeResonanceState::Calm;
+		const EHoeResonanceState Resonance = Weather ? Weather->GetStateAt(C.GetActorLocation()) : EHoeResonanceState::Calm;
 
 		AddHeader(Page, TEXT("Где вы"));
 		AddRow(Page, "district", TEXT("Район"), District.IsEmpty() ? FString(TEXT("не размечен")) : District);
 		AddRow(Page, "law", TEXT("Закон"), UHoePvpTerritoryComponent::GetSecurityRuleLabel(C.PvpTerritory->GetCurrentSecurityRule()),
 			C.PvpTerritory->IsInSeamFullLoot() ? EHoeUiTone::Alarm : EHoeUiTone::Normal);
 		AddRow(Page, "resonance", TEXT("Резонанс"), AHoeWeatherDirector::GetStateName(Resonance), Resonance == EHoeResonanceState::Calm ? EHoeUiTone::Normal : EHoeUiTone::Vein);
+		int32 LitFires = 0;
+		int32 AllFires = 0;
+		AHoeEmberPillar::CountRing(World, LitFires, AllFires);
+		if (AllFires > 0)
+		{
+			AddRow(Page, "ember", TEXT("Кольцо огней"), FString::Printf(TEXT("горит %d из %d"), LitFires, AllFires), LitFires == AllFires ? EHoeUiTone::Good : EHoeUiTone::Normal);
+		}
 		AddRow(Page, "season", TEXT("Сезонная кампания"), FString());
 
 		AddHeader(Page, TEXT("Вечный Состав"));
@@ -638,6 +679,11 @@ namespace
 			Page.DetailTitle = District;
 			Page.DetailText = Biome.GameplaySummary;
 		}
+		else if (Id == "ember")
+		{
+			Page.DetailText = TEXT("Огни-молельни стоят по берегу озера Углей. Горящий огонь держит Покой на 230 м вокруг: там не выходят враги Тревоги, не сбоят швы, тяга обычная. ")
+				TEXT("Огонь прогорает, в Тревогу и Явь быстрее. Свечу покупают на Свечном торге и ставят клавишей E. Если горят все огни, Покой накрывает и озеро.");
+		}
 		else if (Id == "law")
 		{
 			Page.DetailText = TEXT("Флаг PvP и страховка: страница «Персонаж».");
@@ -661,8 +707,12 @@ namespace
 			if (Train && !Train->GetStopTitle().IsEmpty())
 			{
 				Page.DetailText = FString::Printf(TEXT("Станция: %s\n\n"), *Train->GetStopTitle());
+				if (!Train->GetDestination().IsEmpty())
+				{
+					Page.DetailText = FString::Printf(TEXT("Назначение: %s\n"), *Train->GetDestination()) + Page.DetailText;
+				}
 			}
-			Page.DetailText += TEXT("Отправляют колокол на станции и рычаг хода в первом вагоне. Направление выбирает стрелка у путей.");
+			Page.DetailText += TEXT("Отправляют колокол на станции и рычаг хода в первом вагоне. Станцию выбирают на карте путей там же, на стене; без выбора направление задаёт стрелка у путей.");
 		}
 		else if (Id == "coupe")
 		{
@@ -811,11 +861,15 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeRailSwitch", TEXT("Перевести стрелку") },
 		{ "HoeStationSignal", TEXT("Колокол станции") },
 		{ "HoeTrainControlLever", TEXT("Рычаг хода") },
+		{ "HoeTrainMap", TEXT("Карта путей: выбрать станцию") },
 		{ "HoeResourceNodeVein", TEXT("Добыть жилу") },
 		{ "HoeResourceNode", TEXT("Добыть латунь") },
 		{ "HoeSteamBarrel", TEXT("Взорвать бочку") },
 		{ "HoeSteamVent", TEXT("Открыть пар") },
 		{ "HoeSynodShrine", TEXT("Молельня: снять Тлен") },
+		{ "HoeEmberPillar", TEXT("Огонь-молельня: поставить свечу") },
+		{ "HoeCandleStall", TEXT("Купить свечу Синода: 6 колёс") },
+		{ "HoeLicenceDesk", TEXT("Купить лицензию на срез жилы") },
 		{ "HoeLootSatchel", TEXT("Забрать тюк") },
 		{ "HoeSupplyCaravan", TEXT("Караван") },
 		{ "HoeSurveyBeacon", TEXT("Снять промер вехи") },
@@ -825,6 +879,24 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeEchoMercyInteractable", TEXT("Обряд милосердия") },
 		{ "HoeGuardianConduitPylon", TEXT("Перебить контур стража") },
 	};
+	if (const AHoeVeinCut* Cut = Cast<AHoeVeinCut>(&Target))
+	{
+		return Cut->GetCutsLeft() <= 0 ? TEXT("Жила зарастает") : Cut->IsQuiet() ? TEXT("Резать жилу") : TEXT("Жила горит: ждите, пока погаснет");
+	}
+	if (const AHoePulseSledStop* Stop = Cast<AHoePulseSledStop>(&Target))
+	{
+		if (Stop->bCableway)
+		{
+			return Stop->IsSqueezed() ? FString(TEXT("Явь: канатка стоит")) : FString::Printf(TEXT("Канатка: ехать, %d колёс"), AHoePulseSledStop::TollWheels);
+		}
+		return Stop->IsSqueezed() ? FString(TEXT("Явь: туннель сжался"))
+			: Stop->IsPulseLeaving() ? FString::Printf(TEXT("Пульс-сани: ехать, %d колёс"), AHoePulseSledStop::TollWheels)
+			: FString::Printf(TEXT("Пульс идёт сюда, повернёт через %d с"), FMath::CeilToInt(Stop->GetSecondsToTurn()));
+	}
+	if (const AHoePulseSled* Sled = Cast<AHoePulseSled>(&Target))
+	{
+		return Sled->IsHooked() ? TEXT("Ждите следующую волну") : Sled->IsWaveBright() ? TEXT("Цепляй волну!") : TEXT("Темно: ждите волну");
+	}
 	for (const UClass* Class = Target.GetClass(); Class; Class = Class->GetSuperClass())
 	{
 		if (const TCHAR* const* Found = Prompts.Find(Class->GetFName()))

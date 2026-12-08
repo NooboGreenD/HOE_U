@@ -21,6 +21,7 @@ SKIN = {
     "arch-chapel": dict(walls=["white"], inner="cream", roof=[(0, 4.5, 6, 1.5, 1), (1.5, 0, 3, 1, 1)], dome=(0, 1, 6, 3.5), sign="ark"),
     "arch-forge": dict(walls=["stone"], inner="plank", roof=[(0, 0, 6, 4, 1)], sign="hammer", low=True),
     "arch-warehouse": dict(walls=["plank"], inner="plank", roof=[(0, 0, 8, 4, 1)], low=True),
+    "w-kapishche-hostel": dict(walls=["log"], inner="plank", roof=[(0, 0, 6, 4, 2)], sign="ark"),
     "w-bor-tar": dict(walls=["plank"], inner="plank", roof=[(2, 0, 4, 3, 1)], low=True),
     "w-bor-raft-office": dict(walls=["log"], inner="plank", roof=[(0, 0, 4, 2, 1)]),
 }
