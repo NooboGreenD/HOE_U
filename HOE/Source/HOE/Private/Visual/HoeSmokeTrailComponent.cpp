@@ -3,6 +3,8 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInterface.h"
 
@@ -70,16 +72,18 @@ void UHoeSmokeTrailComponent::TickComponent(float DeltaTime, ELevelTick TickType
 	{
 		FPuff& Puff = Pool[NextPuff];
 		NextPuff = (NextPuff + 1) % MaxPuffs;
-		Puff.Location = Chimney + FMath::VRand() * 15.0f;
-		Puff.Velocity = FVector(FMath::FRandRange(-40.0f, 40.0f), FMath::FRandRange(-40.0f, 40.0f), FMath::Lerp(170.0f, 420.0f, Power));
+		Puff.Location = Chimney + FMath::VRand() * 15.0f * PuffScale;
+		Puff.Velocity = FVector(FMath::FRandRange(-40.0f, 40.0f), FMath::FRandRange(-40.0f, 40.0f), FMath::Lerp(170.0f, 420.0f, Power) * FMath::Sqrt(PuffScale));
 		Puff.Age = 0.0f;
-		Puff.Life = FMath::Lerp(5.0f, 7.5f, Power) * FMath::FRandRange(0.85f, 1.0f);
-		Puff.Size = FMath::Lerp(0.7f, 1.15f, Power) * FMath::FRandRange(0.8f, 1.2f);
+		Puff.Life = FMath::Sqrt(PuffScale) * FMath::Lerp(5.0f, 7.5f, Power) * FMath::FRandRange(0.85f, 1.0f);
+		Puff.Size = PuffScale * FMath::Lerp(0.7f, 1.15f, Power) * FMath::FRandRange(0.8f, 1.2f);
 		Puff.Yaw = FMath::FRandRange(0.0f, 360.0f);
 	}
 
 	// Ветер сносит дым вбок, подъём со временем замедляется.
 	const FVector Wind(60.0f, 110.0f, 70.0f);
+	const APlayerController* Viewer = GetWorld()->GetFirstPlayerController();
+	const APlayerCameraManager* Camera = Viewer ? Viewer->PlayerCameraManager.Get() : nullptr;
 	TArray<FTransform> Transforms;
 	Transforms.Reserve(MaxPuffs);
 	for (int32 Index = 0; Index < MaxPuffs; ++Index)
@@ -98,7 +102,9 @@ void UHoeSmokeTrailComponent::TickComponent(float DeltaTime, ELevelTick TickType
 		Puff.Location += Puff.Velocity * DeltaTime;
 		const float Scale = Puff.Size * FMath::Lerp(1.1f, 8.5f, FMath::Sqrt(T));
 		Transforms.Emplace(FRotator(0.0f, Puff.Yaw, 0.0f).Quaternion(), Puff.Location, FVector(Scale, Scale, Scale * 0.85f));
-		Puffs->SetCustomDataValue(Index, 0, FMath::Min(1.0f, T * 12.0f) * FMath::Pow(1.0f - T, 1.4f), false);
+		// Клуб у самой камеры редеет: на ходу дым не закрывает дорогу водителю.
+		const float Near = Camera ? FMath::Clamp(static_cast<float>(FVector::Dist(Camera->GetCameraLocation(), Puff.Location) - Scale * 50.0f - 100.0f) / 700.0f, 0.0f, 1.0f) : 1.0f;
+		Puffs->SetCustomDataValue(Index, 0, Near * FMath::Min(1.0f, T * 12.0f) * FMath::Pow(1.0f - T, 1.4f), false);
 	}
 	Puffs->BatchUpdateInstancesTransforms(0, Transforms, true, true, true);
 }

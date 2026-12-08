@@ -34,6 +34,7 @@
 #include "World/HoeEmberPillar.h"
 #include "World/HoePulseSled.h"
 #include "Interaction/HoeBench.h"
+#include "Transport/HoeMount.h"
 #include "World/HoeFerry.h"
 #include "World/HoeHarvestPoint.h"
 #include "World/HoeVeinCut.h"
@@ -720,6 +721,9 @@ namespace
 			{ TEXT("Лёгкий удар, выстрел"), TEXT("левая кнопка") }, { TEXT("Тяжёлый удар, перезарядка"), TEXT("правая кнопка") },
 			{ TEXT("Блок, прицел винтовки"), TEXT("F") }, { TEXT("Парирование"), TEXT("Q") }, { TEXT("Толчок"), TEXT("G") },
 			{ TEXT("Сменить оружие"), TEXT("Tab") }, { TEXT("Сменить инструмент"), TEXT("=") }, { TEXT("Применить инструмент"), TEXT("средняя кнопка или −") } };
+		static const FHoeKeyHint Ride[] = {
+			{ TEXT("Ход, тормоз и назад"), TEXT("W, S") }, { TEXT("Поворот"), TEXT("A, D или камера") }, { TEXT("Галоп, жильный дожим"), TEXT("левый Shift") },
+			{ TEXT("Прыжок верхом"), TEXT("пробел") }, { TEXT("Сесть, сойти"), TEXT("E") } };
 		static const FHoeKeyHint Windows[] = {
 			{ TEXT("Действие с предметом"), TEXT("E") }, { TEXT("Сумка и снаряжение"), TEXT("I") }, { TEXT("Карта материка"), TEXT("M") }, { TEXT("Дорожная книга"), TEXT("F1") }, { TEXT("Отладочный экран"), TEXT("F2") } };
 		static const FHoeKeyHint Test[] = {
@@ -730,6 +734,7 @@ namespace
 			{ TEXT("Молельня, Шов, караван, страж"), TEXT("Home, End, PgUp, Del") }, { TEXT("Купе"), TEXT("Backspace") }, { TEXT("Сменить биом"), TEXT("Insert") },
 			{ TEXT("Сохранить, стереть профиль"), TEXT(";  и  '") } };
 		AddKeys(Page, TEXT("Движение и бой"), Fight, EHoeUiTone::Normal);
+		AddKeys(Page, TEXT("Верхом и за рычагами"), Ride, EHoeUiTone::Normal);
 		AddKeys(Page, TEXT("Мир и окна"), Windows, EHoeUiTone::Normal);
 		AddKeys(Page, TEXT("Клавиши теста"), Test, EHoeUiTone::Muted);
 		ResolveSelection(Page, Wanted);
@@ -816,6 +821,7 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeGuildPlatformAnvil", TEXT("Цеховая платформа") },
 		{ "HoeInfirmaryTable", TEXT("Лазарет: лечение и импланты") },
 		{ "HoeTavernCounter", TEXT("Таверна: послушать слухи") },
+		{ "HoeRentYard", TEXT("Прокатный двор: взять или вернуть транспорт") },
 		{ "HoeRailSwitch", TEXT("Перевести стрелку") },
 		{ "HoeStationSignal", TEXT("Колокол станции") },
 		{ "HoeTrainControlLever", TEXT("Рычаг хода") },
@@ -850,6 +856,10 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	if (const AHoeFerryStop* Booth = Cast<AHoeFerryStop>(&Target))
 	{
 		return Booth->GetPromptText();
+	}
+	if (const AHoeMount* Mount = Cast<AHoeMount>(&Target))
+	{
+		return Mount->GetPromptText();
 	}
 	if (const AHoeBench* Bench = Cast<AHoeBench>(&Target))
 	{

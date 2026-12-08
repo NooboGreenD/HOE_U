@@ -62,6 +62,7 @@
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
 #include "Train/HoeVwsCompartmentComponent.h"
+#include "Transport/HoeRentYard.h"
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeShardSubsystem.h"
 #include "Zone/HoeStressTest.h"
@@ -92,7 +93,8 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeCharacter, Log, All);
 
-AHoeCharacter::AHoeCharacter()
+AHoeCharacter::AHoeCharacter(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer.SetDefaultSubobjectClass<UHoeMovement>(ACharacter::CharacterMovementComponentName))
 {
 	PrimaryActorTick.bCanEverTick = false;
 
@@ -585,6 +587,7 @@ void AHoeCharacter::OnMoveForward(const FInputActionValue& Value)
 		Seat->HandleRegulatorInput(Value.Get<float>());
 		return;
 	}
+	RideInput.X = Value.Get<float>();
 	AddMovementInput(GetActorForwardVector(), Value.Get<float>());
 }
 
@@ -596,6 +599,10 @@ void AHoeCharacter::Jump()
 		return;
 	}
 	if (const AHoeFerry* Ferry = AHoeFerry::FindUnder(this); Ferry && Ferry->IsFast())
+	{
+		return;
+	}
+	if (Mount && Mount->GetKind() == EHoeMountKind::Motor)
 	{
 		return;
 	}
@@ -629,6 +636,7 @@ void AHoeCharacter::ApplyDriverView(const AHoeDriverSeat* Seat)
 
 void AHoeCharacter::OnMoveRight(const FInputActionValue& Value)
 {
+	RideInput.Y = Value.Get<float>();
 	AddMovementInput(GetActorRightVector(), Value.Get<float>());
 }
 
@@ -644,16 +652,29 @@ void AHoeCharacter::OnLookPitch(const FInputActionValue& Value)
 
 void AHoeCharacter::OnAttackLight(const FInputActionValue& Value)
 {
+	// В седле не дерутся: руки заняты поводом или рычагами (docs/43).
+	if (Mount)
+	{
+		return;
+	}
 	Combat->TryLightAttack();
 }
 
 void AHoeCharacter::OnAttackHeavy(const FInputActionValue& Value)
 {
+	if (Mount)
+	{
+		return;
+	}
 	Combat->TryHeavyAttack();
 }
 
 void AHoeCharacter::OnBlockStart(const FInputActionValue& Value)
 {
+	if (Mount)
+	{
+		return;
+	}
 	if (Combat && Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
 	{
 		bRifleAiming = true;
@@ -675,6 +696,10 @@ void AHoeCharacter::OnBlockStop(const FInputActionValue& Value)
 
 void AHoeCharacter::OnCycleWeapon(const FInputActionValue& Value)
 {
+	if (Mount)
+	{
+		return;
+	}
 	if (bRifleAiming)
 	{
 		bRifleAiming = false;
@@ -696,6 +721,10 @@ void AHoeCharacter::OnCycleResonanceTool(const FInputActionValue& Value)
 
 void AHoeCharacter::OnUseResonanceTool(const FInputActionValue& Value)
 {
+	if (Mount)
+	{
+		return;
+	}
 	if (ResonanceTools)
 	{
 		ResonanceTools->TryUseActiveTool();
@@ -793,13 +822,17 @@ void AHoeCharacter::OnDebugSpawnGuardianBoss(const FInputActionValue& Value)
 
 void AHoeCharacter::OnParry(const FInputActionValue& Value)
 {
+	if (Mount)
+	{
+		return;
+	}
 	Combat->TryParry();
 }
 
 void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 {
 	const AHoeFerry* Ferry = AHoeFerry::FindUnder(this);
-	if (!AHoeDriverSeat::FindUnder(this) && !AHoeBench::FindUnder(this) && !(Ferry && Ferry->IsFast()))
+	if (!Mount && !AHoeDriverSeat::FindUnder(this) && !AHoeBench::FindUnder(this) && !(Ferry && Ferry->IsFast()))
 	{
 		Combat->TryDodge(GetLastMovementInputVector());
 	}
@@ -845,7 +878,7 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 
 	// Контекстное кольцо: ближайший интерактив в 3 м (диегетика без этикеток — docs/03 §9).
 	const UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>();
-	AHoeInteractable* Target = AHoeBench::FindUnder(this);
+	AHoeInteractable* Target = Mount ? static_cast<AHoeInteractable*>(Mount) : AHoeBench::FindUnder(this);
 	if (!Target && Registry)
 	{
 		Target = Registry->FindNearest(GetActorLocation(), 300.0f);
@@ -900,6 +933,12 @@ void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoe
 	if (AHoeTrainMap* WallMap = Cast<AHoeTrainMap>(Target))
 	{
 		WallMap->ChooseStation(this, Id.IsNone() ? FString() : Id.ToString());
+		return;
+	}
+
+	if (AHoeRentYard* Yard = Cast<AHoeRentYard>(Target))
+	{
+		Yard->Serve(*this, Id);
 		return;
 	}
 
@@ -1003,6 +1042,10 @@ void AHoeCharacter::ServerDebugSpawn_Implementation(TSubclassOf<AActor> ActorCla
 
 void AHoeCharacter::OnShove(const FInputActionValue& Value)
 {
+	if (Mount)
+	{
+		return;
+	}
 	Combat->TryShove(GetActorForwardVector());
 }
 
@@ -2166,6 +2209,11 @@ void AHoeCharacter::GetDesiredCameraBase(FVector& OutOffset, float& OutFov) cons
 		OutOffset = Seat->GetCameraOffset();
 		OutFov = 78.0f;
 	}
+	else if (Mount)
+	{
+		OutOffset = FVector::ZeroVector;
+		OutFov = 75.0f;
+	}
 	else if (bRifleAiming && Combat && Combat->GetWeaponClass() == EHoeWeaponClass::SteamRifle)
 	{
 		// Стрелковый зум ×2.2 от третьего лица (овер-плечо FOV 32°, без 1PP — docs/04 §1).
@@ -2193,7 +2241,8 @@ void AHoeCharacter::ApplyCameraAimState()
 	{
 		FollowCamera->SetFieldOfView(BaseFov);
 	}
-	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	// Скорость верхом каждый кадр ведёт сам транспорт.
+	if (UCharacterMovementComponent* Move = Mount ? nullptr : GetCharacterMovement())
 	{
 		Move->MaxWalkSpeed = (bRifleAiming ? 240.0f : (bSprinting ? SprintSpeed : WalkSpeed)) * (Inventory ? Inventory->GetMoveSpeedMultiplier() : 1.0f);
 		// Высота прыжка растёт как квадрат скорости.
@@ -2332,6 +2381,10 @@ void AHoeCharacter::HandleDied()
 		return;
 	}
 
+	if (Mount)
+	{
+		Mount->Release();
+	}
 	if (PvpTerritory)
 	{
 		AHoeCharacter* KillerPlayer = Health ? Cast<AHoeCharacter>(Health->GetLastAttackerPawn()) : nullptr;

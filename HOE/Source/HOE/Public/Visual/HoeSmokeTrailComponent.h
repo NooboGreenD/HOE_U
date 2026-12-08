@@ -19,6 +19,9 @@ public:
 	/** 0: еле дымит на стоянке, 1: полный ход. */
 	void SetPower(float InPower) { Power = FMath::Clamp(InPower, 0.0f, 1.0f); }
 
+	/** 1: паровоз. Маленькая труба дымит ниже и мельче. Задать до регистрации. */
+	void SetPuffScale(float InScale) { PuffScale = InScale; }
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -41,5 +44,6 @@ private:
 	TArray<FPuff> Pool;
 	int32 NextPuff = 0;
 	float Power = 0.0f;
+	float PuffScale = 1.0f;
 	float EmitDebt = 0.0f;
 };

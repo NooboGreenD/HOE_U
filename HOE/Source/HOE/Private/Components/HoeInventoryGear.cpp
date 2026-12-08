@@ -89,6 +89,15 @@ namespace
 			}
 		}), ECVF_Cheat);
 
+	FAutoConsoleCommandWithWorldAndArgs CmdWheels(TEXT("hoe.Wheels"), TEXT("Прибавить колёс: hoe.Wheels 200"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (AHoeCharacter* Tester = GetTester(World); Tester && Args.Num() > 0)
+			{
+				Tester->Economy->AddWheels(FCString::Atoi(*Args[0]), TEXT("Проверка"));
+			}
+		}), ECVF_Cheat);
+
 	FAutoConsoleCommandWithWorldAndArgs CmdRep(TEXT("hoe.Rep"), TEXT("Прибавить репутации фракции: hoe.Rep LatunSynod 40"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{

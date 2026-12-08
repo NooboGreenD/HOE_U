@@ -27,6 +27,7 @@
 #include "UI/SHoeMap.h"
 #include "UI/HoeItemText.h"
 #include "UI/SHoeOutfit.h"
+#include "UI/SHoeRental.h"
 #include "UI/SHoeSurgery.h"
 #include "UI/SHoeWorkshop.h"
 #include "Interaction/HoeCraftingBench.h"
@@ -35,6 +36,7 @@
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeDriverSeat.h"
 #include "Interaction/HoeBench.h"
+#include "Transport/HoeRentYard.h"
 #include "World/HoeFerry.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
@@ -160,6 +162,11 @@ bool AHoeHUD::OpenStand(AHoeInteractable& Stand)
 					CloseDesk();
 					ToggleBag();
 				})));
+			return true;
+		}
+		if (AHoeRentYard* Yard = Cast<AHoeRentYard>(&Stand))
+		{
+			OpenDesk(SNew(SHoeRental, Character, Yard).OnClose(OnClose));
 			return true;
 		}
 		if (Stand.IsA<AHoeInfirmaryTable>())
@@ -511,6 +518,21 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		DrawLabel(TEXT("W, S: ход   Пробел: свисток   V: вид   E: встать"), 12, 1020.0f, 944.0f, Normal, 0.5f);
 	}
 
+	// Седок видит ход, запас рывка и остаток проката.
+	const AHoeMount* Mount = Character.GetMount();
+	if (Mount)
+	{
+		const bool bMotor = Mount->GetKind() == EHoeMountKind::Motor;
+		const FString Trouble = Mount->GetTroubleText();
+		const int32 Left = FMath::CeilToInt(Mount->GetSecondsLeft());
+		DrawArt(TEXT("Panel"), 690.0f, 858.0f, 540.0f, 132.0f, 0.5f);
+		DrawGauge(TEXT("GaugeHeat"), 708.0f, 872.0f, 104.0f, Mount->GetWind(), 0.5f);
+		DrawLabel(FString::Printf(TEXT("%d км/ч   прокат %d:%02d"), FMath::RoundToInt32(Mount->GetKmh()), Left / 60, Left % 60), 18, 1020.0f, 878.0f, Left < 300 ? Alarm : FLinearColor(0.95f, 0.88f, 0.70f), 0.5f);
+		DrawLabel(Trouble.IsEmpty() ? FString(Mount->GetSpec().Title) : Trouble, 15, 1020.0f, 911.0f, Brass, 0.5f);
+		DrawLabel(TEXT("W, S: ход   A, D: поворот   E: сойти"), 12, 1020.0f, 938.0f, Normal, 0.5f);
+		DrawLabel(bMotor ? TEXT("Shift: дожим") : TEXT("Shift: галоп   Пробел: прыжок"), 12, 1020.0f, 957.0f, Normal, 0.5f);
+	}
+
 	// Справа вверху, под малой картой: взятое задание.
 	const AHoeDistrictMap* Map = FindDistrictMap();
 	const float NoteTop = Map && Map->HasMap() ? 452.0f : 36.0f;
@@ -609,10 +631,10 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		{
 			Target = Registry->FindNearest(Character.GetActorLocation(), 300.0f);
 		}
-		// Машинисту подсказывает его панель.
-		NearbyTarget = Target && !Seat && Target->CanInteract(&Character) ? Target : nullptr;
+		// Машинисту и седоку подсказывает их панель.
+		NearbyTarget = Target && !Seat && !Mount && Target->CanInteract(&Character) ? Target : nullptr;
 	}
-	if (const AHoeInteractable* Target = NearbyTarget.Get())
+	if (const AHoeInteractable* Target = Mount ? nullptr : NearbyTarget.Get())
 	{
 		const FString Prompt = HoeBook::GetPrompt(*Target);
 		const float PlateWidth = MeasureLabel(Prompt, 18).X + 60.0f;
@@ -887,7 +909,7 @@ void AHoeHUD::DrawCrosshair(const APawn& Pawn)
 	{
 		DrawRect(FLinearColor(1.0f, 1.0f, 1.0f, 0.8f), CenterX - 2.0f, CenterY - 2.0f, 4.0f, 4.0f);
 	}
-	if (AimChar && AimChar->ResonanceTools->GetActiveTool() == EHoeResonanceToolType::PullHook && !AimChar->ResonanceTools->IsOverheated())
+	if (AimChar && !AimChar->GetMount() && AimChar->ResonanceTools->GetActiveTool() == EHoeResonanceToolType::PullHook && !AimChar->ResonanceTools->IsOverheated())
 	{
 		DrawHookMark(*AimChar, CenterX, CenterY);
 	}
@@ -1030,7 +1052,7 @@ void AHoeHUD::DrawMinimap(const APawn& Pawn)
 	{
 		const FVector2D Offset = Item.Location - Here;
 		const double Distance = Offset.Size();
-		const bool bPinned = &Item == NearStation || Item.Kind == EHoeMapMarkKind::Train || Item.Kind == EHoeMapMarkKind::Goal;
+		const bool bPinned = &Item == NearStation || Item.Kind == EHoeMapMarkKind::Train || Item.Kind == EHoeMapMarkKind::Mount || Item.Kind == EHoeMapMarkKind::Goal;
 		if (Distance > MinimapReachCm * 0.94 && !bPinned)
 		{
 			continue;

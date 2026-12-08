@@ -757,6 +757,51 @@ def halt(plan, style="west"):
     return p
 
 
+RENT = (3.4, 6.2, 8.0)                          # прокатный двор: полуглубина навеса, полуширина, площадка перед ним
+
+
+def rent_yard(p):
+    """Место прокатного двора у станции (docs/43): на ровной площадке, навес не на улице, выезд на улицу, ближе к выходу с перрона.
+
+    Возвращает (u, v, yaw), навес смотрит по yaw. В items двор не входит: его ставит build_transport.py, посёлок при этом не пересобирается.
+    """
+    hx, hy, apron = RENT
+    solid = [i for i in p.items if i[0] in SIZE]
+    small = [i for i in p.items if i[0] not in SIZE]
+    best = None
+
+    def block(u, v, yaw, x0, x1):
+        c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        return [(u + x * c - y * s, v + x * s + y * c) for x, y in ((x1, hy), (x0, hy), (x0, -hy), (x1, -hy))]
+
+    def clear(box):
+        mid = (sum(q[0] for q in box) / 4, sum(q[1] for q in box) / 4)
+        reach = math.dist(mid, box[0])
+        if any(math.dist(mid, i[1:3]) < reach + math.hypot(*SIZE[i[0]]) + 1 and overlap(box, p.corners(i, 0.6)) for i in solid):
+            return False
+        return not any(math.dist(mid, i[1:3]) < reach + 3 and overlap(box, [(i[1] + a, i[2] + b) for a, b in ((2, 2), (-2, 2), (-2, -2), (2, -2))]) for i in small)
+
+    for iu in range(-120, 90, 2):
+        for iv in range(8, 84, 2):
+            for yaw in (-90.0, 0.0, 180.0, 90.0):
+                u, v = float(iu), float(iv)
+                score = math.dist((u, v), (-20.0, 12.0)) + (0.0 if yaw == -90.0 else 4.0)
+                if best and score >= best[0]:
+                    continue
+                shed, front = block(u, v, yaw, -hx, hx), block(u, v, yaw, hx, hx + apron)
+                if min(q[1] for q in shed + front) < 7.0:
+                    continue
+                if any(min(segment_distance(q, pts) - half for pts, half, _ in p.pads) > -0.5 for q in shed + front):
+                    continue
+                if any(segment_distance(q, pts) < half + 0.4 for q in shed + [(u, v)] for pts, half in p.streets):
+                    continue
+                c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+                score += 0.8 * min(max(0.0, segment_distance((u + r * c, v + r * s), pts) - half) for pts, half in p.streets for r in (hx + 3.0, hx + apron + 2.0))
+                if (best is None or score < best[0]) and clear(shed) and clear(front):
+                    best = (score, u, v, yaw)
+    return best[1:] if best else None
+
+
 BASIN = 170.0           # радиус гавани, м
 
 

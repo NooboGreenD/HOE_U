@@ -19,7 +19,9 @@ enum class EHoeMapMarkKind : uint8
 	/** Промысел: точки добычи сырья (AHoeHarvestPoint). */
 	Craft,
 	/** Паром на линии (AHoeFerry). */
-	Ferry
+	Ferry,
+	/** Транспорт, который арендует игрок (AHoeMount). */
+	Mount
 };
 
 USTRUCT(BlueprintType)

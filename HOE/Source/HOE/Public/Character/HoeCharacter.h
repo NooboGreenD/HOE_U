@@ -47,7 +47,7 @@ class HOE_API AHoeCharacter : public ACharacter
 	GENERATED_BODY()
 
 public:
-	AHoeCharacter();
+	explicit AHoeCharacter(const FObjectInitializer& ObjectInitializer);
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Camera")
 	TObjectPtr<USpringArmComponent> CameraBoom;
@@ -113,6 +113,17 @@ public:
 
 	/** Камера машиниста; nullptr: обычная. */
 	void ApplyDriverView(const class AHoeDriverSeat* Seat);
+
+	/** На чём персонаж едет; nullptr: пешком. Ставит сам AHoeMount на обеих сторонах. */
+	class AHoeMount* GetMount() const { return Mount; }
+	void SetMount(AHoeMount* InMount) { Mount = InMount; }
+	/** Ввод седока за кадр: X вперёд, Y вправо. */
+	FVector2D TakeRideInput()
+	{
+		const FVector2D Taken = RideInput;
+		RideInput = FVector2D::ZeroVector;
+		return Taken;
+	}
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Movement") bool IsSprinting() const { return bSprinting; }
 	UFUNCTION(BlueprintPure, Category = "HOE|Combat") bool IsRifleAiming() const { return bRifleAiming; }
@@ -393,6 +404,11 @@ private:
 	UFUNCTION()
 	void HandleDied();
 	void Respawn();
+
+	UPROPERTY(Transient)
+	TObjectPtr<AHoeMount> Mount;
+
+	FVector2D RideInput = FVector2D::ZeroVector;
 
 	FVector CachedSpawnLocation = FVector::ZeroVector;
 	FTimerHandle RespawnTimerHandle;

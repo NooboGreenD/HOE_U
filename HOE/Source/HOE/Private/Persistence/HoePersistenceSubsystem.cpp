@@ -14,6 +14,7 @@
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Train/HoeVwsCompartmentComponent.h"
+#include "Transport/HoeMount.h"
 #include "World/HoeBiomeManager.h"
 #include "Zone/HoeShardSubsystem.h"
 
@@ -257,6 +258,16 @@ TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(c
 		VwsObj->SetNumberField(TEXT("stash_brass"), VwsComp->GetStashBrass());
 		VwsObj->SetNumberField(TEXT("stash_vein"), VwsComp->GetStashVein());
 		Root->SetObjectField(TEXT("vws_compartment"), VwsObj);
+	}
+
+	// 5. Арендованный транспорт: срок идёт только в игре.
+	if (const AHoeMount* Mount = AHoeMount::FindRented(Character))
+	{
+		TSharedRef<FJsonObject> MountObj = MakeShared<FJsonObject>();
+		MountObj->SetStringField(TEXT("kind"), Mount->GetSpec().Code);
+		MountObj->SetNumberField(TEXT("seconds_left"), Mount->GetSecondsLeft());
+		MountObj->SetNumberField(TEXT("deposit"), Mount->GetDeposit());
+		Root->SetObjectField(TEXT("rented_mount"), MountObj);
 	}
 
 	if (OutSlotSlug)
@@ -517,6 +528,22 @@ bool UHoePersistenceSubsystem::ApplyCharacterSnapshotObject(AHoeCharacter* Chara
 				static_cast<int32>(TrophyNum),
 				static_cast<int32>(SBrass),
 				static_cast<int32>(SVein));
+		}
+	}
+
+	// Арендованный транспорт встаёт рядом с персонажем.
+	const TSharedPtr<FJsonObject>* MountPtr = nullptr;
+	if (Root->TryGetObjectField(TEXT("rented_mount"), MountPtr) && MountPtr && MountPtr->IsValid() && !AHoeMount::FindRented(Character))
+	{
+		FString KindCode;
+		double SecondsLeft = 0.0, DepositNum = 0.0;
+		(*MountPtr)->TryGetStringField(TEXT("kind"), KindCode);
+		(*MountPtr)->TryGetNumberField(TEXT("seconds_left"), SecondsLeft);
+		(*MountPtr)->TryGetNumberField(TEXT("deposit"), DepositNum);
+		const EHoeMountKind MountKind = AHoeMount::FindKind(KindCode);
+		if (MountKind != EHoeMountKind::Count && SecondsLeft > 1.0)
+		{
+			AHoeMount::SpawnRented(*Character, MountKind, FMath::Min(static_cast<float>(SecondsLeft), AHoeMount::MaxRentSeconds), FMath::Max(0, static_cast<int32>(DepositNum)), nullptr);
 		}
 	}
 

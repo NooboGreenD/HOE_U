@@ -14,6 +14,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interaction/HoeBench.h"
 #include "Train/HoeDriverSeat.h"
+#include "Transport/HoeMount.h"
 
 namespace
 {
@@ -207,6 +208,8 @@ private:
 	float Kick = 0.0f;
 	float Pitch = 0.0f;
 	float SitAlpha = 0.0f;
+	enum class ESaddle : uint8 { Bench, Astride, Levers };
+	ESaddle Saddle = ESaddle::Bench;
 	float HitTime = 10.0f;
 	float LastHealth = -1.0f;
 	float ArmsFree = 0.0f;
@@ -245,7 +248,16 @@ void FHoeBodyProxy::PreUpdate(UAnimInstance* Instance, float DeltaSeconds)
 	HitTime = bAlive && LastHealth >= 0.0f && Health < LastHealth - 1.0f ? 0.0f : HitTime + DeltaSeconds;
 	LastHealth = Health;
 
-	const bool bSitting = bAlive && (AHoeBench::FindUnder(Character) || AHoeDriverSeat::FindUnder(Character));
+	const AHoeMount* Mount = bAlive ? Character->GetMount() : nullptr;
+	if (Mount)
+	{
+		Saddle = Mount->GetKind() == EHoeMountKind::Motor ? ESaddle::Levers : ESaddle::Astride;
+	}
+	else if (SitAlpha <= 0.0f)
+	{
+		Saddle = ESaddle::Bench;
+	}
+	const bool bSitting = bAlive && (Mount || AHoeBench::FindUnder(Character) || AHoeDriverSeat::FindUnder(Character));
 	SitAlpha = FMath::FInterpConstantTo(SitAlpha, bSitting ? 1.0f : 0.0f, DeltaSeconds, 4.0f);
 	if (Character->Body)
 	{
@@ -282,7 +294,7 @@ void FHoeBodyProxy::UpdateLegs(const AHoeCharacter& Character, float DeltaSecond
 	{
 		Wanted = static_cast<int32>(EHoeBodyClip::Dash);
 	}
-	else if (bAir && AirTime > 0.08f)
+	else if (bAir && AirTime > 0.08f && SitAlpha < 0.5f)
 	{
 		Wanted = static_cast<int32>(AirTime < 0.4f && Move->Velocity.Z > 40.0f ? EHoeBodyClip::Jump : EHoeBodyClip::Fall);
 	}
@@ -499,8 +511,13 @@ void FHoeBodyProxy::Sit(FCompactPose& Pose) const
 	for (int32 Side = 0; Side < 2; ++Side)
 	{
 		const double Right = Side == 0 ? 1.0 : -1.0;
-		Aim(Pose, Bone[Side == 0 ? ThighR : ThighL], Bone[Side == 0 ? CalfR : CalfL], BodyPoint(0.97, 0.14 * Right, -0.06), SitAlpha);
-		Aim(Pose, Bone[Side == 0 ? CalfR : CalfL], Bone[Side == 0 ? FootR : FootL], BodyPoint(0.10, 0.0, -1.0), SitAlpha);
+		// Верхом колени разведены по бокам, за рычагами ноги впереди на подножке.
+		const bool bAstride = Saddle == ESaddle::Astride;
+		const FVector Thigh = bAstride ? BodyPoint(0.62, 0.55 * Right, -0.55) : BodyPoint(0.97, 0.14 * Right, -0.06);
+		const FVector Calf = bAstride ? BodyPoint(-0.12, 0.05 * Right, -1.0) : Saddle == ESaddle::Levers ? BodyPoint(0.55, 0.0, -0.83) : BodyPoint(0.10, 0.0, -1.0);
+		const FVector Hand = bAstride ? BodyPoint(36.0, 8.0 * Right, 76.0) : Saddle == ESaddle::Levers ? BodyPoint(37.0, 21.0 * Right, 88.0) : BodyPoint(30.0, 15.0 * Right, 72.0);
+		Aim(Pose, Bone[Side == 0 ? ThighR : ThighL], Bone[Side == 0 ? CalfR : CalfL], Thigh, SitAlpha);
+		Aim(Pose, Bone[Side == 0 ? CalfR : CalfL], Bone[Side == 0 ? FootR : FootL], Calf, SitAlpha);
 		SetRotation(Pose, Bone[Side == 0 ? FootR : FootL], FQuat::Slerp(InBody(Pose, Bone[Side == 0 ? FootR : FootL]).GetRotation(), Feet[Side], SitAlpha));
 		// Ладони на коленях: пальцы вперёд, большой палец внутрь.
 		const FVector Fingers = BodyPoint(0.9, -0.15 * Right, -0.4).GetSafeNormal();
@@ -509,7 +526,7 @@ void FHoeBodyProxy::Sit(FCompactPose& Pose) const
 			? FRotationMatrix::MakeFromXZ(-Fingers, Thumb).ToQuat()
 			: FRotationMatrix::MakeFromXZ(Fingers, -Thumb).ToQuat();
 		ReachFor(Pose, Side == 0 ? UpperArmR : UpperArmL, Side == 0 ? LowerArmR : LowerArmL, Side == 0 ? HandR : HandL,
-			FTransform(Palm, BodyPoint(30.0, 15.0 * Right, 72.0)), BodyPoint(-0.5, 0.6 * Right, -0.6).GetSafeNormal(), SitAlpha);
+			FTransform(Palm, Hand), BodyPoint(-0.5, 0.6 * Right, -0.6).GetSafeNormal(), SitAlpha);
 	}
 }
 

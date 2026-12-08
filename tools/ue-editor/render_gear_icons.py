@@ -1,8 +1,8 @@
-"""Значки экипировки для окон инвентаря и верстака: снимает модели build_character_gear.py на прозрачный фон.
+"""Значки экипировки для окон инвентаря и верстака и картинки транспорта для проката: снимает модели на прозрачный фон.
 
 Запуск (нужна видеокарта, поэтому -ExecCmds, а не -ExecutePythonScript):
   HOE_ICON_DIR=<папка> UnrealEditor-Cmd.exe HOE.uproject -ExecCmds="py .../render_gear_icons.py" -RenderOffscreen -unattended
-Получаются T_UI_Gear_<Look>.png, в проект их переносит import_ui_textures.py с HOE_UI_READY.
+Получаются T_UI_Gear_<Look>.png и T_UI_Mount_<код>.png, в проект их переносит import_ui_textures.py с HOE_UI_READY.
 """
 import os
 import sys
@@ -16,6 +16,7 @@ import make_ui_textures as ui  # noqa: E402
 OUT = os.environ["HOE_ICON_DIR"]
 ONLY = os.environ.get("HOE_ICON_ONLY", "").split()
 ART = "/Game/HOE/Art/Character/"
+MOUNTS = ("Horse", "Stag", "Motor")
 BIG, SIZE = 512, 256
 WARM, SETTLE = 90, 16
 PAIRED = ("Wraps", "Sleeves", "Gloves", "Gauntlets")
@@ -46,6 +47,8 @@ def scene():
 
 
 def items():
+    for name in MOUNTS:
+        yield "Mount_" + name, "/Game/HOE/Art/Kit/Meshes/SM_Kit_%sShow" % name, True
     for path in sorted(U.EditorAssetLibrary.list_assets(ART, True)):
         name = path.split(".")[-1]
         if "Impl" in name:  # у парных имплантов значок один, с левой стороны
@@ -64,7 +67,7 @@ def place(path, weapon):
         c.set_mobility(U.ComponentMobility.MOVABLE)
         c.set_static_mesh(U.load_asset(path))
         # Оружие плоской стороной к камере, та смотрит вдоль -Y.
-        a.set_actor_rotation(U.Rotator(roll=0, pitch=0, yaw=75), False)
+        a.set_actor_rotation(U.Rotator(roll=0, pitch=0, yaw=32 if "_Kit_" in path else 75), False)
     else:
         back = "Spine" in path or "CoreFrame" in path
         a = spawn(U.SkeletalMeshActor, (0, 0, 0), (0, 0, 158 if back else -22))
@@ -108,7 +111,7 @@ class Job:
             c.set_editor_property(k, v)
         c.show_only_actor_components(self.actor)
         self.step = 0
-        self.aim(0, 40 if self.weapon else 95, 420 if self.weapon else 230, 0)
+        self.aim(0, 95 if "Mount_" in self.name or not self.weapon else 40, 420 if self.weapon else 230, 0)
 
     def read(self):
         """Альфа у этого снимка обратная: 1 там, где пусто."""
@@ -136,7 +139,7 @@ class Job:
             cx, cz = x + ((x0 + x1) / 2 - BIG / 2) * k, z - ((y0 + y1) / 2 - BIG / 2) * k
             # Длинное оружие ложится по диагонали.
             tall, wide = h > 1.6 * w, w > 1.6 * h
-            roll = 45 if tall else -45 if wide else 0
+            roll = 0 if self.name.startswith("Mount_") else 45 if tall else -45 if wide else 0
             side = (max(w, h) * 0.74 + min(w, h) * 0.7) if roll else max(w, h)
             self.step = 1
             self.aim(cx, cz, max(side * 1.08, 14.0), roll if self.weapon else 0)
@@ -152,7 +155,7 @@ class Job:
             if cover <= 0:
                 return 0, 0, 0, 0
             return tone(r / cover), tone(g / cover), tone(b / cover), cover / 4
-        ui.save(os.path.join(OUT, "T_UI_Gear_%s.png" % self.name), SIZE, SIZE, pixel)
+        ui.save(os.path.join(OUT, "T_UI_%s.png" % (self.name if self.name.startswith("Mount_") else "Gear_" + self.name)), SIZE, SIZE, pixel)
         self.actor.destroy_actor()
         self.cam.destroy_actor()
         self.actor = None

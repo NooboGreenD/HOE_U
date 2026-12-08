@@ -374,6 +374,8 @@ def map_icons(f):
     icon(f("MapCraft"), [(polygon([(13, 50), (18, 55), (44, 27), (39, 22)]), (150, 98, 54)), (polygon([(23, 9), (43, 14), (53, 24), (57, 43), (49, 31), (36, 18)]), (176, 180, 176))])     # кирка
     icon(f("MapFerry"), [(polygon([(5, 39), (59, 39), (49, 55), (14, 55)]), (34, 84, 104)), (rect(32, 32, 17, 6), white), (rect(26, 18, 4, 9), red), (rect(39, 18, 4, 9), red),
                          (disc(23, 32, 2), dark), (disc(32, 32, 2), dark), (disc(41, 32, 2), dark)])
+    icon(f("MapMount"), [(lambda x, y: max(abs(math.hypot((x - 32) * 1.08, y - 28) - 17) - 5.5, y - 34) if y < 34 else max(abs(abs(x - 32) - 14.5) - 5.0, y - 54), gold),
+                         (disc(17, 46, 1.8), dark), (disc(47, 46, 1.8), dark), (disc(17, 34, 1.8), dark), (disc(47, 34, 1.8), dark), (disc(22, 18, 1.8), dark), (disc(42, 18, 1.8), dark)])     # подкова
     icon(f("MapGoal"), [(rect(17, 34, 2.6, 25), dark), (polygon([(20, 9), (54, 19), (20, 33)]), (34, 120, 128))])
 
 

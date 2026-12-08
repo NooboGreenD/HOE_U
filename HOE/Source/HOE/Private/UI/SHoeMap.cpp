@@ -10,6 +10,7 @@
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
+#include "Transport/HoeMount.h"
 #include "World/HoeFerry.h"
 
 #include "Engine/Texture2D.h"
@@ -32,7 +33,7 @@ namespace
 	const FLinearColor MapPaper(0.80f, 0.70f, 0.50f);
 
 	constexpr EHoeMapMarkKind Legend[] = { EHoeMapMarkKind::Train, EHoeMapMarkKind::Station, EHoeMapMarkKind::Town, EHoeMapMarkKind::Village, EHoeMapMarkKind::Shard,
-		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Ferry, EHoeMapMarkKind::Goal };
+		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Ferry, EHoeMapMarkKind::Mount, EHoeMapMarkKind::Goal };
 
 	TSharedPtr<FSlateImageBrush> MakeBrush(const TCHAR* Name, const FVector2D& Size)
 	{
@@ -98,6 +99,13 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 			Out.Add({ TEXT("Вечный Состав"), EHoeMapMarkKind::Train, FVector2D(It->GetActorLocation()) });
 		}
 	}
+	// Только свой и только когда с него сошли.
+	const APlayerController* Player = World.GetFirstPlayerController();
+	const AHoeMount* Mount = AHoeMount::FindRented(Player ? Cast<AHoeCharacter>(Player->GetPawn()) : nullptr);
+	if (Mount && !Mount->GetRider() && (!Map.HasMap() || Map.GetDistanceTo(FVector2D(Mount->GetActorLocation())) <= 0.0))
+	{
+		Out.Add({ Mount->GetSpec().Title, EHoeMapMarkKind::Mount, FVector2D(Mount->GetActorLocation()) });
+	}
 	return Out;
 }
 
@@ -113,6 +121,7 @@ const TCHAR* HoeMap::GetArt(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Goal:     return TEXT("MapGoal");
 		case EHoeMapMarkKind::Craft:    return TEXT("MapCraft");
 		case EHoeMapMarkKind::Ferry:    return TEXT("MapFerry");
+		case EHoeMapMarkKind::Mount:    return TEXT("MapMount");
 		default:                    return TEXT("MapLandmark");
 	}
 }
@@ -129,6 +138,7 @@ const TCHAR* HoeMap::GetKindTitle(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Goal:     return TEXT("Ваша метка");
 		case EHoeMapMarkKind::Craft:    return TEXT("Промысел");
 		case EHoeMapMarkKind::Ferry:    return TEXT("Паром");
+		case EHoeMapMarkKind::Mount:    return TEXT("Ваш транспорт");
 		default:                    return TEXT("Приметное место");
 	}
 }
