@@ -179,7 +179,7 @@
 | Что | Приоритет | Связь |
 |---|---|---|
 | Шов + Сад + «слышимые»: финал направления (старт в concept-08; ландшафт — [ref-32](assets/references/ref-32-seam-inverted-land.jpg)) | 🔴 до F3 | [08 Q4](08_open_questions.md) |
-| Вечный Состав: интерьеры вагонов и локомотива (внешник concept-07; ◐ таверна [ref-22](assets/references/ref-22-train-tavern-car-interior.jpg), кабина [ref-23](assets/references/ref-23-locomotive-cab.jpg); касса, лазарет, цех, купе, жилой вагон, паровоз — [21](21_eternal_train.md)) | 🟢 закрыто (нет панорамы состава) | — |
+| Вечный Состав: интерьеры вагонов и локомотива (внешник concept-07; ◐ таверна [ref-22](assets/references/ref-22-train-tavern-car-interior.jpg), кабина [ref-23](assets/references/ref-23-locomotive-cab.jpg); касса, лазарет, цех, купе, жилой вагон, паровоз — [21](21_eternal_train.md); паровоз с пяти сторон — 21 §3.6.1) | 🟢 закрыто (нет панорамы состава) | — |
 | Стандарт станции: 9 биомных скинов (◐ 2/9: бор [ref-11](assets/references/ref-11-station-borpassazh-tar-skin.jpg), дюны [ref-12](assets/references/ref-12-station-dune-brass-skin.jpg); запад полностью — 6 провинций × ЖД/мачта/дрезины × 2 варианта в [23](23_west_stations.md)) | 🟡 до F3 | §5 |
 | Импланты/мутации Тлена на теле | 🟡 до F2 | [04 §6–7](04_gameplay_systems.md) |
 | Дюны и низины: 2–3 референса на биом | ✅ дюны ref-12/21/25, низины ref-17 + concept-05 | §11–12 не имеют прямых аналогов в брифе |
