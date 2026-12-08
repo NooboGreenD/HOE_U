@@ -26,6 +26,11 @@ STYLES = {
     "meadow": dict(title="ЛУГОВОЕ", deck=("plank", "GreyWood", "Boulder"), posts=("log", "GreyWood"), roof=("cloth", "Canvas", "Brass"), x0=-4200.0, board="Tar", load="expedition"),
     "castle": dict(title="ЧЕРНОКОРЬЕ", deck=("slab", "WetStone", "Boulder"), posts=("stone", "Stone"), roof=("shed", "Tar", "RedCloth"), x0=SHORT, board="RedCloth", load="toll"),
     "posad": dict(title="КАПИЩЕ УГЛЕЙ", deck=("slab", "Lime", "Stone"), posts=("arcade", "Lime"), roof=("gable", "Coal", "Brass"), crest=True, x0=X0, board="Coal", load="candle"),
+    # Мглистое Поморье: обожжённый кирпич, чугун, просмолённая кровля
+    "pristan": dict(title="КРАНОВАЯ ГАЛЕРЕЯ", deck=("slab", "Brick", "Ashlar"), posts=("iron", "BlackMetal"), roof=("arch", "Tar", "Brass"), x0=X0, board="PaintTeal", load="sea"),
+    "shlyuz": dict(title="РЯЖЕВЫЙ ШЛЮЗ", deck=("plank", "GreyWood", "Log"), posts=("iron", "Patina"), roof=("gable", "Tar", "PaintCream"), x0=-4200.0, board="PaintTeal", load="mail"),
+    "strelka": dict(title="ПОМОРСКАЯ СТРЕЛКА", deck=("slab", "Brick", "Stone"), posts=("iron", "BlackMetal"), roof=("gable", "Tar", "Brick"), x0=X0, board="PaintTeal", load="mail"),
+    "most": dict(title="МГЛИЦКИЙ МОСТ", deck=("plank", "Tar", "Boulder"), posts=("iron", "BlackMetal"), roof=("shed", "Tar", "PaintCream"), x0=SHORT, board="PaintTeal", load="sea"),
 }
 
 
@@ -632,6 +637,31 @@ def d_posad(m, b, top, peak):
         m.tube("Fire", (610, y, 138), (610, y, 190), 34, 4, 7)
 
 
+def d_pomor(m, b, top, peak):
+    """Ступенчатые кирпичные щипцы, белёные пояса, торфяная труба, у большого вокзала башенка с часами."""
+    for s in (-1, 1):
+        y, n = s * (b.w / 2 + 16), 6
+        for k in range(n):
+            w = 1060 * (1 - k / n)
+            m.box("Brick", (0, y, top + (peak + 60 - top) * (k + 0.5) / n), (w, 44, (peak + 60 - top) / n + 2))
+            for q in (-1, 1):
+                m.box("Stone", (q * (w / 2 - 30), y, top + (peak + 60 - top) * (k + 1) / n + 6), (80, 56, 12))
+        m.box("Lime", (s * 512, 0, top - 24), (20, b.w + 40, 26))
+        m.box("Lime", (0, s * (b.w / 2 + 14), top - 24), (1040, 20, 26))
+    m.box("Brick", (-220, b.w * 0.28, peak + 60), (110, 110, 420))
+    m.box("Stone", (-220, b.w * 0.28, peak + 276), (136, 136, 22))
+    if b.w > 3000:
+        m.box("Brick", (330, 0, (top + peak) / 2 + 130), (330, 330, peak - top + 500))
+        z = peak + 290
+        for a, yaw in (((500, 0), 0), ((330, 170), 90), ((330, -170), 90)):
+            p, q = ((a[0] - 6, a[1]), (a[0] + 6, a[1])) if yaw == 0 else ((a[0], a[1] * 0.96), (a[0], a[1] * 1.04))
+            m.tube("Brass", (*p, z), (*q, z), 98, 98, 24)
+            m.tube("Glow", (*p, z), (q[0] + (3 if yaw == 0 else 0), q[1] * (1 if yaw == 0 else 1.02), z), 82, 82, 24)
+        m.tube("Tar", (330, 0, peak + 400), (330, 0, peak + 760), 260, 8, 4)
+        m.tube("Brass", (330, 0, peak + 750), (330, 0, peak + 860), 5, 2, 6)
+
+
+bm.DECO.update({"st-pomor": d_pomor, "st-pomor_small": d_pomor})
 bm.DECO.update({"st-home": d_home, "st-west": d_forest, "st-north_east": d_forest, "st-south": coal_shed, "st-border": d_border, "st-border_small": d_border_small,
                 "st-ford": d_ford, "st-harbour": d_harbour, "st-meadow": d_meadow, "st-castle": d_castle, "st-posad": d_posad})
 

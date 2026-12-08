@@ -928,6 +928,12 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	}
 	if (const AHoePulseSledStop* Stop = Cast<AHoePulseSledStop>(&Target))
 	{
+		if (Stop->bFerry)
+		{
+			return Stop->IsSqueezed() ? FString(TEXT("Явь: паром не выйдет"))
+				: Stop->FerryFare > 0 ? FString::Printf(TEXT("Паром: %s, %d колёс"), *Stop->FerryTitle, Stop->FerryFare)
+				: FString::Printf(TEXT("Паром: %s, досмотр пройден"), *Stop->FerryTitle);
+		}
 		if (Stop->bCableway)
 		{
 			return Stop->IsSqueezed() ? FString(TEXT("Явь: канатка стоит")) : FString::Printf(TEXT("Канатка: ехать, %d колёс"), AHoePulseSledStop::TollWheels);

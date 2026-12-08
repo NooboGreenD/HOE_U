@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GameFramework/Actor.h"
+#include "World/HoeBiomeProfile.h"
 #include "HoeDistrictMap.generated.h"
 
 /** Что отмечено на карте материка. Станции и поезд карта находит в мире сама. */
@@ -62,7 +63,8 @@ struct FHoeDistrict
 };
 
 /**
- * Районы провинции (docs/41 §5.2). Лежит на карте один, по сети не передаётся: данные у клиента и сервера общие.
+ * Районы и лист карты одного материка (docs/41 §5.2, §6.11). По сети не передаётся: данные у клиента и сервера общие.
+ * Листов в мире может быть несколько: действует тот, на котором стоит игрок.
  * Название при входе показывает AHoeHUD.
  */
 UCLASS()
@@ -73,7 +75,8 @@ class HOE_API AHoeDistrictMap : public AActor
 public:
 	AHoeDistrictMap();
 
-	static const AHoeDistrictMap* Find(const UWorld* World);
+	/** Лист, на котором лежит это место, а в море между листами ближайший. */
+	static const AHoeDistrictMap* Find(const UWorld* World, const FVector& Place);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
 	FString ProvinceTitle;
@@ -97,9 +100,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
 	TArray<FHoeMapMark> Marks;
 
+	/** Туман и свет этого края берутся из профиля биома Climate (docs/06 §2), а не из общего биома мира. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Climate")
+	bool bOwnClimate = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Climate", meta = (EditCondition = "bOwnClimate"))
+	EHoeBiomeId Climate = EHoeBiomeId::Ashwood;
+
 	/** Подписи провинций на карте; Kind не нужен. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Map")
 	TArray<FHoeMapMark> Provinces;
+
+	/** От места до края листа, см; внутри листа ноль. */
+	double GetDistanceTo(const FVector2D& Place) const;
 
 	bool HasMap() const { return !MapArt.IsEmpty() && MapSize.X > 0.0 && MapSize.Y > 0.0; }
 

@@ -103,10 +103,14 @@ def log(msg):
 # ---------------------------------------------------------------------------
 # Карта природы
 # ---------------------------------------------------------------------------
+AREA = None                 # земля, с которой идёт работа: None запад, иначе east_terrain.Grid (build_east.py)
+
+
 def grid():
     g = unreal.HoeLandscapeGrid()
-    for k, v in (("coarse_x", wt.GW), ("coarse_y", wt.GH), ("upsample", wt.UPSAMPLE), ("quad_cm", wt.QUAD),
-                 ("origin", unreal.Vector2D(wt.X0, wt.Y0)), ("proxy_components", 4)):
+    w0, h0, x0, y0 = (AREA.gw, AREA.gh, AREA.x0, AREA.y0) if AREA else (wt.GW, wt.GH, wt.X0, wt.Y0)
+    for k, v in (("coarse_x", w0), ("coarse_y", h0), ("upsample", wt.UPSAMPLE), ("quad_cm", wt.QUAD),
+                 ("origin", unreal.Vector2D(x0, y0)), ("proxy_components", 4)):
         g.set_editor_property(k, v)
     return g
 
@@ -256,16 +260,18 @@ def descriptor(mesh, how):
     return d
 
 
-def build_graph(biome):
-    if base.eal.does_asset_exist(GRAPH_ASSET):
-        graph = base.eal.load_asset(GRAPH_ASSET)
+def build_graph(biome, path=GRAPH_ASSET, layers=None):
+    layers = layers or LAYERS
+    seen.clear()
+    if base.eal.does_asset_exist(path):
+        graph = base.eal.load_asset(path)
         for n in list(graph.get_editor_property("nodes")):
             graph.remove_node(n)
     else:
-        graph = unreal.AssetToolsHelpers.get_asset_tools().create_asset("PCG_West_Nature", DIR, unreal.PCGGraph, unreal.PCGGraphFactory())
+        graph = unreal.AssetToolsHelpers.get_asset_tools().create_asset(path.rsplit("/", 1)[1], DIR, unreal.PCGGraph, unreal.PCGGraphFactory())
     put(graph, use_hierarchical_generation=True, use2d_grid=True, hi_gen_grid_size=unreal.PCGHiGenGrid.GRID2048)
     radii = graph.get_editor_property("generation_radii")
-    for row, (name, cell, reach, planting, meshes, how) in enumerate(LAYERS):
+    for row, (name, cell, reach, planting, meshes, how) in enumerate(layers):
         size_node, size = graph.add_node_of_type(unreal.PCGHiGenGridSizeSettings)
         size.set_editor_property("hi_gen_grid_size", getattr(unreal.PCGHiGenGrid, "GRID%d" % cell))
         plant_node, plant = graph.add_node_of_type(unreal.HoePlantingSettings)
@@ -297,22 +303,22 @@ def build_graph(biome):
     graph.set_editor_property("generation_radii", radii)
     graph.force_notification_for_editor()
     base.eal.save_loaded_asset(graph, False)
-    log("граф: слоёв %d, узлов %d" % (len(LAYERS), len(graph.get_editor_property("nodes"))))
+    log("граф: слоёв %d, узлов %d" % (len(layers), len(graph.get_editor_property("nodes"))))
     return graph
 
 
 seen = set()
 
 
-def place_volume(graph):
+def place_volume(graph, label="Nature_West", box=(wt.X0, wt.Y0, wt.NX * wt.COMPONENT, wt.NY * wt.COMPONENT)):
     for a in base.actors.get_all_level_actors():
-        if isinstance(a, unreal.PCGVolume):
+        if isinstance(a, unreal.PCGVolume) and a.get_actor_label() == label:
             base.actors.destroy_actor(a)
-    cx, cy = wt.X0 + wt.NX * wt.COMPONENT / 2, wt.Y0 + wt.NY * wt.COMPONENT / 2
-    v = w.always_loaded(w.actor(unreal.PCGVolume, "Nature_West", "Nature", (cx, cy, 10000)))
+    cx, cy = box[0] + box[2] / 2, box[1] + box[3] / 2
+    v = w.always_loaded(w.actor(unreal.PCGVolume, label, "Nature", (cx, cy, 10000)))
     v.set_actor_scale3d(unreal.Vector(1, 1, 1))     # у PCGVolume свой начальный масштаб
     _, ext = v.get_actor_bounds(False)
-    v.set_actor_scale3d(unreal.Vector(wt.NX * wt.COMPONENT / 2 / ext.x, wt.NY * wt.COMPONENT / 2 / ext.y, 60000 / ext.z))
+    v.set_actor_scale3d(unreal.Vector(box[2] / 2 / ext.x, box[3] / 2 / ext.y, 60000 / ext.z))
     c = v.get_editor_property("pcg_component")
     # Сначала посадка на ходу, потом деление и граф: иначе редактор создаст актор на каждую ячейку провинции.
     c.set_editor_property("generation_trigger", unreal.PCGComponentGenerationTrigger.GENERATE_AT_RUNTIME)

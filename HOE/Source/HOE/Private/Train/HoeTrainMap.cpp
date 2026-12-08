@@ -57,7 +57,7 @@ void AHoeTrainMap::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 
 bool AHoeTrainMap::CanInteract(const APawn* Interactor) const
 {
-	const AHoeDistrictMap* Map = AHoeDistrictMap::Find(GetWorld());
+	const AHoeDistrictMap* Map = AHoeDistrictMap::Find(GetWorld(), GetActorLocation());
 	return Super::CanInteract(Interactor) && TrainSegment && Map && Map->HasMap() && AHoeRailNetwork::Find(GetWorld());
 }
 
@@ -76,7 +76,7 @@ void AHoeTrainMap::ChooseStation(APawn* Interactor, const FString& Title)
 void AHoeTrainMap::BeginPlay()
 {
 	Super::BeginPlay();
-	const AHoeDistrictMap* Map = AHoeDistrictMap::Find(GetWorld());
+	const AHoeDistrictMap* Map = AHoeDistrictMap::Find(GetWorld(), GetActorLocation());
 	if (GetNetMode() != NM_DedicatedServer && Map && Map->HasMap())
 	{
 		BuildSheet(*Map);
@@ -132,6 +132,11 @@ void AHoeTrainMap::BuildSheet(const AHoeDistrictMap& Map)
 		TArray<FTransform> Threads;
 		for (const FHoeRailLine& Line : Network->Lines)
 		{
+			// Пути другого материка на этот лист не попадают.
+			if (Line.Points.IsEmpty() || !World.IsInside(FVector2D(ToWorld.TransformPosition(Line.Points[0]))))
+			{
+				continue;
+			}
 			const int32 Last = Line.Points.Num() - 1;
 			for (int32 Index = 0; Index < Last; Index += WallRailStep)
 			{
@@ -149,7 +154,11 @@ void AHoeTrainMap::BuildSheet(const AHoeDistrictMap& Map)
 			// Место перрона на линии с точностью до точки пути.
 			const TArray<FVector>& Points = Network->Lines[Stop.Line].Points;
 			const int32 Index = FMath::Clamp(FMath::RoundToInt32(Stop.AlongCm / Network->GetLineLengthCm(Stop.Line) * (Points.Num() - 1)), 0, Points.Num() - 1);
-			Stations.Emplace(FQuat::Identity, ToSheet(FVector2D(ToWorld.TransformPosition(Points[Index]))), FVector(0.04));
+			const FVector2D At(ToWorld.TransformPosition(Points[Index]));
+			if (World.IsInside(At))
+			{
+				Stations.Emplace(FQuat::Identity, ToSheet(At), FVector(0.04));
+			}
 		}
 		Pins->AddInstances(Stations, false);
 		FHoePaletteHelper::ApplySwatch(Pins, EHoePaletteSwatch::WornBrass);

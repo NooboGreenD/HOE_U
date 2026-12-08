@@ -62,19 +62,22 @@ SIZE = {
     "GuildHall": (6.4, 15.2), "CableStation": (6.8, 4.8), "Siren": (2.0, 2.0),
     "WaterTowerWood": (3.0, 3.2), "WaterTowerStone": (3.0, 3.2), "WaterTowerWhite": (3.0, 3.2), "SignalBox": (2.6, 3.6), "Turntable": (10.8, 10.8), "EngineShed": (9.8, 7.2),
     "HandCrane": (1.4, 1.2), "LogRamp": (5.2, 4.2), "SporeSieve": (4.2, 1.2), "SteamTractor": (3.4, 1.5), "TollBooth": (2.2, 2.4), "PictoBoard": (0.4, 1.9),
+    "CanalHouseA": (5.0, 3.7), "CanalHouseB": (5.4, 4.7), "ReedCot": (4.3, 3.2), "TallCrane": (3.4, 3.0), "StarFort": (36.0, 36.0), "BrickTower": (4.6, 4.6), "BrickGate": (4.2, 9.2),
+    "StiltHouse": (4.4, 3.4), "FerryStop": (1.4, 1.6), "AirMast": (3.2, 3.2), "PumpHouse": (6.4, 5.4), "PeatStack": (2.0, 1.1),
     "Workbench": (1.2, 0.8), "Keep": (8.6, 8.6), "Stall": (1.9, 1.5), "Crane": (3.0, 1.8), "Lighthouse": (4.2, 4.2), "NetRack": (2.6, 0.7),
 }
 OPEN = tuple(bp.W05)                            # здания с интерьером, размеры берутся из их планов (docs/41 §5.5)
 SIZE.update({k: b.half_size() for k, b in bp.load().items()})
 DOOR = {k: b.local(*b.entry[:2])[1] / 100 for k, b in bp.load().items()}    # сдвиг входа от середины фасада
 SIZE["IzbaShut"] = SIZE["Izba"]                 # та же изба с закрытой дверью, без интерьера
-HOUSES = ("Cabin", "House", "Izba", "IzbaShut")
-BUILT = HOUSES + OPEN[1:] + ("Barn", "GuestHouse", "SealTower", "Cells", "Barrack", "Cottage", "WaterMill", "Headframe", "GuildHall", "CableStation", "EngineShed", "SignalBox")
+SIZE["BrickShut"] = SIZE["BrickHome"]
+HOUSES = ("Cabin", "House", "Izba", "IzbaShut", "BrickHome", "BrickShut", "CanalHouseA", "CanalHouseB", "ReedCot")
+BUILT = HOUSES + OPEN[1:] + ("Barn", "GuestHouse", "SealTower", "Cells", "Barrack", "Cottage", "WaterMill", "Headframe", "GuildHall", "CableStation", "EngineShed", "SignalBox", "PumpHouse")
 LODGING = HOUSES + ("GuestHouse", "Hostel")        # где живут: и постоялые дворы
 PORCH = 2.2                                     # ступени крыльца выходят за стену
 # Набор узла: без него поселение ранга 2 и выше не принимается (docs/17 §2, docs/19 §1). Алтарь стоит в молельне, верстак в кузне.
 HUB_SET = ("Contracts", "Store", "Tavern", "Infirmary", "Chapel", "Forge")
-TALL = ("WaterTowerWood", "WaterTowerStone", "WaterTowerWhite", "GuildHall", "Siren", "CableStation", "PilgrimArch", "VeinPortal", "StoneGate", "Headframe", "WaterMill", "Lookout", "Chapel", "Keep", "Lighthouse", "SealTower", "OstrogTower", "StoneTower", "Shard", "Still")                    # вертикаль, по которой посёлок узнают издали
+TALL = ("WaterTowerWood", "WaterTowerStone", "WaterTowerWhite", "GuildHall", "Siren", "CableStation", "PilgrimArch", "VeinPortal", "StoneGate", "Headframe", "WaterMill", "Lookout", "Chapel", "Keep", "Lighthouse", "SealTower", "OstrogTower", "StoneTower", "Shard", "Still", "TallCrane", "AirMast", "PumpHouse", "BrickTower")                    # вертикаль, по которой посёлок узнают издали
 WIND = (0.94, 0.34)                             # куда дует: дым печей уходит от домов
 
 
@@ -306,7 +309,7 @@ class Plan:
     def check(self):
         """Правило §5.4 как проверка. Пустой список: посёлок можно строить."""
         bad, kinds = [], [i[0] for i in self.items]
-        lo, hi = {0: (0, 3), 1: (3, 12), 2: (8, 40), 3: (40, 90)}[self.rank]
+        lo, hi = {0: (0, 3), 1: (3, 12), 2: (8, 40), 3: (40, 90), 4: (90, 160)}[self.rank]
         homes = sum(k in LODGING for k in kinds)
         if not lo <= homes <= hi:
             bad.append("домов %d, нужно от %d до %d" % (homes, lo, hi))
@@ -316,7 +319,7 @@ class Plan:
             bad.append("нет вертикального ориентира")
         if self.rank >= 1 and "Well" not in kinds:
             bad.append("нет колодца")
-        share = kinds.count("Izba") / max(1, len(self.houses()))
+        share = (kinds.count("Izba") + kinds.count("BrickHome")) / max(1, len(self.houses()))
         if self.rank >= 1 and not (0.1 if self.rank > 2 else 0.18) <= share <= 0.35:
             bad.append("открытых домов %.0f %%, нужно 20-30" % (100 * share))
         if self.rank >= 1 and not any(k in kinds for k in ("Forge", "Store")):
@@ -374,9 +377,12 @@ def overlap(p, q):
 # ---------------------------------------------------------------------------
 # Образцы
 # ---------------------------------------------------------------------------
+BRICK = {"pristan": "VokzalPomor", "strelka": "VokzalPomor", "shlyuz": "VokzalPomorSmall", "most": "VokzalPomorSmall"}     # Мглистое Поморье: обожжённый кирпич
+
+
 def vokzal(p, style, kind=None):
     """Вокзал между перроном и посёлком, входом к поезду. Рядом вещи двора, которых требует провинция (docs/23 §4)."""
-    kind = kind or "Vokzal" + "".join(w.title() for w in style.split("_"))
+    kind = kind or BRICK.get(style) or "Vokzal" + "".join(w.title() for w in style.split("_"))
     p.add(kind, -52.0, 10.8, -90)
     p.street([(-76.0, 4.4), (-24.0, 4.4)], 0.8)
     p.add("WaterCrane", 14.0, -1.4, 0)
@@ -422,6 +428,13 @@ def station_yard(p, style):
         for u in (-30.5, -9.5):
             p.add("Brazier", u, 7.5, 0)
         p.add("PictoBoard", -26.5, 9.5, -90)
+    elif style == "strelka":                        # узел Поморья: круг, депо, будка
+        p.add("SignalBox", 11.0, 8.6, -90)
+        p.add("WaterTowerStone", 33.5, 11.0, 0)
+        p.add("Turntable", 50.5, 15.0, 0)
+        p.add("EngineShed", 73.0, 15.0, 180)
+        p.add("PictoBoard", -26.5, 9.5, -90)
+        p.pad([(48.0, 16.0), (76.0, 16.0)], 14.0, 22.0)
 
 
 def station(plan, yards, trade="tar", style="home"):
@@ -464,6 +477,10 @@ def station(plan, yards, trade="tar", style="home"):
     if trade == "tar":
         p.tar_works(tar_u, street + 8, 3)
         p.holy_place(-20.0, 168.0, -90)
+    elif trade == "depot":
+        p.market(tar_u, street + 10, 2)
+        p.add("Chapel", -20.0, 146.0, -90)
+        p.pad([(-20.0, 146.0)], 22.0, 22.0)
     else:
         p.market(tar_u, street + 10, 2)
         p.keep_yard(-20.0, 168.0, -90)
@@ -714,6 +731,28 @@ def halt(plan, style="west"):
         for k in range(18):
             if abs(-65.0 + 4.2 * k + 20.0) > 4.5:
                 p.add("DryWall", -65.0 + 4.2 * k, 41.0, 0)
+    elif style == "pristan":                        # грузовой двор у стен Пристани
+        p.add("WaterTowerStone", 16.0, 11.0, 0)
+        p.add("TallCrane", -5.0, 9.6, 180)
+        p.add("TallCrane", 5.0, 9.6, 180)
+        p.add("Warehouse", -50.0, 33.0, -90)
+        p.add("TollBooth", -27.0, 10.0, 0)
+        for k in range(4):
+            p.add("VeinCrates", -14.0 + 5.0 * k, 28.0 + (k % 2) * 3.0, 25 * k)
+    elif style == "shlyuz":                         # насосы держат осушенную полосу
+        p.add("WaterTowerStone", 16.0, 11.0, 0)
+        p.add("PumpHouse", -3.0, 33.0, -90)
+        p.add("BrickHome", -46.0, 32.6, -90)
+        p.add("PictoBoard", -27.0, 9.0, -90)
+        for k in range(3):
+            p.add("PeatStack", 12.0, 26.0 + 3.6 * k, 0)
+    elif style == "most":                           # полустанок у моста
+        p.add("WaterTowerStone", 16.0, 11.0, 0)
+        p.add("SignalBox", -5.0, 9.4, -90)
+        p.add("BrickHome", -46.0, 32.6, -90)
+        p.add("HandCrane", 6.5, 8.0, 90)
+        for k in range(4):
+            p.add("PeatStack", -8.0 + 5.4 * k, 29.0, 0)
     p.stumps(-20, 25, 46, 70, 14 if style in ("west", "south", "border_small") else 0)
     return p
 

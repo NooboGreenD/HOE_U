@@ -71,7 +71,8 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 		{
 			return Item.Kind == EHoeMapMarkKind::Station && Item.Title == It->StationTitle && FVector2D::Distance(Item.Location, Place) < 100000.0;
 		});
-		if (!bKnown)
+		// Станции другого материка стоят на своём листе.
+		if (!bKnown && (!Map.HasMap() || Map.GetDistanceTo(Place) <= 0.0))
 		{
 			Out.Add({ It->StationTitle, EHoeMapMarkKind::Station, Place });
 		}
@@ -322,6 +323,11 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	TArray<FVector2f> Points;
 	for (const TArray<FVector2D>& Path : Rails)
 	{
+		// Пути другого материка стоят на своём листе.
+		if (Path.IsEmpty() || Data->GetDistanceTo(Path[0]) > 0.0)
+		{
+			continue;
+		}
 		Points.Reset();
 		for (const FVector2D& Point : Path)
 		{

@@ -87,6 +87,19 @@ namespace
 		return Cubic(Rows[0], Rows[1], Rows[2], Rows[3], TY);
 	}
 
+	/** На карте несколько ландшафтов: материки и острова. Нужен тот, что создан по этой сетке. */
+	ALandscape* FindLandscape(UWorld* World, const FHoeLandscapeGrid& Grid)
+	{
+		for (TActorIterator<ALandscape> It(World); It; ++It)
+		{
+			if (FVector2D::Distance(FVector2D(It->GetActorLocation()), Grid.Origin) < Grid.QuadCm)
+			{
+				return *It;
+			}
+		}
+		return nullptr;
+	}
+
 	void PaintStroke(const FFineGrid& Fine, const FHoeTrackStroke& Stroke, TArray<uint8>& Mask)
 	{
 		const double Half = Stroke.HalfWidthCm;
@@ -213,8 +226,7 @@ bool UHoeWorldBuilderLibrary::ShapeLandscape(UObject* WorldContext, const FStrin
 	const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes)
 {
 	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
-	TActorIterator<ALandscape> It(World);
-	ALandscape* Landscape = World && It ? *It : nullptr;
+	ALandscape* Landscape = World ? FindLandscape(World, Grid) : nullptr;
 	ULandscapeInfo* Info = Landscape ? Landscape->GetLandscapeInfo() : nullptr;
 	const ULandscapeEditLayerBase* EditLayer = Landscape ? Landscape->GetEditLayerConst(0) : nullptr;
 	ULandscapeLayerInfoObject* LayerInfo = LoadObject<ULandscapeLayerInfoObject>(nullptr, *(LayerPackage + TEXT(".") + FPackageName::GetShortName(LayerPackage)));
@@ -290,8 +302,8 @@ bool UHoeWorldBuilderLibrary::FillBiomeMap(UObject* WorldContext, UHoeBiomeMap* 
 	const TArray<FHoeTrackStroke>& Obstacles, const TArray<uint8>& Biomes, const TArray<float>& Water)
 {
 	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
-	TActorIterator<ALandscape> Landscape(World);
-	ULandscapeInfo* Info = World && Landscape ? Landscape->GetLandscapeInfo() : nullptr;
+	const ALandscape* Landscape = World ? FindLandscape(World, Grid) : nullptr;
+	ULandscapeInfo* Info = Landscape ? Landscape->GetLandscapeInfo() : nullptr;
 	const FFineGrid Fine(Grid);
 	if (!Map || !Info || Forest.Num() != Grid.CoarseX * Grid.CoarseY || (!Biomes.IsEmpty() && Biomes.Num() != Forest.Num())
 		|| Water.Num() != Forest.Num())

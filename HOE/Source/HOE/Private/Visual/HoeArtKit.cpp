@@ -106,6 +106,7 @@ void FHoeArtKit::DressInteractable(AActor* Interactable)
 		{ TEXT("HoePulseSledStop"),          TEXT("SM_Kit_PulseSled"),        0.0f,   TEXT("") },
 		{ TEXT("HoePulseSled"),              TEXT("SM_Kit_PulseSled"),        0.0f,   TEXT("") },
 		{ TEXT("HoeCablewayStop"),           TEXT("SM_Kit_CableCabin"),       0.0f,   TEXT("") },
+		{ TEXT("HoeFerryStop"),              TEXT("SM_Kit_FerryStop"),        0.0f,   TEXT("") },
 		{ TEXT("HoeSteamBarrel"),            TEXT("SM_Kit_SteamBarrel"),      -45.0f, TEXT("") },
 		{ TEXT("HoeSteamVent"),              TEXT("SM_Kit_SteamVent"),        0.0f,   TEXT("") },
 		{ TEXT("HoeResourceNode"),           TEXT("SM_Kit_ResourceNode"),     -30.0f, TEXT("") },
@@ -121,9 +122,9 @@ void FHoeArtKit::DressInteractable(AActor* Interactable)
 		return;
 	}
 	FString ClassName = Interactable->GetClass()->GetName();
-	if (const AHoePulseSledStop* Stop = Cast<AHoePulseSledStop>(Interactable); Stop && Stop->bCableway)
+	if (const AHoePulseSledStop* Stop = Cast<AHoePulseSledStop>(Interactable); Stop && (Stop->bCableway || Stop->bFerry))
 	{
-		ClassName = TEXT("HoeCablewayStop");        // на канатке ждёт кабина, а не сани
+		ClassName = Stop->bFerry ? TEXT("HoeFerryStop") : TEXT("HoeCablewayStop");        // на канатке ждёт кабина, у парома стоит касса с колоколом
 	}
 	for (const FKitRow& Row : Rows)
 	{

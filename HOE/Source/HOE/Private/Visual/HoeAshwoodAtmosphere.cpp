@@ -4,6 +4,7 @@
 #include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 #include "World/HoeBiomeManager.h"
+#include "World/HoeDistrictMap.h"
 #include "World/HoeWorldClock.h"
 
 #include "Camera/PlayerCameraManager.h"
@@ -257,7 +258,8 @@ void AHoeAshwoodAtmosphere::ApplyResonancePhase(EHoeResonanceState State)
 
 	// Параметры фаз по канону docs/03 §5, §8, §10 и профилю активного биома docs/06 §2 / docs/13 §5:
 	const EHoeBiomeId ActiveBiome = AHoeBiomeManager::FindActiveBiome(World);
-	const FHoeBiomeProfile& BiomeProf = FHoeBiomeLibrary::GetProfile(ActiveBiome);
+	const AHoeDistrictMap* Here = Region.Get();
+	const FHoeBiomeProfile& BiomeProf = FHoeBiomeLibrary::GetProfile(Here && Here->bOwnClimate ? Here->Climate : ActiveBiome);
 	const FHoeStationSkinPalette Skin = FHoeBiomeLibrary::GetStationSkin(ActiveBiome);
 	FHoePaletteHelper::ApplySwatch(LarchFoliageISM, Skin.FoliageAccentSwatch);
 
@@ -426,7 +428,17 @@ void AHoeAshwoodAtmosphere::Tick(float DeltaSeconds)
 	{
 		return;
 	}
-	// Фаза Резонанса проступает за несколько секунд.
+	const APlayerController* Viewer = GetWorld()->GetFirstPlayerController();
+	if (Viewer && Viewer->PlayerCameraManager)
+	{
+		const AHoeDistrictMap* Here = AHoeDistrictMap::Find(GetWorld(), Viewer->PlayerCameraManager->GetCameraLocation());
+		if (Here != Region.Get())
+		{
+			Region = Here;
+			RefreshWorldAtmosphere(GetWorld());
+		}
+	}
+	// Фаза Резонанса и туман другого края проступают за несколько секунд.
 	const float Alpha = 1.0f - FMath::Exp(-DeltaSeconds / 3.0f);
 	Look.FogColor = FMath::Lerp(Look.FogColor, WantedLook.FogColor, Alpha);
 	Look.Tint = FMath::Lerp(Look.Tint, WantedLook.Tint, Alpha);

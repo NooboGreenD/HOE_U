@@ -50,7 +50,29 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Vein")
 	bool bCableway = false;
 
+	/** Морской паром Поморской пароходной компании (ref-101, docs/41 §6.11): палубный билет, в Явь рейса нет. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Ferry")
+	bool bFerry = false;
+
+	/** Куда идёт паром: для подсказки и билета. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Ferry")
+	FString FerryTitle;
+
+	/** Цена палубного билета. У таможенного острова ноль: билет куплен на берегу. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Ferry", meta = (ClampMin = "0"))
+	int32 FerryFare = 15;
+
+	/** Время в пути: в открытом море паром идёт так быстро, как нужно, чтобы уложиться. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Ferry", meta = (ClampMin = "30"))
+	float FerrySeconds = 240.0f;
+
+	/** Куда сходит пассажир: место на причале назначения, у самой стенки парома вода. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Ferry")
+	FVector FerryLanding = FVector::ZeroVector;
+
 private:
+	void BoardFerry(ACharacter& Char);
+
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Vein")
 	TObjectPtr<UStaticMeshComponent> StopBody;
 };
@@ -74,6 +96,9 @@ public:
 
 	/** Сервер: посадить игрока и поехать. */
 	void Launch(ACharacter* InRider, const TArray<FVector>& InRoute, bool bInCableway);
+
+	/** Сервер: то же на пароме. Маршрут идёт по уровню моря, Seconds: время в пути. */
+	void LaunchFerry(ACharacter* InRider, const TArray<FVector>& InRoute, float Seconds, const FVector& InLanding);
 
 	bool IsCableway() const { return bCableway; }
 
@@ -99,6 +124,8 @@ private:
 	UFUNCTION()
 	void OnRep_Rider(ACharacter* Old);
 
+	/** Без пульса и зацепов: везут ровным ходом. */
+	bool IsSmooth() const { return bCableway || bFerry; }
 	double ServerNow() const;
 	float WaveAt(double SecondsAgo) const;
 	void NextWave(double Now);
@@ -132,6 +159,12 @@ private:
 
 	UPROPERTY(Replicated)
 	bool bCableway = false;
+
+	UPROPERTY(Replicated)
+	bool bFerry = false;
+
+	float FerryCruiseCm = 0.0f;
+	FVector FerryLanding = FVector::ZeroVector;
 
 	float ShownDistance = -1.0f;
 	float StallSeconds = 0.0f;

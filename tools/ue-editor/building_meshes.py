@@ -36,6 +36,9 @@ SKIN = {
     "st-meadow": dict(walls=["stone", "plank"], inner="plank", roof=[(0, 0, 9, 2.5, 1)], tint={"Timber": "GreyWood"}, cover="GreyWood", low=True),
     "st-castle": dict(walls=["stone"], inner="plank", roof=[(0, 0, 6, 2.5, 1)], tint={"Timber": "Tar"}, cover="Tar", low=True),
     "st-posad": dict(walls=["white"], inner="cream", roof=[(0, 0, 9, 2.5, 1)], tint={"PaintCream": "Lime"}, cover="Coal"),
+    "st-pomor": dict(walls=["stone"], inner="cream", roof=[(0, 0, 9, 2.5, 1)], tint={"Stone": "Brick"}, cover="Tar"),
+    "st-pomor_small": dict(walls=["stone"], inner="plank", roof=[(0, 0, 6, 2.5, 1)], tint={"Stone": "Brick"}, cover="Tar"),
+    "e-pomor-home": dict(walls=["stone"], inner="plank", roof=[(0, 0, 4, 3, 1)], chimney="Brick", tint={"Stone": "Brick"}, cover="Tar"),
 }
 DECO = {}                                       # украшения вокзалов: их добавляет station_meshes.py
 DEFAULT = dict(walls=["stone"], inner="cream", roof=None)

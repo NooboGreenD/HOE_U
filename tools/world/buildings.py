@@ -473,18 +473,21 @@ BIG = dict(title="Узловой вокзал", floors=[dict(name="Этаж 1", 
     doors=[[0.7, 1.25, "h"], [4.75, 1.25, "h"], [6, 1.8, "v"]])])
 VOKZAL = {"VokzalHome": ("st-big", "home"), "VokzalWest": ("st-small", "west"), "VokzalNorthEast": ("st-small", "north_east"), "VokzalSouth": ("st-small", "south"),
           "VokzalBorder": ("st-big", "border"), "VokzalBorderSmall": ("st-small", "border_small"), "VokzalFord": ("st-small", "ford"), "VokzalHarbour": ("st-big", "harbour"),
-          "VokzalMeadow": ("st-big", "meadow"), "VokzalCastle": ("st-small", "castle"), "VokzalPosad": ("st-big", "posad")}
+          "VokzalMeadow": ("st-big", "meadow"), "VokzalCastle": ("st-small", "castle"), "VokzalPosad": ("st-big", "posad"),
+          "VokzalPomor": ("st-big", "pomor"), "VokzalPomorSmall": ("st-small", "pomor_small")}
 
 
 def catalog():
     with open(SPEC, encoding="utf-8") as f:
         book = {b["id"]: b for b in json.load(f)["buildings"]}
     book.update({k: dict(SMALL if plan == "st-small" else BIG, id=plan, look="st-" + look) for k, (plan, look) in VOKZAL.items()})
+    book["e-pomor-home"] = dict(book["w-bor-izba"], look="e-pomor-home")           # план избы в кирпиче Поморья
     return book
 
 
 W05 = {"Izba": "w-bor-izba", "Tavern": "arch-tavern", "Store": "arch-shop", "Infirmary": "arch-infirmary", "Chapel": "arch-chapel", "Forge": "arch-forge",
        "Warehouse": "arch-warehouse", "Hostel": "w-kapishche-hostel", "TarHouse": "w-bor-tar", "RaftOffice": "w-bor-raft-office"}
+W05["BrickHome"] = "e-pomor-home"
 W05.update({k: k for k in VOKZAL})
 
 

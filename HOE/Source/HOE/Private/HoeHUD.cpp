@@ -169,9 +169,17 @@ void AHoeHUD::HideWindow(const TSharedRef<SWidget>& Window)
 
 const AHoeDistrictMap* AHoeHUD::FindDistrictMap()
 {
-	if (!DistrictMap.IsValid())
+	const APawn* Pawn = GetOwningPawn();
+	const AHoeDistrictMap* Known = DistrictMap.Get();
+	// Лист меняется, только когда игрок сошёл с прежнего.
+	if (!Known || (Pawn && Known->GetDistanceTo(FVector2D(Pawn->GetActorLocation())) > 0.0))
 	{
-		DistrictMap = AHoeDistrictMap::Find(GetWorld());
+		const AHoeDistrictMap* Found = AHoeDistrictMap::Find(GetWorld(), Pawn ? Pawn->GetActorLocation() : FVector::ZeroVector);
+		if (Found != Known)
+		{
+			DistrictMap = Found;
+			CurrentDistrict = INDEX_NONE;
+		}
 	}
 	return DistrictMap.Get();
 }

@@ -293,6 +293,7 @@ for _k, _b in HOUSE.items():
     MESHES["SM_W05_" + _k] = (lambda b=_b: bm.shell(b), "complex")
     MESHES["SM_W05_%s_In" % _k] = (lambda b=_b: bm.inside(b), "complex")
 MESHES["SM_W05_IzbaShut"] = (lambda: bm.shell(HOUSE["Izba"], True), "complex")
+MESHES["SM_W05_BrickShut"] = (lambda: bm.shell(HOUSE["BrickHome"], True), "complex")
 A, L, K = base.MESH_DIR + "/SM_Ashwood_", prov.MESH_DIR + "/SM_Landmark_", prov.KIT + "SM_Kit_"
 PATHS = {k[7:]: nature.w.MESH_DIR + "/" + k for k in MESHES}
 PATHS.update({k: A + k for k in ("Cabin", "OpenShed", "SawBench", "LogPile", "PlankStack", "TarBarrel", "LampPost", "Cart", "Stump", "LarchDead")})
@@ -301,11 +302,12 @@ PATHS.update(Fence=A + "WattleFence", Lookout=L + "Lookout", Kiln=L + "ClayKiln"
              VeinRoots=L + "VeinRootsCalm", Brazier=L + "Brazier", WaterCrane=L + "WaterCrane", StationHouse=K + "StationHouse")
 MANY = ("Fence", "Palisade", "LampPost", "Stump", "Beds", "LogPile", "PlankStack", "TarBarrel", "Brazier", "Rack", "Raft", "Cart", "Quay", "Mole", "NetRack", "Stall",
         "WhiteWall", "TentCone", "TentRidge", "Campfire", "Banner", "Revetment", "Stakes", "Haystack", "Reeds", "CandleStall",
-        "StoneWall", "VeinRun", "BrassFence", "RuinHouse", "Debris", "Tripod", "VeinCrates", "DryWall", "OreCart", "AshGlass", "SeaChain")
+        "StoneWall", "VeinRun", "BrassFence", "RuinHouse", "Debris", "Tripod", "VeinCrates", "DryWall", "OreCart", "AshGlass", "SeaChain",
+        "BrickWall", "Boardwalk", "CanalHouseA", "CanalHouseB", "PeatStack")
 NO_WALK = ("Beds", "Stump", "Campfire", "Banner", "Reeds", "VeinRun", "Debris")       # сквозь эти предметы проходят
 FAR = {"Palisade": 0, "LampPost": 0, "Quay": 0, "Mole": 0, "WhiteWall": 0, "TentCone": 60000, "TentRidge": 60000, "CandleStall": 60000, "Banner": 60000,
-       "StoneWall": 0, "VeinRun": 70000, "RuinHouse": 90000, "Debris": 90000, "BrassFence": 40000, "DryWall": 60000}     # откуда видно, см; 0 всегда
-SEA_LEVEL = {"Quay": 330.0, "Mole": 330.0, "Lighthouse": 330.0, "Pier": 280.0, "Boat": 0.0, "Ship": 0.0, "SeaChain": 0.0}      # высота над морем, см
+       "StoneWall": 0, "VeinRun": 70000, "RuinHouse": 90000, "Debris": 90000, "BrassFence": 40000, "DryWall": 60000, "BrickWall": 0, "Boardwalk": 0, "CanalHouseA": 0, "CanalHouseB": 0}     # откуда видно, см; 0 всегда
+SEA_LEVEL = {"Quay": 330.0, "Mole": 330.0, "Lighthouse": 330.0, "Pier": 280.0, "Boat": 0.0, "Ship": 0.0, "SeaChain": 0.0, "Ferry": 0.0, "CanalBridge": 330.0, "Boardwalk": 190.0, "StiltHouse": 190.0}      # высота над морем, см
 ACTORS = {"Contracts": unreal.HoeContractBoard, "CandleShop": unreal.HoeCandleStall, "VeinCut": unreal.HoeVeinCut, "LicenceDesk": unreal.HoeLicenceDesk,
           "ForgerDesk": unreal.HoeLicenceDesk, "PulseStop": unreal.HoePulseSledStop, "TideCentre": unreal.HoeSandTide,
           "DeckTavern": unreal.HoeTavernCounter, "DeckStore": unreal.HoeAuctionKiosk, "DeckContracts": unreal.HoeContractBoard, "DeckBench": unreal.HoeCraftingBench,
@@ -432,7 +434,7 @@ def build_plan(plan, meshes, ground):
             if kind == "ForgerDesk":
                 a.set_editor_property("forger", True)
             if kind.startswith("Deck"):                             # на галерее
-                settle(a, plan.levels[0] + ws.st.DECK * M)
+                settle(a, wt.SEA + SEA_LEVEL["Boardwalk"] if plan.kind == "stilts" else plan.levels[0] + ws.st.DECK * M)
             elif kind not in ("VeinCut", "LicenceDesk", "ForgerDesk", "PulseStop", "TideCentre"):        # у этих начало уже на земле
                 settle(a, z)
             continue
@@ -456,7 +458,7 @@ def build_plan(plan, meshes, ground):
             z = plan.levels[0] + 70
         elif kind == "Boat" and plan.kind in ("fishers", "river"):
             z = plan.water
-        elif kind in SEA_LEVEL:
+        elif kind in SEA_LEVEL and (kind != "Lighthouse" or plan.kind in ("harbour", "port")):
             z = wt.SEA + SEA_LEVEL[kind]
         elif kind in ws.st.BUILT:
             z = floor_level(kind, x, y, yaw, ground)
@@ -474,6 +476,11 @@ def build_plan(plan, meshes, ground):
         elif kind == "Lighthouse":
             glow(plan, label + "_Fire", (x, y, z + 1820), AMBER, 900, 9000, 400000.0)
             smoke(plan, label + "_Smoke", x, y, z + 1900, 0.5)
+        elif kind == "StiltHouse":
+            glow(plan, label + "_Door", (x + 400 * math.cos(math.radians(yaw)), y + 400 * math.sin(math.radians(yaw)), z + 230), AMBER, 14, 1100, 20000.0)
+        elif kind == "PumpHouse":
+            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            smoke(plan, label + "_Smoke", x - 710 * c - 260 * s, y - 710 * s + 260 * c, z + 1940, 0.6)
         elif kind == "SealTower":
             glow(plan, label + "_Seal", (x + 900 * math.cos(math.radians(yaw)), y + 900 * math.sin(math.radians(yaw)), z + 4500), AMBER, 260, 3500, 300000.0)
         elif kind == "Siren":
@@ -525,7 +532,8 @@ def build_causeway(plan, meshes, ground):
         last = (x, y)
     for n, run in enumerate(runs):
         ramp = min(8, max(1, len(run) // 2))
-        ends = [max(ground(*q[:2]) + 8, plan.water + 60) for q in (run[0], run[-1])]
+        hold = getattr(plan, "level_ends", ())          # здесь мостки встречают другой настил и не спускаются
+        ends = [up if any(math.dist(q[:2], h) < 900 for h in hold) else max(ground(*q[:2]) + 8, plan.water + 60) for q in (run[0], run[-1])]
 
         def deck(k):
             a, b = max(0.0, 1 - k / ramp), max(0.0, 1 - (len(run) - 1 - k) / ramp)

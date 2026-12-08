@@ -95,6 +95,8 @@ private:
 	FHoeResonanceLook Look;
 	FHoeResonanceLook WantedLook;
 	bool bLookKnown = false;
+	/** Край, в котором стоит камера: у него может быть свой туман. */
+	TWeakObjectPtr<const class AHoeDistrictMap> Region;
 	/** 1 днём, 0 ночью. */
 	float Daylight = 1.0f;
 	double ShownSunAngle = -1.0;
