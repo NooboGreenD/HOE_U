@@ -87,3 +87,5 @@ docs/assets/buildings/*.jpg !filter !diff !merge -text
 docs/assets/train/*.jpg !filter !diff !merge -text
 # transport/ — иллюстрации транспорта (док 22), без LFS, как train/
 docs/assets/transport/*.jpg !filter !diff !merge -text
+# Faction symbols (doc 25)
+docs/assets/factions/*.jpg !filter !diff !merge -text
