@@ -31,7 +31,7 @@ namespace
 	constexpr double PulseSeconds = 3.2;
 	constexpr double AngerSpeedup = 0.35;
 	/** Запас на задержку сети: игрок нажал, когда жила у него ещё была тёмной. */
-	constexpr double LagGraceSeconds = 0.15;
+	constexpr double CutLagGraceSeconds = 0.15;
 	constexpr float RegrowSeconds = 90.0f;
 	constexpr int32 CleanYield = 2;
 	constexpr int32 BrightTaint = 3;
@@ -142,7 +142,7 @@ void AHoeVeinCut::Interact(APawn* Interactor)
 	}
 	UHoeTaintComponent* Taint = Interactor->FindComponentByClass<UHoeTaintComponent>();
 	UHoeFactionComponent* Factions = Interactor->FindComponentByClass<UHoeFactionComponent>();
-	const bool bClean = PulseAt(0.0) < QuietBelow || PulseAt(LagGraceSeconds) < QuietBelow;
+	const bool bClean = PulseAt(0.0) < QuietBelow || PulseAt(CutLagGraceSeconds) < QuietBelow;
 
 	--CutsLeft;
 	int32 Yield = bClean ? CleanYield : 1;

@@ -1,6 +1,7 @@
 #include "Story/HoeStoryPerson.h"
 
 #include "Character/HoeCharacter.h"
+#include "Contracts/HoeSurveyBeacon.h"
 #include "Enemy/HoeEnemySpawnPoint.h"
 #include "Interaction/HoeResourceNode.h"
 #include "Interaction/HoeSteamVent.h"
@@ -152,6 +153,12 @@ void AHoeStoryPerson::PopulateStation(AHoeStationHub& Station)
 		{
 			Heap->SetRefillSeconds(90.0f);
 		}
+	}
+
+	// Межевая веха на просеке, где подняли новичка: её промер закрывает шестое задание.
+	if (AHoeSurveyBeacon* Beacon = World->SpawnActor<AHoeSurveyBeacon>(OnGround(HoeStory::Clearing.X, HoeStory::Clearing.Y), FRotator(0.0, Yaw, 0.0), Params))
+	{
+		Beacon->ConfigureLandmark(TEXT("StoryClearing"), TEXT("Межевая веха на просеке"), TEXT("Латунь помнит шаги обходчика и чужой номер, выбитый недавно"));
 	}
 
 	// Открытое место со стороны станции, чтобы ходока было видно издали.

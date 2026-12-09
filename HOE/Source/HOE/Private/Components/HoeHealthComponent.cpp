@@ -8,6 +8,7 @@
 #include "Enemy/HoeDummyEnemy.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Story/HoeStoryComponent.h"
 
 #include "Engine/DamageEvents.h"
 #include "Engine/World.h"
@@ -175,6 +176,10 @@ void UHoeHealthComponent::HandleAnyDamage(AActor* DamagedActor, float Damage, co
 				}
 
 				DummyOwner->GrantBestiaryDrops(KillerPawn);
+				if (const AHoeCharacter* KillerHero = Cast<AHoeCharacter>(KillerPawn); KillerHero && KillerHero->Story)
+				{
+					KillerHero->Story->NoteKill(DamagedActor);
+				}
 
 				if (DamagedActor->Tags.Contains(TEXT("EchoPilgrim")))
 				{

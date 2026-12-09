@@ -59,6 +59,7 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 		return;
 	}
 
+	FullCharges = FMath::Max(FullCharges, Charges);
 	--Charges;
 
 	if (InstigatorPawn)
@@ -151,7 +152,15 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 		}
 	}
 
-	if (Charges <= 0)
+	if (Charges <= 0 && RefillSeconds > 0.0f)
+	{
+		bActive = false;
+		SetActorHiddenInGame(true);
+		SetActorEnableCollision(false);
+		GetWorldTimerManager().SetTimer(RefillTimer, this, &AHoeResourceNode::Refill, RefillSeconds, false);
+		AHoeCharacter::NotifyActorToast(InstigatorPawn, 154, 1.8f, FColor::Silver, TEXT("Куча разобрана, новую подвезут позже"));
+	}
+	else if (Charges <= 0)
 	{
 		bActive = false;
 		SetLifeSpan(0.2f);
@@ -164,6 +173,14 @@ void AHoeResourceNode::Interact(APawn* Interactor)
 {
 	Super::Interact(Interactor);
 	OnWeaponHit(Interactor);
+}
+
+void AHoeResourceNode::Refill()
+{
+	Charges = FMath::Max(1, FullCharges);
+	bActive = true;
+	SetActorHiddenInGame(false);
+	SetActorEnableCollision(true);
 }
 
 FString AHoeResourceNode::GetResourceDisplayName() const

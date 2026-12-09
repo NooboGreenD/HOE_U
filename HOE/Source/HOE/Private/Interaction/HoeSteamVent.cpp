@@ -1,6 +1,8 @@
 #include "Interaction/HoeSteamVent.h"
 #include "Character/HoeCharacter.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
+#include "Story/HoeStoryComponent.h"
+#include "Visual/HoeSmokeTrailComponent.h"
 #include "Components/HoeCombatComponent.h"
 #include "Enemy/HoeWalkerEnemy.h"
 #include "Settings/HoeCombatSettings.h"
@@ -56,6 +58,47 @@ void AHoeSteamVent::Interact(APawn* Interactor)
 	}
 
 	bVentOpen = true;
+	if (const AHoeCharacter* Turner = Cast<AHoeCharacter>(Interactor); Turner && Turner->Story && HasAuthority())
+	{
+		Turner->Story->NoteVent();
+	}
+	if (WarmupSeconds > 0.0f)
+	{
+		// Сначала шипит, потом бьёт: игрок успевает отойти.
+		AHoeCharacter::NotifyActorToast(Interactor, 141, WarmupSeconds, FColor::White, TEXT("Клапан шипит. Отойдите!"));
+		GetWorldTimerManager().SetTimer(OpenTimerHandle, this, &AHoeSteamVent::OpenVent, WarmupSeconds, false);
+		return;
+	}
+	OpenVent();
+}
+
+void AHoeSteamVent::BeginPlay()
+{
+	Super::BeginPlay();
+	if (GetNetMode() != NM_DedicatedServer)
+	{
+		Steam = NewObject<UHoeSmokeTrailComponent>(this, TEXT("Steam"));
+		Steam->SetupAttachment(RootComponent);
+		Steam->SetRelativeLocation(FVector(0.0, 0.0, 60.0));
+		Steam->SetPuffScale(0.5f);
+		Steam->SetTint(FLinearColor(0.92f, 0.92f, 0.9f));
+		Steam->SetEmitting(false);
+		Steam->RegisterComponent();
+	}
+}
+
+void AHoeSteamVent::MulticastSteam_Implementation(bool bOn)
+{
+	if (Steam)
+	{
+		Steam->SetPower(bOn ? 1.0f : 0.0f);
+		Steam->SetEmitting(bOn);
+	}
+}
+
+void AHoeSteamVent::OpenVent()
+{
+	MulticastSteam(true);
 	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
 		GetWorld(),
 		EHoeSoundCue::SteamBurst,
@@ -77,6 +120,7 @@ void AHoeSteamVent::Interact(APawn* Interactor)
 void AHoeSteamVent::CloseVent()
 {
 	bVentOpen = false;
+	MulticastSteam(false);
 	GetWorldTimerManager().ClearTimer(SteamTickTimerHandle);
 	UE_LOG(LogHoeVent, Log, TEXT("[HOE] Шлюз закрыт"));
 }

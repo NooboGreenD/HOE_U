@@ -21,7 +21,7 @@ namespace
 	constexpr double NotchEverySeconds = 0.35;
 	constexpr double WhistleEverySeconds = 2.0;
 	/** Верх капсулы сидящего ниже: ноги прячутся под креслом и колонкой тормоза. */
-	constexpr double SeatDropCm = 10.0;
+	constexpr double DriverSeatDropCm = 10.0;
 	/** Куда машинист встаёт, от кресла: середина пола кабины. */
 	const FVector StandAt(-90.0, -110.0, 0.0);
 }
@@ -144,7 +144,7 @@ void AHoeDriverSeat::Seat(ACharacter* Char)
 	{
 		const double Half = Char->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		Char->AttachToActor(this, FAttachmentTransformRules::KeepWorldTransform);
-		Char->SetActorRelativeLocation(FVector(0.0, 0.0, Half - SeatDropCm));
+		Char->SetActorRelativeLocation(FVector(0.0, 0.0, Half - DriverSeatDropCm));
 		Char->SetActorRelativeRotation(FRotator::ZeroRotator);
 	}
 	ShownYaw = GetActorRotation().Yaw;

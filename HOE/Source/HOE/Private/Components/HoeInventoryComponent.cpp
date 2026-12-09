@@ -2,6 +2,7 @@
 #include "Craft/HoeRawMaterials.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
+#include "Story/HoeStoryComponent.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeMasteryComponent.h"
 #include "Components/HoeMetricsLogger.h"
@@ -251,6 +252,10 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 
 	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
 	{
+		if (OwnerChar->Story)
+		{
+			OwnerChar->Story->NoteCrafted(Def->Id);
+		}
 		OwnerChar->RefreshBodyVisuals();
 		if (UHoeVwsCompartmentComponent* VwsComp = OwnerChar->FindComponentByClass<UHoeVwsCompartmentComponent>())
 		{

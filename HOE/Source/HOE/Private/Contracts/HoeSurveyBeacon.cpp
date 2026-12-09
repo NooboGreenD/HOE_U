@@ -1,5 +1,6 @@
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Character/HoeCharacter.h"
+#include "Story/HoeStoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
 #include "Economy/HoeSocialEconomyComponent.h"
 
@@ -123,6 +124,10 @@ void AHoeSurveyBeacon::Interact(APawn* Interactor)
 	if (UHoeMetricsLogger* Metrics = Interactor->FindComponentByClass<UHoeMetricsLogger>())
 	{
 		Metrics->LogBeaconSurveyed(LandmarkTag);
+	}
+	if (const AHoeCharacter* Surveyor = Cast<AHoeCharacter>(Interactor); Surveyor && Surveyor->Story)
+	{
+		Surveyor->Story->NoteSurvey(GetActorLocation());
 	}
 
 	bool bContractAdvanced = false;

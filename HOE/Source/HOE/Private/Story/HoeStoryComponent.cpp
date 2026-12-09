@@ -371,7 +371,11 @@ void UHoeStoryComponent::NoteCrafted(FName Id)
 
 void UHoeStoryComponent::NoteKill(const AActor* Enemy)
 {
-	if (Step == EHoeStoryStep::Walker && Enemy && Enemy->IsA<AHoeWalkerEnemy>())
+	FVector2D Center;
+	double Radius = 0.0;
+	// Зачитывается ходок с просеки, а не любой встречный у станции.
+	if (Step == EHoeStoryStep::Walker && Enemy && Enemy->IsA<AHoeWalkerEnemy>() && GetSearchArea(Center, Radius)
+		&& FVector2D::Distance(Center, FVector2D(Enemy->GetActorLocation())) < Radius)
 	{
 		SetStep(EHoeStoryStep::Beacon);
 	}

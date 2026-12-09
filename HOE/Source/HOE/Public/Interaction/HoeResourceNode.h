@@ -25,6 +25,9 @@ public:
 	FString GetResourceDisplayName() const;
 	FName GetResourceId() const { return ResourceId; }
 
+	/** Истощённая нода не исчезает, а прячется и снова полна через столько секунд (лом у депо подвозят). 0: исчезает. */
+	void SetRefillSeconds(float InSeconds) { RefillSeconds = FMath::Max(0.0f, InSeconds); }
+
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "HOE")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;
@@ -34,4 +37,11 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "HOE|Craft")
 	int32 Charges = 5;
+
+private:
+	void Refill();
+
+	float RefillSeconds = 0.0f;
+	int32 FullCharges = 0;
+	FTimerHandle RefillTimer;
 };

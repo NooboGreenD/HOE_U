@@ -4,6 +4,8 @@
 #include "Economy/HoeGuildChest.h"
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Economy/HoeTelegraphPost.h"
+#include "Story/HoeStoryComponent.h"
+#include "Story/HoeStoryPerson.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationSignal.h"
 #include "Train/HoeTrainSegment.h"
@@ -217,6 +219,11 @@ void AHoeStationHub::BeginPlay()
 			Perch->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 			Perch->SetActorRelativeLocation(FVector(760.0f, -145.0f, 0.0f));
 		}
+	}
+	// Задания 4–6 стартовой истории идут у станции, где нашли новичка (docs/45).
+	if (StationTitle == HoeStory::HomeStation)
+	{
+		AHoeStoryPerson::PopulateStation(*this);
 	}
 	UE_LOG(LogHoeStation, Log, TEXT("[HOE] Станция «%s» открыта%s"), *StationTitle, Train ? TEXT(", Вечный Состав подан") : TEXT(""));
 }
