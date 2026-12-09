@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1394" height="788" viewBox="0 0 1394 788">
+<rect width="100%" height="100%" fill="#f3e9d2"/>
+<rect x="6" y="6" width="1382" height="776" fill="none" stroke="#8a6a44" stroke-width="1.5"/>
+<text x="26" y="30" font-size="18" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Окоёмская Развилка — схема путевого развития</text>
+<text x="26" y="50" font-size="12" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236">Окоём (E06), 26 §3.1 A и §5.1 · план, масштаб в метрах · перроны под «Вечный Состав» (≈ 240 м) · [предложение]</text>
+<rect x="26.0" y="70.0" width="1341.6" height="498.8" fill="#eadfc2" stroke="#8a6a44" stroke-width="1.2"/>
+<clipPath id="m"><rect x="26.0" y="70.0" width="1341.6" height="498.8"/></clipPath><g clip-path="url(#m)">
+<polygon points="26.0,405.4 109.8,412.1 185.3,442.3 235.6,497.6 260.8,569.7 26.0,569.7" fill="#b9cdd0" stroke="#6f8f95" stroke-width="1.0"/>
+<circle cx="93.1" cy="204.2" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="105.1" cy="211.1" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="445.2" cy="120.3" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="457.2" cy="127.2" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="898.0" cy="103.5" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="910.0" cy="110.4" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1032.2" cy="489.2" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1044.2" cy="496.1" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="814.2" cy="506.0" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="826.2" cy="512.9" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="629.7" cy="539.6" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="641.7" cy="546.5" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="411.7" cy="522.8" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="423.7" cy="529.7" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1300.5" cy="304.8" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1312.5" cy="311.7" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1183.1" cy="405.4" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1195.1" cy="412.3" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="126.6" cy="321.5" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="138.6" cy="328.4" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="529.1" cy="137.1" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="541.1" cy="144.0" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1334.1" cy="170.6" r="8.6" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<circle cx="1346.1" cy="177.5" r="6.9" fill="#b9a77c" stroke="#8a6a44" stroke-width="0.8"/>
+<polyline points="1099.3,70.0 965.1,137.1 831.0,204.2 738.7,237.7 722.0,296.4 705.2,358.4 529.1,397.0 361.4,430.6 227.2,469.1 126.6,509.4" fill="none" stroke="#1f4d52" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1099.3,70.0 965.1,137.1 831.0,204.2 738.7,237.7 722.0,296.4 705.2,358.4 529.1,397.0 361.4,430.6 227.2,469.1 126.6,509.4" fill="none" stroke="#4fb3b0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="705.2,358.4 814.2,455.7 763.9,569.7" fill="none" stroke="#1f4d52" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="705.2,358.4 814.2,455.7 763.9,569.7" fill="none" stroke="#4fb3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="965.1,137.1 1032.2,170.6 1199.9,187.4" fill="none" stroke="#1f4d52" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="965.1,137.1 1032.2,170.6 1199.9,187.4" fill="none" stroke="#4fb3b0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="713.6" y="247.8" width="33.5" height="97.3" fill="none" stroke="#3b2a1a" stroke-width="1.0" stroke-dasharray="4 3"/>
+<circle cx="277.5" cy="472.5" r="109.0" fill="none" stroke="#7a5a9a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<polyline points="26.0,271.2 1367.6,271.2" fill="none" stroke="#3b2a1a" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="26.0,271.2 1367.6,271.2" fill="none" stroke="#f3e9d2" stroke-width="1.6" stroke-dasharray="7 7" stroke-linejoin="round"/>
+<polyline points="26.0,304.8 1367.6,304.8" fill="none" stroke="#3b2a1a" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="26.0,304.8 1367.6,304.8" fill="none" stroke="#f3e9d2" stroke-width="1.6" stroke-dasharray="7 7" stroke-linejoin="round"/>
+<polyline points="931.6,271.2 1032.2,241.1 1132.8,190.7 1233.4,120.3 1283.7,70.0" fill="none" stroke="#3b2a1a" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="931.6,271.2 1032.2,241.1 1132.8,190.7 1233.4,120.3 1283.7,70.0" fill="none" stroke="#f3e9d2" stroke-width="1.6" stroke-dasharray="7 7" stroke-linejoin="round"/>
+<polyline points="965.1,304.8 1082.5,341.7 1199.9,422.2 1300.5,522.8 1350.8,569.7" fill="none" stroke="#3b2a1a" stroke-width="3.8" stroke-linejoin="round"/>
+<polyline points="965.1,304.8 1082.5,341.7 1199.9,422.2 1300.5,522.8 1350.8,569.7" fill="none" stroke="#f3e9d2" stroke-width="1.6" stroke-dasharray="7 7" stroke-linejoin="round"/>
+<polyline points="369.8,271.2 311.1,234.3 227.2,190.7 126.6,157.2 26.0,143.8" fill="none" stroke="#3b2a1a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="369.8,271.2 311.1,234.3 227.2,190.7 126.6,157.2 26.0,143.8" fill="none" stroke="#f3e9d2" stroke-width="1.0" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polyline points="344.6,271.2 386.6,304.8" fill="none" stroke="#3b2a1a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="344.6,271.2 386.6,304.8" fill="none" stroke="#f3e9d2" stroke-width="1.0" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polyline points="864.5,271.2 906.4,304.8" fill="none" stroke="#3b2a1a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="864.5,271.2 906.4,304.8" fill="none" stroke="#f3e9d2" stroke-width="1.0" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polyline points="327.9,304.8 378.2,335.0 898.0,335.0 940.0,304.8" fill="none" stroke="#3b2a1a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="327.9,304.8 378.2,335.0 898.0,335.0 940.0,304.8" fill="none" stroke="#f3e9d2" stroke-width="1.0" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polyline points="445.2,335.0 487.2,380.2 529.1,412.1" fill="none" stroke="#3b2a1a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="445.2,335.0 487.2,380.2 529.1,412.1" fill="none" stroke="#f3e9d2" stroke-width="1.0" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polyline points="244.0,137.1 176.9,117.0 93.1,100.2 26.0,93.5" fill="none" stroke="#3b2a1a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="244.0,137.1 176.9,117.0 93.1,100.2 26.0,93.5" fill="none" stroke="#f3e9d2" stroke-width="0.8" stroke-dasharray="3 3" stroke-linejoin="round"/>
+<polyline points="244.0,137.1 277.5,174.0 314.4,231.0" fill="none" stroke="#3b2a1a" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="244.0,137.1 277.5,174.0 314.4,231.0" fill="none" stroke="#f3e9d2" stroke-width="0.8" stroke-dasharray="3 3" stroke-linejoin="round"/>
+<rect x="411.7" y="249.4" width="436.0" height="15.1" fill="#e4d2a8" stroke="#3b2a1a" stroke-width="1.2"/>
+<rect x="420.1" y="277.9" width="436.0" height="20.1" fill="#e4d2a8" stroke="#3b2a1a" stroke-width="1.2"/>
+<rect x="579.4" y="341.7" width="201.2" height="13.4" fill="#e4d2a8" stroke="#3b2a1a" stroke-width="1.2"/>
+<rect x="582.8" y="202.5" width="93.9" height="40.2" fill="#e9bd6c" stroke="#3b2a1a" stroke-width="2.2"/>
+<rect x="559.3" y="147.1" width="140.9" height="50.3" fill="#efe5cc" stroke="#8a6a44" stroke-width="1.1" stroke-dasharray="6 4"/>
+<rect x="730.3" y="163.9" width="67.1" height="30.2" fill="#bba78c" stroke="#3b2a1a" stroke-width="1.6"/>
+<rect x="1092.6" y="231.0" width="26.8" height="26.8" fill="#bba78c" stroke="#3b2a1a" stroke-width="1.6"/>
+<rect x="559.3" y="412.1" width="53.7" height="40.2" fill="#d6a27c" stroke="#3b2a1a" stroke-width="1.2"/>
+<rect x="559.3" y="459.1" width="50.3" height="23.5" fill="#cdbb95" stroke="#3b2a1a" stroke-width="1.2"/>
+<rect x="227.2" y="106.9" width="67.1" height="50.3" fill="#eadcbc" stroke="#3b2a1a" stroke-width="1.0"/>
+<rect x="445.2" y="153.8" width="36.9" height="26.8" fill="#eadcbc" stroke="#3b2a1a" stroke-width="1.0"/>
+<rect x="831.0" y="170.6" width="40.2" height="23.5" fill="#eadcbc" stroke="#3b2a1a" stroke-width="1.0"/>
+<rect x="378.2" y="170.6" width="43.6" height="23.5" fill="#eadcbc" stroke="#3b2a1a" stroke-width="1.0"/>
+<circle cx="529.1" cy="430.6" r="18.4" fill="#ddd2b8" stroke="#3b2a1a" stroke-width="2.2"/>
+<circle cx="529.1" cy="430.6" r="15.9" fill="none" stroke="#3b2a1a" stroke-width="0.7" stroke-dasharray="3 3"/>
+<circle cx="244.0" cy="137.1" r="5.0" fill="#ddd2b8" stroke="#3b2a1a" stroke-width="1.4"/>
+<circle cx="244.0" cy="137.1" r="4.3" fill="none" stroke="#3b2a1a" stroke-width="0.7" stroke-dasharray="3 3"/>
+<rect x="257.4" y="452.4" width="40.2" height="40.2" fill="#d6a27c" stroke="#3b2a1a" stroke-width="1.4"/>
+<circle cx="277.5" cy="472.5" r="5" fill="#7a5a9a" stroke="#3b2a1a" stroke-width="1"/>
+<circle cx="415.1" cy="257.8" r="3.8" fill="#b9cdd0" stroke="#3b2a1a" stroke-width="1.0"/>
+<circle cx="844.4" cy="257.8" r="3.8" fill="#b9cdd0" stroke="#3b2a1a" stroke-width="1.0"/>
+<circle cx="423.4" cy="288.0" r="3.8" fill="#b9cdd0" stroke="#3b2a1a" stroke-width="1.0"/>
+<circle cx="852.8" cy="288.0" r="3.8" fill="#b9cdd0" stroke="#3b2a1a" stroke-width="1.0"/>
+<circle cx="512.3" cy="475.8" r="3.8" fill="#b9cdd0" stroke="#3b2a1a" stroke-width="1.0"/>
+<line x1="794.1" y1="163.9" x2="794.1" y2="141.9" stroke="#3b2a1a" stroke-width="1.4"/>
+<rect x="794.1" y="141.9" width="16" height="11" fill="#6E7276" stroke="#3b2a1a" stroke-width="0.8"/>
+<rect x="794.1" y="141.9" width="3" height="11" fill="#E6E1D3"/>
+<circle cx="803.6" cy="147.4" r="3" fill="none" stroke="#B5893B" stroke-width="1.2"/>
+<text x="36.1" y="264.5" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="start">← на Валт (E10)</text>
+<text x="1357.5" y="264.5" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="end">на восток, Житоград (E07) →</text>
+<text x="1208.3" y="93.5" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="end">↑ на север, Дымная Пойма (E04)</text>
+<text x="1267.0" y="559.7" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="end">на юг, Пришовье (E13) ↓</text>
+<text x="36.1" y="133.7" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="start">← к молельням Ока</text>
+<text x="59.5" y="547.9" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="start">озеро Око</text>
+<text x="36.1" y="86.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#6b5236" text-anchor="start">← узкоколейка к монастырям</text>
+</g>
+<circle cx="629.7" cy="222.6" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="629.7" y="226.6" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">1</text>
+<circle cx="629.7" cy="170.6" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="629.7" y="174.6" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">2</text>
+<circle cx="529.1" cy="256.1" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="529.1" y="260.1" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">3</text>
+<circle cx="696.8" cy="288.0" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="696.8" y="292.0" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">4</text>
+<circle cx="680.0" cy="335.0" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="680.0" y="339.0" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">5</text>
+<circle cx="1106.0" cy="244.4" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="1106.0" y="248.4" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">6</text>
+<circle cx="529.1" cy="430.6" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="529.1" y="434.6" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">7</text>
+<circle cx="584.4" cy="470.8" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="584.4" y="474.8" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">8</text>
+<circle cx="277.5" cy="472.5" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="277.5" y="476.5" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">9</text>
+<circle cx="260.8" cy="132.0" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="260.8" y="136.0" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">10</text>
+<circle cx="763.9" cy="179.0" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="763.9" y="183.0" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">11</text>
+<circle cx="750.5" cy="321.5" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="750.5" y="325.5" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">12</text>
+<circle cx="423.4" cy="288.0" r="9" fill="#a8322d" stroke="#f3e9d2" stroke-width="1.2"/>
+<text x="423.4" y="292.0" font-size="11" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">13</text>
+<text x="1326" y="328.0" font-size="12" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a" text-anchor="middle">С</text>
+<path d="M1326,332.0 L1333,356.0 L1326,351.0 L1319,356.0 Z" fill="#3b2a1a"/>
+<rect x="284.0" y="546.8" width="41.9" height="5" fill="#3b2a1a" stroke="#3b2a1a" stroke-width="0.8"/>
+<rect x="325.9" y="546.8" width="41.9" height="5" fill="#f3e9d2" stroke="#3b2a1a" stroke-width="0.8"/>
+<rect x="367.9" y="546.8" width="41.9" height="5" fill="#3b2a1a" stroke="#3b2a1a" stroke-width="0.8"/>
+<rect x="409.8" y="546.8" width="41.9" height="5" fill="#f3e9d2" stroke="#3b2a1a" stroke-width="0.8"/>
+<text x="459.7" y="552.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">0 — 25 — 50 — 100 м</text>
+<line x1="26" y1="594.8" x2="60" y2="594.8" stroke="#3b2a1a" stroke-width="3.8"/>
+<line x1="26" y1="594.8" x2="60" y2="594.8" stroke="#f3e9d2" stroke-width="1.6" stroke-dasharray="7 7"/>
+<text x="68" y="598.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">магистраль</text>
+<line x1="166.0" y1="594.8" x2="200.0" y2="594.8" stroke="#3b2a1a" stroke-width="2.6"/>
+<line x1="166.0" y1="594.8" x2="200.0" y2="594.8" stroke="#f3e9d2" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="208.0" y="598.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">ветка, станционные пути</text>
+<line x1="389.20000000000005" y1="594.8" x2="423.20000000000005" y2="594.8" stroke="#3b2a1a" stroke-width="1.6"/>
+<line x1="389.20000000000005" y1="594.8" x2="423.20000000000005" y2="594.8" stroke="#f3e9d2" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="431.20000000000005" y="598.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">узкоколейка, дрезины</text>
+<path d="M593.2,594.8 q8,-4 17,0 t17,0" fill="none" stroke="#1f4d52" stroke-width="5"/>
+<path d="M593.2,594.8 q8,-4 17,0 t17,0" fill="none" stroke="#4fb3b0" stroke-width="2.4"/>
+<text x="635.2" y="598.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Жила (циан)</text>
+<rect x="739.6" y="588.8" width="30" height="12" fill="#e4d2a8" stroke="#3b2a1a" stroke-width="1.2"/>
+<text x="781.6" y="598.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">перрон</text>
+<circle cx="866.0" cy="594.8" r="11" fill="none" stroke="#7a5a9a" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="896.0" y="598.8" font-size="11" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">круг разворота лайнера у мачты</text>
+<circle cx="36" cy="624.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="628.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">1</text>
+<text x="50" y="628.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Вокзал 56×24 м, белый известняк, латунная кровля (план — e-st-e06-junction)</text>
+<circle cx="36" cy="644.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="648.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">2</text>
+<text x="50" y="648.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Привокзальная площадь</text>
+<circle cx="36" cy="664.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="668.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">3</text>
+<text x="50" y="668.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Боковой перрон 260 м, путь 1</text>
+<circle cx="36" cy="684.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="688.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">4</text>
+<text x="50" y="688.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Островной перрон 260 м под стеклянным навесом; тоннель из галереи</text>
+<circle cx="36" cy="704.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="708.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">5</text>
+<text x="50" y="708.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Путь 3 — грузовой, товарная платформа 120 м</text>
+<circle cx="36" cy="724.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="728.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">6</text>
+<text x="50" y="728.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Пост «Звезда»: рычаги стрелок пяти направлений (PvP)</text>
+<circle cx="36" cy="744.8" r="8.5" fill="#a8322d"/>
+<text x="36" y="748.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">7</text>
+<text x="50" y="748.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Паровозный круг Ø 22 м, веерное депо на 4 стойла</text>
+<circle cx="708" cy="624.8" r="8.5" fill="#a8322d"/>
+<text x="708" y="628.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">8</text>
+<text x="722" y="628.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Мастерская, угольная эстакада, водокачка</text>
+<circle cx="708" cy="644.8" r="8.5" fill="#a8322d"/>
+<text x="708" y="648.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">9</text>
+<text x="722" y="648.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Мачта лайнеров у Ока (27 §3.1 A), круг 130 м над водой</text>
+<circle cx="708" cy="664.8" r="8.5" fill="#a8322d"/>
+<text x="708" y="668.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">10</text>
+<text x="722" y="668.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Дрезинная станция (27 §3.1 A), узкоколейка к молельням</text>
+<circle cx="708" cy="684.8" r="8.5" fill="#a8322d"/>
+<text x="708" y="688.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">11</text>
+<text x="722" y="688.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Казарма гарнизона Державы, знамя с губернской полосой</text>
+<circle cx="708" cy="704.8" r="8.5" fill="#a8322d"/>
+<text x="708" y="708.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">12</text>
+<text x="722" y="708.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Жила в каменной трубе под путями, тянется к Оку</text>
+<circle cx="708" cy="724.8" r="8.5" fill="#a8322d"/>
+<text x="708" y="728.8" font-size="10.5" font-weight="bold" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#fff" text-anchor="middle">13</text>
+<text x="722" y="728.8" font-size="11.5" font-family="'PT Serif', Georgia, 'DejaVu Serif', serif" fill="#3b2a1a">Водоколонки у концов перронов</text>
+</svg>
