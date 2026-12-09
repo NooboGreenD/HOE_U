@@ -1,5 +1,6 @@
 #include "Story/HoeStoryComponent.h"
 
+#include "Bestiary/HoeBellbirdPerch.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeHealthComponent.h"
@@ -33,6 +34,13 @@ namespace
 	constexpr double ClearingRadiusCm = 9000.0;
 	constexpr double DepotRadiusCm = 12000.0;
 	constexpr int32 BrassNeeded = 4;
+	/** Капище на карте: круг поиска и расстояние, с которого «дошёл». */
+	constexpr double ShrineAreaCm = 6000.0;
+	constexpr double ShrineReachCm = 1500.0;
+	constexpr int32 VeinNeeded = 3;
+	constexpr float AlarmSeconds = 90.0f;
+	constexpr int32 AlarmWalkerCount = 3;
+	constexpr double AlarmRingCm = 1400.0;
 	const FName RivetId(TEXT("BrassRivets"));
 
 	const AHoeStationHub* FindHome(const UWorld* World)
@@ -215,7 +223,13 @@ bool UHoeStoryComponent::IsStepDone() const
 		case EHoeStoryStep::Install:
 			for (const FName Pattern : FirstImplants)
 			{
+				const FHoeItemDef* Def = FHoeCraftLibrary::Find(GetCommonId(Pattern));
 				if (Bag.GetImplants().Contains(GetCommonId(Pattern)))
+				{
+					return true;
+				}
+				// Старый персонаж (hoe.Story): гнездо уже занято своим имплантом, подарок Агры остаётся в сумке.
+				if (Def && Bag.CountOf(Def->Id) > 0 && Bag.GetImplantCountInSlot(Def->ImplantSlot) > 0)
 				{
 					return true;
 				}
@@ -246,6 +260,23 @@ bool UHoeStoryComponent::IsStepDone() const
 		case EHoeStoryStep::Brass:
 			return Bag.CountOf(FHoeCraftLibrary::BrassId()) >= BrassNeeded;
 
+		case EHoeStoryStep::Shrine:
+		{
+			const AHoeStationHub* Home = FindHome(GetWorld());
+			return Home && FVector::Dist2D(Home->GetActorTransform().TransformPosition(HoeStory::Shrine), Character->GetActorLocation()) < ShrineReachCm;
+		}
+
+		case EHoeStoryStep::Greed:
+			return Bag.CountOf(FHoeCraftLibrary::VeinId()) >= VeinNeeded;
+
+		case EHoeStoryStep::Escape:
+		{
+			FVector2D Center;
+			double Radius = 0.0;
+			return Character->GetCharacterMovement()->IsMovingOnGround() && GetSearchArea(Center, Radius)
+				&& FVector2D::Distance(Center, FVector2D(Character->GetActorLocation())) < Radius;
+		}
+
 		default:
 			return false;
 	}
@@ -267,6 +298,14 @@ void UHoeStoryComponent::Poll()
 		GetWorld()->GetTimerManager().ClearTimer(PollTimer);
 		return;
 	}
+	if (Character && Step == EHoeStoryStep::Escape && !Character->Health->IsAlive())
+	{
+		// Погибший в Тревогу начинает с жилы заново: добыча не донесена.
+		CalmAlarm();
+		SetStep(EHoeStoryStep::Greed);
+		AHoeCharacter::NotifyActorToast(GetOwner(), 232, 8.0f, FColor::Orange, TEXT("Тревога у капища взяла своё. Жилу придётся добыть снова"));
+		return;
+	}
 	if (!Character || !Character->Health->IsAlive() || !IsStepDone())
 	{
 		return;
@@ -275,7 +314,16 @@ void UHoeStoryComponent::Poll()
 	{
 		Reward(AdvanceWheels, TEXT("Аванс Дара Межевого"));
 	}
+	else if (Step == EHoeStoryStep::Escape)
+	{
+		Reward(25, TEXT("Ефим за жилу с капища"));
+	}
+	const EHoeStoryStep Finished = Step;
 	SetStep(static_cast<EHoeStoryStep>(static_cast<uint8>(Step) + 1));
+	if (Finished == EHoeStoryStep::Greed)
+	{
+		RaiseAlarm();
+	}
 }
 
 void UHoeStoryComponent::Answer(FName Who, FName Op)
@@ -338,6 +386,32 @@ void UHoeStoryComponent::Answer(FName Who, FName Op)
 	{
 		SetStep(EHoeStoryStep::Brass);
 	}
+	else if (Who == HoeStory::Dar && Step == EHoeStoryStep::Seal && (Op == "SealSynod" || Op == "SealKeep" || Op == "SealTrain"))
+	{
+		// Финальный выбор: кому достаётся правда о второй печати (docs/11, B1.2 «Лицензионная трещина»).
+		UHoeFactionComponent& Factions = *Character->Factions;
+		const TCHAR* Verdict = TEXT("");
+		if (Op == "SealSynod")
+		{
+			Factions.AddRep(UHoeFactionComponent::SynodFactionId, 5);
+			Factions.AddRep(UHoeFactionComponent::CarversFactionId, -2);
+			Verdict = TEXT("Печать ушла в Подворье Весов. Синод запомнил вашу честность");
+		}
+		else if (Op == "SealKeep")
+		{
+			Factions.AddRep(UHoeFactionComponent::CarversFactionId, 5);
+			Factions.AddRep(UHoeFactionComponent::SynodFactionId, -3);
+			Verdict = TEXT("Номер теперь ваш. Резчики уважают тех, кто не отдаёт своё");
+		}
+		else
+		{
+			Factions.AddRep(UHoeFactionComponent::EternalTrainFactionId, 5);
+			Verdict = TEXT("Дар подшил дело в опись Состава. Состав своих не сдаёт");
+		}
+		Character->Economy->AddWheels(50, TEXT("Расчёт Дара Межевого"));
+		SetStep(EHoeStoryStep::Done);
+		AHoeCharacter::NotifyActorToast(GetOwner(), 233, 12.0f, FColor::Cyan, Verdict);
+	}
 	else if (Who == HoeStory::Efim && Step == EHoeStoryStep::Deliver && Op == "Rivet")
 	{
 		if (Bag.TryConsume(RivetId, 1))
@@ -388,7 +462,7 @@ void UHoeStoryComponent::NoteSurvey(const FVector& Where)
 	if (Step == EHoeStoryStep::Beacon && GetSearchArea(Center, Radius) && FVector2D::Distance(Center, FVector2D(Where)) < Radius)
 	{
 		Reward(40, TEXT("Перевод от Дара за промер"));
-		SetStep(EHoeStoryStep::Surveyed);
+		SetStep(EHoeStoryStep::Shrine);
 		AHoeCharacter::NotifyActorToast(GetOwner(), 232, 12.0f, FColor::Cyan, TEXT("На вехе свежая насечка: тот же номер, что у вас на шве. Кто-то записал его здесь раньше вас"));
 	}
 }
@@ -412,21 +486,23 @@ void UHoeStoryComponent::ServerNoteMapOpened_Implementation()
 bool UHoeStoryComponent::GetSearchArea(FVector2D& OutCenter, double& OutRadiusCm) const
 {
 	const bool bClearing = Step == EHoeStoryStep::Walker || Step == EHoeStoryStep::Beacon;
+	const bool bShrine = Step == EHoeStoryStep::Shrine || Step == EHoeStoryStep::Greed;
 	const bool bStation = Step == EHoeStoryStep::Map || Step == EHoeStoryStep::Arrive;
-	const bool bDepot = Step >= EHoeStoryStep::Efim && Step <= EHoeStoryStep::Deliver;
-	const AHoeStationHub* Home = bClearing || bStation || bDepot ? FindHome(GetWorld()) : nullptr;
+	const bool bDepot = (Step >= EHoeStoryStep::Efim && Step <= EHoeStoryStep::Deliver) || Step == EHoeStoryStep::Escape;
+	const AHoeStationHub* Home = bClearing || bShrine || bStation || bDepot ? FindHome(GetWorld()) : nullptr;
 	if (!Home)
 	{
 		return false;
 	}
-	OutCenter = FVector2D(bClearing ? Home->GetActorTransform().TransformPosition(HoeStory::Clearing) : Home->GetActorLocation());
-	OutRadiusCm = bClearing ? ClearingRadiusCm : bDepot ? DepotRadiusCm : SearchRadiusCm;
+	OutCenter = FVector2D(bClearing ? Home->GetActorTransform().TransformPosition(HoeStory::Clearing)
+		: bShrine ? Home->GetActorTransform().TransformPosition(HoeStory::Shrine) : Home->GetActorLocation());
+	OutRadiusCm = bClearing ? ClearingRadiusCm : bShrine ? ShrineAreaCm : bDepot ? DepotRadiusCm : SearchRadiusCm;
 	return true;
 }
 
 AHoeStoryPerson* UHoeStoryComponent::FindAwaited(double ReachCm) const
 {
-	const FName Who = Step == EHoeStoryStep::Wake || Step == EHoeStoryStep::Bundle ? HoeStory::Agra : Step == EHoeStoryStep::Cashier ? HoeStory::Dar
+	const FName Who = Step == EHoeStoryStep::Wake || Step == EHoeStoryStep::Bundle ? HoeStory::Agra : Step == EHoeStoryStep::Cashier || Step == EHoeStoryStep::Seal ? HoeStory::Dar
 		: Step == EHoeStoryStep::Efim || Step == EHoeStoryStep::Errand || Step == EHoeStoryStep::Deliver ? HoeStory::Efim : FName();
 	if (!Who.IsNone())
 	{
@@ -468,4 +544,60 @@ bool UHoeStoryComponent::KeepsItem(FName Id) const
 		}
 	}
 	return false;
+}
+
+void UHoeStoryComponent::RaiseAlarm()
+{
+	AHoeCharacter* Character = GetCharacter();
+	UWorld* World = GetWorld();
+	if (!Character || !World)
+	{
+		return;
+	}
+	CalmAlarm();
+	const FVector Center = Character->GetActorLocation();
+	for (TActorIterator<AHoeBellbirdPerch> It(World); It; ++It)
+	{
+		if (FVector::Dist2D(It->GetActorLocation(), Center) < ShrineAreaCm)
+		{
+			It->Hush(AlarmSeconds);
+		}
+	}
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	Params.ObjectFlags |= RF_Transient;
+	const FCollisionQueryParams Trace(TEXT("HoeStoryAlarm"), false, Character);
+	for (int32 Index = 0; Index < AlarmWalkerCount; ++Index)
+	{
+		const double Angle = FMath::DegreesToRadians(Character->GetActorRotation().Yaw + 60.0 + Index * 120.0);
+		FVector At = Center + FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0) * AlarmRingCm;
+		FHitResult Hit;
+		if (World->LineTraceSingleByChannel(Hit, At + FVector(0.0, 0.0, 3000.0), At - FVector(0.0, 0.0, 3000.0), ECC_WorldStatic, Trace))
+		{
+			At = Hit.ImpactPoint + FVector(0.0, 0.0, 120.0);
+		}
+		if (AHoeWalkerEnemy* Walker = World->SpawnActor<AHoeWalkerEnemy>(At, (Center - At).Rotation(), Params))
+		{
+			AlarmWalkers.Add(Walker);
+		}
+	}
+	World->GetTimerManager().SetTimer(AlarmTimer, this, &UHoeStoryComponent::CalmAlarm, AlarmSeconds, false);
+	UE_LOG(LogHoeStory, Log, TEXT("[HOE] История: Тревога у капища, ходоков %d"), AlarmWalkers.Num());
+	AHoeCharacter::NotifyActorToast(GetOwner(), 232, 8.0f, FColor::Orange, TEXT("Звонари смолкли. Тревога у капища: уходите на станцию с жилой!"));
+}
+
+void UHoeStoryComponent::CalmAlarm()
+{
+	if (UWorld* World = GetWorld())
+	{
+		World->GetTimerManager().ClearTimer(AlarmTimer);
+	}
+	for (const TWeakObjectPtr<AActor>& Walker : AlarmWalkers)
+	{
+		if (Walker.IsValid())
+		{
+			Walker->Destroy();
+		}
+	}
+	AlarmWalkers.Reset();
 }

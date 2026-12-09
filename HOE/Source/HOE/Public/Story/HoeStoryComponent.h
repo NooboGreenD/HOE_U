@@ -34,8 +34,14 @@ enum class EHoeStoryStep : uint8
 	// 6. «Ходок на просеке»
 	Walker,
 	Beacon,
-	/** Первые шесть заданий пройдены. С этого шага начнётся седьмое. */
-	Surveyed,
+	// 7. «Птицы замолчали». Код первого шага остался от профилей, где задания кончались на шестом.
+	Shrine,
+	Greed,
+	Escape,
+	// 8. «Чужая печать»
+	Seal,
+	/** Стартовая история пройдена. */
+	Done,
 	Skipped,
 	Count
 };
@@ -72,6 +78,8 @@ namespace HoeStory
 	inline const TCHAR* const HomeStation = TEXT("Бор-Пассаж");
 	/** Просека, где нашли игрока: от станции, см. Там стоит межевая веха. */
 	inline const FVector Clearing(-22550.0, -6600.0, 400.0);
+	/** Старое капище с живой жилой, за просекой: от станции, см. */
+	inline const FVector Shrine(-26500.0, -3800.0, 400.0);
 
 	const FHoeStoryStepInfo& GetInfo(EHoeStoryStep Step);
 	/** С какой реплики собеседник начинает разговор на этом шаге. */
@@ -98,7 +106,7 @@ public:
 	bool WakeAtAgra();
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Story")
-	bool IsRunning() const { return Step > EHoeStoryStep::None && Step < EHoeStoryStep::Surveyed; }
+	bool IsRunning() const { return Step > EHoeStoryStep::None && Step < EHoeStoryStep::Done; }
 
 	EHoeStoryStep GetStep() const { return Step; }
 
@@ -133,6 +141,9 @@ private:
 	void WaitForTrain();
 	void SetStep(EHoeStoryStep Next);
 	void Reward(int32 Wheels, const TCHAR* From);
+	/** Местная Тревога у капища: смолкают звонари, вокруг игрока встают ходоки (сервер). */
+	void RaiseAlarm();
+	void CalmAlarm();
 	/** Обучение в поезде: до высадки игрок приходит в себя у Агры, потом у станции. */
 	bool IsAboard() const { return Step > EHoeStoryStep::None && Step <= EHoeStoryStep::Arrive; }
 	bool IsStepDone() const;
@@ -143,6 +154,9 @@ private:
 	EHoeStoryStep Step = EHoeStoryStep::None;
 
 	FTimerHandle PollTimer;
+	FTimerHandle AlarmTimer;
+	/** Ходоки этой Тревоги: видит их каждый, но подняты они ради одного игрока. */
+	TArray<TWeakObjectPtr<AActor>> AlarmWalkers;
 	double WaitUntil = 0.0;
 	bool bFresh = false;
 };

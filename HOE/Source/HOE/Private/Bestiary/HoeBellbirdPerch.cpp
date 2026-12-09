@@ -115,6 +115,12 @@ void AHoeBellbirdPerch::ApplyGreyboxPalette()
 	FHoePaletteHelper::ApplySwatch(BirdMeshC, EHoePaletteSwatch::WornBrass);
 }
 
+void AHoeBellbirdPerch::Hush(float Seconds)
+{
+	HushedUntil = GetWorld()->GetTimeSeconds() + Seconds;
+	SyncWithWeather();
+}
+
 void AHoeBellbirdPerch::SyncWithWeather()
 {
 	if (!HasAuthority())
@@ -128,6 +134,7 @@ void AHoeBellbirdPerch::SyncWithWeather()
 	{
 		bShouldSing = (Director->GetStateAt(GetActorLocation()) == EHoeResonanceState::Calm);
 	}
+	bShouldSing = bShouldSing && GetWorld()->GetTimeSeconds() >= HushedUntil;
 
 	if (bShouldSing != bFlockSinging)
 	{

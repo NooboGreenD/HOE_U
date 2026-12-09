@@ -21,7 +21,11 @@ namespace
 		{ TEXT("Deliver"), TEXT("Латунь под ногами"), TEXT("Отнесите заклёпку Ефиму"), TEXT("E рядом с Ефимом") },
 		{ TEXT("Walker"), TEXT("Ходок на просеке"), TEXT("Сбейте ходока на просеке к югу от станции, где вас нашли. Идите вдоль путей от головы поезда к хвосту"), TEXT("Левая кнопка: удар, F: блок, Q: парирование, Ctrl: рывок, Tab: сменить оружие") },
 		{ TEXT("Beacon"), TEXT("Ходок на просеке"), TEXT("Снимите промер межевой вехи на просеке"), TEXT("E у вехи") },
-		{ TEXT("Surveyed"), TEXT(""), TEXT(""), TEXT("") },
+		{ TEXT("Surveyed"), TEXT("Птицы замолчали"), TEXT("Найдите старое капище за просекой: там растёт живая жила"), TEXT("Капище обведено на карте, M") },
+		{ TEXT("Greed"), TEXT("Птицы замолчали"), TEXT("Отколите 3 куска живой жилы у капища. Слушайте звонарей"), TEXT("Удар или E по жиле. Когда птицы смолкнут, будет поздно") },
+		{ TEXT("Escape"), TEXT("Птицы замолчали"), TEXT("Тревога! Донесите жилу до станции Бор-Пассаж"), TEXT("Shift: бег, Ctrl: рывок. Драться не обязательно") },
+		{ TEXT("Seal"), TEXT("Чужая печать"), TEXT("Покажите насечку Дару: касса в первом вагоне Состава"), TEXT("Состав приходит в Бор-Пассаж по кругу. E рядом с Даром") },
+		{ TEXT("Done"), TEXT(""), TEXT(""), TEXT("") },
 		{ TEXT("Skipped"), TEXT(""), TEXT(""), TEXT("") } };
 	static_assert(UE_ARRAY_COUNT(Steps) == static_cast<int32>(EHoeStoryStep::Count));
 
@@ -73,6 +77,14 @@ namespace
 			{ TEXT("Понятно"), NAME_None, NAME_None } } });
 		N.Add("DarUndressed", { TEXT("Сначала куртку на себя и оружие в руку. Раздетых в список не вношу."), {
 			{ TEXT("Сейчас"), NAME_None, NAME_None } } });
+		N.Add("DarSeal", { TEXT("Показывай. Так и думал. Синод напечатал партию лицензий дважды, и твой номер из второй. Первый держатель лежит на кладбище в Подворье Весов."), {
+			{ TEXT("Значит, меня шили на мёртвую лицензию?"), "DarSealWhy", NAME_None } } });
+		N.Add("DarSealWhy", { TEXT("На мёртвую, чтобы живой не искал. Кто шил, не скажу: не знаю. Зато знаю, что делать с печатью. Решай сам, она твоя."), {
+			{ TEXT("Отнести печать Синоду: пусть ищут, кто печатал вторую партию"), NAME_None, "SealSynod" },
+			{ TEXT("Оставить номер себе: раз лицензия на мне, она моя"), NAME_None, "SealKeep" },
+			{ TEXT("Отдать вам: пусть разбирается Состав"), NAME_None, "SealTrain" } } });
+		N.Add("DarDone", { TEXT("Дело закрыто, проезд отработан. Дальше сам: доска с контрактами всегда здесь."), {
+			{ TEXT("До встречи"), NAME_None, NAME_None } } });
 		N.Add("DarIdle", { TEXT("Контракты на доске, слухи в таверне. Карты, которых не существует, не продаю."), {
 			{ TEXT("До встречи"), NAME_None, NAME_None } } });
 
@@ -101,6 +113,15 @@ namespace
 		N.Add("EfimWalk", { TEXT("Просека на юг, вдоль путей. Веха там одна, ходок, надеюсь, тоже."), {
 			{ TEXT("Как его бить?"), "EfimFight", NAME_None },
 			{ TEXT("Иду"), NAME_None, NAME_None } } });
+		N.Add("EfimShrine", { TEXT("Насечка с твоим номером? Худо. За просекой старое капище, там жила растёт прямо из камня. Кто тебя шил, брал живую жилу там."), {
+			{ TEXT("Что там опасного?"), "EfimGreed", NAME_None },
+			{ TEXT("Иду"), NAME_None, NAME_None } } });
+		N.Add("EfimGreed", { TEXT("Жадность. Возьмёшь лишнего, птицы смолкнут, и бор проснётся. Услышишь тишину, беги к станции, не оглядывайся."), {
+			{ TEXT("Запомню"), NAME_None, NAME_None } } });
+		N.Add("EfimEscape", { TEXT("Чего встал? Тишина вокруг! Жилу на станцию, потом поговорим."), {
+			{ TEXT("Бегу"), NAME_None, NAME_None } } });
+		N.Add("EfimSeal", { TEXT("Жилу я пристроил. А с номером тебе к Дару, в Состав. Он телеграмму прислал: ждёт."), {
+			{ TEXT("Иду к Дару"), NAME_None, NAME_None } } });
 		N.Add("EfimIdle", { TEXT("Котёл дышит, я слушаю. Если у Состава пар пойдёт синий, не спрашивай почему, беги."), {
 			{ TEXT("До встречи"), NAME_None, NAME_None } } });
 		return N;
@@ -132,6 +153,10 @@ FName HoeStory::GetOpening(FName Who, EHoeStoryStep Step)
 			case EHoeStoryStep::Deliver: return "EfimDeliver";
 			case EHoeStoryStep::Walker:
 			case EHoeStoryStep::Beacon:  return "EfimWalk";
+			case EHoeStoryStep::Shrine:
+			case EHoeStoryStep::Greed:   return "EfimShrine";
+			case EHoeStoryStep::Escape:  return "EfimEscape";
+			case EHoeStoryStep::Seal:    return "EfimSeal";
 			default:                     return "EfimIdle";
 		}
 	}
@@ -146,6 +171,8 @@ FName HoeStory::GetOpening(FName Who, EHoeStoryStep Step)
 		case EHoeStoryStep::Contract: return bAgra ? "AgraIdle" : "DarBoard";
 		case EHoeStoryStep::Map:      return bAgra ? "AgraIdle" : "DarMap";
 		case EHoeStoryStep::Arrive:   return bAgra ? "AgraIdle" : "DarArrive";
+		case EHoeStoryStep::Seal:     return bAgra ? "AgraIdle" : "DarSeal";
+		case EHoeStoryStep::Done:     return bAgra ? "AgraIdle" : "DarDone";
 		default:                      return bAgra ? "AgraIdle" : "DarIdle";
 	}
 }

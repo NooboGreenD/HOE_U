@@ -23,6 +23,9 @@ public:
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void Interact(APawn* Interactor) override;
 
+	/** Смолкнуть на время, какой бы ни была погода: местная Тревога (сервер). */
+	void Hush(float Seconds);
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -54,5 +57,6 @@ private:
 	bool bFlockSinging = true;
 
 	double NextFeatherHarvestRealSec = 0.0;
+	double HushedUntil = 0.0;
 	FTimerHandle WeatherPollTimerHandle;
 };

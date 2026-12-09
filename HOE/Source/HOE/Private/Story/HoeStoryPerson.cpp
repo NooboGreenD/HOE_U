@@ -1,6 +1,8 @@
 #include "Story/HoeStoryPerson.h"
 
+#include "Bestiary/HoeBellbirdPerch.h"
 #include "Character/HoeCharacter.h"
+#include "Interaction/HoeResourceNodeVein.h"
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Enemy/HoeEnemySpawnPoint.h"
 #include "Interaction/HoeResourceNode.h"
@@ -160,6 +162,17 @@ void AHoeStoryPerson::PopulateStation(AHoeStationHub& Station)
 	{
 		Beacon->ConfigureLandmark(TEXT("StoryClearing"), TEXT("Межевая веха на просеке"), TEXT("Латунь помнит шаги обходчика и чужой номер, выбитый недавно"));
 	}
+
+	// Старое капище за просекой: живая жила из камня и жердь звонарей, которые смолкнут от жадности (задание 7).
+	for (const FVector2D& Offset : { FVector2D(0.0, 0.0), FVector2D(260.0, 180.0) })
+	{
+		const FVector Place = HoeStory::Shrine + FVector(Offset.X, Offset.Y, 0.0);
+		if (AHoeResourceNodeVein* Vein = World->SpawnActor<AHoeResourceNodeVein>(OnGround(Place.X, Place.Y) + FVector(0.0, 0.0, 30.0), FRotator(0.0, Yaw + Offset.X, 0.0), Params))
+		{
+			Vein->SetRefillSeconds(60.0f);
+		}
+	}
+	World->SpawnActor<AHoeBellbirdPerch>(OnGround(HoeStory::Shrine.X + 900.0, HoeStory::Shrine.Y - 600.0), FRotator(0.0, Yaw, 0.0), Params);
 
 	// Открытое место со стороны станции, чтобы ходока было видно издали.
 	// Землю под врагом точка ищет сама при каждом появлении: здесь просека может быть ещё не загружена.
