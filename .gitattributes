@@ -61,3 +61,28 @@
 *.py text
 *.ush text
 *.usf text
+
+# Docs art (AI references v2 + stylized maps): small JPG, stored as plain Git
+# blobs (no LFS) so they are visible on GitHub and available without git-lfs.
+# Patterns are narrow on purpose: ref-01..ref-10 stay in LFS.
+docs/assets/maps/*.jpg !filter !diff !merge -text
+docs/assets/references/ref-1[1-9]-*.jpg !filter !diff !merge -text
+docs/assets/references/ref-[2-9][0-9]-*.jpg !filter !diff !merge -text
+docs/assets/references/ref-1[0-9][0-9]-*.jpg !filter !diff !merge -text
+# Province map tiles (RGBA, alpha = exact province mask) — plain Git, no LFS.
+docs/assets/maps/provinces/*.png !filter !diff !merge -text
+docs/assets/maps/provinces/*.jpg !filter !diff !merge -text
+# UI mockups (AI concept screens) — plain Git, no LFS.
+docs/assets/ui/*.jpg !filter !diff !merge -text
+# Map/UI label backgrounds (RGBA cartouches) — plain Git, no LFS.
+docs/assets/ui/labels/*.png !filter !diff !merge -text
+docs/assets/ui/labels/*.jpg !filter !diff !merge -text
+docs/assets/ui/labels/province/*.png !filter !diff !merge -text
+# Settlement/city plans (AI concept maps) — plain Git, no LFS.
+docs/assets/settlements/*.jpg !filter !diff !merge -text
+# Building concepts (AI cutaways) — plain Git, no LFS. Interior plans are SVG (text).
+docs/assets/buildings/*.jpg !filter !diff !merge -text
+# Eternal Train interiors and plans (AI concepts) — plain Git, no LFS.
+docs/assets/train/*.jpg !filter !diff !merge -text
+# transport/ — иллюстрации транспорта (док 22), без LFS, как train/
+docs/assets/transport/*.jpg !filter !diff !merge -text

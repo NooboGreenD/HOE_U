@@ -10,7 +10,7 @@
 | `concept-04-rust-dune-rim.png` | §11 Кайма ржавых дюн | ✓ канон-направление |
 | `concept-05-fungal-lowlands.png` | §12 Грибные низины | ✓ канон-направление |
 | `concept-06-iron-gate-walt.png` | §10 Валт / Железные Врата (реконструкция [ref-03](../references/README.md)) | ✓ канон-направление |
-| `concept-07-eternal-train.png` | Вечный Состав — подписной образ (пробел [13 §16](../../13_biome_visual_construction.md)) | ✓ канон-направление |
+| `concept-07-eternal-train.png` | Вечный Состав — подписной образ (пробел [13 §16](../../13_biome_visual_construction.md)); облик паровоза — по видам [21 §3.6.1](../../21_eternal_train.md) | ✓ канон-направление |
 | `concept-08-seam-direction.png` | Шов — старт направления (Q4, [08](../../08_open_questions.md)) | ◐ направление, не финал |
 
 ## Оговорка

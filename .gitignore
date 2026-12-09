@@ -42,3 +42,9 @@ __pycache__/
 # Go build outputs of tools/metaserver (`go build` in that folder)
 tools/metaserver/metaserver
 tools/metaserver/metaserver.exe
+
+# Province map pipeline scratch (raw AI outputs, inputs, intermediate labels)
+tools/map-provinces/work/
+
+# Map label pipeline scratch (raw AI renders on magenta)
+tools/map-labels/work/
