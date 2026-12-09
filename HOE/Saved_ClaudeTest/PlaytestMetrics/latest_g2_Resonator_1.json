@@ -1,0 +1,105 @@
+{
+	"schema": "hoe_g2_slice_session_v1",
+	"exported_utc": "2026-12-09T01:53:58.144Z",
+	"trigger": "EndPlay",
+	"tester_slug": "Resonator_1",
+	"tester_uuid": "F52C2C334EC76727652985A785FF3D6A",
+	"callsign": "Резонатор #1",
+	"activity_score": 3,
+	"cohort_retention":
+	{
+		"first_seen_utc": "2026-12-09",
+		"total_sessions": 2,
+		"d1_retained": false,
+		"current_session_min": 0.77749484777450562,
+		"cohort_median_session_min": 1.0442582666873932,
+		"target_median_session_min": 50
+	},
+	"craft_and_implants":
+	{
+		"crafted_items_total": 0,
+		"crafted_implants_total": 0,
+		"peak_equipped_implants": 0,
+		"current_equipped_implants": 0,
+		"peak_vein_weight": 0,
+		"current_taint": 0,
+		"kpi_3_implants_in_3h_reached": false,
+		"kpi_reached_at_min": -1
+	},
+	"combat":
+	{
+		"swings": 0,
+		"hits": 0,
+		"kills": 0,
+		"median_ttk_sec": 0,
+		"parry_attempts": 0,
+		"parry_successes": 0,
+		"parry_success_pct": 0,
+		"deaths": 0,
+		"deaths_zero_stamina": 0,
+		"deaths_zero_stamina_pct": 0,
+		"pass_parry_target": true,
+		"pass_zero_stamina_target": true
+	},
+	"slice_activities":
+	{
+		"contracts_completed_total": 0,
+		"contracts_collect": 0,
+		"contracts_kill": 0,
+		"contracts_explore": 0,
+		"peak_faction_step_0_24": 12,
+		"rep_tinkers": 0,
+		"rep_synod": 0,
+		"rep_train": 0,
+		"survey_beacons_read": 0,
+		"manifestations_resolved": 0,
+		"train_boardings": 1,
+		"economy_events": 0,
+		"wheels_balance": 40,
+		"wheels_volume": 0
+	},
+	"perf_and_stability":
+	{
+		"fps_samples_count": 9,
+		"fps_avg": 34.060569763183594,
+		"fps_min": 16.918205261230469,
+		"fps_median": 37.686943054199219,
+		"target_fps": 60,
+		"pass_fps_target": false,
+		"bug_markers_filed": 0,
+		"target_max_weekly_crit_bugs": 5,
+		"pass_bug_budget": true
+	},
+	"f3_g3_alpha_gate":
+	{
+		"gate_id": "G3_Production_Alpha_Readiness",
+		"release_biomes_catalog_total": 9,
+		"visited_biomes_in_session": 1,
+		"active_biome": "Пепельный бор",
+		"equipped_weapon_class": "Кулаки",
+		"active_resonance_tool": "Тяга",
+		"mastery_total_tiers_sum": 0,
+		"echo_path_active": false,
+		"pvp_flagged": false,
+		"expedition_insured": false,
+		"wheels_generated": 0,
+		"wheels_sunk": 0,
+		"economy_sink_to_gen_ratio": 1,
+		"vws_compartment_style": "Смолёный тёс бора",
+		"vws_trophies_unlocked": 0,
+		"vws_guild_platform_tier": 0,
+		"season_active_id": "S1_Ashes",
+		"season_control_mode": "schedule",
+		"season_wave_reason": "wave:Alpha_S1_Ashes",
+		"season_s1_points": 0,
+		"season_s1_stage": "1/4 Разведка «Молчание звонарей» (B1.0–B1.1)",
+		"season_s1_world_scar_active": false,
+		"anticheat_active": true,
+		"anticheat_hard_violations": 24,
+		"anticheat_soft_events": 0,
+		"anticheat_debug_rpc_events": 0,
+		"anticheat_corrections": 0,
+		"anticheat_rejections": 0,
+		"g3_all_f3_systems_online": false
+	}
+}
