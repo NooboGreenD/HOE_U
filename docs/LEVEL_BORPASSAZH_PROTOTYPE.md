@@ -20,7 +20,7 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 
 | Актор | Класс (C++) | Локация (X, Y, Z=земля) | Yaw | Высота, см | Масштаб |
 |---|---|---|---|---|---|
-| Станция + «Вечный Состав» (паровоз, тендер, 12 вагонов) + перрон 88 м + 3 вехи кольца | `AHoeStationHub` | `(800, -700, 0)` | `-90°` | 0 | 1 |
+| Станция + «Вечный Состав» (паровоз, тендер, 12 вагонов) + перрон 88 м | `AHoeStationHub` | `(800, -700, 0)` | `-90°` | 0 | 1 |
 | Ремесленный верстак | `AHoeCraftingBench` | `(120, -380, 0)` | смотрит на «вход» | 0 | 1 |
 | Рудная нора | `AHoeResourceNode` | `(40, -560, 0)` | смотрит на «вход» | 30 | 1 |
 | Рудная нора | `AHoeResourceNode` | `(210, -560, 0)` | смотрит на «вход» | 30 | 1 |
@@ -28,8 +28,8 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 | Нора Жилы | `AHoeResourceNodeVein` | `(210, -720, 0)` | смотрит на «вход» | 30 | 1 |
 | Паровая бочка | `AHoeSteamBarrel` | `(180, 560, 0)` | смотрит на «вход» | 45 | 1 |
 | Паровой вентиль | `AHoeSteamVent` | `(80, 740, 0)` | смотрит на «вход» | 0 | 0.6 × 0.6 × 0.4 |
-| Враг-ходок | `AHoeWalkerEnemy` | `(340, 660, 0)` | смотрит на «вход» | 92 | 1 |
-| Враг-щитоносец | `AHoeShieldbearerEnemy` | `(280, 840, 0)` | смотрит на «вход» | 92 | 1 |
+| Враг-ходок | `AHoeWalkerEnemy` | `(3100, 2620, 0)` | смотрит на «вход» | 92 | 1 |
+| Враг-щитоносец | `AHoeShieldbearerEnemy` | `(3350, 2595, 0)` | смотрит на «вход» | 92 | 1 |
 | Молельня Синода | `AHoeSynodShrine` | `(-220, -380, 0)` | смотрит на «вход» | 0 | 1 |
 | Стенд Летописца (сезон S1 «Пепел») | `AHoeCampaignChronicleBoard` | `(220, -220, 0)` | смотрит на «вход» | 65 | 1 |
 | Паровой караван | `AHoeSupplyCaravan` | `(260, 1500, 0)` | `90°` | 0 | 1 |
@@ -48,9 +48,10 @@ UE 5.8. Координаты **идентичны** процедурному `UH
   (двери, лестница на второй этаж), **вагон 3 = VWS** (купе `UHoeVwsCompartmentComponent`), вагоны 4–11 жилые
   (сквозной коридор). Третьи этажи и комнаты жилых вагонов пока только снаружи.
 - Перрон: локально `X` от `-8200` до `600`, верх на высоте `110 см`, ступени вдоль края.
-- Кольцо: 900 м, 32 точки сплайна, стоянка у точки 2, наименьший радиус 66 м. Это **тестовый путь**:
-  в игре будет сеть со стрелками и разными станциями. Вагоны берут место на пути только через
-  `AHoeTrainSegment::GetTrackLocation`, а круг, стоянка и подзоны пока считаются по длине кольца.
+- Путь в станцию не входит. На этой карте лежит `AHoeRailNetwork` с кольцом 900 м (наименьший радиус 66 м); без сети
+  на карте станция остаётся без поезда. Вагоны берут место на пути только через `AHoeTrainSegment::GetTrackLocation`.
+- Три вехи, точки зверей, паровой вентиль и насест тоже стоят на карте. Их и кольцо ставит
+  `tools/ue-editor/place_station_surroundings.py` (`HOE_MAP=bor`).
 - На перроне: `AHoeAuctionKiosk`, `AHoeGuildChest`, `AHoeTelegraphPost` (экономика Спринта 13).
 
 ## 4. Рекомендации по ручной карте `BorPassazh.umap`
@@ -59,8 +60,8 @@ UE 5.8. Координаты **идентичны** процедурному `UH
 - **Свет/атмосфера:** `DirectionalLight` (закат «Пепельного бора»), `SkyLight`, `ExponentialHeightFog`,
   `PostProcessVolume` с 3-слойной палитрой `FHoePaletteHelper` (Покой/Тревога/Явь).
 - **Навигация:** `NavMeshBoundsVolume` вокруг станции, верстака и боевой поляны.
-- **Погода как DataLayers:** 3 слоя (`Weather_Calm` / `Weather_Alarm` / `Weather_Weft`) с ISM-ландмарками
-  подзон (см. `AHoeAshwoodAtmosphere`), переключаются `AHoeWeatherDirector`.
+- **Погода как DataLayers:** 3 слоя (`Weather_Calm` / `Weather_Alarm` / `Weather_Weft`) с ландмарками
+  подзон, переключаются `AHoeWeatherDirector`. `AHoeAshwoodAtmosphere` ведёт только небо, туман и фазы.
 - **GameMode:** `AHoeGameMode`; опционально включить `hoe.AutoBuildBorPassazh 1` в `DefaultEngine.ini`
   (`[/Script/Engine.GameEngine]` / консоль) для авто-развёртывания при старте.
 - **World Partition:** для прототипа не нужен — одиночный `.umap` с sublevel-слоями погоды.
@@ -78,11 +79,8 @@ b.build()
 ```
 Координаты скрипта идентичны этой спецификации и C++ `UHoeLevelBootstrapSubsystem`.
 
-**Навмеш.** После `dress_borpassazh_level.py` рассчитайте навигацию при закрытом редакторе, иначе врагам негде
-прокладывать путь:
-```powershell
-& "<UE_5.8>\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "<путь к HOE.uproject>" -run=ResavePackages -BuildNavigationData -Map=BorPassazh -MapsOnly -ProjectOnly -AllowCommandletRendering -nullrhi -unattended "-ini:Engine:[/Script/NavigationSystem.NavigationSystemV1]:bWaitForAsyncLoadingBeforeBuildingNavigationAutomatically=False"
-```
+**Навмеш** заранее рассчитывать не нужно: он строится во время игры вокруг врагов (`AHoeWalkerEnemy` регистрирует себя,
+настройка `bGenerateNavigationOnlyAroundNavigationInvokers` в `DefaultEngine.ini`). На карте нужен только `NavMeshBoundsVolume`.
 
 **Процедурный путь (без редактора / для плейтеста):** в PIE ввести
 `hoe.BuildBorPassazhLevel` или `hoe.AutoBuildBorPassazh 1` перед загрузкой карты

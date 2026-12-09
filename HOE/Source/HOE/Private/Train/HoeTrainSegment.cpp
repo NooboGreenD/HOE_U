@@ -1,13 +1,19 @@
 #include "Train/HoeTrainSegment.h"
+#include "Story/HoeStoryComponent.h"
+#include "Story/HoeStoryPerson.h"
+#include "Character/HoeCharacter.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Campaign/HoeCampaignChronicleBoard.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Train/HoeCompartmentRack.h"
+#include "Train/HoeDriverSeat.h"
 #include "Train/HoeInfirmaryTable.h"
+#include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTavernCounter.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainControlLever.h"
+#include "Train/HoeTrainMap.h"
 #include "Enemy/HoeDummyEnemy.h"
 #include "Interaction/HoeBreakableBarricade.h"
 #include "Interaction/HoeContractBoard.h"
@@ -15,12 +21,14 @@
 #include "Security/HoeAntiCheatSubsystem.h"
 #include "Settings/HoeCombatSettings.h"
 
+#include "Algo/BinarySearch.h"
 #include "Components/PrimitiveComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/SplineComponent.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/Pawn.h"
 #include "Net/UnrealNetwork.h"
@@ -37,6 +45,14 @@ AHoeTrainSegment::AHoeTrainSegment()
 
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComponent->SetMobility(EComponentMobility::Movable);
+
+	// Точки маршрута мировые: спауном поезда у повёрнутой станции их не сдвинуть.
+	RouteSpline = CreateDefaultSubobject<USplineComponent>(TEXT("RouteSpline"));
+	RouteSpline->SetupAttachment(RootComponent);
+	RouteSpline->SetMobility(EComponentMobility::Movable);
+	RouteSpline->SetUsingAbsoluteLocation(true);
+	RouteSpline->SetUsingAbsoluteRotation(true);
+	RouteSpline->SetUsingAbsoluteScale(true);
 }
 
 void AHoeTrainSegment::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -44,19 +60,28 @@ void AHoeTrainSegment::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(AHoeTrainSegment, StationHub);
+	DOREPLIFETIME(AHoeTrainSegment, Network);
+	DOREPLIFETIME(AHoeTrainSegment, RouteSwitches);
+	DOREPLIFETIME(AHoeTrainSegment, StopTitle);
+	DOREPLIFETIME(AHoeTrainSegment, Destination);
 	DOREPLIFETIME(AHoeTrainSegment, Cars);
 	DOREPLIFETIME(AHoeTrainSegment, TrainState);
 	DOREPLIFETIME(AHoeTrainSegment, ReplicatedDistanceCm);
 	DOREPLIFETIME(AHoeTrainSegment, ReplicatedSpeedCmPerSec);
-	DOREPLIFETIME(AHoeTrainSegment, CurrentSubzoneIndex);
+	DOREPLIFETIME(AHoeTrainSegment, Regulator);
 }
 
 void AHoeTrainSegment::InitStationHub(AHoeStationHub* InHub)
 {
 	StationHub = InHub;
+	TargetHub = InHub;
 	if (StationHub)
 	{
-		ReplicatedDistanceCm = StationHub->GetDockDistanceCm();
+		Network = AHoeRailNetwork::Find(GetWorld());
+		RefreshRoute();
+		StopTitle = StationHub->StationTitle;
+		TripStartCm = GetDockCm(*StationHub);
+		ReplicatedDistanceCm = TripStartCm;
 		LocalDistanceCm = ReplicatedDistanceCm;
 	}
 }
@@ -82,8 +107,6 @@ void AHoeTrainSegment::BeginPlay()
 		return;
 	}
 
-	ReplicatedDistanceCm = StationHub->GetDockDistanceCm();
-	LocalDistanceCm = ReplicatedDistanceCm;
 	TrainState = EHoeTrainState::Docked;
 
 	// Вагоны 0..11, затем тендер и паровоз. Рабочие вагоны сегмента «Вечного Состава» (0: Касса, 1: Таверна+Летописец S1, 2: Лазарет+Цех, 3: Купе VWS+Платформа цеха).
@@ -123,6 +146,18 @@ void AHoeTrainSegment::BeginPlay()
 
 	AHoeContractBoard* SpawnedBoard = nullptr;
 
+	// Жители стоят у борта, лицом к проходу.
+	const auto AddPerson = [World, &SpawnParams](AHoeTrainCar* Car, FName Who, const FVector2D& Place, float Yaw)
+	{
+		if (AHoeStoryPerson* Person = World->SpawnActor<AHoeStoryPerson>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			Person->AttachToActor(Car, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Person->SetActorRelativeLocation(FVector(Place.X, Place.Y, AHoeTrainCar::DeckHeightCm + AHoeStoryPerson::HalfHeightCm));
+			Person->SetActorRelativeRotation(FRotator(0.0f, Yaw, 0.0f));
+			Person->SetWho(Who);
+		}
+	};
+
 	// Вагон 0 (головной): пост хода/барометр Резонанса (+250) + касса контрактов (-220).
 	if (Cars.IsValidIndex(0) && Cars[0])
 	{
@@ -134,6 +169,14 @@ void AHoeTrainSegment::BeginPlay()
 			Lever->SetTrainSegment(this);
 		}
 
+		// Карта путей на стене со стороны перрона, в простенке между крайними окнами.
+		if (AHoeTrainMap* WallMap = World->SpawnActor<AHoeTrainMap>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			WallMap->AttachToActor(Cars[0], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			WallMap->SetActorRelativeLocation(FVector(470.0f, -AHoeTrainCar::CarHalfWidthCm + 17.0f, AHoeTrainCar::DeckHeightCm + 96.0f));
+			WallMap->SetTrainSegment(this);
+		}
+
 		SpawnedBoard = World->SpawnActor<AHoeContractBoard>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
 		if (SpawnedBoard)
 		{
@@ -141,6 +184,7 @@ void AHoeTrainSegment::BeginPlay()
 			SpawnedBoard->AttachToActor(Cars[0], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 			SpawnedBoard->SetActorRelativeLocation(FVector(400.0f, 190.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 		}
+		AddPerson(Cars[0], HoeStory::Dar, FVector2D(528.0, 195.0), -100.0f);
 	}
 
 	// Вагон 1: вагон-таверна — стойка слухов (+120) + Стенд Летописца кампании S1 «Пепел» (-230, docs/11 §4.3).
@@ -172,6 +216,14 @@ void AHoeTrainSegment::BeginPlay()
 			Infirmary->AttachToActor(Cars[2], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 			Infirmary->SetActorRelativeLocation(FVector(450.0f, 180.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 		}
+		AddPerson(Cars[2], HoeStory::Agra, FVector2D(490.0, -128.0), 95.0f);
+		// Край стола выше скамьи.
+		if (AHoeSickbed* Bed = World->SpawnActor<AHoeSickbed>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			Bed->AttachToActor(Cars[2], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Bed->SetActorRelativeLocation(FVector(450.0f, 150.0f, AHoeTrainCar::DeckHeightCm + 42.0f));
+			Bed->SetActorRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+		}
 
 		AHoeCraftingBench* Bench = World->SpawnActor<AHoeCraftingBench>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);
 		if (Bench)
@@ -202,6 +254,15 @@ void AHoeTrainSegment::BeginPlay()
 		}
 	}
 
+	// Кресло машиниста в кабине паровоза.
+	if (AHoeTrainCar* Engine = FindLocomotive())
+	{
+		if (AHoeDriverSeat* Seat = World->SpawnActor<AHoeDriverSeat>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			Seat->AttachToEngine(*this, *Engine);
+		}
+	}
+
 	// Мебель едет вместе с вагонами: иначе навмеш перестраивался бы под поездом на всём пути.
 	for (const AHoeTrainCar* Car : Cars)
 	{
@@ -223,7 +284,7 @@ void AHoeTrainSegment::BeginPlay()
 	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна+Летописец S1 / Лазарет+Цех / Купе VWS) подан к перрону"));
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(161, 5.0f, FColor::Cyan,
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 161, 5.0f, FColor::Cyan,
 			TEXT("Станция: подан Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна / Лазарет / Купе VWS)"));
 	}
 }
@@ -235,11 +296,17 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 		return;
 	}
 
+	Regulator = RegulatorNotches;
 	if (TrainState == EHoeTrainState::Docked)
 	{
-		ServerLapTravelledCm = 0.0f;
+		bOnWay = bViaHome = false;
+		UpdateDestination();
+		if (!bOnWay && !bViaHome)
+		{
+			ApplySwitches();
+			StartTrip();
+		}
 		DockDwellElapsed = 0.0f;
-		CurrentSubzoneIndex = 0;
 		TrainState = EHoeTrainState::Departing;
 		OnRep_TrainState();
 		const FVector SoundPos = (Cars.Num() > 0 && Cars[0]) ? Cars[0]->GetActorLocation() : GetActorLocation();
@@ -253,6 +320,7 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 	}
 	else if (TrainState == EHoeTrainState::Departing || TrainState == EHoeTrainState::Cruising)
 	{
+		Regulator = 0;
 		TrainState = EHoeTrainState::Halted;
 		OnRep_TrainState();
 		const FVector SoundPos = (Cars.Num() > 0 && Cars[0]) ? Cars[0]->GetActorLocation() : GetActorLocation();
@@ -273,17 +341,39 @@ void AHoeTrainSegment::RequestDepartOrToggleStop()
 	}
 }
 
+void AHoeTrainSegment::MoveRegulator(int32 Notches)
+{
+	const int32 Wanted = FMath::Clamp(Regulator + Notches, 0, RegulatorNotches);
+	// К перрону состав подходит сам.
+	if (!HasAuthority() || Wanted == Regulator || TrainState == EHoeTrainState::Braking)
+	{
+		return;
+	}
+	const bool bStart = Regulator == 0;
+	if (bStart || Wanted == 0)
+	{
+		RequestDepartOrToggleStop();
+	}
+	Regulator = Wanted;
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Регулятор: %d из %d"), Regulator, RegulatorNotches);
+}
+
+void AHoeTrainSegment::SetDriven(bool bInDriven)
+{
+	bDriven = bInDriven;
+	// Без машиниста состав идёт полным ходом, как шёл.
+	if (!bDriven && Regulator > 0)
+	{
+		Regulator = RegulatorNotches;
+	}
+}
+
 void AHoeTrainSegment::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (!StationHub || !StationHub->GetRailSpline())
-	{
-		return;
-	}
-
-	const USplineComponent* Spline = StationHub->GetRailSpline();
-	const float LoopLen = Spline->GetSplineLength();
+	RefreshRoute();
+	const double LoopLen = GetTrackLengthCm();
 	if (LoopLen <= 1.0f)
 	{
 		return;
@@ -292,8 +382,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 	if (HasAuthority())
 	{
 		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-		const float DockDist = StationHub->GetDockDistanceCm();
-		const float CruiseSpeed = FMath::Max(100.0f, S.TrainCruiseSpeedCm);
+		const float CruiseSpeed = GetCruiseSpeedCm();
 		const float Accel = FMath::Max(50.0f, S.TrainAccelCmPerSecSq);
 
 		switch (TrainState)
@@ -301,9 +390,9 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		case EHoeTrainState::Docked:
 		{
 			ReplicatedSpeedCmPerSec = 0.0f;
-			ReplicatedDistanceCm = DockDist;
-			LocalDistanceCm = DockDist;
-			if (S.bTrainAutoLoop)
+			ReplicatedDistanceCm = TripStartCm;
+			LocalDistanceCm = TripStartCm;
+			if (!bDriven && (S.bTrainAutoLoop || !Destination.IsEmpty()))
 			{
 				DockDwellElapsed += DeltaTime;
 				if (DockDwellElapsed >= FMath::Max(1.0f, S.TrainStationDwellSeconds))
@@ -316,80 +405,58 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		case EHoeTrainState::Departing:
 		case EHoeTrainState::Cruising:
 		{
-			ReplicatedSpeedCmPerSec = FMath::Min(CruiseSpeed, ReplicatedSpeedCmPerSec + Accel * DeltaTime);
-			if (TrainState == EHoeTrainState::Departing && ReplicatedSpeedCmPerSec >= CruiseSpeed * 0.95f)
+			const float Wanted = CruiseSpeed * FMath::Max(1, Regulator) / RegulatorNotches;
+			ReplicatedSpeedCmPerSec = ReplicatedSpeedCmPerSec > Wanted
+				? FMath::Max(Wanted, ReplicatedSpeedCmPerSec - Accel * DeltaTime)
+				: FMath::Min(Wanted, ReplicatedSpeedCmPerSec + Accel * DeltaTime);
+			if (TrainState == EHoeTrainState::Departing && ReplicatedSpeedCmPerSec >= Wanted * 0.95f)
 			{
 				TrainState = EHoeTrainState::Cruising;
 			}
 
-			ServerLapTravelledCm += ReplicatedSpeedCmPerSec * DeltaTime;
+			TripTravelledCm += ReplicatedSpeedCmPerSec * DeltaTime;
 
-			// Путевые подзоны Пепельного бора (docs/06: Лес Осколков -> Вырубка -> Капище-озеро).
-			const float Progress = ServerLapTravelledCm / LoopLen;
-			int32 TargetSubzone = CurrentSubzoneIndex;
-			if (Progress >= 0.72f)
+			PlanElapsed += DeltaTime;
+			if (!Destination.IsEmpty() && !bOnWay && PlanElapsed >= 0.5f)
 			{
-				TargetSubzone = 3;
-			}
-			else if (Progress >= 0.46f)
-			{
-				TargetSubzone = 2;
-			}
-			else if (Progress >= 0.18f)
-			{
-				TargetSubzone = 1;
-			}
-			if (TargetSubzone != CurrentSubzoneIndex)
-			{
-				CurrentSubzoneIndex = TargetSubzone;
-				OnRep_SubzoneIndex();
+				PlanElapsed = 0.0f;
+				LocalDistanceCm = WrapSplineDistance(TripStartCm + TripTravelledCm, LoopLen);
+				UpdateDestination();
 			}
 
-			const float RemainingCm = LoopLen - ServerLapTravelledCm;
+
+			const double RemainingCm = TripLengthCm - TripTravelledCm;
 			const float BrakeDistCm = (ReplicatedSpeedCmPerSec * ReplicatedSpeedCmPerSec) / (2.0f * Accel);
-			if (ServerLapTravelledCm > LoopLen * 0.35f && RemainingCm <= BrakeDistCm + 15.0f)
+			if (TripTravelledCm > TripLengthCm * 0.35f && RemainingCm <= BrakeDistCm + 15.0f)
 			{
 				TrainState = EHoeTrainState::Braking;
 				OnRep_TrainState();
 			}
 
-			ReplicatedDistanceCm = WrapSplineDistance(DockDist + ServerLapTravelledCm, LoopLen);
+			// Маршрут мог смениться в этом кадре, длина круга тоже.
+			ReplicatedDistanceCm = WrapSplineDistance(TripStartCm + TripTravelledCm, GetTrackLengthCm());
 			LocalDistanceCm = ReplicatedDistanceCm;
 			break;
 		}
 		case EHoeTrainState::Braking:
 		{
-			const float RemainingCm = LoopLen - ServerLapTravelledCm;
+			const double RemainingCm = TripLengthCm - TripTravelledCm;
 			if (RemainingCm <= 8.0f)
 			{
-				ServerLapTravelledCm = 0.0f;
-				DockDwellElapsed = 0.0f;
-				ReplicatedSpeedCmPerSec = 0.0f;
-				ReplicatedDistanceCm = DockDist;
-				LocalDistanceCm = DockDist;
-				CurrentSubzoneIndex = 0;
-				TrainState = EHoeTrainState::Docked;
-				OnRep_TrainState();
+				ArriveAtStop();
 			}
 			else
 			{
-				const float TargetSpeed = FMath::Clamp(FMath::Sqrt(2.0f * Accel * RemainingCm), 55.0f, CruiseSpeed);
+				const float TargetSpeed = FMath::Clamp(static_cast<float>(FMath::Sqrt(2.0 * Accel * RemainingCm)), 55.0f, CruiseSpeed);
 				ReplicatedSpeedCmPerSec = FMath::Min(ReplicatedSpeedCmPerSec, TargetSpeed);
-				const float Step = FMath::Min(RemainingCm, ReplicatedSpeedCmPerSec * DeltaTime);
-				ServerLapTravelledCm += Step;
-				ReplicatedDistanceCm = WrapSplineDistance(DockDist + ServerLapTravelledCm, LoopLen);
+				const double Step = FMath::Min<double>(RemainingCm, ReplicatedSpeedCmPerSec * DeltaTime);
+				TripTravelledCm += Step;
+				ReplicatedDistanceCm = WrapSplineDistance(TripStartCm + TripTravelledCm, LoopLen);
 				LocalDistanceCm = ReplicatedDistanceCm;
 
-				if (ServerLapTravelledCm >= LoopLen - 1.0f)
+				if (TripTravelledCm >= TripLengthCm - 1.0f)
 				{
-					ServerLapTravelledCm = 0.0f;
-					DockDwellElapsed = 0.0f;
-					ReplicatedSpeedCmPerSec = 0.0f;
-					ReplicatedDistanceCm = DockDist;
-					LocalDistanceCm = DockDist;
-					CurrentSubzoneIndex = 0;
-					TrainState = EHoeTrainState::Docked;
-					OnRep_TrainState();
+					ArriveAtStop();
 				}
 			}
 			break;
@@ -399,8 +466,8 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 			if (ReplicatedSpeedCmPerSec > 0.0f)
 			{
 				ReplicatedSpeedCmPerSec = FMath::Max(0.0f, ReplicatedSpeedCmPerSec - Accel * 1.5f * DeltaTime);
-				ServerLapTravelledCm = FMath::Min(LoopLen - 20.0f, ServerLapTravelledCm + ReplicatedSpeedCmPerSec * DeltaTime);
-				ReplicatedDistanceCm = WrapSplineDistance(DockDist + ServerLapTravelledCm, LoopLen);
+				TripTravelledCm = FMath::Min<double>(TripLengthCm - 20.0, TripTravelledCm + ReplicatedSpeedCmPerSec * DeltaTime);
+				ReplicatedDistanceCm = WrapSplineDistance(TripStartCm + TripTravelledCm, LoopLen);
 				LocalDistanceCm = ReplicatedDistanceCm;
 			}
 			break;
@@ -429,8 +496,8 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 	else
 	{
 		LocalDistanceCm = WrapSplineDistance(LocalDistanceCm + ReplicatedSpeedCmPerSec * DeltaTime, LoopLen);
-		const float Drift = ShortestLoopDelta(LocalDistanceCm, ReplicatedDistanceCm, LoopLen);
-		if (FMath::Abs(Drift) > 400.0f)
+		const double Drift = ShortestLoopDelta(LocalDistanceCm, ReplicatedDistanceCm, LoopLen);
+		if (FMath::Abs(Drift) > 400.0)
 		{
 			LocalDistanceCm = ReplicatedDistanceCm;
 		}
@@ -443,16 +510,405 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 	UpdateCarsAlongSpline(LocalDistanceCm, ReplicatedSpeedCmPerSec);
 }
 
-FVector AHoeTrainSegment::GetTrackLocation(float DistanceCm) const
+const USplineComponent* AHoeTrainSegment::GetTrack() const
 {
-	const USplineComponent* Spline = StationHub->GetRailSpline();
-	return Spline->GetLocationAtDistanceAlongSpline(
-		WrapSplineDistance(DistanceCm, Spline->GetSplineLength()), ESplineCoordinateSpace::World);
+	return Network ? RouteSpline.Get() : nullptr;
 }
 
-void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float SpeedCmPerSec)
+double AHoeTrainSegment::GetTrackLengthCm() const
 {
-	if (!StationHub || !StationHub->GetRailSpline() || StationHub->GetRailSpline()->GetSplineLength() <= 1.0f)
+	return Network && PointStartsCm.Num() > 3 ? PointStartsCm.Last() : 0.0;
+}
+
+FVector AHoeTrainSegment::GetTrackLocation(double DistanceCm) const
+{
+	const USplineComponent* Track = GetTrack();
+	const double Wrapped = WrapSplineDistance(DistanceCm, GetTrackLengthCm());
+	if (!Track || PointStartsCm.Num() < 2)
+	{
+		return GetActorLocation();
+	}
+
+	// Сплайн принимает дистанцию во float: на маршруте в 80 км вагоны дрожали бы на сантиметр. Считаем от ближайшей точки.
+	const int32 Num = PointStartsCm.Num() - 1;
+	const int32 Index = FMath::Clamp(Algo::UpperBound(PointStartsCm, Wrapped) - 1, 0, Num - 1);
+	const int32 Next = (Index + 1) % Num;
+	const double Along = Wrapped - PointStartsCm[Index];
+	const double Length = FMath::Max(1.0, PointStartsCm[Index + 1] - PointStartsCm[Index]);
+	const FVector P0 = Track->GetLocationAtSplinePoint(Index, ESplineCoordinateSpace::World);
+	const FVector P1 = Track->GetLocationAtSplinePoint(Next, ESplineCoordinateSpace::World);
+	const FVector T0 = Track->GetLeaveTangentAtSplinePoint(Index, ESplineCoordinateSpace::World);
+	const FVector T1 = Track->GetArriveTangentAtSplinePoint(Next, ESplineCoordinateSpace::World);
+	double Alpha = Along / Length;
+	for (int32 Step = 0; Step < 2; ++Step)
+	{
+		const double Speed = FMath::CubicInterpDerivative(P0, T0, P1, T1, Alpha).Size();
+		Alpha = FMath::Clamp(Alpha + (Along - AHoeRailNetwork::GetRouteSegmentLength(*Track, Index, Alpha)) / FMath::Max(1.0, Speed), 0.0, 1.0);
+	}
+	return FMath::CubicInterp(P0, T0, P1, T1, Alpha);
+}
+
+double AHoeTrainSegment::GetDockCm(const AHoeStationHub& Hub) const
+{
+	const USplineComponent* Track = GetTrack();
+	if (!Track || PointStartsCm.Num() < 2)
+	{
+		return 0.0;
+	}
+	const float Key = Track->FindInputKeyClosestToWorldLocation(Hub.GetDockLocation());
+	const int32 Index = FMath::Clamp(FMath::FloorToInt32(Key), 0, PointStartsCm.Num() - 2);
+	return PointStartsCm[Index] + AHoeRailNetwork::GetRouteSegmentLength(*Track, Index, FMath::Clamp(Key - Index, 0.0f, 1.0f));
+}
+
+void AHoeTrainSegment::RefreshRoute()
+{
+	if (!Network || (!SectionStartsCm.IsEmpty() && BuiltSwitches == RouteSwitches))
+	{
+		return;
+	}
+	// Маршрут меняется и на ходу: поезд остаётся на своём перегоне, а дистанция от начала круга становится другой.
+	const bool bMoved = !SectionStartsCm.IsEmpty() && GetTrackLengthCm() > 1.0;
+	const int32 Section = bMoved ? SectionAt(LocalDistanceCm) : 0;
+	const double OffsetCm = bMoved ? WrapSplineDistance(LocalDistanceCm, GetTrackLengthCm()) - SectionStartsCm[Section] : 0.0;
+	Network->BuildRoute(RouteSwitches, RouteSpline, SectionStartsCm, PointStartsCm);
+	BuiltSwitches = RouteSwitches;
+	if (bMoved && SectionStartsCm.IsValidIndex(Section) && SectionStartsCm[Section] >= 0.0)
+	{
+		LocalDistanceCm = SectionStartsCm[Section] + OffsetCm;
+	}
+}
+
+int32 AHoeTrainSegment::SectionAt(double DistanceCm) const
+{
+	const double Wrapped = WrapSplineDistance(DistanceCm, GetTrackLengthCm());
+	int32 Best = 0;
+	for (int32 Section = 1; Section < SectionStartsCm.Num(); ++Section)
+	{
+		const double StartCm = SectionStartsCm[Section];
+		if (StartCm >= 0.0 && StartCm <= Wrapped && StartCm > SectionStartsCm[Best])
+		{
+			Best = Section;
+		}
+	}
+	return Best;
+}
+
+double AHoeTrainSegment::GetHeadOffsetCm()
+{
+	// С запасом: под вагонами стрелку не переводят.
+	return GetTrackOffsetCm(AHoeTrainCar::LocomotiveRole) + 2000.0;
+}
+
+double AHoeTrainSegment::GetTailOffsetCm()
+{
+	return GetTrackOffsetCm(AHoeTrainCar::NumCars - 1) - 2000.0;
+}
+
+double AHoeTrainSegment::GetMinAheadCm() const
+{
+	const double Accel = FMath::Max(50.0f, UHoeCombatSettings::Get().TrainAccelCmPerSecSq);
+	return FMath::Max(5000.0, FMath::Square<double>(ReplicatedSpeedCmPerSec) / Accel);
+}
+
+float AHoeTrainSegment::GetCruiseSpeedCm() const
+{
+	return FMath::Max(100.0f, Network ? Network->CruiseSpeedCm : UHoeCombatSettings::Get().TrainCruiseSpeedCm);
+}
+
+void AHoeTrainSegment::ApplyRoute(const TArray<uint8>& NewSwitches)
+{
+	RouteSwitches = NewSwitches;
+	RefreshRoute();
+	TripStartCm = LocalDistanceCm;
+	ReplicatedDistanceCm = LocalDistanceCm;
+}
+
+void AHoeTrainSegment::ApplySwitches()
+{
+	const TArray<int32> Current = Network ? Network->GetRouteLines(RouteSwitches) : TArray<int32>();
+	if (Current.IsEmpty())
+	{
+		return;
+	}
+
+	TSet<int32> Occupied;
+	for (double Dist = LocalDistanceCm + GetTailOffsetCm(); Dist < LocalDistanceCm + GetHeadOffsetCm(); Dist += 500.0)
+	{
+		Occupied.Add(SectionAt(Dist));
+	}
+	Occupied.Add(SectionAt(LocalDistanceCm + GetHeadOffsetCm()));
+
+	TArray<int32> Held;
+	for (const int32 Line : Current)
+	{
+		if (Occupied.Contains(Network->Lines[Line].Section))
+		{
+			Held.Add(Line);
+		}
+	}
+	TArray<uint8> Wanted = Network->GetSwitches();
+	Network->SelectLines(Held, Wanted);
+	const TArray<int32> Next = Network->GetRouteLines(Wanted);
+	if (Held.ContainsByPredicate([&Next](int32 Line) { return !Next.Contains(Line); }))
+	{
+		// Новый маршрут идёт мимо места, где стоит состав: развилки подействуют, когда он вернётся к ним.
+		// Перрон или обход он выбирает по стрелкам уже сейчас.
+		TArray<int32> Kept = Current;
+		for (int32& Line : Kept)
+		{
+			const int32 Section = Network->Lines[Line].Section;
+			const TArray<uint8>& Set = Network->GetSwitches();
+			const int32 Choice = Network->GetLineIndex(Section, Set.IsValidIndex(Section) ? Set[Section] : 0);
+			if (!Held.Contains(Line) && Choice != INDEX_NONE && Network->GetNextSection(Choice) == Network->GetNextSection(Line))
+			{
+				Line = Choice;
+			}
+		}
+		Wanted = RouteSwitches;
+		Network->SelectLines(Kept, Wanted);
+	}
+	ApplyRoute(Wanted);
+}
+
+void AHoeTrainSegment::StartTrip()
+{
+	AHoeStationHub* NextHub = nullptr;
+	TripLengthCm = FindNextStop(NextHub);
+	TripTravelledCm = 0.0;
+	// По дороге через узел остановок нет: поезд перестроит маршрут раньше, чем пройдёт круг.
+	TargetHub = (NextHub || !Destination.IsEmpty()) ? NextHub : StationHub.Get();
+	StopTitle = TargetHub.IsValid() ? TargetHub->StationTitle : Destination;
+}
+
+bool AHoeTrainSegment::FindPlan(const FString& Title, FHoeTrainPlan& Out) const
+{
+	Out = FHoeTrainPlan();
+	const double LoopLen = GetTrackLengthCm();
+	const TArray<int32> Route = Network ? Network->GetRouteLines(RouteSwitches) : TArray<int32>();
+	if (Route.IsEmpty() || LoopLen <= 1.0 || Title.IsEmpty())
+	{
+		return false;
+	}
+
+	const double PosCm = WrapSplineDistance(LocalDistanceCm, LoopLen);
+	const double HeadCm = PosCm + GetHeadOffsetCm();
+	const double TailCm = PosCm + GetTailOffsetCm();
+	Out.bWait = TailCm < 0.0 || HeadCm >= LoopLen;
+	const auto IndexAt = [&](double DistanceCm)
+	{
+		const int32 Section = SectionAt(DistanceCm);
+		return Route.IndexOfByPredicate([&](int32 Line) { return Network->Lines[Line].Section == Section; });
+	};
+	const auto StartOf = [&](int32 Index) { return SectionStartsCm[Network->Lines[Route[Index]].Section]; };
+	const auto EndOf = [&](int32 Index) { return Index + 1 < Route.Num() ? StartOf(Index + 1) : LoopLen; };
+
+	FHoeRailWay FromHome;
+	const bool bFromHome = Network->FindWay(0, {}, Title, FromHome);
+	if (Out.bWait)
+	{
+		Out.Lines = FromHome.Lines;
+		Out.LengthCm = FMath::Max(0.0, FromHome.LengthCm + (HeadCm >= LoopLen ? LoopLen - PosCm : -PosCm));
+		return bFromHome;
+	}
+
+	const int32 Here = IndexAt(PosCm);
+	const int32 Head = IndexAt(HeadCm);
+	const int32 Tail = IndexAt(TailCm);
+	if (Here == INDEX_NONE || Head == INDEX_NONE || Tail == INDEX_NONE)
+	{
+		return false;
+	}
+
+	// Станция на тех линиях, где поезд уже стоит.
+	for (int32 Index = Here; Index <= Head; ++Index)
+	{
+		for (const FHoeRailStop& Stop : Network->GetStops())
+		{
+			const double AheadCm = StartOf(Index) + Stop.AlongCm - PosCm;
+			if (Stop.Line == Route[Index] && Stop.Title == Title && AheadCm > GetMinAheadCm() + 100.0)
+			{
+				Out.Switches = RouteSwitches;
+				Out.Lines.Append(Route.GetData() + Here, Index - Here + 1);
+				Out.LengthCm = AheadCm;
+				Out.bDirect = true;
+				return true;
+			}
+		}
+	}
+
+	TSet<int32> Blocked;
+	for (int32 Index = 0; Index <= Head; ++Index)
+	{
+		Blocked.Add(Network->Lines[Route[Index]].Section);
+	}
+	TArray<int32> Chosen(Route.GetData(), Head + 1);
+	Out.Lines.Append(Route.GetData() + Here, Head - Here + 1);
+	const int32 From = Network->GetNextSection(Route[Head]);
+	const double AheadCm = EndOf(Head) - PosCm;
+
+	FHoeRailWay Way;
+	if (Network->FindWay(From, Blocked, Title, Way) && AheadCm + Way.LengthCm > GetMinAheadCm() + 100.0)
+	{
+		// Путь у стрелки 0 под хвостом поезда уже не выбрать.
+		const int32 Last = Way.Lines.Last();
+		if (Network->Lines[Last].Section != 0 || Tail > 0 || Last == Route[0])
+		{
+			Chosen.Append(Way.Lines);
+			Chosen.Append(Way.Rest);
+			Out.Switches = RouteSwitches;
+			Network->SelectLines(Chosen, Out.Switches);
+			Out.Lines.Append(Way.Lines);
+			Out.LengthCm = AheadCm + Way.LengthCm;
+			Out.bDirect = true;
+			return true;
+		}
+	}
+
+	if (!bFromHome || !Network->FindWay(From, Blocked, FString(), Way))
+	{
+		return false;
+	}
+	Chosen.Append(Way.Lines);
+	if (Tail > 0)
+	{
+		Chosen.Add(FromHome.Lines[0]);
+	}
+	Out.Switches = RouteSwitches;
+	Network->SelectLines(Chosen, Out.Switches);
+	Out.Lines.Append(Way.Lines);
+	Out.Lines.Append(FromHome.Lines);
+	Out.LengthCm = AheadCm + Way.LengthCm + FromHome.LengthCm;
+	return true;
+}
+
+FString AHoeTrainSegment::SetDestination(const FString& Title)
+{
+	if (!HasAuthority() || !Network)
+	{
+		return TEXT("Здесь состав ходит по кольцу, станцию не выбрать");
+	}
+	const bool bMoving = TrainState != EHoeTrainState::Docked && TrainState != EHoeTrainState::Braking;
+	if (Title.IsEmpty() || Title == Destination)
+	{
+		Destination.Reset();
+		bOnWay = bViaHome = false;
+		if (bMoving)
+		{
+			ApplySwitches();
+			StartTrip();
+		}
+		UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Назначение снято"));
+		return TEXT("Назначение снято: состав идёт по стрелкам и встаёт у каждой станции");
+	}
+	const AHoeStationHub* Docked = GetDockedHub();
+	if (Docked && Docked->StationTitle == Title)
+	{
+		return FString::Printf(TEXT("Состав уже стоит у станции «%s»"), *Title);
+	}
+	if (TrainState == EHoeTrainState::Braking && TargetHub.IsValid() && TargetHub->StationTitle == Title)
+	{
+		return FString::Printf(TEXT("Состав уже подходит к станции «%s»"), *Title);
+	}
+	FHoeTrainPlan Plan;
+	if (!FindPlan(Title, Plan))
+	{
+		return FString::Printf(TEXT("К станции «%s» отсюда нет пути"), *Title);
+	}
+
+	Destination = Title;
+	bOnWay = bViaHome = false;
+	DockDwellElapsed = 0.0f;
+	if (bMoving)
+	{
+		UpdateDestination();
+	}
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Назначение: %s, %.1f км%s"), *Title, Plan.LengthCm / 100000.0, Plan.bDirect ? TEXT("") : TEXT(", через Бор-Пассаж"));
+	const TCHAR* When = TrainState == EHoeTrainState::Docked ? TEXT("Отправление через несколько секунд, рычаг хода отправит сразу")
+		: TrainState == EHoeTrainState::Halted ? TEXT("Отпустите стоп-кран рычагом хода")
+		: TrainState == EHoeTrainState::Braking ? TEXT("Состав отправится туда после остановки")
+		: TEXT("Состав уже в пути");
+	return FString::Printf(TEXT("Следующая остановка: «%s». %s"), *Title, When);
+}
+
+void AHoeTrainSegment::UpdateDestination()
+{
+	if (!Network || Destination.IsEmpty() || bOnWay)
+	{
+		return;
+	}
+	if (TrainState != EHoeTrainState::Docked && TargetHub.IsValid() && TargetHub->StationTitle == Destination)
+	{
+		bOnWay = true;
+		return;
+	}
+	FHoeTrainPlan Plan;
+	if (!FindPlan(Destination, Plan) || Plan.bWait || (!Plan.bDirect && bViaHome))
+	{
+		return;
+	}
+	ApplyRoute(Plan.Switches);
+	StartTrip();
+	bOnWay = Plan.bDirect;
+	bViaHome = !Plan.bDirect;
+	Network->ThrowSwitches(Network->GetRouteLines(RouteSwitches));
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Маршрут к станции %s: %s, %.1f км"), *Destination, bOnWay ? TEXT("прямо") : TEXT("через Бор-Пассаж"), Plan.LengthCm / 100000.0);
+}
+
+double AHoeTrainSegment::FindNextStop(AHoeStationHub*& OutHub) const
+{
+	const double LoopLen = GetTrackLengthCm();
+	OutHub = nullptr;
+	double BestCm = LoopLen;
+	for (TActorIterator<AHoeStationHub> It(GetWorld()); It; ++It)
+	{
+		const double DockCm = GetDockCm(**It);
+		// Станция стоит на другой ветке: ближайшая точка маршрута далеко от её перрона.
+		if (FVector::Dist(GetTrackLocation(DockCm), It->GetDockLocation()) > 400.0f)
+		{
+			continue;
+		}
+		const double AheadCm = WrapSplineDistance(DockCm - TripStartCm, LoopLen);
+		if (AheadCm > GetMinAheadCm() && AheadCm < BestCm)
+		{
+			BestCm = AheadCm;
+			OutHub = *It;
+		}
+	}
+	return BestCm;
+}
+
+void AHoeTrainSegment::ArriveAtStop()
+{
+	TripStartCm = WrapSplineDistance(TripStartCm + TripLengthCm, GetTrackLengthCm());
+	TripTravelledCm = 0.0f;
+	DockDwellElapsed = 0.0f;
+	ReplicatedSpeedCmPerSec = 0.0f;
+	Regulator = 0;
+	ReplicatedDistanceCm = TripStartCm;
+	LocalDistanceCm = TripStartCm;
+	TrainState = EHoeTrainState::Docked;
+	if (TargetHub.IsValid() && TargetHub->StationTitle == Destination)
+	{
+		Destination.Reset();
+	}
+	bOnWay = bViaHome = false;
+	OnRep_TrainState();
+}
+
+AHoeStationHub* AHoeTrainSegment::GetDockedHub() const
+{
+	return (TrainState == EHoeTrainState::Docked) ? TargetHub.Get() : nullptr;
+}
+
+FString AHoeTrainSegment::GetPlaceName() const
+{
+	return FString::Printf(TEXT("станция «%s»"), *StopTitle);
+}
+
+void AHoeTrainSegment::UpdateCarsAlongSpline(double HeadSplineDistanceCm, float SpeedCmPerSec)
+{
+	RefreshRoute();
+	if (GetTrackLengthCm() <= 1.0f)
 	{
 		return;
 	}
@@ -466,7 +922,7 @@ void AHoeTrainSegment::UpdateCarsAlongSpline(float HeadSplineDistanceCm, float S
 		}
 
 		// Обе тележки стоят на рельсах, корпус идёт по хорде между ними: длинный вагон не срезает дугу.
-		const float CarDist = HeadSplineDistanceCm + GetTrackOffsetCm(Car->GetCarRoleIndex());
+		const double CarDist = HeadSplineDistanceCm + GetTrackOffsetCm(Car->GetCarRoleIndex());
 		const float BogieCm = Car->GetHalfLengthCm() * 0.68f;
 		const FVector Front = GetTrackLocation(CarDist + BogieCm);
 		const FVector Rear = GetTrackLocation(CarDist - BogieCm);
@@ -584,7 +1040,7 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 			*GetNameSafe(HitChar), ImpactDamage);
 		if (GEngine)
 		{
-			GEngine->AddOnScreenDebugMessage(165, 2.5f, FColor::Orange,
+			AHoeCharacter::PushLocalPlayerToast(GetWorld(), 165, 2.5f, FColor::Orange,
 				FString::Printf(TEXT("Скотосбрасыватель состава сбил с путей: %s (-%.0f HP)"), *HitChar->GetName(), ImpactDamage));
 		}
 	};
@@ -664,28 +1120,28 @@ void AHoeTrainSegment::SweepAndClearTrackObstacles()
 	}
 }
 
-float AHoeTrainSegment::WrapSplineDistance(float DistanceCm, float LoopLengthCm)
+double AHoeTrainSegment::WrapSplineDistance(double DistanceCm, double LoopLengthCm)
 {
-	if (LoopLengthCm <= 0.0f)
+	if (LoopLengthCm <= 0.0)
 	{
-		return 0.0f;
+		return 0.0;
 	}
-	float Result = FMath::Fmod(DistanceCm, LoopLengthCm);
-	if (Result < 0.0f)
+	double Result = FMath::Fmod(DistanceCm, LoopLengthCm);
+	if (Result < 0.0)
 	{
 		Result += LoopLengthCm;
 	}
 	return Result;
 }
 
-float AHoeTrainSegment::ShortestLoopDelta(float FromCm, float ToCm, float LoopLengthCm)
+double AHoeTrainSegment::ShortestLoopDelta(double FromCm, double ToCm, double LoopLengthCm)
 {
-	if (LoopLengthCm <= 0.0f)
+	if (LoopLengthCm <= 0.0)
 	{
-		return 0.0f;
+		return 0.0;
 	}
-	float Delta = WrapSplineDistance(ToCm - FromCm, LoopLengthCm);
-	if (Delta > LoopLengthCm * 0.5f)
+	double Delta = WrapSplineDistance(ToCm - FromCm, LoopLengthCm);
+	if (Delta > LoopLengthCm * 0.5)
 	{
 		Delta -= LoopLengthCm;
 	}
@@ -696,24 +1152,12 @@ const TCHAR* AHoeTrainSegment::GetTrainStateName(EHoeTrainState State)
 {
 	switch (State)
 	{
-	case EHoeTrainState::Docked:    return TEXT("У перрона «Бор-Пассаж»");
+	case EHoeTrainState::Docked:    return TEXT("У перрона");
 	case EHoeTrainState::Departing: return TEXT("Отправление");
 	case EHoeTrainState::Cruising:  return TEXT("В пути");
 	case EHoeTrainState::Braking:   return TEXT("Подход к станции");
 	case EHoeTrainState::Halted:    return TEXT("Стоп-кран (высадка в зону)");
 	default:                        return TEXT("?");
-	}
-}
-
-const TCHAR* AHoeTrainSegment::GetSubzoneName(int32 SubzoneIndex)
-{
-	switch (SubzoneIndex)
-	{
-	case 0:  return TEXT("Станция «Бор-Пассаж»");
-	case 1:  return TEXT("Редкий лес Осколков");
-	case 2:  return TEXT("Смолокуренная вырубка");
-	case 3:  return TEXT("Капище-озеро");
-	default: return TEXT("Пепельный бор");
 	}
 }
 
@@ -745,27 +1189,11 @@ void AHoeTrainSegment::OnRep_Cars()
 void AHoeTrainSegment::OnRep_TrainState()
 {
 	const FString Msg = FString::Printf(TEXT("Вечный Состав: %s (%s)"),
-		GetTrainStateName(TrainState), GetSubzoneName(CurrentSubzoneIndex));
+		GetTrainStateName(TrainState), *GetPlaceName());
 	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] %s"), *Msg);
 	if (GEngine)
 	{
 		const FColor Color = (TrainState == EHoeTrainState::Docked) ? FColor::Green : FColor::Cyan;
-		GEngine->AddOnScreenDebugMessage(161, 4.0f, Color, Msg);
-	}
-}
-
-void AHoeTrainSegment::OnRep_SubzoneIndex()
-{
-	if (CurrentSubzoneIndex <= 0)
-	{
-		return;
-	}
-
-	const FString Msg = FString::Printf(TEXT("Вечный Состав -> подзона %d/3: %s (E на рычаге в вагоне-кассе — стоп-кран)"),
-		CurrentSubzoneIndex, GetSubzoneName(CurrentSubzoneIndex));
-	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] %s"), *Msg);
-	if (GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(161, 4.0f, FColor::Turquoise, Msg);
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 161, 4.0f, Color, Msg);
 	}
 }

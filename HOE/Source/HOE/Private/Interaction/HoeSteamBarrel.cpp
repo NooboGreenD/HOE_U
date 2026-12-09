@@ -1,4 +1,5 @@
 #include "Interaction/HoeSteamBarrel.h"
+#include "Character/HoeCharacter.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Components/HoeCombatComponent.h"
 #include "Interaction/HoeBreakableBarricade.h"
@@ -86,7 +87,7 @@ void AHoeSteamBarrel::Explode(APawn* TriggerPawn)
 #endif
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(140, 1.5f, FColor::Orange, TEXT("ВЗРЫВ!"));
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 140, 1.5f, FColor::Orange, TEXT("ВЗРЫВ!"));
 	}
 
 	// Урон и отброс всем пешкам в радиусе.

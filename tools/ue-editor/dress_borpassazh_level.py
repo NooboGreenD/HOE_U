@@ -9,8 +9,8 @@
 проверьте результат и сохраните сами (Ctrl+S) либо вызовите build(save=True).
 
 Условия, которые нельзя нарушать:
-  * в игровой зоне (FLAT) земля ровно на Z=0: поезд, враги, караван и ландмарки
-    AHoeAshwoodAtmosphere ставятся на эту высоту;
+  * в игровой зоне (FLAT) земля ровно на Z=0: поезд, враги, караван и вехи
+    ставятся на эту высоту;
   * KEEPOUT, рельсы (RAIL) и коридор каравана остаются свободными от препятствий.
 """
 import math
@@ -35,7 +35,7 @@ GLADES = [(7565.0, -10800.0, 2300.0), (16100.0, -4100.0, 2300.0), (12150.0, 1445
 RING_BOX = (-3000.0, 22500.0, -19000.0, 21500.0)
 HALF = 50000.0                             # рельеф 1x1 км, как Floor_1km
 
-# Точки RailSpline из AHoeStationHub (станция 800,-700, yaw -90): тестовое кольцо 900 м.
+# Кольцо 900 м; его же кладёт на карту place_station_surroundings.py (AHoeRailNetwork).
 RAIL = [(1345, 6925), (1345, 4113), (1345, 1300), (1345, -1513), (1345, -4325), (1345, -7138),
         (1696, -9917), (2923, -12434), (4902, -14415), (7417, -15646), (10195, -16000), (12984, -15726),
         (15541, -14585), (17588, -12675), (18904, -10203), (19345, -7438), (19345, -4625), (19345, -1813),
@@ -81,7 +81,7 @@ SITE_POINTS = [
 # Круги, где уже стоят игровые акторы или рантайм-ландмарки: (x, y, радиус).
 KEEPOUT = [
     (-600, 0, 800), (100, -450, 750), (250, 720, 950), (665, -591, 700), (2800, 900, 1250),
-    # Лес Осколков (веха, баррикада, олень, 8 лиственниц AHoeAshwoodAtmosphere)
+    # Лес Осколков (веха, олень)
     (7320, -12920, 420), (7400, -12040, 350), (7240, -11680, 350), (7580, -11560, 500), (6750, -12650, 300),
     (7080, -13050, 300), (7480, -12720, 300), (7560, -13280, 300), (7960, -12880, 300), (8120, -13450, 300),
     (8380, -12550, 300),
@@ -316,7 +316,8 @@ class Mesh:
 # ---------------------------------------------------------------------------
 # Формы
 # ---------------------------------------------------------------------------
-def larch(seed, h, base_r, layers, crown_from):
+def larch(seed, h, base_r, layers, crown_from, brass=()):
+    """brass: высоты латунных наростов на стволе (ref-11, ref-18)."""
     m = Mesh(seed)
     m.tube("Bark", (0, 0, -60), (0, 0, h * 0.5), base_r, base_r * 0.62, 8)
     m.tube("Bark", (0, 0, h * 0.5), (0, 0, h * 0.97), base_r * 0.62, 5, 6)
@@ -325,6 +326,12 @@ def larch(seed, h, base_r, layers, crown_from):
         z = h * (crown_from + (0.93 - crown_from) * t)
         m.skirt("Needles", z, z + h * (0.15 - 0.06 * t), h * (0.135 - 0.105 * t) * m.rng.uniform(0.9, 1.1), 12,
                 h * 0.02)
+    for z in brass:
+        r, a = base_r * (1 - 0.38 * z / (h * 0.5)), m.rng.uniform(0, 6.28)
+        lip = (6 * math.cos(a), 6 * math.sin(a), z)
+        m.tube("Brass", (0, 0, z - 16), lip, r * 1.05, r * 1.55, 10)
+        m.tube("Brass", lip, (0, 0, z + 20), r * 1.55, r * 1.02, 10)
+        m.blob("Brass", (r * 1.2 * math.cos(a), r * 1.2 * math.sin(a), z - 10), (r * 0.6, r * 0.6, r * 0.42), 7, 4, 0.12)
     return m
 
 
@@ -596,8 +603,8 @@ def lake_sheet():
 
 MESHES = {
     # имя: (функция, коллизия): none | box | trunk | complex
-    "SM_Ashwood_Larch_A": (lambda: larch(11, 2900, 44, 9, 0.30), "trunk"),
-    "SM_Ashwood_Larch_B": (lambda: larch(12, 3500, 54, 10, 0.36), "trunk"),
+    "SM_Ashwood_Larch_A": (lambda: larch(11, 2900, 44, 9, 0.30, (520,)), "trunk"),
+    "SM_Ashwood_Larch_B": (lambda: larch(12, 3500, 54, 10, 0.36, (310, 760, 845)), "trunk"),
     "SM_Ashwood_Larch_C": (lambda: larch(13, 1500, 24, 11, 0.14), "trunk"),
     "SM_Ashwood_LarchDead": (dead_larch, "trunk"),
     "SM_Ashwood_Stump": (stump, "box"),
@@ -843,7 +850,7 @@ def set_simple_collision(sm, kind, mesh):
     if kind == "box":
         sub.add_simple_collisions(sm, unreal.ScriptCollisionShapeType.BOX)
         return
-    pts = [p for s in ("Bark", "Timber") if s in mesh.parts for p in mesh.parts[s][0] if p[2] < 60]
+    pts = [p for s in ("Bark", "Timber", "OakBark", "Gill") if s in mesh.parts for p in mesh.parts[s][0] if p[2] < 60]
     r = max(14.0, 0.85 * max(max(abs(p[0]), abs(p[1])) for p in pts))
     tall = min(600.0, max(p[2] for s in mesh.parts for p in mesh.parts[s][0]))
     proxy = unreal.new_object(unreal.DynamicMesh)
@@ -948,18 +955,20 @@ def place_mesh(sm, label, folder, loc, yaw=0.0):
     return a
 
 
-def place_instances(sm, label, folder, items, collide=True, cull=0, shadow=True):
-    """items: (x, y, yaw, scale[, pitch]). Один актор с HISM на тип меша."""
+def place_instances(sm, label, folder, items, collide=True, cull=0, shadow=True, actor=None):
+    """items: (x, y, yaw, scale[, pitch]). Один актор с HISM на тип меша; actor: добавить HISM к уже созданному."""
     if not items:
-        return None
-    a = spawn(unreal.Actor, label, folder)
+        return actor
+    a = actor or spawn(unreal.Actor, label, folder)
+    before = a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent)
     sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     root = sds.k2_gather_subobject_data_for_instance(a)[0]
     sds.add_new_subobject(unreal.AddNewSubobjectParams(
         parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent, blueprint_context=None))
-    c = a.get_component_by_class(unreal.HierarchicalInstancedStaticMeshComponent)
-    if c is None:
+    added = [c for c in a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent) if c not in before]
+    if not added:
         raise RuntimeError("не создан HISM для " + label)
+    c = added[0]
     c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
     c.set_static_mesh(sm)
     c.set_collision_profile_name("BlockAll" if collide else "NoCollision")
@@ -1009,6 +1018,7 @@ def add_lantern(label, loc, radius, candelas=14.0):
 
 
 def build_layout(meshes, terrain):
+    """terrain=None: только посёлок, дворы, тропы и озеро (землю и лес ставит build_province_ashwood.py)."""
     rng = random.Random(SEED)
 
     def mesh(n):
@@ -1018,8 +1028,9 @@ def build_layout(meshes, terrain):
         c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         return cx + dx * c - dy * s, cy + dx * s + dy * c
 
-    place_mesh(terrain, "Terrain_BorPassazh", "Terrain", (0, 0, 0))
-    floor = by_label("Floor_1km")
+    if terrain:
+        place_mesh(terrain, "Terrain_BorPassazh", "Terrain", (0, 0, 0))
+    floor = by_label("Floor_1km") if terrain else None
     if floor:  # остаётся опорой под рельефом, но не рисуется
         floor.static_mesh_component.set_visibility(False)
 
@@ -1103,7 +1114,7 @@ def build_layout(meshes, terrain):
     trees = {"Larch_A": [], "Larch_B": [], "Larch_C": [], "LarchDead": []}
     stumps, logs, rocks_a, rocks_b, shrubs = [], [], [], [], []
     step = 720.0
-    for ix in range(-34, 46):
+    for ix in range(-34, 46) if terrain else ():
         for iy in range(-44, 42):
             x, y = (ix + rng.uniform(0.1, 0.9)) * step, (iy + rng.uniform(0.1, 0.9)) * step
             d, g = flat_distance(x, y), gap(x, y)
@@ -1173,6 +1184,8 @@ def build_layout(meshes, terrain):
             ("LogPile", piles, "Props", {}), ("PlankStack", planks, "Props", {}), ("Cart", carts, "Props", {}),
             ("NarrowGauge", gauge, "Sawmill", dict(collide=False)), ("LampPost", lamps, "Props", {})):
         place_instances(mesh(key), "%s_%s" % (folder, key), folder, items, **kw)
+    if not terrain:
+        return busy
     log("деревьев %d, пней %d, камней %d, кустов %d, травы %d, фонарей %d, заборов %d" % (
         sum(len(v) for v in trees.values()), len(stumps), len(rocks_a) + len(rocks_b), len(shrubs), len(tufts),
         len(lamps), len(fences)))

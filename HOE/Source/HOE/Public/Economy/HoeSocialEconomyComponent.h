@@ -80,7 +80,11 @@ public:
 		int32& OutSuggestedPriceWheels) const;
 
 	// --- Контур контрактов «Пепельного бора» (спринт 14, эпик E3: 30 контрактов Collect / Kill / Explore) ---
-	void CycleContractCursor();
+	/** Поставить выбор кассы на контракт с этим кодом (сервер). */
+	void SelectContract(FName ContractId);
+
+	/** Какую вещь отдаёт игрок в текущем действии окна (сервер). NAME_None: выбрать как раньше. */
+	void SetContributeItem(FName ItemId) { ContributeItemId = ItemId; }
 	void InteractWithContractBoard(UHoeInventoryComponent* Inventory, UHoeFactionComponent* Factions);
 	bool NotifyEnemyKilled(const AActor* DeadEnemy);
 	bool NotifyLandmarkSurveyed(FName LandmarkTag, bool bUniversalFieldBeacon, const FString& LandmarkTitle);
@@ -164,6 +168,7 @@ private:
 	UPROPERTY(Replicated)
 	int32 CompletedContractsTotal = 0;
 
+	FName ContributeItemId;
 	int32 LastNotifiedDeliveredCount = 0;
 	FTimerHandle MailTransitTimerHandle;
 };

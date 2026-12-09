@@ -46,13 +46,20 @@ void UHoeLevelBootstrapSubsystem::OnWorldBeginPlay(UWorld& World)
 		BuildBorPassazhLevel(&World, FTransform::Identity);
 		return;
 	}
-	// Ручная карта BorPassazh.umap (собрана build_borpassazh_level.py): актёры уже расставлены,
+	// Готовая карта (BorPassazh.umap или Province_*): актёры уже расставлены,
 	// поднимаем только директоров мира (экономика/биомы/погода/кампания), которых нет в .umap.
-	if (World.GetMapName().Contains(TEXT("BorPassazh")))  // в PIE имя "UEDPIE_0_BorPassazh"
+	if (IsAuthoredMap(&World))
 	{
 		EnsureWorldDirectors(&World);
-		UE_LOG(LogTemp, Display, TEXT("[БОР-ПАССАЖ] Карта BorPassazh: директоры мира подняты."));
+		UE_LOG(LogTemp, Display, TEXT("[HOE] Карта %s: директоры мира подняты."), *World.GetMapName());
 	}
+}
+
+bool UHoeLevelBootstrapSubsystem::IsAuthoredMap(const UWorld* World)
+{
+	// В PIE имя с префиксом: "UEDPIE_0_BorPassazh".
+	const FString Name = World ? World->GetMapName() : FString();
+	return Name.Contains(TEXT("BorPassazh")) || Name.Contains(TEXT("Province_"));
 }
 
 void UHoeLevelBootstrapSubsystem::EnsureWorldDirectors(UWorld* World)
@@ -159,8 +166,8 @@ void UHoeLevelBootstrapSubsystem::BuildBorPassazhLevel(UWorld* World, const FTra
 
 	SpawnGroundedAt(World, AHoeSteamBarrel::StaticClass(), Origin + Right * 560.0f + Forward * 180.0f, FacePlayer, 45.0f);
 	SpawnGroundedAt(World, AHoeSteamVent::StaticClass(), Origin + Right * 740.0f + Forward * 80.0f, FacePlayer, 0.0f, FVector(0.6f, 0.6f, 0.4f));
-	SpawnGroundedAt(World, AHoeWalkerEnemy::StaticClass(), Origin + Right * 660.0f + Forward * 340.0f, FacePlayer, 92.0f);
-	SpawnGroundedAt(World, AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 840.0f + Forward * 280.0f, FacePlayer, 92.0f);
+	SpawnGroundedAt(World, AHoeWalkerEnemy::StaticClass(), Origin + Right * 2620.0f + Forward * 3100.0f, FacePlayer, 92.0f);
+	SpawnGroundedAt(World, AHoeShieldbearerEnemy::StaticClass(), Origin + Right * 2595.0f + Forward * 3350.0f, FacePlayer, 92.0f);
 
 	SpawnGroundedAt(World, AHoeSynodShrine::StaticClass(), Origin - Right * 380.0f - Forward * 220.0f, FacePlayer, 0.0f);
 	SpawnGroundedAt(World, AHoeCampaignChronicleBoard::StaticClass(), Origin - Right * 220.0f + Forward * 220.0f, FacePlayer, 65.0f);

@@ -26,7 +26,8 @@ enum class EHoeResonanceState : uint8
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHoeOnResonanceChanged, EHoeResonanceState, NewState);
 
 /**
- * Директор Резонанс-погоды и публичных «Явлений» (спринты 6, 14 — эпик E6; docs/04 §8, docs/07 §3):
+ * Директор Резонанс-погоды и публичных «Явлений» (спринты 6, 14 — эпик E6; docs/04 §8, docs/07 §3).
+ * Состояние идёт по часам мира AHoeWorldClock, вызванное вручную держится 10-20 минут:
  * - Покой: штатная гравитация (1.0), добыча нод ×1;
  * - Тревога: подкрепления с точек AHoeEnemySpawnPoint, повышенная отдача живой жилы (×1.5), нагрузка на швы при Тлене ≥25;
  * - Явь: открытие пар-шлюзов, аномальная гравитация Наследия, богатая добыча нод ×3 и запуск одного из 6 публичных «Явлений».
@@ -46,6 +47,10 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
 	EHoeResonanceState GetState() const { return CurrentState; }
+
+	/** Состояние в точке: у горящего огня-молельни (AHoeEmberPillar) держится Покой. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
+	EHoeResonanceState GetStateAt(const FVector& Location) const;
 
 	UFUNCTION(BlueprintPure, Category = "HOE|Weather")
 	EHoeManifestationType GetActiveManifestation() const { return ActiveManifestation; }
@@ -87,7 +92,10 @@ private:
 	// --- Логика (сервер) ---
 	void SetState(EHoeResonanceState NewState);
 	void ApplyState();
-	void ScheduleCycleTimer();
+	/** Раз в секунду: вернуть состояние по часам мира, когда вызванное вручную закончилось. */
+	void FollowSchedule();
+	/** Текущее состояние вызвано не расписанием: держать его положенное время. */
+	void HoldState();
 	void ApplyServerEffects();
 
 	// --- Метасервер (docs/07 §4) ---
@@ -103,7 +111,9 @@ private:
 	TWeakObjectPtr<AHoeManifestationSite> ActiveSite;
 	int32 NextManifestationIndex = 0;
 
-	FTimerHandle CycleTimerHandle;
+	FTimerHandle ScheduleTimerHandle;
+	double HoldUntil = 0.0;
 	FTimerHandle PollTimerHandle;
+	FTimerHandle GravityTimerHandle;
 	double PollStartRealTime = 0.0;
 };

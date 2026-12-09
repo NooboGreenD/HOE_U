@@ -52,6 +52,7 @@ void AHoeLootSatchel::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(AHoeLootSatchel, OwnerCallsign);
 	DOREPLIFETIME(AHoeLootSatchel, DroppedStacks);
+	DOREPLIFETIME(AHoeLootSatchel, DroppedGear);
 	DOREPLIFETIME(AHoeLootSatchel, DroppedWheels);
 	DOREPLIFETIME(AHoeLootSatchel, bSeamFullLoot);
 }
@@ -66,8 +67,10 @@ void AHoeLootSatchel::InitializeDroppedLoot(
 	const FString& InOwnerCallsign,
 	const TArray<FHoeItemStack>& InStacks,
 	int32 InDroppedWheels,
-	bool bInSeamFullLoot)
+	bool bInSeamFullLoot,
+	const TArray<FHoeGear>& InGear)
 {
+	DroppedGear = InGear;
 	OwnerCallsign = InOwnerCallsign;
 	DroppedStacks = InStacks;
 	DroppedWheels = FMath::Max(0, InDroppedWheels);
@@ -100,6 +103,12 @@ void AHoeLootSatchel::Interact(APawn* Interactor)
 			Inv->AddItem(Stack.Id, Stack.Count);
 			TotalItems += Stack.Count;
 		}
+	}
+
+	for (const FHoeGear& Gear : DroppedGear)
+	{
+		Inv->AddGear(Gear);
+		++TotalItems;
 	}
 
 	if (DroppedWheels > 0 && Econ)

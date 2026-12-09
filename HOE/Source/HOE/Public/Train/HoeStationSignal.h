@@ -3,6 +3,7 @@
 #include "Interaction/HoeInteractable.h"
 #include "HoeStationSignal.generated.h"
 
+class AHoeStationHub;
 class AHoeTrainSegment;
 class UStaticMeshComponent;
 
@@ -19,6 +20,7 @@ public:
 	AHoeStationSignal();
 
 	void SetTrainSegment(AHoeTrainSegment* InTrain);
+	void SetStation(AHoeStationHub* InStation);
 
 	virtual void Interact(APawn* Interactor) override;
 
@@ -30,4 +32,5 @@ private:
 	TObjectPtr<UStaticMeshComponent> ArmMesh;
 
 	TWeakObjectPtr<AHoeTrainSegment> TrainSegment;
+	TWeakObjectPtr<AHoeStationHub> Station;
 };

@@ -4,6 +4,7 @@
 #include "Bestiary/HoeEchoPilgrim.h"
 #include "Bestiary/HoeNodeGuardianBoss.h"
 #include "Character/HoeCharacter.h"
+#include "Components/HoeHookComponent.h"
 #include "Components/HoeMasteryComponent.h"
 #include "Components/HoeTaintComponent.h"
 #include "Contracts/HoeSurveyBeacon.h"
@@ -110,7 +111,7 @@ void UHoeResonanceToolComponent::ServerCycleActiveTool_Implementation()
 	switch (ActiveTool)
 	{
 		case EHoeResonanceToolType::PullHook:
-			Desc = TEXT("1/4 «Тяга» [СКМ / -]: рывок-крюк 18 м к уступу/врагу, срыв рогов и баррикад");
+			Desc = TEXT("1/4 «Тяга» [СКМ / -]: крюк на 18 м. Берёт стены, крыши, деревья, вагоны и врагов, срывает завалы");
 			break;
 		case EHoeResonanceToolType::ShieldMemory:
 			Desc = TEXT("2/4 «Память щита» [СКМ / -]: поглощает 1 удар и зеркально возвращает волну");
@@ -220,44 +221,24 @@ void UHoeResonanceToolComponent::ExecutePullHook(const FVector& ViewOrigin, cons
 		return;
 	}
 
-	constexpr float MaxHookRangeCm = 1850.0f;
-	const FVector TraceEnd = ViewOrigin + ViewDir * MaxHookRangeCm;
-
-	FCollisionQueryParams Params(TEXT("HoePullHook"), false, OwnerChar);
-	FHitResult Hit;
-	const bool bHit = World->SweepSingleByChannel(
-		Hit,
-		ViewOrigin + ViewDir * 85.0f,
-		TraceEnd,
-		FQuat::Identity,
-		ECC_Visibility,
-		FCollisionShape::MakeSphere(32.0f),
-		Params);
-
-	if (!bHit)
+	UHoeHookComponent* Hook = OwnerChar->FindComponentByClass<UHoeHookComponent>();
+	if (!Hook || OwnerChar->GetAttachParentActor())
 	{
-		// Дополнительная проверка по Pawn/WorldDynamic, если у цели отключён Visibility.
-		FCollisionObjectQueryParams ObjParams;
-		ObjParams.AddObjectTypesToQuery(ECC_Pawn);
-		ObjParams.AddObjectTypesToQuery(ECC_WorldDynamic);
-		ObjParams.AddObjectTypesToQuery(ECC_WorldStatic);
-		if (!World->SweepSingleByObjectType(
-				Hit,
-				ViewOrigin + ViewDir * 85.0f,
-				TraceEnd,
-				FQuat::Identity,
-				ObjParams,
-				FCollisionShape::MakeSphere(36.0f),
-				Params))
-		{
-			AddHeat(10.0f);
-			AHoeCharacter::NotifyActorToast(OwnerChar, 202, 2.5f, FColor::Silver, TEXT("[Тяга] Крюк не нашёл опоры в пределах 18 м"));
-			return;
-		}
+		AHoeCharacter::NotifyActorToast(OwnerChar, 202, 2.5f, FColor::Silver, TEXT("Сначала встаньте"));
+		return;
+	}
+	const FHoeHookAim Aim = Hook->FindHold(ViewOrigin, ViewDir);
+	if (Aim.Hold == EHoeHookHold::None)
+	{
+		AddHeat(10.0f);
+		AHoeCharacter::NotifyActorToast(OwnerChar, 202, 2.5f, FColor::Silver, TEXT("Тяга: до опоры дальше 18 метров"));
+		return;
 	}
 
 	AddHeat(28.0f);
-	AActor* HitActor = Hit.GetActor();
+	AActor* HitActor = Aim.Actor.Get();
+	// Сначала трос: бочку или завал реакция может уничтожить.
+	Hook->Fire(Aim);
 
 	// Системные реакции цели на рывок-крюк.
 	if (AHoeGuardianConduitPylon* Pylon = Cast<AHoeGuardianConduitPylon>(HitActor))
@@ -281,15 +262,6 @@ void UHoeResonanceToolComponent::ExecutePullHook(const FVector& ViewOrigin, cons
 		}
 	}
 
-	const FVector ToTarget = Hit.ImpactPoint - OwnerChar->GetActorLocation();
-	const float Dist = ToTarget.Size();
-	const FVector PullDir = ToTarget.GetSafeNormal();
-	const float LaunchSpeed = FMath::Clamp(Dist * 1.45f, 680.0f, 1550.0f);
-	FVector LaunchVel = PullDir * LaunchSpeed;
-	LaunchVel.Z = FMath::Clamp(LaunchVel.Z + 290.0f, 220.0f, 680.0f);
-
-	OwnerChar->LaunchCharacter(LaunchVel, true, true);
-
 	UHoeAudioTactileSubsystem::BroadcastSpatialFeedback(
 		World,
 		EHoeSoundCue::ParryClang,
@@ -298,12 +270,10 @@ void UHoeResonanceToolComponent::ExecutePullHook(const FVector& ViewOrigin, cons
 		EHoeTactileImpulse::HeavyStrike,
 		420.0f);
 
-	AHoeCharacter::NotifyActorToast(
-		OwnerChar,
-		202,
-		2.8f,
-		FColor::Cyan,
-		FString::Printf(TEXT("[Тяга -> %.0f м] Зацеп сработал (нагрев %.0f%%)"), Dist / 100.0f, HeatPct));
+	if (Aim.Hold == EHoeHookHold::Wall)
+	{
+		AHoeCharacter::NotifyActorToast(OwnerChar, 202, 4.0f, FColor::Cyan, TEXT("Вы висите на крюке. Пробел: оттолкнуться, новый выстрел: дальше"));
+	}
 }
 
 void UHoeResonanceToolComponent::ExecuteShieldMemory()
@@ -621,7 +591,7 @@ void UHoeResonanceToolComponent::AddHeat(float DeltaPct)
 		if (const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 				UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
 		{
-			if (Director->GetState() != EHoeResonanceState::Calm)
+			if ((GetOwner() ? Director->GetStateAt(GetOwner()->GetActorLocation()) : Director->GetState()) != EHoeResonanceState::Calm)
 			{
 				WeatherHeatMult *= 1.2f;
 				bHighResonance = true;

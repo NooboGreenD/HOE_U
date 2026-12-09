@@ -1,4 +1,5 @@
 #include "Interaction/HoeCliffArena.h"
+#include "Character/HoeCharacter.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "Components/BoxComponent.h"
@@ -59,7 +60,7 @@ void AHoeCliffArena::HandleKillOverlap(UPrimitiveComponent* OverlappedComponent,
 		UE_LOG(LogHoeCliff, Log, TEXT("[HOE] Падение в пропасть: %s — килл-скрипт"), *GetNameSafe(OtherActor));
 		if (GEngine)
 		{
-			GEngine->AddOnScreenDebugMessage(142, 2.0f, FColor::Red, TEXT("Пропасть!"));
+			AHoeCharacter::PushLocalPlayerToast(GetWorld(), 142, 2.0f, FColor::Red, TEXT("Пропасть!"));
 		}
 		OtherActor->TakeDamage(9999.0f, FDamageEvent(), nullptr, this);
 	}

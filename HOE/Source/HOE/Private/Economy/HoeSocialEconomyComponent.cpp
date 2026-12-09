@@ -1,4 +1,5 @@
 #include "Economy/HoeSocialEconomyComponent.h"
+#include "Craft/HoeRawMaterials.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
@@ -28,7 +29,13 @@ namespace
 {
 	int32 EstimateMarketPriceWheels(const FHoeItemDef& Def)
 	{
-		const int32 RawVal = Def.BrassCost * 6 + Def.VeinCost * 12 + Def.TaintGain * 4;
+		int32 RawVal = Def.BrassCost * 6 + Def.VeinCost * 12 + Def.TaintGain * 4;
+		for (const TPair<FName, int32>& Cost : Def.RawCost)
+		{
+			const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Cost.Key);
+			const FHoeItemDef* Part = Raw ? nullptr : FHoeCraftLibrary::Find(Cost.Key);
+			RawVal += (Raw ? Raw->PriceWheels : Part ? EstimateMarketPriceWheels(*Part) : 0) * Cost.Value;
+		}
 		int32 GradeBonus = 4;
 		switch (Def.Grade)
 		{
@@ -39,7 +46,7 @@ namespace
 			case EHoeItemGrade::SynodStamped: GradeBonus = 30; break;
 			default: break;
 		}
-		return FMath::Max(10, RawVal + GradeBonus);
+		return FMath::Max(10, RawVal + GradeBonus * (Def.IsGear() ? 3 : 1) + (Def.bUnique ? 300 : 0));
 	}
 }
 
@@ -500,38 +507,59 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 		return false;
 	}
 
-	// 1) Приоритет — выбранный игроком в Z/R чертёж, если такой ремесленный предмет есть в сумке (импланты вживлены и не продаются).
+	// 0) Вещь выбрана в окне: отдаём только её.
+	if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(ContributeItemId))
+	{
+		OutItemId = Raw->Id;
+		OutCount = 1;
+		OutDisplayName = Raw->Name;
+		OutSuggestedPriceWheels = Raw->PriceWheels;
+		return Inventory->CountOf(Raw->Id) > 0;
+	}
+	const bool bRawChosen = ContributeItemId == FHoeCraftLibrary::VeinId() || ContributeItemId == FHoeCraftLibrary::BrassId();
+	if (!ContributeItemId.IsNone() && !bRawChosen)
+	{
+		const FHoeItemDef* Chosen = FHoeCraftLibrary::Find(ContributeItemId);
+		if (!Chosen || Inventory->CountOf(ContributeItemId) <= 0)
+		{
+			return false;
+		}
+		OutItemId = Chosen->Id;
+		OutCount = 1;
+		OutDisplayName = FHoeCraftLibrary::GetFullName(*Chosen);
+		OutSuggestedPriceWheels = EstimateMarketPriceWheels(*Chosen);
+		return true;
+	}
+
+	// 1) Приоритет — выбранный игроком в Z/R чертёж, если такой ремесленный предмет есть в сумке.
 	const FName SelectedId = Inventory->GetSelectedRecipeId();
-	if (!SelectedId.IsNone() && Inventory->CountOf(SelectedId) > 0)
+	if (!bRawChosen && !SelectedId.IsNone() && Inventory->CountOf(SelectedId) > 0)
 	{
 		if (const FHoeItemDef* SelectedDef = FHoeCraftLibrary::Find(SelectedId))
 		{
-			if (!SelectedDef->bImplant)
-			{
-				OutItemId = SelectedDef->Id;
-				OutCount = 1;
-				OutDisplayName = SelectedDef->DisplayName;
-				OutSuggestedPriceWheels = EstimateMarketPriceWheels(*SelectedDef);
-				return true;
-			}
+			OutItemId = SelectedDef->Id;
+			OutCount = 1;
+			OutDisplayName = FHoeCraftLibrary::GetFullName(*SelectedDef);
+			OutSuggestedPriceWheels = EstimateMarketPriceWheels(*SelectedDef);
+			return true;
 		}
 	}
 
-	// 2) Любой другой скрафченный не-имплант в инвентаре.
+	// 2) Любая другая вещь из сумки.
 	for (const FHoeItemDef& Def : FHoeCraftLibrary::GetAll())
 	{
-		if (!Def.bImplant && Inventory->CountOf(Def.Id) > 0)
+		if (!bRawChosen && Inventory->CountOf(Def.Id) > 0)
 		{
 			OutItemId = Def.Id;
 			OutCount = 1;
-			OutDisplayName = Def.DisplayName;
+			OutDisplayName = FHoeCraftLibrary::GetFullName(Def);
 			OutSuggestedPriceWheels = EstimateMarketPriceWheels(Def);
 			return true;
 		}
 	}
 
 	// 3) Сырьё: срез живой жилы (скоропорт 48 ч, docs/04 §9) или связка латуни.
-	if (Inventory->CountOf(FHoeCraftLibrary::VeinId()) >= 1)
+	if (ContributeItemId != FHoeCraftLibrary::BrassId() && Inventory->CountOf(FHoeCraftLibrary::VeinId()) >= 1)
 	{
 		OutItemId = FHoeCraftLibrary::VeinId();
 		OutCount = 1;
@@ -540,7 +568,7 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 		return true;
 	}
 
-	if (Inventory->CountOf(FHoeCraftLibrary::BrassId()) >= 2)
+	if (ContributeItemId != FHoeCraftLibrary::VeinId() && Inventory->CountOf(FHoeCraftLibrary::BrassId()) >= 2)
 	{
 		OutItemId = FHoeCraftLibrary::BrassId();
 		OutCount = 2;
@@ -552,37 +580,14 @@ bool UHoeSocialEconomyComponent::PickContributableItem(
 	return false;
 }
 
-void UHoeSocialEconomyComponent::CycleContractCursor()
+void UHoeSocialEconomyComponent::SelectContract(FName ContractId)
 {
-	AActor* OwnerActor = GetOwner();
-	if (!OwnerActor || !OwnerActor->HasAuthority())
+	const int32 Index = FHoeContractLibrary::GetAvailableContracts().IndexOfByPredicate(
+		[ContractId](const FHoeContractDef& Def) { return FName(*Def.Id) == ContractId; });
+	if (GetOwner() && GetOwner()->HasAuthority() && Index != INDEX_NONE)
 	{
-		return;
+		SelectedContractCursor = Index;
 	}
-
-	const TArray<FHoeContractDef> All = FHoeContractLibrary::GetAvailableContracts();
-	if (All.Num() == 0)
-	{
-		return;
-	}
-
-	SelectedContractCursor = (SelectedContractCursor + 1) % All.Num();
-	const FHoeContractDef& Chosen = All[SelectedContractCursor];
-	const UHoeInventoryComponent* Inv = OwnerActor->FindComponentByClass<UHoeInventoryComponent>();
-
-	AHoeCharacter::NotifyActorToast(
-		OwnerActor,
-		159,
-		4.2f,
-		FColor::Yellow,
-		FString::Printf(TEXT("[Ведомость %d/%d · %s · %s]: «%s» — %s | %s"),
-			SelectedContractCursor + 1,
-			All.Num(),
-			FHoeContractLibrary::GetTypeLabel(Chosen.Type),
-			*UHoeFactionComponent::GetFactionDisplayName(Chosen.FactionId).ToString(),
-			*Chosen.Title.ToString(),
-			*FHoeContractLibrary::FormatRequirement(Chosen, 0, Inv),
-			*FHoeContractLibrary::FormatReward(Chosen)));
 }
 
 void UHoeSocialEconomyComponent::InteractWithContractBoard(
@@ -603,7 +608,7 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 
 	SelectedContractCursor = FMath::Clamp(SelectedContractCursor, 0, All.Num() - 1);
 
-	// 1) Активного договора нет — принимаем выбранный в [I] контракт.
+	// 1) Активного договора нет — принимаем выбранный контракт.
 	if (ActiveContractId.IsEmpty())
 	{
 		const FHoeContractDef& Chosen = All[SelectedContractCursor];
@@ -754,7 +759,7 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		return;
 	}
 
-	// 3) Контракт ещё не выполнен: если игрок перелистнул [I] на другой заказ, переоформляем его без штрафа.
+	// 3) Контракт ещё не выполнен: если игрок выбрал другой заказ, переоформляем его без штрафа.
 	const FHoeContractDef& CursorDef = All[SelectedContractCursor];
 	if (CursorDef.Id != ActiveDef.Id)
 	{
@@ -781,7 +786,7 @@ void UHoeSocialEconomyComponent::InteractWithContractBoard(
 		160,
 		4.0f,
 		FColor::Orange,
-		FString::Printf(TEXT("В работе: «%s» — %s (или выбери другой в [I] и нажми [E])"),
+		FString::Printf(TEXT("В работе: «%s» — %s (или выбери другой на странице кассы)"),
 			*ActiveDef.Title.ToString(),
 			*FHoeContractLibrary::FormatRequirement(ActiveDef, ActiveContractProgress, Inventory)));
 }
@@ -933,7 +938,7 @@ FString UHoeSocialEconomyComponent::BuildContractHudLine(const UHoeInventoryComp
 
 	const int32 Idx = FMath::Clamp(SelectedContractCursor, 0, All.Num() - 1);
 	const FHoeContractDef& Preview = All[Idx];
-	return FString::Printf(TEXT("Ведомость [I] #%d/%d (%s): «%s» — касса [E] · сдано: %d"),
+	return FString::Printf(TEXT("Ведомость #%d/%d (%s): «%s» — касса [E] · сдано: %d"),
 		Idx + 1,
 		All.Num(),
 		FHoeContractLibrary::GetTypeLabel(Preview.Type),

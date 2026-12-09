@@ -1,4 +1,5 @@
 #include "Interaction/HoeSteamVent.h"
+#include "Character/HoeCharacter.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Components/HoeCombatComponent.h"
 #include "Enemy/HoeWalkerEnemy.h"
@@ -66,7 +67,7 @@ void AHoeSteamVent::Interact(APawn* Interactor)
 		UHoeCombatSettings::Get().VentDurationSeconds, UHoeCombatSettings::Get().VentDamagePerSecond, EnemyBlindSeconds);
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(141, 1.5f, FColor::White, TEXT("Пар!"));
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 141, 1.5f, FColor::White, TEXT("Пар!"));
 	}
 
 	GetWorldTimerManager().SetTimer(OpenTimerHandle, this, &AHoeSteamVent::CloseVent, UHoeCombatSettings::Get().VentDurationSeconds, false);

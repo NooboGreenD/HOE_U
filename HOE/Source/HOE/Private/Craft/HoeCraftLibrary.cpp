@@ -1,5 +1,6 @@
 #include "Craft/HoeCraftLibrary.h"
 #include "Craft/HoeCraftCatalogAsset.h"
+#include "Craft/HoeRawMaterials.h"
 #include "Settings/HoeCombatSettings.h"
 
 #include "UObject/SoftObjectPath.h"
@@ -50,9 +51,7 @@ namespace
 		float DamageBonusPct,
 		float RegenBonusPct,
 		int32 VeinWeight,
-		const TCHAR* MasterNote,
-		const TCHAR* RequiredFaction = nullptr,
-		int32 MinStep = 0)
+		const TCHAR* MasterNote)
 	{
 		FHoeItemDef D;
 		D.Id = FName(Id);
@@ -67,16 +66,24 @@ namespace
 		D.bImplant = true;
 		D.ImplantSlot = Slot;
 		D.VeinWeight = VeinWeight;
-		D.RequiredFactionId = (RequiredFaction && *RequiredFaction) ? FName(RequiredFaction) : NAME_None;
-		D.MinFactionStep = MinStep;
 		D.MasterNote = MasterNote ? MasterNote : TEXT("");
+		return D;
+	}
+
+	FHoeItemDef MakeLegItem(const TCHAR* Id, const TCHAR* Name, EHoeItemGrade Grade, int32 BrassCost, int32 VeinCost, int32 TaintGain, int32 VeinWeight,
+		float MovePct, float JumpPct, float CarryKg, float RegenPct, const TCHAR* MasterNote)
+	{
+		FHoeItemDef D = MakeImplantItem(Id, Name, EHoeImplantSlot::Legs, Grade, BrassCost, VeinCost, TaintGain, 0.0f, RegenPct, VeinWeight, MasterNote);
+		D.MoveBonusPct = MovePct;
+		D.JumpBonusPct = JumpPct;
+		D.CarryBonus = CarryKg;
 		return D;
 	}
 
 	TArray<FHoeItemDef> BuildDefaultCatalog()
 	{
 		TArray<FHoeItemDef> C;
-		C.Reserve(60);
+		C.Reserve(72);
 
 		// =========================================================================
 		// 1. ЛАТУНЬ И ПАР (Parts — 8 предметов, #1..#8)
@@ -223,8 +230,8 @@ namespace
 			TEXT("Вбивается в скалу у воды, чтобы Явь не снесла мостки")));
 
 		// =========================================================================
-		// 6. НЕЙРО-ИМПЛАНТЫ (Implants — ровно 20 шт., #41..#60; 5 групп × 4)
-		// Слоты тела (docs/04 §5): Глаза ×2, Уши ×2, Руки ×2, Сердце ×1, Позвоночник ×1
+		// 6. НЕЙРО-ИМПЛАНТЫ: 24 образца в исходном качестве. Остальные качества и притирку выводит HoeGearCatalog.cpp (docs/42 §7)
+		// Слоты тела (docs/04 §5, D24): Глаза ×2, Уши ×2, Руки ×2, Сердце ×1, Позвоночник ×1, Ноги ×2
 		// =========================================================================
 
 		// --- Глаза (Eyes, макс. 2 слота): #41..#44 ---
@@ -239,8 +246,7 @@ namespace
 			TEXT("Острая фокусировка ценой рези в висках")));
 		C.Add(MakeImplantItem(TEXT("ImplEyeSynod"), TEXT("Имплант: Печатное око Синода"),
 			EHoeImplantSlot::Eyes, EHoeItemGrade::SynodStamped, 5, 2, 1, 5.f, 4.f, 2,
-			TEXT("Сертифицированная оптика дознавателей (Синод ≥13)"),
-			TEXT("LatunSynod"), 13));
+			TEXT("Сертифицированная оптика дознавателей")));
 
 		// --- Уши (Ears, макс. 2 слота): #45..#48 ---
 		C.Add(MakeImplantItem(TEXT("ImplEar"), TEXT("Имплант: Слух жил"),
@@ -268,8 +274,7 @@ namespace
 			TEXT("Возвратная пружина Агры ускоряет смену стойки")));
 		C.Add(MakeImplantItem(TEXT("ImplHandCleaver"), TEXT("Имплант: Кисть Жестянщика"),
 			EHoeImplantSlot::Hands, EHoeItemGrade::Ligature, 5, 3, 3, 11.f, -3.f, 4,
-			TEXT("Цеховой привод под тяжёлый обвес (Жестянщики ≥13)"),
-			TEXT("TinkersGuild"), 13));
+			TEXT("Цеховой привод под тяжёлый обвес")));
 
 		// --- Сердце (Heart, макс. 1 слот): #53..#56 ---
 		C.Add(MakeImplantItem(TEXT("ImplLungs"), TEXT("Имплант: Мельничные лёгкие"),
@@ -299,13 +304,89 @@ namespace
 			EHoeImplantSlot::Spine, EHoeItemGrade::SynodStamped, 5, 4, 5, 12.f, -6.f, 5,
 			TEXT("Прямой мост к резонансу Шва: предельная мощь на грани Тлена")));
 
+		// --- Ноги (Legs, макс. 2 слота) ---
+		C.Add(MakeLegItem(TEXT("ImplLegQuiet"), TEXT("Имплант: Костяная голень Резчика"),
+			EHoeItemGrade::Samovar, 1, 1, 2, 2, 2.f, 5.f, 0.f, 3.f,
+			TEXT("Кость чужая, жила своя. По Шву ступает без стука")));
+		C.Add(MakeLegItem(TEXT("ImplLegSpring"), TEXT("Имплант: Рессорная стопа"),
+			EHoeItemGrade::Skilled, 3, 1, 1, 2, 2.5f, 15.f, 0.f, 0.f,
+			TEXT("Лист вагонной рессоры вместо стопы. Артель прыгает с крыши на крышу")));
+		C.Add(MakeLegItem(TEXT("ImplLegPiston"), TEXT("Имплант: Поршневая нога Державы"),
+			EHoeItemGrade::Guild, 4, 2, 2, 3, 0.f, 4.f, 5.f, 0.f,
+			TEXT("Сама несёт броню. Хозяин несёт только ногу")));
+		C.Add(MakeLegItem(TEXT("ImplLegStrut"), TEXT("Имплант: Опора паломника"),
+			EHoeItemGrade::Ligature, 5, 2, 2, 3, 4.f, 8.f, 2.f, 4.f,
+			TEXT("Латунная ферма от бедра до земли. Синод ведёт счёт её шагам")));
+
+		// =========================================================================
+		// 7. ИЗДЕЛИЯ ИЗ СЫРЬЯ ПРОВИНЦИЙ (docs/41 §6.10): за полным набором надо объехать запад
+		// =========================================================================
+		const auto AddFromRaw = [&C](FHoeItemDef Def, TMap<FName, int32> RawCost)
+		{
+			Def.RawCost = MoveTemp(RawCost);
+			C.Add(MoveTemp(Def));
+		};
+		AddFromRaw(MakeCraftItem(TEXT("TarredSleeper"), TEXT("Смолёная шпала"),
+			EHoeCraftCategory::Parts, EHoeItemGrade::Samovar, 0, 0, 0, 0.f, 0.f,
+			TEXT("Бор держит рельс сам: своим деревом и своей смолой")),
+			{ { "LarchLog", 2 }, { "LarchResin", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("HillSteel"), TEXT("Горная сталь"),
+			EHoeCraftCategory::Parts, EHoeItemGrade::Skilled, 1, 0, 0, 0.f, 0.f,
+			TEXT("Три меры руды, две угля, остальное терпение")),
+			{ { "AditOre", 3 }, { "PitCoal", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("OakRib"), TEXT("Дубовый шпангоут"),
+			EHoeCraftCategory::Parts, EHoeItemGrade::Skilled, 2, 0, 0, 0.f, 0.f,
+			TEXT("Гнут паром на верфи Лиловой Прибрежи, пока дуб сырой")),
+			{ { "YardOak", 3 }, { "LarchResin", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("HillPick"), TEXT("Кайло горняка"),
+			EHoeCraftCategory::Weapons, EHoeItemGrade::Skilled, 1, 0, 0, 6.f, 0.f,
+			TEXT("Клюв горной стали, черенок из дуба")),
+			{ { "AditOre", 3 }, { "PitCoal", 2 }, { "YardOak", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("DeadOreBlade"), TEXT("Клинок мёртвой руды"),
+			EHoeCraftCategory::Weapons, EHoeItemGrade::Guild, 3, 0, 0, 9.f, 0.f,
+			TEXT("Сталь Каймы дюн не принимает Тлен и не поёт в Явь")),
+			{ { "DeadOre", 4 }, { "PitCoal", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("ShepherdCloak"), TEXT("Войлочный плащ пастуха"),
+			EHoeCraftCategory::Apparel, EHoeItemGrade::Skilled, 0, 0, 0, 0.f, 7.f,
+			TEXT("Валяют в Засевье, смолят в бору: ветер остаётся снаружи")),
+			{ { "Wool", 4 }, { "LarchResin", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("SporeMask"), TEXT("Маска с ядром-спорой"),
+			EHoeCraftCategory::Apparel, EHoeItemGrade::Guild, 2, 0, 1, 0.f, 10.f,
+			TEXT("Ядро дышит вместе с вами, уголь держит пыльцу")),
+			{ { "SporeCore", 2 }, { "PitCoal", 2 }, { "Wool", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("PilgrimBedroll"), TEXT("Тюфяк паломника"),
+			EHoeCraftCategory::Consumables, EHoeItemGrade::Samovar, 0, 0, 0, 0.f, 3.f,
+			TEXT("Сено Угольного Края и шерсть Засевья: сон в дороге")),
+			{ { "MeadowHay", 4 }, { "Wool", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("SaltedFish"), TEXT("Бочонок солёной рыбы"),
+			EHoeCraftCategory::Consumables, EHoeItemGrade::Samovar, 0, 0, 0, 0.f, 4.f,
+			TEXT("Соль делает из скоропорта товар на всю дорогу")),
+			{ { "Fish", 3 }, { "SeaSalt", 2 } });
+		AddFromRaw(MakeCraftItem(TEXT("HeatherMead"), TEXT("Вересковая медовуха"),
+			EHoeCraftCategory::Consumables, EHoeItemGrade::Skilled, 0, 0, 0, 0.f, 6.f,
+			TEXT("Бочка дубовая, мёд горький, дыхание ровное")),
+			{ { "HeatherHoney", 2 }, { "YardOak", 1 } });
+		AddFromRaw(MakeCraftItem(TEXT("LiveOreLamp"), TEXT("Лампа живой руды"),
+			EHoeCraftCategory::StationKit, EHoeItemGrade::Skilled, 2, 0, 1, 0.f, 0.f,
+			TEXT("Светит сама, пока руда тёплая; вешают у стрелок")),
+			{ { "LiveOre", 3 }, { "LarchResin", 1 } });
+		// Чертёж Жестянщиков (docs/22 §3.6): собирают у смотрителя на ярусе мачты, docs/44.
+		AddFromRaw(MakeCraftItem(TEXT("FlyerKit"), TEXT("Набор лёгкого жилолёта"),
+			EHoeCraftCategory::StationKit, EHoeItemGrade::Ligature, 8, 4, 2, 0.f, 0.f,
+			TEXT("Четыре клетки, холст и винт. Остальное смелость"), TEXT("TinkersGuild"), 17),
+			{ { "LiveLigature", 2 }, { "WaxedCloth", 4 }, { "OakRib", 3 }, { "HillSteel", 2 }, { "BrassPlate", 4 }, { "FishGlue", 2 } });
 		return C;
 	}
 }
 
 const TArray<FHoeItemDef>& FHoeCraftLibrary::GetDefaultCatalog()
 {
-	static const TArray<FHoeItemDef> DefaultCatalog = BuildDefaultCatalog();
+	static const TArray<FHoeItemDef> DefaultCatalog = []()
+	{
+		TArray<FHoeItemDef> Catalog = BuildDefaultCatalog();
+		AddGearCatalog(Catalog);
+		return Catalog;
+	}();
 	return DefaultCatalog;
 }
 
@@ -345,22 +426,207 @@ const FHoeItemDef* FHoeCraftLibrary::Find(FName Id)
 		return nullptr;
 	}
 
-	for (const FHoeItemDef& Item : GetAll())
+	const TArray<FHoeItemDef>& All = GetAll();
+	if (&All == &GetDefaultCatalog())
 	{
-		if (Item.Id == Id)
+		static const TMap<FName, int32> IndexById = []()
 		{
-			return &Item;
-		}
+			TMap<FName, int32> Map;
+			for (const FHoeItemDef& Item : GetDefaultCatalog())
+			{
+				Map.Add(Item.Id, Map.Num());
+			}
+			return Map;
+		}();
+		const int32* Index = IndexById.Find(Id);
+		return Index ? &All[*Index] : nullptr;
 	}
-	return nullptr;
+	return All.FindByPredicate([Id](const FHoeItemDef& Item) { return Item.Id == Id; });
 }
 
-void FHoeCraftLibrary::GetRecipesByCategory(EHoeCraftCategory Category, TArray<const FHoeItemDef*>& OutRecipes)
+bool FHoeItemDef::FitsPlace(EHoeGearPlace Place) const
+{
+	switch (Place)
+	{
+		case EHoeGearPlace::Weapon:
+		case EHoeGearPlace::SpareWeapon: return IsWeapon() && WeaponKind != EHoeWeaponKind::Shield;
+		case EHoeGearPlace::Shield:      return WeaponKind == EHoeWeaponKind::Shield;
+		default:                         return IsArmour() && ArmourPlace == Place;
+	}
+}
+
+FString FHoeCraftLibrary::GetItemName(FName Id)
+{
+	if (Id == BrassId())
+	{
+		return TEXT("Латунный лом");
+	}
+	if (Id == VeinId())
+	{
+		return TEXT("Живая жила");
+	}
+	if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(Id))
+	{
+		return Raw->Name;
+	}
+	const FHoeItemDef* Def = Find(Id);
+	return Def ? Def->DisplayName : Id.ToString();
+}
+
+FString FHoeCraftLibrary::GetFullName(const FHoeItemDef& Def)
+{
+	return Def.IsGear() || Def.bImplant ? FString::Printf(TEXT("%s, %s"), *Def.DisplayName, GetQualityName(Def)) : Def.DisplayName;
+}
+
+FName FHoeCraftLibrary::MakeGradeId(FName Pattern, EHoeItemGrade Grade)
+{
+	// Без «_1» на конце: FName прочёл бы это как номер.
+	static const TCHAR* Suffixes[GradeCount] = { TEXT("Common"), TEXT("Uncommon"), TEXT("Rare"), TEXT("Epic"), TEXT("Legendary") };
+	return FName(*FString::Printf(TEXT("%s-%s"), *Pattern.ToString(), Suffixes[static_cast<int32>(Grade)]));
+}
+
+const FHoeItemDef* FHoeCraftLibrary::FindGrade(FName Pattern, EHoeItemGrade Grade)
+{
+	if (const FHoeItemDef* Def = Find(MakeGradeId(Pattern, Grade)))
+	{
+		return Def;
+	}
+	// Имплант своего исходного качества сохранил старый код без приставки: он лежит в сохранениях игроков.
+	const FHoeItemDef* Def = Find(Pattern);
+	return Def && Def->Grade == Grade ? Def : nullptr;
+}
+
+const FHoeItemDef* FHoeCraftLibrary::GetUpgrade(const FHoeItemDef& Def)
+{
+	if (!Def.bImplant || Def.Pattern.IsNone())
+	{
+		return nullptr;
+	}
+	if (Def.Fit < MaxFit)
+	{
+		const FHoeItemDef* Fresh = FindGrade(Def.Pattern, Def.Grade);
+		return Fresh ? Find(FName(*FString::Printf(TEXT("%s+%d"), *Fresh->Id.ToString(), Def.Fit + 1))) : nullptr;
+	}
+	const int32 Next = static_cast<int32>(Def.Grade) + 1;
+	return Next < GradeCount ? FindGrade(Def.Pattern, static_cast<EHoeItemGrade>(Next)) : nullptr;
+}
+
+TMap<FName, int32> FHoeCraftLibrary::GetUpgradeCost(const FHoeItemDef& Def, const FHoeItemDef& Next)
+{
+	TMap<FName, int32> Cost;
+	const int32 Grade = static_cast<int32>(Def.Grade);
+	if (Next.Grade == Def.Grade)
+	{
+		Cost.Add(BrassId(), (Grade + 1) * Next.Fit);
+		Cost.Add("LiveOre", Next.Fit + Grade / 2);
+		if (Next.Fit == MaxFit)
+		{
+			Cost.Add(Grade >= 2 ? FName("LiveLigature") : FName("FishGlue"), 1);
+		}
+		return Cost;
+	}
+	// Переборка в следующее качество: половина новой работы, корпус уже есть.
+	const auto AddHalf = [&Cost](FName Id, int32 Count)
+	{
+		if (Count > 0)
+		{
+			Cost.Add(Id, FMath::DivideAndRoundUp(Count, 2));
+		}
+	};
+	AddHalf(BrassId(), Next.BrassCost);
+	AddHalf(VeinId(), Next.VeinCost);
+	for (const TPair<FName, int32>& Raw : Next.RawCost)
+	{
+		AddHalf(Raw.Key, Raw.Value);
+	}
+	return Cost;
+}
+
+int32 FHoeCraftLibrary::GetGradeCraftTier(EHoeItemGrade Grade)
+{
+	static constexpr int32 Tiers[GradeCount] = { 0, 10, 30, 55, 80 };
+	return Tiers[static_cast<int32>(Grade)];
+}
+
+int32 FHoeCraftLibrary::GetGradeTeachCap(EHoeItemGrade Grade)
+{
+	static constexpr int32 Caps[GradeCount] = { 20, 40, 65, 90, 100 };
+	return Caps[static_cast<int32>(Grade)];
+}
+
+const TCHAR* FHoeCraftLibrary::GetQualityName(const FHoeItemDef& Def)
+{
+	return Def.bUnique ? TEXT("уникальное") : GetQualityName(Def.Grade);
+}
+
+const TCHAR* FHoeCraftLibrary::GetQualityName(EHoeItemGrade Grade)
+{
+	static const TCHAR* Names[GradeCount] = { TEXT("обычное"), TEXT("необычное"), TEXT("редкое"), TEXT("эпическое"), TEXT("легендарное") };
+	return Names[static_cast<int32>(Grade)];
+}
+
+const TCHAR* FHoeCraftLibrary::GetWeaponKindName(EHoeWeaponKind Kind)
+{
+	switch (Kind)
+	{
+		case EHoeWeaponKind::Sword:      return TEXT("Меч");
+		case EHoeWeaponKind::Blade:      return TEXT("Клинок");
+		case EHoeWeaponKind::TwoHanded:  return TEXT("Двуручное");
+		case EHoeWeaponKind::Polearm:    return TEXT("Древковое");
+		case EHoeWeaponKind::Staff:      return TEXT("Посох");
+		case EHoeWeaponKind::Shield:     return TEXT("Щит");
+		case EHoeWeaponKind::SteamRifle: return TEXT("Пар-винтовка");
+		default:                         return TEXT("—");
+	}
+}
+
+const TCHAR* FHoeCraftLibrary::GetArmourClassName(EHoeArmourClass Class)
+{
+	switch (Class)
+	{
+		case EHoeArmourClass::Light:  return TEXT("Лёгкий доспех");
+		case EHoeArmourClass::Medium: return TEXT("Средний доспех");
+		case EHoeArmourClass::Heavy:  return TEXT("Тяжёлый доспех");
+		default:                      return TEXT("—");
+	}
+}
+
+const TCHAR* FHoeCraftLibrary::GetPlaceName(EHoeGearPlace Place)
+{
+	switch (Place)
+	{
+		case EHoeGearPlace::Weapon:      return TEXT("Оружие");
+		case EHoeGearPlace::SpareWeapon: return TEXT("Запасное");
+		case EHoeGearPlace::Shield:      return TEXT("Щит");
+		case EHoeGearPlace::Head:        return TEXT("Голова");
+		case EHoeGearPlace::Chest:       return TEXT("Торс");
+		case EHoeGearPlace::Hands:       return TEXT("Руки");
+		case EHoeGearPlace::Legs:        return TEXT("Ноги");
+		default:                         return TEXT("—");
+	}
+}
+
+const TCHAR* FHoeCraftLibrary::GetTraitText(EHoeGearTrait Trait)
+{
+	switch (Trait)
+	{
+		case EHoeGearTrait::ThirdShot:  return TEXT("В каморе три патрона вместо двух.");
+		case EHoeGearTrait::SteamFrame: return TEXT("Котёл за спиной несёт доспех сам: вес не замедляет.");
+		case EHoeGearTrait::LiveSeam:   return TEXT("Каждый удар по живому возвращает 3 здоровья.");
+		case EHoeGearTrait::TaintEdge:  return TEXT("Плюс 1% урона за каждые 4 единицы вашего Тлена.");
+		case EHoeGearTrait::Breaker:    return TEXT("Тяжёлый удар сильнее на 25%.");
+		case EHoeGearTrait::ArkVoice:   return TEXT("Волна посоха бьёт в полтора раза дальше.");
+		case EHoeGearTrait::CarDoor:    return TEXT("Блок щитом тратит вдвое меньше стамины.");
+		default:                        return TEXT("");
+	}
+}
+
+void FHoeCraftLibrary::GetRecipesByCategory(EHoeCraftCategory Category, TArray<const FHoeItemDef*>& OutRecipes, bool bWithFitted)
 {
 	OutRecipes.Reset();
 	for (const FHoeItemDef& Item : GetAll())
 	{
-		if (Item.Category == Category)
+		if (Item.Category == Category && (Item.Fit == 0 || bWithFitted))
 		{
 			OutRecipes.Add(&Item);
 		}
@@ -372,11 +638,11 @@ const TCHAR* FHoeCraftLibrary::GetCategoryName(EHoeCraftCategory Category)
 	switch (Category)
 	{
 		case EHoeCraftCategory::Parts:       return TEXT("Латунь и пар");
-		case EHoeCraftCategory::Weapons:     return TEXT("Оружие бора");
-		case EHoeCraftCategory::Apparel:     return TEXT("Оснастка резонатора");
+		case EHoeCraftCategory::Weapons:     return TEXT("Оружие");
+		case EHoeCraftCategory::Apparel:     return TEXT("Доспехи и одежда");
 		case EHoeCraftCategory::Consumables: return TEXT("Расходники и обереги");
 		case EHoeCraftCategory::StationKit:  return TEXT("Узлы станции и рельс");
-		case EHoeCraftCategory::Implants:    return TEXT("Нейро-импланты");
+		case EHoeCraftCategory::Implants:    return TEXT("Импланты");
 		default:                             return TEXT("Прочее");
 	}
 }
@@ -390,6 +656,7 @@ const TCHAR* FHoeCraftLibrary::GetSlotName(EHoeImplantSlot Slot)
 		case EHoeImplantSlot::Hands: return TEXT("Руки");
 		case EHoeImplantSlot::Heart: return TEXT("Сердце");
 		case EHoeImplantSlot::Spine: return TEXT("Позвоночник");
+		case EHoeImplantSlot::Legs:  return TEXT("Ноги");
 		default:                     return TEXT("—");
 	}
 }
@@ -403,8 +670,16 @@ int32 FHoeCraftLibrary::GetSlotMaxCount(EHoeImplantSlot Slot)
 		case EHoeImplantSlot::Hands: return 2;
 		case EHoeImplantSlot::Heart: return 1;
 		case EHoeImplantSlot::Spine: return 1;
+		case EHoeImplantSlot::Legs:  return 2;
 		default:                     return 0;
 	}
+}
+
+EHoeImplantSlot FHoeCraftLibrary::GetSocketSlot(int32 Socket)
+{
+	using S = EHoeImplantSlot;
+	static constexpr S Sockets[TotalBodySlots] = { S::Eyes, S::Eyes, S::Ears, S::Ears, S::Hands, S::Hands, S::Heart, S::Spine, S::Legs, S::Legs };
+	return Socket >= 0 && Socket < TotalBodySlots ? Sockets[Socket] : S::None;
 }
 
 const TCHAR* FHoeCraftLibrary::GetGradeName(EHoeItemGrade Grade)
@@ -415,7 +690,7 @@ const TCHAR* FHoeCraftLibrary::GetGradeName(EHoeItemGrade Grade)
 		case EHoeItemGrade::Skilled:      return TEXT("Опытный");
 		case EHoeItemGrade::Guild:        return TEXT("Цеховой");
 		case EHoeItemGrade::Ligature:     return TEXT("Лигатурный");
-		case EHoeItemGrade::SynodStamped: return TEXT("Печатный Синода");
+		case EHoeItemGrade::SynodStamped: return TEXT("Печатный");
 		default:                          return TEXT("—");
 	}
 }

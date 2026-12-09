@@ -10,6 +10,6 @@ public class HOEEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
-		ExtraModuleNames.Add("HOE");
+		ExtraModuleNames.AddRange(new string[] { "HOE", "HOEWorldBuilder" });
 	}
 }

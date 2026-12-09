@@ -1,4 +1,5 @@
 #include "Economy/HoeRegionEconomyManager.h"
+#include "Craft/HoeRawMaterials.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
@@ -159,6 +160,10 @@ FString AHoeRegionEconomyManager::ResolveItemDisplayName(FName ItemId)
 	if (ItemId == FHoeCraftLibrary::VeinId())
 	{
 		return TEXT("Живая жила (срез 48ч)");
+	}
+	if (const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(ItemId))
+	{
+		return Raw->Name;
 	}
 	if (const FHoeItemDef* Def = FHoeCraftLibrary::Find(ItemId))
 	{
@@ -632,7 +637,7 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 	}
 
 	OutMessage = FString::Printf(
-		TEXT("Учреждён «%s» (-%d колёс пошлины, Жестянщики +2)! Склад открыт: H — вклад, E — выдача"),
+		TEXT("Учреждён «%s» (-%d колёс пошлины, Жестянщики +2)! Склад открыт"),
 		*NewGuild.GuildName, CreationFee);
 	return true;
 }
@@ -1014,7 +1019,8 @@ bool AHoeRegionEconomyManager::TrySendRailParcel(APawn* SenderPawn, FString& Out
 
 	// Соло-режим PIE: живая жила / капсула среза уходит курьерской поставкой скоропорта (docs/04 §9) с оплатой в колёсах,
 	// а обычные изделия пересылаются опечатанным ящиком на станционный ящик игрока по колее Бор-Пассажа.
-	const bool bPerishableVein = (ItemId == FHoeCraftLibrary::VeinId() || ItemId == FName(TEXT("CryoVeinPhial")));
+	const FHoeRawMaterial* Raw = FHoeRawMaterials::Find(ItemId);
+	const bool bPerishableVein = ItemId == FHoeCraftLibrary::VeinId() || ItemId == FName(TEXT("CryoVeinPhial")) || (Raw && Raw->bPerishable);
 
 	FHoeMailMessage SelfParcel;
 	SelfParcel.MailId = AllocateMailId();

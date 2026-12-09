@@ -8,6 +8,8 @@
 #include "Train/HoeTrainCar.h"
 #include "Visual/HoeAshwoodAtmosphere.h"
 #include "World/HoeBiomeManager.h"
+#include "World/HoeEmberPillar.h"
+#include "World/HoeWorldClock.h"
 
 #include "Components/SceneComponent.h"
 #include "Engine/Engine.h"
@@ -56,6 +58,11 @@ const TCHAR* AHoeWeatherDirector::GetStateName(EHoeResonanceState State)
 	}
 }
 
+EHoeResonanceState AHoeWeatherDirector::GetStateAt(const FVector& Location) const
+{
+	return (CurrentState != EHoeResonanceState::Calm && AHoeEmberPillar::IsCalmAt(this, Location)) ? EHoeResonanceState::Calm : CurrentState;
+}
+
 void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
 {
 	if (!World)
@@ -66,10 +73,6 @@ void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 	const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 		UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass()));
-
-	const float BaseScale = (Director && Director->GetState() == EHoeResonanceState::Manifest)
-		? S.ManifestGravityScale
-		: 1.0f;
 
 	TArray<FVector> ShardCenters;
 	for (TActorIterator<AHoeManifestationSite> It(World); It; ++It)
@@ -91,7 +94,7 @@ void AHoeWeatherDirector::RefreshCharacterGravity(UWorld* World)
 			continue;
 		}
 
-		float TargetGravity = BaseScale;
+		float TargetGravity = (Director && Director->GetStateAt(Char->GetActorLocation()) == EHoeResonanceState::Manifest) ? S.ManifestGravityScale : 1.0f;
 		for (const FVector& Center : ShardCenters)
 		{
 			if (FVector::DistSquared(Char->GetActorLocation(), Center) <= DomeRadiusSq)
@@ -109,9 +112,18 @@ void AHoeWeatherDirector::BeginPlay()
 	Super::BeginPlay();
 
 	RefreshCharacterGravity(GetWorld());
+	// В Явь тяга зависит от места: у огней-молелен она обычная.
+	GetWorldTimerManager().SetTimer(GravityTimerHandle, FTimerDelegate::CreateWeakLambda(this, [this]()
+	{
+		if (CurrentState == EHoeResonanceState::Manifest)
+		{
+			RefreshCharacterGravity(GetWorld());
+		}
+	}), 0.5f, true);
 	if (HasAuthority())
 	{
-		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld(), FTransform::Identity, false);
+		AHoeWorldClock::GetOrSpawn(GetWorld());
+		AHoeAshwoodAtmosphere::GetOrSpawn(GetWorld());
 	}
 	AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(GetWorld());
 
@@ -131,25 +143,26 @@ void AHoeWeatherDirector::BeginPlay()
 	}
 	else if (S.bWeatherAutoCycle)
 	{
-		ScheduleCycleTimer();
+		FollowSchedule();
+		GetWorldTimerManager().SetTimer(ScheduleTimerHandle, this, &AHoeWeatherDirector::FollowSchedule, 1.0f, true);
 	}
 }
 
-void AHoeWeatherDirector::ScheduleCycleTimer()
+void AHoeWeatherDirector::FollowSchedule()
+{
+	const AHoeWorldClock* Clock = AHoeWorldClock::Find(GetWorld());
+	if (Clock && GetWorld()->GetTimeSeconds() >= HoldUntil)
+	{
+		SetState(AHoeWorldClock::GetScheduledResonance(Clock->GetWorldDays()));
+	}
+}
+
+void AHoeWeatherDirector::HoldState()
 {
 	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	float Duration = S.CalmSeconds;
-	if (CurrentState == EHoeResonanceState::Alarm)
-	{
-		Duration = S.AlarmSeconds;
-	}
-	else if (CurrentState == EHoeResonanceState::Manifest)
-	{
-		Duration = S.ManifestSeconds;
-	}
-
-	GetWorldTimerManager().SetTimer(CycleTimerHandle, this, &AHoeWeatherDirector::AdvanceState, Duration, false);
-	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода: «%s» на %.0f с"), GetStateName(CurrentState), Duration);
+	const float Seconds = CurrentState == EHoeResonanceState::Manifest ? S.ForcedManifestSeconds : S.ForcedAlarmSeconds;
+	HoldUntil = GetWorld()->GetTimeSeconds() + Seconds;
+	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода: «%s» вне расписания на %.0f с"), GetStateName(CurrentState), Seconds);
 }
 
 void AHoeWeatherDirector::AdvanceState()
@@ -159,12 +172,16 @@ void AHoeWeatherDirector::AdvanceState()
 		CurrentState == EHoeResonanceState::Calm     ? EHoeResonanceState::Alarm :
 		CurrentState == EHoeResonanceState::Alarm    ? EHoeResonanceState::Manifest :
 		                                               EHoeResonanceState::Calm;
-	SetState(Next);
+	ForceSetState(Next);
 }
 
 void AHoeWeatherDirector::ForceSetState(EHoeResonanceState NewState)
 {
-	SetState(NewState);
+	if (HasAuthority())
+	{
+		SetState(NewState);
+		HoldState();
+	}
 }
 
 void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
@@ -185,23 +202,11 @@ void AHoeWeatherDirector::SetState(EHoeResonanceState NewState)
 		NewState = BiomeProf.MinimumResonanceState;
 	}
 
-	// Авто-цикл перезапускается с длительностью нового состояния (без рестарта мира — критерий гейта).
-	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-	if (NewState == CurrentState)
+	if (NewState != CurrentState)
 	{
-		if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
-		{
-			ScheduleCycleTimer();
-		}
-		return;
-	}
-
-	CurrentState = NewState;
-	ApplyState();
-
-	if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
-	{
-		ScheduleCycleTimer();
+		CurrentState = NewState;
+		UE_LOG(LogHoeWeather, Log, TEXT("[HOE] Погода: «%s»"), GetStateName(CurrentState));
+		ApplyState();
 	}
 }
 
@@ -220,7 +225,7 @@ void AHoeWeatherDirector::ApplyState()
 			CurrentState == EHoeResonanceState::Calm     ? TEXT("птицы-звонари поют · гравитация 1.0 · добыча ×1") :
 			CurrentState == EHoeResonanceState::Alarm    ? TEXT("звонари смолкли · жила ×1.5 · сбои швов при Тлене ≥25") :
 			                                               TEXT("аномальная тяга · добыча ×3 · пробуждение Явлений");
-		GEngine->AddOnScreenDebugMessage(150, 3.5f, Color,
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 150, 3.5f, Color,
 			FString::Printf(TEXT("Резонанс: %s (%s)"), GetStateName(CurrentState), EffectNote));
 	}
 
@@ -315,11 +320,8 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 		CurrentState = EHoeResonanceState::Manifest;
 		RefreshCharacterGravity(World);
 		OnResonanceChanged.Broadcast(CurrentState);
-		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-		if (S.bWeatherAutoCycle && S.MetaServerUrl.IsEmpty())
-		{
-			ScheduleCycleTimer();
-		}
+		AHoeAshwoodAtmosphere::RefreshWorldAtmosphere(World);
+		HoldState();
 	}
 
 	if (ActiveSite.IsValid() && !ActiveSite->IsResolved())
@@ -422,7 +424,7 @@ AHoeManifestationSite* AHoeWeatherDirector::SpawnNextManifestation(APawn* Prefer
 	UE_LOG(LogHoeWeather, Log, TEXT("[HOE] %s"), *Announce);
 	if (GEngine)
 	{
-		GEngine->AddOnScreenDebugMessage(151, 5.0f, FColor::Cyan, Announce);
+		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 151, 5.0f, FColor::Cyan, Announce);
 	}
 	// Очаг встаёт вдали от игроков, поэтому о нём узнают все, а не только вызвавший.
 	for (FConstPlayerControllerIterator It = World->GetPlayerControllerIterator(); It; ++It)

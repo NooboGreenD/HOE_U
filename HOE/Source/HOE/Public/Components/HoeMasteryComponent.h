@@ -74,6 +74,10 @@ public:
 	/** Экипировать выбранную технику в слот 1..3 (или пройти полевой практикум +10 тиров, если тир < 10) [↑] (клиент -> сервер). */
 	void ActivateOrTrainSelected();
 
+	/** То же для профессии, выбранной в окне (клиент -> сервер). */
+	UFUNCTION(Server, Reliable)
+	void UseProfession(EHoeProfessionId Profession);
+
 	UFUNCTION(BlueprintPure, Category = "HOE|Mastery")
 	int32 GetProfessionTier(EHoeProfessionId Profession) const;
 

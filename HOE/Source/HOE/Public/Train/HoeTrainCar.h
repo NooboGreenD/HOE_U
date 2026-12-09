@@ -4,14 +4,17 @@
 #include "HoeTrainCar.generated.h"
 
 class AHoeTrainSegment;
+class UHoeSmokeTrailComponent;
+class UInstancedStaticMeshComponent;
 class UPointLightComponent;
+class USpotLightComponent;
 class UStaticMeshComponent;
 
 /**
  * Единица «Вечного Состава», передвижного города (docs/assets/concepts/concept-07-eternal-train.png).
  * Роли 0..3: рабочие вагоны (касса, таверна+летописец, лазарет+цех, купе VWS), открыты два этажа с лестницей.
- * Роли 4..NumCars-1: жилые вагоны, по первому этажу идёт сквозная улица-коридор.
- * TenderRole и LocomotiveRole: тендер и паровоз перед вагоном 0.
+ * Роли 4..NumCars-1: жилые вагоны, внизу сквозная улица с лавками и комнатами, наверху коридор семейных кают.
+ * TenderRole и LocomotiveRole: тендер и паровоз перед вагоном 0. В кабину входят по ступеням с обоих бортов или из вагона 0 по мостику тендера.
  * Коллизию даёт набор кубов Parts (его заполняет ApplyCarRoleConfig), он же служит грейбоксом без моделей.
  * Включён PrimaryActorTick + зависимость от AHoeTrainSegment, чтобы CMC гарантированно тикал после вагона.
  */
@@ -34,6 +37,9 @@ public:
 	static constexpr float DeckHeightCm = 110.0f;
 	static constexpr float UpperDeckHeightCm = 430.0f;
 	static constexpr float CarGapCm = 150.0f;
+	/** Пол кабины паровоза и мостика тендера: из вагона 1 в кабину ведут две невысокие ступени. */
+	static constexpr float CabFloorCm = 165.0f;
+	static constexpr float TenderFloorCm = 138.0f;
 
 	/** Этажность вагона: 2 или 3. */
 	static int32 GetStoreys(int32 RoleIndex);
@@ -64,6 +70,8 @@ private:
 
 	void ApplyCarRoleConfig();
 	void RefreshKitVisual();
+	void BuildRunningGear();
+	void UpdateRunningGear();
 	void RefreshTickDependency();
 
 	UPROPERTY(ReplicatedUsing = OnRep_CarRoleIndex)
@@ -77,9 +85,38 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UStaticMeshComponent> KitVisual;
 
+	/** Колёсные пары одного радиуса: оси X в осях вагона. Крутятся по пройденному пути, только рисуются. */
+	struct FWheelGroup
+	{
+		TArray<float> AxlesX;
+		float RadiusCm = 36.0f;
+	};
+	TArray<FWheelGroup> WheelGroups;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> WheelMeshes;
+
+	/** Дышла паровоза: спарник и шатун, левые и правые. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UStaticMeshComponent>> Rods;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UHoeSmokeTrailComponent> Smoke;
+
+	UPROPERTY(Transient)
+	TObjectPtr<USpotLightComponent> Headlight;
+
+	double RolledCm = 0.0;
+	double DrawnRolledCm = -1.0;
+	float TrackSpeedCmPerSec = 0.0f;
+
 	/** Кубы корпуса. Имена стабильны: по ним сеть находит базу движения пешки. */
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
 	TArray<TObjectPtr<UStaticMeshComponent>> Parts;
+
+	/** Обстановка двух этажей с коллизией: SM_Kit_TrainIn_XX (tools/ue-editor/train_interiors.py). */
+	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
+	TObjectPtr<UStaticMeshComponent> Interior;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Train")
 	TObjectPtr<UPointLightComponent> CabinLantern;

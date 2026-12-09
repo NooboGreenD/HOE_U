@@ -1,9 +1,13 @@
 #include "Train/HoeStationSignal.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
+#include "Character/HoeCharacter.h"
+#include "Train/HoeRailNetwork.h"
+#include "Train/HoeStationHub.h"
 #include "Train/HoeTrainSegment.h"
 
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -48,6 +52,11 @@ void AHoeStationSignal::SetTrainSegment(AHoeTrainSegment* InTrain)
 	TrainSegment = InTrain;
 }
 
+void AHoeStationSignal::SetStation(AHoeStationHub* InStation)
+{
+	Station = InStation;
+}
+
 void AHoeStationSignal::Interact(APawn* Interactor)
 {
 	Super::Interact(Interactor);
@@ -63,8 +72,20 @@ void AHoeStationSignal::Interact(APawn* Interactor)
 		GetActorLocation() + FVector(0.0f, 0.0f, 145.0f),
 		1.05f);
 
+	// Поезд подаёт домашняя станция, остальные находят его на карте.
+	if (!TrainSegment.IsValid())
+	{
+		TActorIterator<AHoeTrainSegment> It(GetWorld());
+		TrainSegment = It ? *It : nullptr;
+	}
 	if (AHoeTrainSegment* Train = TrainSegment.Get())
 	{
+		// В сети несколько станций: колокол отправляет только поезд у своего перрона, а не тормозит его за километры.
+		if (AHoeRailNetwork::Find(GetWorld()) && Train->GetDockedHub() != Station.Get())
+		{
+			AHoeCharacter::NotifyActorToast(Interactor, 166, 4.0f, FColor::Silver, TEXT("Вечный Состав сейчас не у этого перрона"));
+			return;
+		}
 		Train->RequestDepartOrToggleStop();
 	}
 }

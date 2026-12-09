@@ -35,6 +35,9 @@ public:
 	/** Развернуть уровень в текущем игровом мире (используется консольной командой hoe.BuildBorPassazhLevel). */
 	static void BuildBorPassazhLevelInCurrentWorld();
 
+	/** Карта, где игровые акторы уже расставлены: BorPassazh или провинция открытого мира Province_*. */
+	static bool IsAuthoredMap(const UWorld* World);
+
 	/** Поднять директоров мира (экономика, биомы, погода, кампания), если их ещё нет. Только на сервере. */
 	static void EnsureWorldDirectors(UWorld* World);
 

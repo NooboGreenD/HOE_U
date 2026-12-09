@@ -98,7 +98,7 @@ bool AHoeBrassStagEnemy::IsInRutOrProvoked() const
 	if (const AHoeWeatherDirector* Director = Cast<AHoeWeatherDirector>(
 			UGameplayStatics::GetActorOfClass(GetWorld(), AHoeWeatherDirector::StaticClass())))
 	{
-		return Director->GetState() != EHoeResonanceState::Calm;
+		return Director->GetStateAt(GetActorLocation()) != EHoeResonanceState::Calm;
 	}
 	return false;
 }

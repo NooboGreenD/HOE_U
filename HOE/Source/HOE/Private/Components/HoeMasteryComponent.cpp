@@ -264,6 +264,12 @@ void UHoeMasteryComponent::ActivateOrTrainSelected()
 	}
 }
 
+void UHoeMasteryComponent::UseProfession_Implementation(EHoeProfessionId Profession)
+{
+	SelectedCursor = FMath::Clamp(static_cast<int32>(Profession), 0, ProfessionCount - 1);
+	ServerActivateOrTrainSelected_Implementation();
+}
+
 void UHoeMasteryComponent::ServerActivateOrTrainSelected_Implementation()
 {
 	EnsureArraysSized();

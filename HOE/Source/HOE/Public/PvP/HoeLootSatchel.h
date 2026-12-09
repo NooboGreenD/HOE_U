@@ -26,7 +26,8 @@ public:
 		const FString& InOwnerCallsign,
 		const TArray<FHoeItemStack>& InStacks,
 		int32 InDroppedWheels,
-		bool bInSeamFullLoot);
+		bool bInSeamFullLoot,
+		const TArray<FHoeGear>& InGear = TArray<FHoeGear>());
 
 	virtual void Interact(APawn* Interactor) override;
 
@@ -45,6 +46,10 @@ private:
 
 	UPROPERTY(Replicated)
 	TArray<FHoeItemStack> DroppedStacks;
+
+	/** Экипировка со своим износом. */
+	UPROPERTY(Replicated)
+	TArray<FHoeGear> DroppedGear;
 
 	UPROPERTY(Replicated)
 	int32 DroppedWheels = 0;

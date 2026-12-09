@@ -6,7 +6,26 @@
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
 
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+
 DEFINE_LOG_CATEGORY_STATIC(LogHoeZonePair, Log, All);
+
+namespace
+{
+	// Клавиши у пары зон нет: это проверка переходов, а не игра.
+	FAutoConsoleCommandWithWorld CmdZonePair(TEXT("hoe.ZonePair"), TEXT("Поставить перед игроком пару проверочных зон (переход из зоны в зону)."),
+		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+		{
+			const APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
+			const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+			if (Pawn && World->GetNetMode() != NM_Client)
+			{
+				World->SpawnActor<AHoeZonePairTest>(Pawn->GetActorLocation() + Pawn->GetActorForwardVector() * 450.0, Pawn->GetActorRotation());
+			}
+		}), ECVF_Cheat);
+}
 
 AHoeZonePairTest::AHoeZonePairTest()
 {

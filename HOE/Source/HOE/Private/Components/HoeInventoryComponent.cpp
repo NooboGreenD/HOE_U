@@ -1,4 +1,5 @@
 #include "Components/HoeInventoryComponent.h"
+#include "Craft/HoeRawMaterials.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
@@ -18,6 +19,7 @@ UHoeInventoryComponent::UHoeInventoryComponent()
 {
 	PrimaryComponentTick.bCanEverTick = false;
 	SetIsReplicatedByDefault(true);
+	EnsureWornSized();
 }
 
 void UHoeInventoryComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -25,6 +27,12 @@ void UHoeInventoryComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(UHoeInventoryComponent, Items);
+	DOREPLIFETIME(UHoeInventoryComponent, Worn);
+	DOREPLIFETIME(UHoeInventoryComponent, UsedGear);
+	DOREPLIFETIME(UHoeInventoryComponent, Implants);
+	DOREPLIFETIME(UHoeInventoryComponent, bSpareInHands);
+	DOREPLIFETIME(UHoeInventoryComponent, FoodRegenPct);
+	DOREPLIFETIME(UHoeInventoryComponent, FoodUntil);
 	DOREPLIFETIME(UHoeInventoryComponent, SelectedRecipeId);
 }
 
@@ -114,78 +122,72 @@ bool UHoeInventoryComponent::CanCraftRecipe(FName RecipeId, FString& OutFailureR
 		return false;
 	}
 
-	const AActor* OwnerActor = GetOwner();
-	const UHoeCombatSettings& S = UHoeCombatSettings::Get();
-
-	if (Def->bImplant)
+	if (Def->Fit > 0)
 	{
-		if (CountOf(Def->Id) > 0)
-		{
-			OutFailureReason = FString::Printf(TEXT("«%s» уже вживлён в тело резонатора"), *Def->DisplayName);
-			return false;
-		}
-
-		const int32 MaxInSlot = FHoeCraftLibrary::GetSlotMaxCount(Def->ImplantSlot);
-		const int32 UsedInSlot = GetImplantCountInSlot(Def->ImplantSlot);
-		if (MaxInSlot > 0 && UsedInSlot >= MaxInSlot)
-		{
-			OutFailureReason = FString::Printf(TEXT("Слот тела [%s] занят (%d/%d) — выбери другой раздел имплантов"),
-				FHoeCraftLibrary::GetSlotName(Def->ImplantSlot), UsedInSlot, MaxInSlot);
-			return false;
-		}
-
-		const int32 CurWeight = GetTotalVeinWeight();
-		const UHoeMasteryComponent* Mastery = OwnerActor ? OwnerActor->FindComponentByClass<UHoeMasteryComponent>() : nullptr;
-		const int32 EffectiveMaxWeight = (Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::CarverPact))
-			? (S.MaxVeinWeight + 8)
-			: S.MaxVeinWeight;
-		if (CurWeight + Def->VeinWeight > EffectiveMaxWeight)
-		{
-			OutFailureReason = FString::Printf(TEXT("Превышен вес жилы (%d + %d > %d): запрет Синода (техника «Клеймо Резчика» даёт до %d)!"),
-				CurWeight, Def->VeinWeight, EffectiveMaxWeight, S.MaxVeinWeight + 8);
-			return false;
-		}
-
-		if (Def->TaintGain > 0 && S.bEnforceSliceTaintCap && OwnerActor)
-		{
-			if (const UHoeTaintComponent* Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>())
-			{
-				if (Taint->GetTaint() >= Taint->GetMaxTaint())
-				{
-					OutFailureReason = FString::Printf(
-						TEXT("Предел Тлена %d/%d: жила отторгает шов — очисти Тлен у Агры в Вагоне 3!"),
-						Taint->GetTaint(), Taint->GetMaxTaint());
-					return false;
-				}
-			}
-		}
+		OutFailureReason = TEXT("Притёртый имплант не делают на верстаке: его доводят в лазарете");
+		return false;
 	}
-
-	if (!Def->RequiredFactionId.IsNone() && Def->MinFactionStep > 0 && OwnerActor)
+	if (!HasCraftRights(*Def, OutFailureReason))
 	{
-		if (const UHoeFactionComponent* Factions = OwnerActor->FindComponentByClass<UHoeFactionComponent>())
-		{
-			const int32 CurStep = Factions->GetStepIndex(Def->RequiredFactionId);
-			if (CurStep < Def->MinFactionStep)
-			{
-				OutFailureReason = FString::Printf(TEXT("Нужна лицензия «%s» ступень ≥%d (сейчас %d) — сдай контракт в кассу!"),
-					*UHoeFactionComponent::GetFactionDisplayName(Def->RequiredFactionId).ToString(),
-					Def->MinFactionStep, CurStep);
-				return false;
-			}
-		}
+		return false;
 	}
 
 	const int32 HaveBrass = CountOf(FHoeCraftLibrary::BrassId());
 	const int32 HaveVein = CountOf(FHoeCraftLibrary::VeinId());
 	if (HaveBrass < Def->BrassCost || HaveVein < Def->VeinCost)
 	{
-		OutFailureReason = FString::Printf(TEXT("Не хватает: латунь %d/%d, жила %d/%d (нужно для «%s»)"),
-			HaveBrass, Def->BrassCost, HaveVein, Def->VeinCost, *Def->DisplayName);
+		OutFailureReason = HaveBrass < Def->BrassCost ? FString::Printf(TEXT("Не хватает: латунный лом %d/%d"), HaveBrass, Def->BrassCost)
+			: FString::Printf(TEXT("Не хватает: живая жила %d/%d"), HaveVein, Def->VeinCost);
 		return false;
 	}
 
+	for (const TPair<FName, int32>& Cost : Def->RawCost)
+	{
+		if (CountOf(Cost.Key) < Cost.Value)
+		{
+			OutFailureReason = FString::Printf(TEXT("Не хватает: %s %d/%d"), *FHoeCraftLibrary::GetItemName(Cost.Key).ToLower(), CountOf(Cost.Key), Cost.Value);
+			return false;
+		}
+	}
+
 	OutFailureReason.Reset();
+	return true;
+}
+
+bool UHoeInventoryComponent::HasCraftRights(const FHoeItemDef& Def, FString& OutFailureReason) const
+{
+	const AActor* OwnerActor = GetOwner();
+	OutFailureReason.Reset();
+	if (Def.bUnique && OwnsUnique(Def.Id))
+	{
+		OutFailureReason = TEXT("Уникальная вещь бывает одна, и она у вас уже есть");
+		return false;
+	}
+
+	const EHoeProfessionId Profession = Def.bImplant ? EHoeProfessionId::TinkerSurgeon : EHoeProfessionId::Blacksmith;
+	const UHoeMasteryComponent* Mastery = OwnerActor ? OwnerActor->FindComponentByClass<UHoeMasteryComponent>() : nullptr;
+	if (Mastery && Mastery->GetProfessionTier(Profession) < Def.MinCraftTier)
+	{
+		OutFailureReason = FString::Printf(TEXT("Нужна ступень «%s» %d, у вас %d"),
+			UHoeMasteryComponent::GetProfessionDisplayName(Profession), Def.MinCraftTier, Mastery->GetProfessionTier(Profession));
+		return false;
+	}
+
+	if (!Def.RequiredFactionId.IsNone() && Def.MinFactionStep > 0 && OwnerActor)
+	{
+		if (const UHoeFactionComponent* Factions = OwnerActor->FindComponentByClass<UHoeFactionComponent>())
+		{
+			const int32 CurStep = Factions->GetStepIndex(Def.RequiredFactionId);
+			if (CurStep < Def.MinFactionStep)
+			{
+				OutFailureReason = FString::Printf(TEXT("Чертёж даёт фракция «%s» со ступени %d, у вас %d. Репутацию поднимают контракты"),
+					*UHoeFactionComponent::GetFactionDisplayName(Def.RequiredFactionId).ToString(),
+					Def.MinFactionStep, CurStep);
+				return false;
+			}
+		}
+	}
+
 	return true;
 }
 
@@ -216,32 +218,35 @@ bool UHoeInventoryComponent::TryCraft(FName RecipeId, FString* OutFailureReason)
 
 	TryConsume(FHoeCraftLibrary::BrassId(), Def->BrassCost);
 	TryConsume(FHoeCraftLibrary::VeinId(), Def->VeinCost);
+	for (const TPair<FName, int32>& Cost : Def->RawCost)
+	{
+		TryConsume(Cost.Key, Cost.Value);
+	}
 	AddItem(Def->Id, 1);
 
-	UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>();
-	if (Def->TaintGain > 0)
+	// Тлен импланта приходит при вживлении, а не на верстаке.
+	if (Def->TaintGain > 0 && !Def->bImplant)
 	{
-		const bool bSurgicalSeam = Mastery && Mastery->HasActiveTechnique(EHoeMasteryTechnique::SurgicalSeam);
-		const int32 ActualTaintGain = FMath::Max(0, Def->TaintGain - (bSurgicalSeam ? 1 : 0));
-		if (ActualTaintGain > 0)
+		if (UHoeTaintComponent* Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>())
 		{
-			if (UHoeTaintComponent* Taint = OwnerActor->FindComponentByClass<UHoeTaintComponent>())
-			{
-				Taint->AddTaint(ActualTaintGain);
-			}
+			Taint->AddTaint(Def->TaintGain);
 		}
 	}
-	if (Mastery)
+	if (UHoeMasteryComponent* Mastery = OwnerActor->FindComponentByClass<UHoeMasteryComponent>())
 	{
-		Mastery->GrantProfessionXp(Def->bImplant ? EHoeProfessionId::TinkerSurgeon : EHoeProfessionId::Blacksmith, Def->bImplant ? 15 : 10);
+		// Простая работа мастера уже не учит: расти можно только на вещах своего уровня.
+		static constexpr int32 XpByGrade[FHoeCraftLibrary::GradeCount] = { 10, 12, 15, 20, 30 };
+		const EHoeProfessionId Profession = Def->bImplant ? EHoeProfessionId::TinkerSurgeon : EHoeProfessionId::Blacksmith;
+		const bool bTeaches = Mastery->GetProfessionTier(Profession) < FHoeCraftLibrary::GetGradeTeachCap(Def->Grade);
+		const bool bFullWork = Def->IsGear() || Def->bImplant;
+		Mastery->GrantProfessionXp(Profession, !bTeaches ? 1 : bFullWork ? XpByGrade[static_cast<int32>(Def->Grade)] : 5);
 	}
 
 	const int32 EquippedImplants = GetEquippedImplantCount();
 	const int32 TotalWeight = GetTotalVeinWeight();
-
 	if (UHoeMetricsLogger* Metrics = OwnerActor->FindComponentByClass<UHoeMetricsLogger>())
 	{
-		Metrics->LogItemCrafted(Def->Id, Def->DisplayName, Def->bImplant, EquippedImplants, TotalWeight);
+		Metrics->LogItemCrafted(Def->Id, Def->DisplayName, false, EquippedImplants, TotalWeight);
 	}
 
 	if (AHoeCharacter* OwnerChar = Cast<AHoeCharacter>(GetOwner()))
@@ -286,122 +291,6 @@ bool UHoeInventoryComponent::HasAtLeast(FName Id, int32 Amount) const
 	return CountOf(Id) >= Amount;
 }
 
-float UHoeInventoryComponent::GetTotalDamageBonusPct() const
-{
-	float ImplantTotal = 0.0f;
-	float BestGearDamage = 0.0f;
-
-	for (const FHoeItemStack& Stack : Items)
-	{
-		if (Stack.Count <= 0)
-		{
-			continue;
-		}
-
-		if (const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id))
-		{
-			if (Def->bImplant)
-			{
-				ImplantTotal += Def->DamageBonusPct;
-			}
-			else if (Def->DamageBonusPct > BestGearDamage)
-			{
-				BestGearDamage = Def->DamageBonusPct;
-			}
-		}
-	}
-	return ImplantTotal + BestGearDamage;
-}
-
-float UHoeInventoryComponent::GetTotalRegenBonusPct() const
-{
-	float ImplantTotal = 0.0f;
-	float BestGearRegen = 0.0f;
-
-	for (const FHoeItemStack& Stack : Items)
-	{
-		if (Stack.Count <= 0)
-		{
-			continue;
-		}
-
-		if (const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id))
-		{
-			if (Def->bImplant)
-			{
-				ImplantTotal += Def->RegenBonusPct;
-			}
-			else if (Def->RegenBonusPct > BestGearRegen)
-			{
-				BestGearRegen = Def->RegenBonusPct;
-			}
-		}
-	}
-	return ImplantTotal + BestGearRegen;
-}
-
-int32 UHoeInventoryComponent::GetEquippedImplantCount() const
-{
-	int32 Count = 0;
-	for (const FHoeItemStack& Stack : Items)
-	{
-		if (Stack.Count > 0)
-		{
-			if (const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id))
-			{
-				if (Def->bImplant)
-				{
-					++Count;
-				}
-			}
-		}
-	}
-	return Count;
-}
-
-int32 UHoeInventoryComponent::GetImplantCountInSlot(EHoeImplantSlot Slot) const
-{
-	if (Slot == EHoeImplantSlot::None)
-	{
-		return 0;
-	}
-
-	int32 Count = 0;
-	for (const FHoeItemStack& Stack : Items)
-	{
-		if (Stack.Count > 0)
-		{
-			if (const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id))
-			{
-				if (Def->bImplant && Def->ImplantSlot == Slot)
-				{
-					++Count;
-				}
-			}
-		}
-	}
-	return Count;
-}
-
-int32 UHoeInventoryComponent::GetTotalVeinWeight() const
-{
-	int32 Total = 0;
-	for (const FHoeItemStack& Stack : Items)
-	{
-		if (Stack.Count > 0)
-		{
-			if (const FHoeItemDef* Def = FHoeCraftLibrary::Find(Stack.Id))
-			{
-				if (Def->bImplant)
-				{
-					Total += Def->VeinWeight;
-				}
-			}
-		}
-	}
-	return Total;
-}
-
 int32 UHoeInventoryComponent::GetDistinctItemCount() const
 {
 	const FName Brass = FHoeCraftLibrary::BrassId();
@@ -410,40 +299,12 @@ int32 UHoeInventoryComponent::GetDistinctItemCount() const
 	int32 CraftedKinds = 0;
 	for (const FHoeItemStack& Stack : Items)
 	{
-		if (Stack.Count > 0 && Stack.Id != Brass && Stack.Id != Vein)
+		if (Stack.Count > 0 && Stack.Id != Brass && Stack.Id != Vein && !FHoeRawMaterials::Find(Stack.Id))
 		{
 			++CraftedKinds;
 		}
 	}
 	return CraftedKinds;
-}
-
-void UHoeInventoryComponent::RestoreSnapshot(const TArray<FHoeItemStack>& InItems, FName InSelectedRecipeId)
-{
-	const AActor* OwnerActor = GetOwner();
-	if (!OwnerActor || !OwnerActor->HasAuthority())
-	{
-		return;
-	}
-
-	Items.Reset();
-	for (const FHoeItemStack& Stack : InItems)
-	{
-		if (!Stack.Id.IsNone() && Stack.Count > 0)
-		{
-			Items.Add(Stack);
-		}
-	}
-
-	if (FHoeCraftLibrary::Find(InSelectedRecipeId) != nullptr)
-	{
-		SelectedRecipeId = InSelectedRecipeId;
-	}
-	else
-	{
-		SelectedRecipeId = TEXT("BrassRivets");
-	}
-	Broadcast();
 }
 
 void UHoeInventoryComponent::OnRep_Items()

@@ -73,7 +73,7 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 				if (const AHoeWeatherDirector* Weather = Cast<AHoeWeatherDirector>(
 						UGameplayStatics::GetActorOfClass(World, AHoeWeatherDirector::StaticClass())))
 				{
-					const EHoeResonanceState State = Weather->GetState();
+					const EHoeResonanceState State = Weather->GetStateAt(GetActorLocation());
 					if (State == EHoeResonanceState::Manifest)
 					{
 						YieldAmount = 3;
