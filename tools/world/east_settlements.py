@@ -211,7 +211,7 @@ def customs(p):
     p.add("Well", 5.0, -20.0, 0)
     p.add("Contracts", -3.0, -23.0, -90)
     p.add("Lighthouse", 205.0, 0.0, 180)
-    p.add("AirMast", 160.0, -70.0, 0)
+    # Здесь же, (160, -70), причальная мачта: её ставит build_airways.py.
     p.add("Warehouse", -38.0, 203.0, 90)
     p.add("TollBooth", 14.0, 208.0, 90)
     p.add("Barrier", -8.0, 190.0, 0)

@@ -376,6 +376,9 @@ def map_icons(f):
                          (disc(23, 32, 2), dark), (disc(32, 32, 2), dark), (disc(41, 32, 2), dark)])
     icon(f("MapMount"), [(lambda x, y: max(abs(math.hypot((x - 32) * 1.08, y - 28) - 17) - 5.5, y - 34) if y < 34 else max(abs(abs(x - 32) - 14.5) - 5.0, y - 54), gold),
                          (disc(17, 46, 1.8), dark), (disc(47, 46, 1.8), dark), (disc(17, 34, 1.8), dark), (disc(47, 34, 1.8), dark), (disc(22, 18, 1.8), dark), (disc(42, 18, 1.8), dark)])     # подкова
+    icon(f("MapAirship"), [(polygon([(6, 16), (20, 27), (6, 38)]), red), (lambda x, y: (math.hypot((x - 35) / 2.0, y - 27) - 13), white), (rect(36, 27, 25, 1.2), gold),
+                           (rect(36, 47, 11, 4.5), gold), (rect(28, 41, 1.2, 4), dark), (rect(44, 41, 1.2, 4), dark)])
+    icon(f("MapAirMast"), [(polygon([(27, 16), (37, 16), (50, 58), (43, 58), (32, 22), (21, 58), (14, 58)]), gold), (rect(32, 38, 10, 2), gold), (rect(32, 17, 15, 2.6), gold), (disc(32, 9, 5), red)])     # решётка и огонь
     icon(f("MapGoal"), [(rect(17, 34, 2.6, 25), dark), (polygon([(20, 9), (54, 19), (20, 33)]), (34, 120, 128))])
 
 

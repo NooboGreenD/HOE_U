@@ -41,6 +41,29 @@ double UHoeBiomeMap::GetGroundZ(double X, double Y) const
 	return Sample(X, Y, Here) ? Here.Z : 0.0;
 }
 
+bool UHoeBiomeMap::ClearAround(const FVector2D& Center, double RadiusCm)
+{
+	const FVector2D At = (Center - Origin) / CellCm;
+	const int32 Reach = FMath::CeilToInt32((RadiusCm + MaxClearCm) / CellCm);
+	if (Clear.IsEmpty() || At.X < 0.0 || At.Y < 0.0 || At.X >= SizeX || At.Y >= SizeY)
+	{
+		return false;
+	}
+	for (int32 Y = FMath::Max(0, FMath::FloorToInt32(At.Y) - Reach); Y <= FMath::Min(SizeY - 1, FMath::CeilToInt32(At.Y) + Reach); ++Y)
+	{
+		for (int32 X = FMath::Max(0, FMath::FloorToInt32(At.X) - Reach); X <= FMath::Min(SizeX - 1, FMath::CeilToInt32(At.X) + Reach); ++X)
+		{
+			const double Free = FMath::Clamp((FVector2D::Distance(FVector2D(X, Y), At) * CellCm - RadiusCm) / MaxClearCm, 0.0, 1.0);
+			uint8& Cell = Clear[Y * SizeX + X];
+			Cell = FMath::Min(Cell, static_cast<uint8>(FMath::RoundToInt32(Free * 255.0)));
+		}
+	}
+	Modify();
+	Pack(PackedClear, Clear);
+	MarkPackageDirty();
+	return true;
+}
+
 void UHoeBiomeMap::Store(const FVector2D& InOrigin, double InCellCm, int32 InSizeX, int32 InSizeY, const TArray<float>& HeightsCm,
 	const TArray<uint8>& InForest, const TArray<uint8>& InClear, const TArray<uint8>& InBiome)
 {

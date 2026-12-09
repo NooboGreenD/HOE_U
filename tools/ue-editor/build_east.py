@@ -187,7 +187,7 @@ def fill_nature(world, t, plans, name):
     """Карта природы. Топь считается сухой до 1,5 м под водой: тростник растёт из воды, а деревьев в этом биоме нет."""
     nature.AREA = g = t.grid
     isles = isinstance(t, et.Isles)
-    blocks = [nature.stroke(r, 500) for r in t.roads] + [nature.stroke(r, 900) for r in t.rails.values()]
+    blocks = nature.mast_spots() + [nature.stroke(r, 500) for r in t.roads] + [nature.stroke(r, 900) for r in t.rails.values()]
     blocks += [nature.stroke(r, half + 300) for r, half in zip(t.rivers, getattr(t, "river_half", ()))]
     for p in plans:
         blocks += [nature.stroke(line, 600) for line in p.links] + [nature.stroke([q[:2]], 420) for q in p.deck_line]

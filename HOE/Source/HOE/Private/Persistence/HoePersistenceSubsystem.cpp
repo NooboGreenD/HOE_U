@@ -269,6 +269,11 @@ TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(c
 		MountObj->SetNumberField(TEXT("deposit"), Mount->GetDeposit());
 		Root->SetObjectField(TEXT("rented_mount"), MountObj);
 	}
+	// Жилолёт вне хранения. На хранении его помнит квитанция в сумке.
+	if (const AHoeMount* Flyer = AHoeMount::FindFlyer(Character))
+	{
+		Root->SetNumberField(TEXT("flyer_feed"), Flyer->GetFeed());
+	}
 
 	if (OutSlotSlug)
 	{
@@ -545,6 +550,12 @@ bool UHoePersistenceSubsystem::ApplyCharacterSnapshotObject(AHoeCharacter* Chara
 		{
 			AHoeMount::SpawnRented(*Character, MountKind, FMath::Min(static_cast<float>(SecondsLeft), AHoeMount::MaxRentSeconds), FMath::Max(0, static_cast<int32>(DepositNum)), nullptr);
 		}
+	}
+
+	double FlyerFeed = 0.0;
+	if (Root->TryGetNumberField(TEXT("flyer_feed"), FlyerFeed) && !AHoeMount::FindFlyer(Character))
+	{
+		AHoeMount::SpawnFlyer(*Character, static_cast<float>(FlyerFeed), nullptr);
 	}
 
 	// 3. Репутация фракций

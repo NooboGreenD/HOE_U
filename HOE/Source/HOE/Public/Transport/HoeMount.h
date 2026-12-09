@@ -16,6 +16,8 @@ enum class EHoeMountKind : uint8
 	Horse,
 	Stag,
 	Motor,
+	/** Лёгкий жилолёт (docs/44): не прокатный, его собирают сами. */
+	Flyer,
 	Count UMETA(Hidden)
 };
 
@@ -44,7 +46,7 @@ struct FHoeMountSpec
 };
 
 /**
- * Лошадь, лесной латунник или паромотоколяска. Седок остаётся пешкой: транспорт крепится к нему, а ходит
+ * Лошадь, лесной латунник, паромотоколяска или жилолёт. Седок остаётся пешкой: транспорт крепится к нему, а ходит
  * UHoeMovement персонажа, поэтому сеть, анти-чит и стриминг мира работают как обычно. Без седока стоит на месте.
  */
 UCLASS()
@@ -59,12 +61,25 @@ public:
 	static constexpr float CmPerKmh = 35.0f;
 	static constexpr float RentSeconds = 1800.0f;
 	static constexpr float MaxRentSeconds = 7200.0f;
+	/** Столько видов держат прокатные дворы: жилолёт стоит в списке последним. */
+	static constexpr int32 RentKinds = static_cast<int32>(EHoeMountKind::Flyer);
+
+	/** Жилолёт (docs/22 §3.6): потолок, дальность на одном корме, корм на полную заправку. */
+	static constexpr double CeilingCm = 15000.0;
+	static constexpr double FeedRangeCm = 2500000.0;
+	static constexpr int32 FullFeedOre = 4;
+	/** Доля ввода на тягу и на подъём: вместе они не длиннее единицы. */
+	static constexpr double AxisShare = 0.7;
 
 	static const FHoeMountSpec& GetSpec(EHoeMountKind InKind);
 	/** Count, если кода нет. */
 	static EHoeMountKind FindKind(const FString& Code);
 	/** Что игрок сейчас арендует; на клиенте тоже. */
 	static AHoeMount* FindRented(const AHoeCharacter* InRenter);
+	/** Свой жилолёт игрока, если он не на хранении. */
+	static AHoeMount* FindFlyer(const AHoeCharacter* InOwner);
+	/** Сервер. Место как у SpawnRented. */
+	static AHoeMount* SpawnFlyer(AHoeCharacter& InOwner, float InFeed, const FTransform* Place);
 
 	/** Сервер. Без места (Place == nullptr) встаёт рядом с арендатором, когда под ним загрузится земля. */
 	static AHoeMount* SpawnRented(AHoeCharacter& InRenter, EHoeMountKind InKind, float Seconds, int32 InDeposit, const FTransform* Place);
@@ -104,6 +119,23 @@ public:
 	/** Ввод седока (X вперёд, Y вправо) в направление хода. Только у своего игрока. */
 	FVector Steer(const FVector2D& Input, float DeltaSeconds);
 
+	bool IsAnimal() const { return Kind < EHoeMountKind::Motor; }
+	bool IsFlyer() const { return Kind == EHoeMountKind::Flyer; }
+	UFUNCTION(BlueprintPure, Category = "HOE|Transport")
+	bool IsFlying() const;
+	/** Сытость ячеек, 0..1. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Transport")
+	float GetFeed() const { return Feed; }
+	int32 GetOreNeeded() const { return FMath::FloorToInt32((1.0f - Feed) * FullFeedOre + 0.1f); }
+	void FeedFull() { Feed = 1.0f; }
+	/** Метры над землёй или морем. */
+	UFUNCTION(BlueprintPure, Category = "HOE|Transport")
+	float GetHeightM() const;
+	/** Почему нельзя держаться в воздухе; пусто, если можно. */
+	FString GetNoLiftText() const;
+	/** Подъём или спуск, см/с, по вводу -1..1 и правилам полёта. */
+	double GetClimbCm(double Lift) const;
+
 	/** Сервер. */
 	void AddRentSeconds(float Seconds);
 	void Release();
@@ -134,7 +166,11 @@ private:
 	/** У стены камера подходит вплотную: свой седок и транспорт не закрывают вид. */
 	void ShowToRider(AHoeCharacter& Char, bool bShow);
 	void AnimateLegs(float Speed, float DeltaSeconds);
-	bool IsAnimal() const { return Kind != EHoeMountKind::Motor; }
+	static AHoeMount* FindOwned(const AHoeCharacter* InOwner, bool bFlyer);
+	static AHoeMount* SpawnOwned(AHoeCharacter& InOwner, EHoeMountKind InKind, float Seconds, int32 InDeposit, float InFeed, const FTransform* Place);
+	void TickFlyer(float DeltaSeconds);
+	/** Сервер: посадка в городе, вода, удар. */
+	void WatchFlight();
 	bool CanBoost() const;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Kind)
@@ -152,6 +188,9 @@ private:
 
 	UPROPERTY(Replicated)
 	int32 Deposit = 0;
+
+	UPROPERTY(Replicated)
+	float Feed = 1.0f;
 
 	UPROPERTY(VisibleAnywhere, Category = "HOE|Transport")
 	TObjectPtr<UBoxComponent> Box;
@@ -189,6 +228,16 @@ private:
 	float SteerYaw = 0.0f;
 	float LastYaw = 0.0f;
 	double Rolled = 0.0;
+
+	/** Земля под жилолётом по карте природы, не ниже моря. */
+	double GroundZ = 0.0;
+	bool bGroundKnown = false;
+	bool bOverWater = false;
+	/** Рядом Осколок: всходы крутят воздух. */
+	bool bRough = false;
+	bool bMillDay = false;
+	bool bWasFlying = false;
+	double LastSpeedCm = 0.0;
 };
 
 /** Обычный ход персонажа; верхом тело поворачивается по ходу, а ввод проходит через AHoeMount::Steer. */
@@ -200,4 +249,12 @@ class HOE_API UHoeMovement : public UCharacterMovementComponent
 public:
 	virtual FVector ConsumeInputVector() override;
 	virtual FRotator ComputeOrientToMovementRotation(const FRotator& CurrentRotation, float DeltaTime, FRotator& DeltaRotation) const override;
+	virtual FVector ConstrainInputAcceleration(const FVector& InputAcceleration) const override;
+	virtual void CalcVelocity(float DeltaTime, float Friction, bool bFluid, float BrakingDeceleration) override;
+	virtual void UpdateCharacterStateBeforeMovement(float DeltaSeconds) override;
+	virtual void UpdateCharacterStateAfterMovement(float DeltaSeconds) override;
+
+private:
+	/** Жилолёт, на котором сидит персонаж. */
+	AHoeMount* GetFlyer() const;
 };

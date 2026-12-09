@@ -16,7 +16,7 @@ import make_ui_textures as ui  # noqa: E402
 OUT = os.environ["HOE_ICON_DIR"]
 ONLY = os.environ.get("HOE_ICON_ONLY", "").split()
 ART = "/Game/HOE/Art/Character/"
-MOUNTS = ("Horse", "Stag", "Motor")
+MOUNTS = ("Horse", "Stag", "Motor", "Flyer")
 BIG, SIZE = 512, 256
 WARM, SETTLE = 90, 16
 PAIRED = ("Wraps", "Sleeves", "Gloves", "Gauntlets")
@@ -111,7 +111,7 @@ class Job:
             c.set_editor_property(k, v)
         c.show_only_actor_components(self.actor)
         self.step = 0
-        self.aim(0, 95 if "Mount_" in self.name or not self.weapon else 40, 420 if self.weapon else 230, 0)
+        self.aim(0, 95 if "Mount_" in self.name or not self.weapon else 40, 900 if "Flyer" in self.name else 420 if self.weapon else 230, 0)
 
     def read(self):
         """Альфа у этого снимка обратная: 1 там, где пусто."""

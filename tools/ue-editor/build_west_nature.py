@@ -7,6 +7,7 @@
 Деревья в карту не сохраняются. Граф PCG_West_Nature сажает их вокруг игрока на ходу по карте природы BM_West.
 Чтобы изменить густоту, правьте LAYERS ниже или сам граф в редакторе: повторный запуск пересобирает граф по LAYERS.
 """
+import json
 import math
 import os
 import random
@@ -154,8 +155,17 @@ def forest_cover(t):
     return out, kinds, water
 
 
+def mast_spots():
+    """Вырубки у причальных мачт: их места считает tools/world/airways.py."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "world", "airways.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [stroke([(m["x"], m["y"])], 2500) for m in json.load(f)["masts"].values()]
+
+
 def fill_map(world, t, plans, fires=()):
-    obstacles = [stroke([q], 900) for q in fires]
+    obstacles = [stroke([q], 900) for q in fires] + mast_spots()
     obstacles += [stroke(r, 500) for r in t.roads] + [stroke(r, 900) for r in t.rails.values()] + [stroke(r, 2300) for r in t.rivers]
     obstacles += [stroke([t.p.to_ue(q[0], q[1])], q[2] * t.p.cm) for q in w.west.TAR_PITS]
     obstacles += [stroke([t.p.to_ue(*q)], GREAT_FAN if t.p.code(*q) == "W01" else 6000) for q in w.west.SHARDS]

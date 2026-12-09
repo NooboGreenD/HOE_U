@@ -3,6 +3,8 @@
 #include "Components/HoeInventoryComponent.h"
 #include "Craft/HoeRawMaterials.h"
 #include "World/HoeEmberPillar.h"
+#include "World/HoeAirMast.h"
+#include "World/HoeAirship.h"
 #include "World/HoeFerry.h"
 #include "World/HoeVeinCut.h"
 
@@ -19,6 +21,18 @@ FString HoeItemText::GetName(FName Id)
 	if (Id == AHoeFerry::TransferId())
 	{
 		return TEXT("Талон на пересадку");
+	}
+	if (Id == AHoeAirship::TicketId())
+	{
+		return TEXT("Билет на лайнер");
+	}
+	if (Id == AHoeFlyerDesk::LicenceId())
+	{
+		return TEXT("Лицензия на жильные ячейки");
+	}
+	if (!AHoeFlyerDesk::GetStubMast(Id).IsNone())
+	{
+		return TEXT("Квитанция: жилолёт на хранении");
 	}
 	if (Id == AHoeVeinCut::LicenceId())
 	{
@@ -120,6 +134,22 @@ FString HoeItemText::FormatStat(const FHoeItemStat& Stat)
 
 FString HoeItemText::Describe(FName Id)
 {
+	if (Id == AHoeAirship::TicketId())
+	{
+		return TEXT("Воздушное бюро. Годен от любой мачты и до любой мачты линии, пока вы не сошли. Погасят при отходе.");
+	}
+	if (Id == AHoeFlyerDesk::LicenceId())
+	{
+		return TEXT("Печать Синода: владельцу разрешено держать живые ячейки в жилолёте. Бессрочная, при себе.");
+	}
+	if (!AHoeFlyerDesk::GetStubMast(Id).IsNone())
+	{
+		return TEXT("Смотритель мачты выдаст по ней ваш жилолёт. У какой мачты он стоит, скажет любой смотритель.");
+	}
+	if (Id == AHoeFlyerDesk::KitId())
+	{
+		return TEXT("Разобранный жилолёт. Собирают на ярусе причальной мачты, нужна лицензия Синода на ячейки.");
+	}
 	if (Id == AHoeFerry::TicketId())
 	{
 		return TEXT("Поморская пароходная компания, дорога через Пролив Пепла с пересадкой на Таможенном острове. Погасят при отходе.");

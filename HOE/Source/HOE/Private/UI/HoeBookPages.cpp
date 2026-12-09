@@ -35,6 +35,8 @@
 #include "World/HoePulseSled.h"
 #include "Interaction/HoeBench.h"
 #include "Transport/HoeMount.h"
+#include "World/HoeAirMast.h"
+#include "World/HoeAirship.h"
 #include "World/HoeFerry.h"
 #include "World/HoeHarvestPoint.h"
 #include "World/HoeVeinCut.h"
@@ -277,7 +279,7 @@ namespace
 				AddRow(Page, Raw.Id, Raw.Name, FString::FromInt(Count));
 			}
 		}
-		for (const FName Id : { AHoeFerry::TicketId(), AHoeFerry::TransferId(), AHoeEmberPillar::CandleId(), AHoeVeinCut::LicenceId(), AHoeVeinCut::ForgedLicenceId() })
+		for (const FName Id : { AHoeFerry::TicketId(), AHoeFerry::TransferId(), AHoeAirship::TicketId(), AHoeFlyerDesk::LicenceId(), AHoeFlyerDesk::GetStubId(AHoeFlyerDesk::FindStored(C)), AHoeEmberPillar::CandleId(), AHoeVeinCut::LicenceId(), AHoeVeinCut::ForgedLicenceId() })
 		{
 			if (const int32 Count = C.Inventory->CountOf(Id); Count > 0)
 			{
@@ -822,6 +824,7 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 		{ "HoeInfirmaryTable", TEXT("Лазарет: лечение и импланты") },
 		{ "HoeTavernCounter", TEXT("Таверна: послушать слухи") },
 		{ "HoeRentYard", TEXT("Прокатный двор: взять или вернуть транспорт") },
+		{ "HoeFlyerDesk", TEXT("Смотритель яруса: жилолёты") },
 		{ "HoeRailSwitch", TEXT("Перевести стрелку") },
 		{ "HoeStationSignal", TEXT("Колокол станции") },
 		{ "HoeTrainControlLever", TEXT("Рычаг хода") },
@@ -856,6 +859,14 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	if (const AHoeFerryStop* Booth = Cast<AHoeFerryStop>(&Target))
 	{
 		return Booth->GetPromptText();
+	}
+	if (const AHoeAirStop* AirBooth = Cast<AHoeAirStop>(&Target))
+	{
+		return AirBooth->GetPromptText();
+	}
+	if (const AHoeAirLift* Lift = Cast<AHoeAirLift>(&Target))
+	{
+		return Lift->GetPromptText();
 	}
 	if (const AHoeMount* Mount = Cast<AHoeMount>(&Target))
 	{

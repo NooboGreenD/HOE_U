@@ -20,8 +20,12 @@ enum class EHoeMapMarkKind : uint8
 	Craft,
 	/** Паром на линии (AHoeFerry). */
 	Ferry,
-	/** Транспорт, который арендует игрок (AHoeMount). */
-	Mount
+	/** Транспорт игрока: арендованный или свой жилолёт (AHoeMount). */
+	Mount,
+	/** Лайнер Воздушного бюро (AHoeAirship). */
+	Airship,
+	/** Причальная мачта (AHoeAirMast). */
+	AirMast
 };
 
 USTRUCT(BlueprintType)

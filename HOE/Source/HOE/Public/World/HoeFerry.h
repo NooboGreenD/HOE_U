@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Interaction/HoeInteractable.h"
+#include "World/HoeVessel.h"
 #include "HoeFerry.generated.h"
 
 class ACharacter;
@@ -27,7 +28,7 @@ enum class EHoeFerryStop : int8
  * Рейс, который по расписанию выходит в Явь, идёт без пассажиров: останься судно у причала, занял бы его место следующий паром.
  */
 UCLASS()
-class HOE_API AHoeFerry : public AActor
+class HOE_API AHoeFerry : public AHoeVessel
 {
 	GENERATED_BODY()
 
@@ -44,19 +45,11 @@ public:
 	/** Талон на пересадку: его дают на острове тем, кто приплыл по билету. */
 	static FName TransferId() { return TEXT("FerryTransfer"); }
 
-	/** Паром, на борту которого персонаж; nullptr, если он не на пароме. */
-	static AHoeFerry* FindUnder(const AActor* Character);
-
 	/** Когда это судно в следующий раз отойдёт от причала, дни мира. */
 	double GetNextDeparture(EHoeFerryStop From, double WorldDays) const;
 
-	bool IsAboard(const FVector& Location) const;
 	EHoeFerryStop GetStop() const { return Stop; }
-	float GetSpeedCm() const { return SpeedCm; }
-	/** На таком ходу прыжок и рывок запрещены: в полёте палуба уходит из-под ног. */
-	bool IsFast() const { return SpeedCm > 1000.0f; }
-	/** Строка для пассажира: куда идёт и сколько осталось. */
-	FString GetBoardText() const;
+	virtual FString GetBoardText() const override;
 	static const TCHAR* GetStopTitle(EHoeFerryStop Stop);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|Ferry")
@@ -89,6 +82,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual bool Holds(const FVector& Local) const override;
 
 private:
 	struct FState
@@ -108,11 +102,8 @@ private:
 	FState StateAt(double WorldDays) const;
 	FTransform PoseAt(const FState& State) const;
 
-	void Carry(const FTransform& Old, const FTransform& New);
 	void ShowDock();
-	TArray<ACharacter*> GetPlayers() const;
 	// Только сервер.
-	void SpawnBenches();
 	void WatchPassengers();
 	void Depart(EHoeFerryStop From, bool bEmptyRun);
 	void Arrive();
@@ -138,7 +129,6 @@ private:
 	TSet<TWeakObjectPtr<ACharacter>> Paid;
 
 	EHoeFerryStop Stop = EHoeFerryStop::AtSea;
-	float SpeedCm = 0.0f;
 	float WatchIn = 0.0f;
 	bool bPlaced = false;
 	double WheelAngle = 0.0;

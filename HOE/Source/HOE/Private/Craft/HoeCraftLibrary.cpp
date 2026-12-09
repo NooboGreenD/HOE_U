@@ -370,6 +370,11 @@ namespace
 			EHoeCraftCategory::StationKit, EHoeItemGrade::Skilled, 2, 0, 1, 0.f, 0.f,
 			TEXT("Светит сама, пока руда тёплая; вешают у стрелок")),
 			{ { "LiveOre", 3 }, { "LarchResin", 1 } });
+		// Чертёж Жестянщиков (docs/22 §3.6): собирают у смотрителя на ярусе мачты, docs/44.
+		AddFromRaw(MakeCraftItem(TEXT("FlyerKit"), TEXT("Набор лёгкого жилолёта"),
+			EHoeCraftCategory::StationKit, EHoeItemGrade::Ligature, 8, 4, 2, 0.f, 0.f,
+			TEXT("Четыре клетки, холст и винт. Остальное смелость"), TEXT("TinkersGuild"), 17),
+			{ { "LiveLigature", 2 }, { "WaxedCloth", 4 }, { "OakRib", 3 }, { "HillSteel", 2 }, { "BrassPlate", 4 }, { "FishGlue", 2 } });
 		return C;
 	}
 }

@@ -2,13 +2,18 @@
 #include "Character/HoeCharacter.h"
 #include "Components/HoeCombatComponent.h"
 #include "Components/HoeHealthComponent.h"
+#include "Components/HoeInventoryComponent.h"
+#include "Economy/HoeSocialEconomyComponent.h"
 #include "Security/HoeAntiCheatSubsystem.h"
 #include "Train/HoeTrainCar.h"
 #include "Visual/HoeArtKit.h"
 #include "Visual/HoeSmokeTrailComponent.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "World/HoeBiomeMap.h"
-#include "World/HoeFerry.h"
+#include "World/HoeAirMast.h"
+#include "World/HoeDistrictMap.h"
+#include "World/HoeVessel.h"
+#include "World/HoeWorldClock.h"
 
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -38,7 +43,9 @@ namespace
 		{ TEXT("Stag"), TEXT("Лесной латунник"), TEXT("Бор, тайга, снег"), TEXT("В Тревогу нервничает, но идёт. В Явь не пускает в седло."),
 			30.0f, 1.3f, 600.0f, 950.0f, 165.0f, 90.0f, 106.0f, 15, 40, 900 },
 		{ TEXT("Motor"), TEXT("Паромотоколяска"), TEXT("Дороги и тропы"), TEXT("Жильный дожим глохнет в Тревогу и Явь, остаётся чистый пар."),
-			35.0f, 1.4f, 380.0f, 700.0f, 95.0f, 55.0f, 26.0f, 25, 70, 1800 } };
+			35.0f, 1.4f, 380.0f, 700.0f, 95.0f, 55.0f, 26.0f, 25, 70, 1800 },
+		{ TEXT("Flyer"), TEXT("Лёгкий жилолёт"), TEXT("По воздуху, не выше 150 м"), TEXT("В Тревогу, Явь и в день Мельницы ячейки не держат."),
+			90.0f, 1.0f, 520.0f, 600.0f, 70.0f, 34.0f, 26.0f, 0, 0, 0 } };
 	static_assert(UE_ARRAY_COUNT(MountSpecs) == static_cast<int32>(EHoeMountKind::Count));
 
 	/** Суставы из tools/ue-editor/transport_meshes.py. */
@@ -56,11 +63,32 @@ namespace
 	const FVector MotorFront(72, 66, 48);
 	const FVector MotorRear(-104, 0, 38);
 	const FVector MotorChimney(44, 0, 177);
+	const FVector FlyerProp(-176, 0, 112);
+	const FVector FlyerChimney(-112, 0, 258);
+
+	// Полёт жилолёта.
+	constexpr float FlyerArmCm = 780.0f;
+	constexpr double SeaLevelZ = -4500.0;
+	constexpr double ClimbCm = 500.0;
+	constexpr double SinkCm = 600.0;
+	constexpr double ForcedSinkCm = 350.0;
+	constexpr double ClimbChangeCm = 450.0;
+	/** По площадке катятся медленно. */
+	constexpr float TaxiShare = 0.22f;
+	/** Без корма ячейка живёт двое суток мира (docs/22 §3.5), это четыре часа игрока. */
+	constexpr float StarveSeconds = 14400.0f;
+	constexpr double RoughReachCm = 150000.0;
+	constexpr double TownReachCm = 20000.0;
+	constexpr double MastReachCm = 3500.0;
+	constexpr int32 TownFine = 50;
+	constexpr int32 FishersFee = 40;
+	/** Потеря хода за кадр, после которой больно. */
+	constexpr double HitCm = 1300.0;
 
 	/** Вокруг этой высоты качается туловище на склоне. */
 	double GetMountPivotZ(EHoeMountKind Kind)
 	{
-		return Kind == EHoeMountKind::Motor ? 45.0 : 112.0;
+		return Kind == EHoeMountKind::Motor ? 45.0 : Kind == EHoeMountKind::Flyer ? 100.0 : 112.0;
 	}
 
 	float GetGallop(float Speed)
@@ -82,16 +110,28 @@ namespace
 		return false;
 	}
 
+	bool IsNearMark(const UWorld* World, const FVector& At, EHoeMapMarkKind Kind, double ReachCm)
+	{
+		for (TActorIterator<AHoeDistrictMap> It(World); It; ++It)
+		{
+			if (It->Marks.ContainsByPredicate([&](const FHoeMapMark& Mark) { return Mark.Kind == Kind && FVector2D::Distance(Mark.Location, FVector2D(At)) < ReachCm; }))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	double GetMountClock(const UWorld* World)
 	{
 		const AGameStateBase* State = World ? World->GetGameState() : nullptr;
 		return State ? State->GetServerWorldTimeSeconds() : World ? World->GetTimeSeconds() : 0.0;
 	}
 
-	/** В вагон и на паром с транспортом нельзя: багажных мест пока нет. */
+	/** В вагон, на паром и на лайнер с транспортом нельзя: багажных мест пока нет. */
 	bool IsDeck(const AActor* Base)
 	{
-		return Base && (Base->IsA<AHoeTrainCar>() || Base->IsA<AHoeFerry>());
+		return Base && (Base->IsA<AHoeTrainCar>() || Base->IsA<AHoeVessel>());
 	}
 }
 
@@ -108,12 +148,90 @@ FVector UHoeMovement::ConsumeInputVector()
 
 FRotator UHoeMovement::ComputeOrientToMovementRotation(const FRotator& CurrentRotation, float DeltaTime, FRotator& DeltaRotation) const
 {
+	if (GetFlyer())
+	{
+		// Подъём и спуск нос не задирают, тормоз его не разворачивает.
+		const FVector Flat(Acceleration.X, Acceleration.Y, 0.0);
+		return Flat.SizeSquared() < 1.0 ? FRotator(0.0, CurrentRotation.Yaw, 0.0) : ((Flat | CurrentRotation.Vector()) < 0.0 ? -Flat : Flat).Rotation();
+	}
 	// Задний ход: ускорение смотрит назад, а морда вперёд. Сервер видит то же ускорение, отдельный вызов не нужен.
 	if ((Acceleration | CurrentRotation.Vector()) < 0.0)
 	{
 		return (-Acceleration).GetSafeNormal().Rotation();
 	}
 	return Super::ComputeOrientToMovementRotation(CurrentRotation, DeltaTime, DeltaRotation);
+}
+
+AHoeMount* UHoeMovement::GetFlyer() const
+{
+	const AHoeCharacter* Char = Cast<AHoeCharacter>(CharacterOwner);
+	AHoeMount* Mount = Char ? Char->GetMount() : nullptr;
+	return Mount && Mount->IsFlyer() ? Mount : nullptr;
+}
+
+FVector UHoeMovement::ConstrainInputAcceleration(const FVector& InputAcceleration) const
+{
+	// Подъём приходит тем же ускорением, поэтому сервер получает его вместе с ходом.
+	return GetFlyer() ? InputAcceleration : Super::ConstrainInputAcceleration(InputAcceleration);
+}
+
+void UHoeMovement::CalcVelocity(float DeltaTime, float Friction, bool bFluid, float BrakingDeceleration)
+{
+	const AHoeMount* Flyer = IsFlying() ? GetFlyer() : nullptr;
+	if (!Flyer)
+	{
+		Super::CalcVelocity(DeltaTime, Friction, bFluid, BrakingDeceleration);
+		return;
+	}
+	const double Scale = FMath::Max(1.0, GetMaxAcceleration() * AHoeMount::AxisShare);
+	const FVector Along = FRotator(0.0, UpdatedComponent->GetComponentRotation().Yaw, 0.0).Vector();
+	double Thrust = (Acceleration | Along) / Scale;
+	Thrust = FMath::Abs(Thrust) < 0.15 ? 0.0 : FMath::Clamp(Thrust, -1.0, 1.0);
+	const double Lift = FMath::Clamp(Acceleration.Z / Scale, -1.0, 1.0);
+
+	// Винт толкает по носу, боковой снос гаснет: холщовые крылья держат курс.
+	const double Climb = FMath::FInterpConstantTo(Velocity.Z, Flyer->GetClimbCm(Lift), static_cast<double>(DeltaTime), ClimbChangeCm);
+	const FVector Flat(Velocity.X, Velocity.Y, 0.0);
+	double Ahead = Flat | Along;
+	const FVector Drift = (Flat - Along * Ahead) * FMath::Exp(-2.2 * DeltaTime);
+	const double Wanted = Thrust > 0.0 ? Thrust * MaxFlySpeed : 0.0;
+	const double Rate = Wanted > Ahead ? GetMaxAcceleration() : Thrust < 0.0 ? 900.0 : 220.0;
+	Ahead = FMath::FInterpConstantTo(Ahead, Wanted, static_cast<double>(DeltaTime), Rate);
+	Velocity = Along * Ahead + Drift;
+	Velocity = Velocity.GetClampedToMaxSize2D(FMath::Max<double>(MaxFlySpeed, Ahead));
+	Velocity.Z = Climb;
+}
+
+void UHoeMovement::UpdateCharacterStateBeforeMovement(float DeltaSeconds)
+{
+	Super::UpdateCharacterStateBeforeMovement(DeltaSeconds);
+	const AHoeMount* Flyer = CharacterOwner->GetLocalRole() != ROLE_SimulatedProxy ? GetFlyer() : nullptr;
+	if (!Flyer)
+	{
+		return;
+	}
+	// Съехал с края площадки: ячейки держат, а не бросают камнем.
+	const bool bTakeOff = IsMovingOnGround() && Acceleration.Z > GetMaxAcceleration() * 0.3 && Flyer->GetNoLiftText().IsEmpty();
+	if (bTakeOff || IsFalling())
+	{
+		SetMovementMode(MOVE_Flying);
+	}
+}
+
+void UHoeMovement::UpdateCharacterStateAfterMovement(float DeltaSeconds)
+{
+	Super::UpdateCharacterStateAfterMovement(DeltaSeconds);
+	if (CharacterOwner->GetLocalRole() == ROLE_SimulatedProxy || !IsFlying() || !GetFlyer() || Velocity.Z > 1.0 || Acceleration.Z > 1.0)
+	{
+		return;
+	}
+	FFindFloorResult Floor;
+	FindFloor(UpdatedComponent->GetComponentLocation(), Floor, false);
+	if (Floor.IsWalkableFloor() && Floor.GetDistanceToFloor() < 6.0f)
+	{
+		Velocity.Z = 0.0;
+		SetMovementMode(MOVE_Walking);
+	}
 }
 
 // ---------------------------------------------------------------------------
@@ -150,6 +268,7 @@ void AHoeMount::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetim
 	DOREPLIFETIME(AHoeMount, Renter);
 	DOREPLIFETIME(AHoeMount, ExpireAt);
 	DOREPLIFETIME(AHoeMount, Deposit);
+	DOREPLIFETIME(AHoeMount, Feed);
 }
 
 const FHoeMountSpec& AHoeMount::GetSpec(EHoeMountKind InKind)
@@ -171,11 +290,21 @@ EHoeMountKind AHoeMount::FindKind(const FString& Code)
 
 AHoeMount* AHoeMount::FindRented(const AHoeCharacter* InRenter)
 {
-	if (InRenter && InRenter->GetWorld())
+	return FindOwned(InRenter, false);
+}
+
+AHoeMount* AHoeMount::FindFlyer(const AHoeCharacter* InOwner)
+{
+	return FindOwned(InOwner, true);
+}
+
+AHoeMount* AHoeMount::FindOwned(const AHoeCharacter* InOwner, bool bFlyer)
+{
+	if (InOwner && InOwner->GetWorld())
 	{
-		for (TActorIterator<AHoeMount> It(InRenter->GetWorld()); It; ++It)
+		for (TActorIterator<AHoeMount> It(InOwner->GetWorld()); It; ++It)
 		{
-			if (It->Renter == InRenter && !It->IsActorBeingDestroyed())
+			if (It->Renter == InOwner && It->IsFlyer() == bFlyer && !It->IsActorBeingDestroyed())
 			{
 				return *It;
 			}
@@ -185,6 +314,16 @@ AHoeMount* AHoeMount::FindRented(const AHoeCharacter* InRenter)
 }
 
 AHoeMount* AHoeMount::SpawnRented(AHoeCharacter& InRenter, EHoeMountKind InKind, float Seconds, int32 InDeposit, const FTransform* Place)
+{
+	return SpawnOwned(InRenter, InKind, Seconds, InDeposit, 1.0f, Place);
+}
+
+AHoeMount* AHoeMount::SpawnFlyer(AHoeCharacter& InOwner, float InFeed, const FTransform* Place)
+{
+	return SpawnOwned(InOwner, EHoeMountKind::Flyer, 0.0f, 0, InFeed, Place);
+}
+
+AHoeMount* AHoeMount::SpawnOwned(AHoeCharacter& InRenter, EHoeMountKind InKind, float Seconds, int32 InDeposit, float InFeed, const FTransform* Place)
 {
 	const FTransform At = Place ? *Place : FTransform(FRotator(0.0, InRenter.GetActorRotation().Yaw, 0.0),
 		InRenter.GetActorLocation() - FVector(0.0, 0.0, StandHalfCm) - InRenter.GetActorRightVector() * 230.0);
@@ -196,6 +335,7 @@ AHoeMount* AHoeMount::SpawnRented(AHoeCharacter& InRenter, EHoeMountKind InKind,
 		Mount->Kind = InKind;
 		Mount->Renter = &InRenter;
 		Mount->Deposit = InDeposit;
+		Mount->Feed = FMath::Clamp(InFeed, 0.0f, 1.0f);
 		Mount->ExpireAt = GetMountClock(InRenter.GetWorld()) + Seconds;
 		Mount->bPlaced = Place != nullptr;
 		Mount->FinishSpawning(At);
@@ -276,14 +416,21 @@ void AHoeMount::BuildModel()
 		}
 		return;
 	}
-	Add(TEXT("MotorWheelF"), Pivot, MotorFront * FVector(1.0, -1.0, 1.0) - Down);
-	Add(TEXT("MotorWheelF"), Pivot, MotorFront - Down);
-	Add(TEXT("MotorWheelR"), Pivot, MotorRear - Down);
+	if (IsFlyer())
+	{
+		Add(TEXT("FlyerProp"), Pivot, FlyerProp - Down);
+	}
+	else
+	{
+		Add(TEXT("MotorWheelF"), Pivot, MotorFront * FVector(1.0, -1.0, 1.0) - Down);
+		Add(TEXT("MotorWheelF"), Pivot, MotorFront - Down);
+		Add(TEXT("MotorWheelR"), Pivot, MotorRear - Down);
+	}
 	if (!Smoke)
 	{
 		Smoke = NewObject<UHoeSmokeTrailComponent>(this, NAME_None, RF_Transient);
 		Smoke->SetupAttachment(Pivot);
-		Smoke->SetRelativeLocation(MotorChimney - Down);
+		Smoke->SetRelativeLocation((IsFlyer() ? FlyerChimney : MotorChimney) - Down);
 		Smoke->SetPuffScale(0.2f);
 		Smoke->RegisterComponent();
 	}
@@ -308,6 +455,10 @@ FString AHoeMount::GetPromptText() const
 	{
 		return TEXT("Явь: зверь не пускает в седло");
 	}
+	if (IsFlyer() && GetOreNeeded() > 0)
+	{
+		return FString::Printf(TEXT("Сесть за рычаги, ячейки возьмут живой руды: до %d"), GetOreNeeded());
+	}
 	return IsAnimal() ? TEXT("Сесть в седло") : TEXT("Сесть за рычаги");
 }
 
@@ -331,13 +482,18 @@ void AHoeMount::Interact(APawn* Interactor)
 	}
 	if (Rider == Char)
 	{
+		if (IsFlying())
+		{
+			AHoeCharacter::NotifyActorToast(Char, MountToast, 3.0f, FColor::Orange, TEXT("Сначала посадите жилолёт: Ctrl вниз"));
+			return;
+		}
 		Release();
 		return;
 	}
 	SenseWorld();
 	if (Renter != Char)
 	{
-		AHoeCharacter::NotifyActorToast(Char, MountToast, 3.0f, FColor::Orange, TEXT("Этот транспорт арендован не вами"));
+		AHoeCharacter::NotifyActorToast(Char, MountToast, 3.0f, FColor::Orange, IsFlyer() ? TEXT("Это чужой жилолёт") : TEXT("Этот транспорт арендован не вами"));
 	}
 	else if (IsAnimal() && Weather == static_cast<uint8>(EHoeResonanceState::Manifest))
 	{
@@ -345,6 +501,15 @@ void AHoeMount::Interact(APawn* Interactor)
 	}
 	else if (Char->Health->IsAlive() && !Char->GetMount() && !IsDeck(APawn::GetMovementBaseActor(Char)))
 	{
+		if (IsFlyer() && GetOreNeeded() > 0)
+		{
+			const int32 Ore = FMath::Min(GetOreNeeded(), Char->Inventory->CountOf(AHoeFlyerDesk::FeedId()));
+			if (Ore > 0 && Char->Inventory->TryConsume(AHoeFlyerDesk::FeedId(), Ore))
+			{
+				Feed = FMath::Min(1.0f, Feed + static_cast<float>(Ore) / FullFeedOre);
+				AHoeCharacter::NotifyActorToast(Char, MountToast, 4.0f, FColor::Green, FString::Printf(TEXT("Ячейки съели живой руды: %d"), Ore));
+			}
+		}
 		Rider = Char;
 		Seat(*Char);
 		ForceNetUpdate();
@@ -384,11 +549,13 @@ void AHoeMount::Seat(AHoeCharacter& Char)
 	Move->BrakingDecelerationWalking = GetSpec().Braking;
 	Move->bUseSeparateBrakingFriction = true;
 	Move->BrakingFriction = 0.0f;
-	Char.CameraBoom->TargetArmLength = RideArmCm;
+	Char.CameraBoom->TargetArmLength = IsFlyer() ? FlyerArmCm : RideArmCm;
 	// Штанга начинается над седлом: у стены камера не уходит под брюхо.
 	Char.CameraBoom->TargetOffset = FVector(0.0, 0.0, Kind == EHoeMountKind::Motor ? 70.0 : 110.0);
 	Char.SetMount(this);
 	Char.ApplyCameraAimState();
+	LastSpeedCm = 0.0;
+	bWasFlying = false;
 	Wind = 1.0f;
 	bWinded = false;
 	bBoosting = false;
@@ -421,6 +588,10 @@ void AHoeMount::Unseat(AHoeCharacter& Char)
 	Move->bUseSeparateBrakingFriction = PlainMove->bUseSeparateBrakingFriction;
 	Move->BrakingFriction = PlainMove->BrakingFriction;
 	Move->StopMovementImmediately();
+	if (Move->IsFlying())
+	{
+		Move->SetMovementMode(MOVE_Falling);
+	}
 	Char.ApplyCameraAimState();
 
 	SetActorLocationAndRotation(Feet, Facing);
@@ -458,6 +629,11 @@ void AHoeMount::Release()
 		if (FindGround(GetActorLocation(), Z))
 		{
 			SetActorLocation(FVector(GetActorLocation().X, GetActorLocation().Y, Z));
+		}
+		else if (IsFlyer())
+		{
+			// Пилот погиб в воздухе: машина остаётся там, откуда поднялась.
+			SetActorLocationAndRotation(LastGround, FRotator(0.0, LastGroundYaw, 0.0));
 		}
 	}
 	ForceNetUpdate();
@@ -499,11 +675,15 @@ bool AHoeMount::CanBoost() const
 	// Лесной латунник в Тревогу седока не подводит, остальные теряют рывок.
 	const bool bCalm = Weather == static_cast<uint8>(EHoeResonanceState::Calm);
 	const bool bAlarm = Weather == static_cast<uint8>(EHoeResonanceState::Alarm);
-	return !bWinded && (bCalm || (bAlarm && Kind == EHoeMountKind::Stag));
+	return !IsFlyer() && !bWinded && (bCalm || (bAlarm && Kind == EHoeMountKind::Stag));
 }
 
 float AHoeMount::GetMaxSpeedCm() const
 {
+	if (IsFlyer())
+	{
+		return GetSpec().Kmh * CmPerKmh * (!IsFlying() ? TaxiShare : bRough ? 0.7f : 1.0f);
+	}
 	return GetSpec().Kmh * CmPerKmh * GroundFactor * WeatherFactor * (bBoosting ? GetSpec().Boost : 1.0f);
 }
 
@@ -524,8 +704,52 @@ void AHoeMount::AddRentSeconds(float Seconds)
 	ForceNetUpdate();
 }
 
+bool AHoeMount::IsFlying() const
+{
+	return IsFlyer() && Rider && Rider->GetCharacterMovement()->IsFlying();
+}
+
+float AHoeMount::GetHeightM() const
+{
+	return bGroundKnown ? FMath::Max(0.0f, static_cast<float>((GetActorLocation().Z - GroundZ) / 100.0)) : 0.0f;
+}
+
+FString AHoeMount::GetNoLiftText() const
+{
+	return Weather == static_cast<uint8>(EHoeResonanceState::Manifest) ? TEXT("Явь: ячейки не держат")
+		: Weather == static_cast<uint8>(EHoeResonanceState::Alarm) ? TEXT("Тревога: ячейки теряют подъём")
+		: bMillDay ? TEXT("День Мельницы, нелётный до рассвета")
+		: Feed <= 0.0f ? TEXT("Ячейки голодны, нужна живая руда") : TEXT("");
+}
+
+double AHoeMount::GetClimbCm(double Lift) const
+{
+	double Climb = Lift > 0.0 ? Lift * ClimbCm : Lift * SinkCm;
+	const double Height = (Rider ? Rider->GetActorLocation().Z - StandHalfCm : GetActorLocation().Z) - GroundZ;
+	if (!GetNoLiftText().IsEmpty())
+	{
+		Climb = FMath::Min(Climb, -ForcedSinkCm);
+	}
+	else if (bGroundKnown)
+	{
+		// У потолка подъём гаснет; если земля ушла вниз, машина сама опускается.
+		Climb = FMath::Min(Climb, (CeilingCm - Height) * 0.4);
+	}
+	// Земля ещё не загрузилась: не провалиться сквозь неё.
+	return bGroundKnown && Height < -600.0 ? ClimbCm : FMath::Max(Climb, -SinkCm);
+}
+
 FString AHoeMount::GetTroubleText() const
 {
+	if (IsFlyer())
+	{
+		const FString NoLift = GetNoLiftText();
+		return !NoLift.IsEmpty() ? (IsFlying() ? NoLift + TEXT(", садимся") : NoLift)
+			: Feed < 0.2f ? FString(TEXT("Корм на исходе, ищите место для посадки"))
+			: IsFlying() && bOverWater ? FString(TEXT("Под вами вода, садиться некуда"))
+			: IsFlying() && bRough ? FString(TEXT("Болтанка: рядом Осколок"))
+			: IsFlying() && GetHeightM() > CeilingCm / 100.0 - 6.0 ? FString(TEXT("Потолок: выше ячейки не тянут")) : FString();
+	}
 	if (bWinded)
 	{
 		return IsAnimal() ? TEXT("Зверю надо отдышаться") : TEXT("Жильная банка набирает силу");
@@ -551,12 +775,13 @@ FVector AHoeMount::Steer(const FVector2D& Input, float DeltaSeconds)
 	const double Speed = Rider->GetVelocity() | Facing.Vector();
 	const FHoeMountSpec& Spec = GetSpec();
 	double Rate = FMath::Lerp<double>(Spec.TurnSlow, Spec.TurnFast, FMath::Clamp(FMath::Abs(Speed) / (Spec.Kmh * CmPerKmh), 0.0, 1.0));
-	if (!IsAnimal())
+	if (!IsAnimal() && !IsFlying())
 	{
 		// Колёса на месте не поворачивают.
 		Rate *= FMath::Clamp(FMath::Abs(Speed) / 180.0, 0.0, 1.0);
 	}
-	const bool bBack = Input.X < -0.1 && Speed < 60.0;
+	const bool bAloft = IsFlying();
+	const bool bBack = !bAloft && Input.X < -0.1 && Speed < 60.0;
 	double Turn = 0.0;
 	if (FMath::Abs(Input.Y) > 0.1)
 	{
@@ -572,6 +797,17 @@ FVector AHoeMount::Steer(const FVector2D& Input, float DeltaSeconds)
 		Turn = FMath::Clamp(Wanted, -Rate * DeltaSeconds, Rate * DeltaSeconds);
 	}
 	const FVector Along = FRotator(0.0, Facing.Yaw + Turn, 0.0).Vector();
+	if (IsFlyer())
+	{
+		const APlayerController* Pilot = Cast<APlayerController>(Rider->GetController());
+		const auto Held = [Pilot](const FKey& Key) { return Pilot && Pilot->IsInputKeyDown(Key) ? 1.0 : 0.0; };
+		const double Lift = Held(EKeys::SpaceBar) - Held(EKeys::LeftControl);
+		if (bAloft || Lift > 0.0)
+		{
+			const double Thrust = FMath::Abs(Input.X) > 0.1 ? Input.X : FMath::Abs(Input.Y) > 0.1 ? 0.08 : 0.0;
+			return Along * Thrust * AxisShare + FVector::UpVector * Lift * AxisShare;
+		}
+	}
 	if (bBack)
 	{
 		return -Along * 0.2;
@@ -595,7 +831,20 @@ void AHoeMount::SenseWorld()
 
 	GroundFactor = 1.0f;
 	UHoeBiomeMap::FSample Here;
-	if (!SampleNature(At, Here))
+	const bool bKnown = SampleNature(At, Here);
+	if (IsFlyer())
+	{
+		const AHoeWorldClock* Clock = AHoeWorldClock::Find(GetWorld());
+		bMillDay = Clock && AHoeWorldClock::IsMillDayAt(Clock->GetWorldDays());
+		// Между материками карты природы нет, там море.
+		const bool bSheet = AHoeDistrictMap::FindSea(GetWorld()) != nullptr;
+		bGroundKnown = bKnown || bSheet;
+		bOverWater = bGroundKnown && (!bKnown || Here.Z < SeaLevelZ - 60.0);
+		GroundZ = bKnown ? FMath::Max(Here.Z, SeaLevelZ) : SeaLevelZ;
+		bRough = IsNearMark(GetWorld(), At, EHoeMapMarkKind::Shard, RoughReachCm);
+		return;
+	}
+	if (!bKnown)
 	{
 		return;
 	}
@@ -651,7 +900,7 @@ void AHoeMount::TickServer()
 	{
 		StandNearRenter();
 	}
-	const float Left = GetSecondsLeft();
+	const float Left = IsFlyer() ? MaxRentSeconds : GetSecondsLeft();       // свой жилолёт срока не знает
 	if (Left <= 0.0f)
 	{
 		AHoeCharacter::NotifyActorToast(Renter, MountToast, 8.0f, FColor::Orange, FString::Printf(TEXT("%s: срок проката вышел, двор забрал своё. Залог остался двору."), GetSpec().Title));
@@ -688,10 +937,71 @@ void AHoeMount::TickServer()
 	{
 		Throw(TEXT("Явь: зверь сбросил вас и никого не подпускает"));
 	}
+	else if (IsFlyer())
+	{
+		WatchFlight();
+	}
 	else if (Rider->GetCharacterMovement()->IsMovingOnGround())
 	{
 		LastGround = Rider->GetActorLocation() - FVector(0.0, 0.0, StandHalfCm);
 		LastGroundYaw = static_cast<float>(Rider->GetActorRotation().Yaw);
+	}
+}
+
+void AHoeMount::WatchFlight()
+{
+	const FVector Feet = Rider->GetActorLocation() - FVector(0.0, 0.0, StandHalfCm);
+	const double Speed = Rider->GetVelocity().Size();
+	const bool bFlying = IsFlying();
+	if ((bFlying || bWasFlying) && LastSpeedCm - Speed > HitCm)
+	{
+		AHoeCharacter::NotifyActorToast(Rider, MountToast, 4.0f, FColor::Red, TEXT("Удар! Рама выдержала, пилоту досталось"));
+		UGameplayStatics::ApplyDamage(Rider, static_cast<float>((LastSpeedCm - Speed) / 50.0), nullptr, this, nullptr);
+		if (!Rider)
+		{
+			return;             // удар оказался смертельным, HandleDied уже высадил
+		}
+	}
+	LastSpeedCm = Speed;
+	if (bFlying && bOverWater && Feet.Z < SeaLevelZ + 60.0)
+	{
+		AHoeCharacter* Pilot = Rider;
+		const int32 Fee = FMath::Min(FishersFee, Pilot->Economy->GetWheels());
+		Pilot->Economy->TrySpendWheels(Fee, TEXT("Рыбаки подняли жилолёт"));
+		Pilot->GetCharacterMovement()->StopMovementImmediately();
+		Pilot->SetActorLocationAndRotation(LastGround + FVector(0.0, 0.0, StandHalfCm + 5.0), FRotator(0.0, LastGroundYaw, 0.0), false, nullptr, ETeleportType::TeleportPhysics);
+		UHoeAntiCheatSubsystem::NotifyLegalTeleport(Pilot, TEXT("Flyer"));
+		LastSpeedCm = 0.0;
+		AHoeCharacter::NotifyActorToast(Pilot, MountToast, 8.0f, FColor::Orange, FString::Printf(TEXT("Вы сели на воду. Рыбаки вернули вас туда, откуда вы взлетели, и взяли %d колёс"), Fee));
+		return;
+	}
+	if (bWasFlying && !bFlying && IsNearMark(GetWorld(), Feet, EHoeMapMarkKind::Town, TownReachCm) && !AHoeAirMast::FindNear(GetWorld(), Feet, MastReachCm))
+	{
+		const int32 Fine = FMath::Min(TownFine, Rider->Economy->GetWheels());
+		Rider->Economy->TrySpendWheels(Fine, TEXT("Штраф: посадка в городе"));
+		AHoeCharacter::NotifyActorToast(Rider, MountToast, 7.0f, FColor::Orange, FString::Printf(TEXT("В городе садятся только на площадку мачты. Штраф %d колёс"), Fine));
+	}
+	bWasFlying = bFlying;
+	if (Rider->GetCharacterMovement()->IsMovingOnGround())
+	{
+		LastGround = Feet;
+		LastGroundYaw = static_cast<float>(Rider->GetActorRotation().Yaw);
+	}
+}
+
+void AHoeMount::TickFlyer(float DeltaSeconds)
+{
+	if (HasAuthority())
+	{
+		const double Way = IsFlying() ? Rider->GetVelocity().Size2D() * DeltaSeconds / FeedRangeCm : 0.0;
+		Feed = FMath::Max(0.0f, Feed - static_cast<float>(Way) - DeltaSeconds / StarveSeconds);
+	}
+	if (Rider)
+	{
+		UCharacterMovementComponent* Move = Rider->GetCharacterMovement();
+		Move->MaxFlySpeed = FMath::FInterpConstantTo(Move->MaxFlySpeed, GetMaxSpeedCm(), DeltaSeconds, 900.0f);
+		// По этому пределу анти-чит судит и о полёте.
+		Move->MaxWalkSpeed = IsFlying() ? FMath::Max(Move->MaxFlySpeed, GetMaxSpeedCm()) : FMath::FInterpConstantTo(Move->MaxWalkSpeed, GetMaxSpeedCm(), DeltaSeconds, 900.0f);
 	}
 }
 
@@ -705,7 +1015,11 @@ void AHoeMount::Tick(float DeltaSeconds)
 		SenseIn = Rider ? 0.3f : 2.0f;
 		SenseWorld();
 	}
-	if (Rider)
+	if (IsFlyer())
+	{
+		TickFlyer(DeltaSeconds);
+	}
+	else if (Rider)
 	{
 		// Скорость и запас считают обе стороны одинаково: сервер знает о Shift из ServerSetSprinting.
 		bBoosting = Rider->IsSprinting() && CanBoost() && Rider->GetVelocity().SizeSquared2D() > FMath::Square(250.0);
@@ -753,7 +1067,7 @@ void AHoeMount::Animate(float DeltaSeconds)
 	{
 		return;
 	}
-	const bool bAir = Rider && Rider->GetCharacterMovement()->IsFalling();
+	const bool bAir = Rider && (Rider->GetCharacterMovement()->IsFalling() || IsFlying());
 	const FRotator Facing(0.0, Rider ? Rider->GetActorRotation().Yaw : GetActorRotation().Yaw, 0.0);
 	const FVector Feet = Rider ? Rider->GetActorLocation() - FVector(0.0, 0.0, StandHalfCm) : GetActorLocation();
 	const float Speed = Rider ? static_cast<float>(Rider->GetVelocity() | Facing.Vector()) : 0.0f;
@@ -768,13 +1082,14 @@ void AHoeMount::Animate(float DeltaSeconds)
 		float Wanted = 0.0f;
 		if (bAir)
 		{
-			Wanted = FMath::Clamp(static_cast<float>(Rider->GetVelocity().Z) * 0.04f, -16.0f, 16.0f);
+			const float Tilt = IsFlyer() ? 0.016f : 0.04f;
+			Wanted = FMath::Clamp(static_cast<float>(Rider->GetVelocity().Z) * Tilt, -16.0f, 16.0f);
 		}
 		else if (FindGround(Feet + Facing.Vector() * Reach, Ahead) && FindGround(Feet - Facing.Vector() * Reach, Behind))
 		{
 			Wanted = FMath::Clamp(static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Ahead - Behind, Reach * 2.0))), -28.0f, 28.0f);
 		}
-		Pitch = DeltaSeconds > 0.0f ? FMath::FInterpTo(Pitch, Wanted, DeltaSeconds, 8.0f) : Wanted;
+		Pitch = DeltaSeconds > 0.0f ? FMath::FInterpTo(Pitch, Wanted, DeltaSeconds, IsFlyer() ? 3.0f : 8.0f) : Wanted;
 	}
 	const float Yaw = static_cast<float>(Facing.Yaw);
 	const float TurnRate = DeltaSeconds > 0.0f ? FRotator3f::NormalizeAxis(Yaw - LastYaw) / DeltaSeconds : 0.0f;
@@ -796,6 +1111,20 @@ void AHoeMount::Animate(float DeltaSeconds)
 		Nod = Going * FMath::Lerp(1.0f, 4.0f, Gallop) * FMath::Cos(Wave);
 		AnimateLegs(Speed, DeltaSeconds);
 	}
+	else if (IsFlyer())
+	{
+		// В воздухе машину чуть качает, у Осколка треплет.
+		const float Sway = bAir ? (bRough ? 9.0f : 2.0f) : 0.0f;
+		Bob = Sway * FMath::Sin(Idle * (bRough ? 4.3f : 1.1f)) + (Rider ? 0.25f * FMath::Sin(Idle * 47.0f) : 0.0f);
+		Nod = bAir && bRough ? 2.5f * FMath::Sin(Idle * 3.1f) : 0.0f;
+		const float Power = Rider ? (bAir ? 0.45f + FMath::Clamp(FMath::Abs(Speed) / 3000.0f, 0.0f, 0.55f) : 0.2f) : 0.0f;
+		Rolled = FMath::Fmod(Rolled + 1500.0 * Power * DeltaSeconds, 360.0);
+		Parts[1]->SetRelativeRotation(FRotator(0.0, 0.0, Rolled));
+		if (Smoke)
+		{
+			Smoke->SetPower(Power);
+		}
+	}
 	else
 	{
 		Bob = FMath::Min(1.0f, FMath::Abs(Speed) / 500.0f) * 0.9f * FMath::Sin(Idle * 23.0f) + (Rider ? 0.25f * FMath::Sin(Idle * 47.0f) : 0.0f);
@@ -810,7 +1139,7 @@ void AHoeMount::Animate(float DeltaSeconds)
 			Smoke->SetPower(Rider ? FMath::Clamp(FMath::Abs(Speed) / 1200.0f, 0.15f, 1.0f) : 0.0f);
 		}
 	}
-	const float Lean = IsAnimal() ? FMath::Clamp(TurnRate * Speed / 12000.0f, -6.0f, 6.0f) : 0.0f;
+	const float Lean = IsAnimal() ? FMath::Clamp(TurnRate * Speed / 12000.0f, -6.0f, 6.0f) : IsFlyer() && bAir ? SteerYaw * 0.8f : 0.0f;
 	Pivot->SetRelativeLocationAndRotation(FVector(0.0, 0.0, GetMountPivotZ(Kind)), FRotator(Pitch + Nod, 0.0f, Lean));
 
 	if (Rider)

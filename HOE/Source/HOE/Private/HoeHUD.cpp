@@ -27,6 +27,7 @@
 #include "UI/SHoeMap.h"
 #include "UI/HoeItemText.h"
 #include "UI/SHoeOutfit.h"
+#include "UI/SHoeHangar.h"
 #include "UI/SHoeRental.h"
 #include "UI/SHoeSurgery.h"
 #include "UI/SHoeWorkshop.h"
@@ -37,6 +38,7 @@
 #include "Train/HoeDriverSeat.h"
 #include "Interaction/HoeBench.h"
 #include "Transport/HoeRentYard.h"
+#include "World/HoeAirMast.h"
 #include "World/HoeFerry.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
@@ -167,6 +169,11 @@ bool AHoeHUD::OpenStand(AHoeInteractable& Stand)
 		if (AHoeRentYard* Yard = Cast<AHoeRentYard>(&Stand))
 		{
 			OpenDesk(SNew(SHoeRental, Character, Yard).OnClose(OnClose));
+			return true;
+		}
+		if (AHoeFlyerDesk* Keeper = Cast<AHoeFlyerDesk>(&Stand))
+		{
+			OpenDesk(SNew(SHoeHangar, Character, Keeper).OnClose(OnClose));
 			return true;
 		}
 		if (Stand.IsA<AHoeInfirmaryTable>())
@@ -520,7 +527,18 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 
 	// Седок видит ход, запас рывка и остаток проката.
 	const AHoeMount* Mount = Character.GetMount();
-	if (Mount)
+	if (Mount && Mount->IsFlyer())
+	{
+		const FString Trouble = Mount->GetTroubleText();
+		DrawArt(TEXT("Panel"), 690.0f, 858.0f, 540.0f, 132.0f, 0.5f);
+		DrawGauge(TEXT("GaugeHeat"), 708.0f, 872.0f, 104.0f, Mount->GetFeed(), 0.5f);
+		DrawLabel(FString::Printf(TEXT("%d км/ч   высота %d м   корм %d%%"), FMath::RoundToInt32(Mount->GetKmh()), FMath::RoundToInt32(Mount->GetHeightM()), FMath::RoundToInt32(Mount->GetFeed() * 100.0f)),
+			18, 1020.0f, 878.0f, Mount->GetFeed() < 0.2f ? Alarm : FLinearColor(0.95f, 0.88f, 0.70f), 0.5f);
+		DrawLabel(Trouble.IsEmpty() ? FString(Mount->GetSpec().Title) : Trouble, 15, 1020.0f, 911.0f, Trouble.IsEmpty() ? Brass : Alarm, 0.5f);
+		DrawLabel(TEXT("W: тяга   S: тормоз   A, D: поворот"), 12, 1020.0f, 938.0f, Normal, 0.5f);
+		DrawLabel(TEXT("Пробел: вверх   Ctrl: вниз   E: сойти на земле"), 12, 1020.0f, 957.0f, Normal, 0.5f);
+	}
+	else if (Mount)
 	{
 		const bool bMotor = Mount->GetKind() == EHoeMountKind::Motor;
 		const FString Trouble = Mount->GetTroubleText();
@@ -611,10 +629,10 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		Y += DrawLabel(Toast.Text, 13, 40.0f, Y, Color, 0.0f, 560.0f) + 12.0f;
 	}
 
-	// Пассажиру парома: куда идёт судно и когда придёт.
-	if (const AHoeFerry* Ferry = AHoeFerry::FindUnder(&Character))
+	// Пассажиру парома и лайнера: куда идёт судно и когда придёт.
+	if (const AHoeVessel* Vessel = AHoeVessel::FindUnder(&Character))
 	{
-		const FString Text = Ferry->GetBoardText();
+		const FString Text = Vessel->GetBoardText();
 		const float Width = MeasureLabel(Text, 16).X + 60.0f;
 		DrawPlate(TEXT("Plate"), 960.0f - Width * 0.5f, 786.0f, Width, 0.5f);
 		DrawLabel(Text, 16, 960.0f, 800.0f, Brass, 0.5f);

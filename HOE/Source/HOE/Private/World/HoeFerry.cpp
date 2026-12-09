@@ -4,15 +4,12 @@
 #include "Components/HoeHealthComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Economy/HoeSocialEconomyComponent.h"
-#include "Interaction/HoeBench.h"
 #include "Security/HoeAntiCheatSubsystem.h"
-#include "Visual/HoeArtKit.h"
 #include "Visual/HoeSmokeTrailComponent.h"
 #include "Visual/HoePaletteHelper.h"
 #include "World/HoeDistrictMap.h"
 #include "World/HoeWorldClock.h"
 
-#include "Components/CapsuleComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -21,9 +18,6 @@
 #include "EngineUtils.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/GameStateBase.h"
-#include "GameFramework/PlayerController.h"
-#include "GameFramework/PlayerState.h"
 #include "Materials/MaterialInterface.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
@@ -64,52 +58,24 @@ namespace
 		{ -545.0, -45.0, TopZ, -90.0 }, { -545.0, 45.0, TopZ, 90.0 }, { -915.0, 0.0, TopZ, 180.0 },
 	};
 
-	UStaticMeshComponent* MakePart(AActor* Owner, const FName Name, const FVector& At, double Yaw = 0.0)
-	{
-		UStaticMeshComponent* Part = Owner->CreateDefaultSubobject<UStaticMeshComponent>(Name);
-		Part->SetupAttachment(Owner->GetRootComponent());
-		Part->SetMobility(EComponentMobility::Movable);
-		Part->SetRelativeLocationAndRotation(At, FRotator(0.0, Yaw, 0.0));
-		Part->SetCollisionProfileName(TEXT("BlockAll"));
-		Part->SetCanEverAffectNavigation(false);
-		return Part;
-	}
-
 	void Dress(UStaticMeshComponent* Part, const TCHAR* Model)
 	{
 		if (Part && !Part->GetStaticMesh())
 		{
-			Part->SetStaticMesh(FHoeArtKit::Load(Part->GetWorld(), Model));
+			Part->SetStaticMesh(AHoeVessel::LoadKit(Model));
 		}
-	}
-
-	double HalfHeight(const ACharacter& Char)
-	{
-		return Char.GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	}
 }
 
 AHoeFerry::AHoeFerry()
 {
-	// Место считают обе стороны сами; репликация нужна только скамьям, которые к нему прикреплены.
-	bReplicates = true;
-	bAlwaysRelevant = true;
-	SetReplicatingMovement(false);
-	PrimaryActorTick.bCanEverTick = true;
-	PrimaryActorTick.TickGroup = TG_PrePhysics;
-#if WITH_EDITORONLY_DATA
-	bIsSpatiallyLoaded = false;
-#endif
-
-	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
-	RootComponent->SetMobility(EComponentMobility::Movable);
-	Hull = MakePart(this, TEXT("Hull"), FVector::ZeroVector);
-	Gangway = MakePart(this, TEXT("Gangway"), FVector(GateX, 385.0, DeckZ + 35.0), 90.0);
+	Hull = MakePart(TEXT("Hull"), FVector::ZeroVector);
+	Gangway = MakePart(TEXT("Gangway"), FVector(GateX, 385.0, DeckZ + 35.0), 90.0);
 	for (const double Side : { -1.0, 1.0 })
 	{
 		const TCHAR* Suffix = Side < 0.0 ? TEXT("Left") : TEXT("Right");
-		Gates.Add(MakePart(this, *FString::Printf(TEXT("Gate%s"), Suffix), FVector(GateX, Side * GateY, DeckZ + 5.0)));
-		UStaticMeshComponent* Wheel = MakePart(this, *FString::Printf(TEXT("Wheel%s"), Suffix), WheelAt * FVector(1.0, Side, 1.0));
+		Gates.Add(MakePart(*FString::Printf(TEXT("Gate%s"), Suffix), FVector(GateX, Side * GateY, DeckZ + 5.0)));
+		UStaticMeshComponent* Wheel = MakePart(*FString::Printf(TEXT("Wheel%s"), Suffix), WheelAt * FVector(1.0, Side, 1.0));
 		Wheel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Wheels.Add(Wheel);
 	}
@@ -134,15 +100,15 @@ AHoeFerry::AHoeFerry()
 void AHoeFerry::BeginPlay()
 {
 	Super::BeginPlay();
-	Dress(Hull, TEXT("SM_Kit_Ferry"));
-	Dress(Gangway, TEXT("SM_Kit_FerryGangway"));
+	Dress(Hull, TEXT("Ferry"));
+	Dress(Gangway, TEXT("FerryGangway"));
 	for (UStaticMeshComponent* Gate : Gates)
 	{
-		Dress(Gate, TEXT("SM_Kit_FerryGate"));
+		Dress(Gate, TEXT("FerryGate"));
 	}
 	for (UStaticMeshComponent* Wheel : Wheels)
 	{
-		Dress(Wheel, TEXT("SM_Kit_FerryWheel"));
+		Dress(Wheel, TEXT("FerryWheel"));
 	}
 	if (GetNetMode() != NM_DedicatedServer)
 	{
@@ -157,22 +123,9 @@ void AHoeFerry::BeginPlay()
 	}
 	if (HasAuthority())
 	{
-		SpawnBenches();
-	}
-}
-
-void AHoeFerry::SpawnBenches()
-{
-	for (const FBenchSpot& Spot : Benches)
-	{
-		FActorSpawnParameters Params;
-		Params.ObjectFlags |= RF_Transient;
-		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-		if (AHoeBench* Bench = GetWorld()->SpawnActor<AHoeBench>(GetActorLocation(), FRotator::ZeroRotator, Params))
+		for (const FBenchSpot& Spot : Benches)
 		{
-			Bench->AttachToActor(this, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-			Bench->SetActorRelativeLocation(FVector(Spot.X, Spot.Y, Spot.Z));
-			Bench->SetActorRelativeRotation(FRotator(0.0, Spot.Yaw, 0.0));
+			SpawnBench(FVector(Spot.X, Spot.Y, Spot.Z), Spot.Yaw);
 		}
 	}
 }
@@ -289,18 +242,7 @@ void AHoeFerry::Tick(float DeltaSeconds)
 	{
 		Depart(Stop, IsEmptyRun(GetSlot(Now)));           // до сдвига: кто остаётся, сходит на причал
 	}
-	const FTransform Old = GetActorTransform();
-	const FTransform New = PoseAt(State);
-	const double Step = FVector::Dist(Old.GetLocation(), New.GetLocation());
-	if (!New.Equals(Old, 0.001))
-	{
-		SetActorTransform(New, false, nullptr, ETeleportType::TeleportPhysics);
-		if (bPlaced)
-		{
-			Carry(Old, New);
-		}
-	}
-	SpeedCm = bPlaced && DeltaSeconds > UE_SMALL_NUMBER ? static_cast<float>(FMath::Min(Step / DeltaSeconds, 20000.0)) : 0.0f;
+	MoveTo(PoseAt(State), bPlaced, DeltaSeconds);
 
 	if (State.Stop != Stop || !bPlaced)
 	{
@@ -320,82 +262,21 @@ void AHoeFerry::Tick(float DeltaSeconds)
 	if (GetNetMode() != NM_DedicatedServer)
 	{
 		// Колёса крутятся не быстрее, чем глаз успевает за плицами.
-		WheelAngle = FMath::Fmod(WheelAngle + FMath::RadiansToDegrees(FMath::Min(SpeedCm, 900.0f) / WheelRadius) * DeltaSeconds, 360.0);
+		WheelAngle = FMath::Fmod(WheelAngle + FMath::RadiansToDegrees(FMath::Min(GetSpeedCm(), 900.0f) / WheelRadius) * DeltaSeconds, 360.0);
 		for (UStaticMeshComponent* Wheel : Wheels)
 		{
 			Wheel->SetRelativeRotation(FRotator(-WheelAngle, 0.0, 0.0));
 		}
 		for (UHoeSmokeTrailComponent* Trail : Smoke)
 		{
-			Trail->SetPower(0.15f + SpeedCm / 2000.0f);
+			Trail->SetPower(0.15f + GetSpeedCm() / 2000.0f);
 		}
 	}
 }
 
-TArray<ACharacter*> AHoeFerry::GetPlayers() const
+bool AHoeFerry::Holds(const FVector& Local) const
 {
-	TArray<ACharacter*> Players;
-	if (const AGameStateBase* GameState = GetWorld()->GetGameState())
-	{
-		for (const APlayerState* Player : GameState->PlayerArray)
-		{
-			if (ACharacter* Char = Player ? Cast<ACharacter>(Player->GetPawn()) : nullptr)
-			{
-				Players.Add(Char);
-			}
-		}
-	}
-	return Players;
-}
-
-bool AHoeFerry::IsAboard(const FVector& Location) const
-{
-	const FVector Local = GetActorTransform().InverseTransformPosition(Location);
 	return FMath::Abs(Local.X) < 2330.0 && FMath::Abs(Local.Y) < 480.0 && Local.Z > DeckZ && Local.Z < 1800.0;
-}
-
-AHoeFerry* AHoeFerry::FindUnder(const AActor* Character)
-{
-	if (Character)
-	{
-		for (TActorIterator<AHoeFerry> It(Character->GetWorld()); It; ++It)
-		{
-			if (It->IsAboard(Character->GetActorLocation()))
-			{
-				return *It;
-			}
-		}
-	}
-	return nullptr;
-}
-
-void AHoeFerry::Carry(const FTransform& Old, const FTransform& New)
-{
-	const double Turn = FMath::FindDeltaAngleDegrees(Old.Rotator().Yaw, New.Rotator().Yaw);
-	for (ACharacter* Char : GetPlayers())
-	{
-		// Сидящего уже сдвинула скамья, стоящего и прыгающего переносит паром: без проверки столкновений, все едут вместе.
-		const bool bSeated = Char->GetAttachParentActor() && Char->GetAttachParentActor()->GetAttachParentActor() == this;
-		const FVector Local = Old.InverseTransformPosition(Char->GetActorLocation());
-		const bool bStands = !Char->GetAttachParentActor() && FMath::Abs(Local.X) < 2330.0 && FMath::Abs(Local.Y) < 480.0 && Local.Z > DeckZ && Local.Z < 1800.0;
-		if (!bSeated && !bStands)
-		{
-			continue;
-		}
-		if (bStands)
-		{
-			Char->SetActorLocationAndRotation(New.TransformPosition(Local), Char->GetActorRotation() + FRotator(0.0, Turn, 0.0), false, nullptr, ETeleportType::TeleportPhysics);
-			if (UCharacterMovementComponent* Move = Char->GetCharacterMovement())
-			{
-				Move->Velocity = FRotator(0.0, Turn, 0.0).RotateVector(Move->Velocity);
-				Move->SaveBaseLocation();       // иначе движок перенёс бы ещё раз
-			}
-		}
-		if (APlayerController* Player = Cast<APlayerController>(Char->GetController()); Player && Player->IsLocalController())
-		{
-			Player->SetControlRotation(Player->GetControlRotation() + FRotator(0.0, Turn, 0.0));
-		}
-	}
 }
 
 void AHoeFerry::ShowDock()
@@ -425,16 +306,7 @@ void AHoeFerry::PutAshore(ACharacter& Char, EHoeFerryStop At, const FColor& Colo
 	{
 		return;
 	}
-	if (AHoeBench* Bench = AHoeBench::FindUnder(&Char))
-	{
-		Bench->Interact(&Char);
-	}
-	if (UCharacterMovementComponent* Move = Char.GetCharacterMovement())
-	{
-		Move->StopMovementImmediately();
-	}
-	Char.SetActorLocation(Landing + FVector(0.0, 0.0, HalfHeight(Char) + 5.0), false, nullptr, ETeleportType::TeleportPhysics);
-	UHoeAntiCheatSubsystem::NotifyLegalTeleport(&Char, TEXT("Ferry"));
+	Place(Char, Landing, TEXT("Ferry"));
 	AHoeCharacter::NotifyActorToast(&Char, ToastKey, 5.0f, Color, Text);
 }
 

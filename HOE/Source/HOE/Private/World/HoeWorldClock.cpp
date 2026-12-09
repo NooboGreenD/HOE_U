@@ -172,11 +172,16 @@ double AHoeWorldClock::GetSunAngle() const
 	return 180.0 + 180.0 * FMath::Fmod(Hour - SunsetHour + 24.0, 24.0) / (24.0 - SunsetHour + SunriseHour);
 }
 
-bool AHoeWorldClock::IsTideAt(double WorldDays)
+bool AHoeWorldClock::IsMillDayAt(double WorldDays)
 {
 	// Ночь после одиннадцатого дня относится к нему, поэтому счёт идёт от восхода.
 	const double FromSunrise = WorldDays - SunriseHour / 24.0;
-	return FromSunrise >= 0.0 && GetMillDay(FromSunrise) == DaysInMill && GetHourOf(FromSunrise) >= TideFromHour - SunriseHour;
+	return FromSunrise >= 0.0 && GetMillDay(FromSunrise) == DaysInMill;
+}
+
+bool AHoeWorldClock::IsTideAt(double WorldDays)
+{
+	return IsMillDayAt(WorldDays) && GetHourOf(WorldDays - SunriseHour / 24.0) >= TideFromHour - SunriseHour;
 }
 
 EHoeResonanceState AHoeWorldClock::GetScheduledResonance(double WorldDays)

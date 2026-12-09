@@ -33,6 +33,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE")
 	double GetGroundZ(double X, double Y) const;
 
+	/** Расчистить круг: ближе RadiusCm ничего не растёт. Для скриптов редактора, карту потом надо сохранить. */
+	UFUNCTION(BlueprintCallable, Category = "HOE")
+	bool ClearAround(const FVector2D& Center, double RadiusCm);
+
 	void Store(const FVector2D& InOrigin, double InCellCm, int32 InSizeX, int32 InSizeY, const TArray<float>& HeightsCm,
 		const TArray<uint8>& InForest, const TArray<uint8>& InClear, const TArray<uint8>& InBiome);
 

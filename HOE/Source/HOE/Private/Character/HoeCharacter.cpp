@@ -52,7 +52,7 @@
 #include "Interaction/HoeContractBoard.h"
 #include "Train/HoeDriverSeat.h"
 #include "Interaction/HoeBench.h"
-#include "World/HoeFerry.h"
+#include "World/HoeVessel.h"
 #include "Train/HoeTrainMap.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Contracts/HoeSurveyBeacon.h"
@@ -63,6 +63,7 @@
 #include "Train/HoeTrainSegment.h"
 #include "Train/HoeVwsCompartmentComponent.h"
 #include "Transport/HoeRentYard.h"
+#include "World/HoeAirMast.h"
 #include "Zone/HoeBotSwarm.h"
 #include "Zone/HoeShardSubsystem.h"
 #include "Zone/HoeStressTest.h"
@@ -291,14 +292,14 @@ void AHoeCharacter::BaseChange()
 			}
 		}
 	}
-	else if (AHoeFerry* Ferry = Cast<AHoeFerry>(BaseActor))
+	else if (AHoeVessel* Vessel = Cast<AHoeVessel>(BaseActor))
 	{
-		// Паром сам переносит пассажиров в своём тике: шаг и камера считаются после него.
+		// Судно само переносит пассажиров в своём тике: шаг и камера считаются после него.
 		bOnTrainDeck = false;
-		GetCharacterMovement()->AddTickPrerequisiteActor(Ferry);
+		GetCharacterMovement()->AddTickPrerequisiteActor(Vessel);
 		if (CameraBoom)
 		{
-			CameraBoom->AddTickPrerequisiteActor(Ferry);
+			CameraBoom->AddTickPrerequisiteActor(Vessel);
 			CameraBoom->AddTickPrerequisiteComponent(GetCharacterMovement());
 			CameraBoom->bEnableCameraLag = false;
 		}
@@ -598,11 +599,11 @@ void AHoeCharacter::Jump()
 		Seat->HandleWhistleInput();
 		return;
 	}
-	if (const AHoeFerry* Ferry = AHoeFerry::FindUnder(this); Ferry && Ferry->IsFast())
+	if (const AHoeVessel* Vessel = AHoeVessel::FindUnder(this); Vessel && Vessel->IsFast())
 	{
 		return;
 	}
-	if (Mount && Mount->GetKind() == EHoeMountKind::Motor)
+	if (Mount && !Mount->IsAnimal())
 	{
 		return;
 	}
@@ -831,8 +832,8 @@ void AHoeCharacter::OnParry(const FInputActionValue& Value)
 
 void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 {
-	const AHoeFerry* Ferry = AHoeFerry::FindUnder(this);
-	if (!Mount && !AHoeDriverSeat::FindUnder(this) && !AHoeBench::FindUnder(this) && !(Ferry && Ferry->IsFast()))
+	const AHoeVessel* Vessel = AHoeVessel::FindUnder(this);
+	if (!Mount && !AHoeDriverSeat::FindUnder(this) && !AHoeBench::FindUnder(this) && !(Vessel && Vessel->IsFast()))
 	{
 		Combat->TryDodge(GetLastMovementInputVector());
 	}
@@ -939,6 +940,12 @@ void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoe
 	if (AHoeRentYard* Yard = Cast<AHoeRentYard>(Target))
 	{
 		Yard->Serve(*this, Id);
+		return;
+	}
+
+	if (AHoeFlyerDesk* FlyerDesk = Cast<AHoeFlyerDesk>(Target))
+	{
+		FlyerDesk->Serve(*this, Id);
 		return;
 	}
 

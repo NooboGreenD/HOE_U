@@ -11,6 +11,8 @@
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
 #include "Transport/HoeMount.h"
+#include "World/HoeAirMast.h"
+#include "World/HoeAirship.h"
 #include "World/HoeFerry.h"
 
 #include "Engine/Texture2D.h"
@@ -33,7 +35,8 @@ namespace
 	const FLinearColor MapPaper(0.80f, 0.70f, 0.50f);
 
 	constexpr EHoeMapMarkKind Legend[] = { EHoeMapMarkKind::Train, EHoeMapMarkKind::Station, EHoeMapMarkKind::Town, EHoeMapMarkKind::Village, EHoeMapMarkKind::Shard,
-		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Ferry, EHoeMapMarkKind::Mount, EHoeMapMarkKind::Goal };
+		EHoeMapMarkKind::Craft, EHoeMapMarkKind::Landmark, EHoeMapMarkKind::Ferry, EHoeMapMarkKind::AirMast, EHoeMapMarkKind::Airship,
+		EHoeMapMarkKind::Mount, EHoeMapMarkKind::Goal };
 
 	TSharedPtr<FSlateImageBrush> MakeBrush(const TCHAR* Name, const FVector2D& Size)
 	{
@@ -43,7 +46,7 @@ namespace
 
 	bool IsMainMark(EHoeMapMarkKind Kind)
 	{
-		return Kind == EHoeMapMarkKind::Station || Kind == EHoeMapMarkKind::Train || Kind == EHoeMapMarkKind::Ferry || Kind == EHoeMapMarkKind::Goal;
+		return Kind == EHoeMapMarkKind::Station || Kind == EHoeMapMarkKind::Train || Kind == EHoeMapMarkKind::Ferry || Kind == EHoeMapMarkKind::Airship || Kind == EHoeMapMarkKind::Goal;
 	}
 
 	/** Издали такие метки слились бы в пятно. */
@@ -71,6 +74,22 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 		if (Map.HasMap() && Map.GetDistanceTo(Place) <= 0.0)
 		{
 			Out.Add({ It->GetBoardText(), EHoeMapMarkKind::Ferry, Place });
+		}
+	}
+	for (TActorIterator<AHoeAirMast> It(&World); It; ++It)
+	{
+		const FVector2D Place(It->GetActorLocation());
+		if (Map.HasMap() && Map.GetDistanceTo(Place) <= 0.0)
+		{
+			Out.Add({ TEXT("Мачта: ") + It->Title, EHoeMapMarkKind::AirMast, Place });
+		}
+	}
+	for (TActorIterator<AHoeAirship> It(&World); It; ++It)
+	{
+		const FVector2D Place(It->GetActorLocation());
+		if (Map.HasMap() && Map.GetDistanceTo(Place) <= 0.0)
+		{
+			Out.Add({ It->GetBoardText(), EHoeMapMarkKind::Airship, Place });
 		}
 	}
 	if (Map.IsSeaSheet())
@@ -101,10 +120,13 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 	}
 	// Только свой и только когда с него сошли.
 	const APlayerController* Player = World.GetFirstPlayerController();
-	const AHoeMount* Mount = AHoeMount::FindRented(Player ? Cast<AHoeCharacter>(Player->GetPawn()) : nullptr);
-	if (Mount && !Mount->GetRider() && (!Map.HasMap() || Map.GetDistanceTo(FVector2D(Mount->GetActorLocation())) <= 0.0))
+	const AHoeCharacter* Owner = Player ? Cast<AHoeCharacter>(Player->GetPawn()) : nullptr;
+	for (const AHoeMount* Mount : { AHoeMount::FindRented(Owner), AHoeMount::FindFlyer(Owner) })
 	{
-		Out.Add({ Mount->GetSpec().Title, EHoeMapMarkKind::Mount, FVector2D(Mount->GetActorLocation()) });
+		if (Mount && !Mount->GetRider() && (!Map.HasMap() || Map.GetDistanceTo(FVector2D(Mount->GetActorLocation())) <= 0.0))
+		{
+			Out.Add({ Mount->GetSpec().Title, EHoeMapMarkKind::Mount, FVector2D(Mount->GetActorLocation()) });
+		}
 	}
 	return Out;
 }
@@ -122,6 +144,8 @@ const TCHAR* HoeMap::GetArt(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Craft:    return TEXT("MapCraft");
 		case EHoeMapMarkKind::Ferry:    return TEXT("MapFerry");
 		case EHoeMapMarkKind::Mount:    return TEXT("MapMount");
+		case EHoeMapMarkKind::Airship:  return TEXT("MapAirship");
+		case EHoeMapMarkKind::AirMast:  return TEXT("MapAirMast");
 		default:                    return TEXT("MapLandmark");
 	}
 }
@@ -139,6 +163,8 @@ const TCHAR* HoeMap::GetKindTitle(EHoeMapMarkKind Kind)
 		case EHoeMapMarkKind::Craft:    return TEXT("Промысел");
 		case EHoeMapMarkKind::Ferry:    return TEXT("Паром");
 		case EHoeMapMarkKind::Mount:    return TEXT("Ваш транспорт");
+		case EHoeMapMarkKind::Airship:  return TEXT("Лайнер");
+		case EHoeMapMarkKind::AirMast:  return TEXT("Причальная мачта");
 		default:                    return TEXT("Приметное место");
 	}
 }

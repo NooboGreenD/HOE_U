@@ -50,6 +50,8 @@ public:
 
 	/** Прилив Мельницы: с 18:00 одиннадцатого дня до 06:00, Резонанс на ступень выше. */
 	static bool IsTideAt(double WorldDays);
+	/** Одиннадцатый день, от рассвета до рассвета: нелётный (docs/22 §6). */
+	static bool IsMillDayAt(double WorldDays);
 	static EHoeResonanceState GetScheduledResonance(double WorldDays);
 
 	FString FormatTime() const;

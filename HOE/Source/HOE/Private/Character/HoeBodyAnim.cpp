@@ -251,7 +251,7 @@ void FHoeBodyProxy::PreUpdate(UAnimInstance* Instance, float DeltaSeconds)
 	const AHoeMount* Mount = bAlive ? Character->GetMount() : nullptr;
 	if (Mount)
 	{
-		Saddle = Mount->GetKind() == EHoeMountKind::Motor ? ESaddle::Levers : ESaddle::Astride;
+		Saddle = Mount->IsAnimal() ? ESaddle::Astride : ESaddle::Levers;
 	}
 	else if (SitAlpha <= 0.0f)
 	{

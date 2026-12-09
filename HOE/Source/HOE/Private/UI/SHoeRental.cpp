@@ -29,7 +29,7 @@ FString SHoeRental::MakeSignature(const AHoeCharacter& Owner) const
 TSharedRef<SWidget> SHoeRental::BuildContent(AHoeCharacter& Owner)
 {
 	TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
-	for (int32 Index = 0; Index < static_cast<int32>(EHoeMountKind::Count); ++Index)
+	for (int32 Index = 0; Index < AHoeMount::RentKinds; ++Index)
 	{
 		Row->AddSlot()
 		.FillWidth(1.0f)
