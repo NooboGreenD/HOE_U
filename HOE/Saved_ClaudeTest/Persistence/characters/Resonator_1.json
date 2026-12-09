@@ -1,0 +1,110 @@
+{
+	"schema": "hoe_character_v1",
+	"saved_utc": "2026-12-09T01:53:58.870Z",
+	"reason": "WorldDeinitialize",
+	"slot_slug": "Resonator_1",
+	"callsign": "Резонатор #1",
+	"taint": 0,
+	"echo_path_active": false,
+	"active_tool": 0,
+	"mastery_xp": [
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0
+	],
+	"mastery_techniques": [
+		0,
+		0,
+		0
+	],
+	"pvp_flagged": false,
+	"pvp_insured": false,
+	"pvp_protected_item": "None",
+	"pvp_blood_bounty": 0,
+	"selected_recipe_id": "BrassRivets",
+	"items": [
+		{
+			"id": "ImplGrip-Common",
+			"count": 1
+		},
+		{
+			"id": "BrassScrap",
+			"count": 1
+		}
+	],
+	"gear":
+	{
+		"worn": [
+			{
+				"id": "",
+				"wear": 0
+			},
+			{
+				"id": "",
+				"wear": 0
+			},
+			{
+				"id": "",
+				"wear": 0
+			},
+			{
+				"id": "",
+				"wear": 0
+			},
+			{
+				"id": "",
+				"wear": 0
+			},
+			{
+				"id": "",
+				"wear": 0
+			},
+			{
+				"id": "",
+				"wear": 0
+			}
+		],
+		"used": [],
+		"implants": [],
+		"spare_in_hands": false
+	},
+	"factions": [
+		{
+			"faction_id": "TinkersGuild",
+			"rep": 0
+		},
+		{
+			"faction_id": "LatunSynod",
+			"rep": 0
+		}
+	],
+	"economy":
+	{
+		"wheels": 40,
+		"guild_id": 0,
+		"guild_name": "",
+		"active_contract_id": "",
+		"active_contract_progress": 0,
+		"completed_contracts_total": 0,
+		"selected_contract_cursor": 0,
+		"inbox": []
+	},
+	"vws_compartment":
+	{
+		"style": 0,
+		"unlocked_styles_mask": 1,
+		"trophy_mask": 0,
+		"stash_brass": 0,
+		"stash_vein": 0
+	},
+	"story_step": "Install"
+}
