@@ -322,11 +322,17 @@ FReply SHoeCell::OnMouseButtonDoubleClick(const FGeometry& MyGeometry, const FPo
 	return FReply::Handled();
 }
 
-void SHoeDesk::Init(AHoeCharacter* InCharacter, const FSimpleDelegate& InOnClose, const FString& Title, const FString& Keys)
+void SHoeDesk::InitBare(AHoeCharacter* InCharacter, const FSimpleDelegate& InOnClose)
 {
 	Character = InCharacter;
 	OnClose = InOnClose;
 	LastHealth = InCharacter->Health->GetCurrent();
+	Rebuild();
+}
+
+void SHoeDesk::Init(AHoeCharacter* InCharacter, const FSimpleDelegate& InOnClose, const FString& Title, const FString& Keys)
+{
+	InitBare(InCharacter, InOnClose);
 
 	ChildSlot
 	.HAlign(HAlign_Center)
@@ -382,7 +388,6 @@ void SHoeDesk::Init(AHoeCharacter* InCharacter, const FSimpleDelegate& InOnClose
 			]
 		]
 	];
-	Rebuild();
 }
 
 FString SHoeDesk::MakeSignature(const AHoeCharacter& Owner) const
@@ -522,6 +527,10 @@ void SHoeDesk::Tick(const FGeometry& AllottedGeometry, const double InCurrentTim
 		Signature = MakeSignature(*Owner);
 	}
 
+	if (!Message)
+	{
+		return;
+	}
 	TArray<FHoeHudToast> Toasts;
 	Owner->GatherActiveHudToasts(Toasts);
 	const FHoeHudToast* Newest = nullptr;

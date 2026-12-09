@@ -106,6 +106,10 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|VWS")
 	TObjectPtr<UHoeVwsCompartmentComponent> VwsCompartment;
 
+	/** Стартовая история и обучение (docs/45). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "HOE|Story")
+	TObjectPtr<class UHoeStoryComponent> Story;
+
 	/** Спринт 29 / F4.4: любой легальный импульс сообщает анти-читу окно повышенного порога скорости. */
 	virtual void LaunchCharacter(FVector LaunchVelocity, bool bXYOverride, bool bZOverride) override;
 	/** В кресле машиниста пробел даёт свисток. */

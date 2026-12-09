@@ -28,6 +28,11 @@
 #include "UI/HoeItemText.h"
 #include "UI/SHoeOutfit.h"
 #include "UI/SHoeHangar.h"
+#include "UI/SHoeTalk.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Story/HoeStoryComponent.h"
+#include "Story/HoeStoryPerson.h"
 #include "UI/SHoeRental.h"
 #include "UI/SHoeSurgery.h"
 #include "UI/SHoeWorkshop.h"
@@ -147,6 +152,45 @@ void AHoeHUD::CloseDesk()
 		HideWindow(Desk.ToSharedRef());
 		Desk.Reset();
 	}
+	StopTalkView();
+}
+
+void AHoeHUD::StartTalkView(const AHoeCharacter& Character, AActor& Person)
+{
+	const FVector Face = Person.GetActorLocation() + FVector(0.0, 0.0, 62.0);
+	const FVector Side = (Character.GetActorLocation() - Person.GetActorLocation()).GetSafeNormal2D();
+	// Лицо выше середины кадра: внизу лежит лист с ответами.
+	const FVector Eye = Face + Side * 150.0 + FVector(0.0, 0.0, 6.0);
+	FActorSpawnParameters Params;
+	Params.ObjectFlags |= RF_Transient;
+	TalkCamera = GetWorld()->SpawnActor<ACameraActor>(Eye, FRotator(-9.0, (-Side).Rotation().Yaw, 0.0), Params);
+	if (TalkCamera)
+	{
+		TalkCamera->GetCameraComponent()->SetFieldOfView(62.0f);
+		TalkCamera->GetCameraComponent()->SetConstraintAspectRatio(false);
+		// Вагон едет, камера вместе с ним.
+		TalkCamera->AttachToActor(&Person, FAttachmentTransformRules::KeepWorldTransform);
+		PlayerOwner->HiddenActors.AddUnique(GetOwningPawn());
+		PlayerOwner->SetViewTarget(TalkCamera);
+	}
+}
+
+void AHoeHUD::StopTalkView()
+{
+	if (!TalkCamera)
+	{
+		return;
+	}
+	if (PlayerOwner)
+	{
+		PlayerOwner->HiddenActors.Remove(GetOwningPawn());
+		if (PlayerOwner->GetViewTarget() == TalkCamera && GetOwningPawn())
+		{
+			PlayerOwner->SetViewTarget(GetOwningPawn());
+		}
+	}
+	TalkCamera->Destroy();
+	TalkCamera = nullptr;
 }
 
 bool AHoeHUD::OpenStand(AHoeInteractable& Stand)
@@ -174,6 +218,15 @@ bool AHoeHUD::OpenStand(AHoeInteractable& Stand)
 		if (AHoeFlyerDesk* Keeper = Cast<AHoeFlyerDesk>(&Stand))
 		{
 			OpenDesk(SNew(SHoeHangar, Character, Keeper).OnClose(OnClose));
+			return true;
+		}
+		if (AHoeStoryPerson* Person = Cast<AHoeStoryPerson>(&Stand))
+		{
+			// Собеседник должен быть в кадре.
+			const FVector Way = Person->GetActorLocation() - Character->GetActorLocation();
+			PlayerOwner->SetControlRotation(FRotator(-6.0, Way.Rotation().Yaw, 0.0));
+			OpenDesk(SNew(SHoeTalk, Character, Person).OnClose(OnClose));
+			StartTalkView(*Character, *Person);
 			return true;
 		}
 		if (Stand.IsA<AHoeInfirmaryTable>())
@@ -289,6 +342,10 @@ void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap, const AHoeDistrictMap* Sheet)
 		.FixedSheet(Sheet != nullptr)
 		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseMap));
 	ShowWindow(MapWindow.ToSharedRef());
+	if (const AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn))
+	{
+		Character->Story->NoteMapOpened();
+	}
 }
 
 void AHoeHUD::CloseMap()
@@ -553,7 +610,29 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 
 	// Справа вверху, под малой картой: взятое задание.
 	const AHoeDistrictMap* Map = FindDistrictMap();
-	const float NoteTop = Map && Map->HasMap() ? 452.0f : 36.0f;
+	float NoteTop = Map && Map->HasMap() ? 452.0f : 36.0f;
+	const auto DrawNote = [this, Scale, &NoteTop](const FString& Title, const FString& Goal, const FString& Hint, bool bReady)
+	{
+		// Записка на обрывке бумаги.
+		constexpr float NoteText = 340.0f;
+		const float TitleHeight = MeasureLabel(Title, 18, NoteText).Y;
+		const float GoalHeight = MeasureLabel(Goal, 13, NoteText).Y;
+		const float NoteHeight = TitleHeight + GoalHeight + (Hint.IsEmpty() ? 0.0f : MeasureLabel(Hint, 13, NoteText).Y + 8.0f) + 34.0f;
+		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.5f), GetAnchoredX(1503.0f, 1.0f), (NoteTop + 3.0f) * Scale, 384.0f * Scale, (NoteHeight + 3.0f) * Scale);
+		DrawArt(TEXT("Book"), 1500.0f, NoteTop, 384.0f, NoteHeight, 1.0f, 1.0f, 0.0f, FBox2D(FVector2D(0.60, 0.55), FVector2D(0.86, 0.55 + NoteHeight / 1250.0)));
+		DrawLabel(Title, 18, 1862.0f, NoteTop + 12.0f, HoeUiArt::Ink, 1.0f, NoteText);
+		DrawLabel(Goal, 13, 1862.0f, NoteTop + 18.0f + TitleHeight, bReady ? FLinearColor(0.24f, 0.065f, 0.008f) : HoeUiArt::Ink, 1.0f, NoteText);
+		if (!Hint.IsEmpty())
+		{
+			DrawLabel(Hint, 13, 1862.0f, NoteTop + 26.0f + TitleHeight + GoalHeight, FLinearColor(0.24f, 0.065f, 0.008f), 1.0f, NoteText);
+		}
+		NoteTop += NoteHeight + 14.0f;
+	};
+	if (Character.Story->IsRunning())
+	{
+		const FHoeStoryStepInfo& Info = HoeStory::GetInfo(Character.Story->GetStep());
+		DrawNote(Info.Quest, Info.Goal, Info.Hint, false);
+	}
 	const UHoeSocialEconomyComponent& Econ = *Character.Economy;
 	if (!Econ.GetActiveContractId().IsEmpty())
 	{
@@ -564,14 +643,7 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		const FString Goal = bReady ? FString(TEXT("Готово, сдайте в кассу контрактов"))
 			: bKnown ? FHoeContractLibrary::FormatRequirement(Contract, Econ.GetActiveContractProgress(), Character.Inventory)
 			: FString::Printf(TEXT("Счёт: %d"), Econ.GetActiveContractProgress());
-		// Записка на обрывке бумаги.
-		constexpr float NoteText = 340.0f;
-		const float TitleHeight = MeasureLabel(ContractTitle, 18, NoteText).Y;
-		const float NoteHeight = TitleHeight + MeasureLabel(Goal, 13, NoteText).Y + 34.0f;
-		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.5f), GetAnchoredX(1503.0f, 1.0f), (NoteTop + 3.0f) * Scale, 384.0f * Scale, (NoteHeight + 3.0f) * Scale);
-		DrawArt(TEXT("Book"), 1500.0f, NoteTop, 384.0f, NoteHeight, 1.0f, 1.0f, 0.0f, FBox2D(FVector2D(0.60, 0.55), FVector2D(0.86, 0.55 + NoteHeight / 1250.0)));
-		DrawLabel(ContractTitle, 18, 1862.0f, NoteTop + 12.0f, HoeUiArt::Ink, 1.0f, NoteText);
-		DrawLabel(Goal, 13, 1862.0f, NoteTop + 18.0f + TitleHeight, bReady ? FLinearColor(0.24f, 0.065f, 0.008f) : HoeUiArt::Ink, 1.0f, NoteText);
+		DrawNote(ContractTitle, Goal, FString(), bReady);
 	}
 
 	// Слева вверху: только то, что требует внимания, под ним лента сообщений.
@@ -645,6 +717,10 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 		NextTargetCheck = Now + 0.15;
 		const UHoeInteractableRegistry* Registry = GetWorld()->GetSubsystem<UHoeInteractableRegistry>();
 		AHoeInteractable* Target = AHoeBench::FindUnder(&Character);
+		if (!Target)
+		{
+			Target = Character.Story->FindAwaited(300.0);
+		}
 		if (!Target && Registry)
 		{
 			Target = Registry->FindNearest(Character.GetActorLocation(), 300.0f);
@@ -1077,6 +1153,25 @@ void AHoeHUD::DrawMinimap(const APawn& Pawn)
 		}
 		const double Along = FMath::Min(Distance, MinimapReachCm * 0.97);
 		DrawIcon(HoeMap::GetArt(Item.Kind), Middle + Offset.GetSafeNormal() * Along * PixelsPerCm, Distance > Along ? 20.0f : 26.0f, 0.0f);
+	}
+	const AHoeCharacter* Seeker = Cast<AHoeCharacter>(&Pawn);
+	FVector2D Area;
+	double AreaRadius = 0.0;
+	if (Seeker && Seeker->Story->GetSearchArea(Area, AreaRadius) && !Map->IsSeaSheet())
+	{
+		const FVector2D Offset = Area - Here;
+		const double ReachSq = FMath::Square(MinimapReachCm * 0.98);
+		for (int32 Index = 0; Index < Sides; ++Index)
+		{
+			const FVector2D A = Offset + Edge(Index) * AreaRadius;
+			const FVector2D B = Offset + Edge(Index + 1) * AreaRadius;
+			if (A.SizeSquared() < ReachSq && B.SizeSquared() < ReachSq)
+			{
+				const FVector2D From = Middle + A * PixelsPerCm;
+				const FVector2D To = Middle + B * PixelsPerCm;
+				DrawLine(From.X, From.Y, To.X, To.Y, FLinearColor(0.75f, 0.03f, 0.02f), 3.0f * Scale);
+			}
+		}
 	}
 	DrawIcon(TEXT("MapPlayer"), Middle, 30.0f, Pawn.GetViewRotation().Yaw + 90.0f);
 

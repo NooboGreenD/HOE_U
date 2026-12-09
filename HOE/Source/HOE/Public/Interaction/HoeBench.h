@@ -30,6 +30,9 @@ public:
 protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
+	/** Посадить на место Index (сервер). false: место занято. */
+	bool SeatAt(ACharacter& Char, int32 Index);
+
 private:
 	UFUNCTION()
 	void OnRep_Sitters(const TArray<ACharacter*>& Old);

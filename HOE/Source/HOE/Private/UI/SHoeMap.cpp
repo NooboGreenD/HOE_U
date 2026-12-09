@@ -1,5 +1,6 @@
 #include "UI/SHoeMap.h"
 #include "UI/HoeUiArt.h"
+#include "Story/HoeStoryComponent.h"
 
 #include "Character/HoeCharacter.h"
 #include "Components/HoeHealthComponent.h"
@@ -412,6 +413,21 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 			Points.Add(FVector2f(View.ToLocal(Point)));
 		}
 		FSlateDrawElement::MakeLines(Out, Layer + 5, Geometry.ToPaintGeometry(), Points, ESlateDrawEffect::None, FLinearColor(0.95f, 0.50f, 0.05f), true, 6.0f);
+	}
+	// Район поиска обведён от руки: точной метки у задания нет.
+	const UHoeStoryComponent* Story = Owner->FindComponentByClass<UHoeStoryComponent>();
+	FVector2D Area;
+	double AreaRadius = 0.0;
+	if (Story && Story->GetSearchArea(Area, AreaRadius) && !Data->IsSeaSheet() && Data->GetDistanceTo(Area) <= 0.0)
+	{
+		const double Reach = FMath::Max(46.0, AreaRadius * View.Scale);
+		Points.Reset();
+		for (int32 Corner = 0; Corner <= 50; ++Corner)
+		{
+			const double Angle = UE_DOUBLE_TWO_PI * Corner / 48.0;
+			Points.Add(FVector2f(View.ToLocal(Area) + FVector2D(FMath::Cos(Angle), FMath::Sin(Angle)) * (Reach + Corner * 0.12)));
+		}
+		FSlateDrawElement::MakeLines(Out, Layer + 8, Geometry.ToPaintGeometry(), Points, ESlateDrawEffect::None, FLinearColor(0.62f, 0.03f, 0.02f), true, 5.0f);
 	}
 	const AHoeTrainSegment* Train = WallMap.IsValid() ? WallMap->GetTrainSegment() : nullptr;
 	const FString Destination = Train ? Train->GetDestination() : FString();

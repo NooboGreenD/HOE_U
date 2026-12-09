@@ -81,6 +81,9 @@ public:
 
 protected:
 	void Init(AHoeCharacter* InCharacter, const FSimpleDelegate& InOnClose, const FString& Title, const FString& Keys);
+	/** Без стола: наследник сам раскладывает окно и создаёт Holder. */
+	void InitBare(AHoeCharacter* InCharacter, const FSimpleDelegate& InOnClose);
+	void Close() { OnClose.ExecuteIfBound(); }
 
 	/** Собрать содержимое заново. Вызывается, когда меняется отпечаток данных. */
 	virtual TSharedRef<SWidget> BuildContent(AHoeCharacter& Owner) = 0;
@@ -94,12 +97,12 @@ protected:
 
 	TWeakObjectPtr<AHoeCharacter> Character;
 	TArray<FHoeBookAction> Actions;
+	TSharedPtr<SBox> Holder;
 
-private:
 	FReply RunAction(int32 Index);
 
+private:
 	FSimpleDelegate OnClose;
-	TSharedPtr<SBox> Holder;
 	TSharedPtr<STextBlock> Message;
 	FString Signature;
 	double NextRefresh = 0.0;

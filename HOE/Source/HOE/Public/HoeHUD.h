@@ -50,6 +50,13 @@ private:
 	/** Сумка, верстак или операционная: открыта бывает одна. */
 	void OpenDesk(const TSharedRef<SHoeDesk>& Window);
 	void CloseDesk();
+	/** Разговор: собеседник крупно, свой персонаж не заслоняет его. */
+	void StartTalkView(const AHoeCharacter& Character, AActor& Person);
+	void StopTalkView();
+
+	UPROPERTY(Transient)
+	TObjectPtr<class ACameraActor> TalkCamera;
+
 	/** Персонаж, которому можно показать окно, или nullptr. */
 	AHoeCharacter* GetWindowOwner() const;
 	/** WallMap: карта путей в вагоне, по ней выбирают станцию. Sheet: лист, который не меняется по месту игрока. Без них обычная карта. */

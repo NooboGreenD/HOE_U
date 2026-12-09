@@ -13,6 +13,7 @@
 #include "Economy/HoeSocialEconomyComponent.h"
 #include "PvP/HoePvpTerritoryComponent.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Story/HoeStoryComponent.h"
 #include "Train/HoeVwsCompartmentComponent.h"
 #include "Transport/HoeMount.h"
 #include "World/HoeBiomeManager.h"
@@ -274,6 +275,9 @@ TSharedPtr<FJsonObject> UHoePersistenceSubsystem::BuildCharacterSnapshotObject(c
 	{
 		Root->SetNumberField(TEXT("flyer_feed"), Flyer->GetFeed());
 	}
+
+	// Шаг стартовой истории. Без этого поля профиль старше неё, обучение ему не нужно.
+	Root->SetStringField(TEXT("story_step"), Character->Story->GetStepCode());
 
 	if (OutSlotSlug)
 	{
@@ -551,6 +555,10 @@ bool UHoePersistenceSubsystem::ApplyCharacterSnapshotObject(AHoeCharacter* Chara
 			AHoeMount::SpawnRented(*Character, MountKind, FMath::Min(static_cast<float>(SecondsLeft), AHoeMount::MaxRentSeconds), FMath::Max(0, static_cast<int32>(DepositNum)), nullptr);
 		}
 	}
+
+	FString StoryStep;
+	Root->TryGetStringField(TEXT("story_step"), StoryStep);
+	Character->Story->RestoreCode(StoryStep);
 
 	double FlyerFeed = 0.0;
 	if (Root->TryGetNumberField(TEXT("flyer_feed"), FlyerFeed) && !AHoeMount::FindFlyer(Character))

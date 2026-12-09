@@ -17,6 +17,7 @@
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "PvP/HoeLootSatchel.h"
 #include "Settings/HoeCombatSettings.h"
+#include "Story/HoeStoryComponent.h"
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeVwsCompartmentComponent.h"
 
@@ -394,6 +395,8 @@ bool UHoeInventoryComponent::CanDo(EHoeItemAction Action, const FHoeItemRef& Ref
 		return false;
 	}
 	const bool bInBag = Ref.Store == EHoeItemStore::Bag || Ref.Store == EHoeItemStore::Used;
+	const UHoeStoryComponent* Story = GetOwner()->FindComponentByClass<UHoeStoryComponent>();
+	const bool bForStory = Story && Story->KeepsItem(Ref.Id);
 
 	switch (Action)
 	{
@@ -418,6 +421,11 @@ bool UHoeInventoryComponent::CanDo(EHoeItemAction Action, const FHoeItemRef& Ref
 
 		case EHoeItemAction::Drop:
 		case EHoeItemAction::DropAll:
+			if (bInBag && bForStory)
+			{
+				OutReason = TEXT("Эта вещь нужна для задания");
+				return false;
+			}
 			return bInBag;
 
 		case EHoeItemAction::Repair:
@@ -447,6 +455,11 @@ bool UHoeInventoryComponent::CanDo(EHoeItemAction Action, const FHoeItemRef& Ref
 			if (!Def || !bInBag || (!Def->IsGear() && !Def->bImplant))
 			{
 				OutReason = TEXT("Это не разбирают");
+				return false;
+			}
+			if (bForStory)
+			{
+				OutReason = TEXT("Эта вещь нужна для задания");
 				return false;
 			}
 			if (!IsStandNear(AHoeCraftingBench::StaticClass()))

@@ -84,10 +84,20 @@ void AHoeBench::Interact(APawn* Interactor)
 	}
 	if (Best != INDEX_NONE)
 	{
-		Sitters[Best] = Char;
-		Seat(Char, Best);
-		ForceNetUpdate();
+		SeatAt(*Char, Best);
 	}
+}
+
+bool AHoeBench::SeatAt(ACharacter& Char, int32 Index)
+{
+	if (!Sitters.IsValidIndex(Index) || Sitters[Index])
+	{
+		return false;
+	}
+	Sitters[Index] = &Char;
+	Seat(&Char, Index);
+	ForceNetUpdate();
+	return true;
 }
 
 void AHoeBench::Release(int32 Index)

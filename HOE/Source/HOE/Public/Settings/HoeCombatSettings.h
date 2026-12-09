@@ -149,6 +149,8 @@ public:
 	// --- Сохранение персонажа и мира / Persistence (docs/05 §3, §5, спринт 16) ---
 	/** Автозагрузка и автосохранение JSONB-снапшотов в Saved/Persistence/ между сессиями PIE и Standalone. */
 	UPROPERTY(EditAnywhere, Config, Category = "Persistence") bool bEnableAutoPersistence = true;
+	/** Новый персонаж начинает со стартовой истории в лазарете (docs/45). Выключить: сразу обычный набор вещей. */
+	UPROPERTY(EditAnywhere, Config, Category = "Story") bool bStoryForNewcomers = true;
 	/** Опциональный базовый URL Persistence/Metaserver (напр. http://127.0.0.1:8080); пусто = локальные снапшоты на диске. */
 	UPROPERTY(EditAnywhere, Config, Category = "Persistence") FString PersistenceServerUrl;
 

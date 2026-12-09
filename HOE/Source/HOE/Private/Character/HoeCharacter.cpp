@@ -72,6 +72,9 @@
 #include "Persistence/HoePersistenceSubsystem.h"
 #include "Visual/HoePaletteHelper.h"
 
+#include "Story/HoeStoryComponent.h"
+#include "Story/HoeStoryPerson.h"
+
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -147,6 +150,7 @@ AHoeCharacter::AHoeCharacter(const FObjectInitializer& ObjectInitializer)
 	Mastery = CreateDefaultSubobject<UHoeMasteryComponent>(TEXT("Mastery"));
 	PvpTerritory = CreateDefaultSubobject<UHoePvpTerritoryComponent>(TEXT("PvpTerritory"));
 	VwsCompartment = CreateDefaultSubobject<UHoeVwsCompartmentComponent>(TEXT("VwsCompartment"));
+	Story = CreateDefaultSubobject<UHoeStoryComponent>(TEXT("Story"));
 }
 
 void AHoeCharacter::PossessedBy(AController* NewController)
@@ -170,13 +174,15 @@ void AHoeCharacter::BeginPlay()
 	Health->OnHealthChanged.AddDynamic(this, &AHoeCharacter::HandleHealthChanged);
 
 	// Спринт 30: в топологии шарда профиль грузит UHoeShardSubsystem после логина (слот Player_<id> или handoff-токен).
+	bool bLoaded = false;
 	if (HasAuthority() && UHoeCombatSettings::Get().bEnableAutoPersistence && !UHoeShardSubsystem::IsTopologyActive(this))
 	{
 		if (UWorld* World = GetWorld())
 		{
 			if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
 			{
-				if (Persist->LoadCharacterSnapshot(this))
+				bLoaded = Persist->LoadCharacterSnapshot(this);
+				if (bLoaded)
 				{
 					NotifyActorToast(
 						this,
@@ -195,10 +201,22 @@ void AHoeCharacter::BeginPlay()
 		}
 	}
 
-	// Новичок без профиля; загруженному профилю экипировку уже вернули.
+	// Новичка одевает история (docs/45), загруженному профилю экипировку уже вернули.
+	// В топологии шарда профиль придёт позже, там новичок пока получает набор сразу.
 	if (HasAuthority() && Inventory)
 	{
-		Inventory->GiveStarterKit();
+		if (Story->IsRunning())
+		{
+			Story->Resume();
+		}
+		else if (!bLoaded && UHoeCombatSettings::Get().bStoryForNewcomers && !UHoeShardSubsystem::IsTopologyActive(this))
+		{
+			Story->StartNew();
+		}
+		else
+		{
+			Inventory->GiveStarterKit();
+		}
 	}
 	RefreshBodyVisuals();
 
@@ -880,6 +898,10 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 	// Контекстное кольцо: ближайший интерактив в 3 м (диегетика без этикеток — docs/03 §9).
 	const UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>();
 	AHoeInteractable* Target = Mount ? static_cast<AHoeInteractable*>(Mount) : AHoeBench::FindUnder(this);
+	if (!Target)
+	{
+		Target = Story->FindAwaited(300.0);
+	}
 	if (!Target && Registry)
 	{
 		Target = Registry->FindNearest(GetActorLocation(), 300.0f);
@@ -946,6 +968,12 @@ void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoe
 	if (AHoeFlyerDesk* FlyerDesk = Cast<AHoeFlyerDesk>(Target))
 	{
 		FlyerDesk->Serve(*this, Id);
+		return;
+	}
+
+	if (AHoeStoryPerson* Person = Cast<AHoeStoryPerson>(Target))
+	{
+		Person->Serve(*this, Id);
 		return;
 	}
 
@@ -1955,6 +1983,13 @@ void AHoeCharacter::ServerWipePersistenceProfile_Implementation()
 		if (UHoePersistenceSubsystem* Persist = World->GetSubsystem<UHoePersistenceSubsystem>())
 		{
 			Persist->WipeCharacterSnapshot(this);
+			if (UHoeCombatSettings::Get().bStoryForNewcomers)
+			{
+				// Как новый персонаж: вещи выдаст Агра.
+				const FHoeGearSnapshot Bare;
+				Inventory->RestoreSnapshot(TArray<FHoeItemStack>(), TEXT("BrassRivets"), &Bare);
+				Story->StartNew();
+			}
 		}
 	}
 
@@ -2411,8 +2446,11 @@ void AHoeCharacter::Respawn()
 	ApplyCameraAimState();
 	Health->ResetHealth();
 	Combat->ReleaseBlock();
-	SetActorLocation(CachedSpawnLocation);
-	UHoeAntiCheatSubsystem::NotifyLegalTeleport(this, TEXT("Respawn"));
+	if (!Story->WakeAtAgra())
+	{
+		SetActorLocation(CachedSpawnLocation);
+		UHoeAntiCheatSubsystem::NotifyLegalTeleport(this, TEXT("Respawn"));
+	}
 
 	if (APlayerController* PC = Cast<APlayerController>(Controller))
 	{

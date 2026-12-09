@@ -1,4 +1,6 @@
 #include "Train/HoeTrainSegment.h"
+#include "Story/HoeStoryComponent.h"
+#include "Story/HoeStoryPerson.h"
 #include "Character/HoeCharacter.h"
 #include "Audio/HoeAudioTactileSubsystem.h"
 #include "Campaign/HoeCampaignChronicleBoard.h"
@@ -144,6 +146,18 @@ void AHoeTrainSegment::BeginPlay()
 
 	AHoeContractBoard* SpawnedBoard = nullptr;
 
+	// Жители стоят у борта, лицом к проходу.
+	const auto AddPerson = [World, &SpawnParams](AHoeTrainCar* Car, FName Who, const FVector2D& Place, float Yaw)
+	{
+		if (AHoeStoryPerson* Person = World->SpawnActor<AHoeStoryPerson>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			Person->AttachToActor(Car, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Person->SetActorRelativeLocation(FVector(Place.X, Place.Y, AHoeTrainCar::DeckHeightCm + AHoeStoryPerson::HalfHeightCm));
+			Person->SetActorRelativeRotation(FRotator(0.0f, Yaw, 0.0f));
+			Person->SetWho(Who);
+		}
+	};
+
 	// Вагон 0 (головной): пост хода/барометр Резонанса (+250) + касса контрактов (-220).
 	if (Cars.IsValidIndex(0) && Cars[0])
 	{
@@ -170,6 +184,7 @@ void AHoeTrainSegment::BeginPlay()
 			SpawnedBoard->AttachToActor(Cars[0], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 			SpawnedBoard->SetActorRelativeLocation(FVector(400.0f, 190.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
 		}
+		AddPerson(Cars[0], HoeStory::Dar, FVector2D(528.0, 195.0), -100.0f);
 	}
 
 	// Вагон 1: вагон-таверна — стойка слухов (+120) + Стенд Летописца кампании S1 «Пепел» (-230, docs/11 §4.3).
@@ -200,6 +215,14 @@ void AHoeTrainSegment::BeginPlay()
 		{
 			Infirmary->AttachToActor(Cars[2], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 			Infirmary->SetActorRelativeLocation(FVector(450.0f, 180.0f, AHoeTrainCar::DeckHeightCm + 54.0f));
+		}
+		AddPerson(Cars[2], HoeStory::Agra, FVector2D(490.0, -128.0), 95.0f);
+		// Край стола выше скамьи.
+		if (AHoeSickbed* Bed = World->SpawnActor<AHoeSickbed>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams))
+		{
+			Bed->AttachToActor(Cars[2], FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			Bed->SetActorRelativeLocation(FVector(450.0f, 150.0f, AHoeTrainCar::DeckHeightCm + 42.0f));
+			Bed->SetActorRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
 		}
 
 		AHoeCraftingBench* Bench = World->SpawnActor<AHoeCraftingBench>(FVector::ZeroVector, FRotator::ZeroRotator, SpawnParams);

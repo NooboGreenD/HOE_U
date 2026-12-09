@@ -1,4 +1,6 @@
 #include "UI/HoeBookPages.h"
+#include "Story/HoeStoryComponent.h"
+#include "Story/HoeStoryPerson.h"
 #include "Craft/HoeRawMaterials.h"
 #include "UI/HoeItemText.h"
 
@@ -405,6 +407,27 @@ namespace
 			}
 		}
 		ResolveSelection(Page, Wanted);
+
+		// История стоит первой, но сама не выбирается: у кассы игрок пришёл за контрактом.
+		if (C.Story->IsRunning())
+		{
+			const FHoeStoryStepInfo& Info = HoeStory::GetInfo(C.Story->GetStep());
+			FHoeBookRow Head;
+			Head.Title = TEXT("Кто прошил?");
+			Head.bHeader = true;
+			FHoeBookRow Row;
+			Row.Id = "story";
+			Row.Title = Info.Quest;
+			Row.Value = TEXT("обучение");
+			Row.Tone = EHoeUiTone::Good;
+			Page.Rows.Insert({ Head, Row }, 0);
+			if (Wanted == "story")
+			{
+				Page.Selected = Wanted;
+				Page.DetailText = FString::Printf(TEXT("%s.\n\n%s.\n\nПропустить обучение можно у Агры, в третьем вагоне Состава, пока вы не дошли до Дара."), Info.Goal, Info.Hint);
+				return;
+			}
+		}
 
 		const bool bActiveSelected = bHasActive && Page.Selected == ActiveId;
 		if (const FHoeContractDef* Def = FindContract(Page.Selected))
@@ -871,6 +894,10 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	if (const AHoeMount* Mount = Cast<AHoeMount>(&Target))
 	{
 		return Mount->GetPromptText();
+	}
+	if (const AHoeStoryPerson* Person = Cast<AHoeStoryPerson>(&Target))
+	{
+		return TEXT("Поговорить: ") + Person->GetTitle();
 	}
 	if (const AHoeBench* Bench = Cast<AHoeBench>(&Target))
 	{
