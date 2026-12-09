@@ -1,0 +1,40 @@
+
+name: Publish HOE Documentation to Discord
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**/*.md'
+      - 'docs/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-documentation-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish Markdown documents
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish documentation
+        env:
+          DISCORD_DOCS_WEBHOOK: ${{ secrets.DISCORD_DOCS_WEBHOOK }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          PUBLISH_ALL: ${{ github.event_name == 'workflow_dispatch' }}
+          COMMIT_SHA: ${{ github.sha }}
+          REPOSITORY: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+        run: python3 .github/scripts/publish_docs.py
