@@ -92,6 +92,7 @@ docs/assets/factions/*.jpg !filter !diff !merge -text
 
 # Полевые листы бестиария (документ 12) — как иллюстрации транспорта.
 docs/assets/bestiary/*.jpg !filter !diff !merge -text
+docs/assets/bestiary/regions/*.jpg !filter !diff !merge -text
 docs/assets/bestiary/reader/*.jpg !filter !diff !merge -text
 docs/assets/bestiary/okovye-field-atlas*.pdf binary
 

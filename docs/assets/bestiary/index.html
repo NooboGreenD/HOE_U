@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="reader/atlas.css">
   <link rel="stylesheet" href="reader/watch.css">
   <script defer src="reader/catalog.js"></script>
+  <script defer src="reader/provincial.js"></script>
   <script defer src="reader/coastlines.js"></script>
   <script defer src="reader/atlas.js"></script>
   <script defer src="reader/practice.js"></script>
@@ -28,6 +29,9 @@
     <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 9.6c0 5.3-7.5 12.2-7.5 12.2S4.5 15 4.5 9.6a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="9.4" r="2.7"/></symbol>
     <symbol id="ribbon" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="7.1"/><path d="m15.4 15.4 5.8 5.8"/></symbol>
+    <symbol id="vein" viewBox="0 0 24 24"><path d="M6 22l3-7 6-6 1-7m-1 7 5-2 2-3M9 15 5 9l1-5m6 8 5 3 4-1m-4 1 1 5M5 9 2 7"/></symbol>
+    <symbol id="spores" viewBox="0 0 24 24"><path d="M3 12C3 7 8 3 12 3s9 4 9 9ZM10 12v3l-2 5c2 1.5 6 1.5 8 0l-2-5v-3M7 9h.1M11 6.5h.1M15 9h.1M4 16h.1M20 18h.1"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 9v6m4-9v12m4-15v18m4-14v10m4-8v6m4-4v2"/></symbol>
     <symbol id="files" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 16v4.5h17V16"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -55,13 +59,17 @@
       <details id="editions">
         <summary><svg><use href="#download"/></svg><span>Выпуски </span>PDF<svg class="down"><use href="#arrow"/></svg></summary>
         <div class="menu">
+          <a href="okovye-field-atlas-7.pdf" target="_blank" rel="noopener">Выпуск VII · Второй след<small>10 видов на край и листы 61–70</small></a>
+          <a href="okovye-field-atlas-6.pdf" target="_blank" rel="noopener">Выпуск VI · Звери Жил<small>21 провинция и листы 51–60</small></a>
           <a href="okovye-field-atlas-5.pdf" target="_blank" rel="noopener">Выпуск V · Ночные охотники<small>Листы 41–50 и ночная вахта</small></a>
           <a href="okovye-field-atlas-4.pdf" target="_blank" rel="noopener">Выпуск IV · Глубины<small>Листы 31–40 и двойные приметы</small></a>
           <a href="okovye-field-atlas-3.pdf" target="_blank" rel="noopener">Выпуск III · Колыбель<small>Листы 21–30 и карта наблюдений</small></a>
           <a href="okovye-field-atlas-2.pdf" target="_blank" rel="noopener">Выпуск II · Первые приметы<small>Листы 11–20 и определитель</small></a>
           <a href="okovye-field-atlas.pdf" target="_blank" rel="noopener">Выпуск I · Слухи с перрона<small>Листы 01–10 и пять заказов</small></a>
           <p>Для печати · JPG</p>
-          <a href="okovye-observations.jpg" target="_blank" rel="noopener">Карта обоих материков</a>
+          <a href="okovye-observations-7.jpg" target="_blank" rel="noopener">Карта VII · Второй след</a>
+          <a href="okovye-observations-6.jpg" target="_blank" rel="noopener">Карта VI · Звери Жил</a>
+          <a href="okovye-observations.jpg" target="_blank" rel="noopener">Карта выпусков I–V</a>
           <a href="okovye-signs-5.jpg" target="_blank" rel="noopener">Ночная вахта</a>
           <a href="okovye-signs-4.jpg" target="_blank" rel="noopener">Двойные приметы</a>
           <a href="okovye-signs-2.jpg" target="_blank" rel="noopener">Первые приметы</a>
@@ -73,12 +81,12 @@
     <div id="library">
       <div class="frontispiece">
         <div class="wrap">
-          <p class="eyebrow">Полевой атлас<span class="flourish"></span><span>Выпуски I–V</span></p>
+          <p class="eyebrow">Полевой атлас<span class="flourish"></span><span>Выпуски I–VII</span></p>
           <h1>Бестиарий Оковья</h1>
-          <p class="subhead">50 листов <i></i> 10 исходных рисунков <i></i> 21 провинция</p>
+          <p class="subhead">227 видов <i></i> 21 провинция <i></i> 70 полевых листов</p>
         </div>
       </div>
-      <noscript><div class="wrap">Для поиска нужен JavaScript. Без него доступны пять выпусков в меню PDF.</div></noscript>
+      <noscript><div class="wrap">Для поиска нужен JavaScript. Без него доступны семь выпусков в меню PDF.</div></noscript>
       <div class="wrap">
         <form id="filters" role="search" aria-label="Поиск по атласу" autocomplete="off">
           <div class="field query">
@@ -95,6 +103,8 @@
             <svg><use href="#files"/></svg>
             <select id="issue" aria-label="Выпуск">
               <option value="">Все выпуски</option>
+              <option value="VII">Выпуск VII</option>
+              <option value="VI">Выпуск VI</option>
               <option value="V">Выпуск V</option>
               <option value="IV">Выпуск IV</option>
               <option value="III">Выпуск III</option>
@@ -112,10 +122,21 @@
             <label title="III · Высокая угроза"><input type="radio" name="risk" value="3"><span>III</span></label>
             <label title="IV · Особая угроза"><input type="radio" name="risk" value="4"><span>IV</span></label>
           </fieldset>
+          <div class="field-tools">
+            <div id="trails" role="group" aria-label="Выпуски VI и VII · Происхождение встречи">
+              <button type="button" data-volume="VII" aria-pressed="false" title="66 новых встреч со ссылками на соседей">VII · Второй след</button>
+              <button type="button" data-volume="VI" aria-pressed="false" title="По пять встреч в каждой провинции">VI · Звери Жил</button>
+              <button type="button" data-cause="Тлен Жил" aria-pressed="false" title="Сращение с живой Жилой"><svg><use href="#vein"/></svg>Тлен Жил</button>
+              <button type="button" data-cause="Споры" aria-pressed="false" title="Грибница или перенос спор"><svg><use href="#spores"/></svg>Споры</button>
+              <button type="button" data-cause="Отклик" aria-pressed="false" title="Повадки, связанные с полем Резонанса"><svg><use href="#pulse"/></svg>Отклик</button>
+            </div>
+            <span class="rule"></span>
+            <label id="local-only" title="По одной записи на вид, известный лишь в одной провинции"><input type="checkbox" id="local">Только местные виды</label>
+          </div>
         </form>
         <div class="results-head">
           <h2 id="section-title">Все записи</h2>
-          <span id="count" aria-live="polite" aria-atomic="true"></span>
+          <span id="count" title="Число записей с учётом выбранных фильтров" aria-live="polite" aria-atomic="true"></span>
           <button id="clear" hidden><svg><use href="#close"/></svg>Сбросить</button>
           <span class="rule"></span>
           <label class="sort select">
@@ -147,10 +168,22 @@
             <figcaption>
               <span id="map-hint">Выберите провинцию на карте</span>
               <button id="to-records">К записям<svg><use href="#arrow"/></svg></button>
-              <a href="okovye-observations.jpg" target="_blank" rel="noopener"><svg><use href="#download"/></svg>Для печати</a>
+              <a id="print-map" href="okovye-observations-7.jpg" target="_blank" rel="noopener"><svg><use href="#download"/></svg>Для печати</a>
             </figcaption>
           </figure>
         </div>
+        <section id="province-note" aria-labelledby="province-name" hidden>
+          <div>
+            <h3 id="province-name"></h3>
+            <p id="province-counts"></p>
+            <div class="prints">
+              <a id="print-roster" target="_blank" rel="noopener"><svg><use href="#book"/></svg>10 местных видов · JPG</a>
+              <a id="print-province" target="_blank" rel="noopener">Тетрадь VI · JPG</a>
+            </div>
+          </div>
+          <p id="province-story"></p>
+          <span class="landscape" aria-hidden="true"></span>
+        </section>
         <div id="records" class="tiles"></div>
         <div id="empty" hidden>
           <svg><use href="#book"/></svg>
@@ -321,7 +354,7 @@
   </main>
   <footer class="wrap">
     <div class="guide"><span><b>I</b> Индикатор</span><span><b>II</b> Умеренная угроза</span><span><b>III</b> Высокая угроза</span><span><b>IV</b> Особая угроза</span></div>
-    <p>Звёздный Тлен · 56 видов. Полевые записи и предложения к бестиарию. Метка указывает провинцию, а не точку встречи.</p>
+    <p>Звёздный Тлен · 231 запись о 227 видах. Полевые записи и предложения к бестиарию. Метка указывает провинцию, а не точку встречи.</p>
   </footer>
   <dialog id="viewer" aria-labelledby="folio-title">
     <div class="viewer-bar">
@@ -337,14 +370,21 @@
     </div>
     <div class="viewport" tabindex="0" aria-label="Рисунок полевого листа"><img id="sheet" alt="" width="2304" height="1536" draggable="false"></div>
     <section id="notes" aria-live="polite">
-      <div><h2 id="folio-title"></h2><p class="latin"></p><span class="risk"></span></div>
+      <div><h2 id="folio-title"></h2><p class="latin"></p><span class="risk"></span><p id="record-kind" hidden></p></div>
       <div><h3>Примета</h3><p id="clue"></p></div>
       <div><h3>Совет путнику</h3><p id="advice"></p></div>
       <div class="note-links">
         <div id="locations"></div>
+        <a id="to-notebook" target="_blank" rel="noopener" hidden><svg><use href="#book"/></svg><span></span></a>
         <button id="to-watch" hidden><svg><use href="#sound"/></svg><span></span></button>
         <button id="to-rumour" hidden><svg><use href="#book"/></svg><span></span></button>
       </div>
+      <button type="button" id="trail-pair" hidden>
+        <span class="drawing" aria-hidden="true"></span>
+        <span><span class="number"></span><strong></strong></span>
+        <span id="trail-story"></span>
+        <span class="follow">Открыть<svg class="right"><use href="#arrow"/></svg></span>
+      </button>
       <div id="journal" hidden>
         <div class="specimen">
           <span class="drawing"></span>
