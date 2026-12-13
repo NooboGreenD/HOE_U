@@ -1,0 +1,183 @@
+/* Volume V · brass markers along a night horizon, followed by one open field note. */
+#watch {
+  --indigo: #1f4158;
+  --copper: #865025;
+  --gilt: #f6d08c;
+  max-width: 1240px;
+  scroll-margin-top: 118px;
+}
+#watch-title { font-size: clamp(40px, 4.5vw, 62px); font-weight: 500; line-height: 1; margin-top: 7px; }
+#nights { display: flex; padding: 4px; border: 1px solid var(--rule); background: #fff9ed9c; border-radius: 5px; }
+#nights button { justify-content: center; padding: 10px 18px; border-radius: 3px; color: var(--indigo); font-weight: 550; }
+#nights button:hover { background: #e7dbc6; }
+#nights button[aria-pressed=true] { background: var(--indigo); color: #fff6de; }
+#nights button[aria-pressed=true] svg { color: var(--gilt); }
+.night-book {
+  border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--linen) #fff8e7; background-blend-mode: multiply; box-shadow: 0 3px 8px #51341a0f;
+}
+#hours {
+  display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); padding: 0 2%; color: #fff8e7;
+  border-radius: 5px 5px 0 0; border-bottom: 3px double #e7c791;
+  background: linear-gradient(#0a213444, #10253784), url(ashwood.jpg) center/cover, #192f44;
+}
+#hours.mill-tide { background-image: linear-gradient(#70355869, #191533b0), url(ashwood.jpg); }
+#hours button {
+  position: relative; justify-content: center; flex-direction: column; gap: 9px; padding: 20px 0 22px;
+  font-size: clamp(16px, 1.4vw, 19px); color: inherit; text-shadow: 0 1px 3px #061325;
+}
+#hours button:hover { background: #ffffff0f; }
+#hours button:focus-visible { outline: 2px solid var(--gilt); outline-offset: -4px; }
+#hours time { font-size: 1.48em; font-weight: 550; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+#hours i { position: relative; display: grid; place-items: center; width: 100%; height: 16px; }
+#hours i::before { position: absolute; content: ''; width: 100%; height: 1px; background: #d5ba83aa; }
+#hours i::after {
+  position: relative; content: ''; background: #233849; border: 1.5px solid #f2d399;
+  width: 8px; height: 8px; transform: rotate(45deg);
+}
+#hours button[aria-pressed=true] { color: var(--gilt); background: linear-gradient(#eec48711, #dfb97b29); font-weight: 650; }
+#hours [aria-pressed=true] i::after { width: 11px; height: 11px; background: var(--gilt); box-shadow: 0 0 0 3px #24334b, 0 0 0 4px var(--gilt); }
+#hours button[aria-pressed=true]::after {
+  position: absolute; content: ''; bottom: 0; border: 7px solid transparent; border-bottom-color: #fbf2df;
+}
+.night-entry { display: grid; grid-template-columns: 44% 56%; }
+#watch-sheet, .watch-note { padding: clamp(24px, 2.8vw, 42px); }
+#watch-sheet {
+  display: grid; grid-template-columns: 100%; grid-template-rows: auto 1fr auto auto;
+  gap: 10px; align-content: center; justify-items: center; position: relative;
+  border-right: 1px solid var(--line); color: var(--sienna);
+}
+#watch-sheet:focus-visible { outline-offset: -5px; }
+.watch-meta { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+.watch-meta .risk { font-size: 16px; }
+#watch-sheet .drawing { max-width: 455px; margin: 4px auto; }
+#watch-sheet em { color: var(--muted); font-size: 23px; }
+.watch-link { display: flex; gap: 9px; align-items: center; font-size: 18px; color: var(--indigo); border-top: 1px solid var(--line); padding-top: 12px; }
+#watch-sheet:hover .watch-link { text-decoration: underline; }
+.watch-note { background: #fffcf456; }
+#watch-place { line-height: 1.35; }
+#watch-name { margin: 7px 0 10px; font-size: clamp(33px, 3.16vw, 46px); letter-spacing: -.027em; line-height: 1.06; font-weight: 550; }
+#watch-sign { font-size: clamp(19px, 1.55vw, 22px); line-height: 1.24; text-wrap: pretty; }
+#listen { gap: 19px; width: 100%; color: var(--indigo); margin: 19px 0; }
+.disc {
+  width: 51px; height: 51px; flex: none; display: grid; place-items: center;
+  color: #ffedc7; background: var(--indigo); border: 2px solid #fff6e0; border-radius: 50%; outline: 1px solid var(--indigo);
+}
+#listen:hover .disc, #listen[aria-pressed=true] .disc { background: var(--copper); outline-color: var(--copper); }
+.disc svg { width: 23px; height: 23px; }
+.signal { flex: 1; display: grid; gap: 4px; }
+.signal svg { width: 100%; height: 43px; stroke-width: 2; stroke-linecap: butt; }
+#heard { stroke: #c26628; clip-path: inset(0 100% 0 0); }
+.signal > span { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; line-height: 1.2; text-align: left; }
+.signal > span span:last-child { color: var(--muted); font-size: 16px; white-space: nowrap; }
+#sound-error { color: var(--wine); margin-bottom: 12px; }
+#resonance { margin: 0; font-size: 18px; line-height: 1.18; }
+#resonance > div {
+  display: grid; grid-template-columns: 5.6em 1fr; align-items: baseline; border-top: 1px solid var(--line); padding: 10px 8px;
+}
+#resonance dt { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--indigo); }
+#resonance dt::before { content: ''; width: 6px; height: 6px; border: 1px solid currentColor; transform: rotate(45deg); }
+#resonance dd { margin: 0; text-wrap: pretty; }
+#resonance [aria-current=true] { background: #ecd29f66; }
+#resonance [aria-current=true] dt { color: #81431c; }
+#resonance [aria-current=true] dt::before { background: currentColor; }
+#watch .lesson-foot { justify-content: space-between; }
+#watch .lesson-foot a { color: var(--indigo); }
+#sky-note { display: inline; }
+.watch-key { color: var(--muted); max-width: 75ch; font-size: 16px; margin-top: 10px; }
+@media (max-width: 1000px) {
+  .night-entry { grid-template-columns: 39% 61%; }
+  #watch-sheet, .watch-note { padding: 22px; }
+  .watch-meta .risk { font-size: 15px; }
+  #watch-sheet { grid-template-rows: auto auto auto auto; gap: 17px; }
+  #resonance { font-size: 17px; }
+  #resonance > div { grid-template-columns: 5.2em 1fr; padding: 9px 7px; }
+  #hours button { padding-block: 16px 18px; gap: 7px; }
+  #hours time { font-size: 1.31em; }
+  #nights button { font-size: 17px; padding: 8px 12px; }
+}
+@media (max-width: 760px) {
+  #watch { max-width: 570px; }
+  #watch .lesson-heading { margin: 21px 0 14px; gap: 14px; }
+  #watch-title { font-size: 36px; margin-top: 5px; }
+  #nights { width: 100%; padding: 3px; }
+  #nights button { flex: 1; white-space: nowrap; gap: 6px; padding: 8px 6px; font-size: 16px; }
+  #hours { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 0; }
+  #hours button { font-size: 14px; gap: 3px; padding-block: 10px; }
+  #hours i { height: 13px; }
+  #hours i::after { width: 6px; height: 6px; }
+  #hours [aria-pressed=true] i::after { width: 7px; height: 7px; }
+  #hours button[aria-pressed=true]::after { border-width: 0; width: 100%; height: 2px; background: var(--gilt); }
+  .night-entry { display: block; }
+  #watch-sheet { width: 100%; padding: 14px 20px 15px; gap: 6px; border: none; }
+  .watch-meta .number { font-size: 13px; }
+  #watch-sheet .drawing { width: min(62vw, 293px); margin: 0; }
+  #watch-sheet em { display: none; }
+  .watch-link { padding: 0; border: 0; font-size: 16px; gap: 6px; }
+  .watch-note { border-top: 1px solid var(--line); padding: 18px 20px; }
+  #watch-name { font-size: 30px; margin-bottom: 6px; }
+  #listen { gap: 12px; margin: 14px 0 17px; }
+  .signal svg { height: 33px; }
+  .signal > span { font-size: 16px; }
+  .disc { width: 43px; height: 43px; }
+  #resonance > div { padding: 9px 5px; }
+  #watch .lesson-foot { gap: 12px; }
+  #watch .lesson-foot > span { align-items: start; }
+}
+@media (max-width: 389px) {
+  #nights svg { display: none; }
+  #nights button { font-size: 15.5px; }
+  #watch-sheet, .watch-note { padding-inline: 14px; }
+  #watch-sign { font-size: 18px; }
+  #resonance > div { grid-template-columns: 1fr; gap: 4px; padding: 9px; }
+  #listen { gap: 10px; }
+  #hours button { font-size: 13px; }
+}
+
+/* The conductor's two sketches, at the last hour of the watch. */
+#to-fox { color: var(--indigo); }
+#to-fox:hover, #fox-replay:hover { text-decoration: underline; }
+#fox-case {
+  display: grid; grid-template-columns: 1.16fr 1fr; align-items: center;
+  border-top: 3px double var(--rule); padding: clamp(22px, 2.8vw, 41px); gap: 16px 4%; scroll-margin-block: 32px;
+}
+#fox-case [tabindex='-1'] { outline: 0; }
+.fox-story { align-self: end; }
+#fox-title { font-weight: 550; font-size: clamp(30px, 2.9vw, 44px); margin: 6px 0 12px; line-height: 1; }
+.fox-story p:last-child { font-size: clamp(19px, 1.55vw, 22px); line-height: 1.24; text-wrap: pretty; font-style: italic; }
+.fox-studies { display: grid; grid-template-columns: 1fr 1fr; gap: 3%; grid-column: 1; grid-row: 1 / 3; }
+.fox-studies figure { position: relative; overflow: hidden; }
+.fox-studies img { display: block; width: 100%; height: auto; margin-bottom: 12px; mix-blend-mode: multiply; }
+.fox-studies figcaption { display: block; padding: 10px 0 0; text-align: center; }
+.fox-studies.confirmed figure:last-child::after {
+  position: absolute; content: ''; left: 55.4%; top: 13%; transform: translate(-50%, -50%) rotate(17deg);
+  width: 17%; aspect-ratio: 1; border-radius: 48% 46% 44% 49%; border: 2px solid var(--wine);
+}
+.fox-response { align-self: start; }
+#fox-choices { display: flex; gap: 9px; flex-wrap: wrap; }
+#fox-choices button {
+  padding: 10px 13px; line-height: 1.25; color: var(--indigo); background: #fffcf466;
+  border: 1px solid var(--rule); border-radius: 4px; font-size: 17px; justify-content: center;
+}
+#fox-choices button:hover { background: #ede1c6; }
+#fox-replay { margin-top: 12px; font-size: 17px; color: var(--indigo); }
+#fox-report { color: var(--copper); line-height: 1.28; text-wrap: pretty; }
+#fox-choices:not([hidden]) + #fox-report:not(:empty) { margin-top: 14px; }
+#fox-choices[hidden] + #fox-report { color: var(--pine); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 1000px) {
+  #fox-case { grid-template-columns: 1fr 1fr; }
+  .fox-studies.portraits img { width: 140%; }
+  .fox-studies.confirmed figure:last-child::after { width: 21%; left: 77.5%; }
+  .fox-studies figcaption { font-size: 16px; }
+  #fox-choices button { font-size: 16px; padding: 10px 11px; }
+}
+@media (max-width: 760px) {
+  #fox-case { grid-template-columns: 1fr; gap: 18px; padding: 20px 16px; }
+  .fox-studies { grid-row: auto; }
+  .fox-studies img { margin-bottom: 7px; }
+  .fox-studies figcaption { padding-top: 6px; }
+  #fox-choices { gap: 8px; }
+  #fox-choices button { flex: auto; }
+  #fox-choices #wait-fox { flex: 1 0 100%; }
+  #fox-choices button, #to-fox { font-size: 16px; }
+}

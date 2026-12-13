@@ -89,3 +89,11 @@ docs/assets/train/*.jpg !filter !diff !merge -text
 docs/assets/transport/*.jpg !filter !diff !merge -text
 # Faction symbols (doc 25)
 docs/assets/factions/*.jpg !filter !diff !merge -text
+
+# Полевые листы бестиария (документ 12) — как иллюстрации транспорта.
+docs/assets/bestiary/*.jpg !filter !diff !merge -text
+docs/assets/bestiary/reader/*.jpg !filter !diff !merge -text
+docs/assets/bestiary/okovye-field-atlas*.pdf binary
+
+# Звуковые приметы «Ночной вахты»: короткие эскизы для автономного атласа.
+docs/assets/bestiary/reader/sounds/*.mp3 !filter !diff !merge -text
