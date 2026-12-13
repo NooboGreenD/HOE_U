@@ -76,6 +76,8 @@ details[open] .down { transform: rotate(180deg); }
 .menu small { display: block; color: var(--muted); font-weight: 500; }
 .menu a:hover { background: #eadcc2; }
 .menu p { padding: 14px 13px 2px; font-size: .78em; text-transform: uppercase; letter-spacing: .1em; color: var(--sienna); border-top: 1px solid var(--line); }
+.frontispiece[data-cover='VII'] { --engraving: url(frost.jpg); }
+.frontispiece[data-cover='VI'] { --engraving: url(roots.jpg); }
 .frontispiece[data-cover='V'] { --engraving: url(nightfall.jpg); }
 .frontispiece[data-cover='IV'] { --engraving: url(deepwater.jpg); }
 .frontispiece {
@@ -120,6 +122,18 @@ kbd { border: 1px solid #d4c5ae; border-radius: 4px; color: var(--muted); font: 
 .threat label:hover span, .format button:hover { background: #e6d7ba; }
 .threat input:checked + span, .format button[aria-pressed=true] { background: var(--pine); color: #fffae9; }
 .threat input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+
+/* The two provincial volumes distinguish three causes. Locality spans all issues. */
+.field-tools, #trails, #local-only { display: flex; align-items: center; }
+.field-tools { grid-column: 1/-1; flex-wrap: wrap; gap: 7px 18px; color: var(--sienna); font-size: 17px; }
+#trails { gap: 7px; }
+#trails button { padding: 5px 13px; border-radius: 4px; color: var(--pine); gap: 7px; }
+#trails [data-volume] { font-weight: 650; color: var(--sienna); border: 1px solid var(--line); }
+#trails button:hover { background: #eadfc5; }
+#trails button[aria-pressed=true] { background: var(--pine); color: var(--paper); border-color: var(--pine); }
+#local-only { gap: 8px; padding-block: 4px; cursor: pointer; color: var(--pine); }
+#local { width: 17px; height: 17px; accent-color: var(--pine); margin: 0; cursor: pointer; }
+
 .results-head { display: flex; align-items: center; gap: 12px; padding: 22px 0 16px; }
 h2 { font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.13; }
 #count { color: var(--sienna); font-size: 22px; }
@@ -138,7 +152,7 @@ h2 { font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.
 #to-watch:hover, .watch-shortcut:hover { text-decoration: underline; }
 .rows .watch-shortcut { display: none; }
 
-/* The 5 × 2 sheets keep the whole catalogue light. Full-resolution JPGs open on demand. */
+/* Full-resolution sheets are loaded on demand. Issue VI sprites have one row per province. */
 #records { display: grid; }
 .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 article, #chart figure, #empty {
@@ -149,7 +163,9 @@ article, #chart figure, #empty {
 article:hover, article:focus-within { border-color: #997648; box-shadow: 0 4px 10px #6c492022; }
 .entry { height: 100%; width: 100%; flex-direction: column; gap: 0; padding: 16px 18px 14px; color: var(--ink); }
 .number { color: var(--sienna); font-size: 14px; font-weight: 650; text-transform: uppercase; letter-spacing: .1em; }
-.tiles .number { align-self: start; }
+.tiles .number { align-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; max-width: calc(100% - 28px); }
+.cause { color: var(--leaf); text-transform: none; letter-spacing: 0; font-size: 1.1em; font-weight: 550; }
+.rows .cause { display: block; }
 .bookmark { justify-content: center; color: #765a37; }
 article .bookmark { position: absolute; right: 5px; top: 3px; width: 44px; height: 44px; }
 .bookmark svg { height: 23px; width: 23px; stroke-width: 1.55; }
@@ -162,6 +178,9 @@ article .bookmark[aria-pressed=true] { color: var(--wine); }
 .drawing[data-issue='III'] { background-image: url(figures-3.jpg); }
 .drawing[data-issue='IV'] { background-image: url(figures-5.jpg); }
 .drawing[data-issue='V'] { background-image: url(figures-6.jpg); }
+.drawing[data-issue='VI'][data-side='W'] { background-image: url(leaves-w.jpg); background-size: 500% 600%; }
+.drawing[data-issue='VI'][data-side='E'] { background-image: url(leaves-e.jpg); background-size: 500% 1500%; }
+.drawing[data-issue='VII'] { background-image: url(tracks.jpg); background-size: 600% 1100%; }
 .drawing[data-issue='ref'] { background-image: url(figures-4.jpg); }
 .tiles .drawing { margin: 1px 0 10px; }
 .caption { display: block; }
@@ -189,6 +208,20 @@ article .bookmark[aria-pressed=true] { color: var(--wine); }
 #empty h3 { font-size: 28px; font-weight: 600; }
 #empty p { color: var(--muted); }
 #empty button { margin: 16px auto 0; background: var(--pine); color: var(--paper); padding: 9px 20px; border-radius: 4px; }
+
+/* A register total applies to the province, not to the current search. */
+#province-note {
+  display: grid; grid-template-columns: minmax(224px, auto) 1fr 23%; align-items: center;
+  border-block: 1px solid var(--line); margin-bottom: var(--gap); gap: 28px; background: #efe3c769;
+}
+#province-note > div { padding: 13px 0 13px 19px; }
+#province-name { color: var(--pine); font-size: 23px; line-height: 1.12; font-weight: 620; }
+#province-counts { color: var(--muted); font-size: 16px; margin-block: 6px 9px; }
+.prints { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 19px; }
+.prints a, #to-notebook { display: inline-flex; gap: 7px; align-items: center; font-size: 17px; color: var(--leaf); text-decoration: none; }
+.prints a:hover, #to-notebook:hover { text-decoration: underline; }
+#province-story { font-style: italic; font-size: 19px; line-height: 1.23; padding-block: 12px; }
+.landscape { width: 100%; aspect-ratio: 596/224; background: url(landscapes.jpg) no-repeat; background-size: 300% 700%; mask-image: linear-gradient(90deg, transparent, black 29%); }
 
 /* Province boundaries and medallions use one viewBox, including on narrow screens. */
 #chart figure { overflow: hidden; }
@@ -242,6 +275,7 @@ html:has(dialog[open]) { overflow: hidden; }
 #notes h2 { font-size: 26px; }
 #notes h3 { font-size: 20px; color: var(--sienna); margin-bottom: 4px; }
 .latin { font-style: italic; color: var(--muted); margin: 5px 0; }
+#record-kind { color: var(--leaf); margin-top: 7px; font-size: 17px; }
 #notes .risk { font-size: 16px; }
 .note-links, #locations { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 24px; }
 .note-links { grid-column: 1/-1; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -249,6 +283,18 @@ html:has(dialog[open]) { overflow: hidden; }
 #to-rumour:hover { text-decoration: underline; }
 #locations button { color: var(--leaf); font-size: 17px; text-align: left; }
 #locations button:hover, figcaption a:hover, #clear:hover { text-decoration: underline; }
+
+/* The partner can be outside the selected province or volume filters. */
+#trail-pair {
+  grid-column: 1/-1; display: grid; grid-template-columns: 108px 1fr 2.3fr auto; gap: 8px 19px;
+  padding: 8px 18px 8px 10px; background: #f2e6cd8f; border-block: 1px solid var(--line); text-align: left;
+}
+#trail-pair:hover { background: #efe0bd; }
+#trail-pair strong { display: block; margin-top: 4px; font-weight: 620; font-size: 21px; line-height: 1.1; }
+#trail-pair .follow { display: flex; align-items: center; gap: 6px; color: var(--leaf); font-size: 17px; }
+#trail-story { font-style: italic; text-wrap: pretty; }
+#notes:has(#trail-pair:not([hidden])) #journal { padding-top: 0; border-top: 0; }
+
 /* A typeset alternative to zooming the lettering in the JPG. */
 #viewer:has(#journal:not([hidden])) { width: min(96vw, 1280px); background: #fff8e9 var(--linen); background-blend-mode: multiply; }
 #journal { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; line-height: 1.35; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -418,6 +464,9 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   .field svg:first-child { left: 10px; }
   .field .down { right: 7px; }
   .tiles .entry { padding-inline: 13px; }
+  #province-note { grid-template-columns: auto 1fr; gap: 22px; }
+  .landscape { display: none; }
+  #province-story { padding-right: 17px; font-size: 18px; }
   .watch-shortcut { left: 94px; }
   .rows .entry { gap: 15px; grid-template-columns: 92px 92px 1fr 1.6fr 1.3fr; }
   .meta { font-size: 15px; }
@@ -445,6 +494,9 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   .query { grid-column: 1/-1; }
   .threat label { flex: 1; }
   .threat legend { padding-inline: 10px; }
+  #trails button { padding-inline: 8px; }
+  #trails { gap: 4px; }
+  .field-tools { font-size: 16px; gap: 6px 10px; }
   .rows .entry { grid-template-columns: 90px 1.05fr 1.6fr 1.2fr; }
   .rows .number { display: none; }
   .rows .drawing { width: 100%; }
@@ -476,6 +528,9 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   .rows .caption em { display: none; }
   #notes { grid-template-columns: 1fr 1fr; }
   #notes > div:first-child { grid-column: 1/-1; }
+  #trail-pair { grid-template-columns: 89px 1fr 1.8fr auto; column-gap: 12px; }
+  #trail-pair .follow { font-size: 0; }
+  #trail-pair .follow svg { width: 20px; height: 20px; }
   #journal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #journal .specimen { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; align-items: center; }
   #journal .drawing { grid-row: span 2; max-width: 240px; margin-bottom: 0; }
@@ -502,6 +557,8 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   .frontispiece { background-size: auto, 955px 100%, auto; background-position: center, left 73% center, center; }
   .frontispiece .wrap { min-height: 159px; }
   .threat { grid-column: 1/-1; }
+  #trails { width: 100%; justify-content: space-between; }
+  .field-tools .rule { order: 1; }
   #filters { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
@@ -525,6 +582,19 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   .field .down { right: 5px; }
   .threat { padding: 3px; }
   .threat legend { padding-inline: 12px; }
+  .field-tools { justify-content: space-between; gap: 4px; }
+  .field-tools .rule { display: none; }
+  #trails { display: grid; grid-template-columns: repeat(6, 1fr); }
+  #trails button { grid-column: span 2; gap: 4px; justify-content: center; padding-inline: 4px; min-height: 35px; }
+  #trails [data-volume] { grid-column: span 3; }
+  #local-only { min-height: 32px; }
+  #province-note { grid-template-columns: minmax(0, 1fr); padding: 13px; gap: 9px; }
+  #province-note > div, #province-story { padding: 0; }
+  #province-counts { margin: 4px 0; }
+  .prints { column-gap: 13px; }
+  .prints a { font-size: 16px; }
+  .tiles .number { gap: 0 7px; max-width: calc(100% - 20px); }
+  .caption strong { overflow-wrap: anywhere; }
   .results-head { padding-block: 14px 10px; flex-wrap: nowrap; }
   #section-title { font-size: 23px; }
   #count { font-size: 19px; }
@@ -557,7 +627,7 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   #viewer { width: 100vw; max-height: 100vh; max-height: 100dvh; }
   .viewer-bar { gap: 0; font-size: 16px; padding-inline: 1px; }
   .viewer-bar button, .viewer-bar a { width: 10vw; max-width: 44px; }
-  .viewer-bar #read-sheet { font-size: 16px; width: 74px; }
+  .viewer-bar #read-sheet { font-size: 16px; width: 74px; max-width: none; }
   #read-sheet svg { display: none; }
   .viewer-bar .rule { background: none; margin: 0; }
   #folio-id { min-width: 0; }
@@ -565,6 +635,10 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   #notes { grid-template-columns: 1fr; font-size: 17px; padding: 15px; gap: 13px; }
   #viewer:has(#journal:not([hidden])) { width: 100vw; }
   .note-links { gap: 13px; }
+  #trail-pair { grid-template-columns: 76px minmax(0, 1fr) auto; padding: 12px; gap: 7px 9px; }
+  #trail-pair strong { font-size: 19px; overflow-wrap: anywhere; }
+  #trail-pair .number { font-size: 12px; }
+  #trail-story { grid-column: 1/-1; grid-row: 2; }
   #journal, #rumour { grid-template-columns: minmax(0, 1fr); }
   #journal { font-size: 18px; }
   #journal .specimen { display: block; }
@@ -594,6 +668,7 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   .eyebrow { font-size: 10px; }
   .menu { width: calc(100vw - 28px); }
   nav button { padding-inline: 1px; gap: 5px; }
+  #trails button { padding-inline: 3px; font-size: 15px; }
   #filters { font-size: 16px; }
   .tiles .region svg { display: none; }
   .tiles .caption em { font-size: 14px; }
@@ -609,6 +684,8 @@ footer { text-align: center; color: var(--muted); padding: 27px 0 40px; margin-t
   nav button { font-size: min(4.65vw, 16px); padding-inline: 0; }
   .select.field svg:first-child { display: none; }
   .field select { padding-left: 8px; }
+  #trails button { padding-inline: 1px; }
+  #trails svg { display: none; }
   .tiles { grid-template-columns: 1fr; }
   .viewer-bar button, .viewer-bar a { width: 9.2vw; }
   .viewer-bar svg { width: 21px; }
