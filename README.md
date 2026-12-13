@@ -23,7 +23,7 @@
 | [09 — UE-проект](docs/09_ue_project_setup.md) | Чек-лист шаблона UE 5.8 (**HOE**), Git+LFS, плагины, World Partition, нейминг, протокол совместной разработки | v0.7 |
 | [10 — Боевой прототип](docs/10_combat_prototype_spec.md) | Белые боксы F1: стамина, TTK, парирование, AI, метрики | v0.3 |
 | [11 — Нарративный дизайн](docs/11_narrative_design.md) | Арка Садовника по битам, квест-контейнеры, NPC-ансамбль поезда | v0.4 |
-| [12 — Бестиарий](docs/12_bestiary.md) | Классы угрозы, релизный сет по 9 зонам, правила encounters | v0.4 |
+| [12 — Бестиарий Оковья](docs/12_bestiary.md) | 9 зон, 20 полевых контрактов. [Атлас с поиском](docs/assets/bestiary/index.html) · [Ночная вахта](docs/assets/bestiary/index.html#watch) · [Двойные приметы](docs/assets/bestiary/index.html#practice) · [Карта 21 провинции](docs/assets/bestiary/okovye-observations.jpg) · PDF: [I](docs/assets/bestiary/okovye-field-atlas.pdf), [II](docs/assets/bestiary/okovye-field-atlas-2.pdf), [III](docs/assets/bestiary/okovye-field-atlas-3.pdf), [IV](docs/assets/bestiary/okovye-field-atlas-4.pdf), [V](docs/assets/bestiary/okovye-field-atlas-5.pdf) · [50 листов и 10 референсов](docs/assets/bestiary/README.md) | v0.9 |
 | [13 — Визуальные конструкции](docs/13_biome_visual_construction.md) | Кит-составы биомов на базе референсов, стандарт станций, тримы, концепт-арт | v0.6 |
 | [14 — Вертикал-слайс F2](docs/14_vertical_slice_plan.md) | Отчёт по слайсу «Пепельный бор» (спринты 10–18, закрыт ✅) | v1.0 |
 | [15 — План производства F3](docs/15_f3_production_plan.md) | Полный системный контур, 9 зон релиза, купе `VWS`, Сезон 1 «Пепел» и Альфа-гейт G3 (спринты 19–24) | v1.0 |
@@ -33,7 +33,8 @@
 
 ```
 docs/                  — весь концепт-пакет документации (Markdown)
-docs/assets/references — визуальные референсы (10 шт., каталожные имена ref-01…ref-10)
+docs/assets/references — каталог визуальных референсов мира
+docs/assets/bestiary   — полевой атлас (открыть index.html локально), выпуски PDF, листы bt-* и рисунки ref-*
 docs/assets/concepts   — концепт-арт биомов (8 образов)
 HOE/                   — UE-проект HOE (Source C++ + Config; Content — в Git LFS)
 docs/QUICKSTART_UE_GIT.md — подключение UE-проекта к Git
