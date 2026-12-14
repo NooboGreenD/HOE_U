@@ -1,0 +1,238 @@
+/* VIII · The two halves of an observation, and the traveller's ledger. */
+#field { max-width: 1220px; --inset: clamp(25px, 3.15vw, 48px); }
+#field .lesson-heading { margin-block: clamp(23px, 3.6vh, 44px) 22px; }
+#field-title { max-width: none; letter-spacing: -.025em; font-weight: 500; font-size: clamp(37px, 4.22vw, 60px); line-height: 1; margin: 7px 0 0 -.03em; }
+#field-title em { font-weight: 500; }
+#field [tabindex='-1'] { outline: none; }
+#field p { text-wrap: pretty; }
+.field-counts { display: flex; align-items: center; gap: 22px; color: var(--pine); }
+.field-counts > div { width: 112px; }
+.field-counts span { display: flex; justify-content: space-between; gap: 9px; align-items: baseline; }
+.field-counts b { white-space: nowrap; font-weight: 600; color: var(--sienna); font-size: 17px; }
+.field-counts progress { display: block; width: 100%; margin: 6px 0; height: 4px; background: #dac8a7; border: 0; appearance: none; }
+.field-counts progress::-webkit-progress-bar { background: #dac8a7; }
+.field-counts progress::-webkit-progress-value { background: var(--leaf); }
+.field-counts progress::-moz-progress-bar { background: var(--leaf); }
+#field-switch { border: 1px solid var(--rule); border-radius: 4px; padding: 9px 15px; background: #fff9ec85; font-weight: 600; }
+#field-switch[aria-expanded=true] { background: var(--pine); color: var(--paper); border-color: var(--pine); }
+#field-switch:hover, #field-options button:hover, #field-ways button:hover { background: #efe0bf; color: var(--ink); border-color: var(--sienna); }
+
+#field-book, #field-ledger {
+  border: 1px solid var(--rule); border-radius: 4px; outline: 1px solid #c6aa768c; outline-offset: -7px;
+  box-shadow: 0 2px #fffaeb, 0 3px #cdb791, 0 6px #fdf5e5, 0 7px #bbaa8d, 0 11px 17px #563a2023;
+  background: #fff9eb var(--linen); background-blend-mode: multiply;
+}
+#field-book { display: grid; grid-template-columns: 48fr 52fr; }
+.field-left, .field-right { min-width: 0; display: flex; flex-direction: column; padding: 22px var(--inset) 31px; }
+.field-left { background: linear-gradient(90deg, transparent 90%, #906b380b 96%, #76512625); text-align: center; }
+.field-right { border-left: 1px solid #beaa8d; background: linear-gradient(90deg, #8866371c, transparent 6%); }
+.field-route, #field-steps { height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 9px; margin: 0 -6px 21px; }
+.field-route button { width: 40px; height: 40px; justify-content: center; color: var(--leaf); flex: none; border-radius: 50%; }
+.field-route button:hover { background: #f1e3c6; }
+.field-route label { display: flex; align-items: center; gap: 8px; min-height: 40px; position: relative; }
+.field-route label:focus-within { outline: 2px solid var(--sienna); outline-offset: 2px; }
+.field-route label:hover { color: var(--sienna); }
+#field-region { text-transform: uppercase; font-size: 15px; color: var(--sienna); font-weight: 650; letter-spacing: .09em; text-wrap: balance; }
+#field-site { position: absolute; opacity: 0; inset: 0; padding: 0; }
+#field-illustration { margin-block: auto; height: auto; display: grid; place-items: center; }
+.field-land { width: 100%; aspect-ratio: 16/9; background: url(field-sites.jpg) no-repeat; background-size: 600% 700%; }
+#field-illustration .field-land, #field-painting { outline: 1px solid var(--rule); outline-offset: 4px; box-shadow: 0 0 0 1px var(--sienna); }
+#field-painting { position: relative; display: block; width: 94%; color: #fff6dc; }
+#field-painting img { display: block; width: 100%; height: auto; }
+#field-painting:focus-visible { outline: 3px solid var(--sienna); }
+#field-painting svg { position: absolute; right: 7px; bottom: 7px; background: #143b33d4; padding: 7px; border-radius: 50%; width: 36px; height: 36px; }
+#field-painting:hover svg { background: var(--leaf); }
+#field-studies { display: flex; align-items: center; justify-content: center; width: 100%; }
+#field-studies button { min-width: 0; width: 85%; margin: -10px 0; }
+#field-studies button:hover { filter: contrast(1.1); }
+#field-place { margin: 23px 0 6px; font-size: clamp(27px, 2.5vw, 35px); font-weight: 580; letter-spacing: -.02em; line-height: 1.04; text-wrap: balance; }
+#field-risk { font-size: 17px; justify-content: center; }
+#field-risk::before, #field-risk::after { content: ''; flex: 1; height: 1px; background: var(--line); margin-inline: 8px; }
+#field-safety { font-size: clamp(18px, 1.46vw, 21px); color: #5e432a; font-style: italic; line-height: 1.21; margin: 9px auto 0; max-width: 26em; }
+#field-originals { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 17px; margin: 8px auto -6px; }
+#field-originals button, #ledger-print { color: var(--leaf); font-size: 17px; padding-block: 7px; }
+#field-originals button:hover, #ledger-tools button:not(.primary):hover, #ledger-print:hover { text-decoration: underline; }
+
+/* Opening an old stage doesn't revoke the later ones. */
+#field-steps { margin-inline: 0; margin-bottom: 16px; gap: clamp(6px, 1vw, 15px); }
+#field-steps i { flex: 1; height: 1px; background: var(--rule); }
+#field-steps button { font-size: 18px; color: var(--pine); min-height: 40px; gap: 7px; }
+#field-steps button span, .stop-number { display: grid; place-items: center; border-radius: 50%; width: 28px; height: 28px; font-size: 16px; border: 1px solid var(--rule); }
+#field-steps [aria-current], #field-steps button:enabled:hover { font-weight: 650; }
+#field-steps [aria-current] span { background: var(--pine); color: var(--paper); border-color: var(--pine); }
+#field-steps button:disabled { opacity: 1; color: #77654d; }
+#field-trace, #field-reveal { margin-block: auto; padding-block: 10px; }
+#field-name, #field-pencil { font-weight: 550; line-height: 1.04; letter-spacing: -.028em; font-size: clamp(34px, 3.39vw, 49px); text-wrap: balance; }
+#field-sign { margin: .6em 0 1.04em; font-size: clamp(21px, 1.91vw, 26px); line-height: 1.28; }
+#look-at, #field-behaviour h3 { margin: 0 0 12px; color: var(--sienna); display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 600; }
+#look-at::after, #field-behaviour h3::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+#field-options, #field-ways { display: grid; gap: 11px; }
+#field-options button, #field-ways button {
+  background: #fffaf0ad; border: 1px solid var(--rule); border-radius: 4px; font-size: 20px; font-weight: 600; line-height: 1.15;
+  padding: 13px 15px; color: var(--pine); box-shadow: 0 1px 3px #5c422412; gap: 15px;
+}
+#field-options b { color: var(--sienna); font-weight: 620; width: 1.75em; padding-right: .7em; border-right: 1px solid var(--line); flex: none; }
+#field-options span { flex: 1; text-align: left; }
+#field-options svg { width: .95em; color: var(--sienna); }
+#field-options button.miss { background: #eed8c58f; color: var(--wine); text-decoration: line-through; }
+#field-hint { color: var(--wine); margin-top: 16px; font-style: italic; }
+#field-size { color: var(--muted); font-style: italic; font-size: 19px; margin: 6px 0 21px; }
+#field-encounter, #field-reading { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.27; }
+#field-proof { display: flex; align-items: start; gap: 8px; font-size: 19px; font-style: italic; color: var(--leaf); margin-top: 13px; line-height: 1.25; }
+#field-proof svg { stroke-width: 2.3; }
+.field-caption { margin: 25px 0 11px; color: var(--sienna); border-top: 1px solid var(--line); padding-top: 13px; font-weight: 600; }
+.field-caption span { font-size: 17px; font-weight: 500; }
+#field-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#field-ways button { justify-content: center; gap: 9px; padding: 12px 5px; font-size: 19px; }
+#field-ways button[aria-pressed=true] { color: var(--paper); background: var(--pine); border-color: var(--pine); }
+#field-reading { margin: 20px 0; }
+#field-behaviour h3 { font-size: 19px; margin-bottom: 7px; }
+#field-entry { color: var(--sienna); font-size: 20px; line-height: 1.25; font-style: italic; }
+#field-behaviour .lesson-actions { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 17px; }
+#field-stamp { display: flex; gap: 6px; align-items: center; color: var(--leaf); font-size: 17px; font-weight: 600; }
+#field-stamp svg { stroke-width: 2.5; }
+#field .lesson-foot { justify-content: flex-start; gap: 8px 26px; margin-top: 26px; }
+#field-help { flex: 1 1 360px; }
+#field-storage { margin: 12px 0; color: var(--wine); }
+
+/* The other places show the actual observation chosen there, or its unlabelled trace. */
+#field-compare { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 10px 40px; margin-top: 38px; }
+#compare-heading, #ledger-title { color: var(--pine); font-size: 29px; line-height: 1.1; font-weight: 580; letter-spacing: -.02em; }
+#field-summary { margin: 8px 0; }
+#field-compare blockquote { margin: 12px 0 0; border-left: 2px solid var(--rule); padding-left: 14px; font-style: italic; color: var(--sienna); }
+#field-compare cite { font-size: 16px; color: var(--muted); }
+[data-scene] { display: grid; grid-template-columns: auto 1fr auto; text-align: left; gap: 7px 13px; padding: 13px 14px; color: var(--leaf); }
+[data-scene]:hover { background: #f0e3c7; }
+.stop-number { width: 34px; height: 34px; font-weight: 600; color: var(--sienna); }
+.stop-region { color: var(--muted); font-size: 15px; display: block; }
+[data-scene] strong { color: var(--ink); font-size: 20px; font-weight: 610; line-height: 1.14; display: block; }
+[data-stage='2'] .stop-number { background: var(--pine); color: var(--paper); border-color: var(--pine); }
+#field-others button { width: 100%; border-block: 1px solid var(--line); }
+#field-others button + button { border-top: 0; }
+.stop-note { grid-column: 2/-1; color: var(--ink); font-size: 18px; line-height: 1.26; }
+
+/* Group by species, keeping the same row order as page 32 of the PDF. */
+#field-ledger { padding: 22px var(--inset); }
+#ledger-title { font-size: 34px; }
+#ledger-help { color: var(--muted); margin: 6px 0 20px; }
+.ledger-line { display: grid; grid-template-columns: minmax(300px, .5fr) 1fr; gap: 22px; align-items: center; padding: 8px 0; border-block: 1px solid var(--line); }
+.ledger-line + .ledger-line { border-top: 0; }
+.field-species { display: flex; gap: 14px; align-items: center; }
+.field-species > span { width: 27%; flex: none; }
+.field-species strong { display: block; font-size: 22px; line-height: 1.08; font-weight: 620; }
+.field-species em { color: var(--muted); font-size: 16px; }
+.ledger-places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.ledger-places button { border-left: 1px solid var(--line); padding-block: 8px; }
+#ledger-tools, #ledger-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+#ledger-tools { color: var(--wine); font-size: 17px; margin: 16px 0 0; }
+#ledger-reset, #ledger-clear { min-height: 40px; }
+
+@media (max-width: 990px) {
+  #field-title { font-size: 4.6vw; }
+  .field-counts { gap: 17px; font-size: 17px; }
+  .field-counts > div { width: 107px; }
+  #field-switch { padding: 9px; }
+  #field-region { font-size: 13px; letter-spacing: .05em; }
+  #field-steps { gap: 5px; }
+  #field-steps button { font-size: 16px; gap: 5px; }
+  #field-steps button span { width: 23px; height: 23px; font-size: 14px; }
+  #field-options button, #field-ways button { font-size: 18px; gap: 8px; }
+  #field-compare { gap: 12px 20px; }
+  .ledger-line { grid-template-columns: 230px 1fr; gap: 10px; }
+  .field-species { gap: 8px; }
+  .field-species strong, [data-scene] strong { font-size: 19px; }
+  [data-scene] { gap: 6px 9px; padding-inline: 8px; }
+  .ledger-places button > svg { width: 16px; }
+}
+@media (max-width: 780px) {
+  #field { max-width: 560px; }
+  #field .lesson-heading { margin-block: 20px 14px; gap: 9px; }
+  #field-title { font-size: clamp(29px, 7.7vw, 42px); }
+  .field-counts { width: 100%; justify-content: space-between; gap: 5vw; font-size: 17px; }
+  .field-counts > div { flex: 1; width: auto; }
+  #field-switch { padding: 7px 12px; }
+  #field-book, #field-compare { grid-template-columns: minmax(0, 1fr); }
+  .field-left, .field-right { background: none; padding: 13px var(--inset) 17px; border: 0; }
+  .field-right { margin: 0 var(--inset); padding: 9px 0 15px; border-top: 1px solid var(--line); }
+  .field-route { margin: 0 -9px 13px; }
+  #field-illustration { width: 100%; scroll-margin-top: 15px; max-width: 370px; margin-inline: auto; }
+  #field-place { margin: 18px 0 6px; }
+  #field-safety { margin-top: 6px; }
+  #field-steps { gap: 9px; margin-bottom: 0; }
+  #field-steps button { font-size: 18px; }
+  #field-trace, #field-reveal { padding-bottom: 12px; }
+  #field-name, #field-pencil { font-size: 32px; }
+  #field-sign, #field-size { margin: 8px 0 15px; }
+  #field-compare { margin-top: 28px; }
+  #compare-heading { font-size: 26px; }
+  #field .lesson-foot { justify-content: center; text-align: center; }
+  .field-species > span { width: 70px; }
+  .ledger-line { grid-template-columns: minmax(0, 1fr); padding-block: 14px; }
+  .ledger-places button { padding-inline: 4px; border: 0; }
+  .ledger-places button:nth-child(even) { border-left: 1px solid var(--line); padding-left: 9px; }
+  .ledger-places strong { overflow-wrap: anywhere; }
+  .ledger-places .stop-number { width: 28px; height: 28px; font-size: 15px; }
+}
+@media (max-width: 520px) {
+  #field { --inset: 21px; }
+  #field .lesson-heading { margin-top: 14px; }
+  #field-region { font-size: 12px; }
+  #field-risk { font-size: 16px; }
+  #field-place { font-size: 26px; }
+  #field-illustration { max-width: 295px; }
+  #field-steps { gap: 4px; }
+  #field-steps button { gap: 4px; font-size: 16px; }
+  #field-options, #field-ways { gap: 8px; }
+  #field-options button { padding: 11px; }
+  #field-ways button { font-size: 17px; }
+  #field-ways svg { width: 17px; }
+  #field-stamp { margin: auto; }
+  #field-name, #field-pencil { font-size: 29px; }
+  #field-sign, #field-proof, #field-size, #field-entry { font-size: 18px; }
+  #field-originals button { font-size: 16px; }
+  #field-behaviour .lesson-actions, .field-caption { margin-top: 14px; padding-top: 12px; }
+  #field-proof { margin-top: 8px; }
+  #field-reading { margin: 13px 0; }
+  #field-ledger .lesson-actions { justify-content: flex-start; gap: 0 20px; }
+  #ledger-title { font-size: 28px; }
+  #ledger-help { font-size: 17px; margin: 4px 0 11px; }
+  .ledger-line { gap: 4px; padding-bottom: 7px; }
+  .ledger-places { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ledger-places button:nth-child(even) { border: none; padding-left: 4px; }
+}
+@media (max-width: 390px) {
+  .field-counts { gap: 14px; font-size: 16px; }
+  .field-counts b { font-size: 15px; }
+  #field-switch { padding-inline: 8px; }
+  #field-site { font-size: 16px; }
+  #field-ways button { padding-inline: 1px; font-size: 16px; }
+  #field-illustration { max-width: 260px; }
+  #field-ledger { padding-inline: 17px; }
+}
+
+@media (max-width: 362px) {
+  .field-counts { gap: 9px; }
+  #field-steps button span, #field-ways svg { display: none; }
+  #field-steps [aria-current] { border-bottom: 2px solid var(--leaf); }
+}
+
+/* Print only the filled register, never the reader, filters or reset actions. */
+@media print {
+  body:has(#field:not([hidden]) #field-ledger:not([hidden])) { background: white; }
+  body:has(#field:not([hidden]) #field-ledger:not([hidden])) :is(header, footer, .lesson-foot, #field-switch, #ledger-tools, #ledger-print, #field-storage, #ledger-help, progress) { display: none; }
+  #field { width: 100%; max-width: none; }
+  #field .lesson-heading { margin: 0 0 8pt; gap: 5pt; }
+  #field-title { font-size: 22pt; }
+  .field-counts { width: auto; gap: 10pt; }
+  .field-counts span, .field-counts b { font-size: 11pt; }
+  .field-counts > div { flex: none; width: auto; }
+  #field-ledger { padding: 0; background: none; box-shadow: none; outline: none; border: 0; }
+  #ledger-title { font-size: 15pt; margin-bottom: 5pt; }
+  .ledger-line { grid-template-columns: 29% 1fr; gap: 2pt; break-inside: avoid; padding-block: 3pt; }
+  .ledger-places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2pt; }
+  .ledger-line .field-species span { display: none; }
+  .ledger-line .ledger-places button { padding: 1pt 3pt; gap: 5pt; border-left: 1px solid var(--line); }
+  .ledger-line .stop-number { width: 16pt; height: 16pt; font-size: 9pt; background: none; color: var(--ink); }
+  .ledger-line strong { font-size: 11pt; }
+  .ledger-line em, .stop-region { font-size: 9pt; }
+}
