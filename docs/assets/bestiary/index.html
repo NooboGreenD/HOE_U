@@ -8,16 +8,33 @@
   <link rel="icon" href="reader/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="reader/atlas.css">
   <link rel="stylesheet" href="reader/watch.css">
+  <link rel="stylesheet" href="reader/field.css">
+  <link rel="stylesheet" href="reader/post.css">
+  <link rel="stylesheet" href="reader/bindery.css">
+  <link rel="stylesheet" href="reader/strait.css">
   <script defer src="reader/catalog.js"></script>
   <script defer src="reader/provincial.js"></script>
+  <script defer src="reader/encounters.js"></script>
+  <script defer src="reader/letters.js"></script>
+  <script defer src="reader/captions.js"></script>
   <script defer src="reader/coastlines.js"></script>
   <script defer src="reader/atlas.js"></script>
+  <script defer src="reader/strait.js"></script>
   <script defer src="reader/practice.js"></script>
   <script defer src="reader/watch.js"></script>
+  <script defer src="reader/field.js"></script>
+  <script defer src="reader/post.js"></script>
+  <script defer src="reader/bindery.js"></script>
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4.5v14c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5v-14c-4-1-7-.5-10 1.5v14"/></symbol>
+    <symbol id="spines" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM7 4h5v16H7zm6 1 4-1 4 15-4 1zM3 8h4m0 8h5m2-7 4-1"/></symbol>
+    <symbol id="needle" viewBox="0 0 24 24"><path d="M3 21C7 15 15 5 18 3a2 2 0 0 1 3 3C18 10 7 19 3 21zm14-14 2-2M18 6C11 14 3 4 3 9s17 3 17 8c0 2-2 3-4 3"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7M3 18l6-6.5m12 6.5-6-6.5"/></symbol>
+    <symbol id="quill" viewBox="0 0 24 24"><path d="M3 21 16.5 7.5M6 18l.8-6.7L15 3.1A4.2 4.2 0 0 1 21 9l-2 2h-4l2.1 1.9-4.5 4.2zM11 21h10"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><path d="M4.5 17.5c0-2 2.4-3.6 3.6-5.2a4.8 4.8 0 0 1 7.8 0c1.2 1.6 3.6 3.2 3.6 5.2 0 5.8-5 2.7-7.5 2.7s-7.5 3.1-7.5-2.7Z"/><ellipse cx="3.5" cy="10" rx="1.7" ry="2.5"/><ellipse cx="20.5" cy="10" rx="1.7" ry="2.5"/><ellipse cx="9" cy="5" rx="1.7" ry="2.7"/><ellipse cx="15" cy="5" rx="1.7" ry="2.7"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM18 11h1"/></symbol>
     <symbol id="tide" viewBox="0 0 24 24"><path d="M2 14q2.5 3 5 0t5 0 5 0 5 0M2 19q2.5 3 5 0t5 0 5 0 5 0M12 2v1m-6 .5 1 1m11-1-1 1"/><circle cx="12" cy="9" r="3.25"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M19.9 14.5A9 9 0 1 1 9.5 4a8 8 0 0 0 10.4 10.5Z"/><path d="m17 3 .8 3.2L21 7l-3.2.8L17 11l-.8-3.2L13 7l3.2-.8Z"/></symbol>
     <symbol id="mill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="11.4" ry="3.4" transform="rotate(-35 12 12)"/></symbol>
@@ -52,6 +69,10 @@
       <nav aria-label="Разделы атласа">
         <button type="button" data-view="sheets" aria-pressed="true"><svg><use href="#book"/></svg>Листы</button>
         <button type="button" data-view="chart" aria-pressed="false"><svg><use href="#map"/></svg>Карта</button>
+        <button type="button" data-view="strait" aria-pressed="false" aria-controls="strait" title="Пролив Пепла · отдельный морской район"><svg><use href="#tide"/></svg>Море</button>
+        <button type="button" data-view="bindery" aria-pressed="false" aria-controls="bindery" title="Ветер-библиотека · X"><svg><use href="#spines"/></svg>Подписи</button>
+        <button type="button" data-view="post" aria-pressed="false" aria-controls="post" title="Обратной почтой · IX"><svg><use href="#mail"/></svg>Почта</button>
+        <button type="button" data-view="field" aria-pressed="false" aria-controls="field" title="Полевой журнал · VIII"><svg><use href="#quill"/></svg>Журнал</button>
         <button type="button" data-view="watch" aria-pressed="false" aria-controls="watch" title="Ночная вахта"><svg><use href="#moon"/></svg>Вахта</button>
         <button type="button" data-view="practice" aria-pressed="false" aria-controls="practice"><svg><use href="#tide"/></svg>Приметы</button>
         <button type="button" data-view="saved" aria-pressed="false"><svg><use href="#ribbon"/></svg>Закладки<span id="saved-count" hidden></span></button>
@@ -59,6 +80,10 @@
       <details id="editions">
         <summary><svg><use href="#download"/></svg><span>Выпуски </span>PDF<svg class="down"><use href="#arrow"/></svg></summary>
         <div class="menu">
+          <a href="okovye-ash-strait.pdf" target="_blank" rel="noopener">Пролив Пепла · морская тетрадь<small>10 отдельных концептов · листы 91–100</small></a>
+          <a href="okovye-field-atlas-10.pdf" target="_blank" rel="noopener">Выпуск X · Ветер-библиотека<small>42 игры с карточками и листы 81–90</small></a>
+          <a href="okovye-field-atlas-9.pdf" target="_blank" rel="noopener">Выпуск IX · Обратной почтой<small>Письма из 21 провинции и листы 71–80</small></a>
+          <a href="okovye-field-atlas-8.pdf" target="_blank" rel="noopener">Выпуск VIII · Знакомые в чужом краю<small>37 сцен и журнал для отметок</small></a>
           <a href="okovye-field-atlas-7.pdf" target="_blank" rel="noopener">Выпуск VII · Второй след<small>10 видов на край и листы 61–70</small></a>
           <a href="okovye-field-atlas-6.pdf" target="_blank" rel="noopener">Выпуск VI · Звери Жил<small>21 провинция и листы 51–60</small></a>
           <a href="okovye-field-atlas-5.pdf" target="_blank" rel="noopener">Выпуск V · Ночные охотники<small>Листы 41–50 и ночная вахта</small></a>
@@ -67,6 +92,13 @@
           <a href="okovye-field-atlas-2.pdf" target="_blank" rel="noopener">Выпуск II · Первые приметы<small>Листы 11–20 и определитель</small></a>
           <a href="okovye-field-atlas.pdf" target="_blank" rel="noopener">Выпуск I · Слухи с перрона<small>Листы 01–10 и пять заказов</small></a>
           <p>Для печати · JPG</p>
+          <a href="okovye-ash-strait-map.jpg" target="_blank" rel="noopener">Карта · Пролив Пепла</a>
+          <a href="okovye-observations-10.jpg" target="_blank" rel="noopener">Карта X · Тетради из 21 провинции</a>
+          <a href="okovye-signs-10.jpg" target="_blank" rel="noopener">Подписи X · Карточки «На соснах»</a>
+          <a href="okovye-observations-9.jpg" target="_blank" rel="noopener">Карта IX · Откуда пишут</a>
+          <a href="okovye-signs-9.jpg" target="_blank" rel="noopener">Почта IX · Чистая ведомость</a>
+          <a href="okovye-observations-8.jpg" target="_blank" rel="noopener">Карта VIII · Полевой журнал</a>
+          <a href="okovye-signs-8.jpg" target="_blank" rel="noopener">Журнал VIII · Чистый бланк</a>
           <a href="okovye-observations-7.jpg" target="_blank" rel="noopener">Карта VII · Второй след</a>
           <a href="okovye-observations-6.jpg" target="_blank" rel="noopener">Карта VI · Звери Жил</a>
           <a href="okovye-observations.jpg" target="_blank" rel="noopener">Карта выпусков I–V</a>
@@ -81,12 +113,15 @@
     <div id="library">
       <div class="frontispiece">
         <div class="wrap">
-          <p class="eyebrow">Полевой атлас<span class="flourish"></span><span>Выпуски I–VII</span></p>
+          <p class="eyebrow">Полевой атлас<span class="flourish"></span><span>Выпуски I–X</span></p>
+          <button type="button" id="bind-start" class="issue-start" aria-controls="bindery"><svg><use href="#spines"/></svg>X · <span>Ветер-библиотека</span><span>Подписи</span><svg class="right"><use href="#arrow"/></svg></button>
+          <button type="button" id="post-start" class="issue-start" aria-controls="post"><svg><use href="#mail"/></svg>IX · <span>Обратной почтой</span><span>Почта</span><svg class="right"><use href="#arrow"/></svg></button>
+          <button type="button" id="field-start" class="issue-start" aria-controls="field"><svg><use href="#quill"/></svg>VIII · <span>Знакомые в чужом краю</span><span>Журнал</span><svg class="right"><use href="#arrow"/></svg></button>
           <h1>Бестиарий Оковья</h1>
-          <p class="subhead">227 видов <i></i> 21 провинция <i></i> 70 полевых листов</p>
+          <p class="subhead">227 видов <i></i> 21 провинция <i></i> 90 полевых листов <i></i> 10 морских наблюдений</p>
         </div>
       </div>
-      <noscript><div class="wrap">Для поиска нужен JavaScript. Без него доступны семь выпусков в меню PDF.</div></noscript>
+      <noscript><div class="wrap">Для поиска и игр в браузере нужен JavaScript. Без него все выпуски доступны в меню PDF.</div></noscript>
       <div class="wrap">
         <form id="filters" role="search" aria-label="Поиск по атласу" autocomplete="off">
           <div class="field query">
@@ -103,6 +138,9 @@
             <svg><use href="#files"/></svg>
             <select id="issue" aria-label="Выпуск">
               <option value="">Все выпуски</option>
+              <option value="X" title="210 местных видов в 42 играх, в том числе листы 81–90">Подписи X</option>
+              <option value="IX" title="21 письмо из местных тетрадей, в том числе листы 71–80">Почта IX</option>
+              <option value="VIII" title="16 листов и три рисунка для 17 общих видов">Журнал VIII</option>
               <option value="VII">Выпуск VII</option>
               <option value="VI">Выпуск VI</option>
               <option value="V">Выпуск V</option>
@@ -176,6 +214,9 @@
           <div>
             <h3 id="province-name"></h3>
             <p id="province-counts"></p>
+            <button type="button" id="province-bind" aria-controls="bindery"><svg><use href="#spines"/></svg>Подписи X · Две игры</button>
+            <button type="button" id="province-post" aria-controls="post"><svg><use href="#mail"/></svg><span></span></button>
+            <button type="button" id="province-field" hidden><svg><use href="#quill"/></svg><span></span></button>
             <div class="prints">
               <a id="print-roster" target="_blank" rel="noopener"><svg><use href="#book"/></svg>10 местных видов · JPG</a>
               <a id="print-province" target="_blank" rel="noopener">Тетрадь VI · JPG</a>
@@ -204,6 +245,488 @@
         </template>
       </div>
     </div>
+    <section id="strait" class="wrap" aria-labelledby="strait-title" hidden>
+      <div class="strait-heading">
+        <p class="eyebrow">Морской атлас<span class="flourish"></span>Отдельный район Оковья</p>
+        <div>
+          <h2 id="strait-title">Пролив Пепла</h2>
+          <p class="dek">Паромная линия двух материков: от полукруглого мола Дикобережья — через островной досмотр — к туманным каналам Колыбели. По кромке ветра здесь читают рыбу, по свету бакена — течение.</p>
+        </div>
+        <p class="issue-badge">10 новых морских наблюдений</p>
+      </div>
+      <figure class="strait-print-cover">
+        <img src="okovye-ash-strait-map.jpg" alt="Схема паромного пути из Полукружья через обязательную пересадку на Таможенном острове в Мглистую Пристань">
+        <figcaption>Три остановки · два паромных плеча · обязательная пересадка на острове</figcaption>
+      </figure>
+      <nav class="strait-tools" aria-label="Навигация по морскому разделу">
+        <a href="#strait-route"><svg><use href="#map"/></svg>Маршрут</a>
+        <span class="rule"></span>
+        <span class="filter-label">Наблюдения:</span>
+        <button type="button" data-strait-filter="all" aria-pressed="true">Все 10</button>
+        <button type="button" data-strait-filter="west" aria-pressed="false">Полукружье</button>
+        <button type="button" data-strait-filter="crossing" aria-pressed="false">Паромный ход</button>
+        <button type="button" data-strait-filter="island" aria-pressed="false">Таможенный остров</button>
+        <button type="button" data-strait-filter="east" aria-pressed="false">Мглистая Пристань</button>
+        <a href="okovye-ash-strait.pdf" target="_blank" rel="noopener"><svg><use href="#printer"/></svg>Печатный выпуск</a>
+      </nav>
+      <section id="strait-route" class="strait-crossing" aria-labelledby="strait-route-title">
+        <div class="strait-route-copy">
+          <p class="strait-kicker">Путь через Таможенный остров</p>
+          <h3 id="strait-route-title">Два рейса, один билет</h3>
+          <p>Легальный переход всегда заходит на средний остров цепи. Здесь проверяют билет, дают талон на второе судно и оставляют десять минут на пересадку. На схеме первая линия огибает южный берег; дюкерная переправа — другой путь.</p>
+          <ol class="strait-legs" aria-label="Этапы паромного маршрута">
+            <li><span class="leg-no">1</span><span><strong>Полукружье → остров</strong><br>«Мгла», «Вереск», «Прибой» или «Бакен»</span><span class="leg-time">65,5 км · 70 мин</span></li>
+            <li class="strait-transfer"><span class="leg-no">↻</span><span><strong>Пересадка и досмотр</strong><br>На Таможенном острове — талон на любой следующий паром</span><span class="leg-time">10 мин</span></li>
+            <li><span class="leg-no">2</span><span><strong>Остров → Мглистая Пристань</strong><br>«Чайка» или «Поморка»</span><span class="leg-time">16 км · 30 мин</span></li>
+          </ol>
+          <p class="strait-route-note"><strong>Имена судов.</strong> «Мгла» и «Вереск» уже установлены; «Прибой», «Бакен», «Чайка» и «Поморка» — предложения <a href="../../41_open_world_plan.md#611-мглистое-поморье-e09-таможенный-остров-и-паром-набросок-решение-d21">§6.11</a>, не утверждённый канон.</p>
+          <p><strong>Весь путь — 110 минут игры.</strong> Рейсы отходят раз в 40 минут, в 00:00, 08:00 и 16:00 по часам мира. Билет на обе линии — 15 колёс; на палубе можно свободно ходить.</p>
+        </div>
+        <figure class="strait-map">
+          <img src="okovye-ash-strait-map.jpg" alt="Карта пролива: из Полукружья на юг, затем к Таможенному острову; после обязательной пересадки — на восток, в Мглистую Пристань. Плечо Полукружье — остров показано сплошной линией, остров — Пристань пунктиром.">
+          <figcaption><span>Схема пути, не внутриигровая карта</span><a href="okovye-ash-strait-map.jpg" target="_blank" rel="noopener"><svg><use href="#download"/></svg>Карта для печати</a></figcaption>
+        </figure>
+      </section>
+      <dl class="strait-notes" aria-label="Правила рейса">
+        <div><dt>Билет</dt><dd>Один билет на весь путь; его гасят при отходе, на острове выдают талон-пересадку.</dd></div>
+        <div><dt>Расписание</dt><dd>Каждые 40 минут игры. Если слот выпадает на Явь, рейс уходит без пассажиров.</dd></div>
+        <div><dt>Обозначение</dt><dd>«Пролив Пепла» — отдельный морской район, не двадцать вторая провинция.</dd></div>
+      </dl>
+      <aside class="strait-existing" aria-labelledby="strait-neighbours-title">
+        <h3 id="strait-neighbours-title">Кто уже был в общем атласе</h3>
+        <p>Эти восемь морских и прибрежных видов оставлены на прежних листах и в прежнем счёте. Новые концепты ниже их не заменяют и не дублируют: на весь материковый каталог по-прежнему приходится 231 запись о 227 видах в 21 провинции.</p>
+        <ul>
+          <li><a href="#16">16 · Вересковый лоцман</a></li>
+          <li><a href="#34">34 · Краб-горшечник</a></li>
+          <li><a href="#35">35 · Нитяная перловица</a></li>
+          <li><a href="#36">36 · Свайный сом</a></li>
+          <li><a href="#37">37 · Инейная нерпа</a></li>
+          <li><a href="#38">38 · Ледовый пилорыл</a></li>
+          <li><a href="#39">39 · Маячный кальмар</a></li>
+          <li><a href="#11">11 · Жилокит <span>(Звонница — лист 40)</span></a></li>
+        </ul>
+      </aside>
+      <section class="strait-specimens" aria-labelledby="strait-specimens-title">
+        <div class="strait-specimens-head">
+          <div><p class="strait-kicker">Записи береговой тетради · предложения</p><h3 id="strait-specimens-title">Десять новых встреч</h3></div>
+          <span id="strait-count" aria-live="polite" aria-atomic="true">Показано 10 из 10</span>
+        </div>
+        <div class="strait-grid" id="strait-records">
+          <article class="strait-card" id="strait-91" data-strait-area="west" tabindex="-1">
+            <figure><img src="reader/strait-91.jpg" alt="Стальная летучая рыба раскрывает бирюзовые крыловидные плавники с двумя серповидными пятнами и золотой каймой над морской зыбью." loading="lazy"><figcaption>Лист 91 · I · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">01</span><h4>Серпокрыл</h4><span class="rank">I · дозорный знак</span></div><p class="habitat">Кромка мола Полукружья · верхняя вода</p>
+              <dl><div><dt>Примета</dt><dd>На развернутых грудных плавниках на миг открываются два светлых серпа; перед взлётом по воде бежит узкая рябь.</dd></div><div><dt>Повадка</dt><dd>Косяк использует встречную волну как трамплин и скользит над водой короткими стаями. Рыба уходит от бурунной стороны парома.</dd></div><div class="escape"><dt>Путнику</dt><dd>Смотреть с сухого мола, не гнаться на лодке за кормовой струёй. Сама рыба не нападает.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-92" data-strait-area="west" tabindex="-1">
+            <figure><img src="reader/strait-92.jpg" alt="Чёрно-белая птица-водорез летит низко над тёмной водой; длинная нижняя половина клюва касается поверхности." loading="lazy"><figcaption>Лист 92 · I · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">02</span><h4>Чёрный водорез</h4><span class="rank">I · индикатор косяка</span></div><p class="habitat">Песчаные косы у Полукружья · отмель</p>
+              <dl><div><dt>Примета</dt><dd>На лету нижняя половина клюва длиннее верхней; на тёмной воде её выдаёт тонкая, ровная борозда.</dd></div><div><dt>Повадка</dt><dd>Птицы чертят поверхность параллельными проходами и поворачивают к мелкой рыбе на закате. Шум паровой машины разгоняет стаю, но не меняет её кормовой ход.</dd></div><div class="escape"><dt>Путнику</dt><dd>Не шагать на косу за пролетающей стаей; искать воду и песок с верхнего настила мола.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-93" data-strait-area="crossing" tabindex="-1">
+            <figure><img src="reader/strait-93.jpg" alt="Лиловая морская слизнячка парит в толще воды с веером тонких сиреневых отростков и гроздью оранжевых икринок." loading="lazy"><figcaption>Лист 93 · II · осторожность</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">03</span><h4>Лиловая драконница</h4><span class="rank">II · контактная опасность</span></div><p class="habitat">Плавучие водоросли на паромном ходу · верхний слой</p>
+              <dl><div><dt>Примета</dt><dd>Сиреневые ветви расходятся веером; округлые оранжевые зерна — кладка, а не огоньки наживки.</dd></div><div><dt>Повадка</dt><dd>Перевёрнутая крошечная улитка дрейфует брюхом вверх, удерживая воздух в плавательном пузыре. Стрекательные клетки добычи накапливает в концах выростов.</dd></div><div class="escape"><dt>Путнику</dt><dd>Не брать руками, даже выброшенную на борт. Отойти от мокрой верёвки и предупредить команду; к берегу её несёт попутная струя.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-94" data-strait-area="crossing" tabindex="-1">
+            <figure><img src="reader/strait-94.jpg" alt="Серый морской свин выпрыгивает из воды; концы раздвоенного спинного плавника белеют, на боках видны солёные брызги." loading="lazy"><figcaption>Лист 94 · II · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">04</span><h4>Белоконечный вертун</h4><span class="rank">II · спутник течения</span></div><p class="habitat">Глубокая струя между материками · открытая вода</p>
+              <dl><div><dt>Примета</dt><dd>На спинном плавнике две светлые вершины. Он всплывает в стороне от судна, никогда — из самой пены у винта.</dd></div><div><dt>Повадка</dt><dd>Следует за косяком, который меняет слой воды у границы тёплого течения. В тумане стая находит друг друга коротким свистом и ударами хвоста.</dd></div><div class="escape"><dt>Путнику</dt><dd>Не перекрывать стае курс лодкой и не свистеть ей в ответ: держаться фарватера, оставляя открытой внешнюю сторону воды.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-95" data-strait-area="island" tabindex="-1">
+            <figure><img src="reader/strait-95.jpg" alt="Медно-рыжий осьминог придерживает присосками латунную шайбу у узкого входа в расщелину." loading="lazy"><figcaption>Лист 95 · I · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">05</span><h4>Шайбный осьминог</h4><span class="rank">I · примета отлива</span></div><p class="habitat">Каменистая ванна Таможенного острова · литораль</p>
+              <dl><div><dt>Примета</dt><dd>Перед норой три ровных круга песка; шайба прижата краем к щели и не оставляет следа волочения.</dd></div><div><dt>Повадка</dt><dd>Осьминог подпирает латунью раковину, пока разбивает её о камень. При каждом отливе уносит находку в другое укрытие.</dd></div><div class="escape"><dt>Путнику</dt><dd>Оставить металл и раковину на месте. Для осмотра достаточно отступить на одну каменную полку; в щель руками не лезть.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-96" data-strait-area="island" tabindex="-1">
+            <figure><img src="reader/strait-96.jpg" alt="Чёрный баклан сидит на камне; над головой стоит короткий шафранный гребень с золотистыми точками грибницы." loading="lazy"><figcaption>Лист 96 · II · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">06</span><h4>Шафранный баклан</h4><span class="rank">II · дозорный знак</span></div><p class="habitat">Нижний маяк Таможенного острова · каменные выступы</p>
+              <dl><div><dt>Примета</dt><dd>Шафрановая кисточка на темени поднимается, когда с перьев осыпаются мелкие светлые точки.</dd></div><div><dt>Повадка</dt><dd>Тонкая грибница растёт на старых гнездовых ветках и согревает кладку. Птица сушит крылья боком к ветру; звук её крика гаснет за каменным поясом.</dd></div><div class="escape"><dt>Путнику</dt><dd>Обойти нижний выступ с моря и не снимать грибницу: верхняя смотровая площадка остаётся открытой.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-97" data-strait-area="crossing" tabindex="-1">
+            <figure><img src="reader/strait-97.jpg" alt="Серебряная длинная рыба изогнулась дугой; по спине тянется алая перьевая грива, под чешуёй светится ветвистая бирюзовая Жила." loading="lazy"><figcaption>Лист 97 · III · монстр</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">07</span><h4>Жиловой лентник</h4><span class="rank">III · высокая угроза</span></div><p class="habitat">Глубокий желоб между островной цепью и морским путём · ниже киля</p>
+              <dl><div><dt>Примета</dt><dd>Красный гребень виден прежде тела; бирюзовая развилка на боку повторяет один и тот же узор и при всплытии, и в отражении.</dd></div><div><dt>Повадка</dt><dd>Не охотится на судно. Когда лентник поднимается к Жиле-мосту на дне, металлические стрелки начинают медленно вести на его ход.</dd></div><div class="escape"><dt>Два выхода</dt><dd>Не менять курс по стрелкам: пройти по отмеченному фарватеру поперёк его хода <strong>или</strong> отойти от борта к закрытой палубе и дождаться, пока гребень уйдёт под воду.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-98" data-strait-area="crossing" tabindex="-1">
+            <figure><img src="reader/strait-98.jpg" alt="В прозрачном теле большой медузы светится золотая сердцевина, окружённая венцом длинных нитей, похожих на сигнальные огни." loading="lazy"><figcaption>Лист 98 · III · особый случай</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">08</span><h4>«Шестой маяк»</h4><span class="rank">III · ложный огонь</span></div><p class="habitat">Длинная зыбь на восточном плече · ночь и туман</p>
+              <dl><div><dt>Примета</dt><dd>Золотая середина не гаснет на гребне; шесть тонких нитей поочерёдно повторяют сигнал настоящего бакена.</dd></div><div><dt>Повадка</dt><dd>Медуза не идёт на огонь — она принимает его отражение за течение. Лодка, которая отвечает дальним светом, постепенно подходит к мелям.</dd></div><div class="escape"><dt>Два выхода</dt><dd>Погасить свой сигнальный фонарь и держать направление по настоящим бакенам <strong>или</strong> уйти под наветренный борт, закрыть свет и дождаться трёх полных вспышек.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-99" data-strait-area="island" tabindex="-1">
+            <figure><img src="reader/strait-99.jpg" alt="Рыба-петух идёт по песчаному дну на длинных лучах-ножках; два веера плавников синие и отмечены яркими бирюзовыми точками." loading="lazy"><figcaption>Лист 99 · II · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">09</span><h4>Синевеер</h4><span class="rank">II · знак мелководья</span></div><p class="habitat">Песчаный язык под маяком острова · нижняя вода</p>
+              <dl><div><dt>Примета</dt><dd>Лучевые «ноги» оставляют пары точек, а два синих веера открываются только когда рыба замирает.</dd></div><div><dt>Повадка</dt><dd>Петух ощупывает песок грудными лучами и роется в раковинах. При появлении крупной тени уходит не в глубину, а в ближайшую ямку.</dd></div><div class="escape"><dt>Путнику</dt><dd>На мель выходить только по отмеченной косе. Если точки обрываются у края ступени, повернуть к маяку; не вставать на донную ленту.</dd></div></dl>
+            </div>
+          </article>
+          <article class="strait-card" id="strait-100" data-strait-area="east" tabindex="-1">
+            <figure><img src="reader/strait-100.jpg" alt="Калан держит на груди плоский серый камень и вскрывает им мидию; за ним туманная каменная набережная." loading="lazy"><figcaption>Лист 100 · I · животное</figcaption></figure>
+            <div class="strait-card-body"><div class="strait-card-title"><span class="folio">10</span><h4>Мглистый калан</h4><span class="rank">I · знак чистой воды</span></div><p class="habitat">Сваи Мглистой Пристани · наружный мол</p>
+              <dl><div><dt>Примета</dt><dd>Перед едой калан трижды оборачивает один камешек левой лапой; на моле остаётся свежая раковина с ровным сколом.</dd></div><div><dt>Повадка</dt><dd>Выбирает мидии на внешней стороне свай и держит любимую гальку в складке под локтем. В штиль семья спит, сцепившись лапами и водорослями.</dd></div><div class="escape"><dt>Путнику</dt><dd>Оставить семье место у воды и не подбирать камень. Наблюдать с верхней галереи; путь к сходням не загораживать.</dd></div></dl>
+            </div>
+          </article>
+        </div>
+      </section>
+      <p class="strait-legend"><strong>Редакторская помета.</strong> Это десять новых концептов для отдельного морского района: их числительное «ПП» и листы 91–100 не добавляют местных видов к провинциям. Уровни I–II — животные и индикаторы; встречам класса III оставлены два явных выхода. Канон маршрута: <a href="../../41_open_world_plan.md#611-мглистое-поморье-e09-таможенный-остров-и-паром-набросок-решение-d21">план мира §6.11</a> и решения D21/D22.</p>
+    </section>
+    <section id="bindery" class="wrap" aria-labelledby="bind-title" hidden>
+      <div class="lesson-heading">
+        <div>
+          <p class="eyebrow">Выпуск X<span class="flourish"></span>Вагон 2 · Читальня</p>
+          <h1 id="bind-title">Ветер-<em>библиотека</em></h1>
+        </div>
+        <div class="bind-window" aria-hidden="true"></div>
+        <div class="bind-progress">
+          <div>Подписи <b id="bind-total"></b></div>
+          <div>Тетради <b id="bind-books"></b></div>
+          <button id="bind-switch" aria-controls="bind-shelf" aria-expanded="false"><svg><use href="#spines"/></svg><span>Корешки</span></button>
+        </div>
+      </div>
+      <div id="bind-game">
+        <div class="bind-running">
+          <div class="field-route">
+            <button id="bind-prev" aria-label="Предыдущая игра"><svg class="left"><use href="#arrow"/></svg></button>
+            <label>
+              <span id="bind-region"></span><svg class="down"><use href="#arrow"/></svg>
+              <select id="bind-picker" aria-label="Выбрать игру и провинцию"></select>
+            </label>
+            <button id="bind-next" aria-label="Следующая игра"><svg class="right"><use href="#arrow"/></svg></button>
+          </div>
+          <h2 id="bind-subject" tabindex="-1" aria-describedby="bind-region bind-feedback"></h2>
+          <div class="bind-options">
+            <label title="Строка под именем на рисунке"><input type="checkbox" id="bind-clues" checked>Приметы</label>
+            <span>Пары <b id="bind-count"></b></span>
+          </div>
+        </div>
+        <div class="bind-guide">
+          <svg aria-hidden="true"><use href="#needle"/></svg>
+          <p id="bind-feedback" role="status" aria-atomic="true"></p>
+          <button id="bind-undo" hidden>Отменить выбор</button>
+        </div>
+        <div id="bind-board" role="group" aria-label="Соедините рисунки от А до Д с записками от 1 до 5" aria-describedby="bind-feedback bind-help">
+          <svg id="bind-threads" aria-hidden="true"></svg>
+        </div>
+        <div id="bind-finish" hidden>
+          <div>
+            <h3 id="bind-result" tabindex="-1" aria-describedby="bind-message bind-author"></h3>
+            <p id="bind-message"></p><p id="bind-author"></p>
+          </div>
+          <div class="bind-actions">
+            <button id="bind-again">Ещё раз</button>
+            <button id="bind-continue" class="primary"><span></span><svg class="right"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="lesson-foot">
+          <p id="bind-help">Сшитая пара открывает запись в атласе. На карточках работают клавиши А–Д и 1–5.</p>
+          <button id="bind-print"><svg><use href="#printer"/></svg>Печать карточек</button>
+          <a id="bind-paper" target="_blank" rel="noopener"><svg><use href="#files"/></svg><span></span></a>
+        </div>
+        <p id="bind-cut"></p>
+      </div>
+      <section id="bind-shelf" aria-labelledby="bind-heading" hidden>
+        <h2 id="bind-heading" tabindex="-1" aria-describedby="bind-instructions">Кто составил книгу?</h2>
+        <p id="bind-instructions">Соберите обе страницы тетради. Первая буква пометки появится на корешке. Нажмите на корешок, чтобы открыть тетрадь.</p>
+        <div id="bind-spines" role="group" aria-label="Двадцать одна тетрадь"></div>
+        <div id="bind-end" hidden>
+          <h3 tabindex="-1"></h3>
+          <div></div>
+          <p>Переплётчица второго вагона</p>
+        </div>
+        <div id="bind-index"></div>
+        <div class="lesson-foot">
+          <button id="bind-return"><svg class="left"><use href="#arrow"/></svg>Вернуться к игре</button>
+          <a href="okovye-observations-10.jpg" target="_blank" rel="noopener"><svg><use href="#map"/></svg>Карта тетрадей</a>
+          <button id="bind-reset" hidden>Распустить переплёт</button>
+          <div id="bind-confirm" hidden>
+            <p>Убрать все подписи выпуска X? Закладки, журнал и почта останутся.</p>
+            <button id="bind-clear">Убрать подписи</button>
+            <button id="bind-cancel" class="primary">Оставить</button>
+          </div>
+        </div>
+      </section>
+      <p id="bind-storage" role="status" hidden>Браузер не сохраняет подписи. Они останутся на месте до перезагрузки страницы.</p>
+      <template id="bind-figure">
+        <button type="button" class="bind-card bind-figure">
+          <span class="bind-corner"><b></b><span></span></span>
+          <span class="drawing" aria-hidden="true"></span>
+          <span class="bind-caption"><strong></strong><em></em></span>
+        </button>
+      </template>
+      <template id="bind-slip">
+        <button type="button" class="bind-card bind-slip">
+          <span class="bind-corner"><b></b><span></span></span>
+          <span class="bind-quote"></span>
+        </button>
+      </template>
+      <template id="bind-row">
+        <div class="bind-row">
+          <div class="bind-name"><span></span><h3></h3></div>
+          <div class="bind-pages"><button><span></span><b></b></button><button><span></span><b></b></button></div>
+          <div class="bind-pencil"><p></p><span></span></div>
+        </div>
+      </template>
+    </section>
+    <section id="post" class="wrap" aria-labelledby="post-title" hidden>
+      <div class="lesson-heading">
+        <div>
+          <p class="eyebrow">Выпуск IX<span class="flourish"></span>Картографическая</p>
+          <h1 id="post-title">Обратной <em>почтой</em></h1>
+        </div>
+        <div class="post-progress">
+          <div>Края <b id="post-regions"></b></div>
+          <div>Письма <b id="post-count"></b></div>
+          <button id="post-switch" aria-controls="post-ledger" aria-expanded="false"><svg><use href="#list"/></svg><span>Ведомость</span></button>
+        </div>
+      </div>
+      <div id="post-reader">
+        <div class="post-desk">
+          <div class="post-paper">
+            <div class="field-route">
+              <button id="post-prev" aria-label="Предыдущая провинция"><svg class="left"><use href="#arrow"/></svg></button>
+              <label>
+                <span id="post-place"></span><svg class="down"><use href="#arrow"/></svg>
+                <select id="post-picker" aria-label="Открыть письмо по провинции"></select>
+              </label>
+              <button id="post-next" aria-label="Следующая провинция"><svg class="right"><use href="#arrow"/></svg></button>
+            </div>
+            <div class="post-heading">
+              <div>
+                <span id="post-station"></span>
+                <h2 id="post-subject" tabindex="-1" aria-describedby="post-place post-station"></h2>
+              </div>
+              <div class="postcard" aria-hidden="true">
+                <div id="post-scene"></div>
+                <div class="postmark"><span>Почта</span><b id="post-code"></b><span>IX</span></div>
+              </div>
+            </div>
+            <p class="post-hearsay"><b>Слух из таверны</b> <span id="post-rumour"></span></p>
+            <blockquote>
+              <p id="post-message"></p>
+              <cite id="post-sender"></cite>
+            </blockquote>
+            <div class="post-margin">
+              <button id="post-sheet" aria-haspopup="dialog">
+                <span class="drawing" aria-hidden="true"></span>
+                <span><span id="post-source"></span><strong></strong><span id="post-risk" class="risk"></span></span>
+                <svg class="right"><use href="#arrow"/></svg>
+              </button>
+              <p id="post-safety"></p>
+            </div>
+          </div>
+          <div class="post-telegraph">
+            <div id="post-tapes" role="group" aria-label="Две версии письма">
+              <button aria-pressed="false"><span>Лента 1</span></button>
+              <button aria-pressed="false"><span>Лента 2</span></button>
+            </div>
+            <p class="post-help">Две версии одного письма. У каждой свой ответ.</p>
+            <div class="post-strip">
+              <p id="post-tape" tabindex="-1"></p>
+            </div>
+            <div id="post-draft">
+              <h3 id="post-question">Что передать по проводу?</h3>
+              <div id="post-options" role="group" aria-labelledby="post-question" aria-describedby="post-tape">
+                <button><b>А</b><span></span><svg class="right"><use href="#arrow"/></svg></button>
+                <button><b>Б</b><span></span><svg class="right"><use href="#arrow"/></svg></button>
+                <button><b>В</b><span></span><svg class="right"><use href="#arrow"/></svg></button>
+              </div>
+              <p id="post-hint" role="status"></p>
+            </div>
+            <div id="post-delivery" hidden>
+              <p id="post-sent"></p>
+              <p id="post-proof"></p>
+              <button id="post-open" aria-describedby="post-sent post-proof" aria-controls="post-response">
+                <svg><use href="#mail"/></svg><span>Вскрыть конверт<small>Поезд привёз ответное письмо</small></span><svg class="right"><use href="#arrow"/></svg>
+              </button>
+              <div id="post-response" hidden>
+                <h3 id="post-arrived" tabindex="-1" aria-describedby="post-reply">Обратное письмо</h3>
+                <p id="post-reply"></p>
+                <span id="post-signature"></span>
+              </div>
+              <div class="lesson-actions">
+                <button id="post-retry">Ответить заново</button>
+                <button id="post-continue" class="primary"><span></span><svg class="right"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section id="post-compare" aria-labelledby="post-compare-title" hidden>
+          <h2 id="post-compare-title">Что изменило ответ?</h2>
+          <p id="post-correction"></p>
+          <div id="post-both"></div>
+        </section>
+        <button id="post-note-link" hidden><svg><use href="#map"/></svg><span></span><svg class="right"><use href="#arrow"/></svg></button>
+      </div>
+      <section id="post-ledger" aria-labelledby="post-ledger-title" hidden>
+        <div class="post-row">
+          <h2 id="post-ledger-title" tabindex="-1">Почтовая ведомость</h2>
+          <button id="post-print"><svg><use href="#printer"/></svg>Распечатать</button>
+        </div>
+        <div class="post-row">
+          <p id="post-ledger-help">Выберите ленту. Конверт — ответ пришёл, галочка — письмо прочитано.</p>
+          <button id="post-map-link"><svg><use href="#map"/></svg>К запискам Дара</button>
+        </div>
+        <div id="post-list"></div>
+        <section id="post-reverse" aria-labelledby="post-map-title">
+          <div>
+            <h2 id="post-map-title" tabindex="-1">Оборот карты</h2>
+            <figure>
+              <svg id="post-map" viewBox="40 83 1400 700" aria-hidden="true"></svg>
+              <figcaption>По нитке за каждый край, откуда прочитано письмо. Не схема путей.</figcaption>
+            </figure>
+          </div>
+          <div>
+            <p class="eyebrow">Записки Дара Межевого</p>
+            <div id="post-notes"></div>
+          </div>
+        </section>
+        <div id="post-tools">
+          <button id="post-return" class="primary"><svg class="left"><use href="#arrow"/></svg>К письму</button>
+          <button id="post-reset">Очистить ведомость</button>
+          <div id="post-confirm" hidden>
+            Стереть только отметки почты IX? Закладки и журнал останутся.
+            <button id="post-cancel">Отмена</button>
+            <button id="post-clear">Стереть отметки</button>
+          </div>
+        </div>
+      </section>
+      <div class="lesson-foot">
+        <p>Телеграмма идёт между станциями. Бумажное письмо везёт поезд.</p>
+        <a href="okovye-signs-9.jpg" target="_blank" rel="noopener"><svg><use href="#download"/></svg>Чистая ведомость</a>
+      </div>
+      <p id="post-storage" role="status" hidden>Хранилище недоступно. Отметки почты останутся до перезагрузки страницы.</p>
+      <template id="post-line">
+        <div class="post-line">
+          <div><strong></strong><span></span></div>
+          <button class="post-ref" aria-haspopup="dialog"><span class="drawing" aria-hidden="true"></span><span></span></button>
+          <div class="post-marks"><button></button><button></button></div>
+        </div>
+      </template>
+    </section>
+    <section id="field" class="wrap" aria-labelledby="field-title" hidden>
+      <div class="lesson-heading">
+        <div>
+          <p class="eyebrow">Выпуск VIII<span class="flourish"></span>Полевой журнал</p>
+          <h1 id="field-title">Знакомые <em>в чужом краю</em></h1>
+        </div>
+        <div class="field-counts">
+          <div><span>Виды <b id="species-count"></b></span><progress max="17" value="0" aria-label="Записано видов"></progress></div>
+          <div><span>Места <b id="site-count"></b></span><progress max="37" value="0" aria-label="Записано мест"></progress></div>
+          <button id="field-switch" aria-controls="field-ledger" aria-expanded="false"><svg><use href="#list"/></svg><span>Свод</span></button>
+        </div>
+      </div>
+      <div id="field-reader">
+        <div id="field-book">
+          <div class="field-left">
+            <div class="field-route">
+              <button id="field-prev" title="Предыдущая сцена" aria-label="Предыдущая сцена"><svg class="left"><use href="#arrow"/></svg></button>
+              <label>
+                <span id="field-region"></span><svg class="down"><use href="#arrow"/></svg>
+                <select id="field-site" aria-label="Выбрать сцену по месту наблюдения"></select>
+              </label>
+              <button id="field-next" title="Следующая сцена" aria-label="Следующая сцена"><svg class="right"><use href="#arrow"/></svg></button>
+            </div>
+            <div id="field-illustration">
+              <div class="field-land" aria-hidden="true"></div>
+              <a id="field-painting" target="_blank" rel="noopener" title="Открыть вклейку целиком" hidden>
+                <img alt="" width="1170" height="780"><svg><use href="#zoom"/></svg>
+              </a>
+              <div id="field-studies" hidden></div>
+            </div>
+            <h2 id="field-place" tabindex="-1" aria-describedby="field-region field-risk field-safety"></h2>
+            <span id="field-risk" class="risk"></span>
+            <p id="field-safety"></p>
+            <div id="field-originals" hidden></div>
+          </div>
+          <div class="field-right">
+            <div id="field-steps" role="group" aria-label="Этап наблюдения">
+              <button><span>1</span>След</button><i></i>
+              <button><span>2</span>Встреча</button><i></i>
+              <button><span>3</span>Повадка</button>
+            </div>
+            <div id="field-trace">
+              <h2 id="field-pencil" tabindex="-1" aria-describedby="field-sign"></h2>
+              <p id="field-sign"></p>
+              <h3 id="look-at">Что проверить?</h3>
+              <div id="field-options" role="group" aria-labelledby="look-at">
+                <button><b>А</b><span></span><svg class="right"><use href="#arrow"/></svg></button>
+                <button><b>Б</b><span></span><svg class="right"><use href="#arrow"/></svg></button>
+              </div>
+              <p id="field-hint" role="status" hidden></p>
+            </div>
+            <div id="field-reveal" hidden>
+              <h2 id="field-name" tabindex="-1" aria-describedby="field-size field-encounter"></h2>
+              <p id="field-size"></p>
+              <div id="field-meeting">
+                <p id="field-encounter"></p>
+                <p id="field-proof"></p>
+                <p class="field-caption">Как узнать повадку? <span>Достаточно одного пути.</span></p>
+              </div>
+              <div id="field-ways" role="group" aria-label="Способ наблюдения">
+                <button data-way="watch"><svg><use href="#eye"/></svg>Наблюдать</button>
+                <button data-way="after"><svg><use href="#paw"/></svg>После ухода</button>
+              </div>
+              <div id="field-behaviour" hidden>
+                <p id="field-reading" tabindex="-1" aria-describedby="field-entry"></p>
+                <h3><svg><use href="#quill"/></svg>В журнал</h3>
+                <p id="field-entry"></p>
+                <div class="lesson-actions">
+                  <span id="field-stamp" role="status"></span>
+                  <button id="field-continue" class="primary"><span></span><svg class="right"><use href="#arrow"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section id="field-compare" aria-labelledby="compare-heading" hidden>
+          <div>
+            <h2 id="compare-heading">Тот же вид в других краях</h2>
+            <p id="field-summary"></p>
+            <blockquote><p></p><cite></cite></blockquote>
+          </div>
+          <div id="field-others"></div>
+        </section>
+      </div>
+      <section id="field-ledger" aria-labelledby="ledger-title" hidden>
+        <div class="lesson-actions">
+          <h2 id="ledger-title" tabindex="-1">Свод наблюдений</h2>
+          <button id="ledger-print"><svg><use href="#printer"/></svg>Распечатать свод</button>
+        </div>
+        <p id="ledger-help"></p>
+        <div id="ledger-lines"></div>
+        <div id="ledger-tools">
+          <button id="ledger-reset">Стереть отметки…</button>
+          <div id="ledger-confirm" hidden>
+            Стереть все встречи и повадки? Закладки останутся.
+            <button id="ledger-cancel" class="primary">Отмена</button><button id="ledger-clear">Стереть</button>
+          </div>
+        </div>
+      </section>
+      <div class="lesson-foot">
+        <p id="field-help"></p>
+        <a href="okovye-observations-8.jpg" target="_blank" rel="noopener"><svg><use href="#map"/></svg>Карта VIII</a>
+        <a href="okovye-signs-8.jpg" target="_blank" rel="noopener"><svg><use href="#download"/></svg>Чистый бланк</a>
+      </div>
+      <p id="field-storage" role="status" hidden>Браузер не сохраняет отметки. Они будут видны до перезагрузки страницы.</p>
+      <template id="ledger-row">
+        <div class="ledger-line">
+          <div class="field-species"><span aria-hidden="true"></span><div><strong></strong><em></em></div></div>
+          <div class="ledger-places"></div>
+        </div>
+      </template>
+      <template id="field-stop">
+        <button>
+          <span class="stop-number"></span>
+          <span><span class="stop-region"></span><strong></strong></span>
+        </button>
+      </template>
+    </section>
     <section id="watch" class="wrap" aria-labelledby="watch-title" hidden>
       <div class="lesson-heading">
         <div>
@@ -354,7 +877,7 @@
   </main>
   <footer class="wrap">
     <div class="guide"><span><b>I</b> Индикатор</span><span><b>II</b> Умеренная угроза</span><span><b>III</b> Высокая угроза</span><span><b>IV</b> Особая угроза</span></div>
-    <p>Звёздный Тлен · 231 запись о 227 видах. Полевые записи и предложения к бестиарию. Метка указывает провинцию, а не точку встречи.</p>
+    <p>Звёздный Тлен · 231 запись о 227 видах в 21 провинции. Метка указывает провинцию, а не точку встречи. Отдельный район Пролив Пепла: 10 новых морских концептов, вне провинциального счёта.</p>
   </footer>
   <dialog id="viewer" aria-labelledby="folio-title">
     <div class="viewer-bar">
@@ -378,6 +901,15 @@
         <a id="to-notebook" target="_blank" rel="noopener" hidden><svg><use href="#book"/></svg><span></span></a>
         <button id="to-watch" hidden><svg><use href="#sound"/></svg><span></span></button>
         <button id="to-rumour" hidden><svg><use href="#book"/></svg><span></span></button>
+      </div>
+      <div id="bind-links" hidden>
+        <span><svg><use href="#spines"/></svg>Подписи X</span><button type="button" aria-controls="bindery"></button>
+      </div>
+      <div id="post-links" hidden>
+        <span><svg><use href="#mail"/></svg>Почта IX</span><button type="button" aria-controls="post"></button>
+      </div>
+      <div id="field-links" hidden>
+        <span><svg><use href="#quill"/></svg>Журнал VIII</span><div></div>
       </div>
       <button type="button" id="trail-pair" hidden>
         <span class="drawing" aria-hidden="true"></span>

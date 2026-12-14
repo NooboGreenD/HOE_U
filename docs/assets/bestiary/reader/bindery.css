@@ -1,0 +1,292 @@
+/* X · A reader's table on the upper deck of the tavern car. */
+#bindery {
+  --thread-1: #973a24;
+  --thread-2: #20584a;
+  --thread-3: #345576;
+  --thread-4: #723658;
+  --thread-5: #885014;
+  max-width: 1320px;
+}
+#bindery [tabindex='-1'] { outline: none; }
+#bindery .lesson-heading { margin: clamp(17px, 2.7vh, 32px) 0; gap: 12px 18px; }
+#bind-title { font-size: clamp(42px, 4.25vw, 60px); line-height: 1; font-weight: 520; letter-spacing: -.03em; margin: 7px 0 0; max-width: none; }
+#bind-title em { color: var(--leaf); }
+.bind-window {
+  align-self: stretch; flex: 1 1 0; max-width: 455px;
+  background: url(bindery.jpg) center 40%/cover no-repeat; mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, black 24%, black 82%, transparent);
+}
+.bind-progress, .bind-options, .bind-actions, #bind-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 23px; color: var(--pine); }
+.bind-progress { font-size: 19px; text-align: center; }
+.bind-progress b { display: block; color: var(--sienna); font-size: 18px; font-weight: 600; white-space: nowrap; }
+#bind-switch { border: 1px solid var(--rule); border-radius: 4px; background: #fff9ec85; padding: 10px 15px; font-weight: 600; }
+#bind-switch[aria-expanded=true] { background: var(--pine); border-color: var(--pine); color: var(--paper); }
+#bind-switch:hover { color: var(--ink); border-color: var(--sienna); background: #f4e6cc; }
+
+.bind-running {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 20px;
+  border-block: 1px solid var(--rule); padding-block: 6px;
+}
+.bind-running .field-route { margin: 0 0 0 -8px; min-height: 40px; height: auto; width: fit-content; color: var(--leaf); text-align: center; gap: 4px; }
+#bind-region { font-size: 17px; line-height: 1.12; text-wrap: balance; font-weight: 600; }
+#bind-picker { position: absolute; inset: 0; opacity: 0; width: 100%; }
+#bind-subject { color: var(--ink); text-align: center; font-size: clamp(27px, 2.45vw, 35px); text-wrap: balance; }
+.bind-options { justify-self: end; font-size: 17px; }
+.bind-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 38px; }
+#bind-clues { width: 17px; height: 17px; margin: 0; cursor: pointer; accent-color: var(--pine); }
+.bind-options span { white-space: nowrap; }
+#bind-count { color: var(--sienna); padding-left: 5px; font-weight: 650; }
+.bind-guide {
+  display: flex; justify-content: center; align-items: center; min-height: 69px; gap: 14px;
+  padding: 8px 14px; color: var(--leaf); font-size: 19px; line-height: 1.2; text-wrap: pretty;
+}
+.bind-guide svg { width: 26px; height: 26px; stroke-width: 1.45; color: var(--sienna); }
+#bind-feedback.mistake { color: var(--wine); }
+#bind-undo { flex: none; font-size: 16px; color: var(--sienna); padding: 8px 2px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Same two rows as the cut-out sheet, with room for thread between them. */
+#bind-board {
+  position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(37px, 5vh, 58px) clamp(10px, 1vw, 17px);
+}
+#bind-threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke-width: 2.3; filter: drop-shadow(0 1px 1px #56351b55); }
+.bind-card {
+  display: flex; position: relative; flex-direction: column; min-width: 0; gap: 0; padding: 11px 14px 16px;
+  background: linear-gradient(130deg, #fffef9b8, #fff9ed61), var(--linen) #fff9e9;
+  background-blend-mode: normal, multiply; border-radius: 3px;
+  border: 1px solid var(--rule); box-shadow: inset 0 0 0 4px #fff9ec, inset 0 0 0 5px #dfcaa3, 0 2px 5px #63441e19;
+  line-height: 1.15; font-size: 18px; scroll-margin-block: 82px;
+}
+.bind-figure { justify-content: center; }
+.bind-figure .drawing { max-width: min(90%, 21.5vh); margin: 0 auto 6px; flex: none; }
+.bind-caption { display: block; width: 100%; margin-block: auto; text-wrap: balance; }
+.bind-caption strong { display: block; font-size: clamp(19px, 1.52vw, 23px); line-height: 1.05; font-weight: 630; }
+.bind-caption em { display: block; font-size: .98em; margin-top: 8px; color: var(--leaf); }
+#bind-game:has(#bind-clues:not(:checked)) .bind-caption em { display: none; }
+.bind-corner { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 17px; color: var(--sienna); }
+.bind-corner b { font-size: 22px; color: var(--pine); line-height: 1; font-weight: 650; }
+.bind-corner span { display: flex; align-items: center; gap: 3px; }
+.bind-corner svg { stroke-width: 2.3; }
+.bind-slip { padding: 13px clamp(16px, 1.42vw, 25px) 19px; background-color: #faedcc; }
+.bind-slip .bind-corner b { width: 31px; height: 31px; border: 1px solid var(--rule); outline: 1px solid var(--line); outline-offset: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--sienna); font-size: 19px; }
+.bind-quote { display: block; margin-block: auto; padding-top: 10px; width: 100%; text-align: left; text-wrap: pretty; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.21; }
+.bind-card[aria-pressed=true] { border-color: var(--pine); background-color: #dbe8c9; box-shadow: inset 0 0 0 2px var(--leaf), 0 2px 4px #52310c26; }
+.bind-card[aria-pressed=true] .bind-corner span::before { content: '◆'; color: var(--leaf); }
+.bind-card.miss { border-color: var(--wine); background-color: #f8d0b1; }
+.bind-card.miss .bind-corner span::before { content: '×'; color: var(--wine); font-weight: bold; }
+.bind-card.joined { border-color: var(--thread); }
+.bind-card.joined .bind-corner span { font-weight: 700; color: var(--thread); }
+.bind-card.joined::after {
+  content: ''; width: 8px; height: 8px; position: absolute; bottom: -5px;
+  border: 1px solid var(--paper); border-radius: 50%; background: var(--thread); box-shadow: 0 0 0 1px var(--thread);
+}
+.bind-slip.joined::after { bottom: auto; top: -5px; }
+@media (hover: hover) {
+  .bind-card:hover { border-color: var(--sienna); background-color: #f3dfb8; }
+  .bind-card[aria-pressed=true]:hover { background-color: #dbe8c9; }
+  .bind-card.miss:hover { background-color: #f8d0b1; }
+  .bind-card.joined:hover { box-shadow: inset 0 0 0 1px var(--thread); }
+}
+#bind-finish { display: flex; align-items: center; gap: 15px 30px; justify-content: space-between; margin-top: 20px; padding: 19px 26px; background: #fffcf28c; border-block: 3px double var(--rule); }
+#bind-result { color: var(--pine); font-size: 24px; font-weight: 600; }
+#bind-message, .bind-pencil p { text-wrap: pretty; font-style: italic; font-size: 20px; line-height: 1.26; margin-top: 5px; }
+#bind-author, .bind-pencil span, #bind-end > p { display: block; font-size: 15px; color: var(--sienna); letter-spacing: .04em; font-weight: 600; margin-top: 6px; }
+.bind-actions { flex: none; justify-content: flex-end; }
+#bind-again { padding-block: 8px; }
+#bindery .lesson-foot button:not(.primary), #bindery .lesson-foot a { color: var(--leaf); font-size: 17px; min-height: 40px; }
+#bindery .lesson-foot button:not(.primary):hover, #bind-again:hover { text-decoration: underline; text-underline-offset: 3px; }
+#bind-help { flex: 1 1 370px; font-style: italic; text-wrap: pretty; }
+#bind-cut { display: none; }
+#bind-storage { margin-top: 12px; color: var(--wine); }
+
+/* The spine heights, leather colours and gold rules recall the endpaper. */
+#bind-heading, #bind-instructions { text-align: center; }
+#bind-heading { color: var(--pine); border-top: 1px solid var(--rule); padding-top: 22px; }
+#bind-instructions { margin-top: 7px; color: var(--muted); text-wrap: balance; }
+#bind-spines { display: grid; grid-template-columns: 5fr 8fr 8fr; gap: min(1.55vw, 28px); margin: 26px auto; }
+#bind-spines > div { display: flex; align-items: end; justify-content: center; gap: 3px; border-bottom: 5px double var(--sienna); }
+#bind-spines button {
+  flex: 1; flex-direction: column; justify-content: space-around; height: 158px; border-radius: 5px 5px 2px 2px;
+  border: 1px solid #4d371f; font-size: 15px; gap: 4px; color: #fff0ce; padding: 13px 0;
+  box-shadow: inset 3px 0 3px #40251855, inset -3px 0 3px #40251855, 1px 2px 3px #4025184d;
+  background: linear-gradient(90deg, #111c1829, transparent 25%, transparent 76%, #111c1836), var(--linen) var(--cover, #1d5146);
+  background-blend-mode: normal, multiply;
+  position: relative;
+}
+#bind-spines button::before, #bind-spines button::after { content: ''; position: absolute; inset: 7px 3px auto; height: 2px; border-block: 1px solid #eac486; }
+#bind-spines button::after { top: auto; bottom: 8px; }
+#bind-spines button:nth-child(even) { --cover: #804632; height: 152px; }
+#bind-spines button:nth-child(3n) { --cover: #354f60; height: 146px; }
+#bind-spines button:nth-child(5n) { --cover: #615e34; }
+#bind-spines button:nth-child(7n) { --cover: #683449; height: 157px; }
+#bind-spines b { width: 100%; line-height: 1.45; border-block: 1px solid var(--gold); font-size: 32px; font-weight: 600; color: var(--gold); }
+#bind-spines small { font-size: 14px; }
+#bind-spines .bound b { color: #ffe6a6; text-shadow: 1px 1px 1px #351c10; }
+#bind-spines button:hover { transform: translateY(-4px); }
+#bind-end { margin: 22px 0; padding: 20px 7% 25px; background-color: #f1e1bf73; border-block: 1px solid var(--rule); }
+#bind-end h3 { color: var(--pine); letter-spacing: .1em; text-align: center; font-size: 23px; margin: 0 0 15px; font-weight: 600; }
+#bind-end > div { max-width: 820px; margin: auto; text-wrap: pretty; font-size: 21px; font-style: italic; }
+#bind-end p + p { margin-top: 9px; }
+#bind-end > p { text-align: center; margin-top: 15px; }
+#bind-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 33px; }
+.bind-row { padding: 13px 0 15px; border-bottom: 1px solid var(--line); }
+.bind-name, .bind-pages, .bind-pages b { display: flex; align-items: center; gap: 11px; }
+.bind-name { margin: 0 0 8px; color: var(--sienna); font-size: 16px; }
+.bind-name h3 { color: var(--pine); font-size: 21px; font-weight: 600; }
+.bind-pages { align-items: stretch; }
+.bind-pages button { flex: 1; gap: 6px; text-align: left; justify-content: space-between; border: 1px solid var(--line); padding: 8px 11px; background: #fff8eb84; border-radius: 4px; line-height: 1.1; min-height: 44px; }
+.bind-pages button[aria-current] { border-color: var(--pine); }
+.bind-pages button:hover { background: #f5e1bf; }
+.bind-pages b { color: var(--leaf); font-weight: 600; gap: 4px; white-space: nowrap; }
+.bind-pages svg { width: .9em; }
+.bind-pencil { margin-top: 13px; padding-left: 15px; border-left: 3px double var(--rule); }
+.bind-pencil p { font-size: 19px; }
+#bindery #bind-reset, #bindery #bind-clear { color: var(--wine); }
+#bind-confirm { justify-content: end; }
+
+@media screen and (min-width: 981px) {
+  .bind-figure { justify-content: flex-start; }
+  .bind-caption, .bind-quote { margin-block: 0; }
+}
+@media (max-width: 1130px) {
+  .bind-card { font-size: 17px; padding: 11px 13px 14px; }
+  .bind-quote { font-size: 17px; }
+  #bind-index { gap: 0 20px; }
+  .bind-pages button { padding-inline: 8px; font-size: 17px; }
+  #bind-finish { flex-wrap: wrap; }
+  .bind-actions { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 980px) {
+  .bind-window { display: none; }
+  .bind-running { grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+  .bind-running .field-route { grid-column: 1/-1; width: 100%; margin: 0; }
+  #bind-subject { text-align: left; }
+  .bind-guide { min-height: 72px; font-size: 18px; }
+  #bind-board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 56px; }
+  .bind-card { grid-row: var(--row); padding: 13px; text-align: left; position: relative; }
+  .bind-figure { grid-column: 1; flex-direction: row; gap: 7px; padding-left: 40px; }
+  .bind-caption { flex: 1; min-width: 0; }
+  .bind-figure .drawing { max-width: 37%; margin: 0; }
+  .bind-slip { grid-column: 2; padding-left: 52px; }
+  .bind-corner { position: absolute; top: 14px; left: 10px; flex-direction: column; gap: 8px; width: 27px; }
+  .bind-corner b { font-size: 19px; }
+  .bind-corner span { font-size: 15px; gap: 0; }
+  .bind-slip .bind-corner { left: 13px; }
+  .bind-slip .bind-corner b { font-size: 17px; width: 27px; height: 27px; }
+  .bind-card.joined::after { bottom: auto; top: calc(50% - 5px); right: -5px; }
+  .bind-slip.joined::after { left: -5px; }
+  .bind-quote { padding: 0; font-size: 18px; }
+  #bind-spines { gap: 11px; }
+  #bind-spines > div { gap: 2px; }
+  #bind-spines button { font-size: 13px; }
+  #bind-spines small { font-size: 13px; }
+  #bind-spines b { font-size: 26px; }
+  #bind-index { grid-template-columns: 1fr; }
+  .bind-pages button { font-size: 18px; }
+}
+@media (max-width: 780px) {
+  #bindery .lesson-heading { margin-block: 17px 12px; gap: 8px; }
+  #bind-title { font-size: 38px; }
+  #bindery .eyebrow { font-size: 12px; }
+  .bind-progress { font-size: 17px; gap: 12px; }
+  .bind-progress b { font-size: 16px; }
+  #bind-switch { padding: 8px 10px; }
+  .bind-figure .drawing { max-width: 31%; }
+  #bind-board { column-gap: 36px; }
+  .bind-caption strong { font-size: 18px; }
+  .bind-caption em { font-size: 16px; }
+  .bind-quote { font-size: 17px; }
+  #bind-spines { width: min(100%, 428px); grid-template-columns: 1fr; gap: 9px; margin-block: 17px; }
+  #bind-spines > div:first-child { width: 62.5%; justify-self: center; }
+  #bind-spines button:nth-child(n) { height: 95px; gap: 2px; padding-block: 11px; }
+  #bind-spines button::before { top: 4px; }
+  #bind-spines button::after { bottom: 4px; }
+  #bind-spines b { line-height: 1.15; }
+  #bind-end { padding: 17px; }
+  #bind-end > div { font-size: 19px; }
+  #bindery .lesson-foot { gap: 4px 13px; justify-content: center; }
+  #bind-help { flex-basis: 100%; text-align: center; }
+}
+@media (max-width: 640px) {
+  .bind-progress { width: 100%; justify-content: space-between; gap: 3px; }
+  #bind-title { font-size: min(10vw, 42px); }
+  .bind-options { font-size: 16px; gap: 9px; }
+  .bind-options label { gap: 4px; }
+  #bind-count { padding: 0; }
+  #bind-subject { font-size: 23px; }
+  .bind-running { grid-template-columns: 1fr auto; padding-top: 0; }
+  #bind-region { font-size: 16px; }
+  .bind-guide { font-size: 17px; padding: 8px 1px; gap: 10px; }
+  #bind-undo { max-width: 72px; }
+  .bind-guide svg { display: none; }
+  #bind-board { grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); gap: 9px 28px; }
+  .bind-card { padding: 10px 11px 12px; flex-direction: column; gap: 6px; }
+  .bind-figure { text-align: center; }
+  .bind-corner, .bind-slip .bind-corner { position: static; width: 100%; flex-direction: row; gap: 3px; }
+  .bind-caption { flex: none; margin-block: 0; }
+  .bind-caption strong { font-size: 17px; }
+  .bind-caption em { font-size: 16px; margin-top: 6px; }
+  .bind-caption, .bind-quote { overflow-wrap: anywhere; hyphens: auto; }
+  .bind-figure .drawing { max-width: min(109px, 100%); margin: auto; }
+  .bind-slip .bind-corner b { width: 23px; height: 23px; outline: none; }
+  .bind-quote { line-height: 1.17; }
+  #bind-finish { padding: 14px 4px; }
+  #bind-result, #bind-end h3 { font-size: 20px; }
+  #bind-message { font-size: 18px; }
+  .bind-actions { gap: 5px 14px; }
+  .bind-actions .primary { padding: 10px; font-size: 17px; }
+  .bind-pages { flex-direction: column; gap: 7px; }
+  #bind-confirm { gap: 8px 15px; }
+}
+@media (max-width: 460px) {
+  .bind-options { flex-direction: column; align-items: flex-start; gap: 0; }
+  .bind-options label { min-height: 26px; }
+  #bind-region { font-size: 15px; }
+  .bind-quote { font-size: 16px; }
+  #bind-board { column-gap: 22px; }
+  #bind-switch { padding: 7px; }
+  #bind-heading { font-size: 26px; }
+}
+@media (max-width: 370px) {
+  #bindery .eyebrow { font-size: 10px; }
+  #bind-switch svg { display: none; }
+  #bind-board { column-gap: 18px; }
+  .bind-card { padding-inline: 9px; }
+  .bind-caption strong { font-size: 16px; }
+  .bind-caption em { font-size: 15px; }
+  #bind-spines button, #bind-spines small { font-size: 12px; }
+}
+@media screen and (max-width: 980px) and (min-height: 590px) {
+  .bind-guide { position: sticky; top: 0; z-index: 1; background: var(--paper) var(--linen); background-blend-mode: multiply; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .bind-card { scroll-margin-top: 136px; }
+}
+
+/* One clean game per sheet, including after completion. A named page keeps
+   the two earlier, portrait-oriented printable registers independent. */
+@page cards { size: A4 landscape; margin: 10mm; }
+@media print {
+  body:has(#bindery:not([hidden]) #bind-game:not([hidden])) { page: cards; background: white; }
+  body:has(#bindery:not([hidden]) #bind-game:not([hidden])) :is(header, footer, .lesson-foot, #bind-storage, .bind-window, .bind-progress, .bind-options, .bind-guide, #bind-finish, #bind-threads) { display: none; }
+  #bindery { width: 100%; }
+  #bindery .lesson-heading { display: none; }
+  .bind-running { display: flex; justify-content: space-between; border: 0; padding: 0 0 3mm; }
+  .bind-running .field-route { justify-content: start; margin: 0; min-height: 0; width: auto; }
+  .bind-running .field-route :is(button, svg, select) { display: none; }
+  .bind-running .field-route label { min-height: 0; }
+  #bind-subject { font-size: 18pt; }
+  #bind-board { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, 76mm); gap: 0; border: 1px dashed #775637; }
+  #bind-board .bind-card { grid-area: auto; display: flex; flex-direction: column; background: white; border: 0; border-radius: 0; border-right: 1px dashed #775637; padding: 4mm; box-shadow: none; gap: 0; text-align: center; }
+  #bind-board .bind-figure { border-bottom: 1px dashed #775637; }
+  #bind-board .bind-card:nth-of-type(5n) { border-right: 0; }
+  #bind-board .bind-corner { position: static; width: 100%; flex-direction: row; }
+  #bind-board .bind-corner span { visibility: hidden; }
+  #bind-board .bind-figure .bind-corner::after { content: ''; width: 6mm; height: 6mm; border: 1px solid #775637; }
+  #bind-board .bind-card::before { content: attr(data-set); position: absolute; top: 5.4mm; font-size: 9pt; color: #714625; }
+  #bind-board .bind-card::after { display: none; }
+  #bind-board .drawing { max-width: 44mm; margin: auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #bind-board .bind-caption { flex: none; }
+  #bind-board strong { font-size: 13pt; }
+  #bind-board .bind-caption em { margin: 2mm 0 0; font-size: 11pt; }
+  #bind-board .bind-quote { font-size: 12pt; line-height: 1.17; }
+  #bind-cut { display: block; text-align: center; margin-top: 4mm; font-size: 11pt; }
+}

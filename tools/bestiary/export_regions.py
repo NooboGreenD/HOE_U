@@ -17,22 +17,36 @@ TRAITS = {'Тлен Жил': 'Сращение', 'Споры': 'Грибница
 PROVINCES = [f'{side}{i:02}' for side, n in [('W', 6), ('E', 15)] for i in range(1, n + 1)]
 
 
+def province_names():
+    catalog = (TARGET.parent / 'catalog.js').read_text(encoding='utf-8')
+    names = re.findall(r'([WE]\d\d):\s*\{\s*name: "([^"]+)"', catalog)
+    if [code for code, _ in names] != PROVINCES:
+        raise ValueError('Check province codes and order in catalog.js')
+    return dict(names)
+
+
 def earlier_records():
     # Only the fields at the start of each literal in catalog.js are needed.
     # Read the original ranges instead of maintaining a second list of exceptions.
     catalog = (TARGET.parent / 'catalog.js').read_text(encoding='utf-8')
     header = (r'^\s*file:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*'
-              r'latin:\s*"([^"]+)",[^{}]*?places:\s*\{([^}]+)\}')
+              r'latin:\s*"([^"]+)",[^{}]*?risk:\s*(\[[^\]]+\]),\s*places:\s*\{([^}]+)\}')
     records = {}
-    for file, name, latin, places in re.findall(header, catalog, re.M):
+    for file, name, latin, risk, places in re.findall(header, catalog, re.M):
         series, number, _ = file.split('-', 2)
         label = ('Р' if series == 'ref' else '') + number
-        codes = re.findall(r'([WE]\d{2})\s*:', places)
-        if not codes or set(codes).difference(PROVINCES):
-            raise ValueError(f'{file}: unknown or empty range {codes}')
+        # Keep the place names and per-drawing risk for the journal (VIII).
+        sites = re.findall(r'(\w+)\s*:\s*"([^"]+)"', places)
+        locations = dict(sites)
+        if not locations or len(locations) != len(sites) or set(locations).difference(PROVINCES):
+            raise ValueError(f'{file}: invalid range {places}')
+        levels = json.loads(risk)
+        if not levels or any(type(n) is not int or not 1 <= n <= len(RANKS) for n in levels):
+            raise ValueError(f'{file}: invalid risk {risk}')
         if not (ATLAS / file).is_file():
             raise FileNotFoundError(file)
-        records[label] = dict(file=file, name=name.split(' · ')[0], latin=latin, places=codes)
+        records[label] = dict(file=file, name=name.split(' · ')[0], latin=latin,
+                              places=locations, risk=levels)
     if len(records) != 60:
         raise ValueError('Expected 50 plates and 10 original drawings with ranges in catalog.js')
     return records
@@ -180,13 +194,19 @@ def validate(earlier, entries):
         raise ValueError('Each second trail must have its own first species')
 
 
-def build():
+def notebooks():
+    """Return the checked VI–VII sources, including the stable IDs used by the mail desk."""
     earlier = earlier_records()
     journals, first = load_issue(FIRST, 'VI')
     previous = {**earlier, **{e['id']: e for e in first}}
     stories, second = load_issue(SECOND, 'VII', previous)
     entries = first + second
     validate(earlier, entries)
+    return journals, stories, entries
+
+
+def build():
+    journals, stories, entries = notebooks()
     lines = ['// Выпуски VI–VII · Из документов 12а и 12б. Обновить: python tools/bestiary/export_regions.py',
              '// Отдельный JPG есть только у портретов. Остальные записи делят лист провинции.',
              'const fieldJournals = ' + json.dumps(journals, ensure_ascii=False, indent=2) + ';',

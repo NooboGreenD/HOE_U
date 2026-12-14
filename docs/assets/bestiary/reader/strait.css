@@ -1,0 +1,157 @@
+/* Separate maritime district: it does not add a twenty-second province. */
+#strait { max-width: 1440px; padding-block: clamp(24px, 4vw, 54px) 12px; scroll-margin-top: 16px; }
+.strait-print-cover { display: none; }
+.strait-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: end; padding-bottom: 24px; border-bottom: 3px double var(--rule); }
+.strait-heading .eyebrow { grid-column: 1 / -1; }
+#strait-title { font-size: clamp(42px, 5.2vw, 74px); line-height: .98; font-weight: 500; letter-spacing: -.035em; }
+.strait-heading .dek { max-width: 45em; color: #554632; font-size: clamp(19px, 1.7vw, 25px); }
+.strait-heading .issue-badge { align-self: center; color: var(--pine); border: 1px solid var(--rule); padding: 9px 13px; white-space: nowrap; text-transform: uppercase; letter-spacing: .11em; font-size: 14px; }
+.strait-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 20px 0; }
+.strait-tools a, .strait-tools button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 4px; color: var(--pine); text-decoration: none; background: #fff9e9a6; }
+.strait-tools a:hover, .strait-tools button:hover, .strait-tools button[aria-pressed="true"] { color: #fff9e9; background: var(--pine); border-color: var(--pine); }
+.strait-tools .filter-label { color: var(--muted); padding-inline: 7px 2px; }
+.strait-tools .rule { min-width: 18px; margin-inline: 4px; }
+.strait-crossing { display: grid; grid-template-columns: minmax(270px, .78fr) minmax(0, 1.35fr); gap: clamp(18px, 3.2vw, 48px); align-items: stretch; padding: clamp(17px, 2.8vw, 36px); background: linear-gradient(133deg, #e5eadc 0%, #f2e6c9 76%, #ebdfbe 100%); border: 1px solid #b69e74; border-radius: 5px; box-shadow: 0 5px 18px #5c422016; }
+.strait-route-copy { display: flex; flex-direction: column; justify-content: center; gap: 15px; }
+.strait-kicker { color: var(--sienna); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+.strait-route-copy h3 { color: var(--pine); font-size: clamp(27px, 3vw, 39px); line-height: 1; }
+.strait-route-copy > p { color: #4e4737; max-width: 35em; }
+.strait-route-copy > .strait-route-note { max-width: none; padding: 7px 10px; border-left: 2px solid #a65b39; background: #fff7e288; font-size: 14px; line-height: 1.25; }
+.strait-route-note a { color: var(--pine); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.strait-map { align-self: center; min-width: 0; background: #e8dcc0; border: 1px solid #987954; box-shadow: 0 3px 12px #46332222; }
+.strait-map img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.strait-map figcaption { padding: 9px 13px; display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #baa276; color: #514332; font-size: 15px; }
+.strait-legs { list-style: none; display: grid; gap: 9px; padding: 0; margin: 0; }
+.strait-legs li { display: grid; grid-template-columns: 27px 1fr auto; align-items: center; gap: 9px; font-size: 17px; }
+.strait-legs .leg-no { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid var(--sienna); color: var(--sienna); border-radius: 50%; font-size: 14px; font-weight: 700; }
+.strait-legs .leg-time { color: var(--muted); white-space: nowrap; font-size: 15px; }
+.strait-transfer { border-left: 3px solid #a65b39; padding: 9px 12px; background: #fff7e2aa; color: #473828; }
+.strait-transfer strong { color: #8f3d2a; }
+.strait-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line); background: var(--line); margin-top: 15px; }
+.strait-notes > div { padding: 12px 15px; background: #fff9e9b8; }
+.strait-notes dt { color: var(--sienna); font-size: 15px; font-weight: 700; }
+.strait-notes dd { margin: 2px 0 0; }
+.strait-existing { margin: 24px 0 30px; padding: 18px clamp(16px, 2.5vw, 30px); border: 1px solid var(--line); background: #fff9e9a1; }
+.strait-existing h3 { color: var(--pine); font-size: 23px; margin-bottom: 7px; }
+.strait-existing p { max-width: 85em; color: #554b3b; }
+.strait-existing ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
+.strait-existing a { display: inline-block; color: var(--leaf); border-bottom: 1px solid var(--rule); text-decoration: none; }
+.strait-existing a:hover { color: var(--wine); border-color: var(--wine); }
+.strait-specimens { margin-top: clamp(26px, 4vw, 52px); }
+.strait-specimens-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 15px; }
+.strait-specimens-head h3 { color: var(--pine); font-size: clamp(30px, 3.2vw, 42px); font-weight: 500; }
+#strait-count { color: var(--muted); font-size: 18px; }
+.strait-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.strait-card { position: relative; display: flex; min-width: 0; flex-direction: column; background: #fffaf0; border: 1px solid #c5af88; box-shadow: 0 3px 12px #49351b0c; scroll-margin-top: 18px; }
+.strait-card[hidden] { display: none !important; }
+.strait-card:target { outline: 3px solid #9c663d; outline-offset: 3px; }
+.strait-card figure { position: relative; margin: 0; background: #f7f3e9; border-bottom: 1px solid var(--line); }
+.strait-card figure img { display: block; width: 100%; aspect-ratio: 1.49; object-fit: contain; mix-blend-mode: multiply; }
+.strait-card figcaption { position: absolute; inset: 9px auto auto 10px; padding: 4px 9px; color: #fff8e9; background: #163b34e8; border-radius: 2px; font-size: 14px; letter-spacing: .06em; }
+.strait-card-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 13px 15px 15px; }
+.strait-card-title { display: grid; grid-template-columns: 31px minmax(0,1fr) auto; align-items: start; gap: 8px; }
+.strait-card-title .folio { color: #8a5032; font-size: 16px; font-variant-numeric: tabular-nums; }
+.strait-card-title h4 { color: var(--pine); font-size: clamp(21px, 2vw, 27px); font-weight: 600; line-height: 1; }
+.strait-card-title .rank { color: var(--wine); font-size: 15px; white-space: nowrap; font-weight: 700; }
+.strait-card .habitat { color: var(--sienna); font-size: 15px; }
+.strait-card dl { display: grid; gap: 8px; margin: 2px 0 0; }
+.strait-card dt { color: var(--pine); font-weight: 700; font-size: 15px; }
+.strait-card dd { margin: 1px 0 0; color: #473c2d; font-size: 16px; line-height: 1.3; }
+.strait-card .escape { margin-top: auto; padding-top: 8px; border-top: 1px solid #dfcfb2; }
+.strait-legend { margin-top: 22px; padding: 13px 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 16px; }
+.strait-legend strong { color: var(--pine); }
+@media (min-width: 1250px) { .strait-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 920px) {
+  .strait-crossing { grid-template-columns: 1fr; }
+  .strait-route-copy { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .strait-route-copy > .strait-kicker, .strait-route-copy > h3, .strait-route-copy > p, .strait-transfer { grid-column: 1 / -1; }
+  .strait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strait-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  #strait { padding-top: 24px; }
+  .strait-heading { grid-template-columns: 1fr; gap: 10px; }
+  .strait-heading .issue-badge { justify-self: start; }
+  .strait-tools { gap: 6px; }
+  .strait-tools .filter-label { flex-basis: 100%; }
+  .strait-tools .rule { display: none; }
+  .strait-crossing { padding: 13px; gap: 15px; }
+  .strait-route-copy { display: flex; }
+  .strait-legs li { grid-template-columns: 25px 1fr; }
+  .strait-legs .leg-time { grid-column: 2; }
+  .strait-map figcaption { display: block; }
+  .strait-grid { grid-template-columns: 1fr; }
+  .strait-card { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; align-items: stretch; }
+  .strait-card figure { border-right: 1px solid var(--line); border-bottom: 0; }
+  .strait-card figure img { height: 100%; min-height: 100%; aspect-ratio: auto; object-fit: contain; }
+  .strait-card figcaption { inset: 6px auto auto 6px; font-size: 12px; padding: 2px 5px; }
+  .strait-card-body { padding: 10px; gap: 6px; }
+  .strait-card-title { grid-template-columns: 27px 1fr; }
+  .strait-card-title .rank { grid-column: 2; }
+  .strait-card-title h4 { font-size: 21px; }
+  .strait-card dd { font-size: 15px; }
+}
+@media (max-width: 410px) {
+  .strait-card { grid-template-columns: 1fr; }
+  .strait-card figure { border-right: 0; border-bottom: 1px solid var(--line); }
+  .strait-card figure img { width: 100%; height: auto; min-height: 0; aspect-ratio: 1.49; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has(#strait:not([hidden])) { background: #fff; }
+  body:has(#strait:not([hidden])) > main { display: block !important; }
+  body:has(#strait:not([hidden])) > main > #strait:not([hidden]) { display: block !important; position: static !important; visibility: visible !important; opacity: 1 !important; }
+  body:has(#strait:not([hidden])) .strait-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm 6mm; padding-bottom: 5mm; }
+  body:has(#strait:not([hidden])) .strait-heading > div { display: block; grid-column: 1; grid-row: 2; }
+  body:has(#strait:not([hidden])) .strait-heading .issue-badge { display: block; grid-column: 2; grid-row: 2; align-self: center; font-size: 8pt; padding: 2mm 3mm; }
+  body:has(#strait:not([hidden])) .strait-heading .eyebrow { grid-column: 1 / -1; grid-row: 1; color: #725039; font-size: 9pt; }
+  body:has(#strait:not([hidden])) .strait-heading h2 { color: var(--pine); font-size: 40pt; }
+  body:has(#strait:not([hidden])) .strait-heading .dek { max-width: none; color: #554632; font-size: 11pt; line-height: 1.25; }
+  body:has(#strait:not([hidden])) > header, body:has(#strait:not([hidden])) > footer,
+  body:has(#strait:not([hidden])) #library, body:has(#strait:not([hidden])) main > section:not(#strait),
+  body:has(#strait:not([hidden])) .strait-tools { display: none !important; }
+  #strait { width: 100%; max-width: none; min-height: 0; height: auto !important; overflow: visible !important; padding: 0; }
+  .strait-print-cover { display: block !important; margin: 5mm 0 0; text-align: center; break-after: page; page-break-after: always; }
+  .strait-print-cover img { display: block; width: 100%; height: auto; max-height: 132mm; object-fit: contain; border: 1px solid #987954; }
+  .strait-print-cover figcaption { padding: 3mm 0; color: #514332; font-size: 9pt; letter-spacing: .04em; }
+  .strait-crossing { display: block; break-inside: avoid; page-break-inside: avoid; padding: 4mm 5mm; border-radius: 0; box-shadow: none; }
+  .strait-route-copy { gap: 3mm; }
+  .strait-kicker { font-size: 9pt; }
+  .strait-route-copy h3 { font-size: 20pt; }
+  .strait-route-copy > p { max-width: none; font-size: 10.5pt; line-height: 1.27; }
+  .strait-route-copy > .strait-route-note { padding: 2mm 3mm; font-size: 9pt; line-height: 1.2; }
+  .strait-legs { gap: 2mm; }
+  .strait-legs li { grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 2mm; font-size: 10pt; line-height: 1.23; }
+  .strait-legs .leg-no { width: 18px; height: 18px; font-size: 8pt; }
+  .strait-legs .leg-time { font-size: 9pt; }
+  .strait-transfer { padding: 2mm 3mm; }
+  .strait-map { display: none !important; }
+  .strait-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 3mm; font-size: 9pt; line-height: 1.2; }
+  .strait-notes > div { padding: 2.5mm 3mm; }
+  .strait-existing { margin: 3mm 0 4mm; padding: 3mm 4mm; }
+  .strait-existing h3 { font-size: 14pt; }
+  .strait-existing p { font-size: 9pt; line-height: 1.2; }
+  .strait-existing ul { gap: 2mm 4mm; margin-top: 2mm; font-size: 9pt; }
+  .strait-specimens { margin-top: 4mm; break-before: page; page-break-before: always; }
+  .strait-specimens-head { margin-bottom: 3mm; }
+  .strait-specimens-head h3 { font-size: 23pt; }
+  #strait-count { font-size: 10pt; }
+  .strait-grid { grid-template-columns: 1fr; gap: 4mm; align-items: stretch; }
+  .strait-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 72mm auto; break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+  .strait-card[hidden] { display: none !important; }
+  .strait-card figure { display: grid; place-items: center; min-height: 0; }
+  .strait-card figure img { width: auto; max-width: 100%; height: 72mm; aspect-ratio: auto; margin-inline: auto; }
+  .strait-card figcaption { inset: 2mm auto auto 2mm; padding: 1mm 2mm; font-size: 8pt; }
+  .strait-card-body { display: grid; grid-template-columns: 43mm minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; gap: 2mm 4mm; padding: 3mm; }
+  .strait-card-title { grid-column: 1; grid-row: 1; grid-template-columns: 20px minmax(0, 1fr); gap: 1mm 2mm; }
+  .strait-card-title .folio { grid-column: 1; grid-row: 1; }
+  .strait-card-title h4 { grid-column: 2; grid-row: 1; font-size: 16pt; line-height: 1.05; }
+  .strait-card-title .rank { grid-column: 2; grid-row: 2; white-space: normal; }
+  .strait-card .habitat { grid-column: 1; grid-row: 2; align-self: start; }
+  .strait-card-title .folio, .strait-card-title .rank, .strait-card .habitat,
+  .strait-card dt, .strait-card dd { font-size: 9pt; }
+  .strait-card dl { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5mm; margin: 0; }
+  .strait-card dd { line-height: 1.2; }
+  .strait-card .escape { margin-top: 0; padding-top: 1.5mm; }
+  .strait-legend { margin-top: 4mm; padding: 3mm 4mm; font-size: 9pt; }
+}
