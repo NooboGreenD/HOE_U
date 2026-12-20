@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
 """Воздушное бюро (docs/22 §3.5, docs/44): места причальных мачт, путь и расписание лайнеров. Без движка.
 
-  python tools/world/airways.py       посчитать, проверить, записать airways.json рядом (около десяти минут; --keep: места мачт прежние)
+  python tools/world/airways.py                 проверить сохранённые линии без расчёта ландшафта
+  python tools/world/airways.py --candidate     пересчитать пробный файл airways.candidate.json
 
-Из airways.json мачты и лайнеры на карту ставит tools/ue-editor/build_airways.py, сам этот счёт редактору не нужен.
+Для сборки карты используется сохранённое расписание airways.json.
+Старые модели рельефа и Пристани нужны только для пробного расчёта. Параметр --keep сохраняет места мачт.
 
 Мировые сутки идут два часа. Служебные сутки лайнеров начинаются на рассвете, в 06:00: в этот миг все четыре судна стоят
 у мачт, каждое у своей. Поэтому в нелётный день Мельницы (одиннадцатый) они просто остаются там до следующего рассвета.
 На линии два лайнера, второй идёт тем же путём на полсуток позже.
 """
+import argparse
 import bisect
 import json
 import math
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import east_settlements as es  # noqa: E402
-import east_terrain as et  # noqa: E402
-import settlements as st  # noqa: E402
-import west_settlements as ws  # noqa: E402
-import west_terrain as wt  # noqa: E402
-
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "airways.json")
-SEA = wt.SEA
 # Размеры из tools/ue-editor/air_meshes.py, см.
 BERTH_X = 5850.0            # от оси мачты до середины лайнера
 BERTH_Z = 5070.0            # ось оболочки над порогом мачты
@@ -57,6 +52,14 @@ class World:
     """Земля обоих материков и островов и всё, что на ней построено."""
 
     def __init__(self):
+        directory = os.path.dirname(os.path.abspath(__file__))
+        if directory not in sys.path:
+            sys.path.insert(0, directory)
+        import east_settlements as es
+        import east_terrain as et
+        import west_settlements as ws
+        import west_terrain as wt
+        self.sea, self.terrace = wt.SEA, es.TERRACE
         self.west, self.land, self.rocks = wt.Terrain(), et.Terrain(), et.Isles()
         self.plans = {p.code: p for p in ws.build(self.west)}
         east = es.build(self.land) + es.build_isles(self.rocks)
@@ -73,7 +76,7 @@ class World:
             z = self.rocks.ground(x, y)
         else:
             z = self.terrain(x).ground(x, y)
-        return max(z, SEA)
+        return max(z, self.sea)
 
 
 def find_site(w, mast, taken):
@@ -82,7 +85,7 @@ def find_site(w, mast, taken):
     if code == "customs":
         # Терраса острова: место прежней мачты, корма лайнера над морем.
         x, y = p.to_ue(160.0, -70.0)
-        return x, y, es.TERRACE, min((open_sky(w, x, y, es.TERRACE, a), a) for a in range(0, 360, 10))[1], 0.0
+        return x, y, w.terrace, min((open_sky(w, x, y, w.terrace, a), a) for a in range(0, 360, 10))[1], 0.0
     t = w.terrain(p.origin[0])
     others = (w.plans if t is w.west else w.east).values()
     things = [(q.to_ue(*i[1:3]), i[0]) for q in others if math.dist(q.origin, p.origin) < 200000 for i in q.items]
@@ -101,7 +104,7 @@ def find_site(w, mast, taken):
             continue
         zs = [t.ground(x + d * math.cos(b), y + d * math.sin(b)) for d in (500, 1100, 1900) for b in (j * math.pi / 5 for j in range(10))]
         spread = max(zs) - min(zs)
-        if spread > 260 or min(zs) < SEA + 180:
+        if spread > 260 or min(zs) < w.sea + 180:
             continue
         sky, yaw = min((open_sky(w, x, y, max(zs), g), g) for g in range(0, 360, 15))
         score = spread * 2 + sky + r * 0.02
@@ -306,23 +309,77 @@ def hour(minute):
     return "%02d:%02d" % (m // 60, m % 60)
 
 
-def save(masts, lines):
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(dict(masts=masts, lines=lines), f, ensure_ascii=False, separators=(",", ":"))
+def validate_service(data):
+    """Validate the saved service without importing terrain or spawning anything."""
+    masts, lines = data["masts"], data["lines"]
+    if set(masts) != {row[0] for row in MASTS} or len(lines) != len(LINES):
+        raise ValueError("Incomplete airway service")
+    for code, name, look, *_ in MASTS:
+        mast = masts[code]
+        if (mast["title"] != name or mast["look"] != look or
+                not all(math.isfinite(mast[k]) for k in ("x", "y", "z", "yaw"))):
+            raise ValueError("Invalid mast " + code)
+    count = round(DAY / KEY)
+    for line, (title, ships, calls) in zip(lines, LINES):
+        keys, stops = line["keys"], line["stops"]
+        if (title != line["title"] or tuple(line["ships"]) != ships or
+                [row[0] for row in stops] != calls + calls[:1] or
+                stops[0][1] != 0 or stops[-1][2] != DAY):
+            raise ValueError("Wrong service or missing calls on " + title)
+        if len(keys) != count + 1 or any(len(k) != 4 or not all(map(math.isfinite, k)) for k in keys):
+            raise ValueError("Invalid route keys on " + title)
+        if (math.dist(keys[0][:3], keys[-1][:3]) > 1 or
+                abs(math.remainder(keys[0][3] - keys[-1][3], 360)) > 0.01):
+            raise ValueError("Open daily cycle on " + title)
+        end = -1
+        for code, start, stop in stops:
+            if not end < start < stop <= DAY or math.ceil(start / KEY) > math.floor(stop / KEY):
+                raise ValueError("Overlapping or empty call at " + code)
+            end = stop
+            mast = masts[code]
+            angle = math.radians(mast["yaw"])
+            berth = (mast["x"] + BERTH_X * math.cos(angle), mast["y"] + BERTH_X * math.sin(angle),
+                     mast["z"] + BERTH_Z)
+            for k in keys[math.ceil(start / KEY):math.floor(stop / KEY) + 1]:
+                if math.dist(k[:3], berth) > 1 or abs(math.remainder(k[3] - mast["yaw"] - 180, 360)) > 0.01:
+                    raise ValueError("Wrong berth at " + code)
+        if not any(a <= DAY / 2 <= b for _, a, b in stops):
+            raise ValueError("Second ship starts away from a mast")
+        for a, b in zip(keys, keys[1:]):
+            if math.dist(a[:3], b[:3]) > TOP * 1.1 * KEY * SECONDS or abs(a[3]-b[3]) > TURN * 1.3 * KEY * SECONDS:
+                raise ValueError("Discontinuous motion on " + title)
+    tracks = [(line["keys"], shift) for line in lines for shift in (0, count // 2)]
+    for i in range(count):
+        positions = [ks[(i + shift) % count][:3] for ks, shift in tracks]
+        if any(math.dist(p, q) < 25000 for j, p in enumerate(positions) for q in positions[:j]):
+            raise ValueError("Ship separation failure at key %d" % i)
+
+
+def load_service(path=OUT):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    validate_service(data)
+    return data
 
 
 def main():
-    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", action="store_true", help="Write a new trial file only")
+    parser.add_argument("--keep", action="store_true", help="Trial run using saved mast positions")
+    args = parser.parse_args()
+    if not (args.candidate or args.keep):
+        load_service()
+        print("PASS (7 masts, 2 lines, 4 ships). Terrain clearance requires the saved Landscape.")
+        return 0
+    candidate = os.path.splitext(OUT)[0] + ".candidate.json"
+    if os.path.exists(candidate):
+        raise FileExistsError(candidate)
     w = World()
-    masts = {}
-    if "--keep" in sys.argv and os.path.exists(OUT):        # места уже выбраны, пересчитать только путь и часы
-        with open(OUT, encoding="utf-8") as f:
-            masts = json.load(f)["masts"]
+    masts = load_service()["masts"] if args.keep else {}
     for row in MASTS if not masts else ():
         x, y, z, yaw, spread = find_site(w, row, [(m["x"], m["y"]) for m in masts.values()])
         masts[row[0]] = dict(title=row[1], look=row[2], x=x, y=y, z=z, yaw=float(yaw))
         print("%s: (%.0f, %.0f, %.0f) м, корма на %d, перепад %.0f см, до середины посёлка %.0f м" % (row[1], x / 100, y / 100, z / 100, yaw, spread, math.dist((x, y), w.plans[row[3]].origin) / 100))
-    save(masts, [])
     lines = []
     for title, ships, stops in LINES:
         print(title)
@@ -331,7 +388,12 @@ def main():
         for code, a, b in rows:
             print("  %-18s %s - %s, у второго %s - %s" % (masts[code]["title"], hour(a), hour(b), hour(a + 720), hour(b + 720)))
     bad = check(w, masts, lines)
-    save(masts, lines)
+    if not bad:
+        data = dict(masts=masts, lines=lines)
+        validate_service(data)
+        with open(candidate, "x", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        print(candidate)
     print("\n".join(bad[:40]) or "правило соблюдено")
     return bool(bad)
 

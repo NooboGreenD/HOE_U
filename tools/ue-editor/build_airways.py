@@ -5,10 +5,9 @@
   UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_airways.py" -RenderOffscreen -SCCProvider=None -unattended
 
 HOE_STEP=meshes: только модели, HOE_MESHES="Mast,Flyer" выбирает по подстроке. HOE_STEP=map: только карта.
-Места мачт, путь и расписание берутся из tools/world/airways.json, его пишет tools/world/airways.py.
+Места мачт, путь и расписание берутся из tools/world/airways.json, его проверяет tools/world/airways.py.
 Акторы с тегом HoeAirways ставятся заново. Лес вокруг мачт расчищается в картах природы BM_*.
 """
-import json
 import os
 import sys
 
@@ -59,10 +58,12 @@ def build_meshes():
 
 def build_map():
     import build_west_nature as nature
-    with open(os.path.join(os.path.dirname(HERE), "world", "airways.json"), encoding="utf-8") as f:
-        data = json.load(f)
-    if not data["lines"]:
-        raise RuntimeError("в airways.json нет расписания: запустите tools/world/airways.py")
+    # Validate all calls before opening a map or replacing even one mast.
+    world_tools = os.path.join(os.path.dirname(HERE), "world")
+    if world_tools not in sys.path:
+        sys.path.insert(0, world_tools)
+    from airways import load_service
+    data = load_service()
     world = nature.open_map()
     customs = data["masts"]["customs"]
     for a in base.actors.get_all_level_actors():
