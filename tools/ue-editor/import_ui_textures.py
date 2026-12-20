@@ -31,6 +31,7 @@ def run():
         make_map_texture.make(src)
         make_map_texture.make_east(src)
         make_map_texture.make_sea(src)
+        make_map_texture.make_cradle(src)
         labels = os.environ.get("HOE_UI_LABELS") or os.path.join(ROOT, "docs", "assets", "ui", "labels")
         shutil.copyfile(os.path.join(labels, "label-zone-banner-west.png"), os.path.join(src, "T_UI_BannerWest.png"))
     tasks = []

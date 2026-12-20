@@ -145,8 +145,7 @@ void AHoeAshwoodAtmosphere::ApplyResonancePhase(EHoeResonanceState State)
 
 	// Параметры фаз по канону docs/03 §5, §8, §10 и профилю активного биома docs/06 §2 / docs/13 §5:
 	const EHoeBiomeId ActiveBiome = AHoeBiomeManager::FindActiveBiome(World);
-	const AHoeDistrictMap* Here = Region.Get();
-	const FHoeBiomeProfile& BiomeProf = FHoeBiomeLibrary::GetProfile(Here && Here->bOwnClimate ? Here->Climate : ActiveBiome);
+	const FHoeBiomeProfile& BiomeProf = FHoeBiomeLibrary::GetProfile(RegionClimate.Get(ActiveBiome));
 
 	float TargetFogDensity = BiomeProf.CalmFogDensity;
 	float TargetFogFalloff = 0.16f;
@@ -311,11 +310,26 @@ void AHoeAshwoodAtmosphere::Tick(float DeltaSeconds)
 	const APlayerController* Viewer = GetWorld()->GetFirstPlayerController();
 	if (Viewer && Viewer->PlayerCameraManager)
 	{
-		const AHoeDistrictMap* Here = AHoeDistrictMap::Find(GetWorld(), Viewer->PlayerCameraManager->GetCameraLocation());
-		if (Here != Region.Get())
+		// Лист и район ищем раз в полсекунды: районов много, а климат меняется только на границе провинции.
+		ClimateCheck -= DeltaSeconds;
+		if (ClimateCheck <= 0.0f)
 		{
-			Region = Here;
-			RefreshWorldAtmosphere(GetWorld());
+			ClimateCheck = 0.5f;
+			const FVector Camera = Viewer->PlayerCameraManager->GetCameraLocation();
+			const AHoeDistrictMap* Here = AHoeDistrictMap::Find(GetWorld(), Camera);
+			TOptional<EHoeBiomeId> Climate;
+			if (Here)
+			{
+				constexpr EHoeBiomeId None = static_cast<EHoeBiomeId>(255);
+				const EHoeBiomeId Found = Here->GetClimateAt(Camera, None);
+				Climate = Found == None ? TOptional<EHoeBiomeId>() : TOptional<EHoeBiomeId>(Found);
+			}
+			if (Here != Region.Get() || Climate != RegionClimate)
+			{
+				Region = Here;
+				RegionClimate = Climate;
+				RefreshWorldAtmosphere(GetWorld());
+			}
 		}
 	}
 	// Фаза Резонанса и туман другого края проступают за несколько секунд.

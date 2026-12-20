@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="735" viewBox="0 0 1440 735" role="img">
+<title>Уникальный тяговой блок</title>
+<style>text{font-family:"Segoe UI",Arial,sans-serif} rect,line,path,circle{vector-effect:non-scaling-stroke}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path fill="#ffe0a0" d="M0 0L12 6L0 12z"/></marker></defs>
+<rect x="0.00" y="0.00" width="1440.00" height="735.00" rx="0" fill="#111820" stroke="none"/>
+<text x="42.00" y="36.00" fill="#ffe0a0" font-size="17" font-weight="700" text-anchor="start">HOE   /   ET-P0   /   ПРОЕКТ НА СОГЛАСОВАНИИ</text>
+<text x="42.00" y="82.00" fill="#edf0ee" font-size="37" font-weight="700" text-anchor="start">Уникальный тяговой блок</text>
+<text x="42.00" y="114.00" fill="#c0c7c5" font-size="19" font-weight="400" text-anchor="start">H · головная машина 48 м + тягово-тендерная часть 48 м · отдельная геометрия и тележки</text>
+<line x1="58.00" y1="489.00" x2="907.60" y2="489.00" stroke="#c0c7c5" stroke-width="2"/>
+<rect x="58.00" y="427.75" width="421.80" height="61.25" rx="3" fill="#876a50" stroke="#be9c69"/>
+<rect x="482.80" y="427.75" width="421.80" height="61.25" rx="3" fill="#876a50" stroke="#be9c69"/>
+<rect x="111.10" y="293.00" width="230.10" height="134.75" rx="30" fill="#936148" stroke="#e4ac74"/>
+<rect x="341.20" y="244.00" width="138.60" height="183.75" rx="4" fill="#5d534b" stroke="#d4ad71"/>
+<rect x="491.65" y="280.75" width="407.10" height="147.00" rx="6" fill="#4c6667" stroke="#b7b998"/>
+<rect x="137.65" y="195.00" width="15.00" height="85.75" rx="3" fill="#715547" stroke="#a6846b"/>
+<rect x="208.45" y="219.50" width="15.00" height="85.75" rx="3" fill="#715547" stroke="#a6846b"/>
+<rect x="288.10" y="231.75" width="15.00" height="85.75" rx="3" fill="#715547" stroke="#a6846b"/>
+<rect x="553.60" y="244.00" width="15.00" height="85.75" rx="3" fill="#715547" stroke="#a6846b"/>
+<rect x="633.25" y="256.25" width="15.00" height="85.75" rx="3" fill="#715547" stroke="#a6846b"/>
+<rect x="836.80" y="244.00" width="15.00" height="85.75" rx="3" fill="#715547" stroke="#a6846b"/>
+<circle cx="111.10" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="146.50" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="243.85" cy="464.50" r="24" fill="#222e35" stroke="#c19c68"/>
+<circle cx="296.95" cy="464.50" r="24" fill="#222e35" stroke="#c19c68"/>
+<circle cx="350.05" cy="464.50" r="24" fill="#222e35" stroke="#c19c68"/>
+<circle cx="412.00" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="447.40" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="544.75" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="589.00" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="721.75" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="766.00" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="845.65" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="881.05" cy="464.50" r="13" fill="#222e35" stroke="#c19c68"/>
+<circle cx="75.70" cy="421.62" r="6" fill="#f17053" stroke="none"/>
+<circle cx="394.30" cy="329.75" r="8" fill="#71bfc0" stroke="#edd195"/>
+<text x="226.15" y="366.50" fill="#edf0ee" font-size="17" font-weight="400" text-anchor="middle">паровой зал</text>
+<text x="412.00" y="391.00" fill="#edf0ee" font-size="15" font-weight="400" text-anchor="middle">кабина</text>
+<text x="686.35" y="366.50" fill="#edf0ee" font-size="19" font-weight="400" text-anchor="middle">вода · топливо · ремонт</text>
+<line x1="58.00" y1="499.00" x2="58.00" y2="513.00" stroke="#ffe0a0" stroke-width="1"/>
+<text x="58.00" y="537.00" fill="#edf0ee" font-size="14" font-weight="400" text-anchor="middle">0 м</text>
+<line x1="270.40" y1="499.00" x2="270.40" y2="513.00" stroke="#ffe0a0" stroke-width="1"/>
+<text x="270.40" y="537.00" fill="#edf0ee" font-size="14" font-weight="400" text-anchor="middle">24 м</text>
+<line x1="482.80" y1="499.00" x2="482.80" y2="513.00" stroke="#ffe0a0" stroke-width="1"/>
+<text x="482.80" y="537.00" fill="#edf0ee" font-size="14" font-weight="400" text-anchor="middle">48 м</text>
+<line x1="695.20" y1="499.00" x2="695.20" y2="513.00" stroke="#ffe0a0" stroke-width="1"/>
+<text x="695.20" y="537.00" fill="#edf0ee" font-size="14" font-weight="400" text-anchor="middle">72 м</text>
+<line x1="907.60" y1="499.00" x2="907.60" y2="513.00" stroke="#ffe0a0" stroke-width="1"/>
+<text x="907.60" y="537.00" fill="#edf0ee" font-size="14" font-weight="400" text-anchor="middle">96 м</text>
+<rect x="962.00" y="150.00" width="433.00" height="389.00" rx="8" fill="#1e2b30" stroke="#536973"/>
+<text x="984.00" y="186.00" fill="#ffe0a0" font-size="22" font-weight="700" text-anchor="start">Своё, не Mesh Swap</text>
+<text x="984.00" y="228.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">• Собственные корпуса, колёсные пары,</text>
+<text x="984.00" y="259.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">  кинематика дышел и VFX.</text>
+<text x="984.00" y="290.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">• Новый игровой контур: диагностика</text>
+<text x="984.00" y="321.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">  и допуск персонала, без руля игрока.</text>
+<text x="984.00" y="352.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">• Кабина шире котельного ядра:</text>
+<text x="984.00" y="383.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">  эскиз 22 м против 16 м.</text>
+<text x="984.00" y="414.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">• Знак артели, два красных огня.</text>
+<text x="984.00" y="445.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">• Гнездо живой Жилы внутри кабины.</text>
+<text x="984.00" y="476.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">  Снаружи — обычные трубы и пар.</text>
+<text x="45.00" y="596.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">2–3–2 — сохраняемая визуальная грамматика головы. Число несущих осей и их работа требуют отдельного решения.</text>
+<text x="45.00" y="621.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">Деления 24 м показывают опорные секции, а не жёсткую 96-метровую балку. Условный разрез, не чертёж производства.</text>
+</svg>

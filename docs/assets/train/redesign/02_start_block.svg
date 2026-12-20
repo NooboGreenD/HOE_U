@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="790" viewBox="0 0 1440 790" role="img">
+<title>Стартовый блок: больница и площадь</title>
+<style>text{font-family:"Segoe UI",Arial,sans-serif} rect,line,path,circle{vector-effect:non-scaling-stroke}</style>
+<defs><marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path fill="#ffe0a0" d="M0 0L12 6L0 12z"/></marker></defs>
+<rect x="0.00" y="0.00" width="1440.00" height="790.00" rx="0" fill="#111820" stroke="none"/>
+<text x="42.00" y="36.00" fill="#ffe0a0" font-size="17" font-weight="700" text-anchor="start">HOE   /   ET-P0   /   ПРОЕКТ НА СОГЛАСОВАНИИ</text>
+<text x="42.00" y="82.00" fill="#edf0ee" font-size="37" font-weight="700" text-anchor="start">Стартовый блок: больница и площадь</text>
+<text x="42.00" y="114.00" fill="#c0c7c5" font-size="19" font-weight="400" text-anchor="start">D6/D7 · продольный план · переход к станции раскрывается изнутри, а не из вступительного ролика</text>
+<text x="44.00" y="152.00" fill="#c0c7c5" font-size="18" font-weight="400" text-anchor="start">L1  +6,6 м   /   центральная улица — 6 м; по бокам — до 7 м чистого пространства при оболочке 22 м</text>
+<rect x="138.00" y="177.00" width="597.40" height="216.00" rx="5" fill="#243f39" stroke="#75aa92"/>
+<rect x="737.40" y="177.00" width="621.60" height="216.00" rx="5" fill="#213e50" stroke="#76aac0"/>
+<line x1="737.40" y1="177.00" x2="737.40" y2="393.00" stroke="#ffe0a0" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="138.00" y="461.00" width="597.40" height="152.00" rx="5" fill="#243f39" stroke="#75aa92"/>
+<rect x="737.40" y="461.00" width="621.60" height="152.00" rx="5" fill="#213e50" stroke="#76aac0"/>
+<line x1="737.40" y1="461.00" x2="737.40" y2="613.00" stroke="#ffe0a0" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="154.65" y="191.00" width="189.25" height="52.00" rx="3" fill="#3c5650" stroke="none"/>
+<text x="251.77" y="222.00" fill="#edf0ee" font-size="16" font-weight="700" text-anchor="middle">Приём и склады</text>
+<rect x="354.45" y="191.00" width="211.45" height="52.00" rx="3" fill="#3c5650" stroke="none"/>
+<text x="462.67" y="222.00" fill="#edf0ee" font-size="16" font-weight="700" text-anchor="middle">Агра · палата</text>
+<rect x="576.45" y="191.00" width="155.95" height="52.00" rx="3" fill="#3c5650" stroke="none"/>
+<text x="656.92" y="222.00" fill="#edf0ee" font-size="16" font-weight="700" text-anchor="middle">Лестница / лифт</text>
+<rect x="737.40" y="191.00" width="305.80" height="52.00" rx="3" fill="#39545c" stroke="none"/>
+<text x="892.80" y="222.00" fill="#edf0ee" font-size="16" font-weight="700" text-anchor="middle">Дар · расчётное окно</text>
+<rect x="1053.75" y="191.00" width="294.70" height="52.00" rx="3" fill="#39545c" stroke="none"/>
+<text x="1203.60" y="222.00" fill="#edf0ee" font-size="16" font-weight="700" text-anchor="middle">Выход к обзору (L2)</text>
+<rect x="148.00" y="259.00" width="1201.00" height="51.00" rx="4" fill="#586559" stroke="none"/>
+<text x="160.00" y="282.00" fill="#edf0ee" font-size="16" font-weight="400" text-anchor="start">крытая улица</text>
+<line x1="404.40" y1="296.00" x2="1137.00" y2="296.00" stroke="#ffe0a0" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="404.40" y1="243.00" x2="404.40" y2="290.00" stroke="#ffe0a0" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="404.40" cy="295.00" r="5" fill="#ffe0a0" stroke="none"/>
+<line x1="909.45" y1="243.00" x2="909.45" y2="290.00" stroke="#ffe0a0" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="909.45" cy="295.00" r="5" fill="#ffe0a0" stroke="none"/>
+<line x1="1137.00" y1="243.00" x2="1137.00" y2="290.00" stroke="#ffe0a0" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="1137.00" cy="295.00" r="5" fill="#ffe0a0" stroke="none"/>
+<text x="152.00" y="355.00" fill="#edf0ee" font-size="17" font-weight="400" text-anchor="start">D6   палатный блок / молельня через лестницу</text>
+<text x="752.40" y="355.00" fill="#edf0ee" font-size="17" font-weight="400" text-anchor="start">D7   площадь / станционный тамбур / стенд Летописца</text>
+<text x="44.00" y="435.00" fill="#c0c7c5" font-size="18" font-weight="400" text-anchor="start">L0  +2,6 м   /   складская ось отделена от двух пассажирских шлюзов; G1 находится дальше, в D3</text>
+<line x1="153.00" y1="488.00" x2="1345.00" y2="488.00" stroke="#86b5ac" stroke-width="3" stroke-dasharray="6 4"/>
+<rect x="589.60" y="510.00" width="118.00" height="54.00" rx="5" fill="#765a40" stroke="#ffe0a0"/>
+<text x="648.60" y="543.00" fill="#edf0ee" font-size="17" font-weight="700" text-anchor="middle">P1 · шлюз</text>
+<line x1="648.60" y1="568.00" x2="648.60" y2="604.00" stroke="#ffe0a0" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="944.80" y="510.00" width="118.00" height="54.00" rx="5" fill="#765a40" stroke="#ffe0a0"/>
+<text x="1003.80" y="543.00" fill="#edf0ee" font-size="17" font-weight="700" text-anchor="middle">P2 · шлюз</text>
+<line x1="1003.80" y1="568.00" x2="1003.80" y2="604.00" stroke="#ffe0a0" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1351.00" y="590.00" fill="#edf0ee" font-size="14" font-weight="400" text-anchor="end">доступ к мостку только после стыковки</text>
+<text x="44.00" y="664.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">Сначала: тёплая палата и внутренний квартал, без панорамных окон и слов «поезд» в обязательном UI.</text>
+<text x="44.00" y="689.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">После Дара: тень движущегося пролёта, приглушённый удар сцепки, затем настоящий вид пути или перрона.</text>
+<text x="44.00" y="714.00" fill="#c0c7c5" font-size="17" font-weight="400" text-anchor="start">Разрез условный. Точные места дверей и лист доступа проверяются в 3PP и с двумя направлениями эвакуации.</text>
+</svg>

@@ -50,6 +50,7 @@ public:
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void Tick(float DeltaTime) override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 	void InitStationHub(AHoeStationHub* InHub);
 
@@ -133,6 +134,8 @@ private:
 	FString GetPlaceName() const;
 
 	void UpdateCarsAlongSpline(double HeadSplineDistanceCm, float SpeedCmPerSec);
+	/** Reserve the occupied extent and enough blocks ahead for a safe stop. */
+	double ReserveRouteBlocks();
 	void SweepAndClearTrackObstacles();
 	static double WrapSplineDistance(double DistanceCm, double LoopLengthCm);
 	static double ShortestLoopDelta(double FromCm, double ToCm, double LoopLengthCm);
@@ -168,6 +171,7 @@ private:
 	TArray<uint8> BuiltSwitches;
 	TArray<double> SectionStartsCm;
 	TArray<double> PointStartsCm;
+	TSet<int32> ReservedLines;
 
 	UPROPERTY(ReplicatedUsing = OnRep_Cars)
 	TArray<TObjectPtr<AHoeTrainCar>> Cars;

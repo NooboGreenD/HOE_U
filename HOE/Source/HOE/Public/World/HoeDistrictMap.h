@@ -68,6 +68,12 @@ struct FHoeDistrict
 	/** Опорные точки в осях мира, см. Место относится к району, чья точка ближе всего. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
 	TArray<FVector2D> Points;
+	/** Свой климат района (туман, свет, оттенок): у провинций одного листа биомы разные (docs/46). Иначе климат листа. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District")
+	bool bOwnClimate = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE|District", meta = (EditCondition = "bOwnClimate"))
+	EHoeBiomeId Climate = EHoeBiomeId::Ashwood;
 };
 
 /**
@@ -146,4 +152,24 @@ public:
 	/** Номер района в этом месте. Current: прошлый район игрока или INDEX_NONE. */
 	UFUNCTION(BlueprintCallable, Category = "HOE|District")
 	int32 FindDistrict(const FVector& Location, int32 Current = -1) const;
+
+	/** Климат в точке: свой у района, если задан, иначе листа; Fallback, если у листа своего нет. */
+	EHoeBiomeId GetClimateAt(const FVector& Location, EHoeBiomeId Fallback) const;
+
+	/** Optional authoritative province grid. 0 = unknown, 1..254 = district index + 1,
+	 * 255 = prefer this sheet but use its existing local district lookup. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|Map", meta = (DevelopmentOnly))
+	bool SetProvinceGrid(const FVector2D& Origin, double StepCm, int32 SizeX, int32 SizeY, const TArray<uint8>& Samples);
+
+private:
+	uint8 GetProvinceSample(const FVector2D& Place) const;
+
+	UPROPERTY()
+	FVector2D ProvinceGridOrigin = FVector2D::ZeroVector;
+	UPROPERTY()
+	double ProvinceGridStepCm = 0.0;
+	UPROPERTY()
+	FIntPoint ProvinceGridSize = FIntPoint::ZeroValue;
+	UPROPERTY()
+	TArray<uint8> ProvinceGrid;
 };

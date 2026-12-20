@@ -1,0 +1,20 @@
+{
+  "FileVersion": 3,
+  "Version": 3,
+  "VersionName": "1.2.0",
+  "FriendlyName": "Medieval Village PCG",
+  "Description": "Blueprint Actor and deterministic PCG village generator with replaceable static meshes.",
+  "Category": "Procedural",
+  "CreatedBy": "Medieval Village contributors",
+  "EngineVersion": "5.8.0",
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    { "Name": "MedievalVillage", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "MedievalVillageEditor", "Type": "Editor", "LoadingPhase": "PostEngineInit" }
+  ],
+  "Plugins": [
+    { "Name": "PCG", "Enabled": true }
+  ]
+}

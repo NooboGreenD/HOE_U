@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1730" viewBox="0 0 1600 1730">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a30"/><stop offset="1" stop-color="#0e1519"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#667174"/><stop offset="0.45" stop-color="#354348"/><stop offset="1" stop-color="#1c292e"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0ad6b"/><stop offset="0.5" stop-color="#8c6d3d"/><stop offset="1" stop-color="#4d3d29"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#769ca0" stop-opacity=".68"/><stop offset="1" stop-color="#294b52" stop-opacity=".35"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#efb457"/><stop offset="1" stop-color="#9b542d"/></radialGradient>
+<radialGradient id="red"><stop offset="0" stop-color="#ffd0a0"/><stop offset=".25" stop-color="#ed6650"/><stop offset="1" stop-color="#801f20"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f0bd68"/></marker>
+<marker id="arrowRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c47b55"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#69b5c0"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aba7a"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1600.0" height="1730.0" rx="0" fill="url(#bg)" stroke="none" stroke-width="1" opacity="1"/>
+<text x="42.0" y="55.0" fill="#b99658" font-size="18" font-weight="700" text-anchor="start" letter-spacing="2" font-family="Segoe UI,Arial,sans-serif">HOE / ET-P2 / ВАРИАНТ C</text>
+<text x="42.0" y="102.0" fill="#d8d5c9" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Гибридный город на промышленном хребте</text>
+<text x="42.0" y="135.0" fill="#92a0a0" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Мощная низкая голова переходит в ступенчатые районы с разными фасадами и общественными ядрами.</text>
+<image x="25" y="165" width="765" height="478" href="01_side.svg" preserveAspectRatio="xMidYMid meet"/>
+<image x="810" y="165" width="765" height="478" href="02_front.svg" preserveAspectRatio="xMidYMid meet"/>
+<image x="25" y="675" width="765" height="478" href="03_top.svg" preserveAspectRatio="xMidYMid meet"/>
+<image x="810" y="675" width="765" height="478" href="04_perspective.svg" preserveAspectRatio="xMidYMid meet"/>
+<image x="25" y="1185" width="765" height="478" href="05_interior.svg" preserveAspectRatio="xMidYMid meet"/>
+<image x="810" y="1185" width="765" height="478" href="06_section.svg" preserveAspectRatio="xMidYMid meet"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+	"Resonator_1":
+	{
+		"tester_uuid": "F52C2C334EC76727652985A785FF3D6A",
+		"first_seen_utc": "2026-12-09",
+		"active_days_utc": [
+			"2026-12-09"
+		],
+		"last_seen_utc": "2026-12-09",
+		"total_sessions": 2,
+		"d1_retained": false,
+		"implant_kpi_ever_reached": false,
+		"median_session_min": 1.0442582666873932,
+		"session_durations_min": [
+			1.3110216856002808,
+			0.77749484777450562
+		]
+	}
+}

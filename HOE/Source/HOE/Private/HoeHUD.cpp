@@ -40,6 +40,7 @@
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeTrainMap.h"
+#include "Train/HoeTicketOffice.h"
 #include "Train/HoeDriverSeat.h"
 #include "Interaction/HoeBench.h"
 #include "Transport/HoeRentYard.h"
@@ -198,6 +199,11 @@ bool AHoeHUD::OpenStand(AHoeInteractable& Stand)
 	if (AHoeCharacter* Character = GetWindowOwner())
 	{
 		const FSimpleDelegate OnClose = FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseDesk);
+		if (const AHoeTicketOffice* TicketOffice = Cast<AHoeTicketOffice>(&Stand))
+		{
+			OpenMap(nullptr, nullptr, TicketOffice);
+			return true;
+		}
 		const AHoeCraftingBench* Bench = Cast<AHoeCraftingBench>(&Stand);
 		if (Bench && !Bench->HasFixedRecipe())
 		{
@@ -329,7 +335,7 @@ void AHoeHUD::ToggleMap()
 	OpenMap();
 }
 
-void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap, const AHoeDistrictMap* Sheet)
+void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap, const AHoeDistrictMap* Sheet, const AHoeTicketOffice* TicketOffice)
 {
 	APawn* Pawn = GetOwningPawn();
 	const AHoeDistrictMap* Map = Sheet ? Sheet : FindDistrictMap();
@@ -339,7 +345,8 @@ void AHoeHUD::OpenMap(const AHoeTrainMap* WallMap, const AHoeDistrictMap* Sheet)
 	}
 	SAssignNew(MapWindow, SHoeMap, Pawn, Map, MapGoal)
 		.WallMap(WallMap)
-		.FixedSheet(Sheet != nullptr)
+		.TicketOffice(TicketOffice)
+		.FixedSheet(Sheet != nullptr || TicketOffice != nullptr)
 		.OnClose(FSimpleDelegate::CreateUObject(this, &AHoeHUD::CloseMap));
 	ShowWindow(MapWindow.ToSharedRef());
 	if (const AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn))

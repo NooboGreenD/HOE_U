@@ -1,0 +1,64 @@
+{
+	"schema": "hoe_region_v1",
+	"region_id": "Ashwood",
+	"active_biome": 0,
+	"saved_utc": "2026-12-09T01:53:58.870Z",
+	"reason": "WorldDeinitialize",
+	"next_lot_id": 5,
+	"next_guild_id": 1,
+	"next_mail_id": 1,
+	"next_tx_id": 1000,
+	"auction_lots": [
+		{
+			"lot_id": 1,
+			"region_id": "AshPine",
+			"seller": "Лазарет Бор-Пассажа",
+			"item_id": "CleanVein",
+			"item_display_name": "Жило-ткань очищенная",
+			"count": 1,
+			"price_wheels": 18,
+			"station_supply": true
+		},
+		{
+			"lot_id": 2,
+			"region_id": "AshPine",
+			"seller": "Артель Вырубки",
+			"item_id": "WoodsmanCleaver",
+			"item_display_name": "Колун смолокура",
+			"count": 1,
+			"price_wheels": 20,
+			"station_supply": true
+		},
+		{
+			"lot_id": 3,
+			"region_id": "AshPine",
+			"seller": "Склад Бор-Пассажа",
+			"item_id": "PitchCloak",
+			"item_display_name": "Смолёный плащ бора",
+			"count": 1,
+			"price_wheels": 16,
+			"station_supply": true
+		},
+		{
+			"lot_id": 4,
+			"region_id": "AshPine",
+			"seller": "Смотритель Семафора",
+			"item_id": "VeinLantern",
+			"item_display_name": "Жило-фонарь",
+			"count": 1,
+			"price_wheels": 26,
+			"station_supply": true
+		}
+	],
+	"guilds": [],
+	"season_s1_campaign":
+	{
+		"craft_pts": 0,
+		"recon_pts": 0,
+		"combat_pts": 0,
+		"scar_spawned": false,
+		"scar_x": 1450,
+		"scar_y": -650,
+		"scar_z": 0
+	}
+}

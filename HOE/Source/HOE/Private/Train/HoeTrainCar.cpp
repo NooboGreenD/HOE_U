@@ -88,6 +88,7 @@ void AHoeTrainCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(AHoeTrainCar, CarRoleIndex);
 	DOREPLIFETIME(AHoeTrainCar, OwningSegment);
+	DOREPLIFETIME(AHoeTrainCar, bLocalFreightLoaded);
 }
 
 void AHoeTrainCar::Tick(float DeltaTime)
@@ -175,9 +176,25 @@ void AHoeTrainCar::RefreshKitVisual()
 	{
 		KitVisual->DestroyComponent();
 	}
+	const TCHAR* ContinentalMesh = nullptr;
+	switch (CarRoleIndex)
+	{
+	case PassengerEconomyRole: ContinentalMesh = TEXT("SM_Kit_PassengerEconomy"); break;
+	case PassengerRestaurantRole: ContinentalMesh = TEXT("SM_Kit_PassengerRestaurant"); break;
+	case PassengerCoupeRole: ContinentalMesh = TEXT("SM_Kit_PassengerCoupe"); break;
+	case PassengerSVRole: ContinentalMesh = TEXT("SM_Kit_PassengerSV"); break;
+	case FreightMailRole: ContinentalMesh = TEXT("SM_Kit_FreightMail"); break;
+	case FreightBoxRole: ContinentalMesh = TEXT("SM_Kit_FreightBox"); break;
+	case FreightGondolaRole: ContinentalMesh = TEXT("SM_Kit_FreightGondola"); break;
+	case FreightPlatformRole: ContinentalMesh = TEXT("SM_Kit_FreightPlatform"); break;
+	default: break;
+	}
 	const FString MeshName =
 		(CarRoleIndex == LocomotiveRole) ? FString(TEXT("SM_Kit_Locomotive")) :
 		(CarRoleIndex == TenderRole) ? FString(TEXT("SM_Kit_Tender")) :
+		(CarRoleIndex == LocalCoachRole) ? FString(TEXT("SM_Kit_E09LocalCoach")) :
+		(CarRoleIndex == LocalFreightRole) ? FString(TEXT("SM_Kit_E09LocalFlatcar")) :
+		ContinentalMesh ? FString(ContinentalMesh) :
 		FString::Printf(TEXT("SM_Kit_TrainCar_%02d"), CarRoleIndex);
 	TArray<UStaticMeshComponent*> Hide;
 	for (UStaticMeshComponent* Part : Parts)
@@ -186,6 +203,27 @@ void AHoeTrainCar::RefreshKitVisual()
 	}
 	KitVisual = FHoeArtKit::Dress(this, RootComponent, MeshName, FTransform::Identity, Hide);
 	BuildRunningGear();
+	OnRep_LocalFreightLoaded();
+}
+
+void AHoeTrainCar::SetLocalFreightLoaded(bool bLoaded)
+{
+	if (!HasAuthority() || CarRoleIndex != LocalFreightRole) return;
+	bLocalFreightLoaded = bLoaded;
+	if (HasActorBegunPlay()) OnRep_LocalFreightLoaded();
+	ForceNetUpdate();
+}
+
+void AHoeTrainCar::OnRep_LocalFreightLoaded()
+{
+	if (CarRoleIndex != LocalFreightRole) return;
+	if (bLocalFreightLoaded && !LocalFreightVisual)
+	{
+		LocalFreightVisual = FHoeArtKit::Dress(this, RootComponent,
+			TEXT("/Game/HOE/Art/Environment/West/Meshes/SM_West_PeatStack"),
+			FTransform(FVector(0, 0, DeckHeightCm)), {});
+	}
+	if (LocalFreightVisual) LocalFreightVisual->SetVisibility(bLocalFreightLoaded);
 }
 
 namespace
@@ -405,6 +443,41 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 		AddBox(FVector(-400 - CarGapCm + 8, -98, D1), FVector(-400, -90, D1 + 105), Brass);
 		AddBox(FVector(-400 - CarGapCm + 8, 90, D1), FVector(-400, 98, D1 + 105), Brass);
 	}
+	else if (CarRoleIndex == LocalCoachRole || CarRoleIndex == LocalFreightRole || IsContinentalPassenger(CarRoleIndex) || IsContinentalFreight(CarRoleIndex))
+	{
+		AddBox(FVector(-L, -W, 64), FVector(L, W, D1), Timber);
+		const bool bPassengerBody = CarRoleIndex == LocalCoachRole || IsContinentalPassenger(CarRoleIndex) || CarRoleIndex == FreightMailRole || CarRoleIndex == FreightBoxRole;
+		if (bPassengerBody)
+		{
+			for (double Side : { -1.0, 1.0 })
+			{
+				const double Y = Side * (W - 8.0);
+				for (const TPair<double, double>& End : { TPair<double,double>(-L, -655), {-455,455}, {655,L} })
+				{
+					AddBox(FVector(End.Key, Y - 8, D1), FVector(End.Value, Y + 8, 344), Timber);
+				}
+				for (double X : { -340.0, -110.0, 110.0, 340.0 })
+				{
+					const double SeatY = Side * 163.0;
+					AddBox(FVector(X - 38, SeatY - 55, D1), FVector(X + 38, SeatY + 55, D1 + 48), Timber);
+				}
+			}
+			for (double X : { -L + 8.0, L - 8.0 })
+				AddBox(FVector(X - 8, -W, D1), FVector(X + 8, W, 344), Timber);
+			AddBox(FVector(-L, -W, 344), FVector(L, W, 370), Steel);
+		}
+		else if (CarRoleIndex == FreightGondolaRole)
+		{
+			for (const double Side : { -1.0, 1.0 })
+			{
+				AddBox(FVector(-L, Side * W - 9, D1), FVector(L, Side * W + 9, 285), Steel);
+			}
+			for (const double End : { -1.0, 1.0 })
+			{
+				AddBox(FVector(End * L - 9, -W, D1), FVector(End * L + 9, W, 285), Steel);
+			}
+		}
+	}
 	else
 	{
 		const bool bService = CarRoleIndex < NumServiceCars;
@@ -517,7 +590,7 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 	const bool bEngine = CarRoleIndex == LocomotiveRole;
 	if (CabinLantern)
 	{
-		CabinLantern->SetVisibility(bEngine || CarRoleIndex < NumCars);
+		CabinLantern->SetVisibility(bEngine || CarRoleIndex < NumCars || CarRoleIndex == LocalCoachRole || IsContinentalPassenger(CarRoleIndex));
 		CabinLantern->SetLightColor(bEngine ? FLinearColor(1.0f, 0.30f, 0.07f) : CarRoleIndex == 1 ? FLinearColor(1.0f, 0.48f, 0.14f) : FLinearColor(1.0f, 0.64f, 0.24f));
 		if (bEngine)
 		{

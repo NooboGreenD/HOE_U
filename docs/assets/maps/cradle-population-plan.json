@@ -1,0 +1,6373 @@
+{
+  "schema": "hoe.cradle-placements.review.v1",
+  "status": "draft_for_review",
+  "unreal_import_allowed": false,
+  "map": "/Game/HOE/Maps/Province_West",
+  "date": "2026-12-10",
+  "coordinate_system": {
+    "source": "ref-04",
+    "axes": "X east, Y south; XY UE metres are at 1:24, not lore distances",
+    "world_xy_cm": "(4 * ref04 - (1811, 2218)) * 2700.4166666667",
+    "ground_z": "no validated position; use saved Landscape and collisions before placement"
+  },
+  "source_sha256": {
+    "docs/assets/maps/provinces/cradle_rail_network.json": "1835c603254028cfa6f964a758a8934b9ae453000c570c8d67d3e49fa8b1c413",
+    "docs/assets/maps/provinces/provinces.json": "40316ffd3735a3031294d6ad813fe33f6d7e3aa75ad3dcaa83a77f099009b107",
+    "tools/map-provinces/labels_1x.npz": "b193d85bd3aec061797227cdc321351019521dc3fee8fc2fd728d4d29d88435f"
+  },
+  "regions": {
+    "E01": {
+      "name": "Хладный Кряж",
+      "wave_proposed": "B",
+      "named_sites": "Хладоморск, Подкряжск",
+      "landscape_concept": "горная тайга, снежники",
+      "production_concept": "рудники, рыболовство",
+      "geographic_focus": "Студёные Ворота, Студенка",
+      "sheet_color": "#a5b6c2"
+    },
+    "E02": {
+      "name": "Звёздная Застава",
+      "wave_proposed": "B",
+      "named_sites": "Звездица, военные слободы",
+      "landscape_concept": "полынные увалы",
+      "production_concept": "арсенал, ремонт",
+      "geographic_focus": "батарея и полигон",
+      "sheet_color": "#c0bf92"
+    },
+    "E03": {
+      "name": "Кипрейное Верховье",
+      "wave_proposed": "A",
+      "named_sites": "Кипрейск, Сельдяная Губа",
+      "landscape_concept": "кипрей, смешанный лес",
+      "production_concept": "сплав, лес, пасеки",
+      "geographic_focus": "Сторожевой хребет",
+      "sheet_color": "#b9cda8"
+    },
+    "E04": {
+      "name": "Дымная Пойма",
+      "wave_proposed": "B",
+      "named_sites": "Горнило, рабочие слободы",
+      "landscape_concept": "пойма, плавни",
+      "production_concept": "завод, Жильный карьер",
+      "geographic_focus": "Дымка, плёс Котёл",
+      "sheet_color": "#a8c6bc"
+    },
+    "E05": {
+      "name": "Долгобережье",
+      "wave_proposed": "C",
+      "named_sites": "Китовая Губа, Ельник",
+      "landscape_concept": "ельники, северные пустоши",
+      "production_concept": "рыба, ворвань, лес",
+      "geographic_focus": "Ельные увалы",
+      "sheet_color": "#93b5a8"
+    },
+    "E06": {
+      "name": "Окоём",
+      "wave_proposed": "Центр",
+      "named_sites": "Развилка, монастырские городки",
+      "landscape_concept": "ивы, сады у Ока",
+      "production_concept": "паломничество, воск, мёд",
+      "geographic_focus": "Око, Слеза и Сток",
+      "sheet_color": "#bdd5cf"
+    },
+    "E07": {
+      "name": "Хлебное Междуречье",
+      "wave_proposed": "A",
+      "named_sites": "Житоград, земледельческие деревни",
+      "landscape_concept": "поля, межи, сады",
+      "production_concept": "элеваторы, зерно, лён",
+      "geographic_focus": "Желна, Овсянка, Ржавица",
+      "sheet_color": "#ead69b"
+    },
+    "E08": {
+      "name": "Восходное Взморье",
+      "wave_proposed": "C",
+      "named_sites": "Восходня, Звонкие Воды",
+      "landscape_concept": "холмы и виноградники",
+      "production_concept": "порт, вино, рыба",
+      "geographic_focus": "источники и устья",
+      "sheet_color": "#b5cfdc"
+    },
+    "E09": {
+      "name": "Мглистое Поморье",
+      "wave_proposed": "Центр",
+      "named_sites": "Мглистая Пристань, свайные сёла",
+      "landscape_concept": "торфяники, камыш, вереск",
+      "production_concept": "порт, насосные, торф",
+      "geographic_focus": "Мглица и Оттиск",
+      "sheet_color": "#8fbdba"
+    },
+    "E10": {
+      "name": "Престольный округ",
+      "wave_proposed": "Центр",
+      "named_sites": "Валт и слободы",
+      "landscape_concept": "огороды, парки, холмы",
+      "production_concept": "рынок, цеха, снабжение",
+      "geographic_focus": "Валтица и Глотка",
+      "sheet_color": "#d3b9a7"
+    },
+    "E11": {
+      "name": "Красные Яры",
+      "wave_proposed": "C",
+      "named_sites": "Устьяр, террасные деревни",
+      "landscape_concept": "каньон, редкие сосны",
+      "production_concept": "песчаник, сплав",
+      "geographic_focus": "Ярая и карнизные виадуки",
+      "sheet_color": "#d9a890"
+    },
+    "E12": {
+      "name": "Степь Колесниц",
+      "wave_proposed": "Центр",
+      "named_sites": "Ветряной Редут, Осьмиродье",
+      "landscape_concept": "ковыль, ветровые равнины",
+      "production_concept": "мельницы, зерно, латунь",
+      "geographic_focus": "Капельное поле и курганы",
+      "sheet_color": "#e5c99b"
+    },
+    "E13": {
+      "name": "Пришовье",
+      "wave_proposed": "A/S4",
+      "named_sites": "Перекрест, Новопашня",
+      "landscape_concept": "поля Черты, Кривой лес",
+      "production_concept": "зерно колоний",
+      "geographic_focus": "край Разлома; внутрь — позже",
+      "sheet_color": "#c7bcd4"
+    },
+    "E14": {
+      "name": "Охряное Приморье",
+      "wave_proposed": "C",
+      "named_sites": "Охрянск, Глиняный Мыс",
+      "landscape_concept": "сухие кустарники",
+      "production_concept": "глина, охра, соль",
+      "geographic_focus": "Охряной уступ и бухты",
+      "sheet_color": "#e4be94"
+    },
+    "E15": {
+      "name": "Копрова Гряда",
+      "wave_proposed": "C",
+      "named_sites": "Копры, шахтные поселения",
+      "landscape_concept": "сланец, редкий покров",
+      "production_concept": "рудники, бункеры",
+      "geographic_focus": "Южный Язык и маяк",
+      "sheet_color": "#bbb6ca"
+    }
+  },
+  "reference_routes": [
+    {
+      "id": "N1_nord",
+      "name": "Северная линия",
+      "route": "Кипрейск → Хладоморск",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          999.7,
+          259.5
+        ],
+        [
+          1009.2,
+          242.6
+        ],
+        [
+          1018.8,
+          227.3
+        ],
+        [
+          1031.5,
+          215.0
+        ],
+        [
+          1047.4,
+          205.8
+        ],
+        [
+          1066.5,
+          202.8
+        ],
+        [
+          1087.2,
+          196.6
+        ],
+        [
+          1104.7,
+          185.9
+        ],
+        [
+          1115.9,
+          176.7
+        ]
+      ],
+      "len_px": 149.4,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "N1_west",
+      "name": "Поморская магистраль, север",
+      "route": "Кипрейск → Поморская Стрелка",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          999.7,
+          259.5
+        ],
+        [
+          980.6,
+          258.0
+        ],
+        [
+          958.3,
+          261.0
+        ],
+        [
+          944.0,
+          267.2
+        ],
+        [
+          934.4,
+          279.4
+        ],
+        [
+          929.7,
+          293.2
+        ],
+        [
+          932.8,
+          307.0
+        ],
+        [
+          940.8,
+          322.4
+        ],
+        [
+          944.0,
+          337.7
+        ],
+        [
+          942.4,
+          356.1
+        ],
+        [
+          940.8,
+          376.1
+        ],
+        [
+          944.0,
+          392.9
+        ],
+        [
+          947.2,
+          403.7
+        ]
+      ],
+      "len_px": 201.4,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "N1_spur",
+      "name": "Береговой тупик Кипрейска",
+      "route": "подъездная к берегу",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          929.7,
+          294.8
+        ],
+        [
+          912.2,
+          296.3
+        ]
+      ],
+      "len_px": 17.6,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "N1_oko_w",
+      "name": "Окоёмская линия",
+      "route": "Кипрейск → западный берег Ока → Окоёмская Развилка",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          999.7,
+          259.5
+        ],
+        [
+          1012.4,
+          271.8
+        ],
+        [
+          1025.2,
+          282.5
+        ],
+        [
+          1039.5,
+          293.2
+        ],
+        [
+          1050.6,
+          305.5
+        ],
+        [
+          1057.0,
+          322.4
+        ],
+        [
+          1055.4,
+          334.7
+        ],
+        [
+          1044.3,
+          346.9
+        ],
+        [
+          1036.3,
+          359.2
+        ],
+        [
+          1034.7,
+          376.1
+        ],
+        [
+          1042.7,
+          389.9
+        ],
+        [
+          1050.6,
+          405.2
+        ],
+        [
+          1055.4,
+          420.5
+        ],
+        [
+          1063.4,
+          432.8
+        ]
+      ],
+      "len_px": 211.3,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "N1_oko_e",
+      "name": "Окоёмская соединительная",
+      "route": "Окоёмская линия → северный берег Ока",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1025.2,
+          282.5
+        ],
+        [
+          1044.3,
+          291.7
+        ],
+        [
+          1060.2,
+          300.9
+        ],
+        [
+          1076.1,
+          311.6
+        ],
+        [
+          1095.2,
+          313.2
+        ]
+      ],
+      "len_px": 77.9,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E02_br",
+      "name": "Заставская ветка",
+      "route": "северный берег Ока → Звездица",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          1084.1,
+          307.0
+        ],
+        [
+          1092.0,
+          291.7
+        ],
+        [
+          1103.1,
+          273.3
+        ],
+        [
+          1115.9,
+          258.0
+        ],
+        [
+          1130.2,
+          242.6
+        ],
+        [
+          1144.5,
+          228.8
+        ],
+        [
+          1155.7,
+          222.7
+        ]
+      ],
+      "len_px": 112.3,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E02_n",
+      "name": "Звездицкая соединительная",
+      "route": "Звездица → Северная линия",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          1155.7,
+          222.7
+        ],
+        [
+          1142.9,
+          216.6
+        ],
+        [
+          1119.1,
+          215.0
+        ],
+        [
+          1104.7,
+          185.9
+        ]
+      ],
+      "len_px": 70.5,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E04_line",
+      "name": "Заводская линия",
+      "route": "северный берег Ока → Горнило → Китовая Губа",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1095.2,
+          313.2
+        ],
+        [
+          1119.1,
+          310.1
+        ],
+        [
+          1136.6,
+          305.5
+        ],
+        [
+          1155.7,
+          300.9
+        ],
+        [
+          1168.4,
+          287.1
+        ],
+        [
+          1176.4,
+          270.2
+        ],
+        [
+          1185.9,
+          258.0
+        ],
+        [
+          1201.8,
+          245.7
+        ],
+        [
+          1222.5,
+          235.0
+        ],
+        [
+          1244.8,
+          230.4
+        ],
+        [
+          1257.5,
+          231.9
+        ],
+        [
+          1273.5,
+          236.5
+        ],
+        [
+          1289.4,
+          248.8
+        ],
+        [
+          1302.1,
+          261.0
+        ],
+        [
+          1318.0,
+          265.6
+        ]
+      ],
+      "len_px": 264.6,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E04_n",
+      "name": "Горнильская петля",
+      "route": "Горнило → север поймы",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          1185.9,
+          258.0
+        ],
+        [
+          1193.9,
+          239.6
+        ],
+        [
+          1203.4,
+          222.7
+        ]
+      ],
+      "len_px": 39.5,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E05_E08",
+      "name": "Береговая линия",
+      "route": "Китовая Губа → Звонкие Воды → Устьяр",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1318.0,
+          265.6
+        ],
+        [
+          1319.6,
+          284.0
+        ],
+        [
+          1311.7,
+          304.0
+        ],
+        [
+          1298.9,
+          322.4
+        ],
+        [
+          1289.4,
+          334.7
+        ],
+        [
+          1286.2,
+          360.7
+        ],
+        [
+          1286.2,
+          386.8
+        ],
+        [
+          1283.0,
+          411.3
+        ],
+        [
+          1275.0,
+          432.8
+        ]
+      ],
+      "len_px": 177.9,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E05_E07",
+      "name": "Лесная ветка",
+      "route": "Китовая Губа → Житоград",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          1302.1,
+          264.1
+        ],
+        [
+          1279.8,
+          277.9
+        ],
+        [
+          1270.3,
+          294.8
+        ],
+        [
+          1267.1,
+          319.3
+        ],
+        [
+          1260.7,
+          343.9
+        ],
+        [
+          1249.6,
+          366.9
+        ],
+        [
+          1243.2,
+          388.3
+        ]
+      ],
+      "len_px": 143.6,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "Khleb",
+      "name": "Хлебная линия",
+      "route": "Окоёмская Развилка → Житоград",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1063.4,
+          432.8
+        ],
+        [
+          1072.9,
+          399.1
+        ],
+        [
+          1079.3,
+          371.5
+        ],
+        [
+          1095.2,
+          368.4
+        ],
+        [
+          1119.1,
+          362.3
+        ],
+        [
+          1142.9,
+          354.6
+        ],
+        [
+          1170.0,
+          353.1
+        ],
+        [
+          1198.6,
+          356.1
+        ],
+        [
+          1225.7,
+          359.2
+        ],
+        [
+          1243.2,
+          371.5
+        ],
+        [
+          1243.2,
+          388.3
+        ]
+      ],
+      "len_px": 250.6,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "Khleb_n",
+      "name": "Хлебная северная",
+      "route": "северный берег Ока → Житоград",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          1095.2,
+          313.2
+        ],
+        [
+          1119.1,
+          325.5
+        ],
+        [
+          1142.9,
+          336.2
+        ],
+        [
+          1166.8,
+          348.5
+        ],
+        [
+          1190.7,
+          362.3
+        ],
+        [
+          1216.2,
+          377.6
+        ],
+        [
+          1243.2,
+          388.3
+        ]
+      ],
+      "len_px": 166.2,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E04_E07",
+      "name": "Пойменная ветка",
+      "route": "Заводская линия → Хлебная линия",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          1155.7,
+          300.9
+        ],
+        [
+          1150.9,
+          322.4
+        ],
+        [
+          1152.5,
+          345.4
+        ],
+        [
+          1155.7,
+          356.1
+        ]
+      ],
+      "len_px": 56.3,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E07_E11",
+      "name": "Ржавицкая линия",
+      "route": "Житоград → Мостовой → Устьяр",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1243.2,
+          388.3
+        ],
+        [
+          1252.8,
+          409.8
+        ],
+        [
+          1263.9,
+          423.6
+        ],
+        [
+          1275.0,
+          432.8
+        ]
+      ],
+      "len_px": 55.7,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E11_w",
+      "name": "Ярская линия",
+      "route": "Устьяр → Карнизный разъезд → «Перекрест»",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1275.0,
+          432.8
+        ],
+        [
+          1251.2,
+          432.8
+        ],
+        [
+          1222.5,
+          432.8
+        ],
+        [
+          1193.9,
+          426.7
+        ]
+      ],
+      "len_px": 81.7,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E11_E14",
+      "name": "Охряная линия",
+      "route": "Устьяр → Охрянск → Солеварный разъезд",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1275.0,
+          432.8
+        ],
+        [
+          1294.1,
+          445.1
+        ],
+        [
+          1318.0,
+          460.4
+        ],
+        [
+          1337.1,
+          475.7
+        ],
+        [
+          1343.5,
+          488.0
+        ],
+        [
+          1330.8,
+          503.3
+        ],
+        [
+          1311.7,
+          515.6
+        ],
+        [
+          1302.1,
+          534.0
+        ],
+        [
+          1302.1,
+          555.5
+        ],
+        [
+          1298.9,
+          576.9
+        ],
+        [
+          1292.6,
+          601.5
+        ],
+        [
+          1283.0,
+          623.0
+        ],
+        [
+          1271.9,
+          641.4
+        ]
+      ],
+      "len_px": 266.4,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "Valt_ring",
+      "name": "Слободское кольцо Валта",
+      "route": "Железные Врата → Слободская платформа",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          999.7,
+          432.8
+        ],
+        [
+          994.9,
+          408.3
+        ],
+        [
+          998.1,
+          385.3
+        ],
+        [
+          1012.4,
+          369.9
+        ],
+        [
+          1029.9,
+          371.5
+        ],
+        [
+          1041.1,
+          383.7
+        ]
+      ],
+      "len_px": 103.3,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "H9_Valt",
+      "name": "Пристанская линия",
+      "route": "Поморская Стрелка → Валт → Окоёмская Развилка",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          947.2,
+          403.7
+        ],
+        [
+          964.7,
+          414.4
+        ],
+        [
+          980.6,
+          425.1
+        ],
+        [
+          993.3,
+          435.9
+        ],
+        [
+          1006.1,
+          432.8
+        ],
+        [
+          1023.6,
+          426.7
+        ],
+        [
+          1044.3,
+          431.3
+        ],
+        [
+          1063.4,
+          432.8
+        ]
+      ],
+      "len_px": 128.4,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "H9_west",
+      "name": "Пристанская линия, запад",
+      "route": "Поморская Стрелка → Мглистая Пристань",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          947.2,
+          403.7
+        ],
+        [
+          932.8,
+          419.0
+        ],
+        [
+          913.7,
+          432.8
+        ],
+        [
+          891.5,
+          440.5
+        ],
+        [
+          869.2,
+          438.9
+        ],
+        [
+          853.3,
+          426.7
+        ],
+        [
+          843.7,
+          414.4
+        ]
+      ],
+      "len_px": 126.1,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "ferry_w",
+      "name": "Переправа",
+      "route": "Мглистая Пристань → запад (паром)",
+      "kind": "sea",
+      "source": "map-01",
+      "pts": [
+        [
+          843.7,
+          414.4
+        ],
+        [
+          816.7,
+          422.1
+        ],
+        [
+          792.8,
+          432.8
+        ]
+      ],
+      "len_px": 54.3,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "Oko_E13",
+      "name": "Пришовская линия",
+      "route": "Окоёмская Развилка → «Перекрест»",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1063.4,
+          432.8
+        ],
+        [
+          1087.2,
+          442.0
+        ],
+        [
+          1111.1,
+          438.9
+        ],
+        [
+          1142.9,
+          437.4
+        ],
+        [
+          1171.6,
+          434.3
+        ],
+        [
+          1193.9,
+          426.7
+        ]
+      ],
+      "len_px": 133.9,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E13_diag",
+      "name": "Колониальная линия",
+      "route": "Житоград → «Перекрест» → южный выход Валта",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1243.2,
+          388.3
+        ],
+        [
+          1214.6,
+          394.5
+        ],
+        [
+          1193.9,
+          405.2
+        ],
+        [
+          1178.0,
+          423.6
+        ],
+        [
+          1165.2,
+          442.0
+        ],
+        [
+          1149.3,
+          465.0
+        ],
+        [
+          1130.2,
+          484.9
+        ],
+        [
+          1111.1,
+          497.2
+        ],
+        [
+          1088.8,
+          506.4
+        ]
+      ],
+      "len_px": 201.7,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E13_south",
+      "name": "Новопашенская линия",
+      "route": "Колониальная линия → Новопашня → юг",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1111.1,
+          497.2
+        ],
+        [
+          1104.7,
+          518.7
+        ],
+        [
+          1100.0,
+          544.7
+        ],
+        [
+          1101.6,
+          567.7
+        ],
+        [
+          1111.1,
+          590.7
+        ],
+        [
+          1119.1,
+          610.7
+        ]
+      ],
+      "len_px": 118.3,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E12_main",
+      "name": "Степная линия",
+      "route": "южный выход Валта → «Ветряной Редут» → Мельничный разъезд",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1088.8,
+          506.4
+        ],
+        [
+          1076.1,
+          521.7
+        ],
+        [
+          1055.4,
+          537.1
+        ],
+        [
+          1031.5,
+          546.3
+        ],
+        [
+          1007.7,
+          560.1
+        ],
+        [
+          980.6,
+          578.5
+        ],
+        [
+          956.7,
+          592.3
+        ]
+      ],
+      "len_px": 159.2,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E12_coast",
+      "name": "Береговая степная",
+      "route": "Мельничный разъезд → юго-западный берег",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          956.7,
+          592.3
+        ],
+        [
+          936.0,
+          586.1
+        ],
+        [
+          913.7,
+          592.3
+        ],
+        [
+          891.5,
+          607.6
+        ],
+        [
+          872.4,
+          613.8
+        ]
+      ],
+      "len_px": 91.8,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E12_east",
+      "name": "Мельничная ветка",
+      "route": "Мельничный разъезд → восток",
+      "kind": "branch",
+      "source": "map-01",
+      "pts": [
+        [
+          956.7,
+          592.3
+        ],
+        [
+          980.6,
+          589.2
+        ],
+        [
+          1002.9,
+          590.7
+        ],
+        [
+          1025.2,
+          592.3
+        ]
+      ],
+      "len_px": 68.8,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "sea_s",
+      "name": "Южный морской путь",
+      "route": "юго-западный берег Степи → море",
+      "kind": "sea",
+      "source": "map-01",
+      "pts": [
+        [
+          867.6,
+          616.8
+        ],
+        [
+          864.4,
+          644.4
+        ],
+        [
+          861.2,
+          690.4
+        ]
+      ],
+      "len_px": 73.9,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "E15",
+      "name": "Копровая линия",
+      "route": "Острожный тупик Копры → Рудная станция → восток",
+      "kind": "main",
+      "source": "map-01",
+      "pts": [
+        [
+          1015.6,
+          673.6
+        ],
+        [
+          1047.4,
+          672.0
+        ],
+        [
+          1072.9,
+          667.4
+        ],
+        [
+          1103.1,
+          672.0
+        ],
+        [
+          1135.0,
+          673.6
+        ],
+        [
+          1166.8,
+          669.0
+        ],
+        [
+          1198.6,
+          652.1
+        ]
+      ],
+      "len_px": 188.4,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "add_strelka_s",
+      "name": "Поморская магистраль, юг",
+      "route": "Поморская Стрелка → Мельничный разъезд",
+      "kind": "main",
+      "source": "canon-completion",
+      "pts": [
+        [
+          947.2,
+          403.7
+        ],
+        [
+          950.4,
+          432.8
+        ],
+        [
+          955.1,
+          463.5
+        ],
+        [
+          958.3,
+          494.1
+        ],
+        [
+          956.7,
+          524.8
+        ],
+        [
+          951.9,
+          555.5
+        ],
+        [
+          956.7,
+          592.3
+        ]
+      ],
+      "len_px": 190.0,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "add_voskhodnya",
+      "name": "Восходненская ветка",
+      "route": "Береговая линия → Восходня",
+      "kind": "main",
+      "source": "canon-completion",
+      "pts": [
+        [
+          1286.2,
+          371.5
+        ],
+        [
+          1305.3,
+          374.5
+        ],
+        [
+          1329.2,
+          379.1
+        ]
+      ],
+      "len_px": 43.7,
+      "state": "proposal_not_runtime_graph"
+    },
+    {
+      "id": "add_e15",
+      "name": "Копровая соединительная",
+      "route": "Новопашенская линия → Копровая линия",
+      "kind": "main",
+      "source": "canon-completion",
+      "pts": [
+        [
+          1119.1,
+          610.7
+        ],
+        [
+          1130.2,
+          638.3
+        ],
+        [
+          1135.0,
+          673.6
+        ]
+      ],
+      "len_px": 65.4,
+      "state": "proposal_not_runtime_graph"
+    }
+  ],
+  "reference_station_seeds": [
+    {
+      "id": "S01",
+      "name": "Кипрейск",
+      "rank_in_rail_json": "H",
+      "province_in_doc28": "E03",
+      "province_at_seed": "E03",
+      "ref04": [
+        999.7,
+        259.5
+      ],
+      "seed_ue_xy_cm": [
+        5907972,
+        -3186492
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "N1_nord",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S02",
+      "name": "Телеграфный разъезд",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E03",
+      "province_at_seed": "E03",
+      "ref04": [
+        1031.5,
+        215.0
+      ],
+      "seed_ue_xy_cm": [
+        6251465,
+        -3667166
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "N1_nord",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S03",
+      "name": "Хладоморск",
+      "rank_in_rail_json": "A",
+      "province_in_doc28": "E01",
+      "province_at_seed": "E01",
+      "ref04": [
+        1115.9,
+        176.7
+      ],
+      "seed_ue_xy_cm": [
+        7163125,
+        -4080870
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "N1_nord",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S04",
+      "name": "Студёные Ворота",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E01",
+      "province_at_seed": "E01",
+      "ref04": [
+        1079.3,
+        199.7
+      ],
+      "seed_ue_xy_cm": [
+        6767784,
+        -3832431
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "N1_nord",
+      "reference_distance_px": 0.703,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S05",
+      "name": "Звездица",
+      "rank_in_rail_json": "A",
+      "province_in_doc28": "E02",
+      "province_at_seed": "E02",
+      "ref04": [
+        1155.7,
+        222.7
+      ],
+      "seed_ue_xy_cm": [
+        7593032,
+        -3583993
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E02_br",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S06",
+      "name": "Полигонный разъезд",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E02",
+      "province_at_seed": "E02",
+      "ref04": [
+        1127.0,
+        245.7
+      ],
+      "seed_ue_xy_cm": [
+        7283024,
+        -3335555
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E02_br",
+      "reference_distance_px": 0.236,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S07",
+      "name": "Горнило",
+      "rank_in_rail_json": "H",
+      "province_in_doc28": "E04",
+      "province_at_seed": "E04",
+      "ref04": [
+        1185.9,
+        258.0
+      ],
+      "seed_ue_xy_cm": [
+        7919242,
+        -3202694
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E04_line",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S08",
+      "name": "Плавневый полустанок",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E04",
+      "province_at_seed": "E04",
+      "ref04": [
+        1165.2,
+        291.7
+      ],
+      "seed_ue_xy_cm": [
+        7695647,
+        -2838678
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E04_line",
+      "reference_distance_px": 0.76,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S09",
+      "name": "Китовая Губа",
+      "rank_in_rail_json": "A",
+      "province_in_doc28": "E05",
+      "province_at_seed": "E05",
+      "ref04": [
+        1318.0,
+        265.6
+      ],
+      "seed_ue_xy_cm": [
+        9346142,
+        -3120601
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E04_line",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S10",
+      "name": "Ельник",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E05",
+      "province_at_seed": "E04",
+      "ref04": [
+        1257.5,
+        231.9
+      ],
+      "seed_ue_xy_cm": [
+        8692641,
+        -3484618
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E04_line",
+      "reference_distance_px": 0.0,
+      "state": "blocked_siting",
+      "flags": [
+        "wrong_province_in_source"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Житоград",
+      "rank_in_rail_json": "H",
+      "province_in_doc28": "E07",
+      "province_at_seed": "E07",
+      "ref04": [
+        1243.2,
+        388.3
+      ],
+      "seed_ue_xy_cm": [
+        8538177,
+        -1795237
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E05_E07",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S12",
+      "name": "Мостовой пол. на Ржавице",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E07",
+      "province_at_seed": "E11",
+      "ref04": [
+        1254.4,
+        411.3
+      ],
+      "seed_ue_xy_cm": [
+        8659156,
+        -1546799
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E07_E11",
+      "reference_distance_px": 0.307,
+      "state": "blocked_siting",
+      "flags": [
+        "wrong_province_in_source"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "Восходня",
+      "rank_in_rail_json": "A",
+      "province_in_doc28": "E08",
+      "province_at_seed": "E08",
+      "ref04": [
+        1329.2,
+        379.1
+      ],
+      "seed_ue_xy_cm": [
+        9467121,
+        -1894612
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "add_voskhodnya",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S14",
+      "name": "Звонкие Воды",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E08",
+      "province_at_seed": "E08",
+      "ref04": [
+        1284.6,
+        405.2
+      ],
+      "seed_ue_xy_cm": [
+        8985366,
+        -1612689
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E05_E08",
+      "reference_distance_px": 0.797,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S15",
+      "name": "Устьяр",
+      "rank_in_rail_json": "H",
+      "province_in_doc28": "E11",
+      "province_at_seed": "E11",
+      "ref04": [
+        1275.0,
+        432.8
+      ],
+      "seed_ue_xy_cm": [
+        8881670,
+        -1314563
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E05_E08",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S16",
+      "name": "Карнизный разъезд",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E11",
+      "province_at_seed": "E11",
+      "ref04": [
+        1225.7,
+        432.8
+      ],
+      "seed_ue_xy_cm": [
+        8349148,
+        -1314563
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E11_w",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S17",
+      "name": "Охрянск",
+      "rank_in_rail_json": "A",
+      "province_in_doc28": "E14",
+      "province_at_seed": "E11",
+      "ref04": [
+        1343.5,
+        488.0
+      ],
+      "seed_ue_xy_cm": [
+        9621585,
+        -718311
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E11_E14",
+      "reference_distance_px": 0.0,
+      "state": "blocked_siting",
+      "flags": [
+        "wrong_province_in_source"
+      ]
+    },
+    {
+      "id": "S18",
+      "name": "Солеварный разъезд",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E14",
+      "province_at_seed": "E14",
+      "ref04": [
+        1287.8,
+        570.8
+      ],
+      "seed_ue_xy_cm": [
+        9019932,
+        176067
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E11_E14",
+      "reference_distance_px": 11.88,
+      "state": "blocked_siting",
+      "flags": [
+        "off_reference_rail_beyond_fit_tolerance"
+      ]
+    },
+    {
+      "id": "S19",
+      "name": "Окоёмская Развилка",
+      "rank_in_rail_json": "H",
+      "province_in_doc28": "E06",
+      "province_at_seed": "E06",
+      "ref04": [
+        1063.4,
+        432.8
+      ],
+      "seed_ue_xy_cm": [
+        6596038,
+        -1314563
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "H9_Valt",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S20",
+      "name": "Полустанок у Слезы",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E06",
+      "province_at_seed": "E06",
+      "ref04": [
+        1076.1,
+        386.8
+      ],
+      "seed_ue_xy_cm": [
+        6733219,
+        -1811439
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "Khleb",
+      "reference_distance_px": 0.339,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S21",
+      "name": "«Перекрест»",
+      "rank_in_rail_json": "H",
+      "province_in_doc28": "E13",
+      "province_at_seed": "E13",
+      "ref04": [
+        1168.4,
+        437.4
+      ],
+      "seed_ue_xy_cm": [
+        7730213,
+        -1264875
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E13_diag",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S22",
+      "name": "Новопашня",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E13",
+      "province_at_seed": "E12",
+      "ref04": [
+        1101.6,
+        560.1
+      ],
+      "seed_ue_xy_cm": [
+        7008661,
+        60489
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E13_south",
+      "reference_distance_px": 0.527,
+      "state": "blocked_siting",
+      "flags": [
+        "wrong_province_in_source"
+      ]
+    },
+    {
+      "id": "S23",
+      "name": "Железные Врата (Валт)",
+      "rank_in_rail_json": "C",
+      "province_in_doc28": "E10",
+      "province_at_seed": "E10",
+      "ref04": [
+        1023.6,
+        426.7
+      ],
+      "seed_ue_xy_cm": [
+        6166131,
+        -1380453
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "H9_Valt",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S24",
+      "name": "Слободская платформа",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E10",
+      "province_at_seed": "E10",
+      "ref04": [
+        996.5,
+        399.1
+      ],
+      "seed_ue_xy_cm": [
+        5873406,
+        -1678579
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "Valt_ring",
+      "reference_distance_px": 0.317,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S25",
+      "name": "Поморская Стрелка",
+      "rank_in_rail_json": "C",
+      "province_in_doc28": "E09",
+      "province_at_seed": "E10",
+      "ref04": [
+        947.2,
+        403.7
+      ],
+      "seed_ue_xy_cm": [
+        5340884,
+        -1628891
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "H9_Valt",
+      "reference_distance_px": 0.0,
+      "state": "blocked_siting",
+      "flags": [
+        "wrong_province_in_source",
+        "reference_only_use_preserved_e09_for_placement"
+      ]
+    },
+    {
+      "id": "S26",
+      "name": "Мглистая Пристань",
+      "rank_in_rail_json": "C",
+      "province_in_doc28": "E09",
+      "province_at_seed": "E09",
+      "ref04": [
+        843.7,
+        414.4
+      ],
+      "seed_ue_xy_cm": [
+        4222912,
+        -1513314
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "H9_west",
+      "reference_distance_px": 0.0,
+      "state": "blocked_siting",
+      "flags": [
+        "reference_only_use_preserved_e09_for_placement"
+      ]
+    },
+    {
+      "id": "S27",
+      "name": "«Ветряной Редут»",
+      "rank_in_rail_json": "C",
+      "province_in_doc28": "E12",
+      "province_at_seed": "E12",
+      "ref04": [
+        1031.5,
+        546.3
+      ],
+      "seed_ue_xy_cm": [
+        6251465,
+        -88574
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E12_main",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S28",
+      "name": "Мельничный разъезд",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E12",
+      "province_at_seed": "E12",
+      "ref04": [
+        980.6,
+        578.5
+      ],
+      "seed_ue_xy_cm": [
+        5701660,
+        259240
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E12_main",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S29",
+      "name": "Рудная станция",
+      "rank_in_rail_json": "A",
+      "province_in_doc28": "E15",
+      "province_at_seed": "E15",
+      "ref04": [
+        1103.1,
+        672.0
+      ],
+      "seed_ue_xy_cm": [
+        7024864,
+        1269196
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E15",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    },
+    {
+      "id": "S30",
+      "name": "Острожный тупик Копры",
+      "rank_in_rail_json": "B",
+      "province_in_doc28": "E15",
+      "province_at_seed": "E15",
+      "ref04": [
+        1015.6,
+        673.6
+      ],
+      "seed_ue_xy_cm": [
+        6079718,
+        1286479
+      ],
+      "z_cm": null,
+      "nearest_reference_rail": "E15",
+      "reference_distance_px": 0.0,
+      "state": "candidate_unverified_in_ue",
+      "flags": []
+    }
+  ],
+  "e09_preserve": {
+    "hubs": [
+      {
+        "id": "most",
+        "name": "Мглицкий Мост",
+        "ref04": [
+          920.81,
+          448.583
+        ],
+        "source": "east_terrain.Network; station dock, not perron actor transform"
+      },
+      {
+        "id": "pristan",
+        "name": "Крановая Галерея",
+        "ref04": [
+          847.62,
+          402.445
+        ],
+        "source": "east_terrain.Network; station dock, not perron actor transform"
+      },
+      {
+        "id": "shlyuz",
+        "name": "Ряжевый Шлюз",
+        "ref04": [
+          890.414,
+          404.772
+        ],
+        "source": "east_terrain.Network; station dock, not perron actor transform"
+      },
+      {
+        "id": "strelka",
+        "name": "Поморская Стрелка",
+        "ref04": [
+          916.31,
+          403.739
+        ],
+        "source": "east_terrain.Network; station dock, not perron actor transform"
+      }
+    ],
+    "sites": [
+      {
+        "id": "P0",
+        "name": "Мглистая Пристань",
+        "kind": "port",
+        "ref04": [
+          841.0,
+          406.0
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "H0",
+        "name": "Крановая Галерея",
+        "kind": "halt",
+        "ref04": [
+          847.546,
+          402.268
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "H1",
+        "name": "Ряжевый Шлюз",
+        "kind": "halt",
+        "ref04": [
+          890.542,
+          404.629
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "H2",
+        "name": "Поморская Стрелка",
+        "kind": "station",
+        "ref04": [
+          916.493,
+          403.794
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "H3",
+        "name": "Мглицкий Мост",
+        "kind": "halt",
+        "ref04": [
+          920.889,
+          448.758
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "V1",
+        "name": "Цаплино",
+        "kind": "stilts",
+        "ref04": [
+          881.25,
+          362.75
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "V2",
+        "name": "Валки",
+        "kind": "ring",
+        "ref04": [
+          909.5,
+          429.0
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "V3",
+        "name": "Торфяные Гати",
+        "kind": "ring",
+        "ref04": [
+          886.25,
+          482.0
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "V4",
+        "name": "Мглицкое Устье",
+        "kind": "fishers",
+        "ref04": [
+          854.034,
+          472.543
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "V5",
+        "name": "Соляной Затон",
+        "kind": "fishers",
+        "ref04": [
+          865.14,
+          502.49
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "V6",
+        "name": "Молельня Оттиска",
+        "kind": "chapel",
+        "ref04": [
+          882.0,
+          439.5
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q80",
+        "name": "Соляные чеки",
+        "kind": "craft",
+        "ref04": [
+          870.605,
+          503.797
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q81",
+        "name": "Северные чеки",
+        "kind": "craft",
+        "ref04": [
+          889.5,
+          319.5
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q82",
+        "name": "Рыбный стан Мглицы",
+        "kind": "craft",
+        "ref04": [
+          870.072,
+          460.675
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q83",
+        "name": "Протоковый стан",
+        "kind": "craft",
+        "ref04": [
+          858.117,
+          353.555
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q84",
+        "name": "Вересковая пасека",
+        "kind": "craft",
+        "ref04": [
+          930.617,
+          362.305
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q85",
+        "name": "Верхняя пасека",
+        "kind": "craft",
+        "ref04": [
+          918.117,
+          332.305
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q86",
+        "name": "Грибная топь",
+        "kind": "craft",
+        "ref04": [
+          887.597,
+          381.296
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Q87",
+        "name": "Южные шляпки",
+        "kind": "craft",
+        "ref04": [
+          897.068,
+          496.895
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "J80",
+        "name": "Провалившийся дом",
+        "kind": "lair",
+        "ref04": [
+          869.055,
+          375.819
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "J81",
+        "name": "Провалившийся дом",
+        "kind": "lair",
+        "ref04": [
+          863.75,
+          429.0
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "J82",
+        "name": "Провалившийся дом",
+        "kind": "lair",
+        "ref04": [
+          906.105,
+          473.297
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "J83",
+        "name": "Провалившийся дом",
+        "kind": "lair",
+        "ref04": [
+          876.322,
+          473.175
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "J84",
+        "name": "Провалившийся дом",
+        "kind": "lair",
+        "ref04": [
+          896.105,
+          418.297
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z81",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          858.949,
+          397.75
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z82",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          876.655,
+          380.501
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z83",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          896.212,
+          374.949
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z84",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          876.052,
+          344.192
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z85",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          880.204,
+          319.909
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z86",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          859.906,
+          348.118
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z87",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          845.737,
+          359.289
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z88",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          846.388,
+          384.722
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z89",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          893.048,
+          435.21
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z90",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          871.83,
+          422.699
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z91",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          887.057,
+          449.961
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z92",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          903.469,
+          482.959
+        ],
+        "source": "east_settlements.build; plan origin"
+      },
+      {
+        "id": "Z93",
+        "name": "Придорожное место",
+        "kind": "wayside",
+        "ref04": [
+          918.279,
+          421.044
+        ],
+        "source": "east_settlements.build; plan origin"
+      }
+    ],
+    "roads": [
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            845.25,
+            406.0
+          ],
+          [
+            849.0,
+            405.5
+          ],
+          [
+            855.0,
+            402.0
+          ],
+          [
+            861.25,
+            395.25
+          ],
+          [
+            865.75,
+            388.0
+          ],
+          [
+            871.25,
+            382.75
+          ],
+          [
+            878.75,
+            379.5
+          ],
+          [
+            881.25,
+            373.0
+          ],
+          [
+            881.5,
+            367.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            883.5,
+            364.5
+          ],
+          [
+            890.0,
+            369.0
+          ],
+          [
+            895.5,
+            374.0
+          ],
+          [
+            899.5,
+            385.25
+          ],
+          [
+            903.0,
+            395.25
+          ],
+          [
+            906.0,
+            406.5
+          ],
+          [
+            907.0,
+            419.0
+          ],
+          [
+            909.0,
+            427.75
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            880.75,
+            360.0
+          ],
+          [
+            878.5,
+            354.0
+          ],
+          [
+            876.5,
+            346.5
+          ],
+          [
+            876.0,
+            336.5
+          ],
+          [
+            876.5,
+            326.5
+          ],
+          [
+            881.25,
+            319.0
+          ],
+          [
+            888.0,
+            313.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            876.5,
+            346.5
+          ],
+          [
+            867.5,
+            348.0
+          ],
+          [
+            857.5,
+            347.75
+          ],
+          [
+            849.0,
+            346.5
+          ],
+          [
+            846.0,
+            352.75
+          ],
+          [
+            845.5,
+            364.0
+          ],
+          [
+            845.5,
+            376.5
+          ],
+          [
+            846.5,
+            386.5
+          ],
+          [
+            849.0,
+            394.0
+          ],
+          [
+            849.5,
+            400.25
+          ],
+          [
+            849.0,
+            405.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            909.0,
+            430.75
+          ],
+          [
+            902.5,
+            433.5
+          ],
+          [
+            895.5,
+            435.5
+          ],
+          [
+            890.75,
+            434.0
+          ],
+          [
+            883.75,
+            431.5
+          ],
+          [
+            877.5,
+            427.0
+          ],
+          [
+            872.5,
+            423.0
+          ],
+          [
+            865.0,
+            417.0
+          ],
+          [
+            855.0,
+            413.0
+          ],
+          [
+            850.0,
+            410.5
+          ],
+          [
+            849.0,
+            405.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            890.75,
+            434.0
+          ],
+          [
+            890.0,
+            440.25
+          ],
+          [
+            888.0,
+            446.5
+          ],
+          [
+            885.5,
+            454.0
+          ],
+          [
+            883.0,
+            461.5
+          ],
+          [
+            883.75,
+            471.5
+          ],
+          [
+            885.5,
+            478.0
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            885.5,
+            481.0
+          ],
+          [
+            878.75,
+            486.5
+          ],
+          [
+            873.0,
+            492.0
+          ],
+          [
+            869.0,
+            495.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            860.0,
+            470.0
+          ],
+          [
+            866.25,
+            472.5
+          ],
+          [
+            875.0,
+            476.0
+          ],
+          [
+            884.5,
+            479.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            887.0,
+            481.0
+          ],
+          [
+            896.25,
+            482.0
+          ],
+          [
+            905.0,
+            483.5
+          ],
+          [
+            917.5,
+            487.0
+          ],
+          [
+            926.25,
+            490.0
+          ],
+          [
+            929.5,
+            493.0
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            926.25,
+            406.0
+          ],
+          [
+            922.0,
+            414.5
+          ],
+          [
+            916.25,
+            423.5
+          ],
+          [
+            910.5,
+            428.5
+          ]
+        ]
+      },
+      {
+        "kind": "road_e09",
+        "ref04": [
+          [
+            912.5,
+            431.5
+          ],
+          [
+            915.75,
+            439.0
+          ],
+          [
+            918.0,
+            443.5
+          ],
+          [
+            919.0,
+            449.0
+          ]
+        ]
+      }
+    ],
+    "ferry": [
+      {
+        "kind": "ferry_implemented_scheme",
+        "ref04": [
+          [
+            405.402,
+            647.282
+          ],
+          [
+            405.42,
+            647.307
+          ],
+          [
+            405.437,
+            647.329
+          ],
+          [
+            405.456,
+            647.354
+          ],
+          [
+            405.473,
+            647.377
+          ],
+          [
+            405.493,
+            647.402
+          ],
+          [
+            405.517,
+            647.427
+          ],
+          [
+            405.544,
+            647.449
+          ],
+          [
+            405.574,
+            647.471
+          ],
+          [
+            405.598,
+            647.486
+          ],
+          [
+            405.625,
+            647.5
+          ],
+          [
+            405.653,
+            647.513
+          ],
+          [
+            405.684,
+            647.526
+          ],
+          [
+            405.716,
+            647.538
+          ],
+          [
+            405.75,
+            647.549
+          ],
+          [
+            405.785,
+            647.559
+          ],
+          [
+            405.822,
+            647.568
+          ],
+          [
+            405.859,
+            647.577
+          ],
+          [
+            405.898,
+            647.585
+          ],
+          [
+            405.938,
+            647.592
+          ],
+          [
+            405.979,
+            647.598
+          ],
+          [
+            406.006,
+            647.602
+          ],
+          [
+            406.035,
+            647.605
+          ],
+          [
+            406.064,
+            647.608
+          ],
+          [
+            406.093,
+            647.611
+          ],
+          [
+            406.123,
+            647.613
+          ],
+          [
+            406.153,
+            647.615
+          ],
+          [
+            406.184,
+            647.617
+          ],
+          [
+            406.215,
+            647.621
+          ],
+          [
+            406.245,
+            647.63
+          ],
+          [
+            406.275,
+            647.644
+          ],
+          [
+            406.304,
+            647.662
+          ],
+          [
+            406.334,
+            647.684
+          ],
+          [
+            406.362,
+            647.71
+          ],
+          [
+            406.391,
+            647.74
+          ],
+          [
+            406.419,
+            647.775
+          ],
+          [
+            406.447,
+            647.814
+          ],
+          [
+            406.474,
+            647.858
+          ],
+          [
+            406.501,
+            647.906
+          ],
+          [
+            406.514,
+            647.931
+          ],
+          [
+            406.528,
+            647.958
+          ],
+          [
+            406.541,
+            647.985
+          ],
+          [
+            406.554,
+            648.014
+          ],
+          [
+            406.567,
+            648.044
+          ],
+          [
+            406.58,
+            648.075
+          ],
+          [
+            406.592,
+            648.107
+          ],
+          [
+            406.605,
+            648.14
+          ],
+          [
+            406.618,
+            648.174
+          ],
+          [
+            406.63,
+            648.209
+          ],
+          [
+            406.643,
+            648.251
+          ],
+          [
+            406.655,
+            648.299
+          ],
+          [
+            406.667,
+            648.354
+          ],
+          [
+            406.678,
+            648.415
+          ],
+          [
+            406.69,
+            648.482
+          ],
+          [
+            406.701,
+            648.557
+          ],
+          [
+            406.712,
+            648.637
+          ],
+          [
+            406.723,
+            648.724
+          ],
+          [
+            406.734,
+            648.818
+          ],
+          [
+            406.745,
+            648.918
+          ],
+          [
+            406.755,
+            649.025
+          ],
+          [
+            406.765,
+            649.138
+          ],
+          [
+            406.775,
+            649.257
+          ],
+          [
+            406.785,
+            649.384
+          ],
+          [
+            406.795,
+            649.516
+          ],
+          [
+            406.804,
+            649.655
+          ],
+          [
+            406.813,
+            649.801
+          ],
+          [
+            406.823,
+            649.953
+          ],
+          [
+            406.831,
+            650.111
+          ],
+          [
+            406.84,
+            650.277
+          ],
+          [
+            406.849,
+            650.448
+          ],
+          [
+            406.857,
+            650.626
+          ],
+          [
+            406.865,
+            650.811
+          ],
+          [
+            406.873,
+            651.002
+          ],
+          [
+            406.88,
+            651.199
+          ],
+          [
+            406.888,
+            651.403
+          ],
+          [
+            406.895,
+            651.614
+          ],
+          [
+            406.902,
+            651.831
+          ],
+          [
+            406.909,
+            652.055
+          ],
+          [
+            406.916,
+            652.285
+          ],
+          [
+            406.923,
+            652.521
+          ],
+          [
+            406.929,
+            652.764
+          ],
+          [
+            406.941,
+            653.016
+          ],
+          [
+            406.959,
+            653.276
+          ],
+          [
+            406.983,
+            653.546
+          ],
+          [
+            407.013,
+            653.824
+          ],
+          [
+            407.049,
+            654.11
+          ],
+          [
+            407.091,
+            654.406
+          ],
+          [
+            407.138,
+            654.71
+          ],
+          [
+            407.192,
+            655.023
+          ],
+          [
+            407.251,
+            655.344
+          ],
+          [
+            407.316,
+            655.675
+          ],
+          [
+            407.387,
+            656.014
+          ],
+          [
+            407.464,
+            656.361
+          ],
+          [
+            407.547,
+            656.718
+          ],
+          [
+            407.635,
+            657.083
+          ],
+          [
+            407.73,
+            657.457
+          ],
+          [
+            407.83,
+            657.84
+          ],
+          [
+            407.937,
+            658.232
+          ],
+          [
+            408.049,
+            658.632
+          ],
+          [
+            408.167,
+            659.041
+          ],
+          [
+            408.291,
+            659.458
+          ],
+          [
+            408.42,
+            659.885
+          ],
+          [
+            408.556,
+            660.32
+          ],
+          [
+            408.698,
+            660.764
+          ],
+          [
+            408.845,
+            661.216
+          ],
+          [
+            408.998,
+            661.678
+          ],
+          [
+            409.158,
+            662.148
+          ],
+          [
+            409.323,
+            662.627
+          ],
+          [
+            409.494,
+            663.114
+          ],
+          [
+            409.67,
+            663.61
+          ],
+          [
+            409.853,
+            664.115
+          ],
+          [
+            410.042,
+            664.629
+          ],
+          [
+            410.236,
+            665.152
+          ],
+          [
+            410.467,
+            665.666
+          ],
+          [
+            410.735,
+            666.173
+          ],
+          [
+            411.039,
+            666.672
+          ],
+          [
+            411.38,
+            667.164
+          ],
+          [
+            411.758,
+            667.647
+          ],
+          [
+            412.172,
+            668.123
+          ],
+          [
+            412.623,
+            668.591
+          ],
+          [
+            413.111,
+            669.051
+          ],
+          [
+            413.635,
+            669.504
+          ],
+          [
+            414.196,
+            669.948
+          ],
+          [
+            414.794,
+            670.385
+          ],
+          [
+            415.428,
+            670.814
+          ],
+          [
+            416.099,
+            671.236
+          ],
+          [
+            416.806,
+            671.649
+          ],
+          [
+            417.551,
+            672.055
+          ],
+          [
+            418.331,
+            672.453
+          ],
+          [
+            419.149,
+            672.843
+          ],
+          [
+            420.003,
+            673.225
+          ],
+          [
+            420.894,
+            673.6
+          ],
+          [
+            421.821,
+            673.967
+          ],
+          [
+            422.785,
+            674.326
+          ],
+          [
+            423.786,
+            674.677
+          ],
+          [
+            424.823,
+            675.021
+          ],
+          [
+            425.897,
+            675.356
+          ],
+          [
+            427.008,
+            675.684
+          ],
+          [
+            428.155,
+            676.004
+          ],
+          [
+            429.339,
+            676.317
+          ],
+          [
+            430.56,
+            676.621
+          ],
+          [
+            431.817,
+            676.918
+          ],
+          [
+            433.111,
+            677.207
+          ],
+          [
+            434.441,
+            677.488
+          ],
+          [
+            435.809,
+            677.762
+          ],
+          [
+            437.201,
+            678.028
+          ],
+          [
+            438.62,
+            678.287
+          ],
+          [
+            440.064,
+            678.538
+          ],
+          [
+            441.534,
+            678.782
+          ],
+          [
+            443.029,
+            679.019
+          ],
+          [
+            444.55,
+            679.249
+          ],
+          [
+            446.097,
+            679.471
+          ],
+          [
+            447.669,
+            679.686
+          ],
+          [
+            449.267,
+            679.893
+          ],
+          [
+            450.89,
+            680.093
+          ],
+          [
+            452.54,
+            680.286
+          ],
+          [
+            454.214,
+            680.472
+          ],
+          [
+            455.915,
+            680.65
+          ],
+          [
+            457.641,
+            680.821
+          ],
+          [
+            459.393,
+            680.984
+          ],
+          [
+            461.17,
+            681.141
+          ],
+          [
+            462.973,
+            681.29
+          ],
+          [
+            464.802,
+            681.431
+          ],
+          [
+            466.656,
+            681.565
+          ],
+          [
+            468.536,
+            681.692
+          ],
+          [
+            470.441,
+            681.812
+          ],
+          [
+            472.372,
+            681.924
+          ],
+          [
+            474.329,
+            682.029
+          ],
+          [
+            476.312,
+            682.127
+          ],
+          [
+            478.32,
+            682.217
+          ],
+          [
+            480.353,
+            682.3
+          ],
+          [
+            482.413,
+            682.376
+          ],
+          [
+            484.498,
+            682.444
+          ],
+          [
+            486.608,
+            682.505
+          ],
+          [
+            488.744,
+            682.559
+          ],
+          [
+            490.906,
+            682.605
+          ],
+          [
+            493.094,
+            682.645
+          ],
+          [
+            495.276,
+            682.676
+          ],
+          [
+            497.454,
+            682.701
+          ],
+          [
+            499.627,
+            682.718
+          ],
+          [
+            501.795,
+            682.728
+          ],
+          [
+            503.958,
+            682.73
+          ],
+          [
+            506.116,
+            682.725
+          ],
+          [
+            508.27,
+            682.713
+          ],
+          [
+            510.418,
+            682.693
+          ],
+          [
+            512.562,
+            682.667
+          ],
+          [
+            514.7,
+            682.632
+          ],
+          [
+            516.834,
+            682.591
+          ],
+          [
+            518.963,
+            682.542
+          ],
+          [
+            521.087,
+            682.486
+          ],
+          [
+            523.206,
+            682.422
+          ],
+          [
+            525.32,
+            682.352
+          ],
+          [
+            527.43,
+            682.273
+          ],
+          [
+            529.534,
+            682.188
+          ],
+          [
+            531.634,
+            682.095
+          ],
+          [
+            533.729,
+            681.995
+          ],
+          [
+            535.818,
+            681.888
+          ],
+          [
+            537.903,
+            681.773
+          ],
+          [
+            539.983,
+            681.651
+          ],
+          [
+            542.059,
+            681.521
+          ],
+          [
+            544.129,
+            681.385
+          ],
+          [
+            546.194,
+            681.241
+          ],
+          [
+            548.255,
+            681.089
+          ],
+          [
+            550.311,
+            680.931
+          ],
+          [
+            552.361,
+            680.765
+          ],
+          [
+            554.407,
+            680.591
+          ],
+          [
+            556.448,
+            680.411
+          ],
+          [
+            558.484,
+            680.223
+          ],
+          [
+            560.516,
+            680.027
+          ],
+          [
+            562.532,
+            679.809
+          ],
+          [
+            564.534,
+            679.567
+          ],
+          [
+            566.521,
+            679.302
+          ],
+          [
+            568.494,
+            679.014
+          ],
+          [
+            570.452,
+            678.703
+          ],
+          [
+            572.396,
+            678.368
+          ],
+          [
+            574.324,
+            678.011
+          ],
+          [
+            576.238,
+            677.63
+          ],
+          [
+            578.138,
+            677.226
+          ],
+          [
+            580.022,
+            676.799
+          ],
+          [
+            581.893,
+            676.348
+          ],
+          [
+            583.748,
+            675.875
+          ],
+          [
+            585.589,
+            675.378
+          ],
+          [
+            587.415,
+            674.858
+          ],
+          [
+            589.227,
+            674.314
+          ],
+          [
+            591.023,
+            673.748
+          ],
+          [
+            592.806,
+            673.158
+          ],
+          [
+            594.573,
+            672.546
+          ],
+          [
+            596.326,
+            671.91
+          ],
+          [
+            598.064,
+            671.25
+          ],
+          [
+            599.788,
+            670.568
+          ],
+          [
+            601.497,
+            669.863
+          ],
+          [
+            603.191,
+            669.134
+          ],
+          [
+            604.871,
+            668.382
+          ],
+          [
+            606.536,
+            667.607
+          ],
+          [
+            608.187,
+            666.808
+          ],
+          [
+            609.822,
+            665.987
+          ],
+          [
+            611.443,
+            665.142
+          ],
+          [
+            613.05,
+            664.274
+          ],
+          [
+            614.642,
+            663.383
+          ],
+          [
+            616.219,
+            662.469
+          ],
+          [
+            617.781,
+            661.531
+          ],
+          [
+            619.327,
+            660.55
+          ],
+          [
+            620.855,
+            659.524
+          ],
+          [
+            622.366,
+            658.455
+          ],
+          [
+            623.86,
+            657.342
+          ],
+          [
+            625.337,
+            656.185
+          ],
+          [
+            626.797,
+            654.983
+          ],
+          [
+            628.24,
+            653.738
+          ],
+          [
+            629.666,
+            652.449
+          ],
+          [
+            631.075,
+            651.116
+          ],
+          [
+            632.466,
+            649.739
+          ],
+          [
+            633.841,
+            648.318
+          ],
+          [
+            635.198,
+            646.854
+          ],
+          [
+            636.539,
+            645.345
+          ],
+          [
+            637.862,
+            643.792
+          ],
+          [
+            639.168,
+            642.195
+          ],
+          [
+            640.457,
+            640.555
+          ],
+          [
+            641.729,
+            638.87
+          ],
+          [
+            642.984,
+            637.142
+          ],
+          [
+            644.222,
+            635.369
+          ],
+          [
+            645.442,
+            633.553
+          ],
+          [
+            646.646,
+            631.692
+          ],
+          [
+            647.833,
+            629.788
+          ],
+          [
+            649.002,
+            627.84
+          ],
+          [
+            650.154,
+            625.848
+          ],
+          [
+            651.29,
+            623.812
+          ],
+          [
+            652.408,
+            621.731
+          ],
+          [
+            653.509,
+            619.607
+          ],
+          [
+            654.593,
+            617.439
+          ],
+          [
+            655.66,
+            615.228
+          ],
+          [
+            656.709,
+            612.972
+          ],
+          [
+            657.742,
+            610.672
+          ],
+          [
+            658.758,
+            608.328
+          ],
+          [
+            659.761,
+            605.96
+          ],
+          [
+            660.752,
+            603.567
+          ],
+          [
+            661.731,
+            601.15
+          ],
+          [
+            662.698,
+            598.709
+          ],
+          [
+            663.653,
+            596.243
+          ],
+          [
+            664.595,
+            593.753
+          ],
+          [
+            665.525,
+            591.238
+          ],
+          [
+            666.443,
+            588.699
+          ],
+          [
+            667.349,
+            586.136
+          ],
+          [
+            668.243,
+            583.548
+          ],
+          [
+            669.124,
+            580.936
+          ],
+          [
+            669.993,
+            578.299
+          ],
+          [
+            670.85,
+            575.638
+          ],
+          [
+            671.695,
+            572.952
+          ],
+          [
+            672.527,
+            570.242
+          ],
+          [
+            673.348,
+            567.508
+          ],
+          [
+            674.156,
+            564.749
+          ],
+          [
+            674.952,
+            561.966
+          ],
+          [
+            675.735,
+            559.158
+          ],
+          [
+            676.507,
+            556.326
+          ],
+          [
+            677.266,
+            553.47
+          ],
+          [
+            678.013,
+            550.589
+          ],
+          [
+            678.748,
+            547.684
+          ],
+          [
+            679.471,
+            544.754
+          ],
+          [
+            680.181,
+            541.8
+          ],
+          [
+            680.879,
+            538.821
+          ],
+          [
+            681.565,
+            535.818
+          ],
+          [
+            682.239,
+            532.791
+          ],
+          [
+            682.901,
+            529.739
+          ],
+          [
+            683.55,
+            526.663
+          ],
+          [
+            684.188,
+            523.562
+          ],
+          [
+            684.812,
+            520.438
+          ],
+          [
+            685.435,
+            517.312
+          ],
+          [
+            686.055,
+            514.188
+          ],
+          [
+            686.673,
+            511.062
+          ],
+          [
+            687.288,
+            507.938
+          ],
+          [
+            687.901,
+            504.812
+          ],
+          [
+            688.511,
+            501.688
+          ],
+          [
+            689.119,
+            498.562
+          ],
+          [
+            689.725,
+            495.438
+          ],
+          [
+            690.328,
+            492.312
+          ],
+          [
+            690.928,
+            489.188
+          ],
+          [
+            691.526,
+            486.062
+          ],
+          [
+            692.122,
+            482.938
+          ],
+          [
+            692.715,
+            479.812
+          ],
+          [
+            693.306,
+            476.688
+          ],
+          [
+            693.895,
+            473.562
+          ],
+          [
+            694.48,
+            470.438
+          ],
+          [
+            695.064,
+            467.312
+          ],
+          [
+            695.645,
+            464.188
+          ],
+          [
+            696.224,
+            461.062
+          ],
+          [
+            696.8,
+            457.938
+          ],
+          [
+            697.374,
+            454.812
+          ],
+          [
+            697.945,
+            451.688
+          ],
+          [
+            698.514,
+            448.562
+          ],
+          [
+            699.08,
+            445.438
+          ],
+          [
+            699.644,
+            442.312
+          ],
+          [
+            700.206,
+            439.188
+          ],
+          [
+            700.765,
+            436.062
+          ],
+          [
+            701.321,
+            432.938
+          ],
+          [
+            701.875,
+            429.812
+          ],
+          [
+            702.427,
+            426.688
+          ],
+          [
+            702.977,
+            423.562
+          ],
+          [
+            703.523,
+            420.438
+          ],
+          [
+            704.066,
+            417.356
+          ],
+          [
+            704.603,
+            414.317
+          ],
+          [
+            705.136,
+            411.321
+          ],
+          [
+            705.664,
+            408.368
+          ],
+          [
+            706.187,
+            405.459
+          ],
+          [
+            706.705,
+            402.592
+          ],
+          [
+            707.219,
+            399.768
+          ],
+          [
+            707.728,
+            396.988
+          ],
+          [
+            708.233,
+            394.251
+          ],
+          [
+            708.732,
+            391.556
+          ],
+          [
+            709.227,
+            388.905
+          ],
+          [
+            709.717,
+            386.297
+          ],
+          [
+            710.203,
+            383.732
+          ],
+          [
+            710.683,
+            381.21
+          ],
+          [
+            711.159,
+            378.731
+          ],
+          [
+            711.631,
+            376.295
+          ],
+          [
+            712.097,
+            373.902
+          ],
+          [
+            712.559,
+            371.553
+          ],
+          [
+            713.016,
+            369.246
+          ],
+          [
+            713.468,
+            366.982
+          ],
+          [
+            713.916,
+            364.762
+          ],
+          [
+            714.359,
+            362.584
+          ],
+          [
+            714.797,
+            360.45
+          ],
+          [
+            715.231,
+            358.359
+          ],
+          [
+            715.659,
+            356.31
+          ],
+          [
+            716.083,
+            354.305
+          ],
+          [
+            716.503,
+            352.343
+          ],
+          [
+            716.917,
+            350.424
+          ],
+          [
+            717.327,
+            348.548
+          ],
+          [
+            717.732,
+            346.715
+          ],
+          [
+            718.132,
+            344.925
+          ],
+          [
+            718.528,
+            343.179
+          ],
+          [
+            718.913,
+            341.485
+          ],
+          [
+            719.287,
+            339.845
+          ],
+          [
+            719.651,
+            338.259
+          ],
+          [
+            720.003,
+            336.726
+          ],
+          [
+            720.345,
+            335.246
+          ],
+          [
+            720.676,
+            333.82
+          ],
+          [
+            720.997,
+            332.447
+          ],
+          [
+            721.306,
+            331.128
+          ],
+          [
+            721.605,
+            329.862
+          ],
+          [
+            721.893,
+            328.65
+          ],
+          [
+            722.17,
+            327.491
+          ],
+          [
+            722.437,
+            326.385
+          ],
+          [
+            722.693,
+            325.333
+          ],
+          [
+            722.938,
+            324.334
+          ],
+          [
+            723.172,
+            323.389
+          ],
+          [
+            723.396,
+            322.497
+          ],
+          [
+            723.609,
+            321.659
+          ],
+          [
+            723.811,
+            320.873
+          ],
+          [
+            724.002,
+            320.142
+          ],
+          [
+            724.183,
+            319.464
+          ],
+          [
+            724.352,
+            318.839
+          ],
+          [
+            724.512,
+            318.268
+          ],
+          [
+            724.66,
+            317.75
+          ],
+          [
+            724.797,
+            317.285
+          ],
+          [
+            724.924,
+            316.874
+          ],
+          [
+            725.04,
+            316.517
+          ],
+          [
+            725.146,
+            316.212
+          ],
+          [
+            725.24,
+            315.962
+          ],
+          [
+            725.324,
+            315.764
+          ],
+          [
+            725.397,
+            315.62
+          ],
+          [
+            725.459,
+            315.53
+          ],
+          [
+            725.511,
+            315.493
+          ],
+          [
+            725.561,
+            315.456
+          ],
+          [
+            725.61,
+            315.42
+          ],
+          [
+            725.659,
+            315.383
+          ],
+          [
+            725.706,
+            315.347
+          ],
+          [
+            725.752,
+            315.312
+          ],
+          [
+            725.797,
+            315.276
+          ],
+          [
+            725.841,
+            315.241
+          ],
+          [
+            725.884,
+            315.206
+          ],
+          [
+            725.926,
+            315.171
+          ],
+          [
+            725.967,
+            315.136
+          ],
+          [
+            726.007,
+            315.102
+          ],
+          [
+            726.046,
+            315.068
+          ],
+          [
+            726.084,
+            315.034
+          ],
+          [
+            726.12,
+            315.001
+          ],
+          [
+            726.156,
+            314.968
+          ],
+          [
+            726.19,
+            314.935
+          ],
+          [
+            726.224,
+            314.902
+          ],
+          [
+            726.256,
+            314.869
+          ],
+          [
+            726.287,
+            314.837
+          ],
+          [
+            726.318,
+            314.805
+          ],
+          [
+            726.347,
+            314.773
+          ],
+          [
+            726.375,
+            314.742
+          ],
+          [
+            726.402,
+            314.71
+          ],
+          [
+            726.428,
+            314.679
+          ],
+          [
+            726.453,
+            314.649
+          ],
+          [
+            726.477,
+            314.618
+          ],
+          [
+            726.5,
+            314.588
+          ],
+          [
+            726.521,
+            314.558
+          ],
+          [
+            726.542,
+            314.528
+          ],
+          [
+            726.562,
+            314.499
+          ],
+          [
+            726.58,
+            314.469
+          ],
+          [
+            726.598,
+            314.44
+          ],
+          [
+            726.615,
+            314.412
+          ],
+          [
+            726.633,
+            314.384
+          ],
+          [
+            726.651,
+            314.357
+          ],
+          [
+            726.668,
+            314.33
+          ],
+          [
+            726.686,
+            314.304
+          ],
+          [
+            726.704,
+            314.278
+          ],
+          [
+            726.721,
+            314.252
+          ],
+          [
+            726.739,
+            314.228
+          ],
+          [
+            726.757,
+            314.204
+          ],
+          [
+            726.775,
+            314.18
+          ],
+          [
+            726.793,
+            314.157
+          ],
+          [
+            726.81,
+            314.134
+          ],
+          [
+            726.828,
+            314.112
+          ],
+          [
+            726.846,
+            314.09
+          ],
+          [
+            726.882,
+            314.049
+          ],
+          [
+            726.919,
+            314.01
+          ],
+          [
+            726.955,
+            313.972
+          ],
+          [
+            726.991,
+            313.937
+          ],
+          [
+            727.028,
+            313.904
+          ],
+          [
+            727.065,
+            313.873
+          ],
+          [
+            727.101,
+            313.845
+          ],
+          [
+            727.138,
+            313.818
+          ],
+          [
+            727.176,
+            313.794
+          ],
+          [
+            727.212,
+            313.771
+          ],
+          [
+            727.249,
+            313.75
+          ],
+          [
+            727.285,
+            313.732
+          ],
+          [
+            727.321,
+            313.715
+          ],
+          [
+            727.356,
+            313.7
+          ],
+          [
+            727.391,
+            313.687
+          ],
+          [
+            727.426,
+            313.675
+          ],
+          [
+            727.46,
+            313.666
+          ],
+          [
+            727.494,
+            313.658
+          ],
+          [
+            727.528,
+            313.653
+          ],
+          [
+            727.561,
+            313.649
+          ],
+          [
+            727.594,
+            313.647
+          ],
+          [
+            727.626,
+            313.647
+          ],
+          [
+            727.658,
+            313.649
+          ],
+          [
+            727.69,
+            313.653
+          ],
+          [
+            727.721,
+            313.659
+          ],
+          [
+            727.751,
+            313.665
+          ],
+          [
+            727.779,
+            313.67
+          ],
+          [
+            727.817,
+            313.678
+          ],
+          [
+            727.85,
+            313.684
+          ],
+          [
+            727.88,
+            313.69
+          ],
+          [
+            727.912,
+            313.696
+          ],
+          [
+            727.963,
+            313.706
+          ]
+        ]
+      },
+      {
+        "kind": "ferry_implemented_scheme",
+        "ref04": [
+          [
+            728.69,
+            313.849
+          ],
+          [
+            728.748,
+            313.861
+          ],
+          [
+            728.782,
+            313.868
+          ],
+          [
+            728.813,
+            313.874
+          ],
+          [
+            728.848,
+            313.881
+          ],
+          [
+            728.888,
+            313.888
+          ],
+          [
+            728.917,
+            313.894
+          ],
+          [
+            728.947,
+            313.9
+          ],
+          [
+            728.978,
+            313.908
+          ],
+          [
+            729.009,
+            313.917
+          ],
+          [
+            729.039,
+            313.928
+          ],
+          [
+            729.069,
+            313.942
+          ],
+          [
+            729.098,
+            313.957
+          ],
+          [
+            729.127,
+            313.974
+          ],
+          [
+            729.156,
+            313.992
+          ],
+          [
+            729.185,
+            314.013
+          ],
+          [
+            729.213,
+            314.036
+          ],
+          [
+            729.24,
+            314.06
+          ],
+          [
+            729.267,
+            314.087
+          ],
+          [
+            729.294,
+            314.115
+          ],
+          [
+            729.321,
+            314.145
+          ],
+          [
+            729.347,
+            314.177
+          ],
+          [
+            729.373,
+            314.211
+          ],
+          [
+            729.398,
+            314.247
+          ],
+          [
+            729.424,
+            314.285
+          ],
+          [
+            729.45,
+            314.326
+          ],
+          [
+            729.476,
+            314.371
+          ],
+          [
+            729.502,
+            314.418
+          ],
+          [
+            729.516,
+            314.442
+          ],
+          [
+            729.529,
+            314.468
+          ],
+          [
+            729.543,
+            314.494
+          ],
+          [
+            729.557,
+            314.521
+          ],
+          [
+            729.571,
+            314.548
+          ],
+          [
+            729.584,
+            314.576
+          ],
+          [
+            729.598,
+            314.606
+          ],
+          [
+            729.612,
+            314.635
+          ],
+          [
+            729.627,
+            314.666
+          ],
+          [
+            729.641,
+            314.697
+          ],
+          [
+            729.655,
+            314.729
+          ],
+          [
+            729.669,
+            314.761
+          ],
+          [
+            729.684,
+            314.795
+          ],
+          [
+            729.699,
+            314.829
+          ],
+          [
+            729.713,
+            314.864
+          ],
+          [
+            729.728,
+            314.899
+          ],
+          [
+            729.743,
+            314.936
+          ],
+          [
+            729.758,
+            314.973
+          ],
+          [
+            729.773,
+            315.01
+          ],
+          [
+            729.788,
+            315.049
+          ],
+          [
+            729.803,
+            315.088
+          ],
+          [
+            729.818,
+            315.128
+          ],
+          [
+            729.834,
+            315.169
+          ],
+          [
+            729.849,
+            315.21
+          ],
+          [
+            729.865,
+            315.252
+          ],
+          [
+            729.883,
+            315.295
+          ],
+          [
+            729.901,
+            315.339
+          ],
+          [
+            729.919,
+            315.384
+          ],
+          [
+            729.939,
+            315.429
+          ],
+          [
+            729.96,
+            315.475
+          ],
+          [
+            729.981,
+            315.522
+          ],
+          [
+            730.003,
+            315.57
+          ],
+          [
+            730.027,
+            315.619
+          ],
+          [
+            730.051,
+            315.668
+          ],
+          [
+            730.075,
+            315.719
+          ],
+          [
+            730.101,
+            315.77
+          ],
+          [
+            730.128,
+            315.822
+          ],
+          [
+            730.155,
+            315.875
+          ],
+          [
+            730.183,
+            315.928
+          ],
+          [
+            730.212,
+            315.982
+          ],
+          [
+            730.242,
+            316.038
+          ],
+          [
+            730.273,
+            316.094
+          ],
+          [
+            730.305,
+            316.15
+          ],
+          [
+            730.337,
+            316.208
+          ],
+          [
+            730.371,
+            316.267
+          ],
+          [
+            730.405,
+            316.326
+          ],
+          [
+            730.44,
+            316.386
+          ],
+          [
+            730.476,
+            316.447
+          ],
+          [
+            730.513,
+            316.508
+          ],
+          [
+            730.55,
+            316.571
+          ],
+          [
+            730.589,
+            316.634
+          ],
+          [
+            730.628,
+            316.698
+          ],
+          [
+            730.668,
+            316.763
+          ],
+          [
+            730.709,
+            316.829
+          ],
+          [
+            730.751,
+            316.896
+          ],
+          [
+            730.794,
+            316.963
+          ],
+          [
+            730.88,
+            317.074
+          ],
+          [
+            731.009,
+            317.228
+          ],
+          [
+            731.181,
+            317.425
+          ],
+          [
+            731.397,
+            317.666
+          ],
+          [
+            731.655,
+            317.949
+          ],
+          [
+            731.957,
+            318.277
+          ],
+          [
+            732.301,
+            318.647
+          ],
+          [
+            732.689,
+            319.061
+          ],
+          [
+            733.12,
+            319.518
+          ],
+          [
+            733.594,
+            320.018
+          ],
+          [
+            734.112,
+            320.562
+          ],
+          [
+            734.672,
+            321.149
+          ],
+          [
+            735.276,
+            321.779
+          ],
+          [
+            735.922,
+            322.453
+          ],
+          [
+            736.612,
+            323.17
+          ],
+          [
+            737.345,
+            323.93
+          ],
+          [
+            738.121,
+            324.733
+          ],
+          [
+            738.941,
+            325.58
+          ],
+          [
+            739.803,
+            326.47
+          ],
+          [
+            740.709,
+            327.403
+          ],
+          [
+            741.657,
+            328.38
+          ],
+          [
+            742.649,
+            329.4
+          ],
+          [
+            743.684,
+            330.463
+          ],
+          [
+            744.762,
+            331.569
+          ],
+          [
+            745.883,
+            332.719
+          ],
+          [
+            747.048,
+            333.912
+          ],
+          [
+            748.255,
+            335.149
+          ],
+          [
+            749.506,
+            336.428
+          ],
+          [
+            750.8,
+            337.751
+          ],
+          [
+            752.137,
+            339.118
+          ],
+          [
+            753.517,
+            340.527
+          ],
+          [
+            754.94,
+            341.98
+          ],
+          [
+            756.358,
+            343.422
+          ],
+          [
+            757.77,
+            344.852
+          ],
+          [
+            759.177,
+            346.272
+          ],
+          [
+            760.579,
+            347.68
+          ],
+          [
+            761.975,
+            349.076
+          ],
+          [
+            763.366,
+            350.462
+          ],
+          [
+            764.751,
+            351.836
+          ],
+          [
+            766.131,
+            353.199
+          ],
+          [
+            767.505,
+            354.551
+          ],
+          [
+            768.875,
+            355.892
+          ],
+          [
+            770.238,
+            357.221
+          ],
+          [
+            771.596,
+            358.539
+          ],
+          [
+            772.949,
+            359.846
+          ],
+          [
+            774.297,
+            361.142
+          ],
+          [
+            775.639,
+            362.427
+          ],
+          [
+            776.975,
+            363.7
+          ],
+          [
+            778.307,
+            364.962
+          ],
+          [
+            779.632,
+            366.213
+          ],
+          [
+            780.953,
+            367.453
+          ],
+          [
+            782.268,
+            368.681
+          ],
+          [
+            783.577,
+            369.898
+          ],
+          [
+            784.881,
+            371.104
+          ],
+          [
+            786.18,
+            372.299
+          ],
+          [
+            787.473,
+            373.483
+          ],
+          [
+            788.761,
+            374.655
+          ],
+          [
+            790.044,
+            375.816
+          ],
+          [
+            791.321,
+            376.966
+          ],
+          [
+            792.593,
+            378.105
+          ],
+          [
+            793.859,
+            379.232
+          ],
+          [
+            795.12,
+            380.348
+          ],
+          [
+            796.375,
+            381.453
+          ],
+          [
+            797.625,
+            382.547
+          ],
+          [
+            798.852,
+            383.613
+          ],
+          [
+            800.055,
+            384.65
+          ],
+          [
+            801.234,
+            385.66
+          ],
+          [
+            802.39,
+            386.641
+          ],
+          [
+            803.523,
+            387.594
+          ],
+          [
+            804.632,
+            388.519
+          ],
+          [
+            805.717,
+            389.416
+          ],
+          [
+            806.779,
+            390.285
+          ],
+          [
+            807.818,
+            391.126
+          ],
+          [
+            808.833,
+            391.939
+          ],
+          [
+            809.825,
+            392.723
+          ],
+          [
+            810.793,
+            393.48
+          ],
+          [
+            811.737,
+            394.208
+          ],
+          [
+            812.658,
+            394.909
+          ],
+          [
+            813.556,
+            395.581
+          ],
+          [
+            814.43,
+            396.225
+          ],
+          [
+            815.281,
+            396.841
+          ],
+          [
+            816.108,
+            397.429
+          ],
+          [
+            816.912,
+            397.989
+          ],
+          [
+            817.692,
+            398.52
+          ],
+          [
+            818.449,
+            399.024
+          ],
+          [
+            819.182,
+            399.499
+          ],
+          [
+            819.892,
+            399.947
+          ],
+          [
+            820.578,
+            400.366
+          ],
+          [
+            821.241,
+            400.757
+          ],
+          [
+            821.88,
+            401.12
+          ],
+          [
+            822.496,
+            401.455
+          ],
+          [
+            823.088,
+            401.762
+          ],
+          [
+            823.657,
+            402.041
+          ],
+          [
+            824.202,
+            402.291
+          ],
+          [
+            824.724,
+            402.514
+          ],
+          [
+            825.222,
+            402.708
+          ],
+          [
+            825.711,
+            402.897
+          ],
+          [
+            826.189,
+            403.08
+          ],
+          [
+            826.658,
+            403.256
+          ],
+          [
+            827.117,
+            403.427
+          ],
+          [
+            827.567,
+            403.592
+          ],
+          [
+            828.006,
+            403.752
+          ],
+          [
+            828.436,
+            403.905
+          ],
+          [
+            828.856,
+            404.052
+          ],
+          [
+            829.266,
+            404.194
+          ],
+          [
+            829.667,
+            404.33
+          ],
+          [
+            830.057,
+            404.459
+          ],
+          [
+            830.438,
+            404.583
+          ],
+          [
+            830.809,
+            404.701
+          ],
+          [
+            831.171,
+            404.813
+          ],
+          [
+            831.522,
+            404.92
+          ],
+          [
+            831.864,
+            405.02
+          ],
+          [
+            832.196,
+            405.115
+          ],
+          [
+            832.518,
+            405.203
+          ],
+          [
+            832.83,
+            405.286
+          ],
+          [
+            833.133,
+            405.363
+          ],
+          [
+            833.426,
+            405.434
+          ],
+          [
+            833.709,
+            405.499
+          ],
+          [
+            833.982,
+            405.558
+          ],
+          [
+            834.246,
+            405.612
+          ],
+          [
+            834.499,
+            405.659
+          ],
+          [
+            834.743,
+            405.701
+          ],
+          [
+            834.977,
+            405.737
+          ],
+          [
+            835.201,
+            405.767
+          ],
+          [
+            835.416,
+            405.791
+          ],
+          [
+            835.621,
+            405.809
+          ],
+          [
+            835.816,
+            405.821
+          ],
+          [
+            836.001,
+            405.827
+          ],
+          [
+            836.181,
+            405.834
+          ],
+          [
+            836.357,
+            405.841
+          ],
+          [
+            836.528,
+            405.848
+          ],
+          [
+            836.695,
+            405.855
+          ],
+          [
+            836.856,
+            405.862
+          ],
+          [
+            837.013,
+            405.87
+          ],
+          [
+            837.166,
+            405.877
+          ],
+          [
+            837.313,
+            405.885
+          ],
+          [
+            837.456,
+            405.893
+          ],
+          [
+            837.595,
+            405.901
+          ],
+          [
+            837.728,
+            405.91
+          ],
+          [
+            837.857,
+            405.919
+          ],
+          [
+            837.981,
+            405.927
+          ],
+          [
+            838.101,
+            405.937
+          ],
+          [
+            838.216,
+            405.946
+          ],
+          [
+            838.326,
+            405.955
+          ],
+          [
+            838.431,
+            405.965
+          ],
+          [
+            838.532,
+            405.975
+          ],
+          [
+            838.628,
+            405.985
+          ],
+          [
+            838.72,
+            405.995
+          ],
+          [
+            838.806,
+            406.005
+          ],
+          [
+            838.888,
+            406.016
+          ],
+          [
+            838.966,
+            406.027
+          ],
+          [
+            839.038,
+            406.038
+          ],
+          [
+            839.106,
+            406.049
+          ],
+          [
+            839.17,
+            406.06
+          ],
+          [
+            839.228,
+            406.072
+          ],
+          [
+            839.282,
+            406.083
+          ],
+          [
+            839.331,
+            406.095
+          ],
+          [
+            839.376,
+            406.107
+          ],
+          [
+            839.416,
+            406.12
+          ],
+          [
+            839.451,
+            406.132
+          ],
+          [
+            839.485,
+            406.145
+          ],
+          [
+            839.518,
+            406.158
+          ],
+          [
+            839.55,
+            406.17
+          ],
+          [
+            839.581,
+            406.183
+          ],
+          [
+            839.611,
+            406.196
+          ],
+          [
+            839.64,
+            406.209
+          ],
+          [
+            839.667,
+            406.222
+          ],
+          [
+            839.694,
+            406.236
+          ],
+          [
+            839.719,
+            406.249
+          ],
+          [
+            839.767,
+            406.276
+          ],
+          [
+            839.811,
+            406.303
+          ],
+          [
+            839.85,
+            406.331
+          ],
+          [
+            839.885,
+            406.359
+          ],
+          [
+            839.915,
+            406.388
+          ],
+          [
+            839.941,
+            406.416
+          ],
+          [
+            839.963,
+            406.446
+          ],
+          [
+            839.981,
+            406.475
+          ],
+          [
+            839.995,
+            406.505
+          ],
+          [
+            840.004,
+            406.535
+          ],
+          [
+            840.008,
+            406.566
+          ],
+          [
+            840.01,
+            406.597
+          ],
+          [
+            840.012,
+            406.627
+          ],
+          [
+            840.014,
+            406.657
+          ],
+          [
+            840.017,
+            406.686
+          ],
+          [
+            840.02,
+            406.715
+          ],
+          [
+            840.023,
+            406.744
+          ],
+          [
+            840.027,
+            406.771
+          ],
+          [
+            840.033,
+            406.812
+          ],
+          [
+            840.04,
+            406.852
+          ],
+          [
+            840.048,
+            406.891
+          ],
+          [
+            840.057,
+            406.928
+          ],
+          [
+            840.066,
+            406.965
+          ],
+          [
+            840.076,
+            407.0
+          ],
+          [
+            840.087,
+            407.034
+          ],
+          [
+            840.099,
+            407.066
+          ],
+          [
+            840.112,
+            407.097
+          ],
+          [
+            840.125,
+            407.125
+          ],
+          [
+            840.139,
+            407.152
+          ],
+          [
+            840.154,
+            407.176
+          ],
+          [
+            840.176,
+            407.206
+          ],
+          [
+            840.198,
+            407.233
+          ],
+          [
+            840.223,
+            407.257
+          ],
+          [
+            840.248,
+            407.277
+          ],
+          [
+            840.271,
+            407.294
+          ],
+          [
+            840.296,
+            407.313
+          ],
+          [
+            840.318,
+            407.33
+          ],
+          [
+            840.343,
+            407.348
+          ]
+        ]
+      }
+    ],
+    "customs_isle_ref04": [
+      728.75,
+      311.625
+    ],
+    "note": "positions from the existing authorship source; not a fresh survey of actors or proof of gameplay"
+  },
+  "existing_generator_landmarks": {
+    "rivers": [
+      {
+        "kind": "river",
+        "name": "Валтица",
+        "ref04": [
+          [
+            1052.75,
+            308.75
+          ],
+          [
+            1060.25,
+            324.25
+          ],
+          [
+            1064.0,
+            341.75
+          ],
+          [
+            1063.5,
+            356.75
+          ],
+          [
+            1067.75,
+            371.75
+          ],
+          [
+            1049.0,
+            379.25
+          ],
+          [
+            1031.5,
+            378.0
+          ],
+          [
+            1020.25,
+            370.5
+          ],
+          [
+            1007.75,
+            364.25
+          ],
+          [
+            996.5,
+            370.5
+          ],
+          [
+            991.0,
+            384.25
+          ],
+          [
+            994.0,
+            401.75
+          ],
+          [
+            998.5,
+            416.75
+          ],
+          [
+            989.0,
+            426.75
+          ],
+          [
+            976.5,
+            434.75
+          ],
+          [
+            966.5,
+            424.25
+          ],
+          [
+            951.5,
+            414.25
+          ],
+          [
+            940.25,
+            409.25
+          ],
+          [
+            932.75,
+            421.75
+          ],
+          [
+            919.0,
+            424.25
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "name": "Сток",
+        "ref04": [
+          [
+            1073.75,
+            405.25
+          ],
+          [
+            1095.0,
+            416.5
+          ],
+          [
+            1115.0,
+            427.75
+          ],
+          [
+            1135.0,
+            429.0
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "name": "неименное русло",
+        "ref04": [
+          [
+            1052.5,
+            406.5
+          ],
+          [
+            1050.0,
+            424.0
+          ],
+          [
+            1057.5,
+            439.0
+          ],
+          [
+            1075.0,
+            454.0
+          ],
+          [
+            1087.5,
+            474.0
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "name": "неименное русло",
+        "ref04": [
+          [
+            1164.0,
+            475.75
+          ],
+          [
+            1179.0,
+            478.25
+          ],
+          [
+            1206.5,
+            488.25
+          ],
+          [
+            1244.0,
+            498.25
+          ],
+          [
+            1269.0,
+            505.75
+          ],
+          [
+            1291.5,
+            508.25
+          ]
+        ]
+      },
+      {
+        "kind": "river",
+        "name": "Мглица",
+        "ref04": [
+          [
+            935.0,
+            416.5
+          ],
+          [
+            931.25,
+            421.0
+          ],
+          [
+            925.0,
+            427.0
+          ],
+          [
+            916.25,
+            435.25
+          ],
+          [
+            910.5,
+            440.25
+          ],
+          [
+            905.0,
+            445.25
+          ],
+          [
+            899.5,
+            449.75
+          ],
+          [
+            893.75,
+            453.5
+          ],
+          [
+            886.25,
+            454.0
+          ],
+          [
+            878.75,
+            452.75
+          ],
+          [
+            871.25,
+            452.25
+          ],
+          [
+            865.0,
+            455.25
+          ],
+          [
+            859.5,
+            457.5
+          ]
+        ]
+      }
+    ],
+    "lakes": [
+      {
+        "kind": "lake",
+        "name": "Око",
+        "center_ref04": [
+          1062.5,
+          400.25
+        ],
+        "radii_ref04": [
+          12.0,
+          7.0
+        ],
+        "rotation_deg": 35
+      },
+      {
+        "kind": "lake",
+        "name": "Слеза",
+        "center_ref04": [
+          1073.0,
+          378.5
+        ],
+        "radii_ref04": [
+          5.0,
+          3.5
+        ],
+        "rotation_deg": 40
+      },
+      {
+        "kind": "lake",
+        "name": "неименное озеро",
+        "center_ref04": [
+          1047.5,
+          384.0
+        ],
+        "radii_ref04": [
+          3.0,
+          2.0
+        ],
+        "rotation_deg": 0
+      },
+      {
+        "kind": "lake",
+        "name": "Оттиск",
+        "center_ref04": [
+          882.0,
+          439.5
+        ],
+        "radii_ref04": [
+          2.499614257059096,
+          2.499614257059096
+        ],
+        "rotation_deg": 0
+      }
+    ],
+    "landform_axes": [
+      {
+        "kind": "rift_reserve",
+        "name": "Край Разлома — без входа до Q4",
+        "ref04": [
+          [
+            1140.25,
+            442.0
+          ],
+          [
+            1164.0,
+            460.75
+          ],
+          [
+            1184.0,
+            485.75
+          ],
+          [
+            1206.5,
+            505.75
+          ],
+          [
+            1229.0,
+            528.25
+          ],
+          [
+            1244.0,
+            543.25
+          ]
+        ]
+      },
+      {
+        "kind": "rift_reserve",
+        "name": "Край Разлома — без входа до Q4",
+        "ref04": [
+          [
+            1246.5,
+            549.5
+          ],
+          [
+            1259.0,
+            565.75
+          ],
+          [
+            1269.0,
+            583.25
+          ],
+          [
+            1276.5,
+            595.75
+          ]
+        ]
+      },
+      {
+        "kind": "ridge_axis",
+        "name": "Сторожевой хребет",
+        "ref04": [
+          [
+            1024.0,
+            151.0
+          ],
+          [
+            1034.0,
+            176.0
+          ],
+          [
+            1044.0,
+            203.5
+          ],
+          [
+            1051.5,
+            223.5
+          ]
+        ]
+      },
+      {
+        "kind": "ridge_axis",
+        "name": "Сланцевые кряжи",
+        "ref04": [
+          [
+            1026.0,
+            671.25
+          ],
+          [
+            1091.0,
+            691.25
+          ],
+          [
+            1151.0,
+            693.75
+          ],
+          [
+            1201.0,
+            706.25
+          ]
+        ]
+      },
+      {
+        "kind": "ridge_axis",
+        "name": "Молельные гряды",
+        "ref04": [
+          [
+            1082.5,
+            344.0
+          ],
+          [
+            1100.0,
+            364.0
+          ],
+          [
+            1110.0,
+            381.5
+          ]
+        ]
+      },
+      {
+        "kind": "ridge_axis",
+        "name": "Молельные гряды",
+        "ref04": [
+          [
+            1080.0,
+            416.5
+          ],
+          [
+            1102.5,
+            416.5
+          ],
+          [
+            1127.5,
+            424.0
+          ]
+        ]
+      },
+      {
+        "kind": "ridge_axis",
+        "name": "Массив Хладного Кряжа",
+        "ref04": [
+          [
+            1050.5,
+            170.0
+          ],
+          [
+            1058.5,
+            173.0
+          ],
+          [
+            1068.5,
+            176.5
+          ],
+          [
+            1078.25,
+            174.75
+          ],
+          [
+            1087.0,
+            170.75
+          ],
+          [
+            1094.5,
+            165.75
+          ],
+          [
+            1101.0,
+            163.75
+          ]
+        ]
+      },
+      {
+        "kind": "ridge_axis",
+        "name": "Массив Хладного Кряжа",
+        "ref04": [
+          [
+            1097.25,
+            193.5
+          ],
+          [
+            1099.25,
+            185.0
+          ],
+          [
+            1103.5,
+            179.0
+          ],
+          [
+            1108.75,
+            175.5
+          ],
+          [
+            1113.5,
+            170.0
+          ],
+          [
+            1117.75,
+            165.5
+          ]
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "kind": "karst",
+        "name": "Глотка",
+        "ref04": [
+          1099.0,
+          481.75
+        ]
+      },
+      {
+        "kind": "crater",
+        "name": "Капельное поле — кратер",
+        "ref04": [
+          965.25,
+          576.25
+        ]
+      },
+      {
+        "kind": "crater",
+        "name": "Капельное поле — кратер",
+        "ref04": [
+          977.75,
+          583.75
+        ]
+      },
+      {
+        "kind": "crater",
+        "name": "Капельное поле — кратер",
+        "ref04": [
+          955.25,
+          588.75
+        ]
+      },
+      {
+        "kind": "crater",
+        "name": "Капельное поле — кратер",
+        "ref04": [
+          987.75,
+          571.25
+        ]
+      }
+    ]
+  },
+  "status_note": "Production / natural areas without coordinates remain regional reservations in doc 48, not coordinates invented for placement."
+}

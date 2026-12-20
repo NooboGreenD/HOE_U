@@ -8,6 +8,7 @@ class AHoeDistrictMap;
 class AHoeCharacter;
 class AHoeInteractable;
 class AHoeTrainMap;
+class AHoeTicketOffice;
 class SHoeBook;
 class SHoeDesk;
 class SHoeMap;
@@ -60,7 +61,7 @@ private:
 	/** Персонаж, которому можно показать окно, или nullptr. */
 	AHoeCharacter* GetWindowOwner() const;
 	/** WallMap: карта путей в вагоне, по ней выбирают станцию. Sheet: лист, который не меняется по месту игрока. Без них обычная карта. */
-	void OpenMap(const AHoeTrainMap* WallMap = nullptr, const AHoeDistrictMap* Sheet = nullptr);
+	void OpenMap(const AHoeTrainMap* WallMap = nullptr, const AHoeDistrictMap* Sheet = nullptr, const AHoeTicketOffice* TicketOffice = nullptr);
 	void CloseMap();
 	void ToggleDebugLines();
 

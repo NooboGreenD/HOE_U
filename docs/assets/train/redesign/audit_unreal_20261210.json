@@ -1,0 +1,2557 @@
+{
+  "status": "PASS",
+  "mode": "Unreal Editor dry inventory (NullRHI, no PIE, no saves)",
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "maps": {
+    "Province_West": {
+      "world": "/Game/HOE/Maps/Province_West.Province_West",
+      "wp_actor_descriptors": 15272,
+      "saved_actor_types": {
+        "HoeStationHub": 15,
+        "HoeE09RailPilot": 1,
+        "HoeRailSwitch": 5,
+        "HoeRailNetwork": 1
+      },
+      "saved_train_actors_loaded": [],
+      "saved_e09_actors_loaded": [
+        "E09_Pilot_Dispatch"
+      ],
+      "hubs": [
+        {
+          "label": "Station_border_east",
+          "title": "Тройной Кордон",
+          "home": false,
+          "dock_cm": [
+            -1046139.0064122783,
+            375872.79958411754,
+            1600.0
+          ],
+          "yaw_deg": -26.509155273437504,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/D/LA/EQHL58VKIJJFE0HJI2Q23K",
+          "platform_model": "SM_Kit_PlatformBorder",
+          "canopy_model": "SM_Kit_CanopyBorder",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 13,
+          "nearest_section": 8,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            299.98,
+            379.99
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_border_west",
+          "title": "Тройной Кордон",
+          "home": false,
+          "dock_cm": [
+            -1058463.8211563046,
+            341412.46709215356,
+            1600.0
+          ],
+          "yaw_deg": 151.18809509277344,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/2/TY/LNI79CSUPW2ZK2MRBPO2VA",
+          "platform_model": "SM_Kit_PlatformBorder",
+          "canopy_model": "SM_Kit_CanopyBorder",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 3,
+          "nearest_section": 2,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            380.21,
+            380.21
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_castle",
+          "title": "Чернокорье",
+          "home": false,
+          "dock_cm": [
+            -2139862.9197571217,
+            -696638.260261391,
+            2800.348788592553
+          ],
+          "yaw_deg": -87.24856567382812,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/4/ES/FITR7FDUT760QJ2IK59442",
+          "platform_model": "SM_Kit_PlatformCastle",
+          "canopy_model": "SM_Kit_CanopyCastle",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 30,
+          "nearest_section": 21,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            299.98,
+            299.97
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_ford",
+          "title": "Посад у Брода",
+          "home": false,
+          "dock_cm": [
+            -780565.0755403053,
+            808792.5763427424,
+            -1640.2509539091122
+          ],
+          "yaw_deg": -172.6957244873047,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/5/JJ/EX6DCMDW2UBUH8RC18MKHE",
+          "platform_model": "SM_Kit_PlatformFord",
+          "canopy_model": "SM_Kit_CanopyFord",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 23,
+          "nearest_section": 15,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.51,
+            259.71
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_harbour",
+          "title": "Полукружье",
+          "home": false,
+          "dock_cm": [
+            -537084.3915215968,
+            825265.7158957779,
+            -860.8820599811543
+          ],
+          "yaw_deg": -165.9062957763672,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/D/8W/0V0BA3WPCA5JGHB1HXNL2E",
+          "platform_model": "SM_Kit_PlatformHarbour",
+          "canopy_model": "SM_Kit_CanopyHarbour",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 20,
+          "nearest_section": 13,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.79,
+            279.88
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_home",
+          "title": "Бор-Пассаж",
+          "home": true,
+          "dock_cm": [
+            1345.0000000000005,
+            1300.0000000000005,
+            0.0
+          ],
+          "yaw_deg": -90.00000000000001,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/C/EG/WU2SECJFQOMIS6NA6BFK6M",
+          "platform_model": "SM_Kit_PlatformHome",
+          "canopy_model": "SM_Kit_CanopyHome",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 0,
+          "nearest_section": 0,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            387.0,
+            413.0
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_meadow",
+          "title": "Луговое",
+          "home": false,
+          "dock_cm": [
+            -1991200.0012807203,
+            -70347.42913129077,
+            343.3765335578629
+          ],
+          "yaw_deg": -94.38053131103517,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/A/3S/R87UH7COBKDN0ID5BVZI5V",
+          "platform_model": "SM_Kit_PlatformMeadow",
+          "canopy_model": "SM_Kit_CanopyMeadow",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 27,
+          "nearest_section": 19,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.78,
+            279.91
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_most",
+          "title": "Мглицкий Мост",
+          "home": false,
+          "dock_cm": [
+            5055826.45032291,
+            -1144079.20599049,
+            -3847.8707682753156
+          ],
+          "yaw_deg": 81.01491546630858,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/7/L0/Q0TJYQFKWX4DWEJP6FAEH2",
+          "platform_model": "SM_Kit_PlatformMost",
+          "canopy_model": "SM_Kit_CanopyMost",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 47,
+          "nearest_section": 203,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": -0.0,
+          "straight_before_after_m": [
+            339.92,
+            299.91
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_north_east",
+          "title": "Северо-восточная",
+          "home": false,
+          "dock_cm": [
+            535449.1395635183,
+            -513336.8958269488,
+            -249.76567430938485
+          ],
+          "yaw_deg": -56.06196212768554,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/5/F3/OFUHCMVQTEUR374BN2E3HX",
+          "platform_model": "SM_Kit_PlatformNorthEast",
+          "canopy_model": "SM_Kit_CanopyNorthEast",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 6,
+          "nearest_section": 4,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.77,
+            259.56
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_posad",
+          "title": "Капище Углей",
+          "home": false,
+          "dock_cm": [
+            -1356470.30567762,
+            -1541098.6314800368,
+            8.61169061188582
+          ],
+          "yaw_deg": -87.57075500488281,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/1/GU/3OCVC0IE68QMG9ZO0O11N4",
+          "platform_model": "SM_Kit_PlatformPosad",
+          "canopy_model": "SM_Kit_CanopyPosad",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 35,
+          "nearest_section": 25,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": -0.0,
+          "straight_before_after_m": [
+            259.77,
+            279.86
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_pristan",
+          "title": "Крановая Галерея",
+          "home": false,
+          "dock_cm": [
+            4265254.938542855,
+            -1642445.8226902424,
+            -3850.0
+          ],
+          "yaw_deg": -97.57256317138675,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/7/0I/MVUMMH8GR1ZRZF6WQZPUY0",
+          "platform_model": "SM_Kit_PlatformPristan",
+          "canopy_model": "SM_Kit_CanopyPristan",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 51,
+          "nearest_section": 207,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            239.01,
+            259.38
+          ],
+          "nearest_parallel_centreline_m": 9.8
+        },
+        {
+          "label": "Station_shlyuz",
+          "title": "Ряжевый Шлюз",
+          "home": false,
+          "dock_cm": [
+            4727499.717706064,
+            -1617311.535555586,
+            -3850.0
+          ],
+          "yaw_deg": -32.9391326904297,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/2/5M/WVQSL30YREU4EUGEZ4JXFS",
+          "platform_model": "SM_Kit_PlatformShlyuz",
+          "canopy_model": "SM_Kit_CanopyShlyuz",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 54,
+          "nearest_section": 209,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            279.89,
+            299.89
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_south",
+          "title": "Южная",
+          "home": false,
+          "dock_cm": [
+            317677.24296187575,
+            448032.1640218185,
+            -3543.818289993173
+          ],
+          "yaw_deg": 87.0906982421875,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/3/UV/2ZBGLGVHL1DL6PK47CBXT8",
+          "platform_model": "SM_Kit_PlatformSouth",
+          "canopy_model": "SM_Kit_CanopySouth",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 10,
+          "nearest_section": 6,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.83,
+            319.91
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_strelka",
+          "title": "Поморская Стрелка",
+          "home": false,
+          "dock_cm": [
+            5007216.721424823,
+            -1628472.9074488473,
+            -3850.0
+          ],
+          "yaw_deg": 31.92823410034181,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/7/BC/WGHJXFVTRGEUHKA0PJ1T9H",
+          "platform_model": "SM_Kit_PlatformStrelka",
+          "canopy_model": "SM_Kit_CanopyStrelka",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 57,
+          "nearest_section": 211,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            279.9,
+            299.9
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_west",
+          "title": "Западная",
+          "home": false,
+          "dock_cm": [
+            -684347.0413853382,
+            138549.24379608073,
+            1626.9088458276383
+          ],
+          "yaw_deg": -2.1582355499267583,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_West/D/I4/80TXTMG56PF4JABXVPFEOF",
+          "platform_model": "SM_Kit_PlatformWest",
+          "canopy_model": "SM_Kit_CanopyWest",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 16,
+          "nearest_section": 10,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.29,
+            279.82
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        }
+      ],
+      "network": "RailNetwork_West",
+      "network_origin_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_package": "/Game/__ExternalActors__/HOE/Maps/Province_West/D/84/VLYGPTJPPWEZ27Q0JSG7XV",
+      "cruise_speed_cm_per_s": 2200.0,
+      "west_graph": {
+        "rows": 45,
+        "sections": 27,
+        "total_m_including_alternatives": 192187.77,
+        "max_saved_join_endpoint_cm": 0.0,
+        "graph_sha256": "2f48ccd2b5a012489f0392ce2525bea6e5d10738b7ecddb02376e433a57538ef",
+        "reachable_from_section_0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "can_return_to_section_0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "lines": [
+          {
+            "index": 0,
+            "section": 0,
+            "next": 1,
+            "title": "через Бор-Пассаж",
+            "runtime_next": 1,
+            "points": 41,
+            "length_m": 800.0,
+            "min_xy_radius_adjacent_m": null,
+            "min_xy_radius_span6_m": null,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 1,
+            "section": 0,
+            "next": 1,
+            "title": "Бор-Пассаж, обход",
+            "runtime_next": 1,
+            "points": 41,
+            "length_m": 801.06,
+            "min_xy_radius_adjacent_m": 475.85,
+            "min_xy_radius_span6_m": 728.48,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 2,
+            "section": 1,
+            "next": 2,
+            "title": "на запад, к пропускному пункту",
+            "runtime_next": 2,
+            "points": 593,
+            "length_m": 11846.71,
+            "min_xy_radius_adjacent_m": 176.37,
+            "min_xy_radius_span6_m": 188.12,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 3,
+            "section": 2,
+            "next": 3,
+            "title": "Тройной Кордон, перрон",
+            "runtime_next": 3,
+            "points": 39,
+            "length_m": 760.43,
+            "min_xy_radius_adjacent_m": 6574.32,
+            "min_xy_radius_span6_m": 11039.9,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 4,
+            "section": 2,
+            "next": 3,
+            "title": "Тройной Кордон, обход",
+            "runtime_next": 3,
+            "points": 39,
+            "length_m": 761.45,
+            "min_xy_radius_adjacent_m": 444.1,
+            "min_xy_radius_span6_m": 730.35,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 5,
+            "section": 1,
+            "next": 4,
+            "title": "северо-восточная линия",
+            "runtime_next": 4,
+            "points": 369,
+            "length_m": 7359.07,
+            "min_xy_radius_adjacent_m": 243.98,
+            "min_xy_radius_span6_m": 254.27,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 6,
+            "section": 4,
+            "next": 5,
+            "title": "Северо-восточная, перрон",
+            "runtime_next": 5,
+            "points": 39,
+            "length_m": 759.63,
+            "min_xy_radius_adjacent_m": 386.59,
+            "min_xy_radius_span6_m": 414.41,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 7,
+            "section": 4,
+            "next": 5,
+            "title": "Северо-восточная, обход",
+            "runtime_next": 5,
+            "points": 39,
+            "length_m": 758.87,
+            "min_xy_radius_adjacent_m": 230.41,
+            "min_xy_radius_span6_m": 316.06,
+            "max_abs_grade_percent_seg_ge_10m": 1.21
+          },
+          {
+            "index": 8,
+            "section": 5,
+            "next": 0,
+            "title": "северо-восточная линия, обратно",
+            "runtime_next": 0,
+            "points": 782,
+            "length_m": 15618.2,
+            "min_xy_radius_adjacent_m": 137.89,
+            "min_xy_radius_span6_m": 151.22,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 9,
+            "section": 1,
+            "next": 6,
+            "title": "южная линия",
+            "runtime_next": 6,
+            "points": 332,
+            "length_m": 6618.73,
+            "min_xy_radius_adjacent_m": 186.14,
+            "min_xy_radius_span6_m": 195.2,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 10,
+            "section": 6,
+            "next": 7,
+            "title": "Южная, перрон",
+            "runtime_next": 7,
+            "points": 39,
+            "length_m": 759.8,
+            "min_xy_radius_adjacent_m": 558.23,
+            "min_xy_radius_span6_m": 620.64,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 11,
+            "section": 6,
+            "next": 7,
+            "title": "Южная, обход",
+            "runtime_next": 7,
+            "points": 39,
+            "length_m": 759.97,
+            "min_xy_radius_adjacent_m": 266.73,
+            "min_xy_radius_span6_m": 428.75,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 12,
+            "section": 7,
+            "next": 0,
+            "title": "южная линия, обратно",
+            "runtime_next": 0,
+            "points": 432,
+            "length_m": 8617.6,
+            "min_xy_radius_adjacent_m": 137.75,
+            "min_xy_radius_span6_m": 160.48,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 13,
+            "section": 8,
+            "next": 9,
+            "title": "Тройной Кордон, перрон",
+            "runtime_next": 9,
+            "points": 39,
+            "length_m": 759.99,
+            "min_xy_radius_adjacent_m": 1480.03,
+            "min_xy_radius_span6_m": 1942.07,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 14,
+            "section": 8,
+            "next": 9,
+            "title": "Тройной Кордон, обход",
+            "runtime_next": 9,
+            "points": 39,
+            "length_m": 761.28,
+            "min_xy_radius_adjacent_m": 461.19,
+            "min_xy_radius_span6_m": 683.46,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 15,
+            "section": 9,
+            "next": 10,
+            "title": "домой, в Бор-Пассаж",
+            "runtime_next": 10,
+            "points": 183,
+            "length_m": 3641.95,
+            "min_xy_radius_adjacent_m": 510.78,
+            "min_xy_radius_span6_m": 1232.06,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 16,
+            "section": 10,
+            "next": 11,
+            "title": "Западная, перрон",
+            "runtime_next": 11,
+            "points": 39,
+            "length_m": 759.65,
+            "min_xy_radius_adjacent_m": 291.93,
+            "min_xy_radius_span6_m": 317.21,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 17,
+            "section": 10,
+            "next": 11,
+            "title": "Западная, обход",
+            "runtime_next": 11,
+            "points": 39,
+            "length_m": 758.53,
+            "min_xy_radius_adjacent_m": 212.63,
+            "min_xy_radius_span6_m": 253.61,
+            "max_abs_grade_percent_seg_ge_10m": 1.22
+          },
+          {
+            "index": 18,
+            "section": 11,
+            "next": 0,
+            "title": "домой, в Бор-Пассаж",
+            "runtime_next": 0,
+            "points": 354,
+            "length_m": 7059.81,
+            "min_xy_radius_adjacent_m": 128.74,
+            "min_xy_radius_span6_m": 140.93,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 19,
+            "section": 12,
+            "next": 13,
+            "title": "Лиловая Прибрежь",
+            "runtime_next": 13,
+            "points": 476,
+            "length_m": 9500.89,
+            "min_xy_radius_adjacent_m": 180.24,
+            "min_xy_radius_span6_m": 194.04,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 20,
+            "section": 13,
+            "next": 14,
+            "title": "Полукружье, перрон",
+            "runtime_next": 14,
+            "points": 39,
+            "length_m": 759.88,
+            "min_xy_radius_adjacent_m": 559.69,
+            "min_xy_radius_span6_m": 600.37,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 21,
+            "section": 13,
+            "next": 14,
+            "title": "Полукружье, обход",
+            "runtime_next": 14,
+            "points": 39,
+            "length_m": 759.62,
+            "min_xy_radius_adjacent_m": 276.55,
+            "min_xy_radius_span6_m": 418.17,
+            "max_abs_grade_percent_seg_ge_10m": 1.21
+          },
+          {
+            "index": 22,
+            "section": 14,
+            "next": 15,
+            "title": "Лиловая Прибрежь",
+            "runtime_next": 15,
+            "points": 87,
+            "length_m": 1721.31,
+            "min_xy_radius_adjacent_m": 647.3,
+            "min_xy_radius_span6_m": 1384.86,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 23,
+            "section": 15,
+            "next": 16,
+            "title": "Посад у Брода, перрон",
+            "runtime_next": 16,
+            "points": 39,
+            "length_m": 759.67,
+            "min_xy_radius_adjacent_m": 390.15,
+            "min_xy_radius_span6_m": 421.64,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 24,
+            "section": 15,
+            "next": 16,
+            "title": "Посад у Брода, обход",
+            "runtime_next": 16,
+            "points": 39,
+            "length_m": 758.55,
+            "min_xy_radius_adjacent_m": 244.46,
+            "min_xy_radius_span6_m": 320.01,
+            "max_abs_grade_percent_seg_ge_10m": 1.21
+          },
+          {
+            "index": 25,
+            "section": 16,
+            "next": 17,
+            "title": "Лиловая Прибрежь",
+            "runtime_next": 17,
+            "points": 179,
+            "length_m": 3560.66,
+            "min_xy_radius_adjacent_m": 865.19,
+            "min_xy_radius_span6_m": 1499.66,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 26,
+            "section": 18,
+            "next": 19,
+            "title": "Засевье",
+            "runtime_next": 19,
+            "points": 399,
+            "length_m": 7960.74,
+            "min_xy_radius_adjacent_m": 890.85,
+            "min_xy_radius_span6_m": 1466.02,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 27,
+            "section": 19,
+            "next": 20,
+            "title": "Луговое, перрон",
+            "runtime_next": 20,
+            "points": 39,
+            "length_m": 759.86,
+            "min_xy_radius_adjacent_m": 577.27,
+            "min_xy_radius_span6_m": 623.34,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 28,
+            "section": 19,
+            "next": 20,
+            "title": "Луговое, обход",
+            "runtime_next": 20,
+            "points": 39,
+            "length_m": 759.72,
+            "min_xy_radius_adjacent_m": 288.41,
+            "min_xy_radius_span6_m": 429.26,
+            "max_abs_grade_percent_seg_ge_10m": 1.21
+          },
+          {
+            "index": 29,
+            "section": 20,
+            "next": 21,
+            "title": "Засевье",
+            "runtime_next": 21,
+            "points": 295,
+            "length_m": 5880.28,
+            "min_xy_radius_adjacent_m": 1316.41,
+            "min_xy_radius_span6_m": 1324.1,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 30,
+            "section": 21,
+            "next": 22,
+            "title": "Чернокорье, перрон",
+            "runtime_next": 22,
+            "points": 39,
+            "length_m": 759.99,
+            "min_xy_radius_adjacent_m": 3100.88,
+            "min_xy_radius_span6_m": 3364.05,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 31,
+            "section": 21,
+            "next": 22,
+            "title": "Чернокорье, обход",
+            "runtime_next": 22,
+            "points": 39,
+            "length_m": 760.73,
+            "min_xy_radius_adjacent_m": 428.42,
+            "min_xy_radius_span6_m": 775.03,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 32,
+            "section": 22,
+            "next": 24,
+            "title": "развернуться в Чернокорье",
+            "runtime_next": 24,
+            "points": 157,
+            "length_m": 3119.61,
+            "min_xy_radius_adjacent_m": 179.71,
+            "min_xy_radius_span6_m": 194.2,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 33,
+            "section": 24,
+            "next": 23,
+            "title": "Засевье, обратно",
+            "runtime_next": 23,
+            "points": 807,
+            "length_m": 16120.51,
+            "min_xy_radius_adjacent_m": 1303.85,
+            "min_xy_radius_span6_m": 1311.82,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 34,
+            "section": 22,
+            "next": 25,
+            "title": "в Угольный Край",
+            "runtime_next": 25,
+            "points": 722,
+            "length_m": 14419.79,
+            "min_xy_radius_adjacent_m": 175.61,
+            "min_xy_radius_span6_m": 617.67,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 35,
+            "section": 25,
+            "next": 26,
+            "title": "Капище Углей, перрон",
+            "runtime_next": 26,
+            "points": 39,
+            "length_m": 759.79,
+            "min_xy_radius_adjacent_m": 733.98,
+            "min_xy_radius_span6_m": 800.35,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 36,
+            "section": 25,
+            "next": 26,
+            "title": "Капище Углей, обход",
+            "runtime_next": 26,
+            "points": 39,
+            "length_m": 759.61,
+            "min_xy_radius_adjacent_m": 327.49,
+            "min_xy_radius_span6_m": 508.21,
+            "max_abs_grade_percent_seg_ge_10m": 1.21
+          },
+          {
+            "index": 37,
+            "section": 26,
+            "next": 24,
+            "title": "в Угольный Край",
+            "runtime_next": 24,
+            "points": 1602,
+            "length_m": 32018.67,
+            "min_xy_radius_adjacent_m": 86.93,
+            "min_xy_radius_span6_m": 309.32,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 38,
+            "section": 3,
+            "next": 8,
+            "title": "обратно, в Бор-Пассаж",
+            "runtime_next": 8,
+            "points": 94,
+            "length_m": 1862.49,
+            "min_xy_radius_adjacent_m": 224.33,
+            "min_xy_radius_span6_m": 226.62,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 39,
+            "section": 3,
+            "next": 12,
+            "title": "в Лиловую Прибрежь",
+            "runtime_next": 12,
+            "points": 177,
+            "length_m": 3512.62,
+            "min_xy_radius_adjacent_m": 315.75,
+            "min_xy_radius_span6_m": 601.45,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 40,
+            "section": 3,
+            "next": 18,
+            "title": "в Засевье",
+            "runtime_next": 18,
+            "points": 142,
+            "length_m": 2819.67,
+            "min_xy_radius_adjacent_m": 179.61,
+            "min_xy_radius_span6_m": 341.01,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 41,
+            "section": 17,
+            "next": 8,
+            "title": "в Пепельный бор",
+            "runtime_next": 8,
+            "points": 120,
+            "length_m": 2378.8,
+            "min_xy_radius_adjacent_m": 193.25,
+            "min_xy_radius_span6_m": 555.41,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 42,
+            "section": 17,
+            "next": 18,
+            "title": "напрямую в Засевье",
+            "runtime_next": 18,
+            "points": 165,
+            "length_m": 3287.25,
+            "min_xy_radius_adjacent_m": 241.31,
+            "min_xy_radius_span6_m": 711.03,
+            "max_abs_grade_percent_seg_ge_10m": 1.19
+          },
+          {
+            "index": 43,
+            "section": 23,
+            "next": 8,
+            "title": "в Пепельный бор",
+            "runtime_next": 8,
+            "points": 156,
+            "length_m": 3108.83,
+            "min_xy_radius_adjacent_m": 247.59,
+            "min_xy_radius_span6_m": 879.52,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 44,
+            "section": 23,
+            "next": 12,
+            "title": "напрямую в Лиловую Прибрежь",
+            "runtime_next": 12,
+            "points": 169,
+            "length_m": 3355.5,
+            "min_xy_radius_adjacent_m": 143.68,
+            "min_xy_radius_span6_m": 418.72,
+            "max_abs_grade_percent_seg_ge_10m": 1.18
+          }
+        ]
+      },
+      "e09_rows": 21
+    },
+    "Province_W05": {
+      "world": "/Game/HOE/Maps/Province_W05.Province_W05",
+      "wp_actor_descriptors": 1477,
+      "saved_actor_types": {
+        "HoeStationHub": 4,
+        "HoeRailSwitch": 1,
+        "HoeRailNetwork": 1
+      },
+      "saved_train_actors_loaded": [],
+      "saved_e09_actors_loaded": [],
+      "hubs": [
+        {
+          "label": "Station_0",
+          "title": "Бор-Пассаж",
+          "home": true,
+          "dock_cm": [
+            1345.0000000000005,
+            1300.0000000000005,
+            0.0
+          ],
+          "yaw_deg": -90.00000000000001,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_W05/3/XQ/NK7L92HVEP07GCETU3S204",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopy",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 0,
+          "nearest_section": 0,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            387.0,
+            413.0
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_1",
+          "title": "Западная",
+          "home": false,
+          "dock_cm": [
+            -684419.9482740506,
+            138554.77371556943,
+            1690.1674972089693
+          ],
+          "yaw_deg": -2.172470331192017,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_W05/9/QM/H2GVO4C7KQ4Q1AYP4F46ZL",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopyWest",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 3,
+          "nearest_section": 2,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.31,
+            279.84
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_2",
+          "title": "Северо-восточная",
+          "home": false,
+          "dock_cm": [
+            535449.1395635183,
+            -513336.8958269488,
+            -18.06706990468308
+          ],
+          "yaw_deg": -56.06196212768554,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_W05/2/3W/ASOENBKR4UVAWNTIXM45SD",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopyNorthEast",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 7,
+          "nearest_section": 4,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": -0.0,
+          "straight_before_after_m": [
+            259.77,
+            259.56
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        },
+        {
+          "label": "Station_3",
+          "title": "Южная",
+          "home": false,
+          "dock_cm": [
+            317677.24296187575,
+            448032.1640218185,
+            -3452.909791298675
+          ],
+          "yaw_deg": 87.0906982421875,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_W05/8/B1/Z7VWWYC68EUNQ8TBU9QNM7",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopySouth",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 11,
+          "nearest_section": 6,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            259.83,
+            319.91
+          ],
+          "nearest_parallel_centreline_m": 12.0
+        }
+      ],
+      "network": "RailNetwork_W05",
+      "network_origin_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_package": "/Game/__ExternalActors__/HOE/Maps/Province_W05/D/MV/HTQNZ1UWCKM1A27P730V13",
+      "cruise_speed_cm_per_s": 2200.0,
+      "west_graph": {
+        "rows": 14,
+        "sections": 8,
+        "total_m_including_alternatives": 72935.14,
+        "max_saved_join_endpoint_cm": 0.0,
+        "graph_sha256": "e131219a2f73503452fb12e68b498daa1a97d3db13f8637e94d227938d5551ee",
+        "reachable_from_section_0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "can_return_to_section_0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "lines": [
+          {
+            "index": 0,
+            "section": 0,
+            "next": 1,
+            "title": "через Бор-Пассаж",
+            "runtime_next": 1,
+            "points": 41,
+            "length_m": 800.0,
+            "min_xy_radius_adjacent_m": null,
+            "min_xy_radius_span6_m": null,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 1,
+            "section": 0,
+            "next": 1,
+            "title": "Бор-Пассаж, обход",
+            "runtime_next": 1,
+            "points": 41,
+            "length_m": 801.06,
+            "min_xy_radius_adjacent_m": 475.85,
+            "min_xy_radius_span6_m": 728.48,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 2,
+            "section": 1,
+            "next": 2,
+            "title": "западная линия",
+            "runtime_next": 2,
+            "points": 1076,
+            "length_m": 21503.6,
+            "min_xy_radius_adjacent_m": 175.31,
+            "min_xy_radius_span6_m": 187.97,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 3,
+            "section": 2,
+            "next": 3,
+            "title": "западная линия, перрон",
+            "runtime_next": 3,
+            "points": 39,
+            "length_m": 759.72,
+            "min_xy_radius_adjacent_m": 291.4,
+            "min_xy_radius_span6_m": 316.66,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 4,
+            "section": 2,
+            "next": 3,
+            "title": "западная линия, обход",
+            "runtime_next": 3,
+            "points": 39,
+            "length_m": 758.59,
+            "min_xy_radius_adjacent_m": 212.46,
+            "min_xy_radius_span6_m": 253.24,
+            "max_abs_grade_percent_seg_ge_10m": 1.22
+          },
+          {
+            "index": 5,
+            "section": 3,
+            "next": 0,
+            "title": "западная линия, обратно",
+            "runtime_next": 0,
+            "points": 354,
+            "length_m": 7060.45,
+            "min_xy_radius_adjacent_m": 128.77,
+            "min_xy_radius_span6_m": 140.93,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 6,
+            "section": 1,
+            "next": 4,
+            "title": "северо-восточная линия",
+            "runtime_next": 4,
+            "points": 369,
+            "length_m": 7359.06,
+            "min_xy_radius_adjacent_m": 243.98,
+            "min_xy_radius_span6_m": 254.27,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 7,
+            "section": 4,
+            "next": 5,
+            "title": "северо-восточная линия, перрон",
+            "runtime_next": 5,
+            "points": 39,
+            "length_m": 759.63,
+            "min_xy_radius_adjacent_m": 386.59,
+            "min_xy_radius_span6_m": 414.41,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 8,
+            "section": 4,
+            "next": 5,
+            "title": "северо-восточная линия, обход",
+            "runtime_next": 5,
+            "points": 39,
+            "length_m": 758.87,
+            "min_xy_radius_adjacent_m": 230.41,
+            "min_xy_radius_span6_m": 316.06,
+            "max_abs_grade_percent_seg_ge_10m": 1.21
+          },
+          {
+            "index": 9,
+            "section": 5,
+            "next": 0,
+            "title": "северо-восточная линия, обратно",
+            "runtime_next": 0,
+            "points": 782,
+            "length_m": 15618.15,
+            "min_xy_radius_adjacent_m": 137.89,
+            "min_xy_radius_span6_m": 151.22,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 10,
+            "section": 1,
+            "next": 6,
+            "title": "южная линия",
+            "runtime_next": 6,
+            "points": 332,
+            "length_m": 6618.69,
+            "min_xy_radius_adjacent_m": 186.14,
+            "min_xy_radius_span6_m": 195.2,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          },
+          {
+            "index": 11,
+            "section": 6,
+            "next": 7,
+            "title": "южная линия, перрон",
+            "runtime_next": 7,
+            "points": 39,
+            "length_m": 759.79,
+            "min_xy_radius_adjacent_m": 558.23,
+            "min_xy_radius_span6_m": 620.64,
+            "max_abs_grade_percent_seg_ge_10m": 1.09
+          },
+          {
+            "index": 12,
+            "section": 6,
+            "next": 7,
+            "title": "южная линия, обход",
+            "runtime_next": 7,
+            "points": 39,
+            "length_m": 759.96,
+            "min_xy_radius_adjacent_m": 266.73,
+            "min_xy_radius_span6_m": 428.75,
+            "max_abs_grade_percent_seg_ge_10m": 1.09
+          },
+          {
+            "index": 13,
+            "section": 7,
+            "next": 0,
+            "title": "южная линия, обратно",
+            "runtime_next": 0,
+            "points": 432,
+            "length_m": 8617.57,
+            "min_xy_radius_adjacent_m": 137.75,
+            "min_xy_radius_span6_m": 160.48,
+            "max_abs_grade_percent_seg_ge_10m": 1.2
+          }
+        ]
+      },
+      "e09_rows": 0
+    },
+    "Province_Ashwood": {
+      "world": "/Game/HOE/Maps/Province_Ashwood.Province_Ashwood",
+      "wp_actor_descriptors": 489,
+      "saved_actor_types": {
+        "HoeStationHub": 3,
+        "HoeRailNetwork": 1,
+        "HoeRailSwitch": 1
+      },
+      "saved_train_actors_loaded": [],
+      "saved_e09_actors_loaded": [],
+      "hubs": [
+        {
+          "label": "HoeStationHub",
+          "title": "Бор-Пассаж",
+          "home": true,
+          "dock_cm": [
+            1345.0000000000005,
+            1300.0000000000005,
+            0.0
+          ],
+          "yaw_deg": -90.00000000000001,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_Ashwood/4/64/CO3KJM7PN3YAQZX9HMZ96V",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopy",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 0,
+          "nearest_section": 0,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            587.0,
+            613.0
+          ],
+          "nearest_parallel_centreline_m": null
+        },
+        {
+          "label": "Station_Дальний Кордон",
+          "title": "Дальний Кордон",
+          "home": false,
+          "dock_cm": [
+            140000.0,
+            8000.0,
+            900.0
+          ],
+          "yaw_deg": 89.99999999999999,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_Ashwood/0/LX/3HG1YQPQGNE9Y55NA3X21L",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopyKordon",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 2,
+          "nearest_section": 1,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            680.0,
+            520.0
+          ],
+          "nearest_parallel_centreline_m": null
+        },
+        {
+          "label": "Station_Смоляная Заимка",
+          "title": "Смоляная Заимка",
+          "home": false,
+          "dock_cm": [
+            -140000.0,
+            8000.0,
+            1200.0
+          ],
+          "yaw_deg": 89.99999999999999,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/__ExternalActors__/HOE/Maps/Province_Ashwood/2/6R/6YYUSSVYA7AZ9BX3QK368F",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopyZaimka",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 1,
+          "nearest_section": 1,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            700.19,
+            540.19
+          ],
+          "nearest_parallel_centreline_m": null
+        }
+      ],
+      "network": "RailNetwork_Ashwood",
+      "network_origin_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "network_package": "/Game/__ExternalActors__/HOE/Maps/Province_Ashwood/8/CY/BVQWGLBIR2M4CLPGON317N",
+      "cruise_speed_cm_per_s": 2200.0,
+      "west_graph": {
+        "rows": 3,
+        "sections": 2,
+        "total_m_including_alternatives": 11225.26,
+        "max_saved_join_endpoint_cm": 0.0,
+        "graph_sha256": "3f1d89110ca4ed34751afe7dff15ba0023b7c98ae4045c9aa5568804fd7d579f",
+        "reachable_from_section_0": [
+          0,
+          1
+        ],
+        "can_return_to_section_0": [
+          0,
+          1
+        ],
+        "lines": [
+          {
+            "index": 0,
+            "section": 0,
+            "next": -1,
+            "title": "через Бор-Пассаж",
+            "runtime_next": 1,
+            "points": 61,
+            "length_m": 1200.0,
+            "min_xy_radius_adjacent_m": null,
+            "min_xy_radius_span6_m": null,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          },
+          {
+            "index": 1,
+            "section": 1,
+            "next": -1,
+            "title": "западная ветка, Смоляная Заимка",
+            "runtime_next": 0,
+            "points": 251,
+            "length_m": 5094.44,
+            "min_xy_radius_adjacent_m": 170.72,
+            "min_xy_radius_span6_m": 182.65,
+            "max_abs_grade_percent_seg_ge_10m": 1.62
+          },
+          {
+            "index": 2,
+            "section": 1,
+            "next": -1,
+            "title": "восточная ветка, Дальний Кордон",
+            "runtime_next": 0,
+            "points": 243,
+            "length_m": 4930.82,
+            "min_xy_radius_adjacent_m": 196.87,
+            "min_xy_radius_span6_m": 207.07,
+            "max_abs_grade_percent_seg_ge_10m": 1.25
+          }
+        ]
+      },
+      "e09_rows": 0
+    },
+    "BorPassazh": {
+      "world": "/Game/HOE/Maps/BorPassazh.BorPassazh",
+      "wp_actor_descriptors": 0,
+      "saved_actor_types": {},
+      "saved_train_actors_loaded": [],
+      "saved_e09_actors_loaded": [],
+      "hubs": [
+        {
+          "label": "HoeStationHub",
+          "title": "Бор-Пассаж",
+          "home": true,
+          "dock_cm": [
+            1345.0000000000005,
+            1300.0000000000005,
+            0.0
+          ],
+          "yaw_deg": -90.00000000000001,
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "package": "/Game/HOE/Maps/BorPassazh",
+          "platform_model": "",
+          "canopy_model": "SM_Kit_StationCanopy",
+          "platform_collision_dims_m": [
+            88.0,
+            4.9,
+            1.1
+          ],
+          "nearest_index": 0,
+          "nearest_section": 0,
+          "centre_error_cm": 0.0,
+          "grade_separation_cm": 0.0,
+          "straight_before_after_m": [
+            56.25,
+            84.38
+          ],
+          "nearest_parallel_centreline_m": null
+        }
+      ],
+      "network": "RailNetwork_BorPassazh",
+      "network_origin_cm": [
+        800.0,
+        -700.0,
+        0.0
+      ],
+      "network_package": "/Game/HOE/Maps/BorPassazh",
+      "cruise_speed_cm_per_s": 1100.0,
+      "west_graph": {
+        "rows": 1,
+        "sections": 1,
+        "total_m_including_alternatives": 897.61,
+        "max_saved_join_endpoint_cm": 0.0,
+        "graph_sha256": "4426c9ae79670ced33df99638a16d45f126d9a82284ea6e7570f8a3093bc0bbd",
+        "reachable_from_section_0": [
+          0
+        ],
+        "can_return_to_section_0": [
+          0
+        ],
+        "lines": [
+          {
+            "index": 0,
+            "section": 0,
+            "next": -1,
+            "title": "Кольцо Бор-Пассажа",
+            "runtime_next": 0,
+            "points": 33,
+            "length_m": 897.61,
+            "min_xy_radius_adjacent_m": 84.91,
+            "min_xy_radius_span6_m": 88.57,
+            "max_abs_grade_percent_seg_ge_10m": 0.0
+          }
+        ]
+      },
+      "e09_rows": 0
+    }
+  },
+  "blueprint_assets_scanned_registry": 294,
+  "blueprint_name_parent_or_kit_refs": [],
+  "mesh_packages": {
+    "Locomotive": {
+      "dims_m": [
+        21.323,
+        5.14,
+        6.738
+      ],
+      "local_bounds_cm": [
+        [
+          -1010.0,
+          -257.0,
+          16.20577049255371
+        ],
+        [
+          1122.263916015625,
+          257.0,
+          690.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 15,
+      "bytes": 519788,
+      "sha256": "44c4f922d6e3bce9b13e2f9370861fd5b212cae4caae2dabee65cb89a7689aba"
+    },
+    "Tender": {
+      "dims_m": [
+        10.54,
+        4.677,
+        4.172
+      ],
+      "local_bounds_cm": [
+        [
+          -562.0,
+          -240.15499877929688,
+          41.0
+        ],
+        [
+          492.0,
+          227.5,
+          458.1688537597656
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 8,
+      "bytes": 408704,
+      "sha256": "2508e6c01e4695d48f29e987b85ec210f25ad6e2526b8d3f4a5d35f5b4f724d5"
+    },
+    "WheelDriver": {
+      "dims_m": [
+        2.08,
+        3.52,
+        2.08
+      ],
+      "local_bounds_cm": [
+        [
+          -104.0,
+          -176.0,
+          -104.0
+        ],
+        [
+          104.0,
+          176.0,
+          104.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 3,
+      "bytes": 47061,
+      "sha256": "3e1ad6d26a1a43ad85919283af70afa07e8c68b3bf3ba7cff6510d0462b8bafb"
+    },
+    "WheelPilot": {
+      "dims_m": [
+        1.0,
+        2.86,
+        1.0
+      ],
+      "local_bounds_cm": [
+        [
+          -50.0,
+          -143.0,
+          -50.0
+        ],
+        [
+          50.0,
+          143.0,
+          50.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 3,
+      "bytes": 38846,
+      "sha256": "1c68412e74f91b9d7d9b31ab34a70b650d5c4abfcd7249f93a67425e913abeb4"
+    },
+    "WheelBogie": {
+      "dims_m": [
+        0.72,
+        2.82,
+        0.72
+      ],
+      "local_bounds_cm": [
+        [
+          -36.0,
+          -141.0,
+          -36.0
+        ],
+        [
+          36.0,
+          141.0,
+          36.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 3,
+      "bytes": 36859,
+      "sha256": "053ea37ceaf411f079e94b7eb5301e741ddfefdd06c9ee12b3f4613de9132e8b"
+    },
+    "SideRod": {
+      "dims_m": [
+        5.18,
+        0.18,
+        0.38
+      ],
+      "local_bounds_cm": [
+        [
+          -259.0,
+          -9.0,
+          -19.0
+        ],
+        [
+          259.0,
+          9.0,
+          19.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 2,
+      "bytes": 17820,
+      "sha256": "602f7fa62ae626f13d146eb18fae2f38665449fb5e22d934cfaf6cffd3a19256"
+    },
+    "MainRod": {
+      "dims_m": [
+        4.58,
+        0.18,
+        0.38
+      ],
+      "local_bounds_cm": [
+        [
+          -19.0,
+          -9.0,
+          -19.0
+        ],
+        [
+          439.0,
+          9.0,
+          19.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 2,
+      "bytes": 16227,
+      "sha256": "327b33ef7a90d07be17bd456b79c00c10bf20e8951dd387a3c0e7564842b84d9"
+    },
+    "TrackSegment": {
+      "dims_m": [
+        1.26,
+        5.2,
+        0.221
+      ],
+      "local_bounds_cm": [
+        [
+          -63.0,
+          -260.0,
+          -6.0
+        ],
+        [
+          63.0,
+          260.0,
+          16.100000381469727
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 4,
+      "bytes": 39446,
+      "sha256": "cad8b0ef8b9e51fb7686650083d3fea264c79f142d7ec58286bd98aba7e10bdd"
+    },
+    "TrainCar_00": {
+      "dims_m": [
+        18.055,
+        6.94,
+        10.44
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -334.0,
+          30.0
+        ],
+        [
+          852.0,
+          360.0,
+          1074.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 10,
+      "bytes": 195830,
+      "sha256": "ba05517203d1d6ecbc6192835151583f676032c4bd8ffa8c327b60fd1aedb2ce"
+    },
+    "TrainCar_01": {
+      "dims_m": [
+        18.055,
+        6.965,
+        13.84
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -336.5,
+          30.0
+        ],
+        [
+          852.0,
+          360.0,
+          1414.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 13,
+      "bytes": 239890,
+      "sha256": "a5a229afcc7cff07fd0804b8a12ff087da49ccbae2a360a71520cd6ea00c498b"
+    },
+    "TrainCar_02": {
+      "dims_m": [
+        18.055,
+        6.94,
+        9.52
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -334.0,
+          30.0
+        ],
+        [
+          852.0,
+          360.0,
+          982.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 11,
+      "bytes": 178001,
+      "sha256": "9d0a54e1052813bc3a41dd3d7f983e4480e6c22f71aa89e7646af65603ebb445"
+    },
+    "TrainCar_03": {
+      "dims_m": [
+        18.055,
+        6.965,
+        13.1
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -336.5,
+          30.0
+        ],
+        [
+          852.0,
+          360.0,
+          1340.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 11,
+      "bytes": 203831,
+      "sha256": "dd2cd0bec5f93c3f17923225110cc1eed7fcff0648380ae5e259aca3161180da"
+    },
+    "TrainCar_04": {
+      "dims_m": [
+        18.055,
+        6.425,
+        13.84
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -332.5,
+          30.0
+        ],
+        [
+          852.0,
+          310.0,
+          1414.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 14,
+      "bytes": 249236,
+      "sha256": "afdd4d53be4f35685d10d2e17d7e187701a5523b151458afa8ebaab7d4f80791"
+    },
+    "TrainCar_05": {
+      "dims_m": [
+        18.055,
+        6.2,
+        9.52
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -310.0,
+          30.0
+        ],
+        [
+          852.0,
+          310.0,
+          982.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 12,
+      "bytes": 184464,
+      "sha256": "e97a12fe23daf5bb4c611000ed448d775af90d570a401db06399b10c2e6f6602"
+    },
+    "TrainCar_06": {
+      "dims_m": [
+        18.055,
+        6.425,
+        10.72
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -332.5,
+          30.0
+        ],
+        [
+          852.0,
+          310.0,
+          1102.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 16,
+      "bytes": 298747,
+      "sha256": "0a953922ee5cf676c7a06c4e5430b58d6bf297501035e3d92c77dd186224f0c6"
+    },
+    "TrainCar_07": {
+      "dims_m": [
+        18.055,
+        6.69,
+        13.84
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -336.5,
+          30.0
+        ],
+        [
+          852.0,
+          332.5,
+          1414.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 16,
+      "bytes": 250179,
+      "sha256": "7dbd80d98adc59728e695fd3f7047fc276be9de90b0c764f7df3149dd06162e2"
+    },
+    "TrainCar_08": {
+      "dims_m": [
+        18.055,
+        6.2,
+        9.52
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -310.0,
+          30.0
+        ],
+        [
+          852.0,
+          310.0,
+          982.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 13,
+      "bytes": 185024,
+      "sha256": "99d497e6767c36f65cba5d3904b73be0f8497c5b9a3f926166205c9cf65e190e"
+    },
+    "TrainCar_09": {
+      "dims_m": [
+        18.055,
+        6.69,
+        13.1
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -336.5,
+          30.0
+        ],
+        [
+          852.0,
+          332.5,
+          1340.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 13,
+      "bytes": 256865,
+      "sha256": "fe72732528674474efb1ff68e7dd04e440972ec9e08b03b256085326504bb86c"
+    },
+    "TrainCar_10": {
+      "dims_m": [
+        18.055,
+        6.425,
+        11.68
+      ],
+      "local_bounds_cm": [
+        [
+          -953.5,
+          -332.5,
+          30.0
+        ],
+        [
+          852.0,
+          310.0,
+          1198.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 16,
+      "bytes": 277523,
+      "sha256": "048c306927b277001e1e36bac97937acfde3bd56bf1c577a4c20e3cc2d510f4e"
+    },
+    "TrainCar_11": {
+      "dims_m": [
+        17.04,
+        6.2,
+        10.44
+      ],
+      "local_bounds_cm": [
+        [
+          -852.0,
+          -310.0,
+          30.0
+        ],
+        [
+          852.0,
+          310.0,
+          1074.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 15,
+      "bytes": 204494,
+      "sha256": "264bd784056ff5b2f20ed827b8c0ba71b962ab0735c1999c9480a15a6d6605da"
+    },
+    "TrainIn_00": {
+      "dims_m": [
+        15.68,
+        4.892,
+        6.051
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.8128662109375,
+          107.88023376464844
+        ],
+        [
+          784.0,
+          244.39999389648438,
+          713.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 22,
+      "bytes": 452475,
+      "sha256": "0887286494e785a872a6609a7e55608cc98d1bbe940658cb89d9cbfe9fdffbe6"
+    },
+    "TrainIn_01": {
+      "dims_m": [
+        15.68,
+        4.896,
+        6.161
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.8128662109375,
+          104.17684936523438
+        ],
+        [
+          784.0,
+          244.8128662109375,
+          720.2954711914062
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 25,
+      "bytes": 650849,
+      "sha256": "42c4b3da6024e580fbf7300426b0e1e259534f7ff456f6fe186acf7fef192586"
+    },
+    "TrainIn_02": {
+      "dims_m": [
+        15.68,
+        4.888,
+        6.1
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.8128662109375,
+          110.0
+        ],
+        [
+          784.0,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 22,
+      "bytes": 562402,
+      "sha256": "e81f88bb980acc2b8528a0f648de6c481a7f3f1fda2ee893a923406674462256"
+    },
+    "TrainIn_03": {
+      "dims_m": [
+        15.68,
+        4.907,
+        6.119
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.8128662109375,
+          108.0752182006836
+        ],
+        [
+          784.0,
+          245.86251831054688,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 23,
+      "bytes": 501092,
+      "sha256": "2f73f5cb88dc8b248bb31b8d1b4dc1c8d7f4e17f1753f0261bab720a1bd8d698"
+    },
+    "TrainIn_04": {
+      "dims_m": [
+        15.68,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.0,
+          105.0
+        ],
+        [
+          784.0,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 26,
+      "bytes": 453930,
+      "sha256": "fd6dad584ea9685b49593a37b7ae2da2ad1c91777cdea418f99d699e61522412"
+    },
+    "TrainIn_05": {
+      "dims_m": [
+        15.82,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.0,
+          105.0
+        ],
+        [
+          798.0,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 24,
+      "bytes": 500004,
+      "sha256": "72c6f336230e7214e186318c8c8abdf728420f28227bb1aad4d55d2da541bdac"
+    },
+    "TrainIn_06": {
+      "dims_m": [
+        16.35,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.0,
+          105.0
+        ],
+        [
+          850.9649047851562,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 26,
+      "bytes": 498418,
+      "sha256": "693c8167eb81d73e84a376e2f10e0a82fbdd40dc81f42ee4aeb8b2ee4c323ac7"
+    },
+    "TrainIn_07": {
+      "dims_m": [
+        16.39,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -788.0,
+          -244.0,
+          105.0
+        ],
+        [
+          850.9649047851562,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 26,
+      "bytes": 441954,
+      "sha256": "c4464db716feac28e5570a7f72aa995220e33c3385457114f32050582ba5e516"
+    },
+    "TrainIn_08": {
+      "dims_m": [
+        16.39,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -788.0,
+          -244.0,
+          105.0
+        ],
+        [
+          850.9649047851562,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 26,
+      "bytes": 418570,
+      "sha256": "ec64068301ca1f2eacd77835dfdb604b444a1a41fd1f66e07cb93eec5b8c044f"
+    },
+    "TrainIn_09": {
+      "dims_m": [
+        15.82,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.0,
+          105.0
+        ],
+        [
+          798.0,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 26,
+      "bytes": 488692,
+      "sha256": "f3015446cf7d5f9113ffa43d612e9864b5fc81a530dda27104acf5dd72917d73"
+    },
+    "TrainIn_10": {
+      "dims_m": [
+        16.39,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -788.0,
+          -244.0,
+          105.0
+        ],
+        [
+          850.9649047851562,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 26,
+      "bytes": 380852,
+      "sha256": "a775e70fb9f4851f1344ac6e74af1d771a740b176e7639528e77f12bb16870c3"
+    },
+    "TrainIn_11": {
+      "dims_m": [
+        15.82,
+        4.88,
+        6.15
+      ],
+      "local_bounds_cm": [
+        [
+          -784.0,
+          -244.0,
+          105.0
+        ],
+        [
+          798.0,
+          244.0,
+          720.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 23,
+      "bytes": 478033,
+      "sha256": "2ccdccd54416ab51a8f56c5b303296d874b5fe7e81dc2086315b62efa87c578c"
+    },
+    "E09LocalCoach": {
+      "dims_m": [
+        16.82,
+        6.07,
+        3.53
+      ],
+      "local_bounds_cm": [
+        [
+          -841.0,
+          -303.5,
+          41.0
+        ],
+        [
+          841.0,
+          303.5,
+          394.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 10,
+      "bytes": 94709,
+      "sha256": "32b71b2f1d070accd563deb2246ea9b8ab1702711c4089598f2ee9efdf753fc2"
+    },
+    "E09LocalFlatcar": {
+      "dims_m": [
+        16.82,
+        5.18,
+        1.36
+      ],
+      "local_bounds_cm": [
+        [
+          -841.0,
+          -259.0,
+          41.0
+        ],
+        [
+          841.0,
+          259.0,
+          177.0
+        ]
+      ],
+      "nanite": true,
+      "lod_count": 1,
+      "material_slots": 6,
+      "bytes": 36161,
+      "sha256": "8971c7a2a660b9a1a94e017ca9db6a74989ade31844668b27c202ceef95dab65"
+    }
+  }
+}

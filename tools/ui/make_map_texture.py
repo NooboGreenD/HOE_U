@@ -1,6 +1,7 @@
 """Лист карты западного материка для окна карты и малой карты (docs/40 §5): карты провинций W01-W06 на старой бумаге.
 
-Запуск: python tools/ui/make_map_texture.py <папка> [east]; со словом east рисует второй лист, T_UI_MapEast (Пролив Пепла и Поморье), со словом sea морской, T_UI_MapSea (очертания материков). Нужен только Python. Края листа совпадают с краями ландшафта Province_West,
+Запуск: python tools/ui/make_map_texture.py <папка> [east]; со словом east рисует второй лист, T_UI_MapEast (Пролив Пепла и Поморье), со словом sea морской, T_UI_MapSea (очертания материков),
+со словом cradle лист наброска Колыбели, T_UI_MapCradle. Нужен только Python. Края листа совпадают с краями ландшафта Province_West,
 поэтому место игрока на листе считается простым делением. Пути, станции и метки рисует игра поверх листа.
 """
 import math
@@ -188,5 +189,38 @@ def make_sea(out):
     ui.save(os.path.join(out, "T_UI_MapSea.png"), w, h, pixel)
 
 
+def make_cradle(out):
+    """Лист наброска Колыбели (docs/46): карты провинций E01–E15 на бумаге. Края — ландшафт наброска, cradle_sketch.extent()."""
+    import cradle_sketch as cs
+    tiles = cs.load_tiles()
+    x0, y0, nx, ny = cs.extent(tiles)
+    (c0x, c0y), (c1x, c1y) = cs.Sketch.to_canvas(x0, y0), cs.Sketch.to_canvas(x0 + nx * cs.COMPONENT, y0 + ny * cs.COMPONENT)
+    w = 2048
+    k = (c1x - c0x) / w
+    h = round((c1y - c0y) / k)
+    stain, grain = ui.Noise(w, h, 300, 5, 71), ui.Noise(w, h, 4, 2, 72)
+
+    def art(cx, cy):
+        for ox, oy, tw, th, rows in tiles.values():
+            i, j = int(cx - ox), int(cy - oy)
+            if 0 <= i < tw and 0 <= j < th and rows[j][i * 4 + 3] > 127:
+                return rows[j][i * 4:i * 4 + 3]
+        return None
+
+    def pixel(x, y):
+        cx, cy = c0x + x * k, c0y + y * k
+        paper = ui.mix(PAPER, DARK, ui.clamp((stain(x, y) - 0.40) * 2.0))
+        c = art(cx, cy)
+        if c is None:
+            near = sum(art(cx + dx * k * 2, cy + dy * k * 2) is not None for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            c = ui.mix(ui.mix(paper, SEA, 0.55), INK, 0.2 * near)
+        else:
+            c = tuple(a * b / 255.0 * 1.06 for a, b in zip(c, ui.mix((255, 250, 235), (235, 214, 170), ui.clamp((stain(x, y) - 0.35) * 1.8))))
+        shade = 1.0 + 0.05 * (grain(x, y) - 0.5) - 0.35 * math.exp(-min(x, y, w - x, h - y) / 26.0)
+        return tuple(v * shade for v in c) + (1.0,)
+    os.makedirs(out, exist_ok=True)
+    ui.save(os.path.join(out, "T_UI_MapCradle.png"), w, h, pixel)
+
+
 if __name__ == "__main__":
-    (make_east if "east" in sys.argv[2:] else make_sea if "sea" in sys.argv[2:] else make)(sys.argv[1])
+    (make_east if "east" in sys.argv[2:] else make_sea if "sea" in sys.argv[2:] else make_cradle if "cradle" in sys.argv[2:] else make)(sys.argv[1])

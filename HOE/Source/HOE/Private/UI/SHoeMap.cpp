@@ -8,6 +8,8 @@
 #include "Train/HoeRailNetwork.h"
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTrainCar.h"
+#include "Train/HoeTicketOffice.h"
+#include "Train/HoeContinentalDispatcher.h"
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
@@ -116,7 +118,13 @@ TArray<FHoeMapItem> HoeMap::Gather(const UWorld& World, const AHoeDistrictMap& M
 	{
 		if (It->GetCarRoleIndex() == AHoeTrainCar::LocomotiveRole)
 		{
-			Out.Add({ TEXT("Вечный Состав"), EHoeMapMarkKind::Train, FVector2D(It->GetActorLocation()) });
+			FString Title = TEXT("Вечный Состав");
+			for (const FName& Tag : It->Tags)
+			{
+				const FString Id = Tag.ToString();
+				if (Id.StartsWith(TEXT("P_")) || Id.StartsWith(TEXT("F_"))) { Title = Id; break; }
+			}
+			Out.Add({ Title, EHoeMapMarkKind::Train, FVector2D(It->GetActorLocation()) });
 		}
 	}
 	// Только свой и только когда с него сошли.
@@ -186,7 +194,8 @@ void SHoeMap::Construct(const FArguments& InArgs, APawn* InPawn, const AHoeDistr
 	Goal = InGoal;
 	OnClose = InArgs._OnClose;
 	WallMap = InArgs._WallMap;
-	bChoosing = InArgs._WallMap != nullptr;
+	TicketOffice = InArgs._TicketOffice;
+	bChoosing = InArgs._WallMap != nullptr || InArgs._TicketOffice != nullptr;
 	bFixedSheet = InArgs._FixedSheet;
 	SetClipping(EWidgetClipping::ClipToBounds);
 
@@ -251,6 +260,12 @@ void SHoeMap::RefreshPlan()
 {
 	PlanLines.Reset();
 	PlanCm = 0.0;
+	PlanMinutes = 0.0;
+	if (TicketOffice.IsValid())
+	{
+		bPointedHere = !Pointed.IsEmpty() && Pointed == TicketOffice->StationTitle;
+		return;
+	}
 	const AHoeTrainMap* Stand = WallMap.Get();
 	const AHoeTrainSegment* Train = Stand ? Stand->GetTrainSegment() : nullptr;
 	if (!Train)
@@ -314,7 +329,8 @@ void SHoeMap::Tick(const FGeometry& Geometry, const double Now, const float Delt
 		return;
 	}
 	LastHealth = Health ? Health->GetCurrent() : 0.0f;
-	if (bChoosing && (!WallMap.IsValid() || FVector::Dist(WallMap->GetActorLocation(), Owner->GetActorLocation()) > WallMapReachCm))
+	const AActor* ChoosingStand = WallMap.IsValid() ? Cast<AActor>(WallMap.Get()) : Cast<AActor>(TicketOffice.Get());
+	if (bChoosing && (!ChoosingStand || FVector::Dist(ChoosingStand->GetActorLocation(), Owner->GetActorLocation()) > WallMapReachCm))
 	{
 		OnClose.ExecuteIfBound();
 		return;
@@ -430,7 +446,7 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 		FSlateDrawElement::MakeLines(Out, Layer + 8, Geometry.ToPaintGeometry(), Points, ESlateDrawEffect::None, FLinearColor(0.62f, 0.03f, 0.02f), true, 5.0f);
 	}
 	const AHoeTrainSegment* Train = WallMap.IsValid() ? WallMap->GetTrainSegment() : nullptr;
-	const FString Destination = Train ? Train->GetDestination() : FString();
+	const FString Destination = Train ? Train->GetDestination() : TicketOffice.IsValid() ? Pointed : FString();
 
 	// Издали видны провинции, ближе районы.
 	if (Zoom < 5.0)
@@ -509,7 +525,13 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	if (Hovered)
 	{
 		FString Text = FString::Printf(TEXT("%s · %s"), *Hovered->Title, *HoeMap::FormatDistance(FVector2D::Distance(Here, Hovered->Location)));
-		if (bChoosing && Hovered->Title == Pointed)
+		if (TicketOffice.IsValid() && Hovered->Title == Pointed)
+		{
+			const AHoeContinentalDispatcher* Dispatch = AHoeContinentalDispatcher::Find(Owner->GetWorld());
+			Text = bPointedHere ? FString::Printf(TEXT("%s · касса этой станции"), *Pointed)
+				: Dispatch ? Dispatch->GetNextTrainText(TicketOffice->StationTitle, Pointed) : TEXT("Диспетчерская пока не отвечает");
+		}
+		else if (bChoosing && Hovered->Title == Pointed)
 		{
 			Text = bPointedHere ? FString::Printf(TEXT("%s · состав стоит здесь"), *Pointed)
 				: PlanCm <= 0.0 ? FString::Printf(TEXT("%s · отсюда нет пути"), *Pointed)
@@ -534,15 +556,39 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	const int32 Index = Data->FindDistrict(Owner->GetActorLocation());
 	if (bChoosing)
 	{
-		Label(Layer + 11, BannerMin + FVector2D(BannerSize.X * 0.5, 90.0),
-			Destination.IsEmpty() ? FString(TEXT("Куда вести состав? Выберите станцию")) : FString::Printf(TEXT("Состав идёт к станции «%s»"), *Destination),
-			false, 13, HoeUiArt::Ink, 0.5, false);
+		const FString Caption = TicketOffice.IsValid()
+			? FString::Printf(TEXT("Касса «%s»: выберите станцию назначения"), *TicketOffice->StationTitle)
+			: Destination.IsEmpty() ? FString(TEXT("Куда вести состав? Выберите станцию")) : FString::Printf(TEXT("Состав идёт к станции «%s»"), *Destination);
+		Label(Layer + 11, BannerMin + FVector2D(BannerSize.X * 0.5, 90.0), Caption, false, 13, HoeUiArt::Ink, 0.5, false);
 	}
 	else if (Data->Districts.IsValidIndex(Index))
 	{
 		const FHoeDistrict& District = Data->Districts[Index];
 		Label(Layer + 11, BannerMin + FVector2D(BannerSize.X * 0.5, 90.0), FString::Printf(TEXT("Вы здесь: %s, %s"), *District.Province, *District.Title),
 			false, 11, HoeUiArt::Ink, 0.5, false);
+	}
+
+	if (TicketOffice.IsValid())
+	{
+		const AHoeContinentalDispatcher* Dispatch = AHoeContinentalDispatcher::Find(Owner->GetWorld());
+		const FVector2D PanelSize(FMath::Min(1040.0, View.Size.X - 300.0), 190.0);
+		const FVector2D PanelMin = View.Min + FVector2D((View.Size.X - PanelSize.X) * 0.5, View.Size.Y - PanelSize.Y - 18.0);
+		Box(Layer + 12, PanelMin - FVector2D(3.0, 3.0), PanelSize + FVector2D(6.0, 6.0), &Fill, MapBrass);
+		Box(Layer + 13, PanelMin, PanelSize, Paper.Get(), FLinearColor::White);
+		const FString To = Pointed.IsEmpty() ? TEXT("станцию назначения") : Pointed;
+		Label(Layer + 14, PanelMin + FVector2D(22.0, 24.0), FString::Printf(TEXT("%s → %s"), *TicketOffice->StationTitle, *To), true, 16, HoeUiArt::Ink, 0.0, false);
+		const FString Next = !Dispatch ? TEXT("Диспетчерская пока не отвечает") : bPointedHere ? TEXT("Выберите другую станцию") :
+			Pointed.IsEmpty() ? TEXT("Щёлкните по станции на карте") : Dispatch->GetNextTrainText(TicketOffice->StationTitle, Pointed);
+		Label(Layer + 14, PanelMin + FVector2D(22.0, 52.0), Next, false, 14, FLinearColor(0.42f, 0.08f, 0.025f), 0.0, false);
+		if (Dispatch && !Pointed.IsEmpty() && !bPointedHere)
+		{
+			TArray<FString> Lines;
+			Dispatch->GetTimetableText(TicketOffice->StationTitle, Pointed).ParseIntoArrayLines(Lines);
+			for (int32 Row = 0; Row < Lines.Num() && Row < 5; ++Row)
+			{
+				Label(Layer + 14, PanelMin + FVector2D(22.0, 82.0 + 21.0 * Row), Lines[Row], false, 12, HoeUiArt::Ink, 0.0, false);
+			}
+		}
 	}
 
 	// Условные знаки и масштаб.
@@ -572,7 +618,8 @@ int32 SHoeMap::OnPaint(const FPaintArgs& Args, const FGeometry& Geometry, const 
 	Label(Layer + 12, RulerMin + FVector2D(0.0, -12.0), HoeMap::FormatDistance(Ruler), false, 11, HoeUiArt::Ink, 0.0, false);
 
 	Label(Layer + 10, FVector2D(Geometry.GetLocalSize().X * 0.5, View.Min.Y + View.Size.Y + MapBorder + 18.0),
-		bChoosing ? TEXT("Щелчок по станции: вести туда состав    Колесо: масштаб    Левая кнопка: двигать    Пробел: к себе    E: закрыть")
+		TicketOffice.IsValid() ? TEXT("Щелчок по станции: расписание и ближайший поезд    Колесо: масштаб    Левая кнопка: двигать    E: закрыть")
+			: bChoosing ? TEXT("Щелчок по станции: вести туда состав    Колесо: масштаб    Левая кнопка: двигать    Пробел: к себе    E: закрыть")
 			: TEXT("Колесо: масштаб    Левая кнопка: двигать    Правая: поставить или снять метку    Пробел: к себе    M: закрыть"), false, 12, MapPaper, 0.5, false);
 	return Layer + 17;
 }
@@ -603,6 +650,13 @@ FReply SHoeMap::OnMouseButtonDown(const FGeometry& Geometry, const FPointerEvent
 		Mouse = Local;
 		const FString Station = FindStation(Geometry);
 		AHoeCharacter* Character = Cast<AHoeCharacter>(Pawn.Get());
+		if (!Station.IsEmpty() && Character && TicketOffice.IsValid())
+		{
+			Character->ServerUseStand(const_cast<AHoeTicketOffice*>(TicketOffice.Get()), EHoeEconomyOpMode::Acquire, FName(*Station), 0);
+			Pointed = Station;
+			RefreshPlan();
+			return FReply::Handled();
+		}
 		if (!Station.IsEmpty() && Character && WallMap.IsValid())
 		{
 			Character->ServerUseStand(const_cast<AHoeTrainMap*>(WallMap.Get()), EHoeEconomyOpMode::Acquire, FName(*Station), 0);

@@ -30,6 +30,18 @@ public:
 	static constexpr int32 NumCars = 12;
 	static constexpr int32 TenderRole = 100;
 	static constexpr int32 LocomotiveRole = 101;
+	static constexpr int32 LocalCoachRole = 102;
+	static constexpr int32 LocalFreightRole = 103;
+	static constexpr int32 PassengerEconomyRole = 104;
+	static constexpr int32 PassengerRestaurantRole = 105;
+	static constexpr int32 PassengerCoupeRole = 106;
+	static constexpr int32 PassengerSVRole = 107;
+	static constexpr int32 FreightMailRole = 108;
+	static constexpr int32 FreightBoxRole = 109;
+	static constexpr int32 FreightGondolaRole = 110;
+	static constexpr int32 FreightPlatformRole = 111;
+	static bool IsContinentalPassenger(int32 Role) { return Role >= PassengerEconomyRole && Role <= PassengerSVRole; }
+	static bool IsContinentalFreight(int32 Role) { return Role >= FreightMailRole && Role <= FreightPlatformRole; }
 
 	/** Габарит вагона, см. Верх пола совпадает с верхом перрона AHoeStationHub. */
 	static constexpr float CarHalfLengthCm = 800.0f;
@@ -50,6 +62,7 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	void InitCarRole(int32 InRoleIndex);
+	void SetLocalFreightLoaded(bool bLoaded);
 	int32 GetCarRoleIndex() const { return CarRoleIndex; }
 
 	void SetOwningSegment(AHoeTrainSegment* InSegment);
@@ -73,6 +86,12 @@ private:
 	void BuildRunningGear();
 	void UpdateRunningGear();
 	void RefreshTickDependency();
+	UFUNCTION()
+	void OnRep_LocalFreightLoaded();
+	UPROPERTY(ReplicatedUsing = OnRep_LocalFreightLoaded)
+	bool bLocalFreightLoaded = false;
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> LocalFreightVisual;
 
 	UPROPERTY(ReplicatedUsing = OnRep_CarRoleIndex)
 	int32 CarRoleIndex = 0;

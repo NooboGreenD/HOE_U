@@ -190,7 +190,7 @@
 - **схема комплекса** в метрах: пути, перроны, круги, мосты, депо, мачта и дрезинная станция из [27](27_cradle_masts_handcars.md), Жилы. Файл — `assets/buildings/plans/scheme-st-e*.svg`;
 - **поэтажный план** на сетке 400 см: двери, лестницы, игровые метки. Файл — `assets/buildings/plans/e-st-e*.svg`. Строения называются `e-st-e06-junction`, `e-st-e07-zhitograd`, `e-st-e13-perekrest`.
 
-Спека планов лежит в `assets/buildings/plans/e-st-cradle-stations.json` в формате `tools/building-plans/buildings.json`, группа `e-stations`. Отдельный файл нужен потому, что `buildings.json` и `make_plans.py` в `main` сейчас содержат неразрешённые маркеры конфликта слияния. После починки группу надо перенести в `buildings.json`, и строения появятся в каталоге [19](19_buildings_and_interiors.md).
+Три спецификации находятся в основном источнике `tools/building-plans/buildings.json`, группа `e-stations`; они включены в стандартную проверку `tools/building-plans/make_plans.py --check`. Каталог [19](19_buildings_and_interiors.md) обновлён из этого источника. `assets/buildings/plans/e-st-cradle-stations.json` сохранён как исходный снимок дополнения; канонические правки вносить только в `buildings.json`, чтобы копии не разошлись.
 
 Статус: [предложение], на утверждение владельцу. Канон не меняется.
 

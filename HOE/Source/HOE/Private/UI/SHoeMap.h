@@ -6,6 +6,7 @@
 
 class AHoeDistrictMap;
 class AHoeTrainMap;
+class AHoeTicketOffice;
 class APawn;
 enum class EHoeMapMarkKind : uint8;
 
@@ -35,8 +36,9 @@ namespace HoeMap
 class SHoeMap : public SLeafWidget
 {
 public:
-	SLATE_BEGIN_ARGS(SHoeMap) : _WallMap(nullptr), _FixedSheet(false) {}
+	SLATE_BEGIN_ARGS(SHoeMap) : _WallMap(nullptr), _TicketOffice(nullptr), _FixedSheet(false) {}
 		SLATE_ARGUMENT(const AHoeTrainMap*, WallMap)
+		SLATE_ARGUMENT(const AHoeTicketOffice*, TicketOffice)
 		/** Лист выбран заранее и не меняется по месту игрока: карта у кассы парома. */
 		SLATE_ARGUMENT(bool, FixedSheet)
 		SLATE_EVENT(FSimpleDelegate, OnClose)
@@ -80,6 +82,7 @@ private:
 	void RefreshPlan();
 
 	TWeakObjectPtr<const AHoeTrainMap> WallMap;
+	TWeakObjectPtr<const AHoeTicketOffice> TicketOffice;
 	bool bChoosing = false;
 	bool bFixedSheet = false;
 	FString Pointed;

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a30"/><stop offset="1" stop-color="#0e1519"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#667174"/><stop offset="0.45" stop-color="#354348"/><stop offset="1" stop-color="#1c292e"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0ad6b"/><stop offset="0.5" stop-color="#8c6d3d"/><stop offset="1" stop-color="#4d3d29"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#769ca0" stop-opacity=".68"/><stop offset="1" stop-color="#294b52" stop-opacity=".35"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#efb457"/><stop offset="1" stop-color="#9b542d"/></radialGradient>
+<radialGradient id="red"><stop offset="0" stop-color="#ffd0a0"/><stop offset=".25" stop-color="#ed6650"/><stop offset="1" stop-color="#801f20"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f0bd68"/></marker>
+<marker id="arrowRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c47b55"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#69b5c0"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aba7a"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1600.0" height="1000.0" rx="0" fill="url(#bg)" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="18.0" y="18.0" width="1564.0" height="964.0" rx="0" fill="none" stroke="#4b5b5e" stroke-width="1" opacity="1"/>
+<line x1="44.0" y1="108.0" x2="1556.0" y2="108.0" stroke="#b99658" stroke-width="2"/>
+<text x="44.0" y="58.0" fill="#b99658" font-size="18" font-weight="700" text-anchor="start" letter-spacing="2" font-family="Segoe UI,Arial,sans-serif">HOE / ET-P2 / C / 02</text>
+<text x="44.0" y="91.0" fill="#d8d5c9" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Вид спереди — тяговая голова</text>
+<text x="1556.0" y="58.0" fill="#92a0a0" font-size="17" font-weight="400" text-anchor="end" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Машина, улица, город</text>
+<text x="44.0" y="966.0" fill="#92a0a0" font-size="14" font-weight="400" text-anchor="start" letter-spacing="1" font-family="Segoe UI,Arial,sans-serif">ХУДОЖЕСТВЕННАЯ КОНЦЕПЦИЯ • НЕ РАБОЧИЙ ЧЕРТЁЖ • РАЗМЕРЫ НЕ УТВЕРЖДЕНЫ</text>
+<line x1="270.0" y1="856.0" x2="1330.0" y2="856.0" stroke="#766e58" stroke-width="4"/>
+<line x1="270.0" y1="875.0" x2="1330.0" y2="875.0" stroke="#3d4b4d" stroke-width="4"/>
+<rect x="420.0" y="730.0" width="760.0" height="95.0" rx="12" fill="#253338" stroke="#8b7955" stroke-width="4" opacity="1"/>
+<circle cx="505.0" cy="792.0" r="68.0" fill="#172226" stroke="#8c7a56" stroke-width="6"/>
+<circle cx="505.0" cy="792.0" r="27.0" fill="#36454a" stroke="#b99658" stroke-width="3"/>
+<circle cx="610.0" cy="792.0" r="68.0" fill="#172226" stroke="#8c7a56" stroke-width="6"/>
+<circle cx="610.0" cy="792.0" r="27.0" fill="#36454a" stroke="#b99658" stroke-width="3"/>
+<circle cx="990.0" cy="792.0" r="68.0" fill="#172226" stroke="#8c7a56" stroke-width="6"/>
+<circle cx="990.0" cy="792.0" r="27.0" fill="#36454a" stroke="#b99658" stroke-width="3"/>
+<circle cx="1095.0" cy="792.0" r="68.0" fill="#172226" stroke="#8c7a56" stroke-width="6"/>
+<circle cx="1095.0" cy="792.0" r="27.0" fill="#36454a" stroke="#b99658" stroke-width="3"/>
+<rect x="515.0" y="475.0" width="570.0" height="275.0" rx="28" fill="url(#steel)" stroke="#a68c5c" stroke-width="4" opacity="1"/>
+<circle cx="800.0" cy="610.0" r="168.0" fill="url(#brass)" stroke="#c1a369" stroke-width="6"/>
+<circle cx="800.0" cy="610.0" r="135.0" fill="#243338" stroke="#8f774f" stroke-width="5"/>
+<circle cx="800.0" cy="610.0" r="88.0" fill="#1d2b30" stroke="#5d6e6d" stroke-width="3"/>
+<circle cx="916.0" cy="610.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="882.0" cy="692.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="800.0" cy="726.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="718.0" cy="692.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="684.0" cy="610.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="718.0" cy="528.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="800.0" cy="494.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="882.0" cy="528.0" r="6.0" fill="#b89a64" stroke="none" stroke-width="1"/>
+<circle cx="800.0" cy="610.0" r="28.0" fill="#121d21" stroke="#b99658" stroke-width="4"/>
+<path d="M800,550 L780,620 L810,605 L790,665" fill="none" stroke="#7d8e8a" stroke-width="5" />
+<rect x="541.0" y="225.0" width="48.0" height="250.0" rx="0" fill="url(#steel)" stroke="#9d8357" stroke-width="4" opacity="1"/>
+<rect x="527.0" y="215.0" width="76.0" height="18.0" rx="4" fill="#1d2a2e" stroke="#b99658" stroke-width="3" opacity="1"/>
+<rect x="646.0" y="145.0" width="48.0" height="330.0" rx="0" fill="url(#steel)" stroke="#9d8357" stroke-width="4" opacity="1"/>
+<rect x="632.0" y="135.0" width="76.0" height="18.0" rx="4" fill="#1d2a2e" stroke="#b99658" stroke-width="3" opacity="1"/>
+<rect x="886.0" y="145.0" width="48.0" height="330.0" rx="0" fill="url(#steel)" stroke="#9d8357" stroke-width="4" opacity="1"/>
+<rect x="872.0" y="135.0" width="76.0" height="18.0" rx="4" fill="#1d2a2e" stroke="#b99658" stroke-width="3" opacity="1"/>
+<rect x="991.0" y="225.0" width="48.0" height="250.0" rx="0" fill="url(#steel)" stroke="#9d8357" stroke-width="4" opacity="1"/>
+<rect x="977.0" y="215.0" width="76.0" height="18.0" rx="4" fill="#1d2a2e" stroke="#b99658" stroke-width="3" opacity="1"/>
+<polygon points="570.0,480.0 620.0,300.0 980.0,300.0 1030.0,480.0" fill="url(#steel)" stroke="#b99658" stroke-width="4"/>
+<rect x="635.0" y="330.0" width="330.0" height="115.0" rx="8" fill="#263a3f" stroke="#a68a59" stroke-width="3" opacity="1"/>
+<rect x="655.0" y="347.0" width="60.0" height="70.0" rx="2" fill="#253a40" stroke="#bd9c61" stroke-width="1" opacity="1"/>
+<line x1="685.0" y1="347.0" x2="685.0" y2="417.0" stroke="#6c6148" stroke-width="0.7"/>
+<rect x="730.0" y="347.0" width="60.0" height="70.0" rx="2" fill="#253a40" stroke="#bd9c61" stroke-width="1" opacity="1"/>
+<line x1="760.0" y1="347.0" x2="760.0" y2="417.0" stroke="#6c6148" stroke-width="0.7"/>
+<rect x="805.0" y="347.0" width="60.0" height="70.0" rx="2" fill="#253a40" stroke="#bd9c61" stroke-width="1" opacity="1"/>
+<line x1="835.0" y1="347.0" x2="835.0" y2="417.0" stroke="#6c6148" stroke-width="0.7"/>
+<rect x="880.0" y="347.0" width="60.0" height="70.0" rx="2" fill="#253a40" stroke="#bd9c61" stroke-width="1" opacity="1"/>
+<line x1="910.0" y1="347.0" x2="910.0" y2="417.0" stroke="#6c6148" stroke-width="0.7"/>
+<rect x="610.0" y="280.0" width="380.0" height="28.0" rx="8" fill="#1b292d" stroke="#b99658" stroke-width="4" opacity="1"/>
+<ellipse cx="800.0" cy="460.0" rx="30.0" ry="21.6" fill="#182125" stroke="#b99658" stroke-width="3.5999999999999996"/>
+<path d="M790.4,468.4 Q785.6,450.4 800,448.0 Q814.4,450.4 809.6,468.4 Z" fill="#b99658" stroke="#b99658" stroke-width="1.2" />
+<line x1="785.6" y1="469.6" x2="814.4" y2="469.6" stroke="#b99658" stroke-width="2.4"/>
+<circle cx="800.0" cy="473.2" r="3.0" fill="#b99658" stroke="none" stroke-width="1"/>
+<circle cx="800.0" cy="510.0" r="25.0" fill="url(#lamp)" stroke="#d0ad6b" stroke-width="4"/>
+<circle cx="520.0" cy="738.0" r="27.0" fill="url(#red)" stroke="#e19571" stroke-width="4"/>
+<text x="520.0" y="700.0" fill="#df8b76" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">КРАСНЫЙ ОГОНЬ</text>
+<circle cx="1080.0" cy="738.0" r="27.0" fill="url(#red)" stroke="#e19571" stroke-width="4"/>
+<text x="1080.0" y="700.0" fill="#df8b76" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">КРАСНЫЙ ОГОНЬ</text>
+<polygon points="420.0,738.0 300.0,842.0 1300.0,842.0 1180.0,738.0" fill="#504b3d" stroke="#a98d5c" stroke-width="4"/>
+<line x1="800.0" y1="752.0" x2="355.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="420.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="485.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="550.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="615.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="680.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="745.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="810.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="875.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="940.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="1005.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="1070.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="1135.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<line x1="800.0" y1="752.0" x2="1200.0" y2="835.0" stroke="#a68b5b" stroke-width="3"/>
+<path d="M510,690 C600,790 675,700 730,750 M1090,690 C1000,790 925,700 870,750" fill="none" stroke="#101719" stroke-width="22" />
+<path d="M510,690 C600,790 675,700 730,750 M1090,690 C1000,790 925,700 870,750" fill="none" stroke="#5aabb2" stroke-width="3" />
+<rect x="547.0" y="708.0" width="26.0" height="34.0" rx="5" fill="#2a3d40" stroke="#718b85" stroke-width="3" opacity="1"/>
+<rect x="632.0" y="725.0" width="26.0" height="34.0" rx="5" fill="#2a3d40" stroke="#718b85" stroke-width="3" opacity="1"/>
+<rect x="1027.0" y="708.0" width="26.0" height="34.0" rx="5" fill="#2a3d40" stroke="#718b85" stroke-width="3" opacity="1"/>
+<rect x="942.0" y="725.0" width="26.0" height="34.0" rx="5" fill="#2a3d40" stroke="#718b85" stroke-width="3" opacity="1"/>
+<text x="800.0" y="917.0" fill="#d8d5c9" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Низкая механическая масса • широкая кабина • защищённые каналы ЖИЛ</text>
+</svg>

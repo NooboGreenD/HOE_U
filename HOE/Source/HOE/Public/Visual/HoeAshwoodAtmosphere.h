@@ -2,6 +2,7 @@
 
 #include "GameFramework/Actor.h"
 #include "Weather/HoeWeatherDirector.h"
+#include "World/HoeBiomeProfile.h"
 #include "HoeAshwoodAtmosphere.generated.h"
 
 class UDirectionalLightComponent;
@@ -81,6 +82,10 @@ private:
 	bool bLookKnown = false;
 	/** Край, в котором стоит камера: у него может быть свой туман. */
 	TWeakObjectPtr<const class AHoeDistrictMap> Region;
+
+	/** Климат там, где камера: у района свой или листа. Меняется — атмосфера пересчитывается. */
+	TOptional<EHoeBiomeId> RegionClimate;
+	float ClimateCheck = 0.0f;
 	/** 1 днём, 0 ночью. */
 	float Daylight = 1.0f;
 	double ShownSunAngle = -1.0;

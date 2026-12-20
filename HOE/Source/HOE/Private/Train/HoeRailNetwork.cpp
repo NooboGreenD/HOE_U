@@ -11,6 +11,26 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeRail, Log, All);
 
+namespace
+{
+bool IsExactReversePath(const FHoeRailLine& Candidate, const FHoeRailLine& Existing)
+{
+	// Opposite directions must remain separate routing records, but share one visual track.
+	if (Candidate.Points.Num() != Existing.Points.Num() || Candidate.Points.Num() < 2)
+	{
+		return false;
+	}
+	for (int32 Index = 0; Index < Candidate.Points.Num(); ++Index)
+	{
+		if (!FVector::PointsAreNear(Candidate.Points[Index], Existing.Points[Existing.Points.Num() - 1 - Index], 0.01))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+}
+
 AHoeRailNetwork::AHoeRailNetwork()
 {
 	PrimaryActorTick.bCanEverTick = false;
@@ -353,6 +373,24 @@ bool AHoeRailNetwork::FindWay(int32 From, const TSet<int32>& Blocked, const FStr
 void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<double>& OutSectionStarts,
 	TArray<double>& OutPointStarts) const
 {
+	BuildClosedPath(GetRouteLines(Variants), OutRoute, OutSectionStarts, OutPointStarts);
+}
+
+bool AHoeRailNetwork::SelectServiceLine(int32 LineIndex)
+{
+	if (!HasAuthority() || !Lines.IsValidIndex(LineIndex)) return false;
+	const int32 Section = Lines[LineIndex].Section;
+	if (!Switches.IsValidIndex(Section)) return false;
+	int32 Variant = 0;
+	for (int32 I = 0; I < LineIndex; ++I) Variant += Lines[I].Section == Section;
+	if (Variant > MAX_uint8) return false;
+	Switches[Section] = static_cast<uint8>(Variant);
+	return true;
+}
+
+void AHoeRailNetwork::BuildClosedPath(TConstArrayView<int32> LineIndexes, USplineComponent* OutRoute,
+	TArray<double>& OutSectionStarts, TArray<double>& OutPointStarts) const
+{
 	OutSectionStarts.Reset();
 	OutPointStarts.Reset();
 	if (!OutRoute)
@@ -364,8 +402,9 @@ void AHoeRailNetwork::BuildRoute(const TArray<uint8>& Variants, USplineComponent
 	TArray<int32> FirstPoints;
 	FirstPoints.Init(INDEX_NONE, GetNumSections());
 	OutRoute->ClearSplinePoints(false);
-	for (const FHoeRailLine* Line : WalkRoute(Variants))
+	for (int32 LineIndex : LineIndexes)
 	{
+		const FHoeRailLine* Line = &Lines[LineIndex];
 		FirstPoints[Line->Section] = OutRoute->GetNumberOfSplinePoints();
 		// Последняя точка линии совпадает с первой точкой следующей.
 		for (int32 Index = 0; Index < Line->Points.Num() - 1; ++Index)
@@ -424,8 +463,22 @@ void AHoeRailNetwork::BeginPlay()
 	// Полотно куском на 400 м: отсекается по частям и не тянет тени.
 	constexpr float SegmentCm = 120.0f;
 	constexpr int32 SegmentsPerMesh = 333;
-	for (const FHoeRailLine& Line : Lines)
+	for (int32 LineIndex = 0; LineIndex < Lines.Num(); ++LineIndex)
 	{
+		const FHoeRailLine& Line = Lines[LineIndex];
+		bool bReverseAlreadyDrawn = false;
+		for (int32 ExistingIndex = 0; ExistingIndex < LineIndex; ++ExistingIndex)
+		{
+			if (IsExactReversePath(Line, Lines[ExistingIndex]))
+			{
+				bReverseAlreadyDrawn = true;
+				break;
+			}
+		}
+		if (bReverseAlreadyDrawn)
+		{
+			continue;
+		}
 		USplineComponent* Spline = NewObject<USplineComponent>(this, NAME_None, RF_Transient);
 		Spline->SetupAttachment(RootComponent);
 		Spline->RegisterComponent();

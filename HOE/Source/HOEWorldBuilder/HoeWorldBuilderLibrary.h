@@ -4,6 +4,8 @@
 #include "HoeWorldBuilderLibrary.generated.h"
 
 class ALandscape;
+class ALandscapeProxy;
+class AHoeDistrictMap;
 class UHoeBiomeMap;
 class UMaterialInterface;
 
@@ -67,6 +69,36 @@ struct FHoeLandscapeGrid
 	/** Участков ландшафта по стороне одного файла. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE")
 	int32 ProxyComponents = 2;
+
+	/** Fit the Z transform to the final carved heights instead of using the legacy range around Z=0. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HOE")
+	bool bFitHeightRange = false;
+};
+
+/** Measurements of the saved height textures, including both copies of each shared component edge. */
+USTRUCT(BlueprintType)
+struct FHoeLandscapeAudit
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 Components = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 MissingComponents = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 DuplicateComponents = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 EdgePairs = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 MismatchedEdgeSamples = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 LowLimitSamples = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	int32 HighLimitSamples = 0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	double MinHeightCm = 0.0;
+	UPROPERTY(BlueprintReadOnly, Category = "HOE")
+	double MaxHeightCm = 0.0;
 };
 
 UCLASS()
@@ -91,6 +123,35 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
 	static ALandscape* CreateLandscape(UObject* WorldContext, UMaterialInterface* Material, const FString& LayerPackage,
 		const FHoeLandscapeGrid& Grid, const TArray<float>& HeightsCm, const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes);
+
+	/** Restore authored detail from another loaded Landscape, feathered over a coarse fallback already in HeightsCm. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
+	static ALandscape* CreateLandscapeWithDetail(UObject* WorldContext, UMaterialInterface* Material, const FString& LayerPackage,
+		const FHoeLandscapeGrid& Grid, const TArray<float>& HeightsCm, const TArray<FHoeCarveLine>& Carves, const TArray<FHoeTrackStroke>& Strokes,
+		ALandscape* Detail, const TArray<float>& DetailWeights, const TArray<float>& DetailFallbackCm);
+
+	/** Includes the root and only loaded proxies of its GUID, not neighboring landscapes. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World")
+	static TArray<ALandscapeProxy*> LandscapeFamily(ALandscape* Landscape);
+
+	UFUNCTION(BlueprintCallable, Category = "HOE|World")
+	static FHoeLandscapeAudit AuditLandscape(ALandscape* Landscape, int32 ExpectedComponentsX, int32 ExpectedComponentsY);
+
+	/** Read the final combined heightmap in world space, not the coarse generator or edit layer. NaN means out of bounds. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World")
+	static TArray<float> SampleSavedLandscape(ALandscape* Landscape, const TArray<FVector2D>& Points);
+
+	/** Cut real landscape visibility/collision holes along centre lines; existing mask data is preserved. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
+	static int32 CutLandscapeHoles(UObject* WorldContext, const FHoeLandscapeGrid& Grid, const TArray<FHoeTrackStroke>& Holes, bool bRestore = false);
+
+	/** Read the saved visibility mask at world positions: 255 is a hole, 0 is intact landscape. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World")
+	static TArray<uint8> SampleLandscapeVisibility(ALandscape* Landscape, const TArray<FVector2D>& Points);
+
+	/** The exact same map lookup used by both the HUD minimap and the full map. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
+	static AHoeDistrictMap* MapAtLocation(UObject* WorldContext, const FVector& Place);
 
 	/**
 	 * Подровнять готовый ландшафт под поселение и протоптать улицы (docs/41 §5.4). Меняет только землю под линиями.

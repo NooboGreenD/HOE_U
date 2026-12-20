@@ -346,6 +346,9 @@ def clean(grids):
 
 
 def build():
+    full_rebuild = not any(os.environ.get(key) for key in ("HOE_EAST_GRAPH", "HOE_EAST_MODELS", "HOE_EAST_PLACES"))
+    if full_rebuild and base.eal.does_asset_exist(w.MAP_PATH + "/Cradle/LI_Track"):
+        raise RuntimeError("The E09 terrain has been migrated into the production Cradle. The full legacy rebuild is disabled.")
     if not os.environ.get("HOE_EAST_GRAPH"):
         build_models()
     if os.environ.get("HOE_EAST_MODELS"):
@@ -378,9 +381,11 @@ def build():
         build_fog(t, plans)
         nature.save()
         return
+    world = nature.open_map()
+    if base.by_label("Landscape_Cradle_Unified"):
+        raise RuntimeError("E09 is part of the unified Cradle Landscape. Refusing the obsolete separate terrain rebuild.")
     mask = biome_mask(t, "T_East_Biomes", (1024, 1536), (east.HEATH, east.MARSH, east.MEADOW))
     materials = ground_material(t, "M_East_Landscape", mask), ground_material(rocks, "M_Isles_Landscape")
-    world = nature.open_map()
     clean((t.grid, rocks.grid))
     build_rails(t)
     build_ferry(plans[0], far[2])

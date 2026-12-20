@@ -54,6 +54,7 @@
 #include "Interaction/HoeBench.h"
 #include "World/HoeVessel.h"
 #include "Train/HoeTrainMap.h"
+#include "Train/HoeTicketOffice.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Contracts/HoeSurveyBeacon.h"
 #include "Weather/HoeManifestationSite.h"
@@ -118,11 +119,11 @@ AHoeCharacter::AHoeCharacter(const FObjectInitializer& ObjectInitializer)
 		Movement->AirControl = 0.15f;
 	}
 
-	// Камера: 2.2 м плечо, смещение 0.4 м вправо (docs/04 §1).
+	// Камера из-за правого плеча: 2.2 м назад, 0.55 м вправо и выше центра капсулы.
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->TargetArmLength = 220.0f;
-	CameraBoom->SocketOffset = FVector(0.0f, 40.0f, 30.0f);
+	CameraBoom->SocketOffset = FVector(0.0f, 55.0f, 70.0f);
 	CameraBoom->bUsePawnControlRotation = true;
 	CameraBoom->bEnableCameraLag = true;
 	CameraBoom->CameraLagSpeed = 12.0f;
@@ -958,6 +959,8 @@ void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoe
 		WallMap->ChooseStation(this, Id.IsNone() ? FString() : Id.ToString());
 		return;
 	}
+	// Reading the timetable is a validated, read-only action. It never chooses a story-train route.
+	if (Target->IsA<AHoeTicketOffice>()) return;
 
 	if (AHoeRentYard* Yard = Cast<AHoeRentYard>(Target))
 	{
@@ -2264,7 +2267,7 @@ void AHoeCharacter::GetDesiredCameraBase(FVector& OutOffset, float& OutFov) cons
 	}
 	else
 	{
-		OutOffset = FVector(0.0f, 40.0f, 30.0f);
+		OutOffset = FVector(0.0f, 55.0f, 70.0f);
 		OutFov = 70.0f;
 	}
 }

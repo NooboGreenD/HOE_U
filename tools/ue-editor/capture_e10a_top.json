@@ -1,0 +1,9 @@
+{
+  "captureTransform": {
+    "location": {"x": 6168202.387, "y": -1380543.030, "z": 55000.0},
+    "rotation": {"pitch": -90.0, "yaw": 0.0, "roll": 0.0},
+    "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+  },
+  "annotations": {"gridSpacing": 0.0, "gridExtent": 0.0, "gridHeight": 0.0, "maxLabelDistance": 0.0, "classFilter": null, "maxLabels": 0},
+  "bShowUI": false
+}

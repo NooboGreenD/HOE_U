@@ -1,0 +1,82 @@
+[
+  {
+    "toolset": "EditorToolset.EditorAppToolset",
+    "tool": "CaptureViewport",
+    "args": {
+      "captureTransform": {
+        "location": {"x": 6123202.387, "y": -1425543.030, "z": 42000.0},
+        "rotation": {"pitch": -38.0, "yaw": 45.0, "roll": 0.0},
+        "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+      },
+      "annotations": {
+        "gridSpacing": 0.0,
+        "gridExtent": 0.0,
+        "gridHeight": 0.0,
+        "maxLabelDistance": 0.0,
+        "classFilter": null,
+        "maxLabels": 0
+      },
+      "bShowUI": false
+    }
+  },
+  {
+    "toolset": "EditorToolset.EditorAppToolset",
+    "tool": "CaptureViewport",
+    "args": {
+      "captureTransform": {
+        "location": {"x": 5851669.930, "y": -1699094.720, "z": 18000.0},
+        "rotation": {"pitch": -40.0, "yaw": 45.0, "roll": 0.0},
+        "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+      },
+      "annotations": {
+        "gridSpacing": 0.0,
+        "gridExtent": 0.0,
+        "gridHeight": 0.0,
+        "maxLabelDistance": 0.0,
+        "classFilter": null,
+        "maxLabels": 0
+      },
+      "bShowUI": false
+    }
+  },
+  {
+    "toolset": "EditorToolset.EditorAppToolset",
+    "tool": "CaptureViewport",
+    "args": {
+      "captureTransform": {
+        "location": {"x": 6205004.726, "y": -131101.986, "z": 42000.0},
+        "rotation": {"pitch": -38.0, "yaw": 45.0, "roll": 0.0},
+        "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+      },
+      "annotations": {
+        "gridSpacing": 0.0,
+        "gridExtent": 0.0,
+        "gridHeight": 0.0,
+        "maxLabelDistance": 0.0,
+        "classFilter": null,
+        "maxLabels": 0
+      },
+      "bShowUI": false
+    }
+  },
+  {
+    "toolset": "EditorToolset.EditorAppToolset",
+    "tool": "CaptureViewport",
+    "args": {
+      "captureTransform": {
+        "location": {"x": 5682200.261, "y": 242712.045, "z": 18000.0},
+        "rotation": {"pitch": -40.0, "yaw": 45.0, "roll": 0.0},
+        "scale": {"x": 1.0, "y": 1.0, "z": 1.0}
+      },
+      "annotations": {
+        "gridSpacing": 0.0,
+        "gridExtent": 0.0,
+        "gridHeight": 0.0,
+        "maxLabelDistance": 0.0,
+        "classFilter": null,
+        "maxLabels": 0
+      },
+      "bShowUI": false
+    }
+  }
+]

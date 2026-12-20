@@ -111,6 +111,12 @@ public:
 	 */
 	void BuildRoute(const TArray<uint8>& Variants, USplineComponent* OutRoute, TArray<double>& OutSectionStarts, TArray<double>& OutPointStarts) const;
 
+	/** Build the same precise spline from a caller-validated directed ring, not necessarily starting at 0. */
+	void BuildClosedPath(TConstArrayView<int32> LineIndexes, USplineComponent* OutRoute, TArray<double>& OutSectionStarts, TArray<double>& OutPointStarts) const;
+
+	/** A dispatching service sets one existing point, including platform/bypass variants. */
+	bool SelectServiceLine(int32 LineIndex);
+
 	/** Длина отрезка маршрута от точки Index до доли Alpha, см. Точно на маршрутах в десятки километров, где float сплайна уже груб. */
 	static double GetRouteSegmentLength(const USplineComponent& Route, int32 Index, double Alpha = 1.0);
 

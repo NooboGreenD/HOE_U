@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1430" viewBox="0 0 1800 1430">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a30"/><stop offset="1" stop-color="#0e1519"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#667174"/><stop offset="0.45" stop-color="#354348"/><stop offset="1" stop-color="#1c292e"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0ad6b"/><stop offset="0.5" stop-color="#8c6d3d"/><stop offset="1" stop-color="#4d3d29"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#769ca0" stop-opacity=".68"/><stop offset="1" stop-color="#294b52" stop-opacity=".35"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#efb457"/><stop offset="1" stop-color="#9b542d"/></radialGradient>
+<radialGradient id="red"><stop offset="0" stop-color="#ffd0a0"/><stop offset=".25" stop-color="#ed6650"/><stop offset="1" stop-color="#801f20"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f0bd68"/></marker>
+<marker id="arrowRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c47b55"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#69b5c0"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aba7a"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1800.0" height="1430.0" rx="0" fill="url(#bg)" stroke="none" stroke-width="1" opacity="1"/>
+<text x="45.0" y="55.0" fill="#b99658" font-size="18" font-weight="700" text-anchor="start" letter-spacing="2" font-family="Segoe UI,Arial,sans-serif">HOE / ET-P2 / СРАВНЕНИЕ</text>
+<text x="45.0" y="103.0" fill="#d8d5c9" font-size="35" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Три архитектурных направления Вечного Состава</text>
+<image x="35" y="145" width="560" height="350" href="01_industrial/04_perspective.svg" preserveAspectRatio="xMidYMid meet"/>
+<text x="47.0" y="535.0" fill="#b99658" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">A / Промышленный город-лайнер</text>
+<text x="47.0" y="575.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Сильная механика и производственная правдоподобность</text>
+<text x="47.0" y="608.0" fill="#92a0a0" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Риск монотонности; меньше больших атриумов</text>
+<text x="47.0" y="645.0" fill="#5aabb2" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">UNREAL: СРЕДНЯЯ / ВЫСОКАЯ</text>
+<image x="625" y="145" width="560" height="350" href="02_vertical/04_perspective.svg" preserveAspectRatio="xMidYMid meet"/>
+<text x="637.0" y="535.0" fill="#b99658" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">B / Многоуровневый передвижной город</text>
+<text x="637.0" y="575.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Максимальный городской масштаб и навигация по атриумам</text>
+<text x="637.0" y="608.0" fill="#92a0a0" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Сложный силуэт, свет, стриминг и динамический габарит</text>
+<text x="637.0" y="645.0" fill="#5aabb2" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">UNREAL: ОЧЕНЬ ВЫСОКАЯ</text>
+<image x="1215" y="145" width="560" height="350" href="03_hybrid/04_perspective.svg" preserveAspectRatio="xMidYMid meet"/>
+<text x="1227.0" y="535.0" fill="#b99658" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">C / Гибридный город на промышленном хребте</text>
+<text x="1227.0" y="575.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Читаемая голова, разнообразные районы, сбалансированный город</text>
+<text x="1227.0" y="608.0" fill="#92a0a0" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Требует строгой модульной дисциплины</text>
+<text x="1227.0" y="645.0" fill="#5aabb2" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">UNREAL: ВЫСОКАЯ</text>
+<line x1="45.0" y1="700.0" x2="1755.0" y2="700.0" stroke="#b99658" stroke-width="2"/>
+<text x="60.0" y="745.0" fill="#b99658" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">КРИТЕРИЙ</text>
+<text x="510.0" y="745.0" fill="#b99658" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">A / ЛАЙНЕР</text>
+<text x="940.0" y="745.0" fill="#b99658" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">B / ГОРОД</text>
+<text x="1370.0" y="745.0" fill="#b99658" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">C / ГИБРИД</text>
+<rect x="45.0" y="765.0" width="1710.0" height="68.0" rx="4" fill="#1c2a2f" stroke="none" stroke-width="1" opacity="1"/>
+<text x="60.0" y="800.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Архитектурная доминанта</text>
+<text x="510.0" y="800.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Машинный хребет</text>
+<text x="940.0" y="800.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Вертикальные атриумы</text>
+<text x="1370.0" y="800.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Переход машины в город</text>
+<rect x="45.0" y="847.0" width="1710.0" height="68.0" rx="4" fill="#142127" stroke="none" stroke-width="1" opacity="1"/>
+<text x="60.0" y="882.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Силуэт</text>
+<text x="510.0" y="882.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Низкий, ритм труб</text>
+<text x="940.0" y="882.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Высокий, купола и террасы</text>
+<text x="1370.0" y="882.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Ступенчатый, несколько центров</text>
+<rect x="45.0" y="929.0" width="1710.0" height="68.0" rx="4" fill="#1c2a2f" stroke="none" stroke-width="1" opacity="1"/>
+<text x="60.0" y="964.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Типовая улица</text>
+<text x="510.0" y="964.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Производственная</text>
+<text x="940.0" y="964.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Атриумная</text>
+<text x="1370.0" y="964.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Торгово-общественная</text>
+<rect x="45.0" y="1011.0" width="1710.0" height="68.0" rx="4" fill="#142127" stroke="none" stroke-width="1" opacity="1"/>
+<text x="60.0" y="1046.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Фасады</text>
+<text x="510.0" y="1046.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Цеха и технические пояса</text>
+<text x="940.0" y="1046.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Галереи, башни, балконы</text>
+<text x="1370.0" y="1046.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Районные семейства</text>
+<rect x="45.0" y="1093.0" width="1710.0" height="68.0" rx="4" fill="#1c2a2f" stroke="none" stroke-width="1" opacity="1"/>
+<text x="60.0" y="1128.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Главный риск</text>
+<text x="510.0" y="1128.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Однообразие длины</text>
+<text x="940.0" y="1128.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Перегрузка и стоимость сцены</text>
+<text x="1370.0" y="1128.0" fill="#d8d5c9" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Баланс уникальности и повторов</text>
+<rect x="45.0" y="1175.0" width="1710.0" height="68.0" rx="4" fill="#142127" stroke="none" stroke-width="1" opacity="1"/>
+<text x="60.0" y="1210.0" fill="#d8d5c9" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Рекомендация</text>
+<text x="510.0" y="1210.0" fill="#d8d5c9" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Сохранить тягу и цеха</text>
+<text x="940.0" y="1210.0" fill="#d8d5c9" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Сохранить атриумы выборочно</text>
+<text x="1370.0" y="1210.0" fill="#f0bd68" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">ОСНОВА ДЛЯ ДАЛЬНЕЙШЕГО АРТА</text>
+<text x="60.0" y="1330.0" fill="#f0bd68" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Рекомендован C: он сохраняет уникальную паровую голову и даёт городу разные архитектурные районы.</text>
+<text x="60.0" y="1370.0" fill="#92a0a0" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" font-family="Segoe UI,Arial,sans-serif">Все габариты, число палуб и сложность UE подлежат отдельной технической проверке.</text>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "status": "proposal_unapproved",
+  "revision": "ET-P0",
+  "date": "2026-12-10",
+  "units": "m",
+  "axes": "s от носа к хвосту; t поперёк, вправо с носа; z от головки рельса",
+  "baseline_effective_length_m": 237.8,
+  "envelope": {"length": 1056, "beam": 22, "roof": 20, "max_stack": 24, "shell_side": 1},
+  "decks": [
+    {"id":"L0", "z":2.6, "name":"Складская палуба", "flow":"груз, разгрузка, техника; отдельные пассажирские тамбуры"},
+    {"id":"L1", "z":6.6, "name":"Городская улица", "flow":"пешеходная ось 6 м; открытые галереи и площади"},
+    {"id":"L2", "z":11.2, "name":"Районные галереи", "flow":"лечебные, торговые, административные, жилые помещения"},
+    {"id":"L3", "z":15.5, "name":"Верхняя палуба", "flow":"жильё, салоны и техэтаж; внешние виды после раскрытия"}
+  ],
+  "districts": [
+    {"id":"H", "from":0, "to":96, "frames":4, "short":"Локомотив", "name":"Тяговой и тендерный блок"},
+    {"id":"D1", "from":96, "to":200, "frames":4, "short":"Техника", "name":"Технический район"},
+    {"id":"D2", "from":200, "to":316, "frames":4, "short":"Производство", "name":"Производственный район"},
+    {"id":"D3", "from":316, "to":412, "frames":4, "short":"Почта", "name":"Почтовый и грузовой узел"},
+    {"id":"D4", "from":412, "to":540, "frames":4, "short":"Рынок", "name":"Торговый район"},
+    {"id":"D5", "from":540, "to":636, "frames":4, "short":"Аукцион", "name":"Аукционный район"},
+    {"id":"D6", "from":636, "to":744, "frames":4, "short":"Медицина", "name":"Медицинский район"},
+    {"id":"D7", "from":744, "to":856, "frames":4, "short":"Площадь", "name":"Общественный и пересадочный район"},
+    {"id":"D8", "from":856, "to":960, "frames":4, "short":"Салоны", "name":"Привилегированный жилой район"},
+    {"id":"D9", "from":960, "to":1056, "frames":4, "short":"Персонал", "name":"Жилой район персонала"}
+  ],
+  "anchors": [
+    {"id":"EngineBridge", "s":38, "deck":"L2", "district":"H", "name":"Кабина Тысячной"},
+    {"id":"G1", "s":356, "deck":"L0", "district":"D3", "name":"Закрытая грузовая дверь"},
+    {"id":"Agra", "s":684, "deck":"L1", "district":"D6", "name":"Палата Агры"},
+    {"id":"P1", "s":728, "deck":"L0", "district":"D6", "name":"Пассажирский тамбур 1"},
+    {"id":"Seam", "s":744, "deck":"L1", "district":"D7", "name":"Пролёт между районами"},
+    {"id":"Dar", "s":775, "deck":"L1", "district":"D7", "name":"Расчётное окно Дара"},
+    {"id":"P2", "s":792, "deck":"L0", "district":"D7", "name":"Пассажирский тамбур 2"},
+    {"id":"Reveal", "s":816, "deck":"L2", "district":"D7", "name":"Шлюз обзорной галереи"}
+  ],
+  "head": {"locomotive_from": 0, "locomotive_to": 48, "tender_to": 96, "max_beam_cab": 22, "boiler_block_beam": 16},
+  "rail_study": {"observed_west_parallel_axis": 12, "legacy_width": 5.2, "legacy_dock_deck_above_spline": 1.1, "clearance_demo_margin": 1.0, "berth_buffer_each": 60}
+}

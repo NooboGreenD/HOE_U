@@ -6,6 +6,7 @@
 #include "Campaign/HoeCampaignChronicleBoard.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "Train/HoeCompartmentRack.h"
+#include "Train/HoeContinentalDispatcher.h"
 #include "Train/HoeDriverSeat.h"
 #include "Train/HoeInfirmaryTable.h"
 #include "Train/HoeRailNetwork.h"
@@ -53,6 +54,12 @@ AHoeTrainSegment::AHoeTrainSegment()
 	RouteSpline->SetUsingAbsoluteLocation(true);
 	RouteSpline->SetUsingAbsoluteRotation(true);
 	RouteSpline->SetUsingAbsoluteScale(true);
+}
+
+void AHoeTrainSegment::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (HasAuthority()) AHoeContinentalDispatcher::ReleaseBlocks(GetWorld(), TEXT("Eternal"));
+	Super::EndPlay(Reason);
 }
 
 void AHoeTrainSegment::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -384,6 +391,14 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		const UHoeCombatSettings& S = UHoeCombatSettings::Get();
 		const float CruiseSpeed = GetCruiseSpeedCm();
 		const float Accel = FMath::Max(50.0f, S.TrainAccelCmPerSecSq);
+		const double BlockLimit = ReserveRouteBlocks();
+		const double BlockRemaining = BlockLimit - LocalDistanceCm;
+		if (BlockRemaining <= 1.0) ReplicatedSpeedCmPerSec = 0.0f;
+		if (ReplicatedSpeedCmPerSec > 0.0f && BlockRemaining < TNumericLimits<double>::Max())
+		{
+			// Do not let a low frame rate carry the locomotive through a reserved boundary.
+			DeltaTime = FMath::Min(DeltaTime, static_cast<float>(FMath::Max(0.0, BlockRemaining) / ReplicatedSpeedCmPerSec));
+		}
 
 		switch (TrainState)
 		{
@@ -405,7 +420,8 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 		case EHoeTrainState::Departing:
 		case EHoeTrainState::Cruising:
 		{
-			const float Wanted = CruiseSpeed * FMath::Max(1, Regulator) / RegulatorNotches;
+			const float Wanted = FMath::Min(CruiseSpeed * FMath::Max(1, Regulator) / RegulatorNotches,
+				static_cast<float>(FMath::Sqrt(2.0 * Accel * FMath::Max(0.0, BlockRemaining))));
 			ReplicatedSpeedCmPerSec = ReplicatedSpeedCmPerSec > Wanted
 				? FMath::Max(Wanted, ReplicatedSpeedCmPerSec - Accel * DeltaTime)
 				: FMath::Min(Wanted, ReplicatedSpeedCmPerSec + Accel * DeltaTime);
@@ -447,7 +463,7 @@ void AHoeTrainSegment::Tick(float DeltaTime)
 			}
 			else
 			{
-				const float TargetSpeed = FMath::Clamp(static_cast<float>(FMath::Sqrt(2.0 * Accel * RemainingCm)), 55.0f, CruiseSpeed);
+				const float TargetSpeed = FMath::Clamp(static_cast<float>(FMath::Sqrt(2.0 * Accel * FMath::Min(RemainingCm, FMath::Max(0.0, BlockRemaining)))), 0.0f, CruiseSpeed);
 				ReplicatedSpeedCmPerSec = FMath::Min(ReplicatedSpeedCmPerSec, TargetSpeed);
 				const double Step = FMath::Min<double>(RemainingCm, ReplicatedSpeedCmPerSec * DeltaTime);
 				TripTravelledCm += Step;
@@ -903,6 +919,38 @@ AHoeStationHub* AHoeTrainSegment::GetDockedHub() const
 FString AHoeTrainSegment::GetPlaceName() const
 {
 	return FString::Printf(TEXT("станция «%s»"), *StopTitle);
+}
+
+double AHoeTrainSegment::ReserveRouteBlocks()
+{
+	if (!HasAuthority() || !Network || SectionStartsCm.IsEmpty()) return TNumericLimits<double>::Max();
+	const FString ReservationOwner = TEXT("Eternal");
+	AHoeContinentalDispatcher::ReleaseBlocks(GetWorld(), ReservationOwner);
+	ReservedLines.Reset();
+	const TArray<int32> Route = Network->GetRouteLines(RouteSwitches);
+	const double Loop = GetTrackLengthCm();
+	if (Route.IsEmpty() || Loop <= 1.0) return LocalDistanceCm;
+	const double Tail = LocalDistanceCm + GetTailOffsetCm();
+	const double Head = LocalDistanceCm + GetHeadOffsetCm();
+	const double Accel = FMath::Max(50.0f, UHoeCombatSettings::Get().TrainAccelCmPerSecSq);
+	const double Horizon = Head + FMath::Max(5000.0, FMath::Square<double>(ReplicatedSpeedCmPerSec) / (2.0 * Accel)) + 1800.0;
+	const int32 TailSection = SectionAt(Tail);
+	double Limit = TNumericLimits<double>::Max();
+	for (const int32 Line : Route)
+	{
+		if (!Network->Lines.IsValidIndex(Line)) continue;
+		const int32 Section = Network->Lines[Line].Section;
+		if (!SectionStartsCm.IsValidIndex(Section) || SectionStartsCm[Section] < 0.0) continue;
+		double Begin = SectionStartsCm[Section];
+		if (Section == TailSection) Begin += FMath::Floor((Tail - Begin) / Loop) * Loop;
+		else Begin = Tail + WrapSplineDistance(Begin - Tail, Loop);
+		const double End = Begin + Network->GetLineLengthCm(Line);
+		if (End < Tail || Begin > Horizon) continue;
+		if (AHoeContinentalDispatcher::ReserveBlock(Network, Line, ReservationOwner)) ReservedLines.Add(Line);
+		else if (Begin < Head) Limit = LocalDistanceCm;
+		else Limit = FMath::Min(Limit, FMath::Max(LocalDistanceCm, Begin - GetHeadOffsetCm() - 1800.0));
+	}
+	return Limit;
 }
 
 void AHoeTrainSegment::UpdateCarsAlongSpline(double HeadSplineDistanceCm, float SpeedCmPerSec)
