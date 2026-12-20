@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Add the validated eastern rail fill to the open production world.
-
-Preserves every existing RailNetwork_West line and all E09 actors. Only actors
-labelled EastFill_* and tagged HoeEastFill belong to this pass. No broad cleanup,
-landscape regeneration, PCG generation or draft population import is performed.
-"""
+"""Legacy East helpers. The old production writer has been retired."""
 import json
 import math
 import os
@@ -273,117 +268,7 @@ def extend_platform(hub, platform_mesh, total_length):
 
 
 def main():
-    world = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
-    if world is None or world.get_path_name().split(".")[0] != MAP:
-        raise RuntimeError("Open the production Province_West map before the additive fill")
-    with (SAVED / "HoeEastFillReady.json").open(encoding="utf-8") as f:
-        plan = json.load(f)
-    with (SAVED / "HoeEastFillInspection.json").open(encoding="utf-8") as f:
-        inspection = json.load(f)
-    validation = plan["validation"]
-    if (validation["new_station_count"] != 28 or validation["new_line_records"] != 122 or
-            validation["directional_reachability_from_200"] != validation["required_sections"] or
-            validation["directional_reachability_to_200"] != validation["required_sections"] or
-            validation["max_abs_grade"] > 0.025 or validation["max_joint_error_cm"] > 5.0):
-        raise RuntimeError("The prepared plan has not passed the import gate")
-    current = actors.get_all_level_actors()
-    owned = [a for a in current if a.actor_has_tag(TAG) or a.get_actor_label().startswith("EastFill_")]
-    if owned:
-        raise RuntimeError("East fill actors already exist; inspect instead of duplicating: " + owned[0].get_actor_label())
-    networks = [a for a in current if isinstance(a, u.HoeRailNetwork) and a.get_actor_label() == "RailNetwork_West"]
-    if len(networks) != 1:
-        raise RuntimeError("Expected one loaded RailNetwork_West")
-    network = networks[0]
-    existing = list(network.get_editor_property("lines"))
-    before = [line_record(line) for line in existing]
-    expected = inspection["rail_networks"][0]["lines"]
-    if len(before) != len(expected) or any(not same_line(a, b) for a, b in zip(before, expected)):
-        raise RuntimeError("RailNetwork_West changed since inspection; no lines were imported")
-    hubs = [a for a in current if isinstance(a, u.HoeStationHub)]
-    titles = {str(a.get_editor_property("station_title")) for a in hubs}
-    if any(s["name"] in titles for s in plan["stations"]):
-        raise RuntimeError("A planned station title already exists")
-
-    appended = []
-    for source in plan["lines"]:
-        line = u.HoeRailLine()
-        line.set_editor_property("title", source["title"])
-        line.set_editor_property("section", source["section"])
-        line.set_editor_property("next_section", source["next_section"])
-        line.set_editor_property("points", [u.Vector(*p) for p in source["points"]])
-        appended.append(line)
-    network.modify()
-    network.set_editor_property("lines", existing + appended)
-    log("Appended %d directed lines after %d preserved lines" % (len(appended), len(existing)))
-
-    station_rows = []
-    platform_extension_actors = 0
-    used_sections = set()
-    for index, station in enumerate(plan["stations"]):
-        dx, dy, dz = station["dock"]
-        hx, hy = station["heading"]
-        at = (dx + hx * 2000 + hy * 545, dy + hy * 2000 - hx * 545, dz)
-        yaw = math.degrees(math.atan2(hy, hx))
-        label = "EastFill_Station_%02d_%s" % (index, station["province"])
-        hub = spawn(u.HoeStationHub, label, "Stations/" + station["province"], at, yaw)
-        hub.set_editor_property("is_spatially_loaded", False)
-        style = plan["station_styles"][station["province"]]
-        suffix = station_mesh.name(style)
-        platform = "SM_Kit_Platform" + suffix
-        canopy = "SM_Kit_Canopy" + suffix
-        asset(MESH_DIR + "/" + platform)
-        asset(MESH_DIR + "/" + canopy)
-        for key, value in (("station_title", station["name"]), ("home_station", False),
-                           ("platform_model", platform), ("canopy_mesh", canopy)):
-            hub.set_editor_property(key, value)
-        for component in hub.get_components_by_class(u.StaticMeshComponent):
-                if component.get_name() == "PlatformView":
-                    component.set_static_mesh(asset(MESH_DIR + "/" + platform))
-                elif component.get_name() == "CanopyView":
-                    component.set_static_mesh(asset(MESH_DIR + "/" + canopy))
-        platform_extension_actors += extend_platform(hub, asset(MESH_DIR + "/" + platform),
-                                                     station["platform_length_m"] * 100.0)
-        actual_dock = xyz(u.MathLibrary.transform_location(hub.get_actor_transform(), u.Vector(-2000, 545, 0)))
-        if math.dist(actual_dock, station["dock"]) > 0.1:
-            raise RuntimeError("Station dock mismatch: " + station["name"])
-        if station["section"] not in used_sections:
-            sx = at[0] + 500 * hx - 160 * (-hy)
-            sy = at[1] + 500 * hy + 160 * hx
-            switch = spawn(u.HoeRailSwitch, "EastFill_Switch_%02d_%s" % (index, station["province"]),
-                           "Switches/" + station["province"], (sx, sy, at[2] + 164), yaw - 90)
-            switch.set_editor_property("section", station["section"])
-            switch.set_editor_property("is_spatially_loaded", False)
-            used_sections.add(station["section"])
-        station_rows.append({"label": label, "title": station["name"], "province": station["province"],
-                             "rank": station["rank"], "dock": actual_dock, "hub": list(at),
-                             "platform_length_m": station["platform_length_m"], "section": station["section"]})
-    log("Created %d station hubs and %d switches" % (len(station_rows), len(used_sections)))
-
-    trestle = asset(MESH_DIR + "/SM_Kit_Trestle")
-    bridges, trestle_batches = add_trestles(plan, trestle)
-    tube_mesh = ensure_mesh("SM_Kit_RailTunnel", rail_tube())
-    portal_mesh = ensure_mesh("SM_Kit_RailTunnelPortal", rail_portal())
-    tubes, portals, tunnel_spans = add_tunnels(plan, tube_mesh, portal_mesh)
-    log("Engineering: %d trestles, %d tunnel tubes, %d portals" % (bridges, tubes, portals))
-
-    levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
-    if not levels.save_current_level():
-        raise RuntimeError("The production level could not be saved")
-    report = {"status": "rail_and_stations_saved_settlements_not_built",
-              "world": world.get_path_name(), "preserved_line_count": len(existing),
-              "added_line_records": len(appended), "total_line_records": len(existing) + len(appended),
-              "new_stations": station_rows, "new_switches": len(used_sections),
-              "platform_extension_actors": platform_extension_actors,
-              "trestle_instances": bridges, "trestle_batch_actors": trestle_batches,
-              "tunnel_tube_actors": tubes, "tunnel_portal_actors": portals,
-              "tunnel_spans": tunnel_spans, "role_counts": dict(Counter(l["role"] for l in plan["lines"])),
-              "validation": validation, "settlements_built": 0,
-              "runtime_status": "not_playtested", "landscape_regenerated": False,
-              "e09_existing_lines_preserved": True}
-    with (SAVED / "HoeEastFillBuild.json").open("w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2, allow_nan=False)
-    u.log("HOE_EAST_FILL_BUILT " + json.dumps({k: report[k] for k in
-          ("added_line_records", "total_line_records", "new_switches", "trestle_instances", "trestle_batch_actors", "tunnel_tube_actors", "tunnel_portal_actors")}))
+    raise RuntimeError("Legacy East generation retired. Do not reapply build_east_fill to Province_West.")
 
 
 if __name__ == "__main__":

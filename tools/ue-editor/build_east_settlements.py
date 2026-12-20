@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build a requested province window from the independently checked eastern plans.
-
-The request JSON explicitly selects provinces and whether writes are allowed. Existing
-rail, station, E09 and western actors are never cleaned or replaced by this script.
-"""
+"""Legacy East helpers. The old production writer has been retired."""
 import json
 import math
 import os
@@ -358,123 +354,7 @@ def descriptors():
 
 
 def main():
-    if world is None or world.get_path_name().split(".")[0] != MAP:
-        raise RuntimeError("Open Province_West before eastern settlement work")
-    with (SAVED / "HoeEastSettlementPlan.json").open(encoding="utf-8") as f:
-        source = json.load(f)
-    if source["status"] != "passed" or source["issues"]:
-        raise RuntimeError("Settlement plan has not passed its offline gate")
-    with (SAVED / "HoeEastSettlementRequest.json").open(encoding="utf-8") as f:
-        request = json.load(f)
-    provinces = request["provinces"]
-    replace_existing = request.get("replace_existing", False) and provinces == ["E07"]
-    selected = [p for p in source["plans"] if p["code"].split("_")[1][:3] in provinces
-                and (not request.get("plans") or p["code"] in request["plans"])]
-    if not selected or {p["code"].split("_")[1][:3] for p in selected} != set(provinces):
-        raise RuntimeError("A requested province is missing its A/B plan")
-    plans = [restore(row) for row in selected]
-    for p in plans:
-        bad = p.check()
-        if bad:
-            raise RuntimeError(p.code + ": " + "; ".join(bad))
-    descs = descriptors()
-    existing = [str(d.get_editor_property("label")) for d in descs]
-    duplicates = [label for label in existing if any(label.startswith(p.code + "_") for p in plans)]
-    if duplicates and replace_existing and request.get("allow_build", False):
-        if not levels.save_current_level():
-            raise RuntimeError("Could not save the E07 recovery point")
-        for p in plans:
-            load = [d.get_editor_property("guid") for d in descs
-                    if str(d.get_editor_property("label")).startswith(p.code + "_")]
-            u.WorldPartitionBlueprintLibrary.load_actors(load)
-            old = [a for a in actors.get_all_level_actors() if a.get_actor_label().startswith(p.code + "_")]
-            if any(not a.actor_has_tag(TAG) for a in old):
-                raise RuntimeError("Refusing to replace an unowned E07 actor")
-            for a in old:
-                if not actors.destroy_actor(a):
-                    raise RuntimeError("Could not remove old owned actor " + a.get_actor_label())
-        duplicates = []
-        log("Removed only the old owned EF_E07 settlement actors")
-    if duplicates and replace_existing:
-        log("Preflight only: old EF_E07 actors are preserved")
-        duplicates = []
-    if duplicates:
-        raise RuntimeError("Settlement actors already exist; no duplicates created: " + duplicates[0])
-    networks = [a for a in actors.get_all_level_actors() if isinstance(a, u.HoeRailNetwork) and a.get_actor_label() == "RailNetwork_West"]
-    if len(networks) != 1 or len(networks[0].get_editor_property("lines")) != 188:
-        raise RuntimeError("The verified 188-record network is not loaded")
-    required = {i[0] for p in plans for i in p.items}
-    required |= {i[0] + "_In" for p in plans for i in p.items if i[0] in town.HOUSE}
-    skipped = set(town.ACTORS) | {"Foe", "Shard"}
-    missing_names = sorted(k for k in required if k not in skipped and not k.startswith("Raw") and k not in town.PATHS)
-    if missing_names:
-        raise RuntimeError("No mesh path for: " + ", ".join(missing_names))
-    meshes = {k: u.EditorAssetLibrary.load_asset(town.PATHS[k]) for k in required if k not in skipped and not k.startswith("Raw")}
-    missing = sorted(k for k, v in meshes.items() if v is None)
-    if missing:
-        raise RuntimeError("Missing existing mesh assets: " + ", ".join(missing))
-    # The existing furniture pipeline derives chimney anchors while constructing
-    # the in-memory shell, even when the corresponding saved mesh is reused.
-    for kind in sorted(k for k in required if k in town.HOUSE):
-        town.bm.shell(town.HOUSE[kind])
-    land = find_land()
-    stations = {str(a.get_editor_property("station_title")): a for a in actors.get_all_level_actors() if isinstance(a, u.HoeStationHub)}
-    reports = []
-    dock_by_code = {}
-    for p in plans:
-        if p.title not in stations:
-            raise RuntimeError("Station hub is missing: " + p.title)
-        dock = u.MathLibrary.transform_location(stations[p.title].get_actor_transform(), u.Vector(-2000, 545, 0))
-        dock_by_code[p.code] = dock.z
-        if math.dist((dock.x, dock.y), p.origin) > 2200:
-            raise RuntimeError("Plan origin is not aligned to its station: " + p.title)
-        sampler = Heights(land)
-        before = sampler.sample(required_points(p))
-        set_levels(p, sampler, dock.z)
-        drops = [max(before) - min(before), dock.z - before[0]]
-        reports.append({"code": p.code, "title": p.title, "items": len(p.items), "pads": len(p.pads),
-                        "height_samples": len(before), "min_height": min(before), "max_height": max(before),
-                        "dock_z": dock.z, "status": "preflight_only"})
-    if not request.get("allow_build", False):
-        result = {"status": "preflight_passed_no_changes", "provinces": provinces, "plans": reports,
-                  "mesh_count_loaded": len(meshes), "runtime_status": "not_playtested"}
-        with (SAVED / "HoeEastSettlementPreflight.json").open("w", encoding="utf-8") as f:
-            json.dump(result, f, ensure_ascii=False, indent=2)
-        u.log("HOE_EAST_SETTLEMENT_PREFLIGHT " + json.dumps(result, ensure_ascii=False))
-        return
-    terminal_mesh_rows = terminal_details.build_meshes()
-    if not levels.save_current_level():
-        raise RuntimeError("Could not save recovery point before settlement build")
-    town.mark = own
-    built = []
-    for p, report in zip(plans, reports):
-        log("Shaping " + p.code)
-        shape(world, p, sampler)
-        # Resample the modified landscape before foundations and prop placement.
-        ground = Heights(land)
-        ground.sample(required_points(p))
-        base.height = ground.get
-        town.build_plan(p, meshes, ground.get)
-        report["engineering"] = build_engineering(p, meshes, sampler.get, ground.get, dock_by_code[p.code])
-        report["canonical_details"] = terminal_details.dress(p, dock_by_code[p.code], ground.get, own)
-        labels = [a.get_actor_label() for a in actors.get_all_level_actors() if a.actor_has_tag(TAG) and a.get_actor_label().startswith(p.code + "_")]
-        if not labels:
-            raise RuntimeError("No actors were created for " + p.code)
-        if not levels.save_current_level():
-            raise RuntimeError("Could not save " + p.code)
-        report.update(status="built_and_saved", spawned_loaded_actors=len(labels),
-                      classes=dict(Counter(a.get_class().get_name() for a in actors.get_all_level_actors() if a.actor_has_tag(TAG) and a.get_actor_label().startswith(p.code + "_"))))
-        built.append(report)
-        log("Saved %s: %d loaded tagged actors" % (p.code, len(labels)))
-    result = {"status": "built_and_saved", "world": world.get_path_name(), "provinces": provinces,
-              "plans": built, "network_line_count_after": len(networks[0].get_editor_property("lines")),
-              "landscape_scope": "local station pads and streets only", "runtime_status": "not_playtested",
-              "terminal_meshes": terminal_mesh_rows,
-              "unique_terminals_claimed": any(r.get("canonical_details") for r in built), "nature_fill": "not_built"}
-    with (SAVED / ("HoeEastSettlementBuild_" + "_".join(provinces) + ".json")).open("w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-    u.log("HOE_EAST_SETTLEMENT_BUILT " + json.dumps({"provinces": provinces, "plans": len(built),
-          "actors": sum(p["spawned_loaded_actors"] for p in built), "network_lines": result["network_line_count_after"]}, ensure_ascii=False))
+    raise RuntimeError("Legacy East generation retired. Do not reapply build_east_settlements to Province_West.")
 
 
 if __name__ == "__main__":
