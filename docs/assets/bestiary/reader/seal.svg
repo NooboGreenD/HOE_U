@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#e6c794" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 56c-6-6-14-8-24-8V34c10 0 18 3 24 9 6-6 14-9 24-9v14c-10 0-18 2-24 8Zm0-13v13" stroke-width="2"/>
+  <path d="M5 39v13c10 0 18 2 24 6m30-19v13c-10 0-18 2-24 6"/>
+  <g id="antler" stroke-width="2.1">
+    <path d="M29 39C21 27 5 32 10 15M18 30C14 24 21 18 18 9M18 22l-4-5m8 15c-3-5 3-8 1-13M9 23l-4-4"/>
+  </g>
+  <use href="#antler" transform="translate(64 0) scale(-1 1)"/>
+  <path fill="#edd59e" stroke="none" d="m32 4 2 13 7 2-7 2-2 13-2-13-7-2 7-2Z"/>
+</svg>

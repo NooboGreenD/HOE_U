@@ -1,0 +1,245 @@
+/* IX · At Dar's desk: the witness's letter stays put as the tape changes. */
+#post { max-width: 1230px; --inset: clamp(25px, 3.1vw, 45px); --blue: #25455c; }
+#post [tabindex='-1'] { outline: none; }
+#post p { text-wrap: pretty; }
+#post .lesson-heading { margin-block: clamp(21px, 3.7vh, 40px) 21px; }
+#post-title { max-width: none; margin: 8px 0 0; font-size: clamp(42px, 4.45vw, 61px); line-height: 1; font-weight: 520; letter-spacing: -.03em; }
+.post-progress, .post-row, #post-tools, #post-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 22px; }
+.post-progress { color: var(--pine); font-size: 19px; }
+.post-progress > div { text-align: center; }
+.post-progress b { display: block; white-space: nowrap; color: var(--sienna); font-size: 18px; font-weight: 600; }
+#post-switch { margin-left: 6px; padding: 10px 15px; border-radius: 4px; font-weight: 600; border: 1px solid var(--rule); background: #fff9ec85; }
+#post-switch[aria-expanded=true] { background: var(--pine); color: var(--paper); border-color: var(--pine); }
+#post-switch:hover, #post-options button:hover, .post-marks button:hover { background: #f2e2c2; border-color: var(--sienna); color: var(--ink); }
+
+.post-desk { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 24px); }
+.post-paper, .post-telegraph, #post-ledger {
+  min-width: 0; padding: 21px var(--inset) 25px; border: 1px solid var(--rule); border-radius: 3px;
+  background: #fff9ec var(--linen); background-blend-mode: multiply; box-shadow: 0 5px 12px #563a2021;
+}
+.post-paper { display: flex; flex-direction: column; box-shadow: 0 2px #fffaeb, 0 3px #cdb791, 0 6px #fff7e8, 0 7px #bbaa8d, 0 12px 17px #563a2023; }
+.post-paper .field-route { margin-bottom: 10px; min-height: 40px; height: auto; text-align: center; }
+#post-place, #post-source, .post-hearsay b { color: var(--sienna); text-transform: uppercase; font-size: 14px; font-weight: 650; letter-spacing: .09em; }
+#post-place { text-wrap: balance; }
+#post-picker { position: absolute; opacity: 0; inset: 0; padding: 0; }
+.post-heading { display: grid; grid-template-columns: 1fr 34%; align-items: center; gap: 18px; padding-right: 16px; margin-right: -13px; }
+#post-station { font-size: 18px; font-style: italic; color: var(--muted); }
+#post-subject { margin-top: 3px; font-size: clamp(32px, 3.24vw, 45px); font-weight: 560; letter-spacing: -.024em; line-height: 1; text-wrap: balance; }
+/* A perforated station stamp and its cancellation, in printed order. */
+.postcard { position: relative; padding: 6px; border: 4px dotted #dcc293; background: #fff8e8; }
+#post-scene { aspect-ratio: 16/9; outline: 1px solid #966f46; background: url(postmarks.jpg) no-repeat 0 0/300% 700%; }
+.postmark {
+  position: absolute; bottom: -14px; right: -12px; width: 62px; aspect-ratio: 1; display: grid; place-content: center;
+  text-align: center; text-transform: uppercase; font-size: 10px; font-weight: 650; letter-spacing: .12em;
+  border-radius: 50%; border: 3px double; color: #9b311e; background: #ffeed9ce; transform: rotate(-13deg);
+}
+.postmark b { display: block; width: 52px; border-block: 1px solid; margin-block: 1px; font-size: 17px; font-weight: 640; line-height: 1.25; }
+.post-hearsay { font-style: italic; font-size: 19px; line-height: 1.24; padding: 16px 0; border-bottom: 1px dashed var(--rule); }
+.post-hearsay b { font-style: normal; margin-right: 6px; color: var(--wine); font-size: 13px; }
+.post-paper blockquote { margin: auto 0; padding: 16px 0; }
+#post-message, #post-reply { font-size: clamp(20px, 1.75vw, 24px); line-height: 1.25; }
+#post-sender, #post-signature { display: block; margin-top: 9px; font-size: 19px; font-weight: 570; font-style: italic; color: var(--leaf); text-align: right; }
+.post-margin { border-top: 1px solid var(--line); }
+#post-sheet { width: 100%; display: grid; grid-template-columns: 26% 1fr auto; text-align: left; gap: 12px; padding: 9px 0 5px; line-height: 1.12; }
+#post-source { font-size: 13px; }
+#post-sheet strong { display: block; font-size: clamp(21px, 1.8vw, 24px); font-weight: 600; letter-spacing: -.01em; margin-block: 4px; }
+#post-risk { font-size: 16px; white-space: normal; }
+#post-sheet .right { color: var(--sienna); }
+#post-safety { color: #62472f; font-style: italic; line-height: 1.22; }
+#post-sheet:hover strong, #post-retry:hover, .post-row button:hover, #post-note-link:hover, .post-ref:hover, #post-tools button:not(.primary):hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The operator's side. The alternate tape is in blue ink. */
+.post-telegraph { --ink-tone: var(--pine); display: flex; flex-direction: column; background-color: #f7edd6; outline: 1px solid #c5a87491; outline-offset: -7px; scroll-margin-block: 16px; }
+.post-telegraph:has(#post-tapes button:last-child[aria-pressed=true]) { --ink-tone: var(--blue); }
+#post-tapes { display: grid; grid-template-columns: 1fr 1fr; }
+#post-tapes button { min-height: 43px; justify-content: center; font-size: 21px; color: var(--pine); font-weight: 600; border-bottom: 1px solid var(--rule); }
+#post-tapes button:last-child { color: var(--blue); }
+#post-tapes button[aria-pressed=true] { border: 1px solid var(--rule); border-bottom: 3px solid; border-radius: 4px 4px 0 0; background: #fff7e5; }
+#post-tapes button:hover { background: #fcf1d7; }
+#post-tapes svg { width: 19px; }
+.post-help { margin: 11px 0 18px; font-size: 17px; line-height: 1.2; font-style: italic; text-align: center; color: #635239; }
+.post-strip {
+  background: #fff6de; color: var(--ink-tone); padding: 15px 10px; border: 1px solid #bda06f;
+  box-shadow: 1px 3px #ceae7e9c; position: relative; margin-bottom: 19px;
+}
+.post-strip::before, .post-strip::after {
+  content: ''; position: absolute; inset-inline: 2%; height: 14px;
+  background: radial-gradient(circle, #ccb284 2.5px, transparent 3px) center/17px 14px repeat-x;
+}
+.post-strip::before { top: 0; }
+.post-strip::after { bottom: 0; }
+#post-tape { font-size: clamp(20px, 1.72vw, 23px); line-height: 1.22; font-weight: 600; padding: 13px; border-block: 1px solid var(--line); }
+#post mark { color: inherit; background: linear-gradient(transparent 78%, #e1bb76ad 78%); }
+#post-question, #post-arrived { color: var(--sienna); display: flex; gap: 12px; align-items: center; font-size: 21px; font-weight: 610; margin-bottom: 12px; }
+#post-question::after, #post-arrived::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+#post-draft { margin: auto 0; padding-bottom: 6px; }
+#post-options { display: grid; gap: 11px; }
+#post-options button { border: 1px solid var(--rule); background: #fffaf0c2; color: var(--ink-tone); border-radius: 4px; padding: 12px 14px; font-size: 20px; line-height: 1.2; font-weight: 580; gap: 15px; }
+#post-options b { display: grid; place-items: center; flex: none; width: 30px; aspect-ratio: 1; border-radius: 50%; border: 1px solid; font-size: 17px; font-weight: 600; }
+#post-options span { text-align: left; flex: 1; }
+#post-options svg { width: 17px; }
+#post-options button.miss { color: var(--wine); background: #f0d8bf80; text-decoration: line-through; }
+#post-hint:not(:empty), #post-storage { margin-top: 13px; font-style: italic; color: var(--wine); }
+#post-delivery { margin: auto 0; }
+#post-sent { display: flex; align-items: start; gap: 8px; color: var(--ink-tone); font-size: 20px; font-weight: 600; line-height: 1.2; }
+#post-proof { margin: 9px 0 19px; font-style: italic; color: #65411f; font-size: 19px; line-height: 1.25; }
+#post-open { width: 100%; display: grid; grid-template-columns: auto 1fr auto; text-align: left; gap: 20px; padding: 23px; color: var(--paper); background: var(--ink-tone); border-radius: 3px; outline: 1px solid #e6c79480; outline-offset: -6px; font-size: 24px; }
+#post-open:focus-visible { box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px var(--wine); }
+#post-open:hover { background: var(--leaf); }
+#post-open svg:first-child { width: 44px; height: 44px; color: var(--gold); stroke-width: 1.1; }
+#post-open small { display: block; font-size: 17px; font-style: italic; color: var(--gold); }
+#post-response { scroll-margin-block: 20px; padding: 16px 20px; border: 1px solid var(--line); background: #fffbf2b0; box-shadow: 0 3px 9px #79522a12; }
+#post-arrived { font-size: 19px; margin-bottom: 7px; color: var(--ink-tone); }
+#post-delivery .lesson-actions { margin-top: 15px; }
+#post-retry { font-size: 17px; }
+#post-compare { margin-top: 36px; }
+#post-compare h2, #post-ledger h2 { color: var(--pine); font-weight: 570; }
+#post-correction { margin-block: 6px 14px; font-size: 19px; font-style: italic; }
+#post-both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 35px; }
+#post-both div { border-left: 2px solid var(--rule); padding-left: 16px; }
+#post-both h3 { font-size: 21px; font-weight: 600; color: var(--pine); line-height: 1.14; }
+#post-both div + div h3 { color: var(--blue); }
+#post-both p { margin-top: 8px; line-height: 1.25; }
+#post-both p:last-child { font-style: italic; color: var(--sienna); }
+#post-note-link { color: var(--leaf); margin-top: 25px; padding-block: 7px; font-weight: 600; }
+#post .lesson-foot { margin-top: 28px; }
+
+/* The ledger doubles as a table of contents and a printable register. */
+.post-row { justify-content: space-between; color: var(--leaf); }
+.post-row button { padding-block: 8px; min-height: 40px; font-size: 17px; }
+#post-ledger-title { font-size: 35px; }
+#post-ledger-help, #post-reverse figcaption { color: var(--muted); }
+#post-list { margin: 14px 0 28px; border-top: 1px solid var(--rule); }
+.post-line { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 22px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+.post-line strong, .post-ref { font-size: 21px; line-height: 1.1; font-weight: 590; }
+.post-line strong + span { display: block; color: var(--muted); font-size: 16px; }
+.post-ref { text-align: left; color: var(--pine); gap: 16px; }
+.post-ref .drawing { width: 73px; flex: none; }
+.post-marks { display: flex; gap: 9px; }
+.post-marks button { min-height: 41px; justify-content: center; width: 119px; color: #67553d; gap: 7px; border: 1px solid var(--line); border-radius: 4px; }
+.post-marks [data-marking=read] { color: var(--leaf); border-color: #868f6e; background: #53734212; }
+.post-marks [data-marking=sent] { color: var(--wine); background: #9b41240c; }
+.post-marks svg { width: 18px; height: 18px; }
+#post-reverse { display: grid; align-items: center; grid-template-columns: 1.2fr 1fr; gap: 28px; scroll-margin-block: 25px; }
+#post-map-title { margin-bottom: 12px; }
+#post-map { display: block; width: 100%; height: auto; background: url(chart.jpg) center/cover; border: 1px solid var(--rule); }
+#post-map path { stroke-width: 3.5; opacity: .9; }
+#post-map circle { stroke: var(--paper); stroke-width: 4; }
+#post-reverse figcaption { padding: 10px 0 0; border: 0; font-size: 17px; line-height: 1.2; font-style: italic; }
+#post-notes h3 { font-size: 23px; font-weight: 600; color: var(--pine); margin-top: 10px; }
+#post-notes h3:has(svg) { display: flex; align-items: center; gap: 10px; font-size: 19px; color: var(--muted); font-style: italic; }
+#post-notes p { margin-top: 3px; line-height: 1.24; }
+#post-tools { margin-top: 26px; color: var(--wine); font-size: 17px; }
+#post-tools button { min-height: 40px; }
+
+@media (max-width: 1030px) {
+  #post { --inset: 22px; }
+  #post-place { font-size: 13px; letter-spacing: .06em; }
+  .post-heading { gap: 13px; }
+  #post-subject { font-size: 30px; }
+  .post-hearsay, #post-proof, #post-sender, #post-signature, #post-options button { font-size: 18px; }
+  #post-options button { padding: 10px; gap: 10px; }
+  #post-options b { width: 26px; font-size: 16px; }
+  #post-sheet { gap: 8px; }
+  #post-sheet strong { font-size: 20px; }
+  #post-tape { padding: 10px; }
+  .post-progress { gap: 13px; font-size: 17px; }
+  .post-progress b { font-size: 16px; }
+  .post-ref .drawing { width: 60px; }
+  .post-ref, .post-line { gap: 11px; }
+  .post-ref, .post-line strong { font-size: 19px; }
+  .post-marks button { width: 100px; font-size: 17px; }
+  #post-reverse { gap: 20px; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 780px) {
+  #post { max-width: 570px; }
+  #post .lesson-heading { margin-block: 17px 13px; gap: 8px; }
+  #post-title { font-size: clamp(34px, 9vw, 44px); margin-top: 5px; }
+  .post-progress { width: 100%; justify-content: space-between; }
+  .post-progress b { display: inline; margin-left: 5px; }
+  #post-switch { padding: 7px 12px; margin: 0; }
+  .post-desk, #post-both, #post-reverse { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+  .post-paper, .post-telegraph { padding-block: 13px 20px; }
+  .post-paper .field-route { margin-bottom: 8px; }
+  .post-heading { margin-block: 3px; }
+  #post-subject { font-size: clamp(29px, 7vw, 36px); }
+  .post-paper blockquote, .post-hearsay { padding-block: 12px; }
+  .post-help { margin-block: 9px 12px; }
+  #post-options { gap: 8px; }
+  #post-open { padding: 20px 16px; gap: 12px; font-size: 22px; }
+  #post-open small { font-size: 16px; }
+  #post-compare { margin-top: 24px; }
+  #post .lesson-foot { text-align: center; }
+  #post-ledger-title { font-size: 29px; }
+  #post-ledger-help { font-size: 17px; }
+  .post-row { gap: 2px 13px; }
+  #post-list { margin-top: 6px; }
+  .post-line { grid-template-columns: 1fr auto; gap: 5px 12px; padding-block: 12px; }
+  .post-ref { font-size: 17px; }
+  .post-marks { grid-column: 2; grid-row: 1/3; flex-direction: column; }
+  .post-ref .drawing { width: 51px; }
+}
+@media (max-width: 510px) {
+  #post { --inset: 17px; }
+  .post-progress > div { line-height: 1.18; }
+  .post-progress b { display: block; margin: 0; }
+  #post-subject { font-size: 27px; }
+  #post-station, #post-safety { font-size: 17px; }
+  #post-message, #post-reply, #post-tape { font-size: 19px; }
+  #post-sender { margin-top: 6px; }
+  .post-heading { grid-template-columns: 1fr 35%; }
+  .postmark { width: 46px; right: -10px; bottom: -12px; font-size: 8px; }
+  .postmark b { font-size: 13px; width: 39px; }
+  .postcard { border-width: 3px; padding: 4px; }
+  #post-sheet .right { width: 15px; height: 15px; }
+  #post-risk { font-size: 15px; }
+  #post-source { font-size: 12px; letter-spacing: .045em; }
+  #post-place { letter-spacing: .04em; font-size: 12px; }
+  #post-question { font-size: 20px; }
+  #post-hint, #post-proof { font-size: 17px; }
+  #post-response { padding: 11px 13px; }
+  #post-open svg:first-child { width: 30px; height: 30px; }
+  #post-open svg:last-child { width: 15px; }
+  #post-open { font-size: 20px; line-height: 1.22; }
+  #post-options button { padding-inline: 9px; gap: 8px; }
+  #post-options svg { display: none; }
+  #post .eyebrow { font-size: 12px; letter-spacing: .09em; gap: 9px; }
+  #post .flourish { width: 27px; }
+  #post-compare-title { font-size: 26px; }
+  .post-line { grid-template-columns: 1fr; }
+  .post-marks { grid-column: 1; grid-row: auto; flex-direction: row; }
+  .post-marks button { flex: 1; }
+}
+@media (max-width: 365px) {
+  #post-subject { font-size: 24px; }
+  #post-switch { padding-inline: 9px; }
+  #post-switch svg { display: none; }
+  #post-station { font-size: 16px; }
+  .post-heading { gap: 7px; }
+  #post .field-route { gap: 1px; }
+  #post-sheet { grid-template-columns: 23% 1fr auto; }
+  #post-options button, #post-open small { font-size: 16px; }
+}
+
+/* Keep the printed register to one A4 sheet. Outlines and symbols still
+   distinguish an envelope from a tick with background graphics disabled. */
+@media print {
+  body:has(#post:not([hidden]) #post-ledger:not([hidden])) { background: white; }
+  body:has(#post:not([hidden]) #post-ledger:not([hidden])) :is(header, footer, .lesson-foot, #post-switch, #post-tools, #post-print, #post-storage, #post-map-link, #post-reverse) { display: none; }
+  #post { width: 100%; max-width: none; }
+  #post .lesson-heading { margin: 0 0 5pt; gap: 5pt; }
+  #post-title { font-size: 21pt; }
+  .post-progress { width: auto; gap: 10pt; }
+  .post-progress, .post-progress b { font-size: 12pt; }
+  #post-ledger { padding: 0; background: none; box-shadow: none; border: 0; }
+  #post-ledger-title { font-size: 15pt; }
+  #post-ledger-help { font-size: 10pt; margin-top: 3pt; }
+  #post-list { margin: 6pt 0 0; }
+  .post-line { grid-template-columns: 1fr 1fr auto; gap: 4pt; break-inside: avoid; padding-block: 2pt; }
+  .post-ref, .post-line strong { display: block; text-align: left; font-size: 11pt; }
+  .post-ref .drawing { display: none; }
+  .post-line strong + span { font-size: 9pt; line-height: 1.1; }
+  .post-marks { grid-row: 1; grid-column: 3; flex-direction: row; gap: 5pt; }
+  .post-marks button { flex: none; justify-content: start; width: 64pt; min-height: 18pt; padding-inline: 3pt; font-size: 10pt; gap: 4pt; }
+  .post-marks svg { width: 12pt; height: 12pt; }
+}
