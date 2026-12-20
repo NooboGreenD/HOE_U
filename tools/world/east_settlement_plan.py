@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic eastern station-settlement plans; no Unreal or draft population import."""
+"""Archived East helpers. The old east_settlement_plan writer is disabled."""
 from __future__ import annotations
 import json
 import math
@@ -442,43 +442,7 @@ def export(p):
 
 
 def main():
-    with open(READY, encoding="utf-8") as f:
-        ready = json.load(f)
-    with open(INSPECTION, encoding="utf-8") as f:
-        old = json.load(f)
-    rails = [(l["title"], a[:2], b[:2]) for l in ready["lines"] + old["rail_networks"][0]["lines"]
-             for a, b in zip(l["points"], l["points"][1:])]
-    index_rails(rails)
-    plans, issues = [], []
-    for index, s in enumerate(ready["stations"]):
-        code = "EF_%s%s" % (s["province"], "A" if s["rank"] != "B" else "B")
-        origin, angle, flip = frame(s)
-        p = st.Plan(code, s["name"], "station" if s["rank"] != "B" else "wayside", RANK[s["rank"]], 8300 + index).place(origin, angle, flip)
-        if s["rank"] == "B":
-            halt(p, s["province"], ready["station_styles"][s["province"]])
-        else:
-            trade, production = MAIN[s["province"]]
-            station_compact(p, YARDS[s["rank"]], trade, ready["station_styles"][s["province"]], production)
-            industry(p, production)
-        clear_rail_corridors(p)
-        terminal_engineering(p)
-        e07_engineering(p)
-        bad = p.check()
-        collisions = rail_hits(p, rails)
-        issues += [code + ": " + q for q in bad]
-        issues += [code + ": пересечение с путями: " + str(q) for q in collisions]
-        plans.append(export(p))
-        print(code, s["name"], "items", len(p.items), "issues", len(bad), "rail_hits", len(collisions))
-    report = {"schema": 1, "status": "passed" if not issues else "failed", "source": "HoeEastFillReady.json",
-              "draft_population_imported": False, "plan_count": len(plans), "main_settlements": sum(p["rank"] >= 2 for p in plans),
-              "halts": sum(p["rank"] == 0 for p in plans), "issues": issues,
-              "scope_note": "Existing modular settlement cores and production yards; unique E06/E07/E13 terminals and a complete Valt variant are not claimed.",
-              "plans": plans}
-    with open(OUTPUT, "w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2)
-    print("Issues:", issues[:100])
-    if issues:
-        raise SystemExit(1)
+    raise RuntimeError('Retired East workflow: east_settlement_plan. Do not regenerate the obsolete Cradle data.')
 
 
 if __name__ == "__main__":

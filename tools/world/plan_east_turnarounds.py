@@ -1,8 +1,4 @@
-"""Plan physical C1 turnback loops at the eleven eastern terminal nodes.
-
-No Unreal calls and no changes to the authoritative aligned plan. Ground sampling,
-bridge/tunnel selection and profile smoothing belong to the later editor pass.
-"""
+"""Archived East helpers. The old plan_east_turnarounds writer is disabled."""
 import json
 import math
 from collections import defaultdict
@@ -73,77 +69,7 @@ def crossing_count(points, lines, terminal):
 
 
 def main():
-    plan = json.loads(SOURCE.read_text(encoding="utf-8"))
-    lines = plan["lines"]
-    by_section = defaultdict(list)
-    for line in lines:
-        by_section[line["section"]].append(line)
-    terminals = []
-    for section, incoming in sorted(by_section.items()):
-        outgoing = [line for line in lines if line["next_section"] == section]
-        if len(incoming) != 1 or len(outgoing) != 1 or section < 300:
-            continue
-        departure = incoming[0]
-        arrival = outgoing[0]
-        if {departure["role"], arrival["role"]} - {"main", "platform", "reverse"}:
-            continue
-        if "reverse" not in (departure["role"], arrival["role"]):
-            continue
-        if arrival.get("source_line") != departure.get("source_line"):
-            continue
-        terminal = departure["points"][0]
-        if math.dist(terminal, arrival["points"][-1]) > 0.01:
-            raise RuntimeError("Terminal endpoint mismatch at %d" % section)
-        h_in = unit(arrival["points"][-2], arrival["points"][-1])
-        h_out = unit(departure["points"][0], departure["points"][1])
-        if sum(a*b for a, b in zip(h_in, h_out)) > -0.999:
-            raise RuntimeError("Terminal is not an exact reversal at %d" % section)
-        candidates = []
-        for side in (1, -1):
-            for lead_factor in (1.0, 1.5, 2.0, 2.5, 3.0, 4.0):
-                points = loop(terminal, h_in, h_out, side, lead_factor)
-                measured = min(radius(a[:2], b[:2], c[:2]) for a, b, c in zip(points, points[1:], points[2:]))
-                crossings = crossing_count(points, lines, terminal)
-                length = sum(math.dist(a, b) for a, b in zip(points, points[1:]))
-                candidates.append({"side": side, "lead_factor": lead_factor, "points": points,
-                                   "radius": measured, "crossings": crossings, "length": length})
-        candidates.sort(key=lambda row: (row["crossings"], row["radius"] < MIN_RADIUS, row["length"]))
-        selected = candidates[0]
-        if selected["crossings"] or selected["radius"] < MIN_RADIUS:
-            raise RuntimeError("No clear 140 m turnback loop at %d: %s" % (
-                section, repr([(c["side"], c["lead_factor"], c["radius"]/100, c["crossings"]) for c in candidates[:4]])))
-        terminals.append({"section": section, "arrival": arrival, "departure": departure, **selected})
-    if len(terminals) != 11:
-        raise RuntimeError("Expected eleven eastern terminal nodes, got %d: %s" % (
-            len(terminals), [row["section"] for row in terminals]))
-    result = dict(plan)
-    result["lines"] = [dict(line) for line in lines]
-    next_section = max(line["section"] for line in lines) + 1
-    rows = []
-    for item in terminals:
-        section = next_section
-        next_section += 1
-        arrival = next(line for line in result["lines"] if line["section"] == item["arrival"]["section"]
-                       and line["role"] == item["arrival"]["role"] and line["points"] == item["arrival"]["points"])
-        arrival["next_section"] = section
-        record = {"section": section, "next_section": item["section"],
-                  "title": "Разворотная петля: " + item["arrival"]["title"],
-                  "source_line": item["arrival"].get("source_line"), "role": "turnaround",
-                  "points": item["points"], "turnaround_for_section": item["section"],
-                  "profile_status": "ground_sampling_required"}
-        result["lines"].append(record)
-        rows.append({"terminal_section": item["section"], "loop_section": section,
-                     "title": record["title"], "side": item["side"],
-                     "min_radius_m": item["radius"]/100, "crossings": item["crossings"],
-                     "loop_length_m": sum(math.dist(a, b) for a, b in zip(item["points"], item["points"][1:]))/100})
-    result["status"] = "turnarounds_planned_requires_ground_sampling"
-    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
-    report = {"status": "planned_no_unreal_changes", "existing_directed_records": len(lines),
-              "new_loop_records": len(rows), "resulting_east_records": len(result["lines"]),
-              "resulting_network_records": len(result["lines"])+66,
-              "terminal_sections": [row["terminal_section"] for row in rows], "results": rows}
-    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    raise RuntimeError('Retired East workflow: plan_east_turnarounds. Do not regenerate the obsolete Cradle data.')
 
 
 if __name__ == "__main__":

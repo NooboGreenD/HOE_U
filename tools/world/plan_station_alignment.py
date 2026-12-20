@@ -1,9 +1,4 @@
-"""Plan smooth, platform-parallel station approaches without touching Unreal.
-
-Every corrected branch is rebuilt outward from its dock. The platform itself is
-straight; a cubic transition joins an unchanged downstream anchor. Both directions
-remain exact mirrors and all shared endpoints retain their original coordinates.
-"""
+"""Archived East helpers. The old plan_station_alignment writer is disabled."""
 import json
 import math
 from pathlib import Path
@@ -230,42 +225,7 @@ def align(station, line):
 
 
 def main():
-    plan = json.loads(SOURCE.read_text(encoding="utf-8"))
-    audit = json.loads(AUDIT.read_text(encoding="utf-8"))
-    targets = {r["station"] for r in audit["results"] if r["max_error_cm"] > 100.0}
-    stations = {s["name"]: s for s in plan["stations"]}
-    rows = []
-    changed_sections = set()
-    for line in plan["lines"]:
-        if line["role"] != "platform" or line.get("station") not in targets:
-            continue
-        station = stations[line["station"]]
-        print("Planning " + station["name"], flush=True)
-        aligned, row = align(station, line)
-        old = line["points"]
-        reverse = next((r for r in plan["lines"] if r["role"] == "reverse" and
-                        math.dist(r["points"][0], old[-1]) < 0.01 and
-                        math.dist(r["points"][-1], old[0]) < 0.01 and
-                        all(math.dist(a, b) < 0.01 for a, b in zip(r["points"], reversed(old)))), None)
-        if reverse is None:
-            raise RuntimeError("Missing exact reverse for " + station["name"])
-        line["points"] = aligned
-        reverse["points"] = list(reversed(aligned))
-        line["station_aligned"] = True
-        reverse["station_aligned"] = True
-        changed_sections.update((line["section"], reverse["section"]))
-        rows.append(row)
-    if targets != {r["station"] for r in rows}:
-        raise RuntimeError("Not all six measured stations were aligned")
-    OUTPUT.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-    report = {"status": "planned_no_unreal_changes", "stations": len(rows),
-              "changed_directed_records": len(rows)*2, "unique_changed_sections": len(changed_sections),
-              "minimum_radius_m": MIN_RADIUS/100,
-              "all_endpoints_unchanged": all(r["outward_endpoints_unchanged"] for r in rows),
-              "all_grades_within_limit": all(r["whole_line_max_grade"] <= MAX_GRADE + 1e-6 for r in rows),
-              "results": rows}
-    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    raise RuntimeError('Retired East workflow: plan_station_alignment. Do not regenerate the obsolete Cradle data.')
 
 
 if __name__ == "__main__":

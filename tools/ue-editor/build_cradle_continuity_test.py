@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Build a disposable, partitioned continuity test map without touching Province_West.
-
-Run only after confirming that /Game/Developers/deamo/Cradle_Continuity_Test_v6 does not exist:
-  UnrealEditor-Cmd.exe HOE.uproject -ExecutePythonScript=".../build_cradle_continuity_test.py" -RenderOffscreen -SCCProvider=None -unattended
-
-This creates a NEW map plus test-only World Partition actors. It never opens, cleans,
-or saves the production Province_West map. It uses the same Cradle graybox data and
-E09 specialized terrain function so their geometric seam can be inspected in UE.
-"""
+"""Archived East helpers. The old build_cradle_continuity_test writer is disabled."""
 import os
 import sys
 
@@ -128,93 +120,7 @@ def e09_surface(e09, x, y):
 
 
 def build():
-    assets = unreal.EditorAssetLibrary
-    content_root = os.path.abspath(os.path.join(HERE, "..", "..", "HOE", "Content"))
-    package_rel = os.path.join("Developers", "deamo", TEST_NAME)
-    package_file = os.path.join(content_root, package_rel + ".umap")
-    layer_file = os.path.join(content_root, package_rel, "LandscapeTrack", "LI_Track.uasset")
-    external_actors = os.path.join(content_root, "__ExternalActors__", package_rel)
-    external_objects = os.path.join(content_root, "__ExternalObjects__", package_rel)
-    hlod_assets = [TEST_MAP + "_HLODLayer_Instanced", TEST_MAP + "_HLODLayer_Merged"]
-    physical_outputs = [
-        package_file,
-        layer_file,
-        os.path.join(content_root, "Developers", "deamo", TEST_NAME + "_HLODLayer_Instanced.uasset"),
-        os.path.join(content_root, "Developers", "deamo", TEST_NAME + "_HLODLayer_Merged.uasset"),
-        external_actors,
-        external_objects,
-    ]
-    asset_outputs = [TEST_MAP, LAYER_ASSET] + hlod_assets
-    if any(assets.does_asset_exist(path) for path in asset_outputs) or any(os.path.exists(path) for path in physical_outputs):
-        raise RuntimeError("Refusing to overwrite any existing test output: " + TEST_MAP)
-
-    water_path = "/Game/HOE/Art/Environment/Ashwood/Materials/MI_Dress_LakeWater"
-    for path in (CRADLE_MATERIAL, water_path, "/Engine/BasicShapes/Plane"):
-        if not assets.does_asset_exist(path):
-            raise RuntimeError("Required existing test dependency is missing: " + path)
-    material, water, plane = (require_asset(path) for path in (CRADLE_MATERIAL, water_path, "/Engine/BasicShapes/Plane"))
-    for method in ("heights", "carves", "bridges", "tunnels"):
-        if not callable(getattr(cradle.Sketch, method, None)):
-            raise RuntimeError("Cradle terrain API is incomplete: Sketch." + method)
-
-    # Build and validate all CPU-side terrain/tracks before creating any test package.
-    e09 = east_terrain.Terrain()
-    grid = e09.grid
-    sketch = cradle.Sketch((grid.x0, grid.y0, grid.x0 + grid.size[0], grid.y0 + grid.size[1]))
-    heights = sketch.heights(
-        lambda x, y: e09_surface(e09, x, y), integrate_e09=True, e09_blend_cm=cradle.E09_BLEND_CM
-    )
-    strokes = [
-        nature.stroke(line["pts"], 1700.0 if line["main"] else 1200.0, 0.9)
-        for line in sketch.lines
-    ]
-    strokes.extend(nature.stroke(line, 420.0) for line in e09.roads)
-    strokes.extend(nature.stroke(line, 600.0, 0.8) for line in e09.rails.values())
-    carves = make_combined_carves(sketch, e09)
-    log("grid=%dx%d, unified terrain samples=%d, carves=%d, track strokes=%d" % (sketch.gw, sketch.gh, len(heights), len(carves), len(strokes)))
-
-    levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-    if not levels.new_level(TEST_MAP, True):
-        raise RuntimeError("Could not create isolated World Partition test map: " + TEST_MAP)
-    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-    if not world:
-        raise RuntimeError("Editor did not return the new test world")
-    if not unreal.HoeWorldBuilderLibrary.set_streaming_grid(world, 51200, 102400):
-        raise RuntimeError("Could not configure the canonical 512 m / 1024 m streaming grid")
-    actor_subsystem = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    add_test_lighting()
-    add_test_sea(actor_subsystem, sketch, plane, water)
-
-    land = unreal.HoeWorldBuilderLibrary.create_landscape(
-        world,
-        material,
-        LAYER_ASSET,
-        make_cradle_grid(sketch),
-        heights,
-        carves,
-        strokes,
-    )
-    if not land:
-        raise RuntimeError("Unified Cradle/E09 test landscape creation failed")
-    land.set_actor_label("TEST_Landscape_Cradle_E09_Continuous")
-    landscape_actors = actor_subsystem.get_all_level_actors()
-    landscape_roots = [a for a in landscape_actors if isinstance(a, unreal.Landscape)]
-    landscape_proxies = [a for a in landscape_actors if isinstance(a, unreal.LandscapeProxy)]
-    if len(landscape_roots) != 1 or landscape_roots[0].get_actor_label() != "TEST_Landscape_Cradle_E09_Continuous":
-        raise RuntimeError("Continuity test must contain exactly one root Landscape actor")
-    log("one root Landscape; World Partition landscape proxies=%d" % max(0, len(landscape_proxies) - 1))
-
-    # Save only the isolated LayerInfo and current test level. Do not save every
-    # dirty package: the project's startup map is Province_West.
-    layer_info = assets.load_asset(LAYER_ASSET)
-    if not layer_info or not assets.save_loaded_asset(layer_info, False):
-        raise RuntimeError("Could not save isolated test LayerInfo: " + LAYER_ASSET)
-    if not levels.save_current_level():
-        raise RuntimeError("Could not save the isolated continuity test map")
-    if not assets.does_asset_exist(TEST_MAP) or not assets.does_asset_exist(LAYER_ASSET):
-        raise RuntimeError("Saved test map or Landscape LayerInfo is not registered")
-    log("saved isolated unified Landscape map: " + TEST_MAP)
-    log("one heightfield contains Cradle and specialized E09 terrain, with a test-only sea surface; production map was not targeted")
+    raise RuntimeError('Retired East workflow: build_cradle_continuity_test. Do not regenerate the obsolete Cradle data.')
 
 
 if __name__ == "__main__":
