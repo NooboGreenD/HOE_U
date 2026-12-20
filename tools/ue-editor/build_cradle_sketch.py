@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Migrate the two old east Landscape families to one production Cradle Landscape.
-
-Run UE closed except for this process. Requires HOE_CRADLE_ALLOW_REBUILD=1
-and HOE_CRADLE_BACKUP pointing to a SHA-256-verified snapshot of Province_West.
-There is no test map and no broad coordinate-based actor cleanup. Preserve the
-west, islands, specialized E09 actors and the map sheets. Migrate exactly once;
-repeat against the original snapshot, not an already integrated map.
-"""
+"""Legacy East helpers. The old production writer has been retired."""
 import hashlib
 import json
 import math
@@ -325,80 +318,7 @@ def carve(points):
 
 
 def build():
-    if os.environ.get("HOE_CRADLE_ALLOW_REBUILD") != "1" or not os.environ.get("HOE_CRADLE_BACKUP"):
-        raise RuntimeError("Set HOE_CRADLE_ALLOW_REBUILD=1 and HOE_CRADLE_BACKUP to the verified Province_West backup")
-    # No packages are written until both source data and the saved world match expectations.
-    s, east, h = pipeline.prepare()
-    report = pipeline.audit(s, h)
-    log(f"source PASS: {len(report['provinces'])} provinces; {len(report['source_seams'])} boundaries; grid {s.gw}x{s.gh}")
-    world, levels, actors, packages = open_production(include_markers=True)
-    old_cradle, old_east, landscape_actors, walls, markers = migration_targets(s, actors)
-    district = unique(actors, "Districts_Cradle", unreal.HoeDistrictMap)
-    east_map = unique(actors, "Districts_East", unreal.HoeDistrictMap)
-    sea = unique(actors, "Sea", unreal.StaticMeshActor)
-    rollback = verified_backup(os.environ["HOE_CRADLE_BACKUP"], landscape_actors + walls + markers + [district, east_map], packages)
-    report["backup"] = str(rollback)
-    (sea_center, sea_extent) = sea.get_actor_bounds(False)
-    if any(lo < q - size or hi > q + size for lo, hi, q, size in zip((s.x0, s.y0), (s.x0 + s.size[0], s.y0 + s.size[1]),
-                                                                   (sea_center.x, sea_center.y), (sea_extent.x, sea_extent.y))):
-        raise RuntimeError("The existing sea must cover the complete Cradle terrain")
-    if math.dist(xyz(old_east.get_actor_location())[:2], (east.grid.x0, east.grid.y0)) > 1.0:
-        raise RuntimeError("Saved E09 is not at its canonical atlas origin")
-    report["saved_e09_before"] = inspect_landscape(old_east, east.grid.nx, east.grid.ny, allow_limits=True)
-    report["retired_landscape_packages"] = [packages[a.get_path_name()] for a in landscape_actors]
-    report["retired_walls"] = [a.get_actor_label() for a in walls]
-    report["replaced_generated_props"] = len(markers)
-    report["original_touched_actor_packages"] = [packages[a.get_path_name()] for a in landscape_actors + walls + markers + [district, east_map]]
-    lib = unreal.HoeWorldBuilderLibrary
-    # Store samples from the actual edited source before replacing it, including its harbor and valleys.
-    samples = [xy for row in be.es.build(east) for xy in [row.origin]]
-    report["e09_edited_probes_cm"] = [[list(xy), z] for xy, z in zip(samples, lib.sample_saved_landscape(old_east, [unreal.Vector2D(*p) for p in samples])) if math.isfinite(z)]
-    # These assets are new, never regenerate the materials shared with v3–v6 or alter the old E09 assets.
-    for path in (MATERIAL_DIR + MATERIAL_NAME, MATERIAL_DIR + COLOR_NAME, LAYER_ASSET):
-        if unreal.EditorAssetLibrary.does_asset_exist(path):
-            raise RuntimeError("Migration output already exists: " + path)
-    material = ground_material(s, color_texture(s, h, COLOR_NAME, east=east), MATERIAL_NAME)
-    if not material:
-        raise RuntimeError("Integrated terrain material not created")
-    carves = [carve(points) for points in s.carves()]
-    strokes = [nature.stroke(line["pts"], 1700.0 if line["main"] else 1200.0, 0.9) for line in s.lines]
-    land = lib.create_landscape_with_detail(world, material, LAYER_ASSET, grid(s, production=True), h, carves,
-                                           strokes, old_east, list(s.detail_weights), list(s.detail_fallback))
-    if not land:
-        raise RuntimeError("UE failed to make the integrated Landscape; old actors were not removed")
-    land.set_actor_label(ROOT_LABEL)
-    land.set_folder_path("Cradle/Terrain")
-    report["pre_save_landscape"] = inspect_landscape(land, s.nx * 2, s.ny * 2)
-    if report["pre_save_landscape"]["max_height_cm"] < pipeline.LEGACY_CEILING_CM:
-        raise RuntimeError("The old E01 ceiling remains in the built surface")
-    log(f"one fine grid: {report['pre_save_landscape']}")
-    # No global deletion/bulk dirty save. Only retire the proven superseded pieces once the new mesh passes.
-    for a in sorted(landscape_actors, key=lambda a: isinstance(a, unreal.Landscape)) + walls + markers:
-        if not base.actors.destroy_actor(a):
-            raise RuntimeError("Could not retire backed-up actor: " + a.get_path_name())
-    # Reapply the existing Cradle survey props to the corrected heightfield, not the E09 game actors.
-    build_bridges(s)
-    mark_points = [p for st in s.stations for p in (st["at"], (st["at"][0] + 30000, st["at"][1] - 12000))]
-    ground_z = dict(zip(mark_points, lib.sample_saved_landscape(land, [unreal.Vector2D(*p) for p in mark_points])))
-    build_marks(s, lambda x, y: ground_z[x, y])
-    district.modify()
-    district.set_editor_property("map_title", "Колыбель")
-    install_province_grids(district, east_map, s.x0, s.y0, s.gw, s.gh, s.code)
-    layer = unreal.EditorAssetLibrary.load_asset(LAYER_ASSET)
-    if not layer or not unreal.EditorAssetLibrary.save_loaded_asset(layer, False):
-        raise RuntimeError("Cannot save the dedicated Track layer")
-    report["world"] = world.get_path_name()
-    report["root"] = land.get_path_name()
-    report["xy_quad_cm"] = cs.QUAD / 2
-    report["components_xy"] = [s.nx * 2, s.ny * 2]
-    report["scale_z"] = land.get_actor_scale3d().z
-    report["origin_z_cm"] = land.get_actor_location().z
-    if not levels.save_current_level():
-        raise RuntimeError("Failed to save Province_West and its World Partition actors")
-    path = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir())) / "Reports" / "cradle_integration_build.json"
-    with path.open("x", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2)
-    log(f"saved {MAP} with {ROOT_LABEL}; report={path}")
+    raise RuntimeError("Legacy East generation retired. Do not reapply build_cradle_sketch to Province_West.")
 
 
 if __name__ == "__main__":

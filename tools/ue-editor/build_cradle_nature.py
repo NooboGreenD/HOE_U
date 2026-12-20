@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Runtime PCG flora for E01-E08 and E10-E15 on the saved unified landscape.
-
-Creates only BM_Cradle_Nature, PCG_Cradle_Nature and Nature_Cradle. Existing
-BM_East / PCG_East_Nature, E09, the West and all settlement actors are preserved.
-The biome map uses the actual saved landscape and excludes railway geometry,
-roads, buildings, fields, rivers, lakes, the Oko shore and the Rift.
-"""
+"""Legacy East helpers. The old production writer has been retired."""
 import json
 import math
 import sys
@@ -173,54 +167,7 @@ def make_layers():
 
 
 def main():
-    world = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
-    if not world or world.get_path_name().split(".")[0] != MAP:
-        raise RuntimeError("Open Province_West before building Cradle flora")
-    base.actors = u.get_editor_subsystem(u.EditorActorSubsystem)
-    current = base.actors.get_all_level_actors()
-    networks = [a for a in current if isinstance(a, u.HoeRailNetwork) and a.get_actor_label() == "RailNetwork_West"]
-    if len(networks) != 1 or len(networks[0].get_editor_property("lines")) != 188:
-        raise RuntimeError("The verified 188-record railway is not loaded")
-    t = cs.Sketch()
-    heights = t.heights()
-    if len(heights) != t.gw * t.gh:
-        raise RuntimeError("The Cradle height field is incomplete")
-    plans = json.loads((SAVED / "HoeEastSettlementPlan.json").read_text(encoding="utf-8"))["plans"]
-    if len(plans) != 28:
-        raise RuntimeError("All 28 settlement plans are required for exclusion masks")
-    forest, kinds, water = cover_and_biomes(t, heights)
-    blocks = obstacles(t, networks[0], plans)
-    report = {"status": "preflight", "provinces": PROVINCES, "grid": [t.gw, t.gh],
-              "obstacle_strokes": len(blocks), "biome_cells": dict(Counter(PROVINCES[k] if 0 <= k < len(PROVINCES) else "outside_or_water" for k in kinds)),
-              "forested_cells": sum(v > 0.22 for v in forest), "layers": len(make_layers()),
-              "preserved": ["BM_East", "PCG_East_Nature", "E09", "BM_West", "PCG_West_Nature"]}
-    (SAVED / "HoeCradleNaturePreflight.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    u.log("HOE_CRADLE_NATURE_PREFLIGHT " + json.dumps(report, ensure_ascii=False))
-
-    nature.AREA = t
-    nature.DIR = DIR
-    # Production Cradle uses 16 m quads: its 96 m biome samples are upsampled
-    # six times, unlike the three-times 8 m West grid. Match the saved landscape.
-    cradle_grid = nature.grid()
-    cradle_grid.set_editor_property("upsample", cs.UPSAMPLE * 2)
-    cradle_grid.set_editor_property("quad_cm", cs.QUAD / 2)
-    factory = u.DataAssetFactory()
-    factory.set_editor_property("data_asset_class", u.HoeBiomeMap)
-    biome = base.eal.load_asset(MAP_ASSET) if base.eal.does_asset_exist(MAP_ASSET) else u.AssetToolsHelpers.get_asset_tools().create_asset("BM_Cradle_Nature", DIR, u.HoeBiomeMap, factory)
-    if not biome or not u.HoeWorldBuilderLibrary.fill_biome_map(world, biome, cradle_grid, forest, blocks, kinds, water):
-        raise RuntimeError("Cannot fill the separate Cradle biome map")
-    if not base.eal.save_loaded_asset(biome, False):
-        raise RuntimeError("Cannot save BM_Cradle_Nature")
-    graph = nature.build_graph(biome, GRAPH_ASSET, make_layers())
-    if not u.get_editor_subsystem(u.LevelEditorSubsystem).save_current_level():
-        raise RuntimeError("Cannot save the flora recovery point")
-    nature.place_volume(graph, VOLUME_LABEL, (t.x0, t.y0, t.size[0], t.size[1]))
-    if not u.EditorLoadingAndSavingUtils.save_dirty_packages(True, True):
-        raise RuntimeError("Cannot save Cradle nature assets and volume")
-    report.update(status="editor_installed", biome_map=MAP_ASSET, graph=GRAPH_ASSET, volume=VOLUME_LABEL,
-                  runtime_status="not_playtested")
-    (SAVED / "HoeCradleNatureInstall.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    u.log("HOE_CRADLE_NATURE_INSTALLED " + json.dumps({"provinces": len(PROVINCES), "layers": len(make_layers()), "obstacles": len(blocks)}))
+    raise RuntimeError("Legacy East generation retired. Do not reapply build_cradle_nature to Province_West.")
 
 
 if __name__ == "__main__":
