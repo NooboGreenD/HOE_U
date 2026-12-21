@@ -76,6 +76,10 @@
 		{
 			"Name": "AllToolsets",
 			"Enabled": true
+		},
+		{
+			"Name": "MedievalVillage",
+			"Enabled": false
 		}
 	]
 }
