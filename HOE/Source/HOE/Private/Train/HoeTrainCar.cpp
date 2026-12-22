@@ -1,5 +1,6 @@
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
+#include "HoeET40.h"
 #include "Visual/HoeArtKit.h"
 #include "Visual/HoePaletteHelper.h"
 #include "Visual/HoeSmokeTrailComponent.h"
@@ -83,6 +84,11 @@ float AHoeTrainCar::GetHalfLengthCm(int32 RoleIndex)
 	return (RoleIndex == LocomotiveRole) ? 950.0f : (RoleIndex == TenderRole) ? 400.0f : CarHalfLengthCm;
 }
 
+float AHoeTrainCar::GetHalfLengthCm() const
+{
+	return HoeET40::Active(OwningSegment) ? HoeET40::Pitch(CarRoleIndex)*.5f : GetHalfLengthCm(CarRoleIndex);
+}
+
 void AHoeTrainCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
@@ -159,6 +165,12 @@ void AHoeTrainCar::OnRep_CarRoleIndex()
 void AHoeTrainCar::OnRep_OwningSegment()
 {
 	RefreshTickDependency();
+	// The segment reference may be mapped a frame after CarRoleIndex on clients.
+	if (HasActorBegunPlay() && HoeET40::Active(OwningSegment))
+	{
+		ApplyCarRoleConfig();
+		RefreshKitVisual();
+	}
 }
 
 void AHoeTrainCar::RefreshTickDependency()
@@ -175,6 +187,24 @@ void AHoeTrainCar::RefreshKitVisual()
 	if (KitVisual)
 	{
 		KitVisual->DestroyComponent();
+	}
+	if (HoeET40::Active(OwningSegment))
+	{
+		KitVisual = nullptr;
+		if (GetNetMode() == NM_DedicatedServer) return;
+		UStaticMesh* Body = HoeET40::Mesh(HoeET40::Shell(CarRoleIndex));
+		if (!ensure(Body)) return;
+		KitVisual = NewObject<UStaticMeshComponent>(this, NAME_None, RF_Transient);
+		KitVisual->SetMobility(EComponentMobility::Movable);
+		KitVisual->SetStaticMesh(Body);
+		KitVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		KitVisual->SetGenerateOverlapEvents(false);
+		KitVisual->SetCanEverAffectNavigation(false);
+		KitVisual->SetupAttachment(RootComponent);
+		KitVisual->RegisterComponent();
+		for (UStaticMeshComponent* Part : Parts) Part->SetVisibility(false);
+		BuildRunningGear();
+		return;
 	}
 	const TCHAR* ContinentalMesh = nullptr;
 	switch (CarRoleIndex)
@@ -253,9 +283,10 @@ void AHoeTrainCar::BuildRunningGear()
 	Rods.Reset();
 	DrawnRolledCm = -1.0;
 
-	auto AddWheels = [this](const TCHAR* MeshName, float RadiusCm, TArray<float> AxlesX)
+	const bool bCity = HoeET40::Active(OwningSegment);
+	auto AddWheels = [this](const TCHAR* MeshName, float RadiusCm, TArray<float> AxlesX, bool bOuter = false)
 	{
-		UStaticMesh* Mesh = FHoeArtKit::Load(GetWorld(), MeshName);
+		UStaticMesh* Mesh = bOuter ? HoeET40::Mesh(MeshName) : FHoeArtKit::Load(GetWorld(), MeshName);
 		if (!Mesh)
 		{
 			return;
@@ -283,7 +314,13 @@ void AHoeTrainCar::BuildRunningGear()
 	if (CarRoleIndex == LocomotiveRole)
 	{
 		AddWheels(TEXT("SM_Kit_WheelDriver"), DriverRadiusCm, { -330.0f, MiddleDriverX, MainDriverX });
-		AddWheels(TEXT("SM_Kit_WheelPilot"), 50.0f, { 550.0f, 720.0f, -620.0f, -780.0f });
+		TArray<float> Pilots = bCity ? TArray<float>{ -1400.f, -1224.f, -1048.f, 1048.f, 1224.f, 1400.f } : TArray<float>{ 550.f, 720.f, -620.f, -780.f };
+		AddWheels(TEXT("SM_Kit_WheelPilot"), 50.0f, Pilots);
+		if (bCity)
+		{
+			AddWheels(TEXT("Driver"), DriverRadiusCm, { -330.f, MiddleDriverX, MainDriverX }, true);
+			AddWheels(TEXT("Pilot"), 50.f, Pilots, true);
+		}
 		for (const TCHAR* RodName : { TEXT("SM_Kit_SideRod"), TEXT("SM_Kit_SideRod"), TEXT("SM_Kit_MainRod"), TEXT("SM_Kit_MainRod") })
 		{
 			if (UStaticMeshComponent* Rod = FHoeArtKit::Dress(this, RootComponent, RodName, FTransform::Identity, {}))
@@ -312,11 +349,22 @@ void AHoeTrainCar::BuildRunningGear()
 			Headlight->SetCastShadows(false);
 			Headlight->RegisterComponent();
 		}
+		if (bCity && Smoke && Headlight)
+		{
+			Smoke->SetRelativeLocation(FVector(460, 0, 2410));
+			Headlight->SetRelativeLocationAndRotation(FVector(1575, 0, 1285), FRotator(-9, 0, 0));
+			Headlight->SetIntensity(21000.f);
+			Headlight->SetAttenuationRadius(22000.f);
+		}
 	}
 	else
 	{
-		const float BogieX = (CarRoleIndex == TenderRole) ? 230.0f : 544.0f;
-		AddWheels(TEXT("SM_Kit_WheelBogie"), 36.0f, { -BogieX - 85.0f, -BogieX + 85.0f, BogieX - 85.0f, BogieX + 85.0f });
+		const float BogieX = bCity ? HoeET40::Pitch(CarRoleIndex)*.34f : ((CarRoleIndex == TenderRole) ? 230.0f : 544.0f);
+		TArray<float> Axles = { -BogieX - 85.0f, -BogieX + 85.0f, BogieX - 85.0f, BogieX + 85.0f };
+		// Reserve space for the transverse boarding steps on the power tender.
+		if (bCity && CarRoleIndex == TenderRole) { Axles[2] = 192.f; Axles[3] = 362.f; }
+		AddWheels(TEXT("SM_Kit_WheelBogie"), 36.f, Axles);
+		if (bCity) AddWheels(TEXT("OuterWheel"), 36.f, Axles, true);
 	}
 	UpdateRunningGear();
 }
@@ -350,7 +398,8 @@ void AHoeTrainCar::UpdateRunningGear()
 		{
 			// Палец правой стороны сдвинут на четверть оборота, как у настоящего паровоза.
 			const float A = Angle + Side * UE_HALF_PI;
-			const float Y = Side ? 158.0f : -158.0f;
+			const float RodOffset = HoeET40::Active(OwningSegment) ? 228.f : 158.f;
+			const float Y = Side ? RodOffset : -RodOffset;
 			const FVector Pin(CrankCm * FMath::Cos(A), Y, RailTopCm + DriverRadiusCm + CrankCm * FMath::Sin(A));
 			Rods[Side]->SetRelativeLocation(Pin + FVector(MiddleDriverX, 0.0f, 0.0f));
 			const FVector MainPin = Pin + FVector(MainDriverX, Side ? 12.0f : -12.0f, 0.0f);
@@ -384,7 +433,9 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 		}
 	};
 
-	constexpr float L = CarHalfLengthCm;
+	const bool bCity = HoeET40::Active(OwningSegment);
+	const int32 CoachCount = bCity ? HoeET40::Coaches : NumCars;
+	const float L = bCity ? (HoeET40::Pitch(CarRoleIndex) - HoeET40::Joint) * .5f : CarHalfLengthCm;
 	constexpr float W = CarHalfWidthCm;
 	constexpr float D1 = DeckHeightCm;
 	constexpr float D2 = UpperDeckHeightCm;
@@ -392,7 +443,38 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 	const EHoePaletteSwatch Brass = EHoePaletteSwatch::WornBrass;
 	const EHoePaletteSwatch Timber = EHoePaletteSwatch::TarredTimber;
 
-	if (CarRoleIndex == LocomotiveRole)
+	if (bCity && (CarRoleIndex == LocomotiveRole || CarRoleIndex == TenderRole))
+	{
+		const bool bCab = CarRoleIndex == LocomotiveRole;
+		AddBox(FVector(-L, -W, 84), FVector(bCab ? L : 435, W, D1), Timber);
+		if (!bCab) AddBox(FVector(435,-110,84), FVector(L,110,D1), Timber);
+		for (const int32 Side : {-1,1})
+		{
+			const float Y = Side * (W - 10);
+			AddBox(FVector(-L,Y-10,D1),FVector(bCab ? L : 435,Y+10,410),Steel);
+			AddBox(FVector(-L,Side*173-83,D1),FVector(-L+18,Side*173+83,410),Steel);
+			AddBox(FVector(-L-231,Side*96-5,D1),FVector(-L,Side*96+5,213),Brass);
+			if (!bCab)
+			{
+				for (int32 Step=0; Step<3; ++Step)
+				{
+					const float Cy=Side*(135+50*Step);
+					AddBox(FVector(435,Cy-25,68-24*Step),FVector(L,Cy+25,86-24*Step),Steel);
+				}
+			}
+			// Pipe runs alongside a 2.2 m clear central aisle.
+			AddBox(FVector(-L+22,Side*175-65,D1),FVector(bCab ? 830 : 410,Side*175+65,405),Steel);
+		}
+		AddBox(FVector(-L-270,-96,92), FVector(-L,96,109),Steel);
+		AddBox(FVector(-L,-W,410),FVector(L,W,677),Steel);
+		if (bCab)
+		{
+			AddBox(FVector(1220,-240,D1),FVector(L,240,240),Steel);
+			AddBox(FVector(1610,-240,240),FVector(L,240,410),Steel);
+			AddBox(FVector(1035,98,D1),FVector(1104,158,160),Timber);
+		}
+	}
+	else if (CarRoleIndex == LocomotiveRole)
 	{
 		constexpr float F = CabFloorCm;
 		AddBox(FVector(-470, -195, 40), FVector(950, 195, 243), Steel);      // рама и мостики
@@ -495,17 +577,17 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 			const float X0 = (End > 0.0f) ? L - 16 : -L;
 			AddBox(FVector(X0, -W, D1), FVector(X0 + 16, -90, D2 - 20), Wall);
 			AddBox(FVector(X0, 90, D1), FVector(X0 + 16, W, D2 - 20), Wall);
-			if (End < 0.0f && CarRoleIndex == NumCars - 1)
+			if (End < 0.0f && CarRoleIndex == CoachCount - 1)
 			{
 				AddBox(FVector(X0, -90, D1), FVector(X0 + 16, 90, D1 + 110), Brass);
 			}
 		}
 
 		// Переход в следующий вагон. Нахлёст 12 см ниже пола: на дуге между вагонами не открывается щель.
-		if (CarRoleIndex < NumCars - 1)
+		if (CarRoleIndex < CoachCount - 1)
 		{
-			const float GapEnd = -L - CarGapCm;
-			AddBox(FVector(GapEnd - 12, -90, D1 - 14), FVector(-L, 90, D1 - 1), Steel);
+			const float GapEnd = -L - (bCity ? HoeET40::Joint : CarGapCm);
+			AddBox(FVector(GapEnd - (bCity ? 30 : 12), -90, D1 - 14), FVector(-L, 90, D1 - 1), Steel);
 			AddBox(FVector(GapEnd + 8, -98, D1), FVector(-L, -90, D1 + 105), Brass);
 			AddBox(FVector(GapEnd + 8, 90, D1), FVector(-L, 98, D1 + 105), Brass);
 		}
@@ -558,12 +640,17 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 		AddBox(FVector(-L, -W + 16, D2), FVector(-L + 16, W - 16, Roof), Wall);
 		AddBox(FVector(L - 16, -W + 16, D2), FVector(L, W - 16, Roof), Wall);
 		AddBox(FVector(-L, -W, Roof), FVector(L, W, Roof + 20), Brass);
-		if (GetStoreys(CarRoleIndex) == 3)
+		if (!bCity && GetStoreys(CarRoleIndex) == 3)
 		{
 			AddBox(FVector(-L + 60, -W + 20, Roof + 20), FVector(L - 60, W - 20, Roof + 290), Wall);
 		}
 	}
 
+	if (bCity)
+	{
+		AddBox(FVector(-L,-730,780),FVector(L,730,860),Steel);
+		AddBox(FVector(-L+60,-566,860),FVector(L-60,566,1735),Steel);
+	}
 	for (int32 Index = Used; Index < Parts.Num(); ++Index)
 	{
 		if (Parts[Index])
@@ -577,9 +664,10 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 	if (Interior && World && !HasAnyFlags(RF_ClassDefaultObject))
 	{
 		UStaticMesh* Mesh = nullptr;
-		if (CarRoleIndex >= 0 && CarRoleIndex < NumCars)
+		if (CarRoleIndex >= 0 && CarRoleIndex < CoachCount)
 		{
-			const FString Name = FString::Printf(TEXT("SM_Kit_TrainIn_%02d"), CarRoleIndex);
+			const int32 Fitout = CarRoleIndex < NumCars ? CarRoleIndex : 4 + (CarRoleIndex - 4) % (NumCars - 4);
+			const FString Name = FString::Printf(TEXT("SM_Kit_TrainIn_%02d"), Fitout);
 			Mesh = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/HOE/Art/Kit/Meshes/%s.%s"), *Name, *Name), nullptr, LOAD_NoWarn | LOAD_Quiet);
 		}
 		Interior->SetStaticMesh(Mesh);
@@ -590,18 +678,18 @@ void AHoeTrainCar::ApplyCarRoleConfig()
 	const bool bEngine = CarRoleIndex == LocomotiveRole;
 	if (CabinLantern)
 	{
-		CabinLantern->SetVisibility(bEngine || CarRoleIndex < NumCars || CarRoleIndex == LocalCoachRole || IsContinentalPassenger(CarRoleIndex));
+		CabinLantern->SetVisibility(bCity || bEngine || CarRoleIndex < NumCars || CarRoleIndex == LocalCoachRole || IsContinentalPassenger(CarRoleIndex));
 		CabinLantern->SetLightColor(bEngine ? FLinearColor(1.0f, 0.30f, 0.07f) : CarRoleIndex == 1 ? FLinearColor(1.0f, 0.48f, 0.14f) : FLinearColor(1.0f, 0.64f, 0.24f));
 		if (bEngine)
 		{
-			CabinLantern->SetRelativeLocation(FVector(-625.0f, -55.0f, CabFloorCm + 70.0f));
+			CabinLantern->SetRelativeLocation(bCity ? FVector(1140,-65,308) : FVector(-625.0f, -55.0f, CabFloorCm + 70.0f));
 			CabinLantern->SetIntensity(2600.0f);
 			CabinLantern->SetAttenuationRadius(520.0f);
 		}
 	}
 	if (UpperLantern)
 	{
-		UpperLantern->SetVisibility(bEngine || CarRoleIndex < NumCars);
+		UpperLantern->SetVisibility(bEngine || CarRoleIndex < CoachCount);
 		if (bEngine)
 		{
 			UpperLantern->SetRelativeLocation(FVector(-640.0f, 20.0f, CabFloorCm + 175.0f));

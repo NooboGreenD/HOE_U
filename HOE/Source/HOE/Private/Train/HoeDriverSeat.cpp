@@ -5,6 +5,7 @@
 #include "Security/HoeAntiCheatSubsystem.h"
 #include "Train/HoeTrainCar.h"
 #include "Train/HoeTrainSegment.h"
+#include "HoeET40.h"
 
 #include "Components/CapsuleComponent.h"
 #include "Components/SceneComponent.h"
@@ -47,7 +48,7 @@ void AHoeDriverSeat::AttachToEngine(AHoeTrainSegment& InTrain, AHoeTrainCar& Eng
 {
 	TrainSegment = &InTrain;
 	AttachToActor(&Engine, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-	SetActorRelativeLocation(FVector(-650.0f, 128.0f, AHoeTrainCar::CabFloorCm));
+	SetActorRelativeLocation(HoeET40::Active(&InTrain) ? FVector(1070,128,110) : FVector(-650.0f, 128.0f, AHoeTrainCar::CabFloorCm));
 	AddTickPrerequisiteActor(&InTrain);
 	AddTickPrerequisiteActor(&Engine);
 }
@@ -56,6 +57,17 @@ AHoeDriverSeat* AHoeDriverSeat::FindUnder(const AActor* Character)
 {
 	AHoeDriverSeat* Seat = Character ? Cast<AHoeDriverSeat>(Character->GetAttachParentActor()) : nullptr;
 	return Seat && Seat->Driver == Character ? Seat : nullptr;
+}
+
+float AHoeDriverSeat::GetCameraArm() const
+{
+	return bOutsideView ? (HoeET40::Active(TrainSegment) ? 3690.f : 1150.f) : 30.f;
+}
+
+FVector AHoeDriverSeat::GetCameraOffset() const
+{
+	if (!bOutsideView) return FVector(0,16,88);
+	return HoeET40::Active(TrainSegment) ? FVector(0,1450,2110) : FVector(0,330,520);
 }
 
 bool AHoeDriverSeat::CanInteract(const APawn* Interactor) const
@@ -71,6 +83,11 @@ bool AHoeDriverSeat::CanInteract(const APawn* Interactor) const
 	// Только изнутри кабины: сквозь борт сесть нельзя.
 	const AActor* Engine = GetAttachParentActor();
 	const FVector Local = Engine ? Engine->GetActorTransform().InverseTransformPosition(Interactor->GetActorLocation()) : FVector::ZeroVector;
+	if (HoeET40::Active(TrainSegment))
+	{
+		return !Interactor->GetAttachParentActor() && Local.X > 840. && Local.X < 1220. && FMath::Abs(Local.Y)<225.
+			&& Local.Z > AHoeTrainCar::DeckHeightCm && Local.Z < AHoeTrainCar::DeckHeightCm + 260.;
+	}
 	return !Interactor->GetAttachParentActor() && Local.X > -960.0 && Local.X < -450.0 && FMath::Abs(Local.Y) < 190.0
 		&& Local.Z > AHoeTrainCar::CabFloorCm && Local.Z < AHoeTrainCar::CabFloorCm + 260.0;
 }

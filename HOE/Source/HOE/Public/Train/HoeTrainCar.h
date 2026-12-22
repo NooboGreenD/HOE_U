@@ -56,7 +56,7 @@ public:
 	/** Этажность вагона: 2 или 3. */
 	static int32 GetStoreys(int32 RoleIndex);
 	static float GetHalfLengthCm(int32 RoleIndex);
-	float GetHalfLengthCm() const { return GetHalfLengthCm(CarRoleIndex); }
+	float GetHalfLengthCm() const;
 
 	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 	virtual void Tick(float DeltaTime) override;

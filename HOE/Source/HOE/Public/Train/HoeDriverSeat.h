@@ -39,8 +39,8 @@ public:
 
 	/** Вид машиниста: длина штанги камеры и сдвиг. */
 	bool IsOutsideView() const { return bOutsideView; }
-	float GetCameraArm() const { return bOutsideView ? 1150.0f : 30.0f; }
-	FVector GetCameraOffset() const { return bOutsideView ? FVector(0.0, 330.0, 520.0) : FVector(0.0, 16.0, 88.0); }
+	float GetCameraArm() const;
+	FVector GetCameraOffset() const;
 
 protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;

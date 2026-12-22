@@ -15,6 +15,28 @@ namespace
 {
 	/** Бюджет активных интерактивов на зону (docs/06 §6). */
 	constexpr int32 MaxActiveInteractables = 24;
+
+	// Props on tables and seats behind walls shouldn't steal the interaction prompt.
+	bool WithinFurnitureReach(const AHoeInteractable& Target, const FVector& From)
+	{
+		const bool bPickup = Target.ActorHasTag(TEXT("LooseBrass"));
+		if (!bPickup && !Target.ActorHasTag(TEXT("RoomSeat")))
+		{
+			return true;
+		}
+		const FVector Point = Target.GetActorLocation();
+		const double Dz = From.Z - Point.Z;
+		if (FVector::DistSquared2D(From, Point) > FMath::Square(bPickup ? 152.0 : 168.0)
+			|| (bPickup ? FMath::Abs(Dz) > 85.0 : (Dz < 20.0 || Dz > 170.0)))
+		{
+			return false;
+		}
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(HoeFurnitureReach), true, &Target);
+		const FVector Eye = From + FVector(0, 0, 50);
+		const FVector Aim = Point + FVector(0, 0, bPickup ? 12 : 98);
+		// PCG volumes are WorldStatic too. Only a visibility blocker occludes the furniture.
+		return Target.GetWorld() && !Target.GetWorld()->LineTraceTestByChannel(Eye, Aim, ECC_Visibility, Params);
+	}
 }
 
 // --- AHoeInteractable -------------------------------------------------------
@@ -28,6 +50,10 @@ void AHoeInteractable::BeginPlay()
 {
 	Super::BeginPlay();
 	RegisterInWorld();
+	if (ActorHasTag(TEXT("LooseBrass")))
+	{
+		return; // Authored tabletop mesh, not a full-size ore deposit.
+	}
 	ApplyGreyboxPalette();
 	FHoeArtKit::DressInteractable(this);
 }
@@ -165,7 +191,7 @@ void AHoeInteractable::UnregisterFromWorld()
 
 bool AHoeInteractable::CanInteract(const APawn* Interactor) const
 {
-	return bActive && !IsPendingKillPending();
+	return bActive && !IsPendingKillPending() && (!Interactor || WithinFurnitureReach(*this, Interactor->GetActorLocation()));
 }
 
 void AHoeInteractable::Interact(APawn* Interactor)
@@ -217,7 +243,7 @@ AHoeInteractable* UHoeInteractableRegistry::FindNearest(const FVector& From, flo
 		}
 
 		const float DistSq = FVector::DistSquared(From, Interactable->GetActorLocation());
-		if (DistSq < BestDistSq)
+		if (DistSq < BestDistSq && WithinFurnitureReach(*Interactable, From))
 		{
 			BestDistSq = DistSq;
 			Best = Interactable;

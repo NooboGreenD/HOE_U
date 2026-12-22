@@ -57,6 +57,10 @@ bool AHoeBench::CanInteract(const APawn* Interactor) const
 	}
 	// Со своего этажа, а не сквозь палубу.
 	const double Up = Interactor->GetActorLocation().Z - GetActorLocation().Z;
+	if (ActorHasTag(TEXT("SingleChair")))
+	{
+		return !Interactor->GetAttachParentActor() && Up > 20.0 && Up < 170.0 && !Sitters[Places / 2];
+	}
 	return !Interactor->GetAttachParentActor() && Up > 20.0 && Up < 170.0 && Sitters.ContainsByPredicate([](const ACharacter* Char) { return Char == nullptr; });
 }
 
@@ -74,6 +78,11 @@ void AHoeBench::Interact(APawn* Interactor)
 		return;
 	}
 	const FVector Local = GetActorTransform().InverseTransformPosition(Char->GetActorLocation());
+	if (ActorHasTag(TEXT("SingleChair")))
+	{
+		SeatAt(*Char, Places / 2);
+		return;
+	}
 	int32 Best = INDEX_NONE;
 	for (int32 i = 0; i < Places; ++i)
 	{
@@ -167,7 +176,29 @@ void AHoeBench::Unseat(ACharacter* Char, int32 Index)
 		if (bHere && (!Health || Health->IsAlive()))
 		{
 			const double Half = Char->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-			Char->SetActorLocationAndRotation(GetActorTransform().TransformPosition(PlaceAt(Index) + FVector(StandAheadCm, 0.0, Half + 3.0)),
+			FVector Exit = PlaceAt(Index) + FVector(StandAheadCm, 0.0, Half + 3.0);
+			if (ActorHasTag(TEXT("RoomSeat")))
+			{
+				// Face the table while seated, then stand in the aisle. Never step into the tabletop.
+				const double Sign = ActorHasTag(TEXT("TableSeat")) ? -1.0 : 1.0;
+				const FCollisionShape Capsule = FCollisionShape::MakeCapsule(Char->GetCapsuleComponent()->GetScaledCapsuleRadius(), Half);
+				FCollisionQueryParams Query(SCENE_QUERY_STAT(HoeSeatExit), false, Char);
+				Query.AddIgnoredActor(this);
+				Exit = PlaceAt(Index) + FVector(0, 0, Half + 3.0);
+				for (const FVector& Offset : {FVector(90 * Sign,0,0), FVector(87 * Sign,72,0),
+					FVector(87 * Sign,-72,0), FVector(0,94,0), FVector(0,-94,0)})
+				{
+					const FVector Goal = GetActorTransform().TransformPosition(Exit + Offset);
+					if (!GetWorld()->OverlapBlockingTestByChannel(Goal, FQuat::Identity, ECC_Pawn, Capsule, Query)
+						&& !GetWorld()->LineTraceTestByChannel(Char->GetActorLocation(), Goal, ECC_Pawn, Query)
+						&& GetWorld()->LineTraceTestByChannel(Goal, Goal - FVector(0,0,Half+35), ECC_Pawn, Query))
+					{
+						Exit += Offset;
+						break;
+					}
+				}
+			}
+			Char->SetActorLocationAndRotation(GetActorTransform().TransformPosition(Exit),
 				FRotator(0.0, GetActorRotation().Yaw, 0.0), false, nullptr, ETeleportType::TeleportPhysics);
 		}
 		UHoeAntiCheatSubsystem::NotifyLegalTeleport(Char, TEXT("Bench"));

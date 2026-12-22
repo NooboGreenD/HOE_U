@@ -1,4 +1,5 @@
 #include "Train/HoeRailNetwork.h"
+#include "HoeET40.h"
 #include "Train/HoeStationHub.h"
 #include "Visual/HoeArtKit.h"
 
@@ -460,6 +461,8 @@ void AHoeRailNetwork::BeginPlay()
 		return;
 	}
 
+	// West and East may share a level. East starts at section 200 (build_east.py).
+	UStaticMesh* Twin = HoeET40::West(GetWorld()) ? HoeET40::Mesh(TEXT("Gauge")) : nullptr;
 	// Полотно куском на 400 м: отсекается по частям и не тянет тени.
 	constexpr float SegmentCm = 120.0f;
 	constexpr int32 SegmentsPerMesh = 333;
@@ -497,7 +500,7 @@ void AHoeRailNetwork::BeginPlay()
 					Spline->GetLocationAtDistanceAlongSpline(Dist, ESplineCoordinateSpace::Local));
 			}
 			UInstancedStaticMeshComponent* Track = NewObject<UInstancedStaticMeshComponent>(this, NAME_None, RF_Transient);
-			Track->SetStaticMesh(TrackMesh);
+			Track->SetStaticMesh(Twin && Line.Section >= 0 && Line.Section < 200 ? Twin : TrackMesh);
 			Track->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 			Track->SetCanEverAffectNavigation(false);
 			Track->SetCastShadow(false);

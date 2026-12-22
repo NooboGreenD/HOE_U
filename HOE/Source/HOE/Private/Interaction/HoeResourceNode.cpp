@@ -48,7 +48,7 @@ AHoeResourceNode::AHoeResourceNode()
 
 void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 {
-	if (!HasAuthority() || Charges <= 0)
+	if (!HasAuthority() || Charges <= 0 || ActorHasTag(TEXT("LooseBrass")))
 	{
 		return;
 	}
@@ -171,6 +171,21 @@ void AHoeResourceNode::OnWeaponHit(APawn* InstigatorPawn)
 
 void AHoeResourceNode::Interact(APawn* Interactor)
 {
+	if (ActorHasTag(TEXT("LooseBrass")))
+	{
+		if (!HasAuthority() || !Interactor || !CanInteract(Interactor))
+		{
+			return;
+		}
+		if (UHoeInventoryComponent* Bag = Interactor->FindComponentByClass<UHoeInventoryComponent>())
+		{
+			bActive = false;
+			Bag->AddItem(FHoeCraftLibrary::BrassId(), 1);
+			AHoeCharacter::NotifyActorToast(Interactor, 154, 1.8f, FColor::Silver, TEXT("Латунный лом +1"));
+			Destroy();
+		}
+		return;
+	}
 	Super::Interact(Interactor);
 	OnWeaponHit(Interactor);
 }

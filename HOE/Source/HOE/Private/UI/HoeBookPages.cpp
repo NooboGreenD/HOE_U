@@ -836,6 +836,10 @@ EHoeBookPage HoeBook::GetStandPage(const AHoeInteractable& Stand)
 
 FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 {
+	if (Target.ActorHasTag(TEXT("LooseBrass")))
+	{
+		return TEXT("Подобрать латунный лом");
+	}
 	static const TMap<FName, const TCHAR*> Prompts = {
 		{ "HoeCraftingBench", TEXT("Верстак") },
 		{ "HoeContractBoard", TEXT("Касса контрактов") },

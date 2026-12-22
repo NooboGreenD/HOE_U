@@ -80,6 +80,10 @@
 		{
 			"Name": "MedievalVillage",
 			"Enabled": false
+		},
+		{
+			"Name": "ProceduralVegetationEditor",
+			"Enabled": true
 		}
 	]
 }

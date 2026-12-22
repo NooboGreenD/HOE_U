@@ -122,8 +122,8 @@ private:
 	void UpdateDestination();
 	/** Перегон под этой дистанцией маршрута. */
 	int32 SectionAt(double DistanceCm) const;
-	static double GetHeadOffsetCm();
-	static double GetTailOffsetCm();
+	double GetHeadOffsetCm() const;
+	double GetTailOffsetCm() const;
 	/** Ближе этого поезд на ходу остановиться не успеет. */
 	double GetMinAheadCm() const;
 	/** Дистанция перрона на текущем маршруте. */
@@ -202,6 +202,6 @@ private:
 	bool bClientDistanceInitialized = false;
 
 	/** Смещение центра единицы состава вдоль пути от центра вагона 0 (паровоз и тендер впереди). */
-	static float GetTrackOffsetCm(int32 RoleIndex);
+	float GetTrackOffsetCm(int32 RoleIndex) const;
 	AHoeTrainCar* FindLocomotive() const;
 };

@@ -13,6 +13,7 @@
 #include "Train/HoeStationHub.h"
 #include "Train/HoeTavernCounter.h"
 #include "Train/HoeTrainCar.h"
+#include "HoeET40.h"
 #include "Train/HoeTrainControlLever.h"
 #include "Train/HoeTrainMap.h"
 #include "Enemy/HoeDummyEnemy.h"
@@ -120,7 +121,9 @@ void AHoeTrainSegment::BeginPlay()
 	UHoeSeasonSubsystem::EnsureSeasonDirectors(World);
 	Cars.Reset();
 	TArray<int32> Roles;
-	for (int32 Index = 0; Index < AHoeTrainCar::NumCars; ++Index)
+	const bool bCity = HoeET40::Active(this);
+	const int32 CoachCount = bCity ? HoeET40::Coaches : AHoeTrainCar::NumCars;
+	for (int32 Index = 0; Index < CoachCount; ++Index)
 	{
 		Roles.Add(Index);
 	}
@@ -137,8 +140,8 @@ void AHoeTrainSegment::BeginPlay()
 		if (Car)
 		{
 			Car->SetFlags(RF_Transient);
-			Car->InitCarRole(CarRole);
 			Car->SetOwningSegment(this);
+			Car->InitCarRole(CarRole);
 			Car->FinishSpawning(GetActorTransform());
 			Cars.Add(Car);
 		}
@@ -288,11 +291,11 @@ void AHoeTrainSegment::BeginPlay()
 		}
 	}
 
-	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна+Летописец S1 / Лазарет+Цех / Купе VWS) подан к перрону"));
+	UE_LOG(LogHoeTrain, Log, TEXT("[HOE] %s | units=%d | head=%.0f tail=%.0f | dock=%.0f"), bCity ? TEXT("ET40 HL-01") : TEXT("Legacy"), Cars.Num(), GetHeadOffsetCm(), GetTailOffsetCm(), LocalDistanceCm);
 	if (GEngine)
 	{
 		AHoeCharacter::PushLocalPlayerToast(GetWorld(), 161, 5.0f, FColor::Cyan,
-			TEXT("Станция: подан Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна / Лазарет / Купе VWS)"));
+			bCity ? TEXT("Подан Вечный Состав • HL-01 • 40 секций") : TEXT("Станция: подан Вечный Состав (паровоз и 12 вагонов; рабочие: Касса / Таверна / Лазарет / Купе VWS)"));
 	}
 }
 
@@ -573,7 +576,8 @@ double AHoeTrainSegment::GetDockCm(const AHoeStationHub& Hub) const
 	}
 	const float Key = Track->FindInputKeyClosestToWorldLocation(Hub.GetDockLocation());
 	const int32 Index = FMath::Clamp(FMath::FloorToInt32(Key), 0, PointStartsCm.Num() - 2);
-	return PointStartsCm[Index] + AHoeRailNetwork::GetRouteSegmentLength(*Track, Index, FMath::Clamp(Key - Index, 0.0f, 1.0f));
+	const double Shift = Hub.bHomeStation && HoeET40::Active(this) ? HoeET40::StopShift : 0.;
+	return PointStartsCm[Index] + AHoeRailNetwork::GetRouteSegmentLength(*Track, Index, FMath::Clamp(Key - Index, 0.0f, 1.0f)) + Shift;
 }
 
 void AHoeTrainSegment::RefreshRoute()
@@ -609,14 +613,16 @@ int32 AHoeTrainSegment::SectionAt(double DistanceCm) const
 	return Best;
 }
 
-double AHoeTrainSegment::GetHeadOffsetCm()
+double AHoeTrainSegment::GetHeadOffsetCm() const
 {
+	if (HoeET40::Active(this)) return HoeET40::Offset(AHoeTrainCar::LocomotiveRole) + HoeET40::Engine / 2 + 300.;
 	// С запасом: под вагонами стрелку не переводят.
 	return GetTrackOffsetCm(AHoeTrainCar::LocomotiveRole) + 2000.0;
 }
 
-double AHoeTrainSegment::GetTailOffsetCm()
+double AHoeTrainSegment::GetTailOffsetCm() const
 {
+	if (HoeET40::Active(this)) return HoeET40::Offset(HoeET40::Coaches - 1) - HoeET40::Coach / 2 - 300.;
 	return GetTrackOffsetCm(AHoeTrainCar::NumCars - 1) - 2000.0;
 }
 
@@ -971,7 +977,7 @@ void AHoeTrainSegment::UpdateCarsAlongSpline(double HeadSplineDistanceCm, float 
 
 		// Обе тележки стоят на рельсах, корпус идёт по хорде между ними: длинный вагон не срезает дугу.
 		const double CarDist = HeadSplineDistanceCm + GetTrackOffsetCm(Car->GetCarRoleIndex());
-		const float BogieCm = Car->GetHalfLengthCm() * 0.68f;
+		const float BogieCm = HoeET40::Active(this) ? HoeET40::Pitch(Car->GetCarRoleIndex()) * .34f : Car->GetHalfLengthCm() * .68f;
 		const FVector Front = GetTrackLocation(CarDist + BogieCm);
 		const FVector Rear = GetTrackLocation(CarDist - BogieCm);
 		const FVector WorldLoc = (Front + Rear) * 0.5f;
@@ -981,8 +987,9 @@ void AHoeTrainSegment::UpdateCarsAlongSpline(double HeadSplineDistanceCm, float 
 	}
 }
 
-float AHoeTrainSegment::GetTrackOffsetCm(int32 RoleIndex)
+float AHoeTrainSegment::GetTrackOffsetCm(int32 RoleIndex) const
 {
+	if (HoeET40::Active(this)) return HoeET40::Offset(RoleIndex);
 	constexpr float TenderOffset = AHoeTrainCar::CarHalfLengthCm + AHoeTrainCar::CarGapCm + 400.0f;
 	if (RoleIndex == AHoeTrainCar::TenderRole)
 	{
