@@ -36,6 +36,7 @@
 #include "World/HoeEmberPillar.h"
 #include "World/HoePulseSled.h"
 #include "Interaction/HoeBench.h"
+#include "Train/HoeTrainFittings.h"
 #include "Transport/HoeMount.h"
 #include "World/HoeAirMast.h"
 #include "World/HoeAirship.h"
@@ -903,6 +904,8 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	{
 		return TEXT("Поговорить: ") + Person->GetTitle();
 	}
+	if (const auto* Ladder = Cast<AHoeLibraryLadder>(&Target)) return Ladder->Prompt();
+	if (const auto* Valve = Cast<AHoeBlowdownValve>(&Target)) return Valve->Prompt();
 	if (const AHoeBench* Bench = Cast<AHoeBench>(&Target))
 	{
 		return Bench->GetPromptText();

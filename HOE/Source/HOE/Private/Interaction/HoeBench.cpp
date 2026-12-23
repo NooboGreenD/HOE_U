@@ -2,6 +2,7 @@
 #include "Components/HoeHealthComponent.h"
 #include "Security/HoeAntiCheatSubsystem.h"
 
+#include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SceneComponent.h"
 #include "Engine/World.h"
@@ -42,7 +43,10 @@ AHoeBench* AHoeBench::FindUnder(const AActor* Character)
 FString AHoeBench::GetPromptText() const
 {
 	const APlayerController* Player = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
-	return Player && FindUnder(Player->GetPawn()) ? TEXT("Встать") : TEXT("Присесть");
+	if (Player && FindUnder(Player->GetPawn())) return TEXT("Встать");
+	if (ActorHasTag(TEXT("ET20Bow"))) return TEXT("Перископ — по ходу движения");
+	if (ActorHasTag(TEXT("ET20Stern"))) return TEXT("Перископ — вдоль состава");
+	return TEXT("Присесть");
 }
 
 bool AHoeBench::CanInteract(const APawn* Interactor) const
@@ -160,10 +164,28 @@ void AHoeBench::Seat(ACharacter* Char, int32 Index)
 		Char->SetActorRelativeRotation(FRotator::ZeroRotator);
 		UHoeAntiCheatSubsystem::NotifyLegalTeleport(Char, TEXT("Bench"));
 	}
+	if (ActorHasTag(TEXT("ET20Bow")) || ActorHasTag(TEXT("ET20Stern")))
+	{
+		if (APlayerController* PC=Cast<APlayerController>(Char->GetController()); PC && PC->IsLocalController())
+		{
+			if (!FindComponentByClass<UCameraComponent>())
+			{
+				const bool bFront=ActorHasTag(TEXT("ET20Bow"));
+				UCameraComponent* Lens=NewObject<UCameraComponent>(this,NAME_None,RF_Transient);
+				Lens->SetupAttachment(RootComponent);
+				Lens->SetRelativeLocationAndRotation(FVector(83,bFront ? -230 : 235,626),FRotator(-9,bFront ? 0 : 177,0));
+				Lens->SetFieldOfView(68.f);
+				Lens->RegisterComponent();
+			}
+			PC->SetViewTarget(this);
+		}
+	}
 }
 
 void AHoeBench::Unseat(ACharacter* Char, int32 Index)
 {
+	if (APlayerController* PC=Cast<APlayerController>(Char->GetController()); PC && PC->GetViewTarget()==this)
+		PC->SetViewTarget(Char);
 	if (HasAuthority())
 	{
 		// Погибшего или перенесённого игрока к скамье не возвращаем.

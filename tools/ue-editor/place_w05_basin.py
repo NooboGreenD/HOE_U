@@ -68,7 +68,7 @@ def run():
     yield
     nature=cur['Nature_West']
     runtime=nature.get_editor_property('pcg_component')
-    path=out+'PCG_West_W05Drainage'
+    path=out+(runtime.get_graph().get_name() if runtime.get_graph().get_name() in ('PCG_West_W05Summits','PCG_West_Crowns','PCG_West_Ranges','PCG_West_WestRanges') else 'PCG_West_W05Drainage')
     deadline=time.monotonic()+750
     while not u.EditorAssetLibrary.does_asset_exist(path):
         assert time.monotonic()<deadline

@@ -1,5 +1,6 @@
 #include "Train/HoeRailNetwork.h"
-#include "HoeET40.h"
+#include "HoeET20.h"
+#include "HoeRailFurniture.h"
 #include "Train/HoeStationHub.h"
 #include "Visual/HoeArtKit.h"
 
@@ -462,7 +463,7 @@ void AHoeRailNetwork::BeginPlay()
 	}
 
 	// West and East may share a level. East starts at section 200 (build_east.py).
-	UStaticMesh* Twin = HoeET40::West(GetWorld()) ? HoeET40::Mesh(TEXT("Gauge")) : nullptr;
+	UStaticMesh* Twin = HoeET20::West(GetWorld()) ? HoeET20::Mesh(TEXT("Embankment")) : nullptr;
 	// Полотно куском на 400 м: отсекается по частям и не тянет тени.
 	constexpr float SegmentCm = 120.0f;
 	constexpr int32 SegmentsPerMesh = 333;
@@ -513,6 +514,9 @@ void AHoeRailNetwork::BeginPlay()
 			Track->AddInstances(Segments, false);
 			TrackMeshes.Add(Track);
 		}
+		if (Twin && Line.Section>=0 && Line.Section<200 && GetNetMode()!=NM_DedicatedServer)
+			HoeWestRail::Dress(this,Spline,LineIndex);
 		Spline->DestroyComponent();
 	}
+	if (Twin && GetNetMode()!=NM_DedicatedServer) HoeWestRail::Posts(this);
 }

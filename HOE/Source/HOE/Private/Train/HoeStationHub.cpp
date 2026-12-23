@@ -88,7 +88,7 @@ AHoeStationHub::AHoeStationHub()
 
 FVector AHoeStationHub::GetDockLocation() const
 {
-	return GetActorTransform().TransformPosition(FVector(-2000.0f, 545.0f, 0.0f));
+	return GetActorTransform().TransformPosition(FVector(-2000.0f, ActorHasTag(TEXT("ET20_Berth")) ? 1185.0f : 545.0f, 0.0f));
 }
 
 void AHoeStationHub::LoadModels()

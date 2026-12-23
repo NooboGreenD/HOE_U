@@ -40,9 +40,9 @@ def main():
     cur=current(set(towns)|set(old)|{'W05_'+n for n in rows})
     nature=cur['Nature_West']
     comp=nature.get_editor_property('pcg_component')
-    graph=comp.get_graph() if comp.get_graph().get_name()=='PCG_West_W05Drainage' else u.load_asset(out+'PCG_West_W05Walk')
+    graph=comp.get_graph() if comp.get_graph().get_name() in ('PCG_West_W05Drainage','PCG_West_W05Summits','PCG_West_Crowns','PCG_West_Ranges','PCG_West_WestRanges') else u.load_asset(out+'PCG_West_W05Walk')
     assert graph and len(graph.get_editor_property('nodes'))==105
-    assert comp.get_graph().get_name() in ('PCG_West_W05Canopy','PCG_West_W05Walk','PCG_West_W05Drainage')
+    assert comp.get_graph().get_name() in ('PCG_West_W05Canopy','PCG_West_W05Walk','PCG_West_W05Drainage','PCG_West_W05Summits','PCG_West_Crowns','PCG_West_Ranges','PCG_West_WestRanges')
     assert nature.get_package().get_path_name() not in before
     for n in rows:
         if 'W05_'+n in cur:assert cur['W05_'+n].actor_has_tag(tag)

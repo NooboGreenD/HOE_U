@@ -1,4 +1,5 @@
 #include "World/HoeBiomeMap.h"
+#include "HoeWestPlantSurface.h"
 
 #include "Compression/OodleDataCompressionUtil.h"
 
@@ -32,6 +33,10 @@ bool UHoeBiomeMap::Sample(double X, double Y, FSample& Out) const
 	Out.Forest = static_cast<float>(Bilinear(Forest, Index, SizeX, U - IX, V - IY) / 255.0);
 	Out.ClearCm = static_cast<float>(Bilinear(Clear, Index, SizeX, U - IX, V - IY) / 255.0) * MaxClearCm;
 	Out.Biome = Biome.IsEmpty() ? 0 : Biome[Index];
+	static const FName WestMap(TEXT("BM_W05Summits"));
+	static const FName RangeMap(TEXT("BM_WestRanges"));
+	if (GetFName()==WestMap) HoeWestPlant::Sample(X,Y,Out);
+	else if (GetFName()==RangeMap) HoeWestPlant::SampleRanges(X,Y,Out);
 	return true;
 }
 

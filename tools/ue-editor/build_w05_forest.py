@@ -11,8 +11,8 @@ dest='/Game/HOE/World/West/Ashwood'
 eal=u.EditorAssetLibrary
 if not eal.does_directory_exist(dest):eal.make_directory(dest)
 
-def material(cards):
-    name='M_W05_Bough' if cards else 'M_W05_Timber'
+def material(cards,atlas='W05_Bough'):
+    name='M_'+atlas if cards else 'M_W05_Timber'
     if eal.does_asset_exist(dest+'/'+name):return u.load_asset(dest+'/'+name)
     base.MAT_DIR=dest
     m=base._new_material(name)
@@ -26,9 +26,9 @@ def material(cards):
     lum=op(m,u.MaterialExpressionLinearInterpolate,-860,0,None,None,rnd,const_a=.63,const_b=1.27)
     tint=op(m,mul,-580,-40,vc,lum)
     if cards:
-        path=dest+'/T_W05_Bough'
+        path=dest+'/T_'+atlas
         if not eal.does_asset_exist(path):
-            task=setprops(u.AssetImportTask(),filename=str(src/'T_W05_Bough.tga'),destination_path=dest,automated=True,replace_existing=False,save=False)
+            task=setprops(u.AssetImportTask(),filename=str(src/('T_'+atlas+'.tga')),destination_path=dest,automated=True,replace_existing=False,save=False)
             u.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
         tex=u.load_asset(path)
         assert tex
@@ -85,8 +85,8 @@ class Model:
         for i in range(n):
             self.face([add(a,times(e[i-1],r)),add(a,times(e[i],r)),add(b,times(e[i],t)),add(b,times(e[i-1],t))],
                       scaled(c,self.r.uniform(.78,1.15)),a)
-    def publish(self,name,materials):
-        path=dest+'/SM_W05_'+name
+    def publish(self,name,materials,prefix='SM_W05_'):
+        path=dest+'/'+prefix+name
         if eal.does_asset_exist(path):return
         dyn=u.new_object(u.DynamicMesh)
         slots=[]

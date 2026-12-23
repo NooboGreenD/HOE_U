@@ -49,21 +49,22 @@ def paver(seed):
         m.face([b[j-1],b[j],(0,0,6)],scaled(color,m.r.uniform(.8,1)),(0,0,-12))
     return m
 def make():
-    name='PCG_W05_Dooryards'
-    if eal.does_asset_exist(out+'/'+name):return
-    graph=u.AssetToolsHelpers.get_asset_tools().create_asset(name,out,u.PCGGraph,u.PCGGraphFactory())
-    assert graph
-    setprops(graph,use_hierarchical_generation=False)
     spec={'Verge':(.43,.88,179,.91,230,[('Sedge',12),('Wildflower',2),('Heather',1)]),
           'Vegetables':(.58,.88,179,.96,183,[('Greens',8),('Wildflower',1)]),
           'Thicket':(.8,1.36,179,.88,278,[('Heather',3),('Wildflower',2)]),
           'Cargo':(.9,1.06,9,1.,439,[('Kegs',1),('Crates',2)]),
           'Cobbles':(.92,1.,5,.99,174,[('Paver0',4),('Paver1',2),('Paver2',1)]),
           'Bench':(.88,1.,1,1.,245,[('Bench',1)])}
-    for i,(k,data) in enumerate(json.loads((src/'court.json').read_text()).items()):
+    point_layers('PCG_W05_Dooryards',spec,'court.json','.court')
+def point_layers(name,spec,manifest,suffix):
+    if eal.does_asset_exist(out+'/'+name):return
+    graph=u.AssetToolsHelpers.get_asset_tools().create_asset(name,out,u.PCGGraph,u.PCGGraphFactory())
+    assert graph
+    setprops(graph,use_hierarchical_generation=False)
+    for i,(k,data) in enumerate(json.loads((src/manifest).read_text()).items()):
         lo,hi,deg,ratio,end,types=spec[k]
         pts=[]
-        for j,(x,y,z,yaw) in enumerate(struct.iter_unpack('<ffff',(src/(k+'.court')).read_bytes())):
+        for j,(x,y,z,yaw) in enumerate(struct.iter_unpack('<ffff',(src/(k+suffix)).read_bytes())):
             p=u.PCGPoint()
             t=u.Transform(u.Vector(x,y,z))
             t.rotation=u.Rotator(yaw=yaw).quaternion()
@@ -81,7 +82,7 @@ def make():
                  scale_min=u.Vector(lo,lo,lo),scale_max=u.Vector(hi,hi,hi),uniform_scale=True)
         s,c=graph.add_node_of_type(u.PCGStaticMeshSpawnerSettings)
         c.set_mesh_selector_type(u.PCGMeshSelectorWeighted)
-        entries=[mesh_entry(out+'/SM_W05_'+n,w,end,k in ('Bench','Cargo')) for n,w in types]
+        entries=[mesh_entry(out+'/SM_W05_'+n,w,end,k in ('Bench','Cargo','AlderEdge','Deadfall')) for n,w in types]
         setprops(c.get_editor_property('mesh_selector_parameters'),mesh_entries=entries)
         setprops(c,seed=5547+i)
         seq=[a,b,v,s]
@@ -91,7 +92,7 @@ def make():
             if j:assert graph.add_edge(seq[j-1],'Out',node,'In')
     graph.force_notification_for_editor()
     assert eal.save_loaded_asset(graph,False)
-    print('W05_COURT_GRAPH',len(graph.get_editor_property('nodes')))
+    print('W05_GRAPH',name,len(graph.get_editor_property('nodes')))
 if __name__=='__main__':
     for k in ('Bench','Crates','Kegs'):
         if not eal.does_asset_exist(out+'/SM_W05_'+k):art.publish(k,furnish(k))

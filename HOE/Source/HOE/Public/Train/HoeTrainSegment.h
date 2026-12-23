@@ -90,6 +90,11 @@ public:
 	AHoeStationHub* GetDockedHub() const;
 
 	static const TCHAR* GetTrainStateName(EHoeTrainState State);
+#if WITH_EDITOR
+	/** Sweep a directed loop in an isolated docked PIE session. Leaves the switch network unchanged. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|Tests")
+	TArray<double> AuditWesternLoop(const TArray<int32>& LineIndices);
+#endif
 
 protected:
 	virtual void BeginPlay() override;

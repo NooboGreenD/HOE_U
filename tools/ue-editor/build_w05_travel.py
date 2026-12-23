@@ -93,11 +93,10 @@ def beacon(m,x,y,h):
     art.lantern(m,x,y,h+283)
 def crossing():
     m=Mesh(494)
-    # Twin running surfaces on both tracks. Keep the 16 cm heads above the planks.
+    # Single broad berth, two pairs of rails centred on x=1985.
     edges=[760]
-    for center in (1345,2545):
-        for offset in (-204,-130,130,204):
-            edges.extend((center+offset-18,center+offset+18))
+    for offset in (-720,-480,480,720):
+        edges.extend((1985+offset-23,1985+offset+23))
     edges.append(3102)
     for a,b in zip(edges[::2],edges[1::2]):
         n=round((b-a)/28)

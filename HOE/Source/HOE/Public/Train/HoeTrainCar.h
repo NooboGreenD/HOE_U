@@ -62,6 +62,9 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	void InitCarRole(int32 InRoleIndex);
+	/** Update the wide 4R running gear and the floor between two moving cars. */
+	void PoseWideGear(const TArray<FTransform>& Axles);
+	void AlignGangway(const AHoeTrainCar* Behind);
 	void SetLocalFreightLoaded(bool bLoaded);
 	int32 GetCarRoleIndex() const { return CarRoleIndex; }
 
@@ -82,6 +85,8 @@ private:
 	void OnRep_OwningSegment();
 
 	void ApplyCarRoleConfig();
+	void ConfigureWideDeck();
+	void AnimateWideDeck();
 	void RefreshKitVisual();
 	void BuildRunningGear();
 	void UpdateRunningGear();
@@ -99,6 +104,9 @@ private:
 	UPROPERTY(ReplicatedUsing = OnRep_OwningSegment)
 	TObjectPtr<AHoeTrainSegment> OwningSegment;
 
+#if WITH_EDITOR
+	friend class AHoeTrainSegment;
+#endif
 	static constexpr int32 MaxParts = 34;
 
 	UPROPERTY(Transient)
