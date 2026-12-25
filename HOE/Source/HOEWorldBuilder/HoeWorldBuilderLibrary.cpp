@@ -1,6 +1,8 @@
 #include "HoeWorldBuilderLibrary.h"
 
 #include "Engine/World.h"
+#include "Misc/FileHelper.h"
+#include "Serialization/BufferArchive.h"
 #include "EngineUtils.h"
 #include "Landscape.h"
 #include "LandscapeComponent.h"
@@ -507,6 +509,21 @@ FHoeLandscapeAudit UHoeWorldBuilderLibrary::AuditLandscape(ALandscape* Landscape
 		}
 	}
 	return Stats;
+}
+
+bool UHoeWorldBuilderLibrary::ExportSeaFloor(ALandscape* Landscape, int32 ComponentsX, int32 ComponentsY)
+{
+	FSavedSurface S;
+	if (!S.Read(Landscape) || S.X1-S.X0 != ComponentsX*ComponentQuads || S.Y1-S.Y0 != ComponentsY*ComponentQuads ||
+		S.Grid.Contains(0) || !S.Transform.GetRotation().IsIdentity()) return false;
+	const FVector Origin = S.Transform.TransformPosition(FVector(S.X0-S.RootSectionBase.X, S.Y0-S.RootSectionBase.Y, 0));
+	const FVector Step = S.Transform.GetScale3D();
+	FBufferArchive Bytes;
+	int32 W=S.X1-S.X0+1, H=S.Y1-S.Y0+1;
+	double X=Origin.X,Y=Origin.Y,DX=Step.X,DY=Step.Y,Z=WorldHeight(0,S.Transform),DZ=WorldHeight(1,S.Transform)-Z;
+	Bytes << W << H << X << Y << DX << DY << Z << DZ;
+	Bytes.Serialize(S.Grid.GetData(), S.Grid.Num()*sizeof(uint16));
+	return FFileHelper::SaveArrayToFile(Bytes, *(FPaths::ProjectSavedDir()/TEXT("Sea")/(Landscape->GetActorLabel()+TEXT(".raw"))));
 }
 
 TArray<float> UHoeWorldBuilderLibrary::SampleSavedLandscape(ALandscape* Landscape, const TArray<FVector2D>& Points)

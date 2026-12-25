@@ -141,6 +141,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HOE|World")
 	static TArray<float> SampleSavedLandscape(ALandscape* Landscape, const TArray<FVector2D>& Points);
 
+	/** Read-only snapshot for the common sea. Requires every landscape component. */
+	UFUNCTION(BlueprintCallable, Category = "HOE|World")
+	static bool ExportSeaFloor(ALandscape* Landscape, int32 ComponentsX, int32 ComponentsY);
+
 	/** Cut real landscape visibility/collision holes along centre lines; existing mask data is preserved. */
 	UFUNCTION(BlueprintCallable, Category = "HOE|World", meta = (WorldContext = "WorldContext"))
 	static int32 CutLandscapeHoles(UObject* WorldContext, const FHoeLandscapeGrid& Grid, const TArray<FHoeTrackStroke>& Holes, bool bRestore = false);

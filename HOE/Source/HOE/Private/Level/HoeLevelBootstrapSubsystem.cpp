@@ -1,4 +1,5 @@
 #include "Level/HoeLevelBootstrapSubsystem.h"
+#include "HoeHarbour.h"
 
 #include "Engine/World.h"
 #include "Engine/Engine.h"
@@ -40,6 +41,11 @@ void UHoeLevelBootstrapSubsystem::OnWorldBeginPlay(UWorld& World)
 	if (World.GetNetMode() == NM_Client)
 	{
 		return;
+	}
+	// Boats work on maps with no authored port, too.
+	if (World.GetNetMode()==NM_Standalone && !UGameplayStatics::GetActorOfClass(&World,AHoeHarbour::StaticClass()))
+	{
+		World.SpawnActor<AHoeHarbour>();
 	}
 	if (CVarAutoBuildBorPassazh.GetValueOnGameThread() > 0)
 	{

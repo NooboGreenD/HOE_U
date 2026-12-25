@@ -54,10 +54,10 @@ def courtbase():
         m.box('Bluestone',(x,-3300,57),(84,7000,231))
         for y in range(-6510,0,1000):m.box('rock',(x,y,-1583),(330,265,3410))
     save('PortTerrace',m,plan['station'],plan['angle'])
-def causeway():
+def causeway(entry=None):
     m=Mesh(87);org=plan['road'][0]
-    for k,w in [('road',405),('lane',288)]:
-        path=[[v-u for v,u in zip(p,org)] for p in plan[k]]
+    for k,w in ([('road',405)] if entry else [('road',405),('lane',288)]):
+        path=[[v-u for v,u in zip(p,org)] for p in (entry or plan[k])]
         last=None
         for i,(a,b)in enumerate(zip(path,path[1:])):
             at,L,yaw=segment(a,b)
@@ -69,15 +69,17 @@ def causeway():
             last=edge
             raised=a[2]+org[2]>-3880 and k=='road'
             dep=3450 if raised else 155
-            m.box('Bluestone',at(L/2,0,-dep/2-31),(L+68,w*2-19,dep),yaw)
+            end=entry and i==len(path)-2
+            m.box('Bluestone',at(L/2-(17 if end else 0),0,-dep/2-31),(L+(34 if end else 68),w*2-19,dep),yaw)
             for d in [-1,1]:
-                beam(m,'Bluestone',at(-16,w*d,-21),at(L+16,w*d,-21),43,58)
+                beam(m,'Bluestone',at(-16,w*d,-21),at(L-.5 if end else L+16,w*d,-21),43,58)
                 if raised:
                     beam(m,'Reef',at(-15,d*w,29),at(L+15,d*w,29),48,88)
                     beam(m,'SaltOak',at(-15,d*w,93),at(L+15,d*w,93),24,17)
                     m.box('Pitch',at(0,d*w,45),(27,28,119),yaw)
                 if i%12==6 and k=='road':
                     x,y,z=at(0,d*w,85 if raised else 0);lamp(m,x,y,z,d,'rust')
+    if entry:return m
     save('PilgrimsRoad',m,org)
 def curtain():
     wall=plan['wall']

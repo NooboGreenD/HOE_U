@@ -25,6 +25,9 @@ def railway(cur,before):
     names=stops|{net}|set(spec['supports'])
     check(cur,names,before)
     a=cur[net];lines=list(a.get_editor_property('lines'));old=list(data(lines))
+    if (src/'spread.json').is_file() and equal(old,load('spread')):
+        print('VIOLET_KEEP_3420')
+        return
     new=load('../ET40/west20')
     original=equal(old,new)
     for k,path in plan['lines'].items():new[int(k)]['points']=path
@@ -115,6 +118,10 @@ def work():
     study={k:meshes.pop(k)for k in list(meshes)if 'TrackStudy'in k}
     cur=current({net,'Nature_West','W06_PCG_Bends'}|stops|set(moves)|set(meshes)|set(study)|set(extras)|set(spec['supports']))
     print('VIOLET_PASS_START',len(cur),len(meshes),len(before))
+    if (src/'spread.json').is_file() and equal(list(data(cur[net].get_editor_property('lines'))),load('spread')):
+        # A legacy preview or deck must not overwrite the widened railway.
+        print('VIOLET_KEEP_3420')
+        return
     try:
         for step in (lambda:apply_meshes(cur,before,meshes,'pass'),lambda:railway(cur,before),lambda:preview(cur,before,study),lambda:city(cur,before),lambda:furniture(cur,before),lambda:nature(cur,before)):
             try:yield from step()

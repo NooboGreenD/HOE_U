@@ -10,6 +10,7 @@
 #include "Visual/HoeSmokeTrailComponent.h"
 #include "Weather/HoeWeatherDirector.h"
 #include "World/HoeBiomeMap.h"
+#include "World/HoeSeaVolume.h"
 #include "World/HoeAirMast.h"
 #include "World/HoeDistrictMap.h"
 #include "World/HoeVessel.h"
@@ -141,6 +142,13 @@ namespace
 FVector UHoeMovement::ConsumeInputVector()
 {
 	const FVector Walk = Super::ConsumeInputVector();
+	if (IsSwimming() && Cast<AHoeSeaVolume>(GetPhysicsVolume()) && CharacterOwner && CharacterOwner->IsLocallyControlled())
+	{
+		// Send dive input through the normal predicted movement path.
+		const auto* PC = Cast<APlayerController>(CharacterOwner->GetController());
+		if (PC && PC->IsInputKeyDown(EKeys::LeftControl))
+			return Walk.GetClampedToMaxSize2D(.8) - FVector(0,0,.6);
+	}
 	AHoeCharacter* Char = Cast<AHoeCharacter>(CharacterOwner);
 	AHoeMount* Mount = Char ? Char->GetMount() : nullptr;
 	return Mount && Char->IsLocallyControlled() ? Mount->Steer(Char->TakeRideInput(), GetWorld()->GetDeltaSeconds()) : Walk;
@@ -181,6 +189,15 @@ void UHoeMovement::CalcVelocity(float DeltaTime, float Friction, bool bFluid, fl
 	if (!Flyer)
 	{
 		Super::CalcVelocity(DeltaTime, Friction, bFluid, BrakingDeceleration);
+		if (bFluid && IsSwimming())
+		{
+			if (const auto* Sea = Cast<AHoeSeaVolume>(GetPhysicsVolume()))
+			{
+				const double Depth = Sea->SurfaceZ() - UpdatedComponent->GetComponentLocation().Z;
+				const double Rise = Acceleration.Z < -1. ? -135. : FMath::Clamp((Depth-32.)*3.,-85.,245.);
+				Velocity.Z = FMath::FInterpTo(Velocity.Z,Rise,DeltaTime,7.);
+			}
+		}
 		return;
 	}
 	const double Scale = FMath::Max(1.0, GetMaxAcceleration() * AHoeMount::AxisShare);

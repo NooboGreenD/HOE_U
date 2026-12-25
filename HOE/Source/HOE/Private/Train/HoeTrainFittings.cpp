@@ -26,7 +26,7 @@ namespace
         return C;
     }
     constexpr double HandleZ=880.;
-    constexpr double Climb=620.;
+    constexpr double LibraryLadderTravelCm=620.;
 }
 
 AHoeLibraryLadder::AHoeLibraryLadder()
@@ -186,7 +186,7 @@ void AHoeLibraryLadder::Tick(float Dt)
             }
             else
             {
-                const double Target=FMath::Clamp(Height+(bReturning ? -1. : 1.)*Dt*143.,0.,Climb);
+                const double Target=FMath::Clamp(Height+(bReturning ? -1. : 1.)*Dt*143.,0.,LibraryLadderTravelCm);
                 const FVector At(0,-56.+Target*.152,5.);
                 const FVector Goal=GetActorTransform().TransformPosition(At+FVector(0,0,Target-Height));
                 if (Clear(Goal,Climber)) Height=Target;

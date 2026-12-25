@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).parent))
 from violet_core import *
-def herring(i):
+def herring(i,rooms=None):
     m=Mesh(295+i);q=m.rng
     w=[515,651,459,556][i];d=[682,538,602,525][i]
     count=[3,2,4,3][i];h=330*count
@@ -17,16 +17,19 @@ def herring(i):
         m.box('rock',(s*(w+102)/2,d-23,157),(w-102,46,314))
         art.post(m,104*s,d,329,-12,14)
     m.box('rock',(0,-d,163),(2*w,45,326))
-    m.box('fir',(0,-d+220,76),(744,125,18))
-    for x in [-290,290]:
-        m.box('dark',(x,-d+220,34),(30,115,75))
-        crate(m,x,-d+219,87,'grey')
-        butt(m,x,0)
-    art.lantern(m,0,-d+215,85)
+    if rooms:rooms.fit(m,i,w,d,count,face,'Pitch',330)
+    else:
+        m.box('fir',(0,-d+220,76),(744,125,18))
+        for x in [-290,290]:
+            m.box('dark',(x,-d+220,34),(30,115,75))
+            crate(m,x,-d+219,87,'grey')
+            butt(m,x,0)
+        art.lantern(m,0,-d+215,85)
     for level in range(count):
         z=330*level
-        if level:m.box(face,(0,0,z+162),(2*w+38,2*d+39,327))
-        m.box('dark',(0,0,z+321),(2*w+98,2*d+98,29))
+        if level and rooms:rooms.warehouse_wall(m,w,d,z,face)
+        elif level:m.box(face,(0,0,z+162),(2*w+38,2*d+39,327))
+        if not rooms or level==count-1:m.box('dark',(0,0,z+321),(2*w+98,2*d+98,29))
         for s in (-1,1):
             for x in (-w,-int(w*.34),int(w*.34),w):
                 m.box('dark',(x,s*(d+21),z+163),(22,29,330))
@@ -35,8 +38,8 @@ def herring(i):
             for j in [-1,0,1]:
                 if level==0 and j==0:continue
                 x=j*w*.67;y=s*(d+34)
-                m.box('dark',(x,y,z+161),(150,18,161))
-                m.box(q.choice(['light','light','teal','iron']),(x,y+s*10,z+161),(112,9,129))
+                if not level or not rooms:m.box('dark',(x,y,z+161),(150,18,161))
+                if not level or not rooms:m.box(q.choice(['light','light','teal','iron']),(x,y+s*10,z+161),(112,9,129))
                 for b in (-1,1):
                     m.box('oak',(x+b*91,y+s*10,z+161),(38,14,146),b*17)
                 m.box('dark',(x,y+s*18,z+161),(10,9,135))
@@ -115,3 +118,4 @@ def build():
     publish('HighRoad',m);put('HighRoad','harbour',z=0,solid=False)
     finish('wards')
 if __name__=='__main__':build()
+
