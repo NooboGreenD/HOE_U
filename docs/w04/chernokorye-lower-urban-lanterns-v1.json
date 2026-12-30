@@ -1,0 +1,1719 @@
+{
+  "status": "LOWER_COBBLED_CITY_LAMP_POCKETS_OFFLINE_ACTUAL_DATA_SCREEN_NOT_PLACEMENT",
+  "sources": {
+    "chernokorye-hauliers-explicit-rows-v5.json": "3E388F3D9EBAD7C9B8D432885007D7D735CA789489D1A7328018CAA9067F68A1",
+    "chernokorye-lower-street-network-v3.json": "A3ABCCF8ED1750D2786441578C4EAD009D9E265FD5ED338743123652F15588D4",
+    "chernokorye-lower-street-skeleton-cells-v4.json": "BADBA984EBF8201882D2079D4FB43D2EA5FF6C9D68E7D06E656E739279935256",
+    "manual_posad_stage2a_saved.json": "46A176BD9515DDD542BE72F736AF8F067A4FDAEDC672E4C3A75D9CD2DC06F434",
+    "manual_posad_pilot_result.json": "B4AC5BDC855C632AAEFA152CD9EBBD777E925BE111AD4F72B5C393524C202416",
+    "lower_posad_stage2_candidate_survey.json": "617098B4DD076D5C458B8E65762983AD8D9874C2E7D3287E139665BBB02FC0B8",
+    "lower_integrated_urban_actual_ALL_20261230_034417.json": "1A7A279F75BEF957DFE629A8D9B165BA8ABCC7E3CB61E6FDF3DF01507B3E4D2D",
+    "lower_integrated_actual_prefit.json": "00BC250E32B45117ECF94584578DB91685FC6C9A0C622B450FAC95EEF332B840",
+    "chernokorye-west-massing-v3.json": "AAE3C3166F18CF5D2EAC6E5C72C430883B0A3C133082D3996A5D53128CAC8530"
+  },
+  "existing_lamp_assets_sha256": {
+    "Cobbled": "201B49606963CC77AF959D8C68BD01B2B2D423D27E2B09C2D978DDAFCA2569F0",
+    "Gravel": "27FFEF4653860D9E04E712A4AC2342C0B180EDF9CEA7B0FA2EB7BFD8A66B7F46",
+    "Dirt": "B5C549E0E48A0B68F8A491C9585B4487CBEC078CD18BD03377E2ED0E53ABB180"
+  },
+  "manifest_sha256": "42D7CF87E8AC59E4ECA9AF6B27E70212EFAF8CCE33C7EAD413805F0079BA1CC6",
+  "asset": "/Game/HOE/Art/Infrastructure/Forgebox/RoadProfilesNatural/Lamps/SM_Forgebox_RoadLamp_Cobbled",
+  "logical_emitter_cm": [
+    0,
+    54,
+    273
+  ],
+  "expected_base_m": 0.49,
+  "height_m": 3.13872981,
+  "unit_scale": true,
+  "slots": [
+    {
+      "label": "C1UrbanLamp_Pilot_West",
+      "route": "Pilot",
+      "target_station_m": 10.0,
+      "alternatives": [
+        {
+          "route": "Pilot",
+          "station_m": 9.0,
+          "centerline_xy": [
+            -24,
+            12.4
+          ],
+          "pole_xy": [
+            -24.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": 1.531965865937097,
+          "terrain_screen_relief_m": 0.03279275543956883,
+          "nearest_source_probe_m": 0.49924943665466553,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 11.0,
+          "centerline_xy": [
+            -22,
+            12.4
+          ],
+          "pole_xy": [
+            -22.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": 1.287513694498075,
+          "terrain_screen_relief_m": 0.034687538227824444,
+          "nearest_source_probe_m": 0.49924943665466553,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 10.0,
+          "centerline_xy": [
+            -23,
+            12.4
+          ],
+          "pole_xy": [
+            -23.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": 1.1561445769058207,
+          "terrain_screen_relief_m": 0.07170518572004414,
+          "nearest_source_probe_m": 1.171366723105962,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 11.0,
+          "centerline_xy": [
+            -22,
+            12.4
+          ],
+          "pole_xy": [
+            -22.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": 1.0658493450653317,
+          "terrain_screen_relief_m": 0.07893580392095267,
+          "nearest_source_probe_m": 0.8894099167425564,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 9.0,
+          "centerline_xy": [
+            -24,
+            12.4
+          ],
+          "pole_xy": [
+            -24.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": 1.2679357154445399,
+          "terrain_screen_relief_m": 0.08131727903681463,
+          "nearest_source_probe_m": 0.8894099167425564,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 12.0,
+          "centerline_xy": [
+            -21,
+            12.4
+          ],
+          "pole_xy": [
+            -21.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": 0.9581481288918773,
+          "terrain_screen_relief_m": 0.06835813678032387,
+          "nearest_source_probe_m": 1.171366723105962,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_Pilot_Center",
+      "route": "Pilot",
+      "target_station_m": 30.0,
+      "alternatives": [
+        {
+          "route": "Pilot",
+          "station_m": 31.0,
+          "centerline_xy": [
+            -2,
+            12.4
+          ],
+          "pole_xy": [
+            -2.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -1.2470912418276752,
+          "terrain_screen_relief_m": 0.035717534935036266,
+          "nearest_source_probe_m": 0.49924943665466515,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 29.0,
+          "centerline_xy": [
+            -4,
+            12.4
+          ],
+          "pole_xy": [
+            -4.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -0.9948792617232743,
+          "terrain_screen_relief_m": 0.03607622030887514,
+          "nearest_source_probe_m": 0.49924943665466515,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 30.0,
+          "centerline_xy": [
+            -3,
+            12.4
+          ],
+          "pole_xy": [
+            -3.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": -1.2205206194080667,
+          "terrain_screen_relief_m": 0.08962922449212263,
+          "nearest_source_probe_m": 1.171366723105962,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 33.0,
+          "centerline_xy": [
+            0,
+            12.4
+          ],
+          "pole_xy": [
+            0.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -1.499196213992692,
+          "terrain_screen_relief_m": 0.035717534935036044,
+          "nearest_source_probe_m": 0.4992494366546651,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 27.0,
+          "centerline_xy": [
+            -6,
+            12.4
+          ],
+          "pole_xy": [
+            -6.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -0.7379055897076761,
+          "terrain_screen_relief_m": 0.03649787658034076,
+          "nearest_source_probe_m": 0.49924943665466515,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 32.0,
+          "centerline_xy": [
+            -1,
+            12.4
+          ],
+          "pole_xy": [
+            -1.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": -1.4852995662061579,
+          "terrain_screen_relief_m": 0.0912648624731196,
+          "nearest_source_probe_m": 1.171366723105962,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_Pilot_East",
+      "route": "Pilot",
+      "target_station_m": 51.0,
+      "alternatives": [
+        {
+          "route": "Pilot",
+          "station_m": 51.0,
+          "centerline_xy": [
+            18,
+            12.4
+          ],
+          "pole_xy": [
+            18.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": -3.935686402485503,
+          "terrain_screen_relief_m": 0.0993054348979796,
+          "nearest_source_probe_m": 0.8894099167425564,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 49.0,
+          "centerline_xy": [
+            16,
+            12.4
+          ],
+          "pole_xy": [
+            16.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -3.4623690382720507,
+          "terrain_screen_relief_m": 0.03359292025474048,
+          "nearest_source_probe_m": 0.49924943665466553,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 50.0,
+          "centerline_xy": [
+            17,
+            12.4
+          ],
+          "pole_xy": [
+            17.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": -3.8220854364057604,
+          "terrain_screen_relief_m": 0.08400162960675317,
+          "nearest_source_probe_m": 1.171366723105962,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 49.0,
+          "centerline_xy": [
+            16,
+            12.4
+          ],
+          "pole_xy": [
+            16.0,
+            16.61
+          ],
+          "outward": [
+            -0.0,
+            1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -105.38539123535159,
+          "terrain_screen_z": -3.6897647782843936,
+          "terrain_screen_relief_m": 0.09973004410798403,
+          "nearest_source_probe_m": 0.8894099167425564,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 55.0,
+          "centerline_xy": [
+            22,
+            12.4
+          ],
+          "pole_xy": [
+            22.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -4.17154592370423,
+          "terrain_screen_relief_m": 0.03290646168116673,
+          "nearest_source_probe_m": 0.49924943665466553,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        },
+        {
+          "route": "Pilot",
+          "station_m": 47.0,
+          "centerline_xy": [
+            14,
+            12.4
+          ],
+          "pole_xy": [
+            14.0,
+            8.190000000000001
+          ],
+          "outward": [
+            0.0,
+            -1.0
+          ],
+          "tangent": [
+            1.0,
+            0.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 74.61460876464841,
+          "terrain_screen_z": -3.2289254059645907,
+          "terrain_screen_relief_m": 0.03302655462733339,
+          "nearest_source_probe_m": 0.4992494366546647,
+          "source_road_actor": "C1Pilot_Street",
+          "source_scope": "accepted main cobbled street/continuous curb"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_East_Lower",
+      "route": "East",
+      "target_station_m": 14.0,
+      "alternatives": [
+        {
+          "route": "East",
+          "station_m": 14.127413240107812,
+          "centerline_xy": [
+            46.022262308272126,
+            7.472626465752462
+          ],
+          "pole_xy": [
+            47.92781334998956,
+            11.226687630332709
+          ],
+          "outward": [
+            0.45262495052670715,
+            0.8917009892114598
+          ],
+          "tangent": [
+            0.8917009892114598,
+            -0.45262495052670715
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -132.297614423146,
+          "terrain_screen_z": -7.113027384278186,
+          "terrain_screen_relief_m": 0.04556355928353284,
+          "nearest_source_probe_m": 0.5684158614550857,
+          "source_road_actor": "C1Stage2A_Street",
+          "source_scope": "accepted East cobbled extension"
+        },
+        {
+          "route": "East",
+          "station_m": 14.127413240107812,
+          "centerline_xy": [
+            46.022262308272126,
+            7.472626465752462
+          ],
+          "pole_xy": [
+            44.11671126655469,
+            3.718565301172217
+          ],
+          "outward": [
+            -0.45262495052670715,
+            -0.8917009892114598
+          ],
+          "tangent": [
+            0.8917009892114598,
+            -0.45262495052670715
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 47.702385576854,
+          "terrain_screen_z": -6.6150242800617,
+          "terrain_screen_relief_m": 0.05109413770714877,
+          "nearest_source_probe_m": 0.5959019506822638,
+          "source_road_actor": "C1Stage2A_Street",
+          "source_scope": "accepted East cobbled extension"
+        },
+        {
+          "route": "East",
+          "station_m": 13.037060962241128,
+          "centerline_xy": [
+            45.06147175027601,
+            7.988017553912057
+          ],
+          "pole_xy": [
+            43.00561103785949,
+            4.314118163462965
+          ],
+          "outward": [
+            -0.4883279601939492,
+            -0.8726601877551288
+          ],
+          "tangent": [
+            0.8726601877551288,
+            -0.4883279601939492
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 45.38386638842323,
+          "terrain_screen_z": -6.515384867678656,
+          "terrain_screen_relief_m": 0.04703973285962437,
+          "nearest_source_probe_m": 0.5071318231833588,
+          "source_road_actor": "C1Stage2A_Street",
+          "source_scope": "accepted East cobbled extension"
+        },
+        {
+          "route": "East",
+          "station_m": 13.037060962241128,
+          "centerline_xy": [
+            45.06147175027601,
+            7.988017553912057
+          ],
+          "pole_xy": [
+            47.11733246269254,
+            11.661916944361149
+          ],
+          "outward": [
+            0.4883279601939492,
+            0.8726601877551288
+          ],
+          "tangent": [
+            0.8726601877551288,
+            -0.4883279601939492
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -134.6161336115768,
+          "terrain_screen_z": -7.0422871931363815,
+          "terrain_screen_relief_m": 0.05231941804273976,
+          "nearest_source_probe_m": 0.5523626996967441,
+          "source_road_actor": "C1Stage2A_Street",
+          "source_scope": "accepted East cobbled extension"
+        },
+        {
+          "route": "East",
+          "station_m": 15.209334816512401,
+          "centerline_xy": [
+            47.0,
+            7.00967741935484
+          ],
+          "pole_xy": [
+            48.70992264955399,
+            10.856788612515528
+          ],
+          "outward": [
+            0.40615739894394065,
+            0.9138031337673845
+          ],
+          "tangent": [
+            0.9138031337673845,
+            -0.40615739894394065
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -129.3490673033906,
+          "terrain_screen_z": -7.191705847816253,
+          "terrain_screen_relief_m": 0.061228423448644875,
+          "nearest_source_probe_m": 0.6056906400473109,
+          "source_road_actor": "C1Stage2A_Street",
+          "source_scope": "accepted East cobbled extension"
+        },
+        {
+          "route": "East",
+          "station_m": 15.209334816512401,
+          "centerline_xy": [
+            47.0,
+            7.00967741935484
+          ],
+          "pole_xy": [
+            45.29007735044601,
+            3.162566226194151
+          ],
+          "outward": [
+            -0.40615739894394065,
+            -0.9138031337673845
+          ],
+          "tangent": [
+            0.9138031337673845,
+            -0.40615739894394065
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 50.6509326966094,
+          "terrain_screen_z": -6.719685996390807,
+          "terrain_screen_relief_m": 0.06323204212923006,
+          "nearest_source_probe_m": 0.6182744526522543,
+          "source_road_actor": "C1Stage2A_Street",
+          "source_scope": "accepted East cobbled extension"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_WestMarket",
+      "route": "WestMarket",
+      "target_station_m": 8.0,
+      "alternatives": [
+        {
+          "route": "WestMarket",
+          "station_m": 7.945822035223409,
+          "centerline_xy": [
+            -60.913371078392316,
+            11.976409087029953
+          ],
+          "pole_xy": [
+            -61.875598371069685,
+            16.07497208364557
+          ],
+          "outward": [
+            -0.22855755170483838,
+            0.9735304029965834
+          ],
+          "tangent": [
+            -0.9735304029965834,
+            -0.22855755170483838
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -92.17322758026606,
+          "terrain_screen_z": 4.956027923007,
+          "terrain_screen_relief_m": 0.019219316935452646,
+          "nearest_source_probe_m": 0.4887122852649153,
+          "source_road_actor": "C1WestT_Market",
+          "source_scope": "accepted Market cobble only; avoid junction and uphill trail end"
+        },
+        {
+          "route": "WestMarket",
+          "station_m": 7.945822035223409,
+          "centerline_xy": [
+            -60.913371078392316,
+            11.976409087029953
+          ],
+          "pole_xy": [
+            -59.95114378571495,
+            7.877846090414337
+          ],
+          "outward": [
+            0.22855755170483838,
+            -0.9735304029965834
+          ],
+          "tangent": [
+            -0.9735304029965834,
+            -0.22855755170483838
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 87.82677241973397,
+          "terrain_screen_z": 5.141877931016582,
+          "terrain_screen_relief_m": 0.02299355457986607,
+          "nearest_source_probe_m": 0.47026956950027965,
+          "source_road_actor": "C1WestT_Market",
+          "source_scope": "accepted Market cobble only; avoid junction and uphill trail end"
+        },
+        {
+          "route": "WestMarket",
+          "station_m": 6.952620859747046,
+          "centerline_xy": [
+            -59.93998297656826,
+            12.173203831967694
+          ],
+          "pole_xy": [
+            -60.646126577285415,
+            16.32356058954483
+          ],
+          "outward": [
+            -0.16773007142925384,
+            0.9858329590444506
+          ],
+          "tangent": [
+            -0.9858329590444506,
+            -0.16773007142925384
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -95.7295244796138,
+          "terrain_screen_z": 4.818554858490461,
+          "terrain_screen_relief_m": 0.04452590054626704,
+          "nearest_source_probe_m": 1.057056157792943,
+          "source_road_actor": "C1WestT_Market",
+          "source_scope": "accepted Market cobble only; avoid junction and uphill trail end"
+        },
+        {
+          "route": "WestMarket",
+          "station_m": 9.435623873473807,
+          "centerline_xy": [
+            -62.34584264582904,
+            11.568851843046343
+          ],
+          "pole_xy": [
+            -63.68464246355093,
+            15.5603070974702
+          ],
+          "outward": [
+            -0.31800470729736113,
+            0.9480891340674249
+          ],
+          "tangent": [
+            -0.9480891340674249,
+            -0.31800470729736113
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -86.84309036079902,
+          "terrain_screen_z": 5.115568728152541,
+          "terrain_screen_relief_m": 0.03666971635677907,
+          "nearest_source_probe_m": 0.8847626458152202,
+          "source_road_actor": "C1WestT_Market",
+          "source_scope": "accepted Market cobble only; avoid junction and uphill trail end"
+        },
+        {
+          "route": "WestMarket",
+          "station_m": 5.462817562567569,
+          "centerline_xy": [
+            -58.46172249945045,
+            12.354427144826195
+          ],
+          "pole_xy": [
+            -58.144808111170555,
+            8.156372205869204
+          ],
+          "outward": [
+            0.07527657678857422,
+            -0.9971626933389526
+          ],
+          "tangent": [
+            -0.9971626933389526,
+            -0.07527657678857422
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 78.93172267568048,
+          "terrain_screen_z": 4.977353803020221,
+          "terrain_screen_relief_m": 0.020121869888082067,
+          "nearest_source_probe_m": 0.5595087230585984,
+          "source_road_actor": "C1WestT_Market",
+          "source_scope": "accepted Market cobble only; avoid junction and uphill trail end"
+        },
+        {
+          "route": "WestMarket",
+          "station_m": 9.932226251217863,
+          "centerline_xy": [
+            -62.81421666225561,
+            11.403807296582393
+          ],
+          "pole_xy": [
+            -61.35191152801958,
+            7.455926384702332
+          ],
+          "outward": [
+            0.3473408869919317,
+            -0.9377389339382567
+          ],
+          "tangent": [
+            -0.9377389339382567,
+            -0.3473408869919317
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 94.93936663824093,
+          "terrain_screen_z": 5.288405878868245,
+          "terrain_screen_relief_m": 0.04686903293779299,
+          "nearest_source_probe_m": 1.191739983865295,
+          "source_road_actor": "C1WestT_Market",
+          "source_scope": "accepted Market cobble only; avoid junction and uphill trail end"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_Hauliers_West",
+      "route": "Hauliers",
+      "target_station_m": 12.0,
+      "alternatives": [
+        {
+          "route": "Hauliers",
+          "station_m": 11.996305378461694,
+          "centerline_xy": [
+            -38.8005895208856,
+            -18.540316780061453
+          ],
+          "pole_xy": [
+            -42.14140785058326,
+            -21.599701176955065
+          ],
+          "outward": [
+            -0.7374874899994845,
+            -0.6753607940162504
+          ],
+          "tangent": [
+            0.6753607940162504,
+            -0.7374874899994845
+          ],
+          "offset_from_center_m": 4.529999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 27.096782965356056,
+          "terrain_screen_z": 5.750052732833829,
+          "terrain_screen_relief_m": 0.05610100177858168,
+          "nearest_source_probe_m": 0.7521446656166318,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 11.996305378461694,
+          "centerline_xy": [
+            -38.8005895208856,
+            -18.540316780061453
+          ],
+          "pole_xy": [
+            -35.69576718798777,
+            -15.697047837253038
+          ],
+          "outward": [
+            0.7374874899994845,
+            0.6753607940162504
+          ],
+          "tangent": [
+            0.6753607940162504,
+            -0.7374874899994845
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -152.90321703464397,
+          "terrain_screen_z": 4.560280339478998,
+          "terrain_screen_relief_m": 0.0947566815367038,
+          "nearest_source_probe_m": 0.7758274643565616,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 12.74607463195887,
+          "centerline_xy": [
+            -38.2813350068567,
+            -19.081175988312843
+          ],
+          "pole_xy": [
+            -41.24936398020375,
+            -22.066959639780652
+          ],
+          "outward": [
+            -0.704995005545618,
+            -0.7092122687571994
+          ],
+          "tangent": [
+            0.7092122687571994,
+            -0.704995005545618
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 29.785468207432586,
+          "terrain_screen_z": 5.716111976012486,
+          "terrain_screen_relief_m": 0.06784419970394406,
+          "nearest_source_probe_m": 1.0114294111715074,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 13.495838370414152,
+          "centerline_xy": [
+            -37.73739245265538,
+            -19.597191648183145
+          ],
+          "pole_xy": [
+            -40.77749772924562,
+            -22.955563263601572
+          ],
+          "outward": [
+            -0.6711049175695891,
+            -0.7413623875095869
+          ],
+          "tangent": [
+            0.7413623875095869,
+            -0.6711049175695891
+          ],
+          "offset_from_center_m": 4.529999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 32.4622085174321,
+          "terrain_screen_z": 5.732388839366705,
+          "terrain_screen_relief_m": 0.07094492065344671,
+          "nearest_source_probe_m": 0.5498472492769928,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 11.246532700125712,
+          "centerline_xy": [
+            -39.29378559989488,
+            -17.975589680632904
+          ],
+          "pole_xy": [
+            -42.774840735557085,
+            -20.874409292557694
+          ],
+          "outward": [
+            -0.7684448423095374,
+            -0.6399160291224704
+          ],
+          "tangent": [
+            0.6399160291224704,
+            -0.7684448423095374
+          ],
+          "offset_from_center_m": 4.529999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 24.40016705253504,
+          "terrain_screen_z": 5.737540350712897,
+          "terrain_screen_relief_m": 0.09991745843584443,
+          "nearest_source_probe_m": 1.3176312753221295,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 14.245602376075443,
+          "centerline_xy": [
+            -37.16994481618104,
+            -20.08724189463237
+          ],
+          "pole_xy": [
+            -39.84645384970146,
+            -23.336918708329932
+          ],
+          "outward": [
+            -0.6357503642566336,
+            -0.7718947300944331
+          ],
+          "tangent": [
+            0.7718947300944331,
+            -0.6357503642566336
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 35.13894894083168,
+          "terrain_screen_z": 5.646498867067946,
+          "terrain_screen_relief_m": 0.09732837819938922,
+          "nearest_source_probe_m": 0.577607998873193,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_Hauliers_East",
+      "route": "Hauliers",
+      "target_station_m": 44.0,
+      "alternatives": [
+        {
+          "route": "Hauliers",
+          "station_m": 44.23836502009562,
+          "centerline_xy": [
+            -9.463648667140253,
+            -29.553635133285972
+          ],
+          "pole_xy": [
+            -9.882559324218656,
+            -33.74274170407003
+          ],
+          "outward": [
+            -0.09950371902099844,
+            -0.9950371902099892
+          ],
+          "tangent": [
+            0.9950371902099892,
+            -0.09950371902099844
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 68.9040156271488,
+          "terrain_screen_z": 3.3477093942279623,
+          "terrain_screen_relief_m": 0.039565282602179064,
+          "nearest_source_probe_m": 0.6193760080042766,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 44.23836502009562,
+          "centerline_xy": [
+            -9.463648667140253,
+            -29.553635133285972
+          ],
+          "pole_xy": [
+            -9.0298124522087,
+            -25.215272983970422
+          ],
+          "outward": [
+            0.09950371902099844,
+            0.9950371902099892
+          ],
+          "tangent": [
+            0.9950371902099892,
+            -0.09950371902099844
+          ],
+          "offset_from_center_m": 4.359999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -111.0959843728512,
+          "terrain_screen_z": 2.3631005706075836,
+          "terrain_screen_relief_m": 0.0734133355832407,
+          "nearest_source_probe_m": 0.5360719202327205,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 42.738682632379266,
+          "centerline_xy": [
+            -10.955888416420942,
+            -29.404411158357906
+          ],
+          "pole_xy": [
+            -11.389724631352504,
+            -33.74277330767346
+          ],
+          "outward": [
+            -0.09950371902100043,
+            -0.9950371902099889
+          ],
+          "tangent": [
+            0.9950371902099889,
+            -0.09950371902100043
+          ],
+          "offset_from_center_m": 4.359999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 68.90401562714868,
+          "terrain_screen_z": 3.51595495144119,
+          "terrain_screen_relief_m": 0.06815839263349055,
+          "nearest_source_probe_m": 0.9918304324330667,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 46.48788860167012,
+          "centerline_xy": [
+            -7.225289043219249,
+            -29.777471095678074
+          ],
+          "pole_xy": [
+            -7.644199700297652,
+            -33.96657766646213
+          ],
+          "outward": [
+            -0.09950371902099844,
+            -0.9950371902099892
+          ],
+          "tangent": [
+            0.9950371902099892,
+            -0.09950371902099844
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 68.9040156271488,
+          "terrain_screen_z": 3.1442112654757217,
+          "terrain_screen_relief_m": 0.05001912603727421,
+          "nearest_source_probe_m": 0.6621782206740894,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 41.9888414385211,
+          "centerline_xy": [
+            -11.702008291061276,
+            -29.32979917089387
+          ],
+          "pole_xy": [
+            -11.283097633982873,
+            -25.140692600109816
+          ],
+          "outward": [
+            0.09950371902099833,
+            0.9950371902099893
+          ],
+          "tangent": [
+            0.9950371902099893,
+            -0.09950371902099833
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -111.09598437285119,
+          "terrain_screen_z": 2.6092624584840656,
+          "terrain_screen_relief_m": 0.09318322126052969,
+          "nearest_source_probe_m": 0.6094674928427555,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        },
+        {
+          "route": "Hauliers",
+          "station_m": 40.48915905080476,
+          "centerline_xy": [
+            -13.194248040341947,
+            -29.180575195965808
+          ],
+          "pole_xy": [
+            -13.61315869742035,
+            -33.36968176674986
+          ],
+          "outward": [
+            -0.0995037190209981,
+            -0.9950371902099893
+          ],
+          "tangent": [
+            0.9950371902099893,
+            -0.0995037190209981
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": 68.9040156271488,
+          "terrain_screen_z": 3.6799268697090195,
+          "terrain_screen_relief_m": 0.04160195016531176,
+          "nearest_source_probe_m": 0.5708736510237887,
+          "source_road_actor": "C1HauliersStage1_NativeSource",
+          "source_scope": "accepted asymmetric paved extension, avoid R1 approach and terminal barrier"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_R1_City",
+      "route": "R1_B055_Right",
+      "target_station_m": 17.0,
+      "alternatives": [
+        {
+          "route": "R1_B055_Right",
+          "station_m": 17.071490215263374,
+          "centerline_xy": [
+            -18.0,
+            -52.24996404109636
+          ],
+          "pole_xy": [
+            -13.79,
+            -52.24996404109636
+          ],
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -195.3853912353516,
+          "terrain_screen_z": 5.357934011377804,
+          "terrain_screen_relief_m": 0.04042606253259695,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R1_B055_Right",
+          "station_m": 17.071490215263374,
+          "centerline_xy": [
+            -18.0,
+            -52.24996404109636
+          ],
+          "pole_xy": [
+            -22.21,
+            -52.24996404109636
+          ],
+          "outward": [
+            -1.0,
+            -0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -15.385391235351591,
+          "terrain_screen_z": 6.320970198705488,
+          "terrain_screen_relief_m": 0.05050373859614865,
+          "nearest_source_probe_m": 0.3070016286601722,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R1_B055_Right",
+          "station_m": 16.089344789627404,
+          "centerline_xy": [
+            -18.0,
+            -51.26781861546039
+          ],
+          "pole_xy": [
+            -22.21,
+            -51.26781861546039
+          ],
+          "outward": [
+            -1.0,
+            -0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -15.385391235351591,
+          "terrain_screen_z": 6.2440275899443,
+          "terrain_screen_relief_m": 0.05241222722147931,
+          "nearest_source_probe_m": 0.3070016286601722,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R1_B055_Right",
+          "station_m": 16.089344789627404,
+          "centerline_xy": [
+            -18.0,
+            -51.26781861546039
+          ],
+          "pole_xy": [
+            -13.79,
+            -51.26781861546039
+          ],
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -195.3853912353516,
+          "terrain_screen_z": 5.280211553368601,
+          "terrain_screen_relief_m": 0.061503708959025793,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R1_B055_Right",
+          "station_m": 18.05363564089935,
+          "centerline_xy": [
+            -18.0,
+            -53.23210946673234
+          ],
+          "pole_xy": [
+            -13.79,
+            -53.23210946673234
+          ],
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -195.3853912353516,
+          "terrain_screen_z": 5.436127739711335,
+          "terrain_screen_relief_m": 0.06104710664722113,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R1_B055_Right",
+          "station_m": 19.03578106653533,
+          "centerline_xy": [
+            -18.0,
+            -54.21425489236832
+          ],
+          "pole_xy": [
+            -13.79,
+            -54.21425489236832
+          ],
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -195.3853912353516,
+          "terrain_screen_z": 5.509145956533526,
+          "terrain_screen_relief_m": 0.03932735204069626,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        }
+      ]
+    },
+    {
+      "label": "C1UrbanLamp_R2_City",
+      "route": "R2_Parallel",
+      "target_station_m": 17.0,
+      "alternatives": [
+        {
+          "route": "R2_Parallel",
+          "station_m": 17.477032761884466,
+          "centerline_xy": [
+            17.0,
+            -51.015659480533316
+          ],
+          "pole_xy": [
+            12.79,
+            -51.015659480533316
+          ],
+          "outward": [
+            -1.0,
+            -0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -15.385391235351591,
+          "terrain_screen_z": 2.3175449325559523,
+          "terrain_screen_relief_m": 0.08968673250269443,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R2_Parallel",
+          "station_m": 16.47807672725336,
+          "centerline_xy": [
+            17.0,
+            -50.01670344590221
+          ],
+          "pole_xy": [
+            12.79,
+            -50.01670344590221
+          ],
+          "outward": [
+            -1.0,
+            -0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -15.385391235351591,
+          "terrain_screen_z": 2.231577983405626,
+          "terrain_screen_relief_m": 0.08999411155402726,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R2_Parallel",
+          "station_m": 17.477032761884466,
+          "centerline_xy": [
+            17.0,
+            -51.015659480533316
+          ],
+          "pole_xy": [
+            21.36,
+            -51.015659480533316
+          ],
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.359999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -195.3853912353516,
+          "terrain_screen_z": 0.9702835019649807,
+          "terrain_screen_relief_m": 0.07913327631554568,
+          "nearest_source_probe_m": 0.39121605284036925,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R2_Parallel",
+          "station_m": 16.47807672725336,
+          "centerline_xy": [
+            17.0,
+            -50.01670344590221
+          ],
+          "pole_xy": [
+            21.36,
+            -50.01670344590221
+          ],
+          "outward": [
+            1.0,
+            0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.359999999999999,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -195.3853912353516,
+          "terrain_screen_z": 0.8670583854183261,
+          "terrain_screen_relief_m": 0.08122761063094441,
+          "nearest_source_probe_m": 0.39121605284036925,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R2_Parallel",
+          "station_m": 15.479120692622239,
+          "centerline_xy": [
+            17.0,
+            -49.01774741127109
+          ],
+          "pole_xy": [
+            12.79,
+            -49.01774741127109
+          ],
+          "outward": [
+            -1.0,
+            -0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -15.385391235351591,
+          "terrain_screen_z": 2.1169950362480368,
+          "terrain_screen_relief_m": 0.06584193274370431,
+          "nearest_source_probe_m": 0.28991378028648196,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        },
+        {
+          "route": "R2_Parallel",
+          "station_m": 18.47598879651558,
+          "centerline_xy": [
+            17.0,
+            -52.01461551516443
+          ],
+          "pole_xy": [
+            12.79,
+            -52.01461551516443
+          ],
+          "outward": [
+            -1.0,
+            -0.0
+          ],
+          "tangent": [
+            0.0,
+            -1.0
+          ],
+          "offset_from_center_m": 4.21,
+          "paved_outer_halfwidth_m": 3.78,
+          "base_footprint_m": 0.49,
+          "arm_towards_road": true,
+          "yaw_world_deg": -15.385391235351591,
+          "terrain_screen_z": 2.421025042776718,
+          "terrain_screen_relief_m": 0.08891744325091322,
+          "nearest_source_probe_m": 0.30700162866017433,
+          "source_road_actor": "C1LowerStreetSkeleton_ConnectedPedestrian",
+          "source_scope": "4.8m paved lower city spine (not narrow feeder or all-paver trail)"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Cobbled tall metal on stone foot only, gravel/dirt variants exist but not suitable for these city cobbles. No lamps on narrow rear/garden/upper/connector trails, B055 feeder or all-paver lower crosslink.",
+    "Pole base \u2265.43m outside accepted paved outer edge: full existing pedestrian sidewalk width remains clear. Existing meshes have no imported collision; this is decorative nonblocking mesh stage, not light gameplay/time-of-day. Actual ground/top/crown, exact old sidewalk width and full-size capsule must prove before save.",
+    "Only fixed slot alternatives from actual terrain and accepted source geometry. Fresh current actual source occupancy/house/entrance/rail/live terrain can reject some; never move houses or force a pole through a door. Prior candidate terrain/roof screen is not final build approval."
+  ]
+}

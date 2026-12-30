@@ -1,0 +1,1195 @@
+{
+  "name": "SM_W04_UpperCivicHall_U1",
+  "footprint_m": [
+    23.6,
+    22.0
+  ],
+  "roof_eave_m": 12.52,
+  "gallery_depth_m": 3.4000000000000004,
+  "arcade_clear_m": [
+    3.15,
+    4.225
+  ],
+  "floors_m": [
+    0.2,
+    4.65,
+    8.6
+  ],
+  "public_door_clear_rect_m": [
+    2.5,
+    2.85
+  ],
+  "service_entry_clear_rect_m": [
+    1.22,
+    2.23
+  ],
+  "stairs": {
+    "flights_per_stair": 2,
+    "count": 2,
+    "flight_width_m": 1.5,
+    "tread_m": 0.31,
+    "risers_each_storey": 28,
+    "rise_m": [
+      0.15892857142857145,
+      0.14107142857142854
+    ],
+    "floor_holes": [
+      [
+        [
+          -9.49,
+          -5.91,
+          -8.325,
+          -2.3199999999999994
+        ],
+        [
+          5.91,
+          9.49,
+          -8.325,
+          -2.3199999999999994
+        ]
+      ],
+      [
+        [
+          -9.49,
+          -5.91,
+          -8.325,
+          -2.3199999999999994
+        ],
+        [
+          5.91,
+          9.49,
+          -8.325,
+          -2.3199999999999994
+        ]
+      ]
+    ]
+  },
+  "facade_openings": [
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -7.6,
+        3.15,
+        0.2,
+        2.85
+      ],
+      "aperture": "open gallery"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -3.8,
+        3.15,
+        0.2,
+        2.85
+      ],
+      "aperture": "open gallery"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        0,
+        3.15,
+        0.2,
+        2.85
+      ],
+      "aperture": "open gallery"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        3.8,
+        3.15,
+        0.2,
+        2.85
+      ],
+      "aperture": "open gallery"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        7.6,
+        3.15,
+        0.2,
+        2.85
+      ],
+      "aperture": "open gallery"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 7.92,
+      "holes": [
+        0,
+        2.5,
+        0.2,
+        3.05
+      ],
+      "aperture": "public door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 7.92,
+      "holes": [
+        -7.55,
+        2.14,
+        0.92,
+        2.85
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 7.92,
+      "holes": [
+        -4.1,
+        2.14,
+        0.92,
+        2.85
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 7.92,
+      "holes": [
+        4.1,
+        2.14,
+        0.92,
+        2.85
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 7.92,
+      "holes": [
+        7.55,
+        2.14,
+        0.92,
+        2.85
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -9.8,
+        1.35,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -6.5,
+        1.8,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -3.25,
+        1.8,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        0,
+        1.8,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        3.25,
+        1.8,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        6.5,
+        1.8,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        9.8,
+        1.35,
+        5.36,
+        7.1
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -9.8,
+        1.35,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -6.5,
+        1.8,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        -3.25,
+        1.8,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        0,
+        1.8,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        3.25,
+        1.8,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        6.5,
+        1.8,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "wall_y_m": 11.0,
+      "holes": [
+        9.8,
+        1.35,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        8.15,
+        1.22,
+        0.2,
+        2.43
+      ],
+      "aperture": "service door"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -8.8,
+        1.74,
+        1.1,
+        2.7
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -5.2,
+        1.74,
+        1.1,
+        2.7
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -1.7,
+        1.74,
+        1.1,
+        2.7
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        1.7,
+        1.74,
+        1.1,
+        2.7
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        5.1,
+        1.74,
+        1.1,
+        2.7
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -9.1,
+        1.56,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -5.5,
+        1.56,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -1.83,
+        1.56,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        1.83,
+        1.56,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        5.5,
+        1.56,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        9.1,
+        1.56,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -9.1,
+        1.56,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -5.5,
+        1.56,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        -1.83,
+        1.56,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        1.83,
+        1.56,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        5.5,
+        1.56,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "wall_y_m": -11.0,
+      "holes": [
+        9.1,
+        1.56,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        -7.0,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        -3.5,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        0,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        3.5,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        -7.0,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        -3.5,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        0,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        3.5,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        7.0,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        -7.0,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        -3.5,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        0,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        3.5,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "wall_x_m": -11.8,
+      "holes": [
+        7.0,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": 1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        -3.5,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        0,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        3.5,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        7.0,
+        1.6,
+        1.15,
+        2.75
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        -7.0,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        -3.5,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        0,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        3.5,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        7.0,
+        1.6,
+        5.4,
+        7.08
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        -7.0,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        -3.5,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        0,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        3.5,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "wall_x_m": 11.8,
+      "holes": [
+        7.0,
+        1.6,
+        9.24,
+        10.96
+      ],
+      "aperture": "glass",
+      "mapped_local_x_to_y": -1
+    }
+  ],
+  "origin_m": [
+    0,
+    0,
+    0
+  ],
+  "front_source_axis": "+Y",
+  "roof_silhouette": "slate center saddle and two end mansard hips, vent chimneys",
+  "scope": "source candidate; no engine placement/collision/visual proof",
+  "parts": [
+    {
+      "name": "SM_W04_UpperCivicHall_U1_Shell",
+      "file": "SM_W04_UpperCivicHall_U1_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -11.800000190734863,
+          -11.0,
+          0.0
+        ],
+        [
+          11.800000190734863,
+          11.0,
+          12.520000457763672
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar"
+      ],
+      "vertices": 23720,
+      "polygons": 17790
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_Trim",
+      "file": "SM_W04_UpperCivicHall_U1_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -12.114999771118164,
+          -11.300000190734863,
+          0.2029999941587448
+        ],
+        [
+          12.114999771118164,
+          11.654999732971191,
+          12.550000190734863
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Copper",
+        "W04_Iron",
+        "W04_Lamp"
+      ],
+      "vertices": 44288,
+      "polygons": 31304
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_Glass",
+      "file": "SM_W04_UpperCivicHall_U1_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -11.732000350952148,
+          -10.932000160217285,
+          0.9674999713897705
+        ],
+        [
+          11.732000350952148,
+          10.932000160217285,
+          11.78499984741211
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 1890,
+      "polygons": 1638
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_Roof",
+      "file": "SM_W04_UpperCivicHall_U1_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -12.039999961853027,
+          -11.260000228881836,
+          12.520000457763672
+        ],
+        [
+          12.039999961853027,
+          11.260000228881836,
+          18.059999465942383
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Ashlar",
+        "W04_Copper"
+      ],
+      "vertices": 82044,
+      "polygons": 61562
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_FloorsStairs",
+      "file": "SM_W04_UpperCivicHall_U1_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -11.3100004196167,
+          -11.460000038146973,
+          -0.0556831918656826
+        ],
+        [
+          11.3100004196167,
+          11.460000038146973,
+          8.600000381469727
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark"
+      ],
+      "vertices": 2264,
+      "polygons": 1462
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_StairGuards",
+      "file": "SM_W04_UpperCivicHall_U1_StairGuards.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -9.519999504089355,
+          -8.354999542236328,
+          0.20000000298023224
+        ],
+        [
+          9.519999504089355,
+          -2.2899999618530273,
+          9.609999656677246
+        ]
+      ],
+      "materials": [
+        "W04_Iron"
+      ],
+      "vertices": 1344,
+      "polygons": 1008
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_DoorPublicLeft",
+      "file": "SM_W04_UpperCivicHall_U1_DoorPublicLeft.fbx",
+      "pivot_source_m": [
+        -1.225000023841858,
+        7.789999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.1979999542236328,
+          0.07999999821186066,
+          2.6500000953674316
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_DoorPublicRight",
+      "file": "SM_W04_UpperCivicHall_U1_DoorPublicRight.fbx",
+      "pivot_source_m": [
+        1.225000023841858,
+        7.789999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          -1.1979999542236328,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          -0.0020000457298010588,
+          0.07999999821186066,
+          2.6500000953674316
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_UpperCivicHall_U1_DoorService",
+      "file": "SM_W04_UpperCivicHall_U1_DoorService.fbx",
+      "pivot_source_m": [
+        7.570000171661377,
+        -10.84000015258789,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.1579999923706055,
+          0.0430000014603138,
+          2.200000047683716
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

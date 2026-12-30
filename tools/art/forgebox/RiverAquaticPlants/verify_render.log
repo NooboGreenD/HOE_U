@@ -1,0 +1,19 @@
+SM_RiverAquatic_Ribbon {'roundtrip': 'PASS', 'bounds_error_m': 9.974080117380879e-09, 'root_pivot_m': [0, 0, 0], 'height_m': 0.4752331078052521, 'root_v_zero_count': 22, 'tip_v_one_count': 22, 'UV0_non_degenerate': True, 'material_face_counts': {'RiverPlant_Olive': 32, 'RiverPlant_Deep': 32, 'RiverPlant_Rust': 24}, 'quad_count': 88, 'vertices': 198}
+SM_RiverAquatic_LeafClump {'roundtrip': 'PASS', 'bounds_error_m': 2.2196216531433777e-08, 'root_pivot_m': [0, 0, 0], 'height_m': 0.346370130777359, 'root_v_zero_count': 18, 'tip_v_one_count': 18, 'UV0_non_degenerate': True, 'material_face_counts': {'RiverPlant_Olive': 24, 'RiverPlant_Deep': 24, 'RiverPlant_Rust': 24}, 'quad_count': 72, 'vertices': 162}
+SM_RiverAquatic_CoarseReeds {'roundtrip': 'PASS', 'bounds_error_m': 1.813687711127443e-08, 'root_pivot_m': [0, 0, 0], 'height_m': 0.6982184648513794, 'root_v_zero_count': 14, 'tip_v_one_count': 14, 'UV0_non_degenerate': True, 'material_face_counts': {'RiverPlant_Olive': 24, 'RiverPlant_Deep': 16, 'RiverPlant_Rust': 16}, 'quad_count': 56, 'vertices': 126}
+00:04.516  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\RiverAquaticPlants.blend"
+E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\verify_render.py:37: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('Plant inspection studio');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.24,.29,.34,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.5
+E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\verify_render.py:42: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=b.data.materials.new('Neutral inspection base');mat.use_nodes=True;mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.13,.16,.17,1);mat.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.85;floor.data.materials.append(mat)
+00:08.578  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\variants.png'
+00:09.797  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\SM_RiverAquatic_Ribbon.png'
+00:11.141  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\SM_RiverAquatic_LeafClump.png'
+00:12.188  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\SM_RiverAquatic_CoarseReeds.png'
+AQUATIC ROUNDTRIP + ACTUAL RENDERS PASS
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_RiverAquatic_Ribbon.fbx' took 2.31 ms
+FBX import of 'SM_RiverAquatic_LeafClump.fbx' took 1.59 ms
+FBX import of 'SM_RiverAquatic_CoarseReeds.fbx' took 1.52 ms
+
+Blender quit

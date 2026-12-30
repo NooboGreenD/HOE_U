@@ -1,0 +1,559 @@
+{
+  "role": "Right hand standard gauge turnout",
+  "coordinate_contract": "Unreal logical X,+Y diverges,Z up. Blender source Y=-logical Y; import existing profile convention yaw +90 as other rolling stock.",
+  "datum": "Ground z0, sleeper top .10, railhead z.28",
+  "rail_top_z_m": 0.28,
+  "head_width_m": 0.07,
+  "foot_width_m": 0.15,
+  "gauge_inner_m": 1.435,
+  "stem": [
+    0,
+    0,
+    0
+  ],
+  "straight_exit": [
+    26.04722665003955,
+    0,
+    0
+  ],
+  "straight_heading_deg": 0,
+  "branch_exit": [
+    26.04722665003955,
+    2.278837048168797,
+    0
+  ],
+  "branch_heading_deg": 10,
+  "branch_radius_m": 150.0,
+  "branch_length_m": 26.17993877991494,
+  "branch_exit_railheads_logical_m": [
+    [
+      26.177896903733913,
+      1.5377692140270938,
+      0.28
+    ],
+    [
+      25.916556396345186,
+      3.0199048823104704,
+      0.28
+    ]
+  ],
+  "straight_exit_railheads_logical_m": [
+    [
+      26.04722665003955,
+      -0.7525,
+      0.28
+    ],
+    [
+      26.04722665003955,
+      0.7525,
+      0.28
+    ]
+  ],
+  "toe_x_m": 3.5,
+  "heel_x_m": 12.0,
+  "frog_crossing_range_x_m": [
+    19.75,
+    22.75
+  ],
+  "frog_nominal_flange_groove_width_m": 0.048,
+  "check_clear_gap_head_m": 0.048,
+  "lever_interact_logical_m": [
+    4.15,
+    2.55,
+    0.1
+  ],
+  "poses": {
+    "SM_StdTurnout_BladeStraight": {
+      "pivot_logical_m": [
+        12.0,
+        0.7525,
+        0
+      ],
+      "straight_yaw_deg": 0,
+      "diverge_yaw_deg": 0.8089084649591971
+    },
+    "SM_StdTurnout_BladeDiverge": {
+      "pivot_logical_m": [
+        12.0,
+        -0.2741370171527535,
+        0
+      ],
+      "straight_yaw_deg": 0,
+      "diverge_yaw_deg": 0.8089084649591971
+    },
+    "SM_StdTurnout_Lever": {
+      "pivot_logical_m": [
+        4.15,
+        2.1,
+        0.38
+      ],
+      "straight_roll_deg": -30,
+      "diverge_roll_deg": 30
+    },
+    "SM_StdTurnout_Stretcher": {
+      "pivot_logical_m": [
+        4.15,
+        0,
+        0.0
+      ],
+      "straight_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "diverge_translation_m": [
+        0,
+        -0.1108235294117647,
+        0
+      ]
+    }
+  },
+  "notes": [
+    "Fixed stock/closure excludes moving rails and frog region",
+    "Cast common crossing models 48 mm flange channels via union-minus grooves; wheel tread gap sampled in verification",
+    "Check rails top .258, 22mm below running top",
+    "Lever visual uses roll; stretcher has local translation; blade yaw positive logical corresponds negative source Z rotation",
+    "No UE/physics/collision authoring here"
+  ],
+  "asset": "StandardTurnout",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdTurnout_StockClosure",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_StockClosure.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          0.0,
+          -3.09377,
+          0.1
+        ],
+        [
+          26.19092,
+          0.8275,
+          0.28
+        ]
+      ],
+      "vertices": 10040,
+      "polygons": 9932,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_BladeStraight",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_BladeStraight.fbx",
+      "pivot_m": [
+        12.0,
+        -0.7525,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          3.5,
+          -0.8275,
+          0.1
+        ],
+        [
+          12.0,
+          -0.6775,
+          0.28
+        ]
+      ],
+      "vertices": 1720,
+      "polygons": 1702,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ],
+      "pivot_blender_m": [
+        12.0,
+        -0.7525,
+        0.0
+      ],
+      "pivot_logical_m": [
+        12.0,
+        0.7525,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_BladeDiverge",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_BladeDiverge.fbx",
+      "pivot_m": [
+        12.0,
+        0.27414,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          3.49462,
+          0.19914,
+          0.1
+        ],
+        [
+          12.00106,
+          0.63139,
+          0.28
+        ]
+      ],
+      "vertices": 1720,
+      "polygons": 1702,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ],
+      "pivot_blender_m": [
+        12.0,
+        0.27414,
+        0.0
+      ],
+      "pivot_logical_m": [
+        12.0,
+        -0.27414,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_CastFrog",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_CastFrog.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          19.75,
+          -1.04784,
+          0.1
+        ],
+        [
+          22.75,
+          -0.47281,
+          0.28
+        ]
+      ],
+      "vertices": 4936,
+      "polygons": 3702,
+      "material_slots": [
+        "Steel",
+        "IronOxide"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_CheckRails",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_CheckRails.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          19.1,
+          -2.52476,
+          0.078
+        ],
+        [
+          23.5,
+          0.7095,
+          0.258
+        ]
+      ],
+      "vertices": 1352,
+      "polygons": 1288,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_LongSleepers",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_LongSleepers.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          0.055,
+          -3.49977,
+          0.0
+        ],
+        [
+          25.655,
+          1.3,
+          0.1
+        ]
+      ],
+      "vertices": 640,
+      "polygons": 400,
+      "material_slots": [
+        "WoodDark"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_Chairs",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_Chairs.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          0.075,
+          -3.06227,
+          0.1
+        ],
+        [
+          25.635,
+          0.89347,
+          0.149
+        ]
+      ],
+      "vertices": 11136,
+      "polygons": 6960,
+      "material_slots": [
+        "IronOxide",
+        "BlackIron",
+        "Steel"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_LeverStand",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_LeverStand.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          3.93,
+          -2.725,
+          0.0
+        ],
+        [
+          4.37,
+          -0.575,
+          0.432
+        ]
+      ],
+      "vertices": 192,
+      "polygons": 116,
+      "material_slots": [
+        "WoodDark",
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_Lever",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_Lever.fbx",
+      "pivot_m": [
+        4.15,
+        -2.1,
+        0.38
+      ],
+      "bounds_world_m": [
+        [
+          4.05,
+          -2.147,
+          0.28
+        ],
+        [
+          4.25,
+          -2.053,
+          1.02705
+        ]
+      ],
+      "vertices": 80,
+      "polygons": 46,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "Brass"
+      ],
+      "pivot_blender_m": [
+        4.15,
+        -2.1,
+        0.38
+      ],
+      "pivot_logical_m": [
+        4.15,
+        2.1,
+        0.38
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_Stretcher",
+      "file": "StandardTurnout/FBX/SM_StdTurnout_Stretcher.fbx",
+      "pivot_m": [
+        4.15,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          4.08,
+          -2.05,
+          0.162
+        ],
+        [
+          4.22,
+          0.75,
+          0.224
+        ]
+      ],
+      "vertices": 88,
+      "polygons": 54,
+      "material_slots": [
+        "Steel",
+        "IronOxide"
+      ],
+      "pivot_blender_m": [
+        4.15,
+        0.0,
+        0.0
+      ],
+      "pivot_logical_m": [
+        4.15,
+        -0.0,
+        0.0
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    }
+  }
+}

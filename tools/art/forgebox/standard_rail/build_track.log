@@ -1,0 +1,16 @@
+00:10.922  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTrack\three.png'
+00:12.782  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTrack\fastener.png'
+00:13.375  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTrack\profile.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTrack\\FBX\\SM_StdTrack_Rail4m.fbx'
+export finished in 0.0167 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTrack\\FBX\\SM_StdTrack_Sleeper65.fbx'
+export finished in 0.0108 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTrack\\FBX\\SM_StdTrack_FastenerSingle.fbx'
+export finished in 0.0148 sec.
+Info: Saved as "StandardTrack.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,47 @@
+"""Read-only visible candidate shots; actual saved street only, no Play or map changes."""
+import unreal as u,os,time,math,json,traceback,hashlib
+from pathlib import Path
+assert os.environ.get("HOE_CHERNOKORYE_REBUILD_AUTHORIZE")=="1"
+D=Path(r"D:/HOEForgeboxBuilds/Chernokorye_BeforeRebuild_20261229")
+ue=u.get_editor_subsystem(u.UnrealEditorSubsystem);level=u.get_editor_subsystem(u.LevelEditorSubsystem);sub=u.get_editor_subsystem(u.EditorActorSubsystem)
+w=ue.get_editor_world();assert w.get_name()=="Chernokorye_RebuildCandidate" and not level.is_in_play_in_editor()
+expected=os.environ["HOE_CITY_CAPTURE_MAP_SHA"].upper()
+expected_n=int(os.environ["HOE_CITY_CAPTURE_COUNT"])
+stamp=os.environ["HOE_CITY_CAPTURE_STAMP"]
+mp=Path(r"E:/HOE_5/HOE_U/HOE/Content/HOE/Maps/Chernokorye_RebuildCandidate.umap")
+assert hashlib.sha256(mp.read_bytes()).hexdigest().upper()==expected
+assert len(sub.get_all_level_actors())==expected_n
+report=D/("CityCapture_"+stamp+"_result.json")
+error=D/("CityCapture_"+stamp+"_error.txt")
+O=u.Vector(-2337128.629,-856211.793,3671.268);theta=math.radians(74.61460876464841);c,s=math.cos(theta),math.sin(theta);V=u.Vector
+def p(x,y,z):return O+V(100*(x*c-y*s),100*(x*s+y*c),100*z)
+UC=V(-2314473.0435799686,-905127.9978263649,11962.567521171895);ut=math.radians(102.35445404052739);co,si=math.cos(ut),math.sin(ut)
+def upper(x,y,z):return UC+V(100*(x*co-y*si),100*(x*si+y*co),100*z)
+views=[("City_"+stamp+"_Lower",p(65,-118,96),p(-12,-19,0)),
+       ("City_"+stamp+"_MarketReverse",p(-95,75,60),p(-5,-28,1)),
+       ("City_"+stamp+"_Estate",upper(28,-125,105),upper(-78,4,18)),
+       ("City_"+stamp+"_Districts",upper(650,-250,250),upper(265,45,-45))]
+u.EditorPythonScripting.set_keep_python_script_alive(True);t=time.monotonic();i=0;phase=0;handle=None
+def tick(dt):
+ global i,phase,t,handle
+ try:
+  now=time.monotonic()
+  if phase==0 and now-t>7:
+   n,cam,aim=views[i];ue.set_level_viewport_camera_info(cam,u.MathLibrary.find_look_at_rotation(cam,aim));phase=1;t=now
+  elif phase==1 and now-t>6:
+   n=views[i][0];u.SystemLibrary.execute_console_command(w,"HighResShot 1 filename="+str(D/(n+".png")).replace("\\","/"));print("CHERNOKORYE CITY SHOT",n);phase=2;t=now
+  elif phase==2 and now-t>5:
+   i+=1;t=now;phase=0
+   if i==len(views):
+    report.write_text(json.dumps({"captured":[x[0]for x in views],"map_saved":False,"map_sha256":expected,"actor_count":expected_n},indent=2),encoding="utf8");u.unregister_slate_post_tick_callback(handle);handle=None;u.EditorPythonScripting.set_keep_python_script_alive(False)
+ except Exception:
+  error.write_text(traceback.format_exc(),encoding="utf8")
+  if handle is not None:u.unregister_slate_post_tick_callback(handle)
+  u.EditorPythonScripting.set_keep_python_script_alive(False)
+handle=u.register_slate_post_tick_callback(tick)
+
+
+
+
+
+

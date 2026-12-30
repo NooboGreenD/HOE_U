@@ -1,0 +1,252 @@
+{
+  "SM_StdTurnout_StockClosure": {
+    "imported_bounds_local_m": [
+      [
+        0.0,
+        -3.0937654972076416,
+        0.10000000149011612
+      ],
+      [
+        26.190919876098633,
+        0.8274999856948853,
+        0.2800000011920929
+      ]
+    ],
+    "error_m": 4.502792358529462e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_BladeStraight": {
+    "imported_bounds_local_m": [
+      [
+        -8.5,
+        -0.07500000298023224,
+        0.10000000149011612
+      ],
+      [
+        0.0,
+        0.07500000298023224,
+        0.2800000011920929
+      ]
+    ],
+    "error_m": 2.9802322831784522e-09,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_BladeDiverge": {
+    "imported_bounds_local_m": [
+      [
+        -8.505380630493164,
+        -0.07499252259731293,
+        0.10000000149011612
+      ],
+      [
+        0.0010588235454633832,
+        0.3572522699832916,
+        0.2800000011920929
+      ]
+    ],
+    "error_m": 7.4774026870561006e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_CastFrog": {
+    "imported_bounds_local_m": [
+      [
+        19.75,
+        -1.0478382110595703,
+        0.10000000149011612
+      ],
+      [
+        22.75,
+        -0.4728088080883026,
+        0.2800000011920929
+      ]
+    ],
+    "error_m": 1.788940429792163e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_CheckRails": {
+    "imported_bounds_local_m": [
+      [
+        19.100000381469727,
+        -2.5247550010681152,
+        0.07800000160932541
+      ],
+      [
+        23.5,
+        0.7095000147819519,
+        0.257999986410141
+      ]
+    ],
+    "error_m": 4.998931884880875e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_LongSleepers": {
+    "imported_bounds_local_m": [
+      [
+        0.054999999701976776,
+        -3.4997684955596924,
+        0.0
+      ],
+      [
+        25.655000686645508,
+        1.2999999523162842,
+        0.10000000149011612
+      ]
+    ],
+    "error_m": 1.5044403074426782e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_Chairs": {
+    "imported_bounds_local_m": [
+      [
+        0.07500000298023224,
+        -3.0622684955596924,
+        0.10000000149011612
+      ],
+      [
+        25.635000228881836,
+        0.8934743404388428,
+        0.14900000393390656
+      ]
+    ],
+    "error_m": 4.340438842787009e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_LeverStand": {
+    "imported_bounds_local_m": [
+      [
+        3.930000066757202,
+        -2.7249999046325684,
+        0.0
+      ],
+      [
+        4.369999885559082,
+        -0.574999988079071,
+        0.43199998140335083
+      ]
+    ],
+    "error_m": 1.1444091807533141e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_Lever": {
+    "imported_bounds_local_m": [
+      [
+        -0.0999998077750206,
+        -0.04699983447790146,
+        -0.10000000149011612
+      ],
+      [
+        0.10000000149011612,
+        0.04700002819299698,
+        0.6470472812652588
+      ]
+    ],
+    "error_m": 2.7187347412249707e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_Stretcher": {
+    "imported_bounds_local_m": [
+      [
+        -0.07000000029802322,
+        -2.049999952316284,
+        0.16200000047683716
+      ],
+      [
+        0.07000000029802322,
+        0.75,
+        0.2240000069141388
+      ]
+    ],
+    "error_m": 4.7683715642676816e-08,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "exit_head_edges": [
+    {
+      "branch": false,
+      "side": -1,
+      "head_edge_offset_m": -0.035,
+      "error_m": 4.265566478167771e-06
+    },
+    {
+      "branch": false,
+      "side": -1,
+      "head_edge_offset_m": 0.035,
+      "error_m": 4.317320302164571e-06
+    },
+    {
+      "branch": true,
+      "side": -1,
+      "head_edge_offset_m": -0.035,
+      "error_m": 4.300453713618578e-06
+    },
+    {
+      "branch": true,
+      "side": -1,
+      "head_edge_offset_m": 0.035,
+      "error_m": 4.323314760111125e-06
+    },
+    {
+      "branch": false,
+      "side": 1,
+      "head_edge_offset_m": -0.035,
+      "error_m": 4.260862431975082e-06
+    },
+    {
+      "branch": false,
+      "side": 1,
+      "head_edge_offset_m": 0.035,
+      "error_m": 4.312614711976507e-06
+    },
+    {
+      "branch": true,
+      "side": 1,
+      "head_edge_offset_m": -0.035,
+      "error_m": 4.358716498566696e-06
+    },
+    {
+      "branch": true,
+      "side": 1,
+      "head_edge_offset_m": 0.035,
+      "error_m": 4.4037682118244875e-06
+    }
+  ],
+  "selected_pose_reimport": {
+    "straight": [
+      {
+        "side": -1,
+        "tread_samples": 1303,
+        "no_full_tread_misses": true,
+        "flange_surface_intersection_spans": []
+      },
+      {
+        "side": 1,
+        "tread_samples": 1303,
+        "no_full_tread_misses": true,
+        "flange_surface_intersection_spans": []
+      }
+    ],
+    "diverge": [
+      {
+        "side": -1,
+        "tread_samples": 1309,
+        "no_full_tread_misses": true,
+        "flange_surface_intersection_spans": []
+      },
+      {
+        "side": 1,
+        "tread_samples": 1296,
+        "no_full_tread_misses": true,
+        "flange_surface_intersection_spans": []
+      }
+    ]
+  }
+}

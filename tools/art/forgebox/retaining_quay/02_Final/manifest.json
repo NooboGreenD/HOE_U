@@ -1,0 +1,419 @@
+{
+  "Wall": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        1.2,
+        0
+      ],
+      [
+        0,
+        0,
+        1.2,
+        0
+      ],
+      [
+        4,
+        0,
+        1.2,
+        0
+      ]
+    ],
+    "materials": [
+      "Wet",
+      "Wall"
+    ],
+    "size_m": [
+      4.0,
+      0.8,
+      2.0
+    ],
+    "size_m_before_bevel": [
+      4.0,
+      0.8,
+      2
+    ],
+    "bounds_local_m": [
+      [
+        -2.0,
+        -0.4,
+        -1.0
+      ],
+      [
+        2.0,
+        0.4,
+        1.0
+      ]
+    ],
+    "fbx": "FBX/SM_Wall.fbx",
+    "triangles": 200,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      400.0,
+      80.0,
+      200.0
+    ]
+  },
+  "Plinth": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0.1,
+        0
+      ],
+      [
+        0,
+        0,
+        0.1,
+        0
+      ],
+      [
+        4,
+        0,
+        0.1,
+        0
+      ]
+    ],
+    "materials": [
+      "Moss"
+    ],
+    "size_m": [
+      4.0,
+      1.0,
+      0.2
+    ],
+    "size_m_before_bevel": [
+      4.0,
+      1.0,
+      0.2
+    ],
+    "bounds_local_m": [
+      [
+        -2.0,
+        -0.5,
+        -0.1
+      ],
+      [
+        2.0,
+        0.5,
+        0.1
+      ]
+    ],
+    "fbx": "FBX/SM_Plinth.fbx",
+    "triangles": 264,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      400.0,
+      100.0,
+      20.0
+    ]
+  },
+  "Coping": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        2.3,
+        0
+      ],
+      [
+        0,
+        0,
+        2.3,
+        0
+      ],
+      [
+        4,
+        0,
+        2.3,
+        0
+      ]
+    ],
+    "materials": [
+      "Stone"
+    ],
+    "size_m": [
+      4.0,
+      1.0,
+      0.2
+    ],
+    "size_m_before_bevel": [
+      4.0,
+      1.0,
+      0.2
+    ],
+    "bounds_local_m": [
+      [
+        -2.0,
+        -0.5,
+        -0.1
+      ],
+      [
+        2.0,
+        0.5,
+        0.1
+      ]
+    ],
+    "fbx": "FBX/SM_Coping.fbx",
+    "triangles": 352,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      400.0,
+      100.0,
+      20.0
+    ]
+  },
+  "Walk": {
+    "rule": "BackfillTop",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        1.5,
+        2.3,
+        0
+      ],
+      [
+        0,
+        1.5,
+        2.3,
+        0
+      ],
+      [
+        4,
+        1.5,
+        2.3,
+        0
+      ]
+    ],
+    "materials": [
+      "Stone"
+    ],
+    "size_m": [
+      4.0,
+      2.0,
+      0.2
+    ],
+    "optional": true,
+    "size_m_before_bevel": [
+      4.0,
+      2.0,
+      0.2
+    ],
+    "bounds_local_m": [
+      [
+        -2.0,
+        -1.0,
+        -0.1
+      ],
+      [
+        2.0,
+        1.0,
+        0.1
+      ]
+    ],
+    "fbx": "FBX/SM_Walk.fbx",
+    "triangles": 1408,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      400.0,
+      200.0,
+      20.0
+    ]
+  },
+  "Corner": {
+    "rule": "EndOrCorner",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -6.55,
+        0,
+        1.4,
+        0
+      ],
+      [
+        6.55,
+        0,
+        1.4,
+        0
+      ]
+    ],
+    "materials": [
+      "Moss",
+      "Wall",
+      "Stone"
+    ],
+    "size_m": [
+      1.1,
+      1.1,
+      2.8
+    ],
+    "size_m_before_bevel": [
+      1.1,
+      1.1,
+      2.8
+    ],
+    "bounds_local_m": [
+      [
+        -0.55,
+        -0.55,
+        -1.4
+      ],
+      [
+        0.55,
+        0.55,
+        1.4
+      ]
+    ],
+    "fbx": "FBX/SM_Corner.fbx",
+    "triangles": 264,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      110.0,
+      110.0,
+      280.0
+    ]
+  },
+  "Drain": {
+    "rule": "FaceCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        1.36,
+        -0.4,
+        1.41,
+        0
+      ],
+      [
+        -3.24,
+        -0.4,
+        1.41,
+        0
+      ]
+    ],
+    "materials": [
+      "Stone",
+      "Steel"
+    ],
+    "size_m": [
+      0.52,
+      0.37,
+      0.455
+    ],
+    "optional": true,
+    "size_m_before_bevel": [
+      0.52,
+      0.37,
+      0.455
+    ],
+    "bounds_local_m": [
+      [
+        -0.26,
+        -0.37,
+        -0.2275
+      ],
+      [
+        0.26,
+        0.0,
+        0.2275
+      ]
+    ],
+    "fbx": "FBX/SM_Drain.fbx",
+    "triangles": 668,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      52.0,
+      37.0,
+      45.5
+    ]
+  },
+  "Bollard": {
+    "rule": "CopingTop",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4.5,
+        -0.178,
+        2.4,
+        0
+      ],
+      [
+        2.5,
+        -0.178,
+        2.4,
+        0
+      ]
+    ],
+    "materials": [
+      "Steel"
+    ],
+    "size_m": [
+      0.614,
+      0.434,
+      0.396
+    ],
+    "optional": true,
+    "variant": "Quay",
+    "size_m_before_bevel": [
+      0.614,
+      0.434,
+      0.396
+    ],
+    "bounds_local_m": [
+      [
+        -0.307,
+        -0.217,
+        0.0
+      ],
+      [
+        0.307,
+        0.217,
+        0.396
+      ]
+    ],
+    "fbx": "FBX/SM_Bollard.fbx",
+    "triangles": 2284,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      61.4,
+      43.4,
+      39.6
+    ]
+  }
+}

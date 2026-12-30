@@ -1,0 +1,34 @@
+{
+  "file": "SM_Forgebox_TurntablePreview_CircularWings.fbx",
+  "bounds_m": [
+    [
+      -2.9340920448303223,
+      -3.2100000381469727,
+      -0.2160000056028366
+    ],
+    [
+      2.9340920448303223,
+      3.2100000381469727,
+      0.054999999701976776
+    ]
+  ],
+  "rest_pivot_ue_cm": [
+    0,
+    0,
+    0
+  ],
+  "parent": "Deck",
+  "vertices": 3852,
+  "materials": [
+    "wood",
+    "Casting",
+    "edge"
+  ],
+  "radial_max_m": 3.210000126646126,
+  "clearance_to_fixed_wall_min_m": 0.039999873353874005,
+  "wood_top_z_m": 0.055,
+  "deck_width_existing_m": 2.6,
+  "inner_wing_y_m": 1.3015,
+  "railhead_existing_z_m": 0.155,
+  "rail_port_radius_existing_m": 3.23
+}

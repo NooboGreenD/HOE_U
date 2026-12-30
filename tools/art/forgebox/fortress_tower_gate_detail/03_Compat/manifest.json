@@ -1,0 +1,73 @@
+{
+  "file": "GatehouseFinalLanding_Detailed_Compat.fbx",
+  "sha256": "7a7c95cfeb139ae136cc4b5a262cc04389f01828107a326b4f1a9432b5b84e22",
+  "pivot_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "apply_bp_scale_once": [
+    3.0,
+    1.8617021276595744,
+    2.0833333333333335
+  ],
+  "bounds_m": [
+    [
+      -4.429999828338623,
+      -10.068743705749512,
+      -8.640000343322754
+    ],
+    [
+      4.445000171661377,
+      10.068743705749512,
+      14.95199966430664
+    ]
+  ],
+  "physical_bounds_m": [
+    [
+      -13.28999948501587,
+      -18.745001579852815,
+      -18.000000715255737
+    ],
+    [
+      13.33500051498413,
+      18.745001579852815,
+      31.149999300638836
+    ]
+  ],
+  "slots": [
+    "Ashlar",
+    "Foot",
+    "Crown",
+    "Dress",
+    "Paving",
+    "Metal"
+  ],
+  "triangles": 47724,
+  "source_files": {
+    "01_Tower\\FBX\\SM_BracketSector30.fbx": "c4e7cdee038d2dfd65193dafd89dbcd6354b775b38b517758a4d5c5826619a5e",
+    "01_Tower\\FBX\\SM_DoorSector30.fbx": "219e286d0f29684703d4cb96a15572b730051df9e5a5e843669d5aa3f84ecf4e",
+    "01_Tower\\FBX\\SM_ObservationRoof.fbx": "a34e01504f24a61d716a57a6e0831fb0743e91e08d785d9bb1da7a06e4a35482",
+    "01_Tower\\FBX\\SM_ShellSector30.fbx": "deb8dabefa99c179daf63fc44d8565350386c3e02d0172f897b07b1445ea9e9a",
+    "02_Gate\\FBX\\SM_GateBase.fbx": "e0780f934e384359390f3f5661ccb18b4b2da0e9742b5e326fd54669deac57a5",
+    "02_Gate\\FBX\\SM_GateDecks.fbx": "53bbf40c917178ea4b306e80302398fa02d5a9dd59b92375d8023978ff426cd2",
+    "02_Gate\\FBX\\SM_GateFacade.fbx": "46259cef09b56a0066cc454069f07e8bb0796e036e4e6a3e394e73a4df4e00b9",
+    "02_Gate\\FBX\\SM_GateFrieze.fbx": "4572b0e23661d565e1944c07aaf07d222daf4f904f6781d76541c5e8eb78c860",
+    "02_Gate\\FBX\\SM_GatePortal.fbx": "cf17913eeff82e4795ce1854602d51c33282273a0b0e3957beb4eea2d891f772",
+    "02_Gate\\FBX\\SM_GateQuoins.fbx": "42da75ac12034ebe5d230ac004db2e80ca31ab56da564c141f106c1d1b8ec933",
+    "02_Gate\\FBX\\SM_GateRails.fbx": "d843b82cf66b53b8ecb215a62e33946dad18e53da8e3536413ad23d9003d1a85",
+    "02_Gate\\FBX\\SM_GateRoof.fbx": "4991dbe601fe5461fea667f4e43b40aed1fa524a5a2d5b27b6187c06912e8a31",
+    "02_Gate\\FBX\\SM_GateShell.fbx": "219858adc67458309d898df6d66392744fb8a6bde3bd11be9913102acf986847",
+    "02_Gate\\FBX\\SM_GateStairs.fbx": "5003d2fada30e3b93a631f492b02ff15fcbdcb8782ab992de3f40488bb8065be",
+    "02_Gate\\FBX\\SM_GateVault.fbx": "08b20a0125d1876071e93681181fc8ade76126ac3397525cad83f9eb860240ca"
+  },
+  "prototype_sha256": "8a4d72b034cd6369dafd46079276e76c3aad5ce156cc01903ccafb66d9f5ae22",
+  "stairs_matched": 324,
+  "passage_rays": true,
+  "triangle_uv_material_match_decimals": 4
+}

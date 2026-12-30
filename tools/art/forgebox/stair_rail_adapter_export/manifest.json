@@ -1,0 +1,25 @@
+{
+  "fbx": "SM_StairRailStraightAdapter.fbx",
+  "size_m": [
+    1.2662603259086609,
+    0.06800000369548798,
+    0.06758785247802734
+  ],
+  "bounds_local_m": [
+    [
+      -0.6331301331520081,
+      -0.03400000184774399,
+      -0.03379392623901367
+    ],
+    [
+      0.6331301927566528,
+      0.03400000184774399,
+      0.03379392623901367
+    ]
+  ],
+  "materials": [
+    "Steel"
+  ],
+  "source": "StoneStairs_02.blend:Rail, flattened by +atan2(0.17,0.40) around Y, centered",
+  "triangles": 88
+}

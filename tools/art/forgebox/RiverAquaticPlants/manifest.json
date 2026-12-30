@@ -1,0 +1,89 @@
+{
+  "SM_RiverAquatic_Ribbon": {
+    "file": "SM_RiverAquatic_Ribbon.fbx",
+    "bounds_source_m": [
+      [
+        -0.12377341212255358,
+        -0.1676501056471561,
+        0.0
+      ],
+      [
+        0.10850965229571143,
+        0.22066631643423174,
+        0.47523309783117196
+      ]
+    ],
+    "pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "slots": [
+      "RiverPlant_Olive",
+      "RiverPlant_Deep",
+      "RiverPlant_Rust"
+    ],
+    "quad_count": 88,
+    "vertices": 198,
+    "uv0_v": "root 0 tip 1, WPO mask; shader double-sided",
+    "collision": "none"
+  },
+  "SM_RiverAquatic_LeafClump": {
+    "file": "SM_RiverAquatic_LeafClump.fbx",
+    "bounds_source_m": [
+      [
+        -0.17639082235907913,
+        -0.13317906002340413,
+        0.0
+      ],
+      [
+        0.13781488671247477,
+        0.157386020099614,
+        0.3463701246157785
+      ]
+    ],
+    "pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "slots": [
+      "RiverPlant_Olive",
+      "RiverPlant_Deep",
+      "RiverPlant_Rust"
+    ],
+    "quad_count": 72,
+    "vertices": 162,
+    "uv0_v": "root 0 tip 1, WPO mask; shader double-sided",
+    "collision": "none"
+  },
+  "SM_RiverAquatic_CoarseReeds": {
+    "file": "SM_RiverAquatic_CoarseReeds.fbx",
+    "bounds_source_m": [
+      [
+        -0.2244647168652745,
+        -0.11770969376358627,
+        0.0
+      ],
+      [
+        0.17139655798253198,
+        0.12787287263120944,
+        0.6982184829882565
+      ]
+    ],
+    "pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "slots": [
+      "RiverPlant_Olive",
+      "RiverPlant_Deep",
+      "RiverPlant_Rust"
+    ],
+    "quad_count": 56,
+    "vertices": 126,
+    "uv0_v": "root 0 tip 1, WPO mask; shader double-sided",
+    "collision": "none"
+  }
+}

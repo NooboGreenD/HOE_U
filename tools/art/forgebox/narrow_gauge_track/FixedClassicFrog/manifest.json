@@ -1,0 +1,38 @@
+{
+  "file": "SM_Forgebox_TurnoutPreview_ClassicFrog.fbx",
+  "bounds_m": [
+    [
+      8.889717102050781,
+      -0.3691999912261963,
+      0.054999999701976776
+    ],
+    [
+      11.753856658935547,
+      1.4076749086380005,
+      0.1550000011920929
+    ]
+  ],
+  "rest_pivot_ue_cm": [
+    0,
+    0,
+    0
+  ],
+  "parent": "Root",
+  "vertices": 7344,
+  "materials": [
+    "edge",
+    "Track",
+    "Casting"
+  ],
+  "replaces_visual_only": "Swing crossing / Transfer rail; retain fixed closure/blades/lever",
+  "cross_x_m": 10.309717063565408,
+  "source_cross_y_m": 0.425,
+  "logical_cross_y_m": -0.425,
+  "rail_top_z_m": 0.155,
+  "gauge_center_spacing_m": 0.85,
+  "head_max_width_m": 0.0708,
+  "flange_groove_nominal_m": 0.042,
+  "check_gap_nominal_m": 0.05,
+  "source_unchanged": true,
+  "verification": "0 misses and 0 flange hits at 2mm longitudinal and \u00b130mm/5mm lateral sampling over crossing; both selected blade poses"
+}

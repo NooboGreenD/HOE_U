@@ -1,0 +1,175 @@
+{
+  "role": "Additive static boiler/smokebox saddle; no original Body or pivots modified",
+  "attachment": "Locomotive Body rigid origin",
+  "rail_top_datum_m": 0,
+  "source_body": "Locomotive_232/FBX/SM_StdLoco_232_Body.fbx",
+  "source_unchanged": true,
+  "verification_planned": "FBX roundtrip + actual same-camera render + moving wheel/bogie/connecting rod clearances",
+  "asset": "Locomotive_232_SaddleRefinement",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdLoco_232_BoilerSaddleStructure",
+      "file": "Locomotive_232_SaddleRefinement/FBX/SM_StdLoco_232_BoilerSaddleStructure.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -4.41,
+          -0.94,
+          1.31
+        ],
+        [
+          6.05,
+          0.94,
+          2.23414
+        ]
+      ],
+      "vertices": 2584,
+      "polygons": 1540,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "CopperPaint": {
+      "base_srgb": [
+        0.48,
+        0.24,
+        0.14
+      ],
+      "metallic": 0.68,
+      "roughness": 0.46
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "Wood": {
+      "base_srgb": [
+        0.37,
+        0.235,
+        0.145
+      ],
+      "metallic": 0,
+      "roughness": 0.57
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    },
+    "Leather": {
+      "base_srgb": [
+        0.23,
+        0.12,
+        0.075
+      ],
+      "metallic": 0,
+      "roughness": 0.47
+    },
+    "Glass": {
+      "base_srgb": [
+        0.34,
+        0.53,
+        0.55
+      ],
+      "metallic": 0.0,
+      "roughness": 0.13
+    },
+    "Lamp": {
+      "base_srgb": [
+        1,
+        0.77,
+        0.34
+      ],
+      "metallic": 0,
+      "roughness": 0.23
+    },
+    "RedLamp": {
+      "base_srgb": [
+        0.56,
+        0.075,
+        0.035
+      ],
+      "metallic": 0,
+      "roughness": 0.25
+    },
+    "GaugePaper": {
+      "base_srgb": [
+        0.76,
+        0.66,
+        0.48
+      ],
+      "metallic": 0,
+      "roughness": 0.85
+    },
+    "VeinIndicator": {
+      "base_srgb": [
+        0.055,
+        0.43,
+        0.35
+      ],
+      "metallic": 0,
+      "roughness": 0.21
+    }
+  }
+}

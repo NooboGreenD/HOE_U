@@ -6,6 +6,12 @@ import random,traceback
 villages={'marsh':-3410.,'eastbank':-4090.}
 def run(cmd):
     assert world.get_name()=='Province_West' and not editor.is_in_play_in_editor()
+    if cmd.startswith('cape'):
+        import importlib,w06_cape
+        yield from importlib.reload(w06_cape).run(cmd[4:])
+    if cmd.startswith('wild'):
+        import importlib,w06_wild
+        yield from importlib.reload(w06_wild).run(cmd[4:])
     if cmd=='survey':
         scan()
         yield from frames('Before')
@@ -13,15 +19,23 @@ def run(cmd):
     if cmd=='focus':
         p,r=look('marsh',(15,51,13),(-36,-6,3))
         test_et20.ws.set_level_viewport_camera_info(p,r)
-    if cmd=='homes':yield from build()
+    if cmd=='homes':
+        yield from build()
+        yield
+        probe(world,'edit')
+        test_et20.ws.set_level_viewport_camera_info(*look('marsh',(15,51,13),(-36,-6,3)))
+        yield from frames('')
     if cmd=='forest':yield from forest()
     if cmd=='coast':yield from coast()
     if cmd=='check':probe(world,'edit')
-    if cmd=='play':
+    if cmd in ('play','playmarsh','playeastbank'):
         view=test_et20.ws.get_level_viewport_camera_info()
         try:
-            t=Visit()
-            while not t.done:yield
+            import importlib,w06_wild
+            for site in ([cmd[4:]] if cmd[4:] else villages):
+                t=importlib.reload(w06_wild).Visit(site)
+                while not t.done:yield
+                for _ in range(10):yield
         finally:test_et20.ws.set_level_viewport_camera_info(*view)
     yield
 def scan():
@@ -40,8 +54,9 @@ def scan():
 def look(k,eye,target):
     x,y,z=eye;X,Y,Z=target
     return u.Vector(*xy(k,x,y),villages[k]+100*z),u.Rotator(pitch=math.degrees(math.atan2(Z-z,math.hypot(X-x,Y-y))),yaw=math.degrees(math.atan2(Y-y,X-x)))
-def frames(prefix):
+def frames(prefix,shots=None):
     plans=[('Stilts','marsh',(15,51,13),(-36,-6,3),78),('Channel','marsh',(8,82,10),(-1,-33,2),87),('Stillwater','eastbank',(9,45,11),(-56,6,2),80),('Huts','eastbank',(-28,7,3),(-58,13,3),84),('Flats','marsh',(61,125,72),(-22,-45,3),81),('Reach','eastbank',(-15,135,49),(-25,-22,2),80)]
+    if shots:plans=shots
     before=dirty()
     rt=u.RenderingLibrary.create_render_target2d(world,1617,793,u.TextureRenderTargetFormat.RTF_RGBA8)
     cam=actors.spawn_actor_from_class(u.SceneCapture2D,look(*plans[0][1:4])[0],transient=True)
@@ -166,7 +181,10 @@ def forest():
     spec={'Thrones':(1680,'Nurse Chalice Nurse'),'Shelves':(960,'Clasp Saddle FanHigh Clasp'),'Fans':(535,'Knee Knee FanLow'),
           'Tuft':(245,'@Sedge @Cattails @Sedge Ling1'),'Fronds':(239,'Brake Brake Ling0'),'Moss':(315,'Felt Felt Felt Slate0'),
           'Rock':(369,'Slate1 Slate0 @Gravel'),'Rot':(194,'Buttons Buttons Ling1'),'Snag':(470,'BogPine0 BogPine1')}
-    name='PCG_W06_AmberVales';key='W06_PCG_AmberVales'
+    yield from scatter('AmberVales','fen_vales',data,spec,before,set(list(spec)[:3]))
+
+def scatter(label,filename,data,spec,before,shadows,existing_label=None,bark=None):
+    name='PCG_W06_'+label;key='W06_PCG_'+(existing_label or label)
     manifest={}
     lib=u.EditorAssetLibrary
     new=not lib.does_asset_exist(dest+'/'+name)
@@ -178,9 +196,13 @@ def forest():
         manifest[k]=dict(count=len(locs),lo=list(map(min,zip(*locs))),hi=list(map(max,zip(*locs))))
         if not new:continue
         pts=[]
-        for j,(x,y,z,az,t) in enumerate(data[k]):
+        for j,(x,y,z,az,t,*original) in enumerate(data[k]):
+            # Filtering a road reserve must not reroll the unaffected instances.
+            if original:j=original[0]
             p=u.PCGPoint()
-            p.transform=u.Transform(location=u.Vector(x,y,z),rotation=u.Rotator(yaw=az),scale=u.Vector(t,t,t))
+            # A surveyed tangent plane is optional for wide W06 ground-cover patches.
+            rot=u.Rotator(yaw=az,pitch=original[1],roll=original[2]) if label in ('WildFloor','WildExposure','FarmRows') and len(original)==3 else u.Rotator(yaw=az)
+            p.transform=u.Transform(location=u.Vector(x,y,z),rotation=rot,scale=u.Vector(t,t,t))
             p.density=1.;p.seed=76341+i*47+j*32891
             pts.append(p)
         a,c=g.add_node_of_type(u.PCGCreatePointsSettings)
@@ -191,7 +213,14 @@ def forest():
         entries=[]
         for s in sorted(set(assets)):
             path='/Game/HOE/World/West/Ashwood/SM_W05_'+s[1:] if s.startswith('@') else dest+'/SM_W06_'+s
-            entries.append(mesh_entry(path,assets.count(s),end,i<3))
+            if s.startswith('#'):path='/Game/HOE/World/West/Ashwood/SM_West_Range_'+s[1:]
+            entry=mesh_entry(path,assets.count(s),end,k in shadows)
+            if bark:
+                desc=entry.get_editor_property('descriptor')
+                assert desc.get_editor_property('static_mesh').get_material(0).get_name()=='M_W05_Timber'
+                setprops(desc,override_materials=[bark])
+                setprops(entry,descriptor=desc)
+            entries.append(entry)
         setprops(c.get_editor_property('mesh_selector_parameters'),mesh_entries=entries)
         setprops(c,seed=7017+i)
         for j,node in enumerate([a,b]):
@@ -202,9 +231,9 @@ def forest():
         yield
     if new:
         g.force_notification_for_editor();assert lib.save_loaded_asset(g,False)
-    dump('fen_vales',manifest)
-    yield from banks(current({key}),before,key,'fen_vales',name,2,'fen_vales_saved')
-    print('FEN_VALLEY_DONE',dirty()-before)
+    dump(filename,manifest)
+    yield from banks(current({key}),before,key,filename,name,2,filename+'_saved')
+    print('FEN_VALLEY_DONE',label,dirty()-before)
 
 
 def mire():
@@ -287,4 +316,153 @@ def mist(before):
     commit(batch,before)
     print('FEN_DRIFTS',len(batch))
     yield
+
+
+from build_w06_rooms import bed,range_stove,seat
+def lodge(i):
+    m=Mesh(630+i);q=m.rng
+    R=420+22*(i%3);H=327+13*i
+    m.tube('PortTarOak',(0,0,-52),(0,0,0),R+78,R+78,24,'SaltOak')
+    def at(a,r,z):return r*sin(a),r*cos(a),z
+    for j in range(12):
+        t=j*pi/6;w=R*.527
+        a=t+pi/12
+        m.tube('PortTarOak',at(a,R,-604),at(a,R,H),17,14,9)
+        for z in [-68,22,H-37]:m.tube('iron',at(a,R,z),at(a,R,z+10),19,19,9)
+        if j==0:
+            m.box('SaltOak',at(t,R*.966,(H+250)/2),(w,32,H-250))
+            for s in [-1,1]:
+                art.lantern(m,s*127,R+13,164)
+                beam(m,'SaltOak',(s*116,R,188),(s*116,R+111,287),15)
+            m.box('PortTarOak',(0,R+48,288),(316,171,18),0,0)
+            continue
+        win=(j+i)%3!=0
+        for l in range(10):
+            if win and l in range(3,7):continue
+            m.box(q.choice(['PortUmber','SaltOak','PortShipwood']),at(t,.966*R,H*(l+.5)/10),(w,21,H/10+.2),-j*30)
+        if win:
+            m.box('PortGlow1',at(t,.966*R,H*.5),(w,9,H*.4),-j*30)
+            for f in [-1,0,1]:
+                m.box('Pitch',at(t,.966*R,H*(.5+.2*f)),(w,36,11),-30*j)
+                x,y,z=at(t,.966*R,H*.5)
+                m.box('PortTarOak',(x+f*72*cos(t),y-f*72*sin(t),z),(10,32,H*.42),-30*j)
+        else:
+            for s in [-1,1]:beam(m,'Pitch',at(t-s*.237,R,16),at(t+s*.237,R,H-14),12)
+    levels=3+i%2
+    for l in range(levels):
+        r=(R+156)*(1-l*.72/(levels-1));z=H+l*149
+        m.tube('Pitch',(0,0,z),(0,0,z+191),r,r-144,32,'PortTarOak')
+        for j in range(52):
+            t=j*pi/26+l*.072
+            beam(m,q.choice(['Pitch','PortTarOak','PortUmber','SaltOak']),at(t,r+q.uniform(8,38),z-q.uniform(7,28)),at(t,r-126,z+192),r*.126,24)
+        ring(m,'PortGreenCopper',(0,0,z+130),r-77,8,32)
+    m.tube('HarbourBrick',(0,0,z+168),(0,0,z+277),68,61,12)
+    m.tube('PortGreenCopper',(0,0,z+261),(0,0,z+350),99,4,12)
+    bed(m,-217,-89,0,['Wine','Woad','Verdigris'][i%3])
+    range_stove(m,259,-112,0)
+    beam(m,'iron',(259,-112,311),(0,0,479),27)
+    shoe(m,'SaltOak',(0,-239,87),(213,95,13),13)
+    for x in [-86,86]:
+        for y in [-270,-208]:beam(m,'Pitch',(x,y,0),(x,y,86),11)
+    art.lantern(m,51,-241,94)
+    butt(m,237,123,0,46)
+    return m
+def build():
+    boot();before=dirty()
+    for i in range(5):
+        forge('BogHall'+str(i),lodge(i));yield
+    data=load('fen');cur=current(set(data));check(cur,set(data),before)
+    edits={};lamps={};samples={}
+    fog=[]
+    for key,obj in cur.items():
+        if key.startswith('W06_FenDrift_'):
+            c=obj.get_component_by_class(u.LocalFogVolumeComponent);obj.modify();c.modify()
+            c.set_editor_property('height_fog_extinction',.197);c.set_editor_property('radial_fog_extinction',.067)
+            fog.append(obj)
+    commit(fog,before)
+    for k,h in villages.items():
+        first=k=='marsh'
+        m=Mesh(82)
+        def shore(y):return ((-2080+y*.068 if first else -3080-y*.328),y,h)
+        def walk(a,b,w=261):
+            plankway(m,[a,b],w,True,False)
+            beam(m,'Pitch',(*a[:2],a[2]-16),(*b[:2],b[2]-16),w-14,12)
+            samples.setdefault(k,[]).append([a,b])
+        walk(shore(-3800),shore(3920),331)
+        if first:
+            walk((-5040,-2800,h+75),(-5040,1760,h+75))
+            for y in [-440,1650]:walk((-5040,y,h+75),shore(y))
+            walk(shore(3880),(-1660,5260,-3550))
+        else:
+            walk((-7070,300,h+75),shore(300))
+            walk((-7070,300,h+75),(-7070,-610,h+50))
+            walk((-7070,-610,h+50),(-10200,-680,-4170))
+        for i in range(7 if first else 4):
+            key='W06_'+k+'_Lodge'+str(i)
+            p=data[key][1];x,y=[p[j]-sites[k][j] for j in range(2)]
+            back=i>=4 if first else i==3
+            Y=y+([239,336,-208,-359,-319,281,165] if first else [-421,391,-506,0])[i]
+            a=((-5040 if first else -7070),Y,h+75) if back else shore(Y)
+            ang=atan2(Y-y,a[0]-x);yaw=degrees(ang)-90
+            n=(i+(0 if first else 2))%5
+            edits[key]=('BogHall'+str(n),p,yaw)
+            r=468+22*(n%3)
+            b=(x+r*cos(ang),y+r*sin(ang),p[2]-3)
+            walk(b,a)
+            samples[k].append([(x,y,p[2]),b])
+            lamps['W06_Wick'+k+str(i)]=(pt(0,83,p[2]+192,p,yaw),72,686)
+        for j,y in enumerate([-1950,1130,2840]):
+            a=shore(y);X=([-703,-601,-410] if first else [-268,-1060,-1521])[j]
+            b=(X,y,h-140)
+            walk(a,b,363)
+            for s in [-1,1]:
+                art.post(m,X,y+s*164,b[2]+85,b[2]-711)
+                ring(m,'copper',(X,y+s*164,b[2]+51),22,5)
+            butt(m,X-112,y+119,b[2],34)
+            lamp(m,a[0]+219,y-186,h-26,1,'rust')
+            lamps['W06_Jetty'+k+str(j)]=(pt(a[0]+302,y-186,h+201,sites[k],0),56,860)
+        x,y,z=shore(1130)
+        walk((x-20,y+391,z),(x+819,y+391,z),417)
+        for X in (x+51,x+789):
+            for Y in (1345,1693):art.post(m,X,Y,h+434,h-470)
+        for s in (-1,1):
+            for j in range(25):
+                X=x+29+j*33
+                beam(m,'PortTarOak' if j%3 else 'SaltOak',(X,1520,h+577),(X,1520+s*276,h+393),34,18)
+        for y in ([-702,2024,3570] if first else [-3320,-702,2024,3570]):
+            X,Y,z=shore(y)
+            for j in range(3):crate(m,X-209-j*87,Y+277,z-4,'PortShipwood')
+            walk((X,Y+277,z-7),(X-571,Y+277,z-7),259)
+        name='FenWharfMarsh' if first else 'FenTrestle'+k
+        forge(name,m);yield
+        edits['W06_'+k+'Walk']=(name,[*xy(k,0,0),0],0)
+    pending=[]
+    for key,(n,p,yaw) in edits.items():
+        a=cur[key]
+        assert math.dist(pos(a),p)<.5 and a.static_mesh_component.static_mesh.get_name() in ('SM_W06_'+data[key][0],'SM_W06_'+n,'SM_W06_FenQuay'+key[4:-4],'SM_W06_FenTrestle'+key[4:-4]),key
+    for key,(n,p,yaw)in edits.items():
+        a=cur[key];swap(a,n,pending)
+        if a in pending:move(a,p,yaw)
+    commit(pending,before)
+    lights(lamps,before)
+    dump('fen_walks',samples)
+    print('FEN_BUILT',len(edits),len(lamps),dirty()-before)
+
+
+def probe(w,name):
+    n=0;bad=[]
+    for k,lines in load('fen_walks').items():
+        for j,(a,b)in enumerate(lines):
+            count=ceil(dist(a,b)/24)
+            for i in range(count+1):
+                x,y,z=[p+(q-p)*i/count for p,q in zip(a,b)]
+                p=u.Vector(*pt(x,y,z,sites[k],0))
+                hit=u.SystemLibrary.line_trace_single(w,p+u.Vector(0,0,49),p-u.Vector(0,0,48),u.TraceTypeQuery.TRACE_TYPE_QUERY1,False,[],u.DrawDebugTrace.NONE,False)
+                if isinstance(hit,tuple):hit=hit[1]
+                if not hit or abs(hit.to_tuple()[4].z-z)>30:bad.append([k,j,i])
+                n+=1
+    print('FEN_TEST',name,n,len(bad),bad[:4])
+    dump('fen_'+name,dict(count=n,errors=bad))
+
+
 

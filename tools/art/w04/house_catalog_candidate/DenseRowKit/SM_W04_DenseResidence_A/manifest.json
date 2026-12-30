@@ -1,0 +1,235 @@
+{
+  "footprint_m": [
+    8.5,
+    10.5
+  ],
+  "storeys": 2,
+  "street_axis": "+Y source",
+  "floor_z_m": [
+    0.2,
+    3.3000000000000003
+  ],
+  "clear_door_m": [
+    1.1,
+    2.24
+  ],
+  "stair_width_m": 1.1,
+  "stair_rise_m": 0.17222222222222222,
+  "stair_tread_m": 0.26,
+  "party_wall_x_m": [
+    -4.25,
+    4.25
+  ],
+  "party_walls_blind": true,
+  "stairs_openings": [
+    [
+      -3.79,
+      -2.51,
+      -4.63,
+      0.3499999999999999
+    ]
+  ],
+  "source_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "art_candidate_not_gameplay_proof": true,
+  "parts": [
+    {
+      "name": "SM_W04_DenseResidence_A_Shell",
+      "file": "SM_W04_DenseResidence_A_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.25,
+          -5.25,
+          0.0
+        ],
+        [
+          4.25,
+          5.25,
+          9.050000190734863
+        ]
+      ],
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "vertices": 476,
+      "polygons": 358
+    },
+    {
+      "name": "SM_W04_DenseResidence_A_Trim",
+      "file": "SM_W04_DenseResidence_A_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.230000019073486,
+          -5.585000038146973,
+          0.0
+        ],
+        [
+          4.230000019073486,
+          5.644999980926514,
+          6.400000095367432
+        ]
+      ],
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "vertices": 2716,
+      "polygons": 2172
+    },
+    {
+      "name": "SM_W04_DenseResidence_A_Glass",
+      "file": "SM_W04_DenseResidence_A_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.194999933242798,
+          -5.204999923706055,
+          0.7649999856948853
+        ],
+        [
+          3.194999933242798,
+          5.204999923706055,
+          5.525000095367432
+        ]
+      ],
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "vertices": 64,
+      "polygons": 48
+    },
+    {
+      "name": "SM_W04_DenseResidence_A_Roof",
+      "file": "SM_W04_DenseResidence_A_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.25,
+          -5.579999923706055,
+          6.239999771118164
+        ],
+        [
+          4.25,
+          5.579999923706055,
+          10.069999694824219
+        ]
+      ],
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Ashlar"
+      ],
+      "vertices": 9600,
+      "polygons": 7068
+    },
+    {
+      "name": "SM_W04_DenseResidence_A_FloorsStairs",
+      "file": "SM_W04_DenseResidence_A_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.940000057220459,
+          -4.940000057220459,
+          -0.03999999910593033
+        ],
+        [
+          3.940000057220459,
+          4.940000057220459,
+          4.2900004386901855
+        ]
+      ],
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "vertices": 360,
+      "polygons": 270
+    },
+    {
+      "name": "SM_W04_DenseResidence_A_DoorRear",
+      "file": "SM_W04_DenseResidence_A_DoorRear.fbx",
+      "pivot_source_m": [
+        -2.9049999713897705,
+        -5.164999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.0430000014603138,
+          2.194999933242798
+        ]
+      ],
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_DenseResidence_A_DoorFront",
+      "file": "SM_W04_DenseResidence_A_DoorFront.fbx",
+      "pivot_source_m": [
+        1.8550000190734863,
+        5.164999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.07999999821186066,
+          2.194999933242798
+        ]
+      ],
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "Full4m": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\track_preview_export\\SM_Forgebox_TrackPreview_Full4m.fbx",
+    "bounds_m": [
+      [
+        0.0,
+        4.0
+      ],
+      [
+        -0.7599999904632568,
+        0.7599999904632568
+      ],
+      [
+        0.0,
+        0.1550000011920929
+      ]
+    ],
+    "vertices": 10740,
+    "materials": [
+      "edge",
+      "Track",
+      "wood",
+      "iron",
+      "rim"
+    ]
+  },
+  "RailPair4m": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\track_preview_export\\SM_Forgebox_TrackPreview_RailPair4m.fbx",
+    "bounds_m": [
+      [
+        0.0,
+        4.0
+      ],
+      [
+        -0.4603999853134155,
+        0.4603999853134155
+      ],
+      [
+        0.06599999964237213,
+        0.1550000011920929
+      ]
+    ],
+    "vertices": 756,
+    "materials": [
+      "edge",
+      "Track"
+    ]
+  },
+  "SleeperFasteners": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\track_preview_export\\SM_Forgebox_TrackPreview_SleeperFasteners.fbx",
+    "bounds_m": [
+      [
+        -0.10899999737739563,
+        0.10899999737739563
+      ],
+      [
+        -0.7599999904632568,
+        0.7599999904632568
+      ],
+      [
+        0.0,
+        0.09849999845027924
+      ]
+    ],
+    "vertices": 1248,
+    "materials": [
+      "wood",
+      "iron",
+      "edge",
+      "rim"
+    ]
+  }
+}

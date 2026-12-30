@@ -1,0 +1,272 @@
+{
+  "name": "SM_W04_PosadBlockout_K11_LowGardenHome",
+  "catalog_code": "K11",
+  "status": "BLOCKOUT ONLY; room-capable structural envelope, no finished interior or interaction claim",
+  "footprint_m": [
+    9.8,
+    11.0
+  ],
+  "ground_pivot_m": [
+    0,
+    0,
+    0
+  ],
+  "street_front_source": "+Y",
+  "floor_levels_m": [
+    0.2
+  ],
+  "story_height_m": 3.1,
+  "expected_roof_top_m": 6.0,
+  "party_wall_contract": "Both X blind",
+  "window_and_door_voids": [
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -3.2940000000000005,
+        -2.194000000000001,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        1.346,
+        2.966,
+        0.8600000000000001,
+        2.24
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        0.43000000000000005,
+        1.5300000000000002,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -3.3580000000000005,
+        -1.7380000000000004,
+        0.8600000000000001,
+        2.24
+      ],
+      "kind": "window"
+    }
+  ],
+  "stairs_reserve_m": [],
+  "stairs_nominal_width_m": null,
+  "stairs_nominal_rise_m": null,
+  "stairs_nominal_tread_m": null,
+  "entry_datum_m": 0.2,
+  "door_clear_m": [
+    1.1,
+    2.24
+  ],
+  "future_replacement": "same ground pivot/footprint/floor & entry/party side contract, no world scale",
+  "attic": "unoccupied and no access claim",
+  "roof_kind": "catslide",
+  "parts": [
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Shell",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.900000095367432,
+          -5.5,
+          0.0
+        ],
+        [
+          4.900000095367432,
+          5.5,
+          5.650000095367432
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "vertices": 232,
+      "polygons": 174
+    },
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Trim",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.880000114440918,
+          -5.675000190734863,
+          0.20000000298023224
+        ],
+        [
+          4.880000114440918,
+          5.675000190734863,
+          3.299999952316284
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "vertices": 240,
+      "polygons": 180
+    },
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Glass",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.312999963760376,
+          -5.454999923706055,
+          0.9049999713897705
+        ],
+        [
+          2.9210000038146973,
+          5.454999923706055,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 16,
+      "polygons": 12
+    },
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Roof",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.900000095367432,
+          -5.699999809265137,
+          3.1700000762939453
+        ],
+        [
+          4.900000095367432,
+          5.699999809265137,
+          6.0
+        ]
+      ],
+      "materials": [
+        "W04_Tile",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "vertices": 48,
+      "polygons": 36
+    },
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.590000152587891,
+          -5.190000057220459,
+          -0.03999999910593033
+        ],
+        [
+          4.590000152587891,
+          5.190000057220459,
+          0.20000000298023224
+        ]
+      ],
+      "materials": [
+        "W04_OakDark"
+      ],
+      "vertices": 8,
+      "polygons": 6
+    },
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear.fbx",
+      "pivot_source_m": [
+        -3.2690000534057617,
+        -5.414999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.0430000014603138,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront",
+      "file": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront.fbx",
+      "pivot_source_m": [
+        0.45500001311302185,
+        5.414999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.07999999821186066,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

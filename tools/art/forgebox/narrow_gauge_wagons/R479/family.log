@@ -1,0 +1,10 @@
+geometry.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(k);mats[k]=m;m.use_nodes=True;m.diffuse_color=rgb(h)
+<string>:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+studio.py:3: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('Studio');sc.world.color=(.64,.7,.8);sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.68,.74,.85,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.55
+01:45.313  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\family.png'
+Info: Saved as "Family.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

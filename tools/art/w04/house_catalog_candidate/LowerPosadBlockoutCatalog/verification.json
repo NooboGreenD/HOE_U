@@ -1,0 +1,542 @@
+{
+  "SM_W04_PosadBlockout_E6_NarrowGabledResidence": {
+    "parts": {
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 640,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 816,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 72,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 72,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 540,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -2.5409998893737793,
+          -5.114999771118164,
+          0.20000000298023224
+        ]
+      },
+      "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -2.4690001010894775,
+          5.114999771118164,
+          0.20000000298023224
+        ]
+      }
+    },
+    "actual_shell_opening_rays": 280,
+    "actual_blind_party_rays": 418,
+    "actual_stair_treads": 18,
+    "actual_full_passage_rays": 0,
+    "all_local_x_bounds_m": [
+      -3.6000003814697266,
+      3.6000003814697266
+    ],
+    "scope": "Actual source FBX geometry; not finished interior, UE collision/visual or placement proof"
+  },
+  "SM_W04_PosadBlockout_F7_TallArtisanHome": {
+    "parts": {
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_Shell": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 904,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_Trim": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 1308,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_Glass": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 120,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_Roof": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 72,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 1068,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -2.933000087738037,
+          -6.315000057220459,
+          0.20000000298023224
+        ]
+      },
+      "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          1.968999981880188,
+          6.315000057220459,
+          0.20000000298023224
+        ]
+      }
+    },
+    "actual_shell_opening_rays": 455,
+    "actual_blind_party_rays": 418,
+    "actual_stair_treads": 36,
+    "actual_full_passage_rays": 0,
+    "all_local_x_bounds_m": [
+      -4.3000006675720215,
+      4.3000006675720215
+    ],
+    "scope": "Actual source FBX geometry; not finished interior, UE collision/visual or placement proof"
+  },
+  "SM_W04_PosadBlockout_G8_LongCoachHouse": {
+    "parts": {
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_Shell": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 756,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_Trim": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 960,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_Glass": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 84,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_Roof": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 72,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 540,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -3.5490000247955322,
+          -6.514999866485596,
+          0.20000000298023224
+        ]
+      },
+      "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          2.7149999141693115,
+          6.514999866485596,
+          0.20000000298023224
+        ]
+      }
+    },
+    "actual_shell_opening_rays": 350,
+    "actual_blind_party_rays": 418,
+    "actual_stair_treads": 18,
+    "actual_full_passage_rays": 0,
+    "all_local_x_bounds_m": [
+      -5.40000057220459,
+      5.40000057220459
+    ],
+    "scope": "Actual source FBX geometry; not finished interior, UE collision/visual or placement proof"
+  },
+  "SM_W04_PosadBlockout_H9_LowCornerResidence": {
+    "parts": {
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_Shell": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 960,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_Trim": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 1680,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_Glass": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 168,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_Roof": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 88,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 540,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -3.7730000019073486,
+          -5.715000152587891,
+          0.20000000298023224
+        ]
+      },
+      "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -3.6570000648498535,
+          5.715000152587891,
+          0.20000000298023224
+        ]
+      }
+    },
+    "actual_shell_opening_rays": 560,
+    "actual_blind_party_rays": 209,
+    "actual_stair_treads": 18,
+    "actual_full_passage_rays": 0,
+    "all_local_x_bounds_m": [
+      -5.8000006675720215,
+      5.975000381469727
+    ],
+    "scope": "Actual source FBX geometry; not finished interior, UE collision/visual or placement proof"
+  },
+  "SM_W04_PosadBlockout_J10_CarriagePassageHouse": {
+    "parts": {
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 7.152557373046875e-07,
+        "UV0": true,
+        "triangles": 568,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 7.152557373046875e-07,
+        "UV0": true,
+        "triangles": 780,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 7.152557373046875e-07,
+        "UV0": true,
+        "triangles": 60,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 7.152557373046875e-07,
+        "UV0": true,
+        "triangles": 72,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 540,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          1.6030000448226929,
+          -6.914999961853027,
+          0.20000000298023224
+        ]
+      },
+      "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          1.5269999504089355,
+          6.914999961853027,
+          0.20000000298023224
+        ]
+      }
+    },
+    "actual_shell_opening_rays": 315,
+    "actual_blind_party_rays": 418,
+    "actual_stair_treads": 18,
+    "actual_full_passage_rays": 1200,
+    "all_local_x_bounds_m": [
+      -3.8000006675720215,
+      3.8000006675720215
+    ],
+    "scope": "Actual source FBX geometry; not finished interior, UE collision/visual or placement proof"
+  },
+  "SM_W04_PosadBlockout_K11_LowGardenHome": {
+    "parts": {
+      "SM_W04_PosadBlockout_K11_LowGardenHome_Shell": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 348,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_K11_LowGardenHome_Trim": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 360,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_K11_LowGardenHome_Glass": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 24,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_K11_LowGardenHome_Roof": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 72,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "triangles": 12,
+        "pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          -3.2690000534057617,
+          -5.414999961853027,
+          0.20000000298023224
+        ]
+      },
+      "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront": {
+        "actual_FBXReread": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "triangles": 472,
+        "pivot_m": [
+          0.45500001311302185,
+          5.414999961853027,
+          0.20000000298023224
+        ]
+      }
+    },
+    "actual_shell_opening_rays": 140,
+    "actual_blind_party_rays": 418,
+    "actual_stair_treads": 0,
+    "actual_full_passage_rays": 0,
+    "all_local_x_bounds_m": [
+      -4.90000057220459,
+      4.90000057220459
+    ],
+    "scope": "Actual source FBX geometry; not finished interior, UE collision/visual or placement proof"
+  }
+}

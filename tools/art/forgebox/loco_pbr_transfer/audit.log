@@ -1,0 +1,20 @@
+00:04.531  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\07\VeinLocomotive_07_rigid.blend"
+Source UV Counter({('UVMap',): 971})
+Slots ['Casting', 'Journal', 'Oil', 'Track', 'Vein_Living', 'brass', 'copper', 'dark', 'edge', 'face', 'glass', 'iron', 'rim', 'seat', 'wood']
+Cameras [('three', (-5.3, -10.7, 3.54)), ('side', (-0.08, -10.0, 1.4)), ('front', (-10.0, 0.0, 1.4)), ('cab', (3.32, -3.19, 2.52)), ('section', (-2.01, -3.0, 0.82)), ('fit', (1.63, -3.04, 1.77)), ('right', (-0.08, 10.0, 1.4)), ('rear', (10.0, 0.0, 1.4)), ('top', (-0.08, 0.0, 10.0)), ('reservoir', (-0.83, -5.24, 2.21))] three
+Mask [('VeinFlex', 'POINT', 'FLOAT_COLOR')]
+Body {'verts': 205542, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['iron', 'dark', 'edge', 'brass', 'rim', 'face', 'glass', 'copper', 'wood', 'seat', 'Journal', 'Oil'], 'collapsed': 30720, 'tris': 407412}
+WheelFront {'verts': 19840, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Casting', 'Journal', 'Oil'], 'collapsed': 7680, 'tris': 39476}
+WheelRear {'verts': 19840, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Casting', 'Journal', 'Oil'], 'collapsed': 7680, 'tris': 39476}
+RodLeft {'verts': 736, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Journal'], 'collapsed': 0, 'tris': 1460}
+RodRight {'verts': 736, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Journal'], 'collapsed': 0, 'tris': 1460}
+Vein {'verts': 17112, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': ['VeinFlex'], 'slots': ['Vein_Living'], 'collapsed': 1020, 'tris': 33960}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Forgebox_Loco07_Preview_Body.fbx' took 848.16 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_WheelFront.fbx' took 81.05 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_WheelRear.fbx' took 72.85 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_RodLeft.fbx' took 15.48 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_RodRight.fbx' took 12.35 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_Vein.fbx' took 55.74 ms
+
+Blender quit

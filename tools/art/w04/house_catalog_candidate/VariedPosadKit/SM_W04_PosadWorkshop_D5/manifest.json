@@ -1,0 +1,269 @@
+{
+  "footprint_m": [
+    10.0,
+    10.0
+  ],
+  "storeys": "ground + storage loft; not dwelling",
+  "party_side": "both X",
+  "door_clear_m": [
+    1.1,
+    2.24
+  ],
+  "work_bays_clear_m": [
+    [
+      2.54,
+      2.63
+    ],
+    [
+      2.2,
+      2.43
+    ]
+  ],
+  "floor_z_m": [
+    0.2,
+    3.3
+  ],
+  "roof": "asymmetric catslide ridge X",
+  "facade_openings": [
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -3.79,
+        -1.25,
+        0.2,
+        2.83
+      ]
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -0.3800000000000001,
+        1.82,
+        0.2,
+        2.6300000000000003
+      ]
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        2.955,
+        4.005,
+        1.005,
+        2.355
+      ]
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        2.25,
+        3.3499999999999996,
+        0.2,
+        2.4400000000000004
+      ]
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -3.885,
+        -2.415,
+        0.94,
+        2.36
+      ]
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -1.01,
+        -0.19,
+        0.9899999999999999,
+        2.31
+      ]
+    }
+  ],
+  "stairs_openings": [
+    "storage loft, partial platform only"
+  ],
+  "parts": [
+    {
+      "name": "SM_W04_PosadWorkshop_D5_Shell",
+      "file": "SM_W04_PosadWorkshop_D5_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -5.0,
+          -5.0,
+          0.0
+        ],
+        [
+          5.0,
+          5.0,
+          5.75
+        ]
+      ],
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "vertices": 284,
+      "polygons": 212
+    },
+    {
+      "name": "SM_W04_PosadWorkshop_D5_Trim",
+      "file": "SM_W04_PosadWorkshop_D5_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.980000019073486,
+          -5.175000190734863,
+          0.1599999964237213
+        ],
+        [
+          4.980000019073486,
+          5.68614387512207,
+          4.050000190734863
+        ]
+      ],
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "vertices": 2016,
+      "polygons": 1492
+    },
+    {
+      "name": "SM_W04_PosadWorkshop_D5_Glass",
+      "file": "SM_W04_PosadWorkshop_D5_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.8399999141693115,
+          -4.954999923706055,
+          0.9850000143051147
+        ],
+        [
+          3.9600000381469727,
+          4.954999923706055,
+          2.315000057220459
+        ]
+      ],
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "vertices": 24,
+      "polygons": 18
+    },
+    {
+      "name": "SM_W04_PosadWorkshop_D5_Roof",
+      "file": "SM_W04_PosadWorkshop_D5_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -5.0,
+          -5.260000228881836,
+          3.069999933242798
+        ],
+        [
+          5.0,
+          5.760000228881836,
+          6.559999942779541
+        ]
+      ],
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Tile",
+        "W04_Slate",
+        "W04_Ashlar"
+      ],
+      "vertices": 9820,
+      "polygons": 7349
+    },
+    {
+      "name": "SM_W04_PosadWorkshop_D5_FloorsStairs",
+      "file": "SM_W04_PosadWorkshop_D5_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.690000057220459,
+          -4.690000057220459,
+          -0.03999999910593033
+        ],
+        [
+          4.695000171661377,
+          4.690000057220459,
+          4.289596080780029
+        ]
+      ],
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "vertices": 320,
+      "polygons": 240
+    },
+    {
+      "name": "SM_W04_PosadWorkshop_D5_DoorRear",
+      "file": "SM_W04_PosadWorkshop_D5_DoorRear.fbx",
+      "pivot_source_m": [
+        2.2750000953674316,
+        -4.914999961853027,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.0430000014603138,
+          2.194999933242798
+        ]
+      ],
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ],
+  "street_axis": "+Y source",
+  "origin_m": [
+    0,
+    0,
+    0
+  ],
+  "source_only": true
+}

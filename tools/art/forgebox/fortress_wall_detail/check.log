@@ -1,0 +1,14 @@
+00:04.453  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\02_Detail\Wall610.blend"
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\audit.py", line 47, in <module>
+    for y in [-3.239,-2,0,2,3.239]:cast(bend,(R-y)*math.sin(a),R-(R-y)*math.cos(a))
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\audit.py", line 39, in cast
+    assert z and abs(z.z-23.4)<.00005,(x,y,z)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (5.670699147947397, 2.558515117097617, Vector((5.670699119567871, 2.5585150718688965, 22.9757137298584)))
+
+Error: script failed, file: 'audit.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

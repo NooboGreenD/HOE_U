@@ -6,6 +6,8 @@
 
 class AHoeDistrictMap;
 class AHoeCharacter;
+class AHOERailTurntablePrototype;
+class AHOERailVehiclePrototype;
 class AHoeInteractable;
 class AHoeTrainMap;
 class AHoeTicketOffice;
@@ -36,6 +38,7 @@ public:
 
 	/** Открыть страницу стойки. false: у стойки нет страницы, она срабатывает сразу. */
 	bool OpenStand(AHoeInteractable& Stand);
+    bool OpenRailConsole(AHOERailTurntablePrototype* Table);
 
 	void OpenBook(EHoeBookPage Page);
 	void CloseBook();
@@ -66,6 +69,10 @@ private:
 	void ToggleDebugLines();
 
 	void DrawPlayerHud(AHoeCharacter& Character);
+    void DrawNarrowRailHud(AHoeCharacter& Character,const AHOERailVehiclePrototype& Rail);
+    void DrawRailContext(AHoeCharacter& Character);
+    double NextRailContextRefresh=0.;
+    FString RailContextHint;
 	void DrawDebugLines(APawn& Pawn);
 	void DrawCrosshair(const APawn& Pawn);
 	void DrawHookMark(const class AHoeCharacter& Character, float X, float Y);

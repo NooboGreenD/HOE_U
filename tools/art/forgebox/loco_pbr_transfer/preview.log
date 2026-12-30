@@ -1,0 +1,13 @@
+00:04.000  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\07\VeinLocomotive_07_rigid.blend"
+E:\HOE_5\HOE_U\tools\art\forgebox\loco_pbr_transfer\preview.py:22: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new('Transfer_'+k);m.use_nodes=True;nodes=m.node_tree.nodes;L=m.node_tree.links.new;p=nodes.get('Principled BSDF');N=lambda t:nodes.new('ShaderNode'+t)
+00:31.531  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\loco_pbr_transfer\three.png'
+00:56.672  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\loco_pbr_transfer\wheel.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Loco07_Body_UV.fbx' took 720.74 ms
+FBX import of 'SM_Loco07_WheelFront_UV.fbx' took 58.04 ms
+FBX import of 'SM_Loco07_WheelRear_UV.fbx' took 54.68 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_RodLeft.fbx' took 5.31 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_RodRight.fbx' took 5.47 ms
+
+Blender quit

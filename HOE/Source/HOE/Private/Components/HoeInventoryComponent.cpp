@@ -84,6 +84,26 @@ void UHoeInventoryComponent::AddItem(FName Id, int32 Amount)
 	Broadcast();
 }
 
+bool UHoeInventoryComponent::TryQuarryTransaction(bool bSort)
+{
+    if (!GetOwner() || !GetOwner()->HasAuthority()) return false;
+    const FName Lean(TEXT("ZasevyeLeanOre"));
+    const FName Output = bSort ? FName(TEXT("AditOre")) : Lean;
+    const int32 Amount = bSort ? 2 : 4;
+    if (CountOf(Output) > MAX_int32 - Amount) return false;
+    if (bSort)
+    {
+        const int32 Index = Items.IndexOfByPredicate([Lean](const FHoeItemStack& S)
+            { return S.Id == Lean && S.Count >= 4; });
+        if (Index == INDEX_NONE) return false;
+        Items[Index].Count -= 4;
+        if (!Items[Index].Count) Items.RemoveAt(Index);
+    }
+    // AddItem broadcasts once, after both stacks have their final values.
+    AddItem(Output, Amount);
+    return true;
+}
+
 bool UHoeInventoryComponent::TryConsume(FName Id, int32 Amount)
 {
 	if (Amount <= 0)

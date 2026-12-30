@@ -71,6 +71,10 @@ struct HOE_API FHoeGuildRecord
 	UPROPERTY(BlueprintReadOnly, Category = "HOE|Economy")
 	FString FounderCallsign;
 
+	// Для новых цехов G01. Старые записи сохраняют прежнее членство.
+	UPROPERTY(NotReplicated)
+	FString FounderSlot;
+
 	UPROPERTY(BlueprintReadOnly, Category = "HOE|Economy")
 	int32 MemberCount = 1;
 

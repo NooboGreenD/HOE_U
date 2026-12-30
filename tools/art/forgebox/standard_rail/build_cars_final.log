@@ -1,0 +1,255 @@
+00:10.906  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\DayCoach\side.png'
+00:12.734  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\DayCoach\three.png'
+00:15.421  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\DayCoach\top.png'
+00:17.718  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\DayCoach\interior.png'
+00:23.265  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\CompartmentCoach\side.png'
+00:25.046  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\CompartmentCoach\three.png'
+00:27.687  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\CompartmentCoach\top.png'
+00:29.984  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\CompartmentCoach\interior.png'
+00:35.281  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\MailCoach\side.png'
+00:37.250  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\MailCoach\three.png'
+00:39.968  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\MailCoach\top.png'
+00:42.500  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\MailCoach\interior.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Body.fbx'
+export finished in 0.0473 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Roof.fbx'
+export finished in 0.0170 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Door_Left_Rear.fbx'
+export finished in 0.0124 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Door_Left_Front.fbx'
+export finished in 0.0133 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Door_Right_Rear.fbx'
+export finished in 0.0125 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Door_Right_Front.fbx'
+export finished in 0.0131 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Bogie_Front.fbx'
+export finished in 0.0218 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Wheel_Front_1.fbx'
+export finished in 0.0193 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Wheel_Front_2.fbx'
+export finished in 0.0205 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Bogie_Rear.fbx'
+export finished in 0.0220 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Wheel_Rear_1.fbx'
+export finished in 0.0192 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Wheel_Rear_2.fbx'
+export finished in 0.0178 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Coupler_Front.fbx'
+export finished in 0.0141 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\DayCoach\\FBX\\SM_StdDayCoach_Coupler_Rear.fbx'
+export finished in 0.0127 sec.
+Info: Saved as "DayCoach.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Body.fbx'
+export finished in 0.0456 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Roof.fbx'
+export finished in 0.0187 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Door_Left_Rear.fbx'
+export finished in 0.0131 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Door_Left_Front.fbx'
+export finished in 0.0137 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Door_Right_Rear.fbx'
+export finished in 0.0144 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Door_Right_Front.fbx'
+export finished in 0.0134 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Bogie_Front.fbx'
+export finished in 0.0236 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Wheel_Front_1.fbx'
+export finished in 0.0180 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Wheel_Front_2.fbx'
+export finished in 0.0193 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Bogie_Rear.fbx'
+export finished in 0.0225 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Wheel_Rear_1.fbx'
+export finished in 0.0182 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Wheel_Rear_2.fbx'
+export finished in 0.0182 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Coupler_Front.fbx'
+export finished in 0.0139 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Coupler_Rear.fbx'
+export finished in 0.0133 sec.
+Info: Saved as "CompartmentCoach.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Body.fbx'
+export finished in 0.0358 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Roof.fbx'
+export finished in 0.0177 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Door_Left_Rear.fbx'
+export finished in 0.0128 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Door_Left_Front.fbx'
+export finished in 0.0133 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_CargoDoor_Left.fbx'
+export finished in 0.0132 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Door_Right_Rear.fbx'
+export finished in 0.0146 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Door_Right_Front.fbx'
+export finished in 0.0131 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_CargoDoor_Right.fbx'
+export finished in 0.0195 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Bogie_Front.fbx'
+export finished in 0.0237 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Wheel_Front_1.fbx'
+export finished in 0.0180 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Wheel_Front_2.fbx'
+export finished in 0.0186 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Bogie_Rear.fbx'
+export finished in 0.0214 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Wheel_Rear_1.fbx'
+export finished in 0.0176 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Wheel_Rear_2.fbx'
+export finished in 0.0180 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Coupler_Front.fbx'
+export finished in 0.0134 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\MailCoach\\FBX\\SM_StdMailCoach_Coupler_Rear.fbx'
+export finished in 0.0132 sec.
+Info: Saved as "MailCoach.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_SlidingDoor_L.fbx'
+export finished in 0.0133 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_SlidingDoor_R.fbx'
+export finished in 0.0144 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Roof.fbx'
+export finished in 0.0179 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Body.fbx'
+export finished in 0.0220 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Bogie_Front.fbx'00:46.515  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Boxcar\side.png'
+00:48.359  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Boxcar\three.png'
+00:53.000  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Flatcar\side.png'
+00:54.625  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Flatcar\three.png'
+00:59.234  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Gondola\side.png'
+01:01.156  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Gondola\three.png'
+
+export finished in 0.0351 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Wheel_Front_1.fbx'
+export finished in 0.0209 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Wheel_Front_2.fbx'
+export finished in 0.0191 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Bogie_Rear.fbx'
+export finished in 0.0234 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Wheel_Rear_1.fbx'
+export finished in 0.0202 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Wheel_Rear_2.fbx'
+export finished in 0.0237 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Coupler_Front.fbx'
+export finished in 0.0134 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Boxcar\\FBX\\SM_StdBoxcar_Coupler_Rear.fbx'
+export finished in 0.0131 sec.
+Info: Saved as "Boxcar.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Payload_Timber.fbx'
+export finished in 0.0942 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Body.fbx'
+export finished in 0.0191 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Bogie_Front.fbx'
+export finished in 0.0230 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Wheel_Front_1.fbx'
+export finished in 0.0192 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Wheel_Front_2.fbx'
+export finished in 0.0198 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Bogie_Rear.fbx'
+export finished in 0.0248 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Wheel_Rear_1.fbx'
+export finished in 0.0181 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Wheel_Rear_2.fbx'
+export finished in 0.0191 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Coupler_Front.fbx'
+export finished in 0.0132 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Flatcar\\FBX\\SM_StdFlatcar_Coupler_Rear.fbx'
+export finished in 0.0134 sec.
+Info: Saved as "Flatcar.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Payload_Ore.fbx'
+export finished in 0.0342 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Body.fbx'
+export finished in 0.0190 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Bogie_Front.fbx'
+export finished in 0.0229 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Wheel_Front_1.fbx'
+export finished in 0.0210 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Wheel_Front_2.fbx'
+export finished in 0.0190 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Bogie_Rear.fbx'
+export finished in 0.0233 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Wheel_Rear_1.fbx'
+export finished in 0.0196 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Wheel_Rear_2.fbx'
+export finished in 0.0198 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Coupler_Front.fbx'
+export finished in 0.0156 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Gondola\\FBX\\SM_StdGondola_Coupler_Rear.fbx'
+export finished in 0.0134 sec.
+Info: Saved as "Gondola.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

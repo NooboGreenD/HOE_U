@@ -1,0 +1,9 @@
+Cobbled {'roundtrip': 'PASS', 'bounds_error_m': 0.0, 'height_m': 3.1387298107147217, 'ground_min_z': 0.0, 'base_measured_m': [0.49000000953674316, 0.49000000953674316], 'emitter_in_lamp_slot': True, 'material_slots': ['StoneOre', 'BlackIron', 'Steel', 'IronOxide', 'Glass', 'Brass', 'Lamp']}
+Gravel {'roundtrip': 'PASS', 'bounds_error_m': 2.9802322387695312e-08, 'height_m': 2.490000009536743, 'ground_min_z': 0.0, 'base_measured_m': [0.2600000202655792, 0.2600000202655792], 'emitter_in_lamp_slot': True, 'material_slots': ['IronOxide', 'Steel', 'BlackIron', 'Glass', 'Lamp']}
+Dirt {'roundtrip': 'PASS', 'bounds_error_m': 1.4901161193847656e-08, 'height_m': 1.9500000476837158, 'ground_min_z': 0.0, 'base_measured_m': [0.2500000298023224, 0.2500000298023224], 'emitter_in_lamp_slot': True, 'material_slots': ['StoneOre', 'WoodDark', 'IronOxide', 'Steel', 'Wood', 'BlackIron', 'Glass', 'Brass', 'Lamp']}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Forgebox_RoadLamp_Cobbled.fbx' took 148.99 ms
+FBX import of 'SM_Forgebox_RoadLamp_Gravel.fbx' took 24.70 ms
+FBX import of 'SM_Forgebox_RoadLamp_Dirt.fbx' took 52.53 ms
+
+Blender quit

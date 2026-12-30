@@ -1,0 +1,14 @@
+00:05.719  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_track\Turnout\Turnout.blend"
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_track\assembly.py", line 22, in <module>
+    connect('Approach 4m',line,m0@Matrix.Translation((-4,0,0)))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_track\assembly.py", line 19, in connect
+    assert (inst.matrix_world@start.matrix_world.translation-port.translation).length<.00001
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'assembly.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

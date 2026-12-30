@@ -1,0 +1,53 @@
+{
+  "parts": {
+    "SM_W04_DensePassThroughArch_C_Shell": {
+      "roundtrip": "PASS",
+      "bounds_error_m": 4.76837158203125e-07,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "UV0": true
+    },
+    "SM_W04_DensePassThroughArch_C_Trim": {
+      "roundtrip": "PASS",
+      "bounds_error_m": 4.76837158203125e-07,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "UV0": true
+    },
+    "SM_W04_DensePassThroughArch_C_Glass": {
+      "roundtrip": "PASS",
+      "bounds_error_m": 3.5762786865234375e-07,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "UV0": true
+    },
+    "SM_W04_DensePassThroughArch_C_Roof": {
+      "roundtrip": "PASS",
+      "bounds_error_m": 4.76837158203125e-07,
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "UV0": true
+    }
+  },
+  "actual_reimport_clear_through_rays": 8540,
+  "minimum_rectangular_clearance_m": [
+    3.6,
+    4.2
+  ],
+  "actual_straight_opening_width_m": 4.1,
+  "spring_z_m": 4.25,
+  "crown_z_m": 6.300000190734863,
+  "scope": "actual source FBX geometry; no UE collision or PIE proof"
+}

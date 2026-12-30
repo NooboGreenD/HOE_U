@@ -1,0 +1,17 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\study.py:11: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('North');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.51,.59,.72,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.84
+E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\study.py:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.diffuse_color=(*v,1);m.use_nodes=True;m.node_tree.nodes.get('Principled BSDF').inputs[0].default_value=m.diffuse_color;return m
+00:13.594  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\00_Reference\tower.png'
+00:23.188  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\00_Reference\hatch.png'
+00:32.782  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\00_Reference\gate.png'
+00:42.500  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\00_Reference\gate_top.png'
+Info: Saved as "PrototypeViews.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_HOE_Tower_ShellSector30_Proto.fbx' took 1.58 ms
+FBX import of 'SM_HOE_Tower_DoorSector30_Proto.fbx' took 1.25 ms
+FBX import of 'SM_HOE_Tower_RadialLanding_Proto.fbx' took 0.80 ms
+FBX import of 'SM_HOE_Tower_ObservationRoof_Proto.fbx' took 11.53 ms
+FBX import of 'SM_HOE_GatehouseFinalLanding_Proto.fbx' took 79.44 ms
+
+Blender quit

@@ -1,0 +1,2608 @@
+{
+  "status": "FIVE_ACTUAL_GRID_MASSING_RESERVES_NOT_PLACEMENT_APPROVAL",
+  "survey_sha256": "617098B4DD076D5C458B8E65762983AD8D9874C2E7D3287E139665BBB02FC0B8",
+  "west_saved_proof_sha256": "C28D2DC54CAF8BC5670052273759A192AECABB970E527DB8523B2966A93DFF64",
+  "west_saved_snapshot_sha256": "9180C4D49AEA5A1E0284659ADDA625C1886EF36A4F57B6B87FA7EC46C8BEC15A",
+  "source_manifest_hashes": {
+    "LowerPosadBlockoutCatalog": "E115308E01A49525A6A1E44B8430B15B8FEEC767F61BAFF922564F9212C79B92",
+    "VariedPosadKit": "FE9F9832A90A9F3BDF4290A730BAD472F7C54C49C107CB9672B9E315B063F5C8"
+  },
+  "lots": [
+    {
+      "id": "WT_N1_H9",
+      "catalog": "H9",
+      "asset_key": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        -35.9,
+        25.6,
+        2.89754395580283
+      ],
+      "root_world_cm": [
+        -2340549.3504398447,
+        -858993.9441157714,
+        3961.022395580283
+      ],
+      "yaw_world_deg": 74.61460876464841,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "front_y": 19.8,
+      "footprint_m": [
+        11.6,
+        11.6
+      ],
+      "shell_polygon": [
+        [
+          -41.699999999999996,
+          19.8
+        ],
+        [
+          -30.099999999999998,
+          19.8
+        ],
+        [
+          -30.099999999999998,
+          31.400000000000002
+        ],
+        [
+          -41.699999999999996,
+          31.400000000000002
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -41.70000019073486,
+          31.6
+        ],
+        [
+          -29.92500009536743,
+          31.6
+        ],
+        [
+          -29.92500009536743,
+          19.6
+        ],
+        [
+          -41.70000019073486,
+          19.6
+        ]
+      ],
+      "source_overall_bounds_m": [
+        [
+          -5.800000190734863,
+          -6.0,
+          -0.03999999910593033
+        ],
+        [
+          5.974999904632568,
+          6.0,
+          9.0
+        ]
+      ],
+      "ground_min": 1.521944160741901,
+      "ground_max": 2.84254395580283,
+      "ground_relief_m": 1.3205997950609287,
+      "root_datum_m": 2.89754395580283,
+      "estimated_support_fill_m3": 100.9805461981352,
+      "max_grid_pitch_m": 2,
+      "rear_court_polygon": [
+        [
+          -41.699999999999996,
+          31.4
+        ],
+        [
+          -30.099999999999998,
+          31.4
+        ],
+        [
+          -30.099999999999998,
+          34.9
+        ],
+        [
+          -41.699999999999996,
+          34.9
+        ]
+      ],
+      "rear_court_relief_m": 1.113308706004307,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          -5.339999999999999,
+          -4.06,
+          -5.16,
+          -0.18000000000000033
+        ]
+      ],
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            -39.032,
+            19.8,
+            3.09754395580283
+          ],
+          "width_m": 1.1000000000000005,
+          "height_m": 2.24,
+          "actual_saved_paver_edge": [
+            -39.032,
+            16.48699428571429,
+            2.8215980042138757
+          ],
+          "paver_source_triangle": [
+            452,
+            1
+          ],
+          "rise_m": 0.2759459515889544,
+          "run_m": 3.313005714285712,
+          "stairs_min_risers": 2,
+          "stairs_run_with_landing_m": 1.72,
+          "straight_stairs_fit": true,
+          "straight_ramp_grade_pct": 8.329172219627418
+        }
+      ],
+      "lane": null,
+      "parallel_stair_reserve": null,
+      "frontage_status": "Exact current sidewalk approach measured, actual support/opening/preflight required",
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_Shell",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.800000190734863,
+              -5.800000190734863,
+              0.0
+            ],
+            [
+              5.800000190734863,
+              5.800000190734863,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 640,
+          "polygons": 480
+        },
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_Trim",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.78000020980835,
+              -5.974999904632568,
+              0.20000000298023224
+            ],
+            [
+              5.974999904632568,
+              5.974999904632568,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 1120,
+          "polygons": 840
+        },
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_Glass",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.181000232696533,
+              -5.755000114440918,
+              0.9049999713897705
+            ],
+            [
+              5.755000114440918,
+              5.755000114440918,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 112,
+          "polygons": 84
+        },
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_Roof",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.800000190734863,
+              -6.0,
+              6.269999980926514
+            ],
+            [
+              5.800000190734863,
+              6.0,
+              9.0
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 60,
+          "polygons": 46
+        },
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.489999771118164,
+              -5.489999771118164,
+              -0.03999999910593033
+            ],
+            [
+              5.489999771118164,
+              5.489999771118164,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear.fbx",
+          "pivot_source_m": [
+            -3.7730000019073486,
+            -5.715000152587891,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront",
+          "file": "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront.fbx",
+          "pivot_source_m": [
+            -3.6570000648498535,
+            5.715000152587891,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "protected_shell_clearance_m": {
+        "H07": 22.066812829869956,
+        "N1": 15.721521135648958,
+        "N2": 12.500000000000002,
+        "N3": 39.09708470034272,
+        "N4": 48.24255418079863,
+        "F1": 27.19500009536743,
+        "F2": 18.64500009536743,
+        "F3": 9.095000095367432,
+        "F4": 43.13500009536743,
+        "F5": 51.68500009536743,
+        "K02E_N1_A": 68.38945507285634,
+        "K02E_N2_B": 76.90299920401665,
+        "K02E_F1_A": 72.79628698513137,
+        "K02E_F2_B": 80.98246395766049
+      },
+      "reserve_clearance_m": {
+        "W04_C1B03_Market": 26.087664529975445,
+        "W04_C1B03_Goods": 26.192161672412475,
+        "W04_C1B03_Lamp0": 38.93998310831049,
+        "W04_C1B03_Lamp1": 0.11857636218222112,
+        "W04_C1B03_Lamp2": 17.416012470671816,
+        "W04_C1B03_Lamp3": 29.177115028106904,
+        "B055Square": 53.243145750507615,
+        "B055Institution": 62.9,
+        "StubWidening": 17.200000000000003,
+        "B134": 5.28164988505565,
+        "B135": 19.049851140975065,
+        "RearC4": 52.954420354447926,
+        "RearD5": 39.58902161609607
+      },
+      "road_paver_clearance_m": 1.2000000000000028,
+      "rail_offline_m": {
+        "actual_ballast": 124.54119334683429,
+        "haul_reserved": 94.75418575266333,
+        "depot_reserved": 86.9503091142038,
+        "ring_reserved": 314.31607354028927,
+        "cavern_reserved": 46.69155231939618
+      }
+    },
+    {
+      "id": "WT_N2_F7",
+      "catalog": "F7",
+      "asset_key": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        -46.2,
+        27.0,
+        3.781177954732776
+      ],
+      "root_world_cm": [
+        -2340957.602872547,
+        -859949.8886493049,
+        4049.3857954732775
+      ],
+      "yaw_world_deg": 74.61460876464841,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "front_y": 20.6,
+      "footprint_m": [
+        8.6,
+        12.8
+      ],
+      "shell_polygon": [
+        [
+          -50.5,
+          20.6
+        ],
+        [
+          -41.900000000000006,
+          20.6
+        ],
+        [
+          -41.900000000000006,
+          33.4
+        ],
+        [
+          -50.5,
+          33.4
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -50.500000190734866,
+          33.59999990463257
+        ],
+        [
+          -41.89999980926514,
+          33.59999990463257
+        ],
+        [
+          -41.89999980926514,
+          20.40000009536743
+        ],
+        [
+          -50.500000190734866,
+          20.40000009536743
+        ]
+      ],
+      "source_overall_bounds_m": [
+        [
+          -4.300000190734863,
+          -6.599999904632568,
+          -0.03999999910593033
+        ],
+        [
+          4.300000190734863,
+          6.599999904632568,
+          13.149999618530273
+        ]
+      ],
+      "ground_min": 2.580342907439069,
+      "ground_max": 3.726177954732776,
+      "ground_relief_m": 1.1458350472937067,
+      "root_datum_m": 3.781177954732776,
+      "estimated_support_fill_m3": 71.3552101774563,
+      "max_grid_pitch_m": 2,
+      "rear_court_polygon": [
+        [
+          -50.5,
+          33.4
+        ],
+        [
+          -41.900000000000006,
+          33.4
+        ],
+        [
+          -41.900000000000006,
+          36.9
+        ],
+        [
+          -50.5,
+          36.9
+        ]
+      ],
+      "rear_court_relief_m": 0.9387960453128859,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003,
+        6.4
+      ],
+      "stairs_reserve": [
+        [
+          -3.84,
+          -2.5599999999999996,
+          -5.760000000000001,
+          -0.7800000000000009
+        ],
+        [
+          2.5599999999999996,
+          3.84,
+          -5.760000000000001,
+          -0.7800000000000009
+        ]
+      ],
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            -43.706,
+            20.6,
+            3.981177954732776
+          ],
+          "width_m": 1.0999999999999999,
+          "height_m": 2.24,
+          "actual_saved_paver_edge": [
+            -43.706,
+            16.18,
+            3.1899715666783046
+          ],
+          "paver_source_triangle": [
+            416,
+            1
+          ],
+          "rise_m": 0.7912063880544715,
+          "run_m": 4.420000000000002,
+          "stairs_min_risers": 5,
+          "stairs_run_with_landing_m": 2.5,
+          "straight_stairs_fit": true,
+          "straight_ramp_grade_pct": 17.900597014807044
+        }
+      ],
+      "lane": null,
+      "parallel_stair_reserve": null,
+      "frontage_status": "Exact current sidewalk approach measured, actual support/opening/preflight required",
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Shell",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.300000190734863,
+              -6.400000095367432,
+              0.0
+            ],
+            [
+              4.300000190734863,
+              6.400000095367432,
+              12.800000190734863
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "vertices": 604,
+          "polygons": 454
+        },
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Trim",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.28000020980835,
+              -6.574999809265137,
+              0.20000000298023224
+            ],
+            [
+              4.28000020980835,
+              6.574999809265137,
+              9.5
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 872,
+          "polygons": 654
+        },
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Glass",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.1649999618530273,
+              -6.355000019073486,
+              0.9049999713897705
+            ],
+            [
+              3.0789999961853027,
+              6.355000019073486,
+              8.640000343322754
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 80,
+          "polygons": 60
+        },
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Roof",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.300000190734863,
+              -6.599999904632568,
+              9.369999885559082
+            ],
+            [
+              4.300000190734863,
+              6.599999904632568,
+              13.149999618530273
+            ]
+          ],
+          "materials": [
+            "W04_Tile",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.990000009536743,
+              -6.090000152587891,
+              -0.03999999910593033
+            ],
+            [
+              3.990000009536743,
+              6.090000152587891,
+              7.390000343322754
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 712,
+          "polygons": 534
+        },
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear.fbx",
+          "pivot_source_m": [
+            -2.933000087738037,
+            -6.315000057220459,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront",
+          "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront.fbx",
+          "pivot_source_m": [
+            1.968999981880188,
+            6.315000057220459,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "protected_shell_clearance_m": {
+        "H07": 32.96233594622272,
+        "N1": 25.289723097166565,
+        "N2": 17.886631823079373,
+        "N3": 50.7922275927836,
+        "N4": 60.061092898765104,
+        "F1": 39.16999980926514,
+        "F2": 30.61999980926514,
+        "F3": 21.06999980926514,
+        "F4": 55.10999980926514,
+        "F5": 63.659999809265145,
+        "K02E_N1_A": 79.94974948231827,
+        "K02E_N2_B": 88.41076125839143,
+        "K02E_F1_A": 84.79755814380586,
+        "K02E_F2_B": 92.98129269514514
+      },
+      "reserve_clearance_m": {
+        "W04_C1B03_Market": 18.321683418519715,
+        "W04_C1B03_Goods": 18.441629559680027,
+        "W04_C1B03_Lamp0": 33.78218435769436,
+        "W04_C1B03_Lamp1": 12.09357607607993,
+        "W04_C1B03_Lamp2": 8.990334051010045,
+        "W04_C1B03_Lamp3": 23.75482280603564,
+        "B055Square": 54.43093822596571,
+        "B055Institution": 63.70000009536743,
+        "StubWidening": 18.000000095367433,
+        "B134": 14.862139647559651,
+        "B135": 30.462791878999916,
+        "RearC4": 64.82229535896589,
+        "RearD5": 51.42489650643579
+      },
+      "road_paver_clearance_m": 4.220000095367432,
+      "rail_offline_m": {
+        "actual_ballast": 136.18171965608784,
+        "haul_reserved": 105.55678374277578,
+        "depot_reserved": 98.13970000039441,
+        "ring_reserved": 326.31071037580074,
+        "cavern_reserved": 54.44674133945668
+      }
+    },
+    {
+      "id": "WT_N3_J10",
+      "catalog": "J10",
+      "asset_key": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        -54.4,
+        26.8,
+        4.549845659112052
+      ],
+      "root_world_cm": [
+        -2341155.8740507136,
+        -860745.8085824065,
+        4126.252565911205
+      ],
+      "yaw_world_deg": 74.61460876464841,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "front_y": 19.8,
+      "footprint_m": [
+        7.6,
+        14.0
+      ],
+      "shell_polygon": [
+        [
+          -58.199999999999996,
+          19.8
+        ],
+        [
+          -50.6,
+          19.8
+        ],
+        [
+          -50.6,
+          33.8
+        ],
+        [
+          -58.199999999999996,
+          33.8
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -58.19999995231628,
+          33.999999809265134
+        ],
+        [
+          -50.600000047683714,
+          33.999999809265134
+        ],
+        [
+          -50.600000047683714,
+          19.600000190734864
+        ],
+        [
+          -58.19999995231628,
+          19.600000190734864
+        ]
+      ],
+      "source_overall_bounds_m": [
+        [
+          -3.799999952316284,
+          -7.199999809265137,
+          -0.03999999910593033
+        ],
+        [
+          3.799999952316284,
+          7.199999809265137,
+          9.5
+        ]
+      ],
+      "ground_min": 3.4742893468991487,
+      "ground_max": 4.494845659112053,
+      "ground_relief_m": 1.020556312212904,
+      "root_datum_m": 4.549845659112052,
+      "estimated_support_fill_m3": 59.79632121594437,
+      "max_grid_pitch_m": 2,
+      "rear_court_polygon": [
+        [
+          -58.199999999999996,
+          33.8
+        ],
+        [
+          -50.6,
+          33.8
+        ],
+        [
+          -50.6,
+          37.3
+        ],
+        [
+          -58.199999999999996,
+          37.3
+        ]
+      ],
+      "rear_court_relief_m": 0.8214883997195788,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          2.0599999999999996,
+          3.34,
+          -6.36,
+          -1.3800000000000006
+        ]
+      ],
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            -52.348,
+            19.8,
+            4.749845659112053
+          ],
+          "width_m": 1.1000000000000003,
+          "height_m": 2.24,
+          "actual_saved_paver_edge": [
+            -52.348,
+            16.18,
+            4.168272302492653
+          ],
+          "paver_source_triangle": [
+            359,
+            1
+          ],
+          "rise_m": 0.5815733566193995,
+          "run_m": 3.620000000000001,
+          "stairs_min_risers": 4,
+          "stairs_run_with_landing_m": 2.24,
+          "straight_stairs_fit": true,
+          "straight_ramp_grade_pct": 16.065562337552468
+        },
+        {
+          "kind": "carriage through passage",
+          "door_local": [
+            -56.69,
+            19.8,
+            4.549845659112052
+          ],
+          "width_m": 2.4000000000000004,
+          "height_m": 2.6,
+          "actual_saved_paver_edge": [
+            -56.69,
+            16.18,
+            4.58317147046811
+          ],
+          "paver_source_triangle": [
+            671,
+            1
+          ],
+          "rise_m": -0.0333258113560575,
+          "run_m": 3.620000000000001,
+          "stairs_min_risers": 0,
+          "stairs_run_with_landing_m": 1.2,
+          "straight_stairs_fit": true,
+          "straight_ramp_grade_pct": -0.920602523647997
+        }
+      ],
+      "lane": {
+        "width_m": 2.4,
+        "headroom_m": 2.6,
+        "length_m": 14.0,
+        "footprint": [
+          [
+            -57.89,
+            19.8
+          ],
+          [
+            -55.49,
+            19.8
+          ],
+          [
+            -55.49,
+            33.8
+          ],
+          [
+            -57.89,
+            33.8
+          ]
+        ],
+        "center_ground": [
+          [
+            -56.69,
+            19.8,
+            4.354116313353702
+          ],
+          [
+            -56.69,
+            20.3,
+            4.340412433306893
+          ],
+          [
+            -56.69,
+            20.8,
+            4.326898544925498
+          ],
+          [
+            -56.69,
+            21.3,
+            4.3133846565441045
+          ],
+          [
+            -56.69,
+            21.8,
+            4.29987076816271
+          ],
+          [
+            -56.69,
+            22.3,
+            4.288587159172396
+          ],
+          [
+            -56.69,
+            22.8,
+            4.2787904031094675
+          ],
+          [
+            -56.69,
+            23.3,
+            4.268993647046539
+          ],
+          [
+            -56.69,
+            23.8,
+            4.2591968909836115
+          ],
+          [
+            -56.69,
+            24.3,
+            4.2507941201629675
+          ],
+          [
+            -56.69,
+            24.8,
+            4.243320672837179
+          ],
+          [
+            -56.69,
+            25.3,
+            4.235847225511391
+          ],
+          [
+            -56.69,
+            25.8,
+            4.228373778185603
+          ],
+          [
+            -56.69,
+            26.3,
+            4.221330182813202
+          ],
+          [
+            -56.69,
+            26.8,
+            4.214573155409726
+          ],
+          [
+            -56.69,
+            27.3,
+            4.207816128006249
+          ],
+          [
+            -56.69,
+            27.8,
+            4.201059100602773
+          ],
+          [
+            -56.69,
+            28.3,
+            4.1943020731992995
+          ],
+          [
+            -56.69,
+            28.8,
+            4.187545045795826
+          ],
+          [
+            -56.69,
+            29.3,
+            4.180788018392352
+          ],
+          [
+            -56.69,
+            29.8,
+            4.174030990988879
+          ],
+          [
+            -56.69,
+            30.3,
+            4.165825580888486
+          ],
+          [
+            -56.69,
+            30.8,
+            4.156654582323478
+          ],
+          [
+            -56.69,
+            31.3,
+            4.147483583758471
+          ],
+          [
+            -56.69,
+            31.8,
+            4.1383125851934635
+          ],
+          [
+            -56.69,
+            32.3,
+            4.129241394831886
+          ],
+          [
+            -56.69,
+            32.8,
+            4.120236743272595
+          ],
+          [
+            -56.69,
+            33.3,
+            4.111232091713303
+          ],
+          [
+            -56.69,
+            33.8,
+            4.102227440154012
+          ]
+        ],
+        "max_ground_grade_pct": 2.740776009361845,
+        "foundation_exclusion": "No bearing slab/solid plinth under lane; support dwelling sides only; future exact physical cart and capsule verification required."
+      },
+      "parallel_stair_reserve": null,
+      "frontage_status": "Exact current sidewalk approach measured, actual support/opening/preflight required",
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.799999952316284,
+              -7.0,
+              0.0
+            ],
+            [
+              3.799999952316284,
+              7.0,
+              9.149999618530273
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "vertices": 380,
+          "polygons": 286
+        },
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.7799999713897705,
+              -7.175000190734863,
+              0.0
+            ],
+            [
+              3.7799999713897705,
+              7.175000190734863,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 520,
+          "polygons": 390
+        },
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -2.690999984741211,
+              -6.954999923706055,
+              4.099999904632568
+            ],
+            [
+              2.690999984741211,
+              6.954999923706055,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 40,
+          "polygons": 30
+        },
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.799999952316284,
+              -7.199999809265137,
+              6.269999980926514
+            ],
+            [
+              3.799999952316284,
+              7.199999809265137,
+              9.5
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.490000009536743,
+              -6.690000057220459,
+              -0.03999999910593033
+            ],
+            [
+              3.490000009536743,
+              6.690000057220459,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear.fbx",
+          "pivot_source_m": [
+            1.6030000448226929,
+            -6.914999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront",
+          "file": "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront.fbx",
+          "pivot_source_m": [
+            1.5269999504089355,
+            6.914999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "protected_shell_clearance_m": {
+        "H07": 40.82094570774114,
+        "N1": 32.693946039739856,
+        "N2": 24.147165604655605,
+        "N3": 59.058008858011625,
+        "N4": 68.42150912676318,
+        "F1": 47.87000004768372,
+        "F2": 39.32000004768371,
+        "F3": 29.770000047683716,
+        "F4": 63.810000047683715,
+        "F5": 72.36000004768371,
+        "K02E_N1_A": 88.03286846514179,
+        "K02E_N2_B": 96.43308032988242,
+        "K02E_F1_A": 93.44451912983347,
+        "K02E_F2_B": 101.59061301949846
+      },
+      "reserve_clearance_m": {
+        "W04_C1B03_Market": 11.629592743677472,
+        "W04_C1B03_Goods": 11.763445652071287,
+        "W04_C1B03_Lamp0": 29.296683800664926,
+        "W04_C1B03_Lamp1": 20.793576314498505,
+        "W04_C1B03_Lamp2": 1.354030340709213,
+        "W04_C1B03_Lamp3": 19.57188841071799,
+        "B055Square": 55.366422142828476,
+        "B055Institution": 63.333798438907515,
+        "StubWidening": 17.395401886971012,
+        "B134": 23.439735558445413,
+        "B135": 39.09329488290479,
+        "RearC4": 73.51149575070158,
+        "RearD5": 60.11197889097768
+      },
+      "road_paver_clearance_m": 3.4200001907348643,
+      "rail_offline_m": {
+        "actual_ballast": 144.84820935896246,
+        "haul_reserved": 113.90608071951446,
+        "depot_reserved": 106.65580138673997,
+        "ring_reserved": 334.88571534022344,
+        "cavern_reserved": 61.398330194903366
+      }
+    },
+    {
+      "id": "WT_N4_D5",
+      "catalog": "D5",
+      "asset_key": "SM_W04_PosadWorkshop_D5",
+      "catalog_folder": "VariedPosadKit",
+      "root_local_xyz": [
+        -63.3,
+        25.8,
+        5.408705318319374
+      ],
+      "root_world_cm": [
+        -2341295.5839027897,
+        -861630.444754645,
+        4212.138531831937
+      ],
+      "yaw_world_deg": 74.61460876464841,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "front_y": 20.8,
+      "footprint_m": [
+        10.0,
+        10.0
+      ],
+      "shell_polygon": [
+        [
+          -68.3,
+          20.8
+        ],
+        [
+          -58.3,
+          20.8
+        ],
+        [
+          -58.3,
+          30.8
+        ],
+        [
+          -68.3,
+          30.8
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -68.3,
+          31.060000228881837
+        ],
+        [
+          -58.3,
+          31.060000228881837
+        ],
+        [
+          -58.3,
+          20.039999771118165
+        ],
+        [
+          -68.3,
+          20.039999771118165
+        ]
+      ],
+      "source_overall_bounds_m": [
+        [
+          -5.0,
+          -5.260000228881836,
+          -0.03999999910593033
+        ],
+        [
+          5.0,
+          5.760000228881836,
+          6.559999942779541
+        ]
+      ],
+      "ground_min": 4.305110068643372,
+      "ground_max": 5.353705318319374,
+      "ground_relief_m": 1.0485952496760023,
+      "root_datum_m": 5.408705318319374,
+      "estimated_support_fill_m3": 57.383442956477104,
+      "max_grid_pitch_m": 2,
+      "rear_court_polygon": [
+        [
+          -68.3,
+          30.799999999999997
+        ],
+        [
+          -58.3,
+          30.799999999999997
+        ],
+        [
+          -58.3,
+          34.3
+        ],
+        [
+          -68.3,
+          34.3
+        ]
+      ],
+      "rear_court_relief_m": 0.9126619066595794,
+      "floor_levels_m": [
+        0.2,
+        3.3
+      ],
+      "stairs_reserve": [
+        "storage loft, partial platform only"
+      ],
+      "doors": [
+        {
+          "kind": "work_bay",
+          "door_local": [
+            -65.82,
+            20.8,
+            5.608705318319374
+          ],
+          "width_m": 2.54,
+          "height_m": 2.63,
+          "actual_saved_paver_edge": [
+            -65.82,
+            14.230031879708395,
+            5.460160659448552
+          ],
+          "paver_source_triangle": [
+            716,
+            1
+          ],
+          "rise_m": 0.14854465887082213,
+          "run_m": 6.569968120291605,
+          "stairs_min_risers": 1,
+          "stairs_run_with_landing_m": 1.46,
+          "straight_stairs_fit": true,
+          "straight_ramp_grade_pct": 2.260964682797107
+        },
+        {
+          "kind": "work_bay",
+          "door_local": [
+            -62.58,
+            20.8,
+            5.608705318319374
+          ],
+          "width_m": 2.2,
+          "height_m": 2.43,
+          "actual_saved_paver_edge": [
+            -62.58,
+            15.447964551825459,
+            5.1408106715512245
+          ],
+          "paver_source_triangle": [
+            701,
+            1
+          ],
+          "rise_m": 0.4678946467681495,
+          "run_m": 5.352035448174542,
+          "stairs_min_risers": 3,
+          "stairs_run_with_landing_m": 1.98,
+          "straight_stairs_fit": true,
+          "straight_ramp_grade_pct": 8.74236823165545
+        }
+      ],
+      "lane": null,
+      "parallel_stair_reserve": null,
+      "frontage_status": "Exact current sidewalk approach measured, actual support/opening/preflight required",
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Shell",
+          "file": "SM_W04_PosadWorkshop_D5_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.0,
+              -5.0,
+              0.0
+            ],
+            [
+              5.0,
+              5.0,
+              5.75
+            ]
+          ],
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "vertices": 284,
+          "polygons": 212
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Trim",
+          "file": "SM_W04_PosadWorkshop_D5_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.980000019073486,
+              -5.175000190734863,
+              0.1599999964237213
+            ],
+            [
+              4.980000019073486,
+              5.68614387512207,
+              4.050000190734863
+            ]
+          ],
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak",
+            "W04_Iron",
+            "W04_Copper",
+            "W04_Lamp"
+          ],
+          "vertices": 2016,
+          "polygons": 1492
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Glass",
+          "file": "SM_W04_PosadWorkshop_D5_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.8399999141693115,
+              -4.954999923706055,
+              0.9850000143051147
+            ],
+            [
+              3.9600000381469727,
+              4.954999923706055,
+              2.315000057220459
+            ]
+          ],
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "vertices": 24,
+          "polygons": 18
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Roof",
+          "file": "SM_W04_PosadWorkshop_D5_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.0,
+              -5.260000228881836,
+              3.069999933242798
+            ],
+            [
+              5.0,
+              5.760000228881836,
+              6.559999942779541
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Tile",
+            "W04_Slate",
+            "W04_Ashlar"
+          ],
+          "vertices": 9820,
+          "polygons": 7349
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_FloorsStairs",
+          "file": "SM_W04_PosadWorkshop_D5_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.690000057220459,
+              -4.690000057220459,
+              -0.03999999910593033
+            ],
+            [
+              4.695000171661377,
+              4.690000057220459,
+              4.289596080780029
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 320,
+          "polygons": 240
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_DoorRear",
+          "file": "SM_W04_PosadWorkshop_D5_DoorRear.fbx",
+          "pivot_source_m": [
+            2.2750000953674316,
+            -4.914999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "protected_shell_clearance_m": {
+        "H07": 48.32470583538546,
+        "N1": 40.05760469719249,
+        "N2": 31.172635340576164,
+        "N3": 66.68748003993356,
+        "N4": 76.07854161375951,
+        "F1": 55.57,
+        "F2": 47.019999999999996,
+        "F3": 37.47,
+        "F4": 71.50999999999999,
+        "F5": 80.06,
+        "K02E_N1_A": 95.57250076805124,
+        "K02E_N2_B": 103.94058924061139,
+        "K02E_F1_A": 101.15655284858066,
+        "K02E_F2_B": 109.30239771351664
+      },
+      "reserve_clearance_m": {
+        "W04_C1B03_Market": 8.611590466637459,
+        "W04_C1B03_Goods": 8.73045739547062,
+        "W04_C1B03_Lamp0": 27.349531507924848,
+        "W04_C1B03_Lamp1": 28.493576266814788,
+        "W04_C1B03_Lamp2": 0.328710770884161,
+        "W04_C1B03_Lamp3": 19.088970807803523,
+        "B055Square": 58.35785580335108,
+        "B055Institution": 65.11501801432023,
+        "StubWidening": 20.426933003391596,
+        "B134": 31.45618536417607,
+        "B135": 47.0464079112755,
+        "RearC4": 81.31062414013977,
+        "RearD5": 67.92628061439002
+      },
+      "road_paver_clearance_m": 3.8832870371091346,
+      "rail_offline_m": {
+        "actual_ballast": 152.71110496516826,
+        "haul_reserved": 122.09473563341817,
+        "depot_reserved": 114.74258153675065,
+        "ring_reserved": 342.5908400789782,
+        "cavern_reserved": 69.51820924988681
+      }
+    },
+    {
+      "id": "WT_S1_E6",
+      "catalog": "E6",
+      "asset_key": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        -52.5,
+        -0.40000000000000036,
+        5.781276123107093
+      ],
+      "root_world_cm": [
+        -2338482.9415120664,
+        -861284.2615922794,
+        4249.395612310709
+      ],
+      "yaw_world_deg": 254.6146087646484,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "front_y": 4.8,
+      "footprint_m": [
+        7.2,
+        10.4
+      ],
+      "shell_polygon": [
+        [
+          -56.1,
+          -5.6000000000000005
+        ],
+        [
+          -48.9,
+          -5.6000000000000005
+        ],
+        [
+          -48.9,
+          4.8
+        ],
+        [
+          -56.1,
+          4.8
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -48.90000009536743,
+          -5.800000095367432
+        ],
+        [
+          -56.09999990463257,
+          -5.800000095367432
+        ],
+        [
+          -56.09999990463257,
+          5.000000095367431
+        ],
+        [
+          -48.90000009536743,
+          5.000000095367431
+        ]
+      ],
+      "source_overall_bounds_m": [
+        [
+          -3.5999999046325684,
+          -5.400000095367432,
+          -0.03999999910593033
+        ],
+        [
+          3.5999999046325684,
+          5.400000095367432,
+          9.699999809265137
+        ]
+      ],
+      "ground_min": 4.336930601849204,
+      "ground_max": 5.726276123107093,
+      "ground_relief_m": 1.389345521257889,
+      "root_datum_m": 5.781276123107093,
+      "estimated_support_fill_m3": 56.68048920681341,
+      "max_grid_pitch_m": 2,
+      "rear_court_polygon": [
+        [
+          -56.1,
+          -9.100000000000001
+        ],
+        [
+          -48.9,
+          -9.100000000000001
+        ],
+        [
+          -48.9,
+          -5.6000000000000005
+        ],
+        [
+          -56.1,
+          -5.6000000000000005
+        ]
+      ],
+      "rear_court_relief_m": 0.9316387686334933,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          -3.14,
+          -1.8599999999999999,
+          -4.5600000000000005,
+          0.4199999999999993
+        ]
+      ],
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            -50.556,
+            4.8,
+            5.981276123107093
+          ],
+          "width_m": 1.1,
+          "height_m": 2.24,
+          "actual_saved_paver_edge": [
+            -50.556,
+            8.62,
+            4.373378762461144
+          ],
+          "paver_source_triangle": [
+            498,
+            0
+          ],
+          "rise_m": 1.607897360645949,
+          "run_m": 3.8199999999999994,
+          "stairs_min_risers": 10,
+          "stairs_run_with_landing_m": 3.8,
+          "straight_stairs_fit": false,
+          "straight_ramp_grade_pct": 42.09155394361124
+        }
+      ],
+      "lane": null,
+      "parallel_stair_reserve": {
+        "stairs_steps": 8,
+        "tread_m": 0.26,
+        "riser_m": 0.13626759679180633,
+        "landing_upper_x": [
+          -51.156,
+          -49.955999999999996
+        ],
+        "landing_lower_x": [
+          -54.436,
+          -53.236
+        ],
+        "clear_width_m": 1.38,
+        "front_external_strip_y": [
+          4.859999999999999,
+          6.24
+        ],
+        "base_z": 4.891135348772642,
+        "actual_paver_entry": [
+          -53.836,
+          8.620000000000001,
+          4.676909477823382
+        ],
+        "base_to_sidewalk_grade_pct": 9.001087014674793,
+        "warning": "Exact lower threshold ramp, stair foundation and door capsule need actual live geometry; preserve as entrance pocket, no massing save if unsupported."
+      },
+      "frontage_status": "Exact current sidewalk approach measured, actual support/opening/preflight required",
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.199999809265137,
+              0.0
+            ],
+            [
+              3.5999999046325684,
+              5.199999809265137,
+              9.350000381469727
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 428,
+          "polygons": 322
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5799999237060547,
+              -5.375,
+              0.20000000298023224
+            ],
+            [
+              3.5799999237060547,
+              5.375,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 544,
+          "polygons": 408
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -2.3310000896453857,
+              -5.15500020980835,
+              0.9049999713897705
+            ],
+            [
+              2.3310000896453857,
+              5.15500020980835,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.400000095367432,
+              6.269999980926514
+            ],
+            [
+              3.5999999046325684,
+              5.400000095367432,
+              9.699999809265137
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.2899999618530273,
+              -4.889999866485596,
+              -0.03999999910593033
+            ],
+            [
+              3.2899999618530273,
+              4.889999866485596,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.fbx",
+          "pivot_source_m": [
+            -2.5409998893737793,
+            -5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.fbx",
+          "pivot_source_m": [
+            -2.4690001010894775,
+            5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "protected_shell_clearance_m": {
+        "H07": 37.16000009536743,
+        "N1": 28.51000009536743,
+        "N2": 18.96000009536743,
+        "N3": 56.02000009536743,
+        "N4": 65.57000009536743,
+        "F1": 48.075242134079595,
+        "F2": 39.93525265501144,
+        "F3": 31.104419345136158,
+        "F4": 63.53905971361785,
+        "F5": 71.9193688162061,
+        "K02E_N1_A": 82.94628751841199,
+        "K02E_N2_B": 90.55060230716785,
+        "K02E_F1_A": 92.23897987830846,
+        "K02E_F2_B": 99.89684519093701
+      },
+      "reserve_clearance_m": {
+        "W04_C1B03_Market": 5.959892799116766,
+        "W04_C1B03_Goods": 6.081336545762021,
+        "W04_C1B03_Lamp0": 13.68422115129516,
+        "W04_C1B03_Lamp1": 26.932536434103845,
+        "W04_C1B03_Lamp2": 12.561948700133549,
+        "W04_C1B03_Lamp3": 7.360055493433663,
+        "B055Square": 30.937149163858702,
+        "B055Institution": 37.93072625108345,
+        "StubWidening": 0.9000000953674316,
+        "B134": 37.9372534349049,
+        "B135": 49.0339647697339,
+        "RearC4": 77.93157260004124,
+        "RearD5": 65.74648283656491
+      },
+      "road_paver_clearance_m": 2.1200000953674305,
+      "rail_offline_m": {
+        "actual_ballast": 148.33722184286802,
+        "haul_reserved": 123.64574347394782,
+        "depot_reserved": 114.43119900390558,
+        "ring_reserved": 331.05201974907357,
+        "cavern_reserved": 81.31885066518791
+      }
+    }
+  ],
+  "protected_roof_shells": {
+    "H07": [
+      [
+        -11.74,
+        -6.58
+      ],
+      [
+        7.040000000000001,
+        -6.58
+      ],
+      [
+        7.040000000000001,
+        7.1
+      ],
+      [
+        -11.74,
+        7.1
+      ]
+    ],
+    "N1": [
+      [
+        -20.39,
+        -3.4000000000000004
+      ],
+      [
+        -11.89,
+        -3.4000000000000004
+      ],
+      [
+        -11.89,
+        7.1
+      ],
+      [
+        -20.39,
+        7.1
+      ]
+    ],
+    "N2": [
+      [
+        -29.94,
+        -4.1
+      ],
+      [
+        -20.44,
+        -4.1
+      ],
+      [
+        -20.44,
+        7.1
+      ],
+      [
+        -29.94,
+        7.1
+      ]
+    ],
+    "N3": [
+      [
+        7.12,
+        -4.1
+      ],
+      [
+        16.619999999999997,
+        -4.1
+      ],
+      [
+        16.619999999999997,
+        7.1
+      ],
+      [
+        7.12,
+        7.1
+      ]
+    ],
+    "N4": [
+      [
+        16.67,
+        -3.4000000000000004
+      ],
+      [
+        25.17,
+        -3.4000000000000004
+      ],
+      [
+        25.17,
+        7.1
+      ],
+      [
+        16.67,
+        7.1
+      ]
+    ],
+    "F1": [
+      [
+        -2.73,
+        18.4
+      ],
+      [
+        6.77,
+        18.4
+      ],
+      [
+        6.77,
+        29.6
+      ],
+      [
+        -2.73,
+        29.6
+      ]
+    ],
+    "F2": [
+      [
+        -11.280000000000001,
+        18.4
+      ],
+      [
+        -2.7800000000000002,
+        18.4
+      ],
+      [
+        -2.7800000000000002,
+        28.9
+      ],
+      [
+        -11.280000000000001,
+        28.9
+      ]
+    ],
+    "F3": [
+      [
+        -20.83,
+        18.4
+      ],
+      [
+        -11.329999999999998,
+        18.4
+      ],
+      [
+        -11.329999999999998,
+        29.6
+      ],
+      [
+        -20.83,
+        29.6
+      ]
+    ],
+    "F4": [
+      [
+        13.21,
+        18.4
+      ],
+      [
+        21.71,
+        18.4
+      ],
+      [
+        21.71,
+        28.9
+      ],
+      [
+        13.21,
+        28.9
+      ]
+    ],
+    "F5": [
+      [
+        21.76,
+        18.4
+      ],
+      [
+        31.26,
+        18.4
+      ],
+      [
+        31.26,
+        29.6
+      ],
+      [
+        21.76,
+        29.6
+      ]
+    ],
+    "K02E_N1_A": [
+      [
+        46.03171257695544,
+        1.650471718145397
+      ],
+      [
+        38.23863219854988,
+        5.044274631649701
+      ],
+      [
+        34.04628742304456,
+        -4.582471718145397
+      ],
+      [
+        41.83936780145012,
+        -7.9762746316497015
+      ]
+    ],
+    "K02E_N2_B": [
+      [
+        54.78787389565301,
+        -2.1622722023616863
+      ],
+      [
+        46.07796053155268,
+        1.6308016421431244
+      ],
+      [
+        41.606126104347,
+        -8.637727797638314
+      ],
+      [
+        50.31603946844733,
+        -12.430801642143125
+      ]
+    ],
+    "K02E_F1_A": [
+      [
+        42.75028742304456,
+        15.404528281854603
+      ],
+      [
+        50.543367801450124,
+        12.0107253683503
+      ],
+      [
+        54.73571257695544,
+        21.6374717181454
+      ],
+      [
+        46.94263219854988,
+        25.0312746316497
+      ]
+    ],
+    "K02E_F2_B": [
+      [
+        50.72887093019718,
+        12.312163747354855
+      ],
+      [
+        59.43878429429751,
+        8.519089902850045
+      ],
+      [
+        63.91061872150318,
+        18.787619342631483
+      ],
+      [
+        55.200705357402846,
+        22.580693187136294
+      ]
+    ]
+  },
+  "reserves": {
+    "W04_C1B03_Market": [
+      [
+        -84.989458305383,
+        6.333704817834405
+      ],
+      [
+        -80.57453808180061,
+        -9.710539264676118
+      ],
+      [
+        -62.059892703749334,
+        -4.615834778029817
+      ],
+      [
+        -66.47481292733171,
+        11.428409304480706
+      ]
+    ],
+    "W04_C1B03_Goods": [
+      [
+        -84.86391572895741,
+        6.268827984368622
+      ],
+      [
+        -80.4997766369035,
+        -9.590872589365212
+      ],
+      [
+        -62.18133645039459,
+        -4.550158198086288
+      ],
+      [
+        -66.54547554244849,
+        11.309542375647545
+      ]
+    ],
+    "W04_C1B03_Lamp0": [
+      [
+        -72.35845824376153,
+        -7.942456933271744
+      ],
+      [
+        -71.67926389509722,
+        -10.410714423231504
+      ],
+      [
+        -69.21100640513745,
+        -9.731520074567188
+      ],
+      [
+        -69.89020075380176,
+        -7.2632625846074275
+      ]
+    ],
+    "W04_C1B03_Lamp1": [
+      [
+        -29.80642373318521,
+        25.75483892768368
+      ],
+      [
+        -29.12722938452089,
+        23.286581437723918
+      ],
+      [
+        -26.65897189456113,
+        23.965775786388235
+      ],
+      [
+        -27.338166243225448,
+        26.434033276347996
+      ]
+    ],
+    "W04_C1B03_Lamp2": [
+      [
+        -62.10323917214197,
+        19.032094651569686
+      ],
+      [
+        -61.42404482347765,
+        16.563837161609925
+      ],
+      [
+        -58.95578733351789,
+        17.243031510274243
+      ],
+      [
+        -59.63498168218221,
+        19.711289000234004
+      ]
+    ],
+    "W04_C1B03_Lamp3": [
+      [
+        -66.60750723669031,
+        0.271834614650324
+      ],
+      [
+        -65.928312888026,
+        -2.1964228753094366
+      ],
+      [
+        -63.46005539806623,
+        -1.5172285266451202
+      ],
+      [
+        -64.13924974673054,
+        0.9510289633146403
+      ]
+    ],
+    "B055Square": [
+      [
+        -28.34314575050762,
+        -40.71421356237309
+      ],
+      [
+        -35.41421356237309,
+        -33.643145750507614
+      ],
+      [
+        -39.65685424949238,
+        -37.885786437626905
+      ],
+      [
+        -32.58578643762691,
+        -44.95685424949238
+      ]
+    ],
+    "B055Institution": [
+      [
+        -43.2,
+        -58.3
+      ],
+      [
+        -23.200000000000003,
+        -58.3
+      ],
+      [
+        -23.200000000000003,
+        -43.3
+      ],
+      [
+        -43.2,
+        -43.3
+      ]
+    ],
+    "StubWidening": [
+      [
+        -48.0,
+        -12.0
+      ],
+      [
+        -38.0,
+        -12.0
+      ],
+      [
+        -38.0,
+        2.4000000000000004
+      ],
+      [
+        -48.0,
+        2.4000000000000004
+      ]
+    ],
+    "B134": [
+      [
+        -27.26,
+        36.16
+      ],
+      [
+        -15.260000000000002,
+        36.16
+      ],
+      [
+        -15.260000000000002,
+        52.16
+      ],
+      [
+        -27.26,
+        52.16
+      ]
+    ],
+    "B135": [
+      [
+        -11.61,
+        36.84
+      ],
+      [
+        0.3899999999999997,
+        36.84
+      ],
+      [
+        0.3899999999999997,
+        52.84
+      ],
+      [
+        -11.61,
+        52.84
+      ]
+    ],
+    "RearC4": [
+      [
+        22.9,
+        35.3
+      ],
+      [
+        33.1,
+        35.3
+      ],
+      [
+        33.1,
+        53.7
+      ],
+      [
+        22.9,
+        53.7
+      ]
+    ],
+    "RearD5": [
+      [
+        9.5,
+        35.2
+      ],
+      [
+        20.5,
+        35.2
+      ],
+      [
+        20.5,
+        53.2
+      ],
+      [
+        9.5,
+        53.2
+      ]
+    ]
+  },
+  "limitations": [
+    "Source catalog E6/F7/H9/J10 currently verified source, actual UE import/readback must be checked. D5 actual UE prior import.",
+    "Temporary blockouts only; all future room/interior access, stair shafts, floors/doors and exact root scale preserved. No new full details or finished interior claim.",
+    "Five units only. Keep north corner exposed +X and separate ≥3.1m passage near old frontage, J10 lane open. South E6 parallel porch; if actual approach fails defer only that unit.",
+    "No automatic placement or old market/B03 composite destruction. Historic lamps recorded as advisory; actual occupied actor preflight required.",
+    "C4/K11 west south reserve reject market overlap / relief. G8 and K11 future parcel only. B055 and 10m widened stub kept unoccupied."
+  ]
+}

@@ -208,7 +208,7 @@ FString HoeItemText::GetIcon(FName Id)
 	static const TMap<FName, const TCHAR*> Known = {
 		{ "BrassScrap", TEXT("Brass") }, { "VeinLiving", TEXT("Vein") }, { "LarchResin", TEXT("Jar") }, { "LarchLog", TEXT("Log") }, { "LiveOre", TEXT("LiveOre") },
 		{ "Fish", TEXT("Fish") }, { "SeaSalt", TEXT("Salt") }, { "HeatherHoney", TEXT("Jar") }, { "YardOak", TEXT("Log") }, { "SporeCore", TEXT("Spore") },
-		{ "Wool", TEXT("Wool") }, { "PitCoal", TEXT("Coal") }, { "AditOre", TEXT("Ore") }, { "MeadowHay", TEXT("Hay") }, { "DeadOre", TEXT("DeadOre") },
+		{ "Wool", TEXT("Wool") }, { "PitCoal", TEXT("Coal") }, { "AditOre", TEXT("Ore") }, { "ZasevyeLeanOre", TEXT("Ore") }, { "MeadowHay", TEXT("Hay") }, { "DeadOre", TEXT("DeadOre") },
 		{ "LarchHaft", TEXT("Log") }, { "OakStock", TEXT("Log") }, { "OakRib", TEXT("Log") }, { "TarredSleeper", TEXT("Log") }, { "Felt", TEXT("Cloth") },
 		{ "WaxedCloth", TEXT("Cloth") }, { "FishGlue", TEXT("Jar") }, { "HillSteel", TEXT("Steel") }, { "DeadSteel", TEXT("Steel") }, { "LiveLigature", TEXT("Ligature") },
 		{ "BrassPlate", TEXT("Plate") }, { "ResonRod", TEXT("Rod") }, { "AgraBandage", TEXT("Bandage") }, { "PilgrimBedroll", TEXT("Cloth") }, { "CleanVein", TEXT("Vein") },

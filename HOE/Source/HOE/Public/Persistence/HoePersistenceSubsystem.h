@@ -56,6 +56,7 @@ public:
 	static FString GetPersistenceRootDir();
 	static FString GetCharacterFilePath(const FString& SlotSlug);
 	static FString GetRegionFilePath();
+	static bool ReadGuildReservations(const FString& CurrentSlot, TMultiMap<int32, FString>& OutProfiles, bool& bAlreadyMember);
 
 private:
 	void PostSnapshotToBackendAsync(const FString& EndpointSuffix, const FString& JsonPayload) const;

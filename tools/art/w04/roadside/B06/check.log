@@ -1,0 +1,29 @@
+Beam 1070 396
+Pewter 192 104
+Cut 1112 492
+Oak 864 428
+Flax 496 304
+Bench 1724 [-100.        -55.000001    0.      ] [100.        37.        91.411597]
+Pewter 240 120
+Oak 72 44
+Cut 24 12
+Beam 368 136
+gold 96 56
+Plane 368 [-15.5  -4.    0. ] [15.5       4.       14.399999]
+Beam 592 264
+Oak 816 416
+Cut 828 460
+Stack 1140 [-141.548324  -31.5         0.      ] [142.750621  31.5       93.599999]
+Beam 728 324
+Oak 192 88
+gold 192 112
+Cut 480 288
+Flax 1508 772
+Wine 1220 584
+Wool 580 280
+Rolls 2448 [-87. -28.   0.] [ 87.        28.       178.999996]
+TOTAL 5680
+Plane on stock, separation cm 37.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,410 @@
+{
+  "role": "Open ore / bulk cargo wagon",
+  "length_pin_to_pin_m": 13.0,
+  "coupler_pins_m": [
+    [
+      6.5,
+      0,
+      1
+    ],
+    [
+      -6.5,
+      0,
+      1
+    ]
+  ],
+  "bogies": [
+    {
+      "name": "SM_StdGondola_Bogie_Front",
+      "pivot_m": [
+        3.7699999999999996,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdGondola_Wheel_Front_1",
+        "SM_StdGondola_Wheel_Front_2"
+      ],
+      "axle_x_m": [
+        2.8549999999999995,
+        4.685
+      ],
+      "wheel_radius_m": 0.5
+    },
+    {
+      "name": "SM_StdGondola_Bogie_Rear",
+      "pivot_m": [
+        -3.7699999999999996,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdGondola_Wheel_Rear_1",
+        "SM_StdGondola_Wheel_Rear_2"
+      ],
+      "axle_x_m": [
+        -4.685,
+        -2.8549999999999995
+      ],
+      "wheel_radius_m": 0.5
+    }
+  ],
+  "doors": [],
+  "cargo": "Visual only; independent payload module where present; no mass or loading gameplay",
+  "asset": "Gondola",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdGondola_Payload_Ore",
+      "file": "Gondola/FBX/SM_StdGondola_Payload_Ore.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        1.35
+      ],
+      "bounds_world_m": [
+        [
+          -5.80407,
+          -1.34404,
+          1.88546
+        ],
+        [
+          5.71581,
+          1.32712,
+          2.7031
+        ]
+      ],
+      "vertices": 5355,
+      "polygons": 8880,
+      "material_slots": [
+        "StoneOre",
+        "Coal"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Body",
+      "file": "Gondola/FBX/SM_StdGondola_Body.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -6.423,
+          -1.519,
+          0.71671
+        ],
+        [
+          6.423,
+          1.519,
+          2.89
+        ]
+      ],
+      "vertices": 2272,
+      "polygons": 1446,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel",
+        "WoodDark"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Bogie_Front",
+      "file": "Gondola/FBX/SM_StdGondola_Bogie_Front.fbx",
+      "pivot_m": [
+        3.77,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          2.535,
+          -1.124,
+          0.385
+        ],
+        [
+          5.005,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Wheel_Front_1",
+      "file": "Gondola/FBX/SM_StdGondola_Wheel_Front_1.fbx",
+      "pivot_m": [
+        2.855,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          2.324,
+          -1.04,
+          -0.031
+        ],
+        [
+          3.386,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Wheel_Front_2",
+      "file": "Gondola/FBX/SM_StdGondola_Wheel_Front_2.fbx",
+      "pivot_m": [
+        4.685,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          4.154,
+          -1.04,
+          -0.031
+        ],
+        [
+          5.216,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Bogie_Rear",
+      "file": "Gondola/FBX/SM_StdGondola_Bogie_Rear.fbx",
+      "pivot_m": [
+        -3.77,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          -5.005,
+          -1.124,
+          0.385
+        ],
+        [
+          -2.535,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Wheel_Rear_1",
+      "file": "Gondola/FBX/SM_StdGondola_Wheel_Rear_1.fbx",
+      "pivot_m": [
+        -4.685,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -5.216,
+          -1.04,
+          -0.031
+        ],
+        [
+          -4.154,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Wheel_Rear_2",
+      "file": "Gondola/FBX/SM_StdGondola_Wheel_Rear_2.fbx",
+      "pivot_m": [
+        -2.855,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -3.386,
+          -1.04,
+          -0.031
+        ],
+        [
+          -2.324,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Coupler_Front",
+      "file": "Gondola/FBX/SM_StdGondola_Coupler_Front.fbx",
+      "pivot_m": [
+        6.5,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          6.01,
+          -0.2,
+          0.84
+        ],
+        [
+          6.605,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdGondola_Coupler_Rear",
+      "file": "Gondola/FBX/SM_StdGondola_Coupler_Rear.fbx",
+      "pivot_m": [
+        -6.5,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          -6.605,
+          -0.2,
+          0.84
+        ],
+        [
+          -6.01,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    },
+    "Coal": {
+      "base_srgb": [
+        0.036,
+        0.032,
+        0.029
+      ],
+      "metallic": 0.025,
+      "roughness": 0.91
+    },
+    "StoneOre": {
+      "base_srgb": [
+        0.25,
+        0.21,
+        0.17
+      ],
+      "metallic": 0.1,
+      "roughness": 0.88
+    }
+  }
+}

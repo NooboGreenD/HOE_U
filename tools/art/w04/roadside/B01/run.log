@@ -1,0 +1,18 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\B01\build.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*rgb,1);m.metallic=metal;m.roughness=.38 if metal else .73
+Copper 156 60
+gold 7357 2724
+Pewter 1856 816
+Flax 62 28
+Paver 2724 1144
+Lime 3072 1300
+Cut 948 396
+10 319.99993896484375 380.0
+49 319.9999237060547 380.0000305175781
+92 319.99993896484375 379.9999694824219
+Portal 6468 [-212.5     -47.2253    0.    ] [212.5 100.  450. ]
+00:21.000  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\B01\preview.png'
+Info: Saved as "B01.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

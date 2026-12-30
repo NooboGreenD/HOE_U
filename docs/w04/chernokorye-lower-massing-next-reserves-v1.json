@@ -1,0 +1,7684 @@
+{
+  "status": "OFFLINE_MEASURED_GRID_RESERVES_NOT_PLACEMENT_APPROVAL",
+  "baseline_map_sha256": "D3E3AF086FC09F2CEC15B8DA4546F4296BA404E686902E7AB3E860C8D69F3326",
+  "baseline_snapshot_sha256": "64470CAF2C49ADA2A84EE90DB281ECC6CDF2C33E3E4D76561ECCF49F2F03E513",
+  "baseline_actor_count": 297,
+  "protected_house_count": 19,
+  "survey_sha256": "617098B4DD076D5C458B8E65762983AD8D9874C2E7D3287E139665BBB02FC0B8",
+  "west_massing_saved_sha256": "B9A3F20785E320AD11332AA6DEC2AB7B9C130D5765E7170771C03883F5AFB333",
+  "source_manifest_sha256": {
+    "LowerPosadBlockoutCatalog": "E115308E01A49525A6A1E44B8430B15B8FEEC767F61BAFF922564F9212C79B92",
+    "VariedPosadKit": "FE9F9832A90A9F3BDF4290A730BAD472F7C54C49C107CB9672B9E315B063F5C8"
+  },
+  "rail_current_proof_sha256": "D8B1D97BC021C3C84E34293754313765E7A97E90105BBE18479D474048C223C8",
+  "rear_infill_v2_sha256": "97D3EE939D6383EF30C69B6117744959D9DFBAA3B1EB63F1FBE474E6DA8E25A0",
+  "rear_infill_v3_sha256": "A33F285DCA6585E0B34D700F0B519611E8E65BABE032C7F4DF3C0B5C46729569",
+  "screened_counts_by_road": {
+    "Current_East": 62,
+    "Future_Hauliers": 221
+  },
+  "lots": [
+    {
+      "road": "Current_East",
+      "station_m": 38.0,
+      "station_xy": [
+        67.47209526354145,
+        -2.8320995810759753
+      ],
+      "catalog": "D5",
+      "asset_key": "SM_W04_PosadWorkshop_D5",
+      "catalog_folder": "VariedPosadKit",
+      "root_local_xyz": [
+        74.54065536025693,
+        5.066979995629248,
+        -8.527930864909065
+      ],
+      "root_world_cm": [
+        -2335639.528197628,
+        -848890.4260047933,
+        2818.4749135090933
+      ],
+      "yaw_world_deg": 32.790561393078576,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        10.0,
+        10.0
+      ],
+      "shell_polygon": [
+        [
+          67.48044796713397,
+          4.675225523935975
+        ],
+        [
+          74.93240983195021,
+          -1.9932273974937273
+        ],
+        [
+          81.6008627533799,
+          5.458734467322522
+        ],
+        [
+          74.14890088856366,
+          12.127187388752223
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          74.32228081714962,
+          12.320938567799317
+        ],
+        [
+          81.77424268196586,
+          5.652485646369615
+        ],
+        [
+          74.42560725729277,
+          -2.5595766697816336
+        ],
+        [
+          66.97364539247653,
+          4.108876251648068
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          74.14890088856367,
+          12.127187388752223
+        ],
+        [
+          81.60086275337991,
+          5.458734467322522
+        ],
+        [
+          83.9348212758803,
+          8.066921120008208
+        ],
+        [
+          76.48285941106406,
+          14.735374041437911
+        ]
+      ],
+      "ground_min": -9.123747473104062,
+      "ground_max": -8.582930864909065,
+      "ground_relief_m": 0.5408166081949979,
+      "grid_pitch_m": 2,
+      "sample_count": 121,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        3.5354895001067224,
+        "FutureEastMergeJunction"
+      ],
+      "nearest_rear_protected": [
+        12.046111674702502,
+        "K02E_F2_B"
+      ],
+      "road_corridor_margins": {
+        "Current_East": 0.9971379497922332,
+        "Future_Hauliers": 14.87345639148614
+      },
+      "doors": [
+        {
+          "kind": "work_bay",
+          "door_local": [
+            69.32853450960839,
+            3.021449199421409,
+            -8.327930864909066
+          ],
+          "door_clear_m": [
+            2.54,
+            2.63
+          ],
+          "paver_or_verge": [
+            68.11487607790818,
+            1.6651921400248517,
+            -8.450561225258708
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 0.12263036034964259,
+          "run_m": 1.8200000000000032,
+          "estimated_ramp_grade_pct": 6.737931887342987,
+          "estimated_min_risers": 1,
+          "straight_min_run_with_landing_m": 1.46,
+          "straight_nominal_fit": true
+        },
+        {
+          "kind": "work_bay",
+          "door_local": [
+            71.74297015380886,
+            0.8608704528781854,
+            -8.327930864909066
+          ],
+          "door_clear_m": [
+            2.2,
+            2.43
+          ],
+          "paver_or_verge": [
+            70.52931172210864,
+            -0.49538660651837185,
+            -8.519733199167188
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 0.19180233425812254,
+          "run_m": 1.820000000000003,
+          "estimated_ramp_grade_pct": 10.53858979440232,
+          "estimated_min_risers": 2,
+          "straight_min_run_with_landing_m": 1.72,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 0.8541933551575971,
+      "floor_levels_m": [
+        0.2,
+        3.3
+      ],
+      "stairs_reserve": [
+        "storage loft, partial platform only"
+      ],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Shell",
+          "file": "SM_W04_PosadWorkshop_D5_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.0,
+              -5.0,
+              0.0
+            ],
+            [
+              5.0,
+              5.0,
+              5.75
+            ]
+          ],
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "vertices": 284,
+          "polygons": 212
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Trim",
+          "file": "SM_W04_PosadWorkshop_D5_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.980000019073486,
+              -5.175000190734863,
+              0.1599999964237213
+            ],
+            [
+              4.980000019073486,
+              5.68614387512207,
+              4.050000190734863
+            ]
+          ],
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak",
+            "W04_Iron",
+            "W04_Copper",
+            "W04_Lamp"
+          ],
+          "vertices": 2016,
+          "polygons": 1492
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Glass",
+          "file": "SM_W04_PosadWorkshop_D5_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.8399999141693115,
+              -4.954999923706055,
+              0.9850000143051147
+            ],
+            [
+              3.9600000381469727,
+              4.954999923706055,
+              2.315000057220459
+            ]
+          ],
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "vertices": 24,
+          "polygons": 18
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Roof",
+          "file": "SM_W04_PosadWorkshop_D5_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.0,
+              -5.260000228881836,
+              3.069999933242798
+            ],
+            [
+              5.0,
+              5.760000228881836,
+              6.559999942779541
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Tile",
+            "W04_Slate",
+            "W04_Ashlar"
+          ],
+          "vertices": 9820,
+          "polygons": 7349
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_FloorsStairs",
+          "file": "SM_W04_PosadWorkshop_D5_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.690000057220459,
+              -4.690000057220459,
+              -0.03999999910593033
+            ],
+            [
+              4.695000171661377,
+              4.690000057220459,
+              4.289596080780029
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 320,
+          "polygons": 240
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_DoorRear",
+          "file": "SM_W04_PosadWorkshop_D5_DoorRear.fbx",
+          "pivot_source_m": [
+            2.2750000953674316,
+            -4.914999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        19.484498279607703,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 34.6011837015484,
+        "haul_reserved": 30.851183703561063,
+        "depot_reserved": 19.85118370154839,
+        "ring_reserved": 199.87363910951083,
+        "cavern_reserved": 50.91404233124163
+      },
+      "support_fill_m3_estimate": 37.24065270228092,
+      "support_requires_engineered_terrace_review": false,
+      "id": "NEXT_01_D5",
+      "status": "DIRECT_CURRENT_FRONTAGE_OFFLINE_RESERVE",
+      "approach_review": "NOMINAL_STRAIGHT_FIT_BUT_ACTUAL_SEAM_CAPSULE_REQUIRED"
+    },
+    {
+      "road": "Current_East",
+      "station_m": 32.0,
+      "station_xy": [
+        62.39426613755763,
+        0.3057228110636134
+      ],
+      "catalog": "E6",
+      "asset_key": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        68.60879239997837,
+        14.396133143402514,
+        -8.337952993150363
+      ],
+      "root_world_cm": [
+        -2336696.389132458,
+        -849214.842297189,
+        2837.4727006849635
+      ],
+      "yaw_world_deg": 50.81489869759594,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        7.2,
+        10.4
+      ],
+      "shell_polygon": [
+        [
+          63.2165187791337,
+          11.09107865097085
+        ],
+        [
+          69.80424309035709,
+          8.185585852955956
+        ],
+        [
+          74.00106602082303,
+          17.701187635834177
+        ],
+        [
+          67.41334170959965,
+          20.60668043384907
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          67.49404996862003,
+          20.78967282460041
+        ],
+        [
+          74.08177410532832,
+          17.88418010355479
+        ],
+        [
+          69.7235348313367,
+          8.002593462204619
+        ],
+        [
+          63.13581069462842,
+          10.908086183250237
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          67.41334170959966,
+          20.60668043384907
+        ],
+        [
+          74.00106602082305,
+          17.70118763583418
+        ],
+        [
+          75.41345835319139,
+          20.903553620456655
+        ],
+        [
+          68.825734041968,
+          23.809046418471546
+        ]
+      ],
+      "ground_min": -9.150757333717326,
+      "ground_max": -8.392952993150363,
+      "ground_relief_m": 0.7578043405669632,
+      "grid_pitch_m": 2,
+      "sample_count": 108,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        2.4356989837756475,
+        "K02E_F2_B"
+      ],
+      "nearest_rear_protected": [
+        3.9469040506352955,
+        "K02E_F2_B"
+      ],
+      "road_corridor_margins": {
+        "Current_East": 6.203363778234577
+      },
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            64.73169537071507,
+            10.422815307427424,
+            -8.137952993150364
+          ],
+          "door_clear_m": [
+            1.1,
+            2.24
+          ],
+          "paver_or_verge": [
+            62.14096429248514,
+            4.54876112991991,
+            -8.112486968734004
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": -0.025466024416360256,
+          "run_m": 6.419999999999994,
+          "estimated_ramp_grade_pct": -0.396667046983805,
+          "estimated_min_risers": 0,
+          "straight_min_run_with_landing_m": 1.2,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 1.2849534683801986,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          -3.14,
+          -1.8599999999999999,
+          -4.5600000000000005,
+          0.4199999999999993
+        ]
+      ],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.199999809265137,
+              0.0
+            ],
+            [
+              3.5999999046325684,
+              5.199999809265137,
+              9.350000381469727
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 428,
+          "polygons": 322
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5799999237060547,
+              -5.375,
+              0.20000000298023224
+            ],
+            [
+              3.5799999237060547,
+              5.375,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 544,
+          "polygons": 408
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -2.3310000896453857,
+              -5.15500020980835,
+              0.9049999713897705
+            ],
+            [
+              2.3310000896453857,
+              5.15500020980835,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.400000095367432,
+              6.269999980926514
+            ],
+            [
+              3.5999999046325684,
+              5.400000095367432,
+              9.699999809265137
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.2899999618530273,
+              -4.889999866485596,
+              -0.03999999910593033
+            ],
+            [
+              3.2899999618530273,
+              4.889999866485596,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.fbx",
+          "pivot_source_m": [
+            -2.5409998893737793,
+            -5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.fbx",
+          "pivot_source_m": [
+            -2.4690001010894775,
+            5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        24.25925365183735,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 30.12111418687148,
+        "haul_reserved": 26.2059742701614,
+        "depot_reserved": 15.205974268186857,
+        "ring_reserved": 209.96490205788024,
+        "cavern_reserved": 39.33812438814352
+      },
+      "support_fill_m3_estimate": 33.89512832912329,
+      "support_requires_engineered_terrace_review": false,
+      "id": "NEXT_02_E6",
+      "status": "DIRECT_CURRENT_FRONTAGE_OFFLINE_RESERVE",
+      "approach_review": "NOMINAL_STRAIGHT_FIT_BUT_ACTUAL_SEAM_CAPSULE_REQUIRED"
+    },
+    {
+      "road": "Current_East",
+      "station_m": 41.0,
+      "station_xy": [
+        69.5358336215558,
+        -5.005378799987236
+      ],
+      "catalog": "E6",
+      "asset_key": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        61.21042966837115,
+        -11.884888158676812,
+        -7.135849852536773
+      ],
+      "root_world_cm": [
+        -2334358.75626074,
+        -850625.4276632526,
+        2957.6830147463224
+      ],
+      "yaw_world_deg": 204.1824640298798,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        7.2,
+        10.4
+      ],
+      "shell_polygon": [
+        [
+          67.51212728391214,
+          -11.347666451850788
+        ],
+        [
+          62.925787711452415,
+          -5.79739714972769
+        ],
+        [
+          54.90873205283016,
+          -12.422109865502836
+        ],
+        [
+          59.49507162528988,
+          -17.972379167625935
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          59.340897343744466,
+          -18.099777476315438
+        ],
+        [
+          54.75455789278126,
+          -12.549508321224266
+        ],
+        [
+          63.07996199299783,
+          -5.669998841038185
+        ],
+        [
+          67.66630144396103,
+          -11.220267996129358
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          59.49507162528988,
+          -17.972379167625935
+        ],
+        [
+          54.90873205283016,
+          -12.422109865502836
+        ],
+        [
+          52.21068447540921,
+          -14.651580491004086
+        ],
+        [
+          56.79702404786893,
+          -20.201849793127185
+        ]
+      ],
+      "ground_min": -8.133574094982347,
+      "ground_max": -7.190849852536773,
+      "ground_relief_m": 0.942724242445574,
+      "grid_pitch_m": 2,
+      "sample_count": 108,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        0.8120120371142598,
+        "FutureEastMergeJunction"
+      ],
+      "nearest_rear_protected": [
+        2.9191674151980047,
+        "K02E_N2_B"
+      ],
+      "road_corridor_margins": {
+        "Current_East": 1.0474758695001243,
+        "Future_Hauliers": 0.3533110640333015
+      },
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            66.45726918224639,
+            -10.071104512362476,
+            -6.935849852536773
+          ],
+          "door_clear_m": [
+            1.1,
+            2.24
+          ],
+          "paver_or_verge": [
+            67.8602539225053,
+            -8.911779787101825,
+            -8.124987575824688
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 1.1891377232879154,
+          "run_m": 1.8200000000000058,
+          "estimated_ramp_grade_pct": 65.33723754329185,
+          "estimated_min_risers": 7,
+          "straight_min_run_with_landing_m": 3.02,
+          "straight_nominal_fit": false
+        }
+      ],
+      "score": 2.185248313897707,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          -3.14,
+          -1.8599999999999999,
+          -4.5600000000000005,
+          0.4199999999999993
+        ]
+      ],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.199999809265137,
+              0.0
+            ],
+            [
+              3.5999999046325684,
+              5.199999809265137,
+              9.350000381469727
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 428,
+          "polygons": 322
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5799999237060547,
+              -5.375,
+              0.20000000298023224
+            ],
+            [
+              3.5799999237060547,
+              5.375,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 544,
+          "polygons": 408
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -2.3310000896453857,
+              -5.15500020980835,
+              0.9049999713897705
+            ],
+            [
+              2.3310000896453857,
+              5.15500020980835,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.400000095367432,
+              6.269999980926514
+            ],
+            [
+              3.5999999046325684,
+              5.400000095367432,
+              9.699999809265137
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.2899999618530273,
+              -4.889999866485596,
+              -0.03999999910593033
+            ],
+            [
+              3.2899999618530273,
+              4.889999866485596,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.fbx",
+          "pivot_source_m": [
+            -2.5409998893737793,
+            -5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.fbx",
+          "pivot_source_m": [
+            -2.4690001010894775,
+            5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        43.80965214275009,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 59.010634647179586,
+        "haul_reserved": 55.260634649190976,
+        "depot_reserved": 44.26063464717958,
+        "ring_reserved": 214.54135054755085,
+        "cavern_reserved": 65.23280715946855
+      },
+      "support_fill_m3_estimate": 41.49408245282653,
+      "support_requires_engineered_terrace_review": false,
+      "id": "NEXT_03_E6",
+      "status": "DIRECT_CURRENT_FRONTAGE_OFFLINE_RESERVE",
+      "approach_review": "PARALLEL_STAIRS_OR_REVISED_SETBACK_REQUIRED"
+    },
+    {
+      "road": "Future_Hauliers",
+      "station_m": 20.0,
+      "station_xy": [
+        -30.673899717458667,
+        -23.271750235451112
+      ],
+      "catalog": "D5",
+      "asset_key": "SM_W04_PosadWorkshop_D5",
+      "catalog_folder": "VariedPosadKit",
+      "root_local_xyz": [
+        -23.88794508101518,
+        -15.12860467171893,
+        4.049467117620145
+      ],
+      "root_world_cm": [
+        -2336303.7565588523,
+        -858916.3579282097,
+        4076.2147117620143
+      ],
+      "yaw_world_deg": 34.80903767238319,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        10.0,
+        10.0
+      ],
+      "shell_polygon": [
+        [
+          -30.929973477324456,
+          -15.768789071383406
+        ],
+        [
+          -23.2477606813507,
+          -22.17063306802821
+        ],
+        [
+          -16.8459166847059,
+          -14.488420272054455
+        ],
+        [
+          -24.528129480679656,
+          -8.086576275409652
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -24.36168139024031,
+          -7.886838566882436
+        ],
+        [
+          -16.679468594266556,
+          -14.288682563527239
+        ],
+        [
+          -23.73430097162229,
+          -22.75448141635411
+        ],
+        [
+          -31.416513767596044,
+          -16.35263741970931
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          -24.528129480679652,
+          -8.08657627540965
+        ],
+        [
+          -16.845916684705898,
+          -14.488420272054451
+        ],
+        [
+          -14.60527128588022,
+          -11.799645793463636
+        ],
+        [
+          -22.287484081853975,
+          -5.397801796818836
+        ]
+      ],
+      "ground_min": 2.247161554591692,
+      "ground_max": 3.9944671176201445,
+      "ground_relief_m": 1.7473055630284526,
+      "grid_pitch_m": 2,
+      "sample_count": 121,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        3.7868385668824365,
+        "N2"
+      ],
+      "nearest_rear_protected": [
+        1.2978017968188365,
+        "N2"
+      ],
+      "road_corridor_margins": {
+        "Future_Hauliers": 0.6367382629578864,
+        "Future_Residential_R1": 5.324623669756921
+      },
+      "doors": [
+        {
+          "kind": "work_bay",
+          "door_local": [
+            -29.024784703922965,
+            -17.35644638255132,
+            4.249467117620145
+          ],
+          "door_clear_m": [
+            2.54,
+            2.63
+          ],
+          "paver_or_verge": [
+            -30.189920311312317,
+            -18.754609111418542,
+            4.285503651666533
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": -0.036036534046387736,
+          "run_m": 1.819999999999999,
+          "estimated_ramp_grade_pct": -1.9800293432081184,
+          "estimated_min_risers": 0,
+          "straight_min_run_with_landing_m": 1.2,
+          "straight_nominal_fit": true
+        },
+        {
+          "kind": "work_bay",
+          "door_local": [
+            -26.53574775802747,
+            -19.430643837464235,
+            4.249467117620145
+          ],
+          "door_clear_m": [
+            2.2,
+            2.43
+          ],
+          "paver_or_verge": [
+            -27.70088336541682,
+            -20.82880656633146,
+            4.181315492965051
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 0.06815162465509417,
+          "run_m": 1.819999999999999,
+          "estimated_ramp_grade_pct": 3.7445947612689126,
+          "estimated_min_risers": 1,
+          "straight_min_run_with_landing_m": 1.46,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 2.201114082918083,
+      "floor_levels_m": [
+        0.2,
+        3.3
+      ],
+      "stairs_reserve": [
+        "storage loft, partial platform only"
+      ],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Shell",
+          "file": "SM_W04_PosadWorkshop_D5_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.0,
+              -5.0,
+              0.0
+            ],
+            [
+              5.0,
+              5.0,
+              5.75
+            ]
+          ],
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "vertices": 284,
+          "polygons": 212
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Trim",
+          "file": "SM_W04_PosadWorkshop_D5_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.980000019073486,
+              -5.175000190734863,
+              0.1599999964237213
+            ],
+            [
+              4.980000019073486,
+              5.68614387512207,
+              4.050000190734863
+            ]
+          ],
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak",
+            "W04_Iron",
+            "W04_Copper",
+            "W04_Lamp"
+          ],
+          "vertices": 2016,
+          "polygons": 1492
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Glass",
+          "file": "SM_W04_PosadWorkshop_D5_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.8399999141693115,
+              -4.954999923706055,
+              0.9850000143051147
+            ],
+            [
+              3.9600000381469727,
+              4.954999923706055,
+              2.315000057220459
+            ]
+          ],
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "vertices": 24,
+          "polygons": 18
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_Roof",
+          "file": "SM_W04_PosadWorkshop_D5_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -5.0,
+              -5.260000228881836,
+              3.069999933242798
+            ],
+            [
+              5.0,
+              5.760000228881836,
+              6.559999942779541
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Tile",
+            "W04_Slate",
+            "W04_Ashlar"
+          ],
+          "vertices": 9820,
+          "polygons": 7349
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_FloorsStairs",
+          "file": "SM_W04_PosadWorkshop_D5_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.690000057220459,
+              -4.690000057220459,
+              -0.03999999910593033
+            ],
+            [
+              4.695000171661377,
+              4.690000057220459,
+              4.289596080780029
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 320,
+          "polygons": 240
+        },
+        {
+          "name": "SM_W04_PosadWorkshop_D5_DoorRear",
+          "file": "SM_W04_PosadWorkshop_D5_DoorRear.fbx",
+          "pivot_source_m": [
+            2.2750000953674316,
+            -4.914999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        119.72848486022674,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 122.41440120262139,
+        "haul_reserved": 105.31355239805472,
+        "depot_reserved": 94.72399227713342,
+        "ring_reserved": 296.6688194846417,
+        "cavern_reserved": 75.39935051276281
+      },
+      "support_fill_m3_estimate": 91.63974174134562,
+      "support_requires_engineered_terrace_review": true,
+      "id": "NEXT_04_D5",
+      "status": "CONDITIONAL_FUTURE_CONNECTED_STREET_RESERVE",
+      "approach_review": "NOMINAL_STRAIGHT_FIT_BUT_ACTUAL_SEAM_CAPSULE_REQUIRED"
+    },
+    {
+      "road": "Future_Hauliers",
+      "station_m": 41.0,
+      "station_xy": [
+        -11.163004198788315,
+        -29.383699580121167
+      ],
+      "catalog": "E6",
+      "asset_key": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        -10.088364033361522,
+        -18.637297925853282,
+        2.829053840760221
+      ],
+      "root_world_cm": [
+        -2335599.3442203375,
+        -857678.942512203,
+        3954.173384076022
+      ],
+      "yaw_world_deg": 68.90401562714874,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        7.2,
+        10.4
+      ],
+      "shell_polygon": [
+        [
+          -14.18791725702668,
+          -23.453277926469628
+        ],
+        [
+          -7.023649487514757,
+          -24.169704703420823
+        ],
+        [
+          -5.988810809696365,
+          -13.821317925236936
+        ],
+        [
+          -13.153078579208287,
+          -13.104891148285741
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -13.133177731020531,
+          -12.905883624839017
+        ],
+        [
+          -5.9689101512968925,
+          -13.622310382811381
+        ],
+        [
+          -7.043550335702513,
+          -24.368712226867547
+        ],
+        [
+          -14.207817915426151,
+          -23.652285468895183
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          -13.153078579208287,
+          -13.104891148285741
+        ],
+        [
+          -5.988810809696365,
+          -13.821317925236936
+        ],
+        [
+          -5.640547793122868,
+          -10.338687759501976
+        ],
+        [
+          -12.80481556263479,
+          -9.622260982550781
+        ]
+      ],
+      "ground_min": 0.8891777796671398,
+      "ground_max": 2.774053840760221,
+      "ground_relief_m": 1.884876061093081,
+      "grid_pitch_m": 1,
+      "sample_count": 108,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        6.433115833148976,
+        "H07"
+      ],
+      "nearest_rear_protected": [
+        3.133115928516409,
+        "H07"
+      ],
+      "road_corridor_margins": {
+        "Future_Hauliers": 1.4964240157313662,
+        "Future_Residential_R1": 2.1727714609128674
+      },
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            -12.540135670038937,
+            -23.6180560851684,
+            3.029053840760221
+          ],
+          "door_clear_m": [
+            1.1,
+            2.24
+          ],
+          "paver_or_verge": [
+            -12.721232438657157,
+            -25.429023771350586,
+            2.927115249598132
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 0.10193859116208914,
+          "run_m": 1.8200000000000045,
+          "estimated_ramp_grade_pct": 5.601021492422467,
+          "estimated_min_risers": 1,
+          "straight_min_run_with_landing_m": 1.46,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 2.4094964102649494,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          -3.14,
+          -1.8599999999999999,
+          -4.5600000000000005,
+          0.4199999999999993
+        ]
+      ],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.199999809265137,
+              0.0
+            ],
+            [
+              3.5999999046325684,
+              5.199999809265137,
+              9.350000381469727
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 428,
+          "polygons": 322
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5799999237060547,
+              -5.375,
+              0.20000000298023224
+            ],
+            [
+              3.5799999237060547,
+              5.375,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 544,
+          "polygons": 408
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -2.3310000896453857,
+              -5.15500020980835,
+              0.9049999713897705
+            ],
+            [
+              2.3310000896453857,
+              5.15500020980835,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.400000095367432,
+              6.269999980926514
+            ],
+            [
+              3.5999999046325684,
+              5.400000095367432,
+              9.699999809265137
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.2899999618530273,
+              -4.889999866485596,
+              -0.03999999910593033
+            ],
+            [
+              3.2899999618530273,
+              4.889999866485596,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.fbx",
+          "pivot_source_m": [
+            -2.5409998893737793,
+            -5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.fbx",
+          "pivot_source_m": [
+            -2.4690001010894775,
+            5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        110.7016900568822,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 113.81872229894259,
+        "haul_reserved": 97.93413241091419,
+        "depot_reserved": 87.20066814323965,
+        "ring_reserved": 287.7843732622645,
+        "cavern_reserved": 74.41655096015471
+      },
+      "support_fill_m3_estimate": 73.1328840966725,
+      "support_requires_engineered_terrace_review": true,
+      "id": "NEXT_05_E6",
+      "status": "CONDITIONAL_FUTURE_CONNECTED_STREET_RESERVE",
+      "approach_review": "NOMINAL_STRAIGHT_FIT_BUT_ACTUAL_SEAM_CAPSULE_REQUIRED"
+    },
+    {
+      "road": "Future_Hauliers",
+      "station_m": 8.0,
+      "station_xy": [
+        -39.63465873458348,
+        -15.321615724510737
+      ],
+      "catalog": "E6",
+      "asset_key": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        -51.00488807694697,
+        -24.157784843651466,
+        7.703244620202603
+      ],
+      "root_world_cm": [
+        -2336152.63674824,
+        -861770.4269047867,
+        4441.59246202026
+      ],
+      "yaw_world_deg": 202.46653129776595,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        7.2,
+        10.4
+      ],
+      "shell_polygon": [
+        [
+          -44.68992964575275,
+          -23.80950333066374
+        ],
+        [
+          -49.10801420532311,
+          -18.124388659481998
+        ],
+        [
+          -57.31984650814119,
+          -24.50606635663919
+        ],
+        [
+          -52.90176194857083,
+          -30.191181027820935
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          -53.059681934369785,
+          -30.313905582137696
+        ],
+        [
+          -57.47776637690088,
+          -24.628791061560054
+        ],
+        [
+          -48.95009421952415,
+          -18.001664105165236
+        ],
+        [
+          -44.53200977699306,
+          -23.68677862574288
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          -52.90176194857083,
+          -30.191181027820935
+        ],
+        [
+          -57.31984650814119,
+          -24.50606635663919
+        ],
+        [
+          -60.08344391774343,
+          -26.653746350874787
+        ],
+        [
+          -55.66535935817307,
+          -32.33886102205653
+        ]
+      ],
+      "ground_min": 6.114333363859666,
+      "ground_max": 7.648244620202603,
+      "ground_relief_m": 1.533911256342937,
+      "grid_pitch_m": 2,
+      "sample_count": 108,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        5.293803967909403,
+        "B055Link1_1"
+      ],
+      "nearest_rear_protected": [
+        12.916634484771723,
+        "B055Link1_1"
+      ],
+      "road_corridor_margins": {
+        "Future_Hauliers": 5.169356931465119
+      },
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            -45.70608909445393,
+            -22.501926956291943,
+            7.903244620202603
+          ],
+          "door_clear_m": [
+            1.1,
+            2.24
+          ],
+          "paver_or_verge": [
+            -41.4264611058699,
+            -19.17609107950425,
+            5.566035564608191
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 2.3372090555944123,
+          "run_m": 5.419999999999997,
+          "estimated_ramp_grade_pct": 43.12193829509988,
+          "estimated_min_risers": 14,
+          "straight_min_run_with_landing_m": 4.84,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 2.935818154133149,
+      "floor_levels_m": [
+        0.2,
+        3.3000000000000003
+      ],
+      "stairs_reserve": [
+        [
+          -3.14,
+          -1.8599999999999999,
+          -4.5600000000000005,
+          0.4199999999999993
+        ]
+      ],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.199999809265137,
+              0.0
+            ],
+            [
+              3.5999999046325684,
+              5.199999809265137,
+              9.350000381469727
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 428,
+          "polygons": 322
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5799999237060547,
+              -5.375,
+              0.20000000298023224
+            ],
+            [
+              3.5799999237060547,
+              5.375,
+              6.400000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 544,
+          "polygons": 408
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -2.3310000896453857,
+              -5.15500020980835,
+              0.9049999713897705
+            ],
+            [
+              2.3310000896453857,
+              5.15500020980835,
+              5.539999961853027
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.5999999046325684,
+              -5.400000095367432,
+              6.269999980926514
+            ],
+            [
+              3.5999999046325684,
+              5.400000095367432,
+              9.699999809265137
+            ]
+          ],
+          "materials": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.2899999618530273,
+              -4.889999866485596,
+              -0.03999999910593033
+            ],
+            [
+              3.2899999618530273,
+              4.889999866485596,
+              4.2900004386901855
+            ]
+          ],
+          "materials": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "vertices": 360,
+          "polygons": 270
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.fbx",
+          "pivot_source_m": [
+            -2.5409998893737793,
+            -5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+          "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.fbx",
+          "pivot_source_m": [
+            -2.4690001010894775,
+            5.114999771118164,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        151.73651996657952,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 154.48737197950524,
+        "haul_reserved": 135.69094585315338,
+        "depot_reserved": 125.42256106570122,
+        "ring_reserved": 326.2797591388308,
+        "cavern_reserved": 99.58419372072528
+      },
+      "support_fill_m3_estimate": 62.42354984700066,
+      "support_requires_engineered_terrace_review": true,
+      "id": "NEXT_06_E6",
+      "status": "CONDITIONAL_FUTURE_CONNECTED_STREET_RESERVE",
+      "approach_review": "ENGINEERED_TERRACE_OR_SPLIT_STAIR_REQUIRED"
+    },
+    {
+      "road": "Future_Hauliers",
+      "station_m": 113.0,
+      "station_xy": [
+        60.28823188383233,
+        -23.376673501553938
+      ],
+      "catalog": "K11",
+      "asset_key": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        65.41651445359767,
+        -33.892885646839,
+        -6.36609821894036
+      ],
+      "root_world_cm": [
+        -2332125.23463358,
+        -850803.787321254,
+        3034.658178105964
+      ],
+      "yaw_world_deg": 280.6110136427205,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        9.8,
+        11.0
+      ],
+      "shell_polygon": [
+        [
+          67.41000893036583,
+          -26.801624844196436
+        ],
+        [
+          58.601557731750994,
+          -31.097109389811845
+        ],
+        [
+          63.423019976829515,
+          -40.98414644948156
+        ],
+        [
+          72.23147117544436,
+          -36.68866190386615
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          72.31913412747127,
+          -36.868426000804405
+        ],
+        [
+          63.51068275741982,
+          -41.16391063002172
+        ],
+        [
+          58.513894779724076,
+          -30.91734529287359
+        ],
+        [
+          67.32234614977551,
+          -26.62186066365628
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          72.23147117544436,
+          -36.688661903866155
+        ],
+        [
+          63.423019976829515,
+          -40.984146449481564
+        ],
+        [
+          64.95712160026359,
+          -44.130021877558285
+        ],
+        [
+          73.76557279887844,
+          -39.834537331942876
+        ]
+      ],
+      "ground_min": -7.455944569628601,
+      "ground_max": -6.42109821894036,
+      "ground_relief_m": 1.034846350688241,
+      "grid_pitch_m": 2,
+      "sample_count": 132,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        3.8382344018431676,
+        "FutureEastMergeJunction"
+      ],
+      "nearest_rear_protected": [
+        14.015990009290018,
+        "FutureEastMergeJunction"
+      ],
+      "road_corridor_margins": {
+        "Future_Hauliers": 2.1381218766230385
+      },
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            62.12493821119692,
+            -29.37891557156568,
+            -6.16609821894036
+          ],
+          "door_clear_m": [
+            1.1,
+            2.24
+          ],
+          "paver_or_verge": [
+            61.06421651727965,
+            -27.203767418438346,
+            -6.843012508618446
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 0.676914289678086,
+          "run_m": 2.419999999999997,
+          "estimated_ramp_grade_pct": 27.971664862730865,
+          "estimated_min_risers": 4,
+          "straight_min_run_with_landing_m": 2.24,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 1.7104589233852285,
+      "floor_levels_m": [
+        0.2
+      ],
+      "stairs_reserve": [],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Shell",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.900000095367432,
+              -5.5,
+              0.0
+            ],
+            [
+              4.900000095367432,
+              5.5,
+              5.650000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 232,
+          "polygons": 174
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Trim",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.880000114440918,
+              -5.675000190734863,
+              0.20000000298023224
+            ],
+            [
+              4.880000114440918,
+              5.675000190734863,
+              3.299999952316284
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 240,
+          "polygons": 180
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Glass",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.312999963760376,
+              -5.454999923706055,
+              0.9049999713897705
+            ],
+            [
+              2.9210000038146973,
+              5.454999923706055,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 16,
+          "polygons": 12
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Roof",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.900000095367432,
+              -5.699999809265137,
+              3.1700000762939453
+            ],
+            [
+              4.900000095367432,
+              5.699999809265137,
+              6.0
+            ]
+          ],
+          "materials": [
+            "W04_Tile",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.590000152587891,
+              -5.190000057220459,
+              -0.03999999910593033
+            ],
+            [
+              4.590000152587891,
+              5.190000057220459,
+              0.20000000298023224
+            ]
+          ],
+          "materials": [
+            "W04_OakDark"
+          ],
+          "vertices": 8,
+          "polygons": 6
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear.fbx",
+          "pivot_source_m": [
+            -3.2690000534057617,
+            -5.414999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront.fbx",
+          "pivot_source_m": [
+            0.45500001311302185,
+            5.414999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        57.47871617379078,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 74.46379169237919,
+        "haul_reserved": 70.71379169452585,
+        "depot_reserved": 59.71379169237919,
+        "ring_reserved": 208.02819325411826,
+        "cavern_reserved": 86.59517146189037
+      },
+      "support_fill_m3_estimate": 59.137512344301896,
+      "support_requires_engineered_terrace_review": false,
+      "id": "NEXT_07_K11",
+      "status": "CONDITIONAL_FUTURE_CONNECTED_STREET_RESERVE",
+      "approach_review": "NOMINAL_STRAIGHT_FIT_BUT_ACTUAL_SEAM_CAPSULE_REQUIRED"
+    },
+    {
+      "road": "Future_Hauliers",
+      "station_m": 104.0,
+      "station_xy": [
+        51.58933048681301,
+        -25.49936324429357
+      ],
+      "catalog": "K11",
+      "asset_key": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_folder": "LowerPosadBlockoutCatalog",
+      "root_local_xyz": [
+        53.70746807990335,
+        -39.03463173578414,
+        -4.485348682627815
+      ],
+      "root_world_cm": [
+        -2331940.139509742,
+        -852069.1461610211,
+        3222.7331317372186
+      ],
+      "yaw_world_deg": 263.50870485346695,
+      "unit_scale": [
+        1,
+        1,
+        1
+      ],
+      "footprint_m": [
+        9.8,
+        11.0
+      ],
+      "shell_polygon": [
+        [
+          57.69820230226152,
+          -32.84318276429941
+        ],
+        [
+          48.01603943973542,
+          -34.35834688198447
+        ],
+        [
+          49.71673385754518,
+          -45.22608070726887
+        ],
+        [
+          59.39889672007128,
+          -43.71091658958381
+        ]
+      ],
+      "whole_source_roof_polygon": [
+        [
+          59.429818501490196,
+          -43.908511546857476
+        ],
+        [
+          49.747655450522664,
+          -45.42367569403178
+        ],
+        [
+          47.985117658316504,
+          -34.1607519247108
+        ],
+        [
+          57.667280709284036,
+          -32.6455877775365
+        ]
+      ],
+      "rear_court_polygon": [
+        [
+          59.39889672007128,
+          -43.71091658958381
+        ],
+        [
+          49.71673385754518,
+          -45.22608070726887
+        ],
+        [
+          50.257863899575554,
+          -48.6839960153139
+        ],
+        [
+          59.94002676210165,
+          -47.16883189762884
+        ]
+      ],
+      "ground_min": -6.32947111803375,
+      "ground_max": -4.5403486826278145,
+      "ground_relief_m": 1.7891224354059352,
+      "grid_pitch_m": 2,
+      "sample_count": 132,
+      "old_grid_obstruction_clear": true,
+      "nearest_protected": [
+        14.69236344099629,
+        "FutureEastMergeJunction"
+      ],
+      "nearest_rear_protected": [
+        22.673318772777936,
+        "FutureEastMergeJunction"
+      ],
+      "road_corridor_margins": {
+        "Future_Hauliers": 4.16220566480437
+      },
+      "doors": [
+        {
+          "kind": "pedestrian door",
+          "door_local": [
+            51.88890458474586,
+            -33.75228123491044,
+            -4.285348682627815
+          ],
+          "door_clear_m": [
+            1.1,
+            2.24
+          ],
+          "paver_or_verge": [
+            51.20553464595321,
+            -29.385428188750712,
+            -5.713709441018025
+          ],
+          "approach_source": "estimated verge from frozen terrain +.12; new live surface probe required",
+          "rise_m": 1.4283607583902107,
+          "run_m": 4.419999999999997,
+          "estimated_ramp_grade_pct": 32.31585426222198,
+          "estimated_min_risers": 9,
+          "straight_min_run_with_landing_m": 3.54,
+          "straight_nominal_fit": true
+        }
+      ],
+      "score": 2.7951978780908027,
+      "floor_levels_m": [
+        0.2
+      ],
+      "stairs_reserve": [],
+      "source_parts": [
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Shell",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Shell.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.900000095367432,
+              -5.5,
+              0.0
+            ],
+            [
+              4.900000095367432,
+              5.5,
+              5.650000095367432
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "vertices": 232,
+          "polygons": 174
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Trim",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Trim.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.880000114440918,
+              -5.675000190734863,
+              0.20000000298023224
+            ],
+            [
+              4.880000114440918,
+              5.675000190734863,
+              3.299999952316284
+            ]
+          ],
+          "materials": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "vertices": 240,
+          "polygons": 180
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Glass",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Glass.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -3.312999963760376,
+              -5.454999923706055,
+              0.9049999713897705
+            ],
+            [
+              2.9210000038146973,
+              5.454999923706055,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_Glass"
+          ],
+          "vertices": 16,
+          "polygons": 12
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_Roof",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_Roof.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.900000095367432,
+              -5.699999809265137,
+              3.1700000762939453
+            ],
+            [
+              4.900000095367432,
+              5.699999809265137,
+              6.0
+            ]
+          ],
+          "materials": [
+            "W04_Tile",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "vertices": 48,
+          "polygons": 36
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs.fbx",
+          "pivot_source_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_local_m": [
+            [
+              -4.590000152587891,
+              -5.190000057220459,
+              -0.03999999910593033
+            ],
+            [
+              4.590000152587891,
+              5.190000057220459,
+              0.20000000298023224
+            ]
+          ],
+          "materials": [
+            "W04_OakDark"
+          ],
+          "vertices": 8,
+          "polygons": 6
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear.fbx",
+          "pivot_source_m": [
+            -3.2690000534057617,
+            -5.414999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.07999999821186066,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.0430000014603138,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        },
+        {
+          "name": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront",
+          "file": "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront.fbx",
+          "pivot_source_m": [
+            0.45500001311302185,
+            5.414999961853027,
+            0.20000000298023224
+          ],
+          "bounds_local_m": [
+            [
+              0.0020000000949949026,
+              -0.0430000014603138,
+              -5.551115123125783e-17
+            ],
+            [
+              1.0479999780654907,
+              0.07999999821186066,
+              2.194999933242798
+            ]
+          ],
+          "materials": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "vertices": 256,
+          "polygons": 236
+        }
+      ],
+      "fresh_actual_probes_required": true,
+      "rail_actual_world_AABB_gap_m": [
+        68.92085272692685,
+        "W04_Candidate_Pilot_BallastSupport"
+      ],
+      "rail_frozen_corridor_clearance_m": {
+        "actual_ballast": 84.71118573271504,
+        "haul_reserved": 80.96118573481586,
+        "depot_reserved": 69.96118573271504,
+        "ring_reserved": 222.05180153421634,
+        "cavern_reserved": 90.7539039703746
+      },
+      "support_fill_m3_estimate": 109.94667378884671,
+      "support_requires_engineered_terrace_review": true,
+      "id": "NEXT_08_K11",
+      "status": "CONDITIONAL_FUTURE_CONNECTED_STREET_RESERVE",
+      "approach_review": "NOMINAL_STRAIGHT_FIT_BUT_ACTUAL_SEAM_CAPSULE_REQUIRED"
+    }
+  ],
+  "protected": {
+    "H07": [
+      [
+        -11.74,
+        -6.58
+      ],
+      [
+        7.040000000000001,
+        -6.58
+      ],
+      [
+        7.040000000000001,
+        7.1
+      ],
+      [
+        -11.74,
+        7.1
+      ]
+    ],
+    "N1": [
+      [
+        -20.39,
+        -3.4000000000000004
+      ],
+      [
+        -11.89,
+        -3.4000000000000004
+      ],
+      [
+        -11.89,
+        7.1
+      ],
+      [
+        -20.39,
+        7.1
+      ]
+    ],
+    "N2": [
+      [
+        -29.94,
+        -4.1
+      ],
+      [
+        -20.44,
+        -4.1
+      ],
+      [
+        -20.44,
+        7.1
+      ],
+      [
+        -29.94,
+        7.1
+      ]
+    ],
+    "N3": [
+      [
+        7.12,
+        -4.1
+      ],
+      [
+        16.619999999999997,
+        -4.1
+      ],
+      [
+        16.619999999999997,
+        7.1
+      ],
+      [
+        7.12,
+        7.1
+      ]
+    ],
+    "N4": [
+      [
+        16.67,
+        -3.4000000000000004
+      ],
+      [
+        25.17,
+        -3.4000000000000004
+      ],
+      [
+        25.17,
+        7.1
+      ],
+      [
+        16.67,
+        7.1
+      ]
+    ],
+    "F1": [
+      [
+        -2.73,
+        18.4
+      ],
+      [
+        6.77,
+        18.4
+      ],
+      [
+        6.77,
+        29.6
+      ],
+      [
+        -2.73,
+        29.6
+      ]
+    ],
+    "F2": [
+      [
+        -11.280000000000001,
+        18.4
+      ],
+      [
+        -2.7800000000000002,
+        18.4
+      ],
+      [
+        -2.7800000000000002,
+        28.9
+      ],
+      [
+        -11.280000000000001,
+        28.9
+      ]
+    ],
+    "F3": [
+      [
+        -20.83,
+        18.4
+      ],
+      [
+        -11.329999999999998,
+        18.4
+      ],
+      [
+        -11.329999999999998,
+        29.6
+      ],
+      [
+        -20.83,
+        29.6
+      ]
+    ],
+    "F4": [
+      [
+        13.21,
+        18.4
+      ],
+      [
+        21.71,
+        18.4
+      ],
+      [
+        21.71,
+        28.9
+      ],
+      [
+        13.21,
+        28.9
+      ]
+    ],
+    "F5": [
+      [
+        21.76,
+        18.4
+      ],
+      [
+        31.26,
+        18.4
+      ],
+      [
+        31.26,
+        29.6
+      ],
+      [
+        21.76,
+        29.6
+      ]
+    ],
+    "K02E_N1_A": [
+      [
+        46.03171257695544,
+        1.650471718145397
+      ],
+      [
+        38.23863219854988,
+        5.044274631649701
+      ],
+      [
+        34.04628742304456,
+        -4.582471718145397
+      ],
+      [
+        41.83936780145012,
+        -7.9762746316497015
+      ]
+    ],
+    "K02E_N2_B": [
+      [
+        54.78787389565301,
+        -2.1622722023616863
+      ],
+      [
+        46.07796053155268,
+        1.6308016421431244
+      ],
+      [
+        41.606126104347,
+        -8.637727797638314
+      ],
+      [
+        50.31603946844733,
+        -12.430801642143125
+      ]
+    ],
+    "K02E_F1_A": [
+      [
+        42.75028742304456,
+        15.404528281854603
+      ],
+      [
+        50.543367801450124,
+        12.0107253683503
+      ],
+      [
+        54.73571257695544,
+        21.6374717181454
+      ],
+      [
+        46.94263219854988,
+        25.0312746316497
+      ]
+    ],
+    "K02E_F2_B": [
+      [
+        50.72887093019718,
+        12.312163747354855
+      ],
+      [
+        59.43878429429751,
+        8.519089902850045
+      ],
+      [
+        63.91061872150318,
+        18.787619342631483
+      ],
+      [
+        55.200705357402846,
+        22.580693187136294
+      ]
+    ],
+    "WT_N1_H9": [
+      [
+        -41.70000019073486,
+        31.6
+      ],
+      [
+        -29.92500009536743,
+        31.6
+      ],
+      [
+        -29.92500009536743,
+        19.6
+      ],
+      [
+        -41.70000019073486,
+        19.6
+      ]
+    ],
+    "WT_N2_F7": [
+      [
+        -50.500000190734866,
+        33.59999990463257
+      ],
+      [
+        -41.89999980926514,
+        33.59999990463257
+      ],
+      [
+        -41.89999980926514,
+        20.40000009536743
+      ],
+      [
+        -50.500000190734866,
+        20.40000009536743
+      ]
+    ],
+    "WT_N3_J10": [
+      [
+        -58.19999995231628,
+        33.999999809265134
+      ],
+      [
+        -50.600000047683714,
+        33.999999809265134
+      ],
+      [
+        -50.600000047683714,
+        19.600000190734864
+      ],
+      [
+        -58.19999995231628,
+        19.600000190734864
+      ]
+    ],
+    "WT_N4_D5": [
+      [
+        -68.3,
+        31.060000228881837
+      ],
+      [
+        -58.3,
+        31.060000228881837
+      ],
+      [
+        -58.3,
+        20.039999771118165
+      ],
+      [
+        -68.3,
+        20.039999771118165
+      ]
+    ],
+    "WT_S1_E6": [
+      [
+        -48.90000009536743,
+        -5.800000095367432
+      ],
+      [
+        -56.09999990463257,
+        -5.800000095367432
+      ],
+      [
+        -56.09999990463257,
+        5.000000095367431
+      ],
+      [
+        -48.90000009536743,
+        5.000000095367431
+      ]
+    ],
+    "ExistingK02Arch": [
+      [
+        6.8,
+        18.4
+      ],
+      [
+        13.2,
+        18.4
+      ],
+      [
+        13.2,
+        26.6
+      ],
+      [
+        6.8,
+        26.6
+      ]
+    ]
+  },
+  "reserves": {
+    "W04_C1B03_Market": [
+      [
+        -84.989458305383,
+        6.333704817834405
+      ],
+      [
+        -80.57453808180061,
+        -9.710539264676118
+      ],
+      [
+        -62.059892703749334,
+        -4.615834778029817
+      ],
+      [
+        -66.47481292733171,
+        11.428409304480706
+      ]
+    ],
+    "W04_C1B03_Goods": [
+      [
+        -84.86391572895741,
+        6.268827984368622
+      ],
+      [
+        -80.4997766369035,
+        -9.590872589365212
+      ],
+      [
+        -62.18133645039459,
+        -4.550158198086288
+      ],
+      [
+        -66.54547554244849,
+        11.309542375647545
+      ]
+    ],
+    "W04_C1B03_Lamp0": [
+      [
+        -72.35845824376153,
+        -7.942456933271744
+      ],
+      [
+        -71.67926389509722,
+        -10.410714423231504
+      ],
+      [
+        -69.21100640513745,
+        -9.731520074567188
+      ],
+      [
+        -69.89020075380176,
+        -7.2632625846074275
+      ]
+    ],
+    "W04_C1B03_Lamp1": [
+      [
+        -29.80642373318521,
+        25.75483892768368
+      ],
+      [
+        -29.12722938452089,
+        23.286581437723918
+      ],
+      [
+        -26.65897189456113,
+        23.965775786388235
+      ],
+      [
+        -27.338166243225448,
+        26.434033276347996
+      ]
+    ],
+    "W04_C1B03_Lamp2": [
+      [
+        -62.10323917214197,
+        19.032094651569686
+      ],
+      [
+        -61.42404482347765,
+        16.563837161609925
+      ],
+      [
+        -58.95578733351789,
+        17.243031510274243
+      ],
+      [
+        -59.63498168218221,
+        19.711289000234004
+      ]
+    ],
+    "W04_C1B03_Lamp3": [
+      [
+        -66.60750723669031,
+        0.271834614650324
+      ],
+      [
+        -65.928312888026,
+        -2.1964228753094366
+      ],
+      [
+        -63.46005539806623,
+        -1.5172285266451202
+      ],
+      [
+        -64.13924974673054,
+        0.9510289633146403
+      ]
+    ],
+    "B055Square": [
+      [
+        -28.34314575050762,
+        -40.71421356237309
+      ],
+      [
+        -35.41421356237309,
+        -33.643145750507614
+      ],
+      [
+        -39.65685424949238,
+        -37.885786437626905
+      ],
+      [
+        -32.58578643762691,
+        -44.95685424949238
+      ]
+    ],
+    "B055Institution": [
+      [
+        -43.2,
+        -58.3
+      ],
+      [
+        -23.200000000000003,
+        -58.3
+      ],
+      [
+        -23.200000000000003,
+        -43.3
+      ],
+      [
+        -43.2,
+        -43.3
+      ]
+    ],
+    "StubWidening": [
+      [
+        -48.0,
+        -12.0
+      ],
+      [
+        -38.0,
+        -12.0
+      ],
+      [
+        -38.0,
+        2.4000000000000004
+      ],
+      [
+        -48.0,
+        2.4000000000000004
+      ]
+    ],
+    "B134": [
+      [
+        -27.26,
+        36.16
+      ],
+      [
+        -15.260000000000002,
+        36.16
+      ],
+      [
+        -15.260000000000002,
+        52.16
+      ],
+      [
+        -27.26,
+        52.16
+      ]
+    ],
+    "B135": [
+      [
+        -11.61,
+        36.84
+      ],
+      [
+        0.3899999999999997,
+        36.84
+      ],
+      [
+        0.3899999999999997,
+        52.84
+      ],
+      [
+        -11.61,
+        52.84
+      ]
+    ],
+    "RearC4": [
+      [
+        22.9,
+        35.3
+      ],
+      [
+        33.1,
+        35.3
+      ],
+      [
+        33.1,
+        53.7
+      ],
+      [
+        22.9,
+        53.7
+      ]
+    ],
+    "RearD5": [
+      [
+        9.5,
+        35.2
+      ],
+      [
+        20.5,
+        35.2
+      ],
+      [
+        20.5,
+        53.2
+      ],
+      [
+        9.5,
+        53.2
+      ]
+    ],
+    "RearV4_0": [
+      [
+        11.8,
+        26.6
+      ],
+      [
+        11.8,
+        27.333333333333336
+      ],
+      [
+        8.2,
+        27.733333333333334
+      ],
+      [
+        8.2,
+        26.6
+      ]
+    ],
+    "RearV4_1": [
+      [
+        11.8,
+        27.333333333333336
+      ],
+      [
+        11.8,
+        28.06666666666667
+      ],
+      [
+        8.2,
+        28.866666666666667
+      ],
+      [
+        8.2,
+        27.733333333333334
+      ]
+    ],
+    "RearV4_2": [
+      [
+        11.8,
+        28.06666666666667
+      ],
+      [
+        11.8,
+        28.8
+      ],
+      [
+        8.2,
+        30.0
+      ],
+      [
+        8.2,
+        28.866666666666667
+      ]
+    ],
+    "RearV4_3": [
+      [
+        11.8,
+        28.8
+      ],
+      [
+        11.8,
+        29.533333333333335
+      ],
+      [
+        8.2,
+        31.133333333333333
+      ],
+      [
+        8.2,
+        30.0
+      ]
+    ],
+    "RearV4_4": [
+      [
+        11.8,
+        29.533333333333335
+      ],
+      [
+        11.8,
+        30.26666666666667
+      ],
+      [
+        8.2,
+        32.266666666666666
+      ],
+      [
+        8.2,
+        31.133333333333333
+      ]
+    ],
+    "RearV4_5": [
+      [
+        11.8,
+        30.26666666666667
+      ],
+      [
+        11.8,
+        31.000000000000004
+      ],
+      [
+        8.2,
+        33.4
+      ],
+      [
+        8.2,
+        32.266666666666666
+      ]
+    ],
+    "RearV4_6": [
+      [
+        11.8,
+        31.000000000000004
+      ],
+      [
+        11.8,
+        31.733333333333334
+      ],
+      [
+        8.2,
+        34.53333333333333
+      ],
+      [
+        8.2,
+        33.4
+      ]
+    ],
+    "RearV4_7": [
+      [
+        11.8,
+        31.733333333333334
+      ],
+      [
+        11.8,
+        32.46666666666667
+      ],
+      [
+        8.2,
+        35.666666666666664
+      ],
+      [
+        8.2,
+        34.53333333333333
+      ]
+    ],
+    "RearV4_8": [
+      [
+        11.8,
+        32.46666666666667
+      ],
+      [
+        11.8,
+        33.2
+      ],
+      [
+        8.2,
+        36.8
+      ],
+      [
+        8.2,
+        35.666666666666664
+      ]
+    ],
+    "RearV4_9": [
+      [
+        11.8,
+        33.2
+      ],
+      [
+        13.0,
+        33.2
+      ],
+      [
+        13.0,
+        36.8
+      ],
+      [
+        8.2,
+        36.8
+      ]
+    ],
+    "RearV4_10": [
+      [
+        13.0,
+        33.2
+      ],
+      [
+        13.525,
+        33.2
+      ],
+      [
+        13.525,
+        36.8
+      ],
+      [
+        13.0,
+        36.8
+      ]
+    ],
+    "RearV4_11": [
+      [
+        13.525,
+        33.2
+      ],
+      [
+        14.05,
+        33.2
+      ],
+      [
+        14.05,
+        36.8
+      ],
+      [
+        13.525,
+        36.8
+      ]
+    ],
+    "RearV4_12": [
+      [
+        14.05,
+        33.2
+      ],
+      [
+        14.575,
+        33.2
+      ],
+      [
+        14.575,
+        36.8
+      ],
+      [
+        14.05,
+        36.8
+      ]
+    ],
+    "RearV4_13": [
+      [
+        14.575,
+        33.2
+      ],
+      [
+        15.1,
+        33.2
+      ],
+      [
+        15.1,
+        36.8
+      ],
+      [
+        14.575,
+        36.8
+      ]
+    ],
+    "RearV4_14": [
+      [
+        15.1,
+        33.2
+      ],
+      [
+        15.625,
+        33.2
+      ],
+      [
+        15.625,
+        36.8
+      ],
+      [
+        15.1,
+        36.8
+      ]
+    ],
+    "RearV4_15": [
+      [
+        15.625,
+        33.2
+      ],
+      [
+        16.15,
+        33.2
+      ],
+      [
+        16.15,
+        36.8
+      ],
+      [
+        15.625,
+        36.8
+      ]
+    ],
+    "RearV4_16": [
+      [
+        16.15,
+        33.2
+      ],
+      [
+        16.675,
+        33.2
+      ],
+      [
+        16.675,
+        36.8
+      ],
+      [
+        16.15,
+        36.8
+      ]
+    ],
+    "RearV4_17": [
+      [
+        16.675,
+        33.2
+      ],
+      [
+        17.2,
+        33.2
+      ],
+      [
+        17.2,
+        36.8
+      ],
+      [
+        16.675,
+        36.8
+      ]
+    ],
+    "RearV4_18": [
+      [
+        17.2,
+        33.2
+      ],
+      [
+        18.4,
+        33.2
+      ],
+      [
+        18.4,
+        36.8
+      ],
+      [
+        17.2,
+        36.8
+      ]
+    ],
+    "RearV4_19": [
+      [
+        18.4,
+        33.2
+      ],
+      [
+        19.15,
+        33.2
+      ],
+      [
+        19.15,
+        36.8
+      ],
+      [
+        18.4,
+        36.8
+      ]
+    ],
+    "RearV4_20": [
+      [
+        19.15,
+        33.2
+      ],
+      [
+        19.9,
+        33.2
+      ],
+      [
+        19.9,
+        36.8
+      ],
+      [
+        19.15,
+        36.8
+      ]
+    ],
+    "RearV4_21": [
+      [
+        19.9,
+        33.2
+      ],
+      [
+        20.65,
+        33.2
+      ],
+      [
+        20.65,
+        36.8
+      ],
+      [
+        19.9,
+        36.8
+      ]
+    ],
+    "RearV4_22": [
+      [
+        20.65,
+        33.2
+      ],
+      [
+        21.4,
+        33.2
+      ],
+      [
+        21.4,
+        36.8
+      ],
+      [
+        20.65,
+        36.8
+      ]
+    ],
+    "RearV4_23": [
+      [
+        21.4,
+        33.2
+      ],
+      [
+        22.15,
+        33.2
+      ],
+      [
+        22.15,
+        36.8
+      ],
+      [
+        21.4,
+        36.8
+      ]
+    ],
+    "RearV4_24": [
+      [
+        22.15,
+        33.2
+      ],
+      [
+        22.9,
+        33.2
+      ],
+      [
+        22.9,
+        36.8
+      ],
+      [
+        22.15,
+        36.8
+      ]
+    ],
+    "RearV4_25": [
+      [
+        22.9,
+        33.2
+      ],
+      [
+        23.65,
+        33.2
+      ],
+      [
+        23.65,
+        36.8
+      ],
+      [
+        22.9,
+        36.8
+      ]
+    ],
+    "RearV4_26": [
+      [
+        23.65,
+        33.2
+      ],
+      [
+        24.4,
+        33.2
+      ],
+      [
+        24.4,
+        36.8
+      ],
+      [
+        23.65,
+        36.8
+      ]
+    ],
+    "RearV4_27": [
+      [
+        24.4,
+        33.2
+      ],
+      [
+        25.6,
+        33.2
+      ],
+      [
+        25.6,
+        36.8
+      ],
+      [
+        24.4,
+        36.8
+      ]
+    ],
+    "RearV4_28": [
+      [
+        25.6,
+        33.2
+      ],
+      [
+        26.3,
+        33.2
+      ],
+      [
+        26.3,
+        36.8
+      ],
+      [
+        25.6,
+        36.8
+      ]
+    ],
+    "RearV4_29": [
+      [
+        26.3,
+        33.2
+      ],
+      [
+        27.0,
+        33.2
+      ],
+      [
+        27.0,
+        36.8
+      ],
+      [
+        26.3,
+        36.8
+      ]
+    ],
+    "RearV4_30": [
+      [
+        27.0,
+        33.2
+      ],
+      [
+        27.700000000000003,
+        33.2
+      ],
+      [
+        27.700000000000003,
+        36.8
+      ],
+      [
+        27.0,
+        36.8
+      ]
+    ],
+    "RearV4_31": [
+      [
+        27.700000000000003,
+        33.2
+      ],
+      [
+        28.400000000000002,
+        33.2
+      ],
+      [
+        28.400000000000002,
+        36.8
+      ],
+      [
+        27.700000000000003,
+        36.8
+      ]
+    ],
+    "RearV4_32": [
+      [
+        28.400000000000002,
+        33.2
+      ],
+      [
+        29.1,
+        33.2
+      ],
+      [
+        29.1,
+        36.8
+      ],
+      [
+        28.400000000000002,
+        36.8
+      ]
+    ],
+    "RearV4_33": [
+      [
+        29.1,
+        33.2
+      ],
+      [
+        29.8,
+        33.2
+      ],
+      [
+        29.8,
+        36.8
+      ],
+      [
+        29.1,
+        36.8
+      ]
+    ],
+    "RearV4_34": [
+      [
+        29.8,
+        33.2
+      ],
+      [
+        30.45500385208241,
+        33.2
+      ],
+      [
+        31.54499614791759,
+        36.8
+      ],
+      [
+        29.8,
+        36.8
+      ]
+    ],
+    "RearV4_35": [
+      [
+        30.45500385208241,
+        33.2
+      ],
+      [
+        30.752342193124456,
+        33.00177443930531
+      ],
+      [
+        32.1048006640184,
+        36.42679698926612
+      ],
+      [
+        31.54499614791759,
+        36.8
+      ]
+    ],
+    "RearV4_36": [
+      [
+        30.752342193124456,
+        33.00177443930531
+      ],
+      [
+        31.0496805341665,
+        32.803548878610606
+      ],
+      [
+        32.66460518011921,
+        36.05359397853225
+      ],
+      [
+        32.1048006640184,
+        36.42679698926612
+      ]
+    ],
+    "RearV4_37": [
+      [
+        31.0496805341665,
+        32.803548878610606
+      ],
+      [
+        31.347018875208548,
+        32.60532331791591
+      ],
+      [
+        33.22440969622002,
+        35.680390967798374
+      ],
+      [
+        32.66460518011921,
+        36.05359397853225
+      ]
+    ],
+    "RearV4_38": [
+      [
+        31.347018875208548,
+        32.60532331791591
+      ],
+      [
+        31.644357216250594,
+        32.407097757221216
+      ],
+      [
+        33.78421421232083,
+        35.30718795706451
+      ],
+      [
+        33.22440969622002,
+        35.680390967798374
+      ]
+    ],
+    "RearV4_39": [
+      [
+        31.644357216250594,
+        32.407097757221216
+      ],
+      [
+        31.94169555729264,
+        32.208872196526514
+      ],
+      [
+        34.344018728421645,
+        34.93398494633063
+      ],
+      [
+        33.78421421232083,
+        35.30718795706451
+      ]
+    ],
+    "RearV4_40": [
+      [
+        31.94169555729264,
+        32.208872196526514
+      ],
+      [
+        32.23903389833468,
+        32.01064663583182
+      ],
+      [
+        34.90382324452246,
+        34.56078193559676
+      ],
+      [
+        34.344018728421645,
+        34.93398494633063
+      ]
+    ],
+    "RearV4_41": [
+      [
+        32.23903389833468,
+        32.01064663583182
+      ],
+      [
+        32.53637223937673,
+        31.81242107513712
+      ],
+      [
+        35.46362776062327,
+        34.18757892486288
+      ],
+      [
+        34.90382324452246,
+        34.56078193559676
+      ]
+    ],
+    "RearV4_42": [
+      [
+        32.53637223937673,
+        31.81242107513712
+      ],
+      [
+        32.721219768334876,
+        31.350302252741766
+      ],
+      [
+        35.723224676109574,
+        33.53858663614712
+      ],
+      [
+        35.46362776062327,
+        34.18757892486288
+      ]
+    ],
+    "RearV4_43": [
+      [
+        32.721219768334876,
+        31.350302252741766
+      ],
+      [
+        32.90606729729301,
+        30.888183430346416
+      ],
+      [
+        35.98282159159587,
+        32.88959434743136
+      ],
+      [
+        35.723224676109574,
+        33.53858663614712
+      ]
+    ],
+    "RearV4_44": [
+      [
+        32.90606729729301,
+        30.888183430346416
+      ],
+      [
+        33.09091482625116,
+        30.426064607951062
+      ],
+      [
+        36.24241850708218,
+        32.24060205871561
+      ],
+      [
+        35.98282159159587,
+        32.88959434743136
+      ]
+    ],
+    "RearV4_45": [
+      [
+        33.09091482625116,
+        30.426064607951062
+      ],
+      [
+        33.275762355209295,
+        29.96394578555571
+      ],
+      [
+        36.50201542256848,
+        31.59160976999985
+      ],
+      [
+        36.24241850708218,
+        32.24060205871561
+      ]
+    ],
+    "RearV4_46": [
+      [
+        33.275762355209295,
+        29.96394578555571
+      ],
+      [
+        33.46060988416744,
+        29.501826963160358
+      ],
+      [
+        36.76161233805478,
+        30.94261748128409
+      ],
+      [
+        36.50201542256848,
+        31.59160976999985
+      ]
+    ],
+    "RearV4_47": [
+      [
+        33.46060988416744,
+        29.501826963160358
+      ],
+      [
+        33.64545741312558,
+        29.039708140765004
+      ],
+      [
+        37.02120925354109,
+        30.29362519256833
+      ],
+      [
+        36.76161233805478,
+        30.94261748128409
+      ]
+    ],
+    "RearV4_48": [
+      [
+        33.64545741312558,
+        29.039708140765004
+      ],
+      [
+        33.83030494208372,
+        28.57758931836965
+      ],
+      [
+        37.28080616902739,
+        29.64463290385257
+      ],
+      [
+        37.02120925354109,
+        30.29362519256833
+      ]
+    ],
+    "RearV4_49": [
+      [
+        33.83030494208372,
+        28.57758931836965
+      ],
+      [
+        34.01515247104186,
+        28.1154704959743
+      ],
+      [
+        37.54040308451369,
+        28.995640615136814
+      ],
+      [
+        37.28080616902739,
+        29.64463290385257
+      ]
+    ],
+    "RearV4_50": [
+      [
+        34.01515247104186,
+        28.1154704959743
+      ],
+      [
+        34.2,
+        27.653351673578946
+      ],
+      [
+        37.8,
+        28.346648326421054
+      ],
+      [
+        37.54040308451369,
+        28.995640615136814
+      ]
+    ],
+    "RearV4_51": [
+      [
+        34.2,
+        27.653351673578946
+      ],
+      [
+        34.2,
+        27.088016506221052
+      ],
+      [
+        37.8,
+        27.71198349377895
+      ],
+      [
+        37.8,
+        28.346648326421054
+      ]
+    ],
+    "RearV4_52": [
+      [
+        34.2,
+        27.088016506221052
+      ],
+      [
+        34.2,
+        26.52268133886316
+      ],
+      [
+        37.8,
+        27.077318661136843
+      ],
+      [
+        37.8,
+        27.71198349377895
+      ]
+    ],
+    "RearV4_53": [
+      [
+        34.2,
+        26.52268133886316
+      ],
+      [
+        34.2,
+        25.95734617150526
+      ],
+      [
+        37.8,
+        26.442653828494738
+      ],
+      [
+        37.8,
+        27.077318661136843
+      ]
+    ],
+    "RearV4_54": [
+      [
+        34.2,
+        25.95734617150526
+      ],
+      [
+        34.2,
+        25.392011004147367
+      ],
+      [
+        37.8,
+        25.807988995852632
+      ],
+      [
+        37.8,
+        26.442653828494738
+      ]
+    ],
+    "RearV4_55": [
+      [
+        34.2,
+        25.392011004147367
+      ],
+      [
+        34.2,
+        24.826675836789473
+      ],
+      [
+        37.8,
+        25.173324163210527
+      ],
+      [
+        37.8,
+        25.807988995852632
+      ]
+    ],
+    "RearV4_56": [
+      [
+        34.2,
+        24.826675836789473
+      ],
+      [
+        34.2,
+        24.26134066943158
+      ],
+      [
+        37.8,
+        24.53865933056842
+      ],
+      [
+        37.8,
+        25.173324163210527
+      ]
+    ],
+    "RearV4_57": [
+      [
+        34.2,
+        24.26134066943158
+      ],
+      [
+        34.2,
+        23.696005502073685
+      ],
+      [
+        37.8,
+        23.903994497926316
+      ],
+      [
+        37.8,
+        24.53865933056842
+      ]
+    ],
+    "RearV4_58": [
+      [
+        34.2,
+        23.696005502073685
+      ],
+      [
+        34.2,
+        23.130670334715788
+      ],
+      [
+        37.8,
+        23.26932966528421
+      ],
+      [
+        37.8,
+        23.903994497926316
+      ]
+    ],
+    "RearV4_59": [
+      [
+        34.2,
+        23.130670334715788
+      ],
+      [
+        34.2,
+        22.565335167357894
+      ],
+      [
+        37.8,
+        22.634664832642105
+      ],
+      [
+        37.8,
+        23.26932966528421
+      ]
+    ],
+    "RearV4_60": [
+      [
+        34.2,
+        22.565335167357894
+      ],
+      [
+        34.2,
+        22.0
+      ],
+      [
+        37.8,
+        22.0
+      ],
+      [
+        37.8,
+        22.634664832642105
+      ]
+    ],
+    "RearV4_61": [
+      [
+        34.2,
+        22.0
+      ],
+      [
+        34.462500000000006,
+        21.55
+      ],
+      [
+        37.6125,
+        21.55
+      ],
+      [
+        37.8,
+        22.0
+      ]
+    ],
+    "RearV4_62": [
+      [
+        34.462500000000006,
+        21.55
+      ],
+      [
+        34.725,
+        21.1
+      ],
+      [
+        37.425,
+        21.1
+      ],
+      [
+        37.6125,
+        21.55
+      ]
+    ],
+    "RearV4_63": [
+      [
+        34.725,
+        21.1
+      ],
+      [
+        34.9875,
+        20.65
+      ],
+      [
+        37.2375,
+        20.65
+      ],
+      [
+        37.425,
+        21.1
+      ]
+    ],
+    "RearV4_64": [
+      [
+        34.9875,
+        20.65
+      ],
+      [
+        35.25,
+        20.2
+      ],
+      [
+        37.05,
+        20.2
+      ],
+      [
+        37.2375,
+        20.65
+      ]
+    ],
+    "RearV4_65": [
+      [
+        35.25,
+        20.2
+      ],
+      [
+        35.42,
+        19.77
+      ],
+      [
+        37.19,
+        19.740000000000002
+      ],
+      [
+        37.05,
+        20.2
+      ]
+    ],
+    "RearV4_66": [
+      [
+        35.42,
+        19.77
+      ],
+      [
+        35.59,
+        19.34
+      ],
+      [
+        37.33,
+        19.28
+      ],
+      [
+        37.19,
+        19.740000000000002
+      ]
+    ],
+    "RearV4_67": [
+      [
+        35.59,
+        19.34
+      ],
+      [
+        35.760000000000005,
+        18.91
+      ],
+      [
+        37.47,
+        18.82
+      ],
+      [
+        37.33,
+        19.28
+      ]
+    ],
+    "RearV4_68": [
+      [
+        35.760000000000005,
+        18.91
+      ],
+      [
+        35.93,
+        18.48
+      ],
+      [
+        37.61,
+        18.36
+      ],
+      [
+        37.47,
+        18.82
+      ]
+    ],
+    "RearV4_69": [
+      [
+        35.93,
+        18.48
+      ],
+      [
+        36.1,
+        18.05
+      ],
+      [
+        37.75,
+        17.9
+      ],
+      [
+        37.61,
+        18.36
+      ]
+    ],
+    "RearV4_70": [
+      [
+        36.1,
+        18.05
+      ],
+      [
+        36.19018658269167,
+        17.594140940973002
+      ],
+      [
+        37.82689918170597,
+        17.385674889677034
+      ],
+      [
+        37.75,
+        17.9
+      ]
+    ],
+    "RearV4_71": [
+      [
+        36.19018658269167,
+        17.594140940973002
+      ],
+      [
+        36.28037316538334,
+        17.138281881946
+      ],
+      [
+        37.90379836341193,
+        16.87134977935407
+      ],
+      [
+        37.82689918170597,
+        17.385674889677034
+      ]
+    ],
+    "RearV4_72": [
+      [
+        36.28037316538334,
+        17.138281881946
+      ],
+      [
+        36.370559748075,
+        16.682422822919
+      ],
+      [
+        37.98069754511789,
+        16.357024669031105
+      ],
+      [
+        37.90379836341193,
+        16.87134977935407
+      ]
+    ],
+    "RearV4_73": [
+      [
+        36.370559748075,
+        16.682422822919
+      ],
+      [
+        36.46074633076667,
+        16.226563763892003
+      ],
+      [
+        38.05759672682386,
+        15.842699558708137
+      ],
+      [
+        37.98069754511789,
+        16.357024669031105
+      ]
+    ],
+    "RearV4_74": [
+      [
+        36.46074633076667,
+        16.226563763892003
+      ],
+      [
+        36.55093291345834,
+        15.770704704865
+      ],
+      [
+        38.13449590852982,
+        15.328374448385173
+      ],
+      [
+        38.05759672682386,
+        15.842699558708137
+      ]
+    ],
+    "RearInfillV2_0": [
+      [
+        17.2,
+        32.0
+      ],
+      [
+        17.2,
+        33.2
+      ],
+      [
+        18.4,
+        33.2
+      ],
+      [
+        18.4,
+        32.0
+      ]
+    ],
+    "RearInfillV2_1": [
+      [
+        17.2,
+        32.0
+      ],
+      [
+        16.656,
+        31.687
+      ],
+      [
+        17.855999999999998,
+        31.687
+      ],
+      [
+        18.4,
+        32.0
+      ]
+    ],
+    "RearInfillV2_2": [
+      [
+        16.656,
+        31.687
+      ],
+      [
+        16.112,
+        31.374
+      ],
+      [
+        17.311999999999998,
+        31.374
+      ],
+      [
+        17.855999999999998,
+        31.687
+      ]
+    ],
+    "RearInfillV2_3": [
+      [
+        16.112,
+        31.374
+      ],
+      [
+        15.568000000000001,
+        31.061
+      ],
+      [
+        16.768,
+        31.061
+      ],
+      [
+        17.311999999999998,
+        31.374
+      ]
+    ],
+    "RearInfillV2_4": [
+      [
+        15.568000000000001,
+        31.061
+      ],
+      [
+        15.024000000000001,
+        30.747999999999998
+      ],
+      [
+        16.224,
+        30.747999999999998
+      ],
+      [
+        16.768,
+        31.061
+      ]
+    ],
+    "RearInfillV2_5": [
+      [
+        15.024000000000001,
+        30.747999999999998
+      ],
+      [
+        14.48,
+        30.435
+      ],
+      [
+        15.68,
+        30.435
+      ],
+      [
+        16.224,
+        30.747999999999998
+      ]
+    ],
+    "RearInfillV2_6": [
+      [
+        14.48,
+        29.235
+      ],
+      [
+        14.48,
+        30.435
+      ],
+      [
+        15.68,
+        30.435
+      ],
+      [
+        15.68,
+        29.235
+      ]
+    ],
+    "RearInfillV2_7": [
+      [
+        18.4,
+        32.0
+      ],
+      [
+        18.884999999999998,
+        31.975
+      ],
+      [
+        18.884999999999998,
+        33.175000000000004
+      ],
+      [
+        18.4,
+        33.2
+      ]
+    ],
+    "RearInfillV2_8": [
+      [
+        18.884999999999998,
+        31.975
+      ],
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.369999999999997,
+        33.150000000000006
+      ],
+      [
+        18.884999999999998,
+        33.175000000000004
+      ]
+    ],
+    "RearInfillV2_9": [
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        19.854999999999997,
+        33.125
+      ],
+      [
+        19.369999999999997,
+        33.150000000000006
+      ]
+    ],
+    "RearInfillV2_10": [
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.34,
+        33.1
+      ],
+      [
+        19.854999999999997,
+        33.125
+      ]
+    ],
+    "RearInfillV2_11": [
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.825,
+        31.875
+      ],
+      [
+        20.825,
+        33.075
+      ],
+      [
+        20.34,
+        33.1
+      ]
+    ],
+    "RearInfillV2_12": [
+      [
+        20.825,
+        31.875
+      ],
+      [
+        21.31,
+        31.85
+      ],
+      [
+        21.31,
+        33.05
+      ],
+      [
+        20.825,
+        33.075
+      ]
+    ],
+    "RearInfillV2_13": [
+      [
+        21.31,
+        31.85
+      ],
+      [
+        21.794999999999998,
+        31.825
+      ],
+      [
+        21.794999999999998,
+        33.025000000000006
+      ],
+      [
+        21.31,
+        33.05
+      ]
+    ],
+    "RearInfillV2_14": [
+      [
+        21.794999999999998,
+        31.825
+      ],
+      [
+        22.28,
+        31.8
+      ],
+      [
+        22.28,
+        33.0
+      ],
+      [
+        21.794999999999998,
+        33.025000000000006
+      ]
+    ],
+    "RearInfillV2_15": [
+      [
+        22.28,
+        31.8
+      ],
+      [
+        22.765,
+        31.775
+      ],
+      [
+        22.765,
+        32.975
+      ],
+      [
+        22.28,
+        33.0
+      ]
+    ],
+    "RearInfillV2_16": [
+      [
+        22.765,
+        31.775
+      ],
+      [
+        23.25,
+        31.75
+      ],
+      [
+        23.25,
+        32.95
+      ],
+      [
+        22.765,
+        32.975
+      ]
+    ],
+    "RearInfillV2_17": [
+      [
+        23.25,
+        31.75
+      ],
+      [
+        23.25,
+        32.95
+      ],
+      [
+        24.45,
+        32.95
+      ],
+      [
+        24.45,
+        31.75
+      ]
+    ],
+    "RearInfillV2_18": [
+      [
+        23.25,
+        31.435
+      ],
+      [
+        23.25,
+        31.75
+      ],
+      [
+        24.45,
+        31.75
+      ],
+      [
+        24.45,
+        31.435
+      ]
+    ],
+    "RearInfillV2_19": [
+      [
+        23.25,
+        31.134999999999998
+      ],
+      [
+        23.25,
+        31.435
+      ],
+      [
+        24.45,
+        31.435
+      ],
+      [
+        24.45,
+        31.134999999999998
+      ]
+    ],
+    "RearInfillV2_20": [
+      [
+        23.25,
+        29.935
+      ],
+      [
+        23.25,
+        31.134999999999998
+      ],
+      [
+        24.45,
+        31.134999999999998
+      ],
+      [
+        24.45,
+        29.935
+      ]
+    ],
+    "RearInfillV2_21": [
+      [
+        18.884999999999998,
+        31.975
+      ],
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.369999999999997,
+        29.65
+      ],
+      [
+        18.884999999999998,
+        29.65
+      ]
+    ],
+    "RearInfillV2_22": [
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        19.854999999999997,
+        29.65
+      ],
+      [
+        19.369999999999997,
+        29.65
+      ]
+    ],
+    "RearInfillV2_23": [
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.34,
+        29.65
+      ],
+      [
+        19.854999999999997,
+        29.65
+      ]
+    ],
+    "RearInfillV2_24": [
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.825,
+        31.875
+      ],
+      [
+        20.825,
+        29.65
+      ],
+      [
+        20.34,
+        29.65
+      ]
+    ],
+    "RearInfillV2_25": [
+      [
+        24.45,
+        29.935
+      ],
+      [
+        24.45,
+        31.134999999999998
+      ],
+      [
+        24.758333333333333,
+        31.134999999999998
+      ],
+      [
+        24.758333333333333,
+        29.935
+      ]
+    ],
+    "RearInfillV2_26": [
+      [
+        24.758333333333333,
+        29.935
+      ],
+      [
+        24.758333333333333,
+        31.134999999999998
+      ],
+      [
+        25.066666666666666,
+        31.134999999999998
+      ],
+      [
+        25.066666666666666,
+        29.935
+      ]
+    ],
+    "RearInfillV2_27": [
+      [
+        25.066666666666666,
+        29.935
+      ],
+      [
+        25.066666666666666,
+        31.134999999999998
+      ],
+      [
+        25.375,
+        31.134999999999998
+      ],
+      [
+        25.375,
+        29.935
+      ]
+    ],
+    "RearInfillV2_28": [
+      [
+        25.375,
+        29.935
+      ],
+      [
+        25.375,
+        31.134999999999998
+      ],
+      [
+        25.683333333333334,
+        31.134999999999998
+      ],
+      [
+        25.683333333333334,
+        29.935
+      ]
+    ],
+    "RearInfillV2_29": [
+      [
+        25.683333333333334,
+        29.935
+      ],
+      [
+        25.683333333333334,
+        31.134999999999998
+      ],
+      [
+        25.991666666666667,
+        31.134999999999998
+      ],
+      [
+        25.991666666666667,
+        29.935
+      ]
+    ],
+    "RearInfillV2_30": [
+      [
+        25.991666666666667,
+        29.935
+      ],
+      [
+        25.991666666666667,
+        31.134999999999998
+      ],
+      [
+        26.3,
+        31.134999999999998
+      ],
+      [
+        26.3,
+        29.935
+      ]
+    ],
+    "RearInfillV2_31": [
+      [
+        26.3,
+        29.935
+      ],
+      [
+        26.3,
+        31.134999999999998
+      ],
+      [
+        27.5,
+        31.134999999999998
+      ],
+      [
+        27.5,
+        29.935
+      ]
+    ],
+    "RearInfillV2_32": [
+      [
+        27.5,
+        29.935
+      ],
+      [
+        27.5,
+        31.95
+      ],
+      [
+        30.2,
+        31.95
+      ],
+      [
+        30.2,
+        29.935
+      ]
+    ],
+    "RearInfillV2Prop0": [
+      [
+        12.0,
+        30.6
+      ],
+      [
+        13.399999999999999,
+        30.6
+      ],
+      [
+        13.399999999999999,
+        32.0
+      ],
+      [
+        12.0,
+        32.0
+      ]
+    ],
+    "RearInfillV2Prop1": [
+      [
+        29.150000000000002,
+        30.485
+      ],
+      [
+        29.150000000000002,
+        32.755
+      ],
+      [
+        28.55,
+        32.755
+      ],
+      [
+        28.55,
+        30.485
+      ]
+    ],
+    "RearInfillV3_0": [
+      [
+        17.2,
+        32.0
+      ],
+      [
+        17.2,
+        33.2
+      ],
+      [
+        18.4,
+        33.2
+      ],
+      [
+        18.4,
+        32.0
+      ]
+    ],
+    "RearInfillV3_1": [
+      [
+        17.2,
+        32.0
+      ],
+      [
+        16.656,
+        31.687
+      ],
+      [
+        17.855999999999998,
+        31.687
+      ],
+      [
+        18.4,
+        32.0
+      ]
+    ],
+    "RearInfillV3_2": [
+      [
+        16.656,
+        31.687
+      ],
+      [
+        16.112,
+        31.374
+      ],
+      [
+        17.311999999999998,
+        31.374
+      ],
+      [
+        17.855999999999998,
+        31.687
+      ]
+    ],
+    "RearInfillV3_3": [
+      [
+        16.112,
+        31.374
+      ],
+      [
+        15.568000000000001,
+        31.061
+      ],
+      [
+        16.768,
+        31.061
+      ],
+      [
+        17.311999999999998,
+        31.374
+      ]
+    ],
+    "RearInfillV3_4": [
+      [
+        15.568000000000001,
+        31.061
+      ],
+      [
+        15.024000000000001,
+        30.747999999999998
+      ],
+      [
+        16.224,
+        30.747999999999998
+      ],
+      [
+        16.768,
+        31.061
+      ]
+    ],
+    "RearInfillV3_5": [
+      [
+        15.024000000000001,
+        30.747999999999998
+      ],
+      [
+        14.48,
+        30.435
+      ],
+      [
+        15.68,
+        30.435
+      ],
+      [
+        16.224,
+        30.747999999999998
+      ]
+    ],
+    "RearInfillV3_6": [
+      [
+        14.48,
+        29.07819090414673
+      ],
+      [
+        14.48,
+        30.435
+      ],
+      [
+        15.68,
+        30.435
+      ],
+      [
+        15.68,
+        29.282289190058368
+      ]
+    ],
+    "RearInfillV3_7": [
+      [
+        18.4,
+        32.0
+      ],
+      [
+        18.884999999999998,
+        31.975
+      ],
+      [
+        18.884999999999998,
+        33.175000000000004
+      ],
+      [
+        18.4,
+        33.2
+      ]
+    ],
+    "RearInfillV3_8": [
+      [
+        18.884999999999998,
+        31.975
+      ],
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.369999999999997,
+        33.150000000000006
+      ],
+      [
+        18.884999999999998,
+        33.175000000000004
+      ]
+    ],
+    "RearInfillV3_9": [
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        19.854999999999997,
+        33.125
+      ],
+      [
+        19.369999999999997,
+        33.150000000000006
+      ]
+    ],
+    "RearInfillV3_10": [
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.34,
+        33.1
+      ],
+      [
+        19.854999999999997,
+        33.125
+      ]
+    ],
+    "RearInfillV3_11": [
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.825,
+        31.875
+      ],
+      [
+        20.825,
+        33.075
+      ],
+      [
+        20.34,
+        33.1
+      ]
+    ],
+    "RearInfillV3_12": [
+      [
+        20.825,
+        31.875
+      ],
+      [
+        21.31,
+        31.85
+      ],
+      [
+        21.31,
+        33.05
+      ],
+      [
+        20.825,
+        33.075
+      ]
+    ],
+    "RearInfillV3_13": [
+      [
+        21.31,
+        31.85
+      ],
+      [
+        21.794999999999998,
+        31.825
+      ],
+      [
+        21.794999999999998,
+        33.025000000000006
+      ],
+      [
+        21.31,
+        33.05
+      ]
+    ],
+    "RearInfillV3_14": [
+      [
+        21.794999999999998,
+        31.825
+      ],
+      [
+        22.28,
+        31.8
+      ],
+      [
+        22.28,
+        33.0
+      ],
+      [
+        21.794999999999998,
+        33.025000000000006
+      ]
+    ],
+    "RearInfillV3_15": [
+      [
+        22.28,
+        31.8
+      ],
+      [
+        22.765,
+        31.775
+      ],
+      [
+        22.765,
+        32.975
+      ],
+      [
+        22.28,
+        33.0
+      ]
+    ],
+    "RearInfillV3_16": [
+      [
+        22.765,
+        31.775
+      ],
+      [
+        23.25,
+        31.75
+      ],
+      [
+        23.25,
+        32.95
+      ],
+      [
+        22.765,
+        32.975
+      ]
+    ],
+    "RearInfillV3_17": [
+      [
+        23.25,
+        31.75
+      ],
+      [
+        23.25,
+        32.95
+      ],
+      [
+        24.45,
+        32.95
+      ],
+      [
+        24.45,
+        31.75
+      ]
+    ],
+    "RearInfillV3_18": [
+      [
+        23.25,
+        29.77834915469632
+      ],
+      [
+        23.25,
+        31.75
+      ],
+      [
+        24.45,
+        31.75
+      ],
+      [
+        24.450000000000003,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_19": [
+      [
+        18.884999999999998,
+        31.975
+      ],
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.369999999999997,
+        29.65
+      ],
+      [
+        18.884999999999998,
+        29.65
+      ]
+    ],
+    "RearInfillV3_20": [
+      [
+        19.369999999999997,
+        31.950000000000003
+      ],
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        19.854999999999997,
+        29.65
+      ],
+      [
+        19.369999999999997,
+        29.65
+      ]
+    ],
+    "RearInfillV3_21": [
+      [
+        19.854999999999997,
+        31.924999999999997
+      ],
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.34,
+        29.65
+      ],
+      [
+        19.854999999999997,
+        29.65
+      ]
+    ],
+    "RearInfillV3_22": [
+      [
+        20.34,
+        31.9
+      ],
+      [
+        20.825,
+        31.875
+      ],
+      [
+        20.825,
+        29.65
+      ],
+      [
+        20.34,
+        29.65
+      ]
+    ],
+    "RearInfillV3_23": [
+      [
+        24.45,
+        29.98240229158197
+      ],
+      [
+        24.45,
+        31.18240229158197
+      ],
+      [
+        24.714285714285715,
+        31.18240229158197
+      ],
+      [
+        24.714285714285715,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_24": [
+      [
+        24.714285714285715,
+        29.98240229158197
+      ],
+      [
+        24.714285714285715,
+        31.18240229158197
+      ],
+      [
+        24.978571428571428,
+        31.18240229158197
+      ],
+      [
+        24.978571428571428,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_25": [
+      [
+        24.978571428571428,
+        29.98240229158197
+      ],
+      [
+        24.978571428571428,
+        31.18240229158197
+      ],
+      [
+        25.242857142857144,
+        31.18240229158197
+      ],
+      [
+        25.242857142857144,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_26": [
+      [
+        25.242857142857144,
+        29.98240229158197
+      ],
+      [
+        25.242857142857144,
+        31.18240229158197
+      ],
+      [
+        25.507142857142856,
+        31.18240229158197
+      ],
+      [
+        25.507142857142856,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_27": [
+      [
+        25.507142857142856,
+        29.98240229158197
+      ],
+      [
+        25.507142857142856,
+        31.18240229158197
+      ],
+      [
+        25.771428571428572,
+        31.18240229158197
+      ],
+      [
+        25.771428571428572,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_28": [
+      [
+        25.771428571428572,
+        29.98240229158197
+      ],
+      [
+        25.771428571428572,
+        31.18240229158197
+      ],
+      [
+        26.035714285714285,
+        31.18240229158197
+      ],
+      [
+        26.035714285714285,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_29": [
+      [
+        26.035714285714285,
+        29.98240229158197
+      ],
+      [
+        26.035714285714285,
+        31.18240229158197
+      ],
+      [
+        26.3,
+        31.18240229158197
+      ],
+      [
+        26.3,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_30": [
+      [
+        26.3,
+        29.98240229158197
+      ],
+      [
+        26.3,
+        31.18240229158197
+      ],
+      [
+        27.5,
+        31.18240229158197
+      ],
+      [
+        27.5,
+        29.98240229158197
+      ]
+    ],
+    "RearInfillV3_31": [
+      [
+        27.5,
+        29.935
+      ],
+      [
+        27.5,
+        31.95
+      ],
+      [
+        30.2,
+        31.95
+      ],
+      [
+        30.2,
+        29.935
+      ]
+    ],
+    "RearInfillV3Prop0": [
+      [
+        12.0,
+        30.6
+      ],
+      [
+        13.399999999999999,
+        30.6
+      ],
+      [
+        13.399999999999999,
+        32.0
+      ],
+      [
+        12.0,
+        32.0
+      ]
+    ],
+    "RearInfillV3Prop1": [
+      [
+        29.150000000000002,
+        30.485
+      ],
+      [
+        29.150000000000002,
+        32.755
+      ],
+      [
+        28.55,
+        32.755
+      ],
+      [
+        28.55,
+        30.485
+      ]
+    ],
+    "B055Link0_0": [
+      [
+        -31.265619567255047,
+        -41.407019603449505
+      ],
+      [
+        -33.3244166298887,
+        -43.23645415756476
+      ],
+      [
+        -31.198846526812215,
+        -45.62851430248323
+      ],
+      [
+        -29.140049464178556,
+        -43.79907974836798
+      ]
+    ],
+    "B055Link0_1": [
+      [
+        -32.59630271094212,
+        -42.67457446038062
+      ],
+      [
+        -34.378737916978615,
+        -43.86286459773827
+      ],
+      [
+        -32.603697289057884,
+        -46.525425539619384
+      ],
+      [
+        -30.82126208302139,
+        -45.33713540226173
+      ]
+    ],
+    "B055Link1_0": [
+      [
+        -35.89965720479479,
+        -35.684419740783554
+      ],
+      [
+        -37.046953385518734,
+        -31.444251671424592
+      ],
+      [
+        -40.135876701137946,
+        -32.28004635328371
+      ],
+      [
+        -38.988580520414004,
+        -36.52021442264267
+      ]
+    ],
+    "B055Link1_1": [
+      [
+        -36.93331213845316,
+        -32.677482088126645
+      ],
+      [
+        -36.37704320550894,
+        -25.77974731961835
+      ],
+      [
+        -39.56668786154684,
+        -25.522517911873358
+      ],
+      [
+        -40.12295679449106,
+        -32.42025268038166
+      ]
+    ],
+    "WT_N1_H9_private_rear": [
+      [
+        -41.699999999999996,
+        31.4
+      ],
+      [
+        -30.099999999999998,
+        31.4
+      ],
+      [
+        -30.099999999999998,
+        34.9
+      ],
+      [
+        -41.699999999999996,
+        34.9
+      ]
+    ],
+    "WT_N2_F7_private_rear": [
+      [
+        -50.5,
+        33.4
+      ],
+      [
+        -41.900000000000006,
+        33.4
+      ],
+      [
+        -41.900000000000006,
+        36.9
+      ],
+      [
+        -50.5,
+        36.9
+      ]
+    ],
+    "WT_N3_J10_private_rear": [
+      [
+        -58.199999999999996,
+        33.8
+      ],
+      [
+        -50.6,
+        33.8
+      ],
+      [
+        -50.6,
+        37.3
+      ],
+      [
+        -58.199999999999996,
+        37.3
+      ]
+    ],
+    "WT_N4_D5_private_rear": [
+      [
+        -68.3,
+        30.799999999999997
+      ],
+      [
+        -58.3,
+        30.799999999999997
+      ],
+      [
+        -58.3,
+        34.3
+      ],
+      [
+        -68.3,
+        34.3
+      ]
+    ],
+    "WT_S1_E6_private_rear": [
+      [
+        -56.1,
+        -9.100000000000001
+      ],
+      [
+        -48.9,
+        -9.100000000000001
+      ],
+      [
+        -48.9,
+        -5.6000000000000005
+      ],
+      [
+        -56.1,
+        -5.6000000000000005
+      ]
+    ],
+    "FutureEastMergeJunction": [
+      [
+        65.36418432762454,
+        -16.508052159129956
+      ],
+      [
+        68.82933778789925,
+        -23.091843733651903
+      ],
+      [
+        79.79604429509662,
+        -12.430386585888964
+      ],
+      [
+        74.96518279113292,
+        -6.05364940065688
+      ],
+      [
+        69.03481720886708,
+        -10.546350599343121
+      ]
+    ]
+  },
+  "road_centerlines": {
+    "Current_Porters": [
+      [
+        -33.0,
+        12.4
+      ],
+      [
+        33.0,
+        12.4
+      ]
+    ],
+    "Current_East": [
+      [
+        33.0,
+        12.4
+      ],
+      [
+        33.76524451360919,
+        12.38309560858954
+      ],
+      [
+        34.50197063550193,
+        12.333762413571744
+      ],
+      [
+        35.211667237275876,
+        12.254070383766953
+      ],
+      [
+        35.895823190528766,
+        12.146089487995535
+      ],
+      [
+        36.55592736685829,
+        12.011889695077848
+      ],
+      [
+        37.19346863786214,
+        11.853540973834235
+      ],
+      [
+        37.80993587513802,
+        11.673113293085061
+      ],
+      [
+        38.40681795028362,
+        11.472676621650681
+      ],
+      [
+        38.985603734896664,
+        11.254300928351451
+      ],
+      [
+        39.54778210057484,
+        11.020056182007728
+      ],
+      [
+        40.09484191891586,
+        10.77201235143987
+      ],
+      [
+        40.62827206151741,
+        10.512239405468227
+      ],
+      [
+        41.14956139997719,
+        10.242807312913158
+      ],
+      [
+        41.66019880589292,
+        9.96578604259502
+      ],
+      [
+        42.16167315086227,
+        9.683245563334175
+      ],
+      [
+        42.65547330648297,
+        9.397255843950969
+      ],
+      [
+        43.1430881443527,
+        9.109886853265762
+      ],
+      [
+        43.62600653606917,
+        8.823208560098912
+      ],
+      [
+        44.10571735323008,
+        8.539290933270774
+      ],
+      [
+        44.58370946743313,
+        8.260203941601702
+      ],
+      [
+        45.06147175027601,
+        7.988017553912057
+      ],
+      [
+        45.54049307335645,
+        7.72480173902219
+      ],
+      [
+        46.022262308272126,
+        7.472626465752462
+      ],
+      [
+        46.50826832662074,
+        7.233561702923227
+      ],
+      [
+        47.0,
+        7.00967741935484
+      ],
+      [
+        47.5925925925926,
+        6.7516129032258085
+      ],
+      [
+        48.18518518518518,
+        6.493548387096775
+      ],
+      [
+        48.777777777777764,
+        6.235483870967742
+      ],
+      [
+        49.37037037037037,
+        5.97741935483871
+      ],
+      [
+        49.962962962962976,
+        5.7193548387096795
+      ],
+      [
+        50.555555555555564,
+        5.461290322580647
+      ],
+      [
+        51.148148148148145,
+        5.203225806451614
+      ],
+      [
+        51.74074074074075,
+        4.945161290322582
+      ],
+      [
+        52.333333333333336,
+        4.687096774193551
+      ],
+      [
+        52.925925925925924,
+        4.429032258064518
+      ],
+      [
+        53.51851851851852,
+        4.170967741935484
+      ],
+      [
+        54.1111111111111,
+        3.9129032258064527
+      ],
+      [
+        54.70370370370372,
+        3.654838709677421
+      ],
+      [
+        55.296296296296305,
+        3.3967741935483886
+      ],
+      [
+        55.888888888888886,
+        3.1387096774193557
+      ],
+      [
+        56.48148148148148,
+        2.8806451612903237
+      ],
+      [
+        57.074074074074076,
+        2.6225806451612916
+      ],
+      [
+        57.66666666666666,
+        2.3645161290322587
+      ],
+      [
+        58.25925925925925,
+        2.1064516129032262
+      ],
+      [
+        58.85185185185185,
+        1.8483870967741947
+      ],
+      [
+        59.44444444444444,
+        1.5903225806451622
+      ],
+      [
+        60.03703703703704,
+        1.3322580645161304
+      ],
+      [
+        60.62962962962963,
+        1.0741935483870975
+      ],
+      [
+        61.222222222222214,
+        0.8161290322580658
+      ],
+      [
+        61.81481481481482,
+        0.5580645161290331
+      ],
+      [
+        62.407407407407405,
+        0.3000000000000013
+      ],
+      [
+        63.0,
+        0.04193548387096868
+      ],
+      [
+        63.734983351904226,
+        -0.2987847661331871
+      ],
+      [
+        64.42843723605456,
+        -0.6606942801466067
+      ],
+      [
+        65.08228352248179,
+        -1.0416014531886124
+      ],
+      [
+        65.69844408121682,
+        -1.4393146802785275
+      ],
+      [
+        66.27884078229044,
+        -1.8516423564356732
+      ],
+      [
+        66.82539549573349,
+        -2.276392876679373
+      ],
+      [
+        67.34003009157688,
+        -2.7113746360289497
+      ],
+      [
+        67.82466643985137,
+        -3.154396029503726
+      ],
+      [
+        68.28122641058786,
+        -3.6032654521230247
+      ],
+      [
+        68.71163187381713,
+        -4.055791298906167
+      ],
+      [
+        69.11780469957007,
+        -4.5097819648724755
+      ],
+      [
+        69.50166675787752,
+        -4.963045845041274
+      ],
+      [
+        69.86513991877028,
+        -5.413391334431886
+      ],
+      [
+        70.21014605227926,
+        -5.85862682806363
+      ],
+      [
+        70.53860702843525,
+        -6.296560720955834
+      ],
+      [
+        70.85244471726911,
+        -6.7250014081278175
+      ],
+      [
+        71.15358098881165,
+        -7.141757284598903
+      ],
+      [
+        71.44393771309377,
+        -7.544636745388414
+      ],
+      [
+        71.72543676014627,
+        -7.931448185515672
+      ],
+      [
+        72.0,
+        -8.3
+      ]
+    ],
+    "Current_WestT": [
+      [
+        -53.0,
+        12.4
+      ],
+      [
+        -33.0,
+        12.4
+      ]
+    ],
+    "Current_Market": [
+      [
+        -53.0,
+        12.4
+      ],
+      [
+        -53.49662436976448,
+        12.4
+      ],
+      [
+        -53.993248739528966,
+        12.4
+      ],
+      [
+        -54.48987310929345,
+        12.4
+      ],
+      [
+        -54.98649747905793,
+        12.4
+      ],
+      [
+        -55.483121848822414,
+        12.4
+      ],
+      [
+        -55.9797462185869,
+        12.4
+      ],
+      [
+        -56.47637058835138,
+        12.4
+      ],
+      [
+        -56.97299495811586,
+        12.4
+      ],
+      [
+        -57.46961285654543,
+        12.398494348431852
+      ],
+      [
+        -57.966003491127175,
+        12.383996348679048
+      ],
+      [
+        -58.46172249945045,
+        12.354427144826195
+      ],
+      [
+        -58.956264412267686,
+        12.309240791969087
+      ],
+      [
+        -59.44918502758266,
+        12.248905337880274
+      ],
+      [
+        -59.93998297656826,
+        12.173203831967694
+      ],
+      [
+        -60.42819798867857,
+        12.082335624027383
+      ],
+      [
+        -60.913371078392316,
+        11.976409087029953
+      ],
+      [
+        -61.39499147779308,
+        11.85535971018223
+      ],
+      [
+        -61.87268036494537,
+        11.71961407452896
+      ],
+      [
+        -62.34584264582904,
+        11.568851843046343
+      ],
+      [
+        -62.81421666225561,
+        11.403807296582393
+      ],
+      [
+        -63.27709002696412,
+        11.223915443728972
+      ],
+      [
+        -63.73435419277411,
+        11.03020443704946
+      ],
+      [
+        -64.18514762986585,
+        10.821878860631093
+      ],
+      [
+        -64.62949436984975,
+        10.60013728253869
+      ],
+      [
+        -65.06651873849424,
+        10.36429025693086
+      ],
+      [
+        -65.4962168506432,
+        10.115349119961216
+      ],
+      [
+        -65.91780936940808,
+        9.852911652336573
+      ],
+      [
+        -66.33443386988657,
+        9.582617984573728
+      ],
+      [
+        -66.75082540241493,
+        9.311963488430298
+      ],
+      [
+        -67.16721693494328,
+        9.041308992286865
+      ],
+      [
+        -67.58360846747165,
+        8.770654496143433
+      ],
+      [
+        -68.0,
+        8.5
+      ]
+    ],
+    "Current_Stub": [
+      [
+        -43.0,
+        12.4
+      ],
+      [
+        -43.0,
+        -7.6
+      ]
+    ],
+    "Future_Hauliers": [
+      [
+        -42.794464839633406,
+        -8.062310073711098
+      ],
+      [
+        -42.70683048216894,
+        -8.55325678314294
+      ],
+      [
+        -42.60446325086389,
+        -9.041342869948656
+      ],
+      [
+        -42.486478067170665,
+        -9.525891561538794
+      ],
+      [
+        -42.35384332618816,
+        -10.006634834104393
+      ],
+      [
+        -42.205963755274894,
+        -10.482911210996738
+      ],
+      [
+        -42.043578849224595,
+        -10.954436921020521
+      ],
+      [
+        -41.86637694993041,
+        -11.420598683454708
+      ],
+      [
+        -41.674875205235466,
+        -11.88106802319258
+      ],
+      [
+        -41.46903644386684,
+        -12.335311992862108
+      ],
+      [
+        -41.249164700163426,
+        -12.782929261690866
+      ],
+      [
+        -41.015485299629745,
+        -13.223498354826644
+      ],
+      [
+        -40.76810099888556,
+        -13.656517957836575
+      ],
+      [
+        -40.50748485958228,
+        -14.081707980057175
+      ],
+      [
+        -40.23355270427296,
+        -14.498441231412835
+      ],
+      [
+        -39.947007908616676,
+        -14.906607468071753
+      ],
+      [
+        -39.64759610197745,
+        -15.305429172640121
+      ],
+      [
+        -39.33623101610664,
+        -15.694992749190915
+      ],
+      [
+        -39.012507099103786,
+        -16.07434753679962
+      ],
+      [
+        -38.6775215915479,
+        -16.443797314341207
+      ],
+      [
+        -38.33075238805365,
+        -16.802209912240233
+      ],
+      [
+        -37.973359231441,
+        -17.150027748414587
+      ],
+      [
+        -37.60497986983385,
+        -17.486189314548383
+      ],
+      [
+        -37.22665636709651,
+        -17.81111969408624
+      ],
+      [
+        -36.843522576065794,
+        -18.130397853278502
+      ],
+      [
+        -36.46038878503508,
+        -18.449676012470764
+      ],
+      [
+        -36.07725499400436,
+        -18.768954171663026
+      ],
+      [
+        -35.694121202973655,
+        -19.088232330855288
+      ],
+      [
+        -35.31098741194294,
+        -19.40751049004755
+      ],
+      [
+        -34.927853620912224,
+        -19.72678864923981
+      ],
+      [
+        -34.54471982988151,
+        -20.046066808432073
+      ],
+      [
+        -34.16158603885079,
+        -20.365344967624335
+      ],
+      [
+        -33.778452247820084,
+        -20.6846231268166
+      ],
+      [
+        -33.39531845678937,
+        -21.00390128600886
+      ],
+      [
+        -33.01218466575865,
+        -21.323179445201124
+      ],
+      [
+        -32.62905087472794,
+        -21.642457604393385
+      ],
+      [
+        -32.24591708369722,
+        -21.961735763585647
+      ],
+      [
+        -31.86278329266651,
+        -22.28101392277791
+      ],
+      [
+        -31.47964950163579,
+        -22.600292081970174
+      ],
+      [
+        -31.096515710605075,
+        -22.919570241162436
+      ],
+      [
+        -30.71338191957436,
+        -23.2388484003547
+      ],
+      [
+        -30.330248128543644,
+        -23.558126559546963
+      ],
+      [
+        -29.947114337512932,
+        -23.877404718739225
+      ],
+      [
+        -29.563980546482213,
+        -24.19668287793149
+      ],
+      [
+        -29.180846755451494,
+        -24.515961037123756
+      ],
+      [
+        -28.797712964420786,
+        -24.83523919631601
+      ],
+      [
+        -28.41020043422081,
+        -25.14915480906329
+      ],
+      [
+        -28.013347846060835,
+        -25.45117337301897
+      ],
+      [
+        -27.607148071648453,
+        -25.740495186304
+      ],
+      [
+        -27.192270308841383,
+        -26.01723290855488
+      ],
+      [
+        -26.76881619374755,
+        -26.28065714773362
+      ],
+      [
+        -26.337521343084212,
+        -26.5310413559775
+      ],
+      [
+        -25.898461609080016,
+        -26.767542319216343
+      ],
+      [
+        -25.4524213897548,
+        -26.990602484467907
+      ],
+      [
+        -24.999465517498532,
+        -27.199259286282675
+      ],
+      [
+        -24.540408801974003,
+        -27.394130784490127
+      ],
+      [
+        -24.075320376348404,
+        -27.57413094082538
+      ],
+      [
+        -23.605026489711104,
+        -27.740058404044426
+      ],
+      [
+        -23.12961633454549,
+        -27.89070099540543
+      ],
+      [
+        -22.64990034257086,
+        -28.027011957646902
+      ],
+      [
+        -22.16602728721815,
+        -28.147739639868096
+      ],
+      [
+        -21.678744296382874,
+        -28.253865413171997
+      ],
+      [
+        -21.188296605075234,
+        -28.344248318299964
+      ],
+      [
+        -20.69534390271619,
+        -28.419775776520783
+      ],
+      [
+        -20.200222593925073,
+        -28.479463607774033
+      ],
+      [
+        -19.70402174231017,
+        -28.52959782576898
+      ],
+      [
+        -19.207768408763485,
+        -28.579223159123654
+      ],
+      [
+        -18.71151507521679,
+        -28.62884849247832
+      ],
+      [
+        -18.21526174167011,
+        -28.678473825832988
+      ],
+      [
+        -17.719008408123415,
+        -28.72809915918766
+      ],
+      [
+        -17.222755074576728,
+        -28.777724492542326
+      ],
+      [
+        -16.72650174103003,
+        -28.827349825896995
+      ],
+      [
+        -16.23024840748335,
+        -28.876975159251664
+      ],
+      [
+        -15.733995073936658,
+        -28.926600492606333
+      ],
+      [
+        -15.237741740389962,
+        -28.976225825961002
+      ],
+      [
+        -14.741488406843283,
+        -29.02585115931567
+      ],
+      [
+        -14.245235073296588,
+        -29.07547649267034
+      ],
+      [
+        -13.7489817397499,
+        -29.12510182602501
+      ],
+      [
+        -13.252728406203204,
+        -29.17472715937968
+      ],
+      [
+        -12.756475072656524,
+        -29.224352492734347
+      ],
+      [
+        -12.260221739109827,
+        -29.273977826089016
+      ],
+      [
+        -11.763968405563142,
+        -29.323603159443685
+      ],
+      [
+        -11.267715072016445,
+        -29.373228492798354
+      ],
+      [
+        -10.771461738469766,
+        -29.422853826153023
+      ],
+      [
+        -10.275208404923072,
+        -29.472479159507692
+      ],
+      [
+        -9.778955071376384,
+        -29.52210449286236
+      ],
+      [
+        -9.28270173782969,
+        -29.57172982621703
+      ],
+      [
+        -8.786448404283009,
+        -29.6213551595717
+      ],
+      [
+        -8.290195070736315,
+        -29.67098049292637
+      ],
+      [
+        -7.793941737189626,
+        -29.720605826281037
+      ],
+      [
+        -7.2976884036429315,
+        -29.770231159635706
+      ],
+      [
+        -6.801435070096244,
+        -29.819856492990375
+      ],
+      [
+        -6.305181736549557,
+        -29.869481826345044
+      ],
+      [
+        -5.808586570456692,
+        -29.915424560378952
+      ],
+      [
+        -5.310876349673452,
+        -29.946877318081903
+      ],
+      [
+        -4.81243285610475,
+        -29.963091119420376
+      ],
+      [
+        -4.3137262167091155,
+        -29.963275206803825
+      ],
+      [
+        -3.8152382318005866,
+        -29.948488618773936
+      ],
+      [
+        -3.3169805245892414,
+        -29.926825240199534
+      ],
+      [
+        -2.818722817377882,
+        -29.905161861625125
+      ],
+      [
+        -2.3204651101665297,
+        -29.88349848305072
+      ],
+      [
+        -1.8222074029551707,
+        -29.861835104476313
+      ],
+      [
+        -1.3239496957438255,
+        -29.840171725901904
+      ],
+      [
+        -0.8256919885324662,
+        -29.818508347327498
+      ],
+      [
+        -0.32743428132112123,
+        -29.796844968753092
+      ],
+      [
+        0.170823425890238,
+        -29.775181590178686
+      ],
+      [
+        0.6690811331015973,
+        -29.753518211604277
+      ],
+      [
+        1.1673388403129497,
+        -29.73185483302987
+      ],
+      [
+        1.665596547524302,
+        -29.710191454455465
+      ],
+      [
+        2.1638542547356683,
+        -29.688528075881056
+      ],
+      [
+        2.66211196194702,
+        -29.66686469730665
+      ],
+      [
+        3.1603696691583587,
+        -29.645201318732244
+      ],
+      [
+        3.658627376369711,
+        -29.62353794015784
+      ],
+      [
+        4.156885083581077,
+        -29.60187456158343
+      ],
+      [
+        4.655142790792429,
+        -29.580211183009023
+      ],
+      [
+        5.153400498003782,
+        -29.558547804434617
+      ],
+      [
+        5.651658205215134,
+        -29.53688442586021
+      ],
+      [
+        6.1499159124265,
+        -29.515221047285802
+      ],
+      [
+        6.648173619637853,
+        -29.493557668711397
+      ],
+      [
+        7.146431326849191,
+        -29.47189429013699
+      ],
+      [
+        7.644689034060544,
+        -29.450230911562585
+      ],
+      [
+        8.142946741271908,
+        -29.42856753298818
+      ],
+      [
+        8.641204448483261,
+        -29.40690415441377
+      ],
+      [
+        9.139462155694613,
+        -29.385240775839364
+      ],
+      [
+        9.63771986290598,
+        -29.363577397264958
+      ],
+      [
+        10.135977570117333,
+        -29.341914018690552
+      ],
+      [
+        10.634235277328669,
+        -29.320250640116143
+      ],
+      [
+        11.132492984540022,
+        -29.298587261541737
+      ],
+      [
+        11.630750691751388,
+        -29.27692388296733
+      ],
+      [
+        12.129008398962739,
+        -29.255260504392922
+      ],
+      [
+        12.627266106174092,
+        -29.233597125818516
+      ],
+      [
+        13.125523813385445,
+        -29.21193374724411
+      ],
+      [
+        13.623781520596811,
+        -29.1902703686697
+      ],
+      [
+        14.122039227808164,
+        -29.168606990095295
+      ],
+      [
+        14.620296935019502,
+        -29.14694361152089
+      ],
+      [
+        15.118554642230853,
+        -29.125280232946483
+      ],
+      [
+        15.61681234944222,
+        -29.103616854372074
+      ],
+      [
+        16.115070056653575,
+        -29.08195347579767
+      ],
+      [
+        16.61332776386492,
+        -29.060290097223266
+      ],
+      [
+        17.11158547107629,
+        -29.038626718648853
+      ],
+      [
+        17.609843178287644,
+        -29.01696334007445
+      ],
+      [
+        18.10779461675142,
+        -28.98947229751989
+      ],
+      [
+        18.60492064007732,
+        -28.949589946660222
+      ],
+      [
+        19.101926339388402,
+        -28.908172805050963
+      ],
+      [
+        19.59893203869947,
+        -28.86675566344171
+      ],
+      [
+        20.095937738010537,
+        -28.825338521832457
+      ],
+      [
+        20.5929434373216,
+        -28.7839213802232
+      ],
+      [
+        21.089949136632683,
+        -28.74250423861394
+      ],
+      [
+        21.58695483594375,
+        -28.701087097004685
+      ],
+      [
+        22.083960535254803,
+        -28.659669955395433
+      ],
+      [
+        22.580966234565867,
+        -28.618252813786178
+      ],
+      [
+        23.077971933876945,
+        -28.576835672176923
+      ],
+      [
+        23.574977633188016,
+        -28.535418530567664
+      ],
+      [
+        24.071983332499084,
+        -28.49400138895841
+      ],
+      [
+        24.568989031810162,
+        -28.452584247349154
+      ],
+      [
+        25.065994731121226,
+        -28.4111671057399
+      ],
+      [
+        25.563000430432282,
+        -28.36974996413064
+      ],
+      [
+        26.06000612974335,
+        -28.328332822521386
+      ],
+      [
+        26.557011829054428,
+        -28.28691568091213
+      ],
+      [
+        27.054017528365492,
+        -28.245498539302876
+      ],
+      [
+        27.551023227676563,
+        -28.20408139769362
+      ],
+      [
+        28.04802892698763,
+        -28.162664256084366
+      ],
+      [
+        28.54503462629871,
+        -28.121247114475107
+      ],
+      [
+        29.042040325609772,
+        -28.079829972865852
+      ],
+      [
+        29.539046024920825,
+        -28.038412831256597
+      ],
+      [
+        30.036051724231893,
+        -27.996995689647342
+      ],
+      [
+        30.533057423542974,
+        -27.955578548038083
+      ],
+      [
+        31.03006312285404,
+        -27.91416140642883
+      ],
+      [
+        31.527068822165106,
+        -27.872744264819573
+      ],
+      [
+        32.02407452147619,
+        -27.83132712321032
+      ],
+      [
+        32.521080220787255,
+        -27.789909981601063
+      ],
+      [
+        33.01808592009831,
+        -27.74849283999181
+      ],
+      [
+        33.51509161940937,
+        -27.707075698382553
+      ],
+      [
+        34.01209731872045,
+        -27.665658556773295
+      ],
+      [
+        34.509103018031524,
+        -27.62424141516404
+      ],
+      [
+        35.0061087173426,
+        -27.582824273554785
+      ],
+      [
+        35.50311441665367,
+        -27.541407131945526
+      ],
+      [
+        36.00012011596476,
+        -27.499989990336267
+      ],
+      [
+        36.49712581527583,
+        -27.458572848727012
+      ],
+      [
+        36.99413151458688,
+        -27.41715570711776
+      ],
+      [
+        37.49113721389794,
+        -27.375738565508506
+      ],
+      [
+        37.988142913209025,
+        -27.334321423899247
+      ],
+      [
+        38.485148612520085,
+        -27.292904282289992
+      ],
+      [
+        38.98215431183116,
+        -27.251487140680737
+      ],
+      [
+        39.47916001114224,
+        -27.21006999907148
+      ],
+      [
+        39.97616571045331,
+        -27.168652857462224
+      ],
+      [
+        40.473171409764376,
+        -27.12723571585297
+      ],
+      [
+        40.97017710907543,
+        -27.085818574243714
+      ],
+      [
+        41.46716094140873,
+        -27.044148221606918
+      ],
+      [
+        41.96330947986365,
+        -26.993704060002585
+      ],
+      [
+        42.45762517949832,
+        -26.92769493663367
+      ],
+      [
+        42.950460349542766,
+        -26.85126221926266
+      ],
+      [
+        43.44319196819783,
+        -26.774154523509623
+      ],
+      [
+        43.93592358685289,
+        -26.697046827756587
+      ],
+      [
+        44.42865520550793,
+        -26.61993913200355
+      ],
+      [
+        44.92138682416299,
+        -26.542831436250513
+      ],
+      [
+        45.41411844281805,
+        -26.465723740497477
+      ],
+      [
+        45.9068500614731,
+        -26.38861604474444
+      ],
+      [
+        46.39958168012816,
+        -26.311508348991403
+      ],
+      [
+        46.892313298783215,
+        -26.234400653238364
+      ],
+      [
+        47.38504491743828,
+        -26.15729295748533
+      ],
+      [
+        47.877776536093336,
+        -26.08018526173229
+      ],
+      [
+        48.37050815474838,
+        -26.003077565979254
+      ],
+      [
+        48.86323977340344,
+        -25.925969870226215
+      ],
+      [
+        49.35597139205849,
+        -25.84886217447318
+      ],
+      [
+        49.84870301071355,
+        -25.77175447872014
+      ],
+      [
+        50.34143462936861,
+        -25.694646782967105
+      ],
+      [
+        50.83416624802368,
+        -25.617539087214066
+      ],
+      [
+        51.32689786667871,
+        -25.54043139146103
+      ],
+      [
+        51.819629485333756,
+        -25.463323695707995
+      ],
+      [
+        52.31236110398881,
+        -25.38621599995496
+      ],
+      [
+        52.80509272264387,
+        -25.30910830420192
+      ],
+      [
+        53.29782434129891,
+        -25.232000608448885
+      ],
+      [
+        53.79055595995397,
+        -25.154892912695846
+      ],
+      [
+        54.28328757860903,
+        -25.07778521694281
+      ],
+      [
+        54.77601919726409,
+        -25.000677521189772
+      ],
+      [
+        55.26875081591915,
+        -24.923569825436736
+      ],
+      [
+        55.7613462805015,
+        -24.84560911411343
+      ],
+      [
+        56.25202062370655,
+        -24.756483392832948
+      ],
+      [
+        56.739699446213145,
+        -24.65219064524364
+      ],
+      [
+        57.223840210845744,
+        -24.532553207993384
+      ],
+      [
+        57.70411474750811,
+        -24.398223116659732
+      ],
+      [
+        58.17982778664211,
+        -24.248541863729663
+      ],
+      [
+        58.65079883368804,
+        -24.084550001952447
+      ],
+      [
+        59.11627447294944,
+        -23.905551318659953
+      ],
+      [
+        59.57606614681438,
+        -23.712427375631126
+      ],
+      [
+        60.02954713425626,
+        -23.50491214383238
+      ],
+      [
+        60.47636064376707,
+        -23.283411812230952
+      ],
+      [
+        60.91808682395911,
+        -23.051881753655554
+      ],
+      [
+        61.35942069780214,
+        -22.819600767422376
+      ],
+      [
+        61.80075457164521,
+        -22.587319781189187
+      ],
+      [
+        62.242088445488264,
+        -22.355038794956
+      ],
+      [
+        62.683422319331314,
+        -22.122757808722817
+      ],
+      [
+        63.124756193174385,
+        -21.89047682248962
+      ],
+      [
+        63.566090067017434,
+        -21.658195836256436
+      ],
+      [
+        64.00742394086049,
+        -21.42591485002325
+      ],
+      [
+        64.44875781470354,
+        -21.193633863790065
+      ],
+      [
+        64.89009168854659,
+        -20.961352877556884
+      ],
+      [
+        65.33142556238965,
+        -20.729071891323688
+      ],
+      [
+        65.77275943623273,
+        -20.49679090509049
+      ],
+      [
+        66.21409331007578,
+        -20.26450991885731
+      ],
+      [
+        66.65542718391885,
+        -20.03222893262411
+      ],
+      [
+        67.0967610577619,
+        -19.79994794639093
+      ]
+    ],
+    "Future_Residential_R1": [
+      [
+        -17,
+        -29
+      ],
+      [
+        -18,
+        -40
+      ],
+      [
+        -18,
+        -53
+      ]
+    ],
+    "Future_Residential_R2": [
+      [
+        7,
+        -30
+      ],
+      [
+        5,
+        -42
+      ],
+      [
+        4,
+        -53
+      ]
+    ],
+    "Future_Residential_Link": [
+      [
+        -18,
+        -53
+      ],
+      [
+        -6,
+        -51
+      ],
+      [
+        4,
+        -53
+      ]
+    ],
+    "Future_B055Feeder": [
+      [
+        -29,
+        -40
+      ],
+      [
+        -24,
+        -40
+      ],
+      [
+        -18,
+        -40
+      ]
+    ]
+  },
+  "limitations": [
+    "Latest source survey terrain samples predate some accepted new city assets; exact saved snapshot/19 footprints/road/rear reserve used for screening. Repeat actual landscape-only+top probes live before enabling placement.",
+    "Direct West paver triangle intersection is actual recorded surface, but new approaching ramp/stair and threshold require live support and capsule checks. East curb/road verge is estimated unless new live exact paver probe; no new paver geometry inferred.",
+    "Hauliers and residential rows require native connected T/Y design, minR~14m, measured grades/crossfall, cart and pedestrian passage, no abrupt corners; conditional reservations only.",
+    "Keep court/market/square/rail captured margins, no modifications to existing actors; recheck all current actor bounds and rail route hashes. Whole source unit scale only; all six blockouts are not finalized interiors."
+  ]
+}

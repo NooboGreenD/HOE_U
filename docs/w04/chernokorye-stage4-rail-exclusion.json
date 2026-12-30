@@ -1,0 +1,3340 @@
+{
+  "status": "OFFLINE_RAIL_EXCLUSION_GEOMETRY_PASS_NOT_LIVE_GUARD",
+  "source_hashes": {
+    "W04_QuarryCaveDepot_RouteCandidate.json": "95F6296173CAECDEEE28E0A4580D86530F0DD46CB5F630668C39F6367C40E053",
+    "W04_QuarryRingReservePlan.json": "8BE217F9EF6D66238F553E17DE740B1688CCAA2A9A9E80961B3138CC707EBC3A",
+    "W04_RebuildCandidate_PilotSaved_20261230_005040.json": "00B885DCCD829DD550EF0D5CBB0B0B55440DA84DF0B6DD1601E356E41B7EC014",
+    "W04_RebuildCandidate_ConsistSavedReload_20261230_005648.json": "2508F715E4931C46200EE369E12715CC05CA84C4799FE3E4C393037A69F99EB2",
+    "chernokorye-rear-court-plan-v4.json": "4C632DB013667A99CA1CAA136D7EAF299B847639767AA7B93D728BFE8B3AC1AE",
+    "chernokorye-rear-court-spurs.json": "8E84C81E278B8912422A7263A1A6756B966496B9C7A695CC2E1ADAA6945AB231",
+    "chernokorye-lower-street-network-v3.json": "A3ABCCF8ED1750D2786441578C4EAD009D9E265FD5ED338743123652F15588D4"
+  },
+  "reserved_buffers_m": {
+    "haul_axis": 6,
+    "quarry_ring": 6,
+    "depot_perimeter": 5,
+    "cavern_approach": 20
+  },
+  "area_count": 395,
+  "summary": {
+    "RearV4": {
+      "actual_pilot_ballast_m": [
+        58.405731058972876,
+        "RearV4_50"
+      ],
+      "actual_pilot_centerline_m": [
+        60.42775043209723,
+        "RearV4_50"
+      ],
+      "reserved_haul_axis_m": [
+        37.185498963067666,
+        "RearV4_41"
+      ],
+      "reserved_depot_perimeter_m": [
+        26.588722462079996,
+        "RearV4_41"
+      ],
+      "reserved_quarry_ring_m": [
+        246.05354412023885,
+        "RearV4_74_1"
+      ],
+      "reserved_cavern_approach_m": [
+        21.419391148562084,
+        "RearV4_34"
+      ]
+    },
+    "RearSpur": {
+      "actual_pilot_ballast_m": [
+        69.26356854376455,
+        "RearSpur_F5_0"
+      ],
+      "actual_pilot_centerline_m": [
+        71.14399318865917,
+        "RearSpur_F5_0"
+      ],
+      "reserved_haul_axis_m": [
+        45.23953799432889,
+        "RearSpur_F5_0"
+      ],
+      "reserved_depot_perimeter_m": [
+        35.14910622178134,
+        "RearSpur_F5_0"
+      ],
+      "reserved_quarry_ring_m": [
+        260.9418058652254,
+        "RearSpur_F5_0"
+      ],
+      "reserved_cavern_approach_m": [
+        25.917109673708865,
+        "RearSpur_F5_0"
+      ]
+    },
+    "Market": {
+      "actual_pilot_ballast_m": [
+        149.78997941382156,
+        "Market_0"
+      ],
+      "actual_pilot_centerline_m": [
+        151.70030977444998,
+        "Market_0"
+      ],
+      "reserved_haul_axis_m": [
+        122.68520285975478,
+        "Market_0"
+      ],
+      "reserved_depot_perimeter_m": [
+        114.11689262969797,
+        "Market_0"
+      ],
+      "reserved_quarry_ring_m": [
+        336.2424115720836,
+        "Market_0"
+      ],
+      "reserved_cavern_approach_m": [
+        76.24563858928931,
+        "Market_0"
+      ]
+    },
+    "Hauliers": {
+      "actual_pilot_ballast_m": [
+        66.95641616507761,
+        "Hauliers_262"
+      ],
+      "actual_pilot_centerline_m": [
+        69.2064161650776,
+        "Hauliers_262"
+      ],
+      "reserved_haul_axis_m": [
+        63.20641616716051,
+        "Hauliers_262"
+      ],
+      "reserved_depot_perimeter_m": [
+        52.206416165077606,
+        "Hauliers_262"
+      ],
+      "reserved_quarry_ring_m": [
+        212.94004843898986,
+        "Hauliers_262"
+      ],
+      "reserved_cavern_approach_m": [
+        76.30344891632811,
+        "Hauliers_262"
+      ]
+    },
+    "WestT": {
+      "actual_pilot_ballast_m": [
+        129.7301772310655,
+        "WestT_MainEnvelope"
+      ],
+      "actual_pilot_centerline_m": [
+        131.65657698175698,
+        "WestT_MainEnvelope"
+      ],
+      "reserved_haul_axis_m": [
+        103.44884394914297,
+        "WestT_MainEnvelope"
+      ],
+      "reserved_depot_perimeter_m": [
+        94.55140420071395,
+        "WestT_MainEnvelope"
+      ],
+      "reserved_quarry_ring_m": [
+        316.1801388882626,
+        "WestT_MainEnvelope"
+      ],
+      "reserved_cavern_approach_m": [
+        60.81417740958307,
+        "WestT_MainEnvelope"
+      ]
+    },
+    "EastMerge": {
+      "actual_pilot_ballast_m": [
+        52.99115457754122,
+        "EastMerge_OldArm"
+      ],
+      "actual_pilot_centerline_m": [
+        55.2411545775412,
+        "EastMerge_OldArm"
+      ],
+      "reserved_haul_axis_m": [
+        49.24115457964863,
+        "EastMerge_OldArm"
+      ],
+      "reserved_depot_perimeter_m": [
+        38.24115457754121,
+        "EastMerge_OldArm"
+      ],
+      "reserved_quarry_ring_m": [
+        201.0368099334488,
+        "EastMerge_CenterEnvelope"
+      ],
+      "reserved_cavern_approach_m": [
+        69.18281650881056,
+        "EastMerge_OldArm"
+      ]
+    }
+  },
+  "per_area": {
+    "RearV4_0": {
+      "actual_pilot_ballast_m": 83.90753814391691,
+      "actual_pilot_centerline_m": 85.84002914812582,
+      "reserved_haul_axis_m": 59.83958257308586,
+      "reserved_depot_perimeter_m": 50.00421058212396,
+      "reserved_quarry_ring_m": 273.59647348933186,
+      "reserved_cavern_approach_m": 33.89917807038184
+    },
+    "RearV4_1": {
+      "actual_pilot_ballast_m": 83.76115830497868,
+      "actual_pilot_centerline_m": 85.68295119172234,
+      "reserved_haul_axis_m": 59.425593221322316,
+      "reserved_depot_perimeter_m": 49.64434043570561,
+      "reserved_quarry_ring_m": 273.7001343250778,
+      "reserved_cavern_approach_m": 33.01768314183821
+    },
+    "RearV4_2": {
+      "actual_pilot_ballast_m": 83.66615706236917,
+      "actual_pilot_centerline_m": 85.58065400490173,
+      "reserved_haul_axis_m": 59.150255559272125,
+      "reserved_depot_perimeter_m": 49.40646827562036,
+      "reserved_quarry_ring_m": 273.80567873225533,
+      "reserved_cavern_approach_m": 31.904939549484986
+    },
+    "RearV4_3": {
+      "actual_pilot_ballast_m": 83.53012409852369,
+      "actual_pilot_centerline_m": 85.4336290449469,
+      "reserved_haul_axis_m": 58.7457529534809,
+      "reserved_depot_perimeter_m": 49.05926064262927,
+      "reserved_quarry_ring_m": 273.91281260749633,
+      "reserved_cavern_approach_m": 30.793106445972732
+    },
+    "RearV4_4": {
+      "actual_pilot_ballast_m": 83.40031763608619,
+      "actual_pilot_centerline_m": 85.29265595130711,
+      "reserved_haul_axis_m": 58.34706525664903,
+      "reserved_depot_perimeter_m": 48.719820250862014,
+      "reserved_quarry_ring_m": 274.02013077749444,
+      "reserved_cavern_approach_m": 29.682244958502146
+    },
+    "RearV4_5": {
+      "actual_pilot_ballast_m": 83.27676679147133,
+      "actual_pilot_centerline_m": 85.15776477939184,
+      "reserved_haul_axis_m": 57.95430121836534,
+      "reserved_depot_perimeter_m": 48.388295251841406,
+      "reserved_quarry_ring_m": 274.1274489474926,
+      "reserved_cavern_approach_m": 28.572421750316444
+    },
+    "RearV4_6": {
+      "actual_pilot_ballast_m": 83.1594994467711,
+      "actual_pilot_centerline_m": 85.02898447454136,
+      "reserved_haul_axis_m": 57.56757063999529,
+      "reserved_depot_perimeter_m": 48.064834001117035,
+      "reserved_quarry_ring_m": 274.2347671174917,
+      "reserved_cavern_approach_m": 27.463709654361217
+    },
+    "RearV4_7": {
+      "actual_pilot_ballast_m": 83.048542219532,
+      "actual_pilot_centerline_m": 84.90634284243329,
+      "reserved_haul_axis_m": 57.18698430347726,
+      "reserved_depot_perimeter_m": 47.749584839978155,
+      "reserved_quarry_ring_m": 274.34208528748985,
+      "reserved_cavern_approach_m": 26.356188394919606
+    },
+    "RearV4_8": {
+      "actual_pilot_ballast_m": 82.94392043360932,
+      "actual_pilot_centerline_m": 84.7898665203425,
+      "reserved_haul_axis_m": 56.812653894103036,
+      "reserved_depot_perimeter_m": 47.44269586481494,
+      "reserved_quarry_ring_m": 274.449403457486,
+      "reserved_cavern_approach_m": 25.249945411524386
+    },
+    "RearV4_9": {
+      "actual_pilot_ballast_m": 81.30564016517373,
+      "actual_pilot_centerline_m": 83.08895640023876,
+      "reserved_haul_axis_m": 53.895242061663154,
+      "reserved_depot_perimeter_m": 44.85531923013593,
+      "reserved_quarry_ring_m": 273.3696409296417,
+      "reserved_cavern_approach_m": 24.362036153748704
+    },
+    "RearV4_10": {
+      "actual_pilot_ballast_m": 80.78297453040175,
+      "actual_pilot_centerline_m": 82.56725471487881,
+      "reserved_haul_axis_m": 53.43142197906597,
+      "reserved_depot_perimeter_m": 44.365293312077426,
+      "reserved_quarry_ring_m": 272.8502931243369,
+      "reserved_cavern_approach_m": 24.278731276495755
+    },
+    "RearV4_11": {
+      "actual_pilot_ballast_m": 80.26033936690152,
+      "actual_pilot_centerline_m": 82.045595107979,
+      "reserved_haul_axis_m": 52.96862780566024,
+      "reserved_depot_perimeter_m": 43.875993719167866,
+      "reserved_quarry_ring_m": 272.33094531903015,
+      "reserved_cavern_approach_m": 24.195426399246912
+    },
+    "RearV4_12": {
+      "actual_pilot_ballast_m": 79.73773527384013,
+      "actual_pilot_centerline_m": 81.52397838730215,
+      "reserved_haul_axis_m": 52.506883886522736,
+      "reserved_depot_perimeter_m": 43.387442485471354,
+      "reserved_quarry_ring_m": 271.8115975137255,
+      "reserved_cavern_approach_m": 24.112121521993913
+    },
+    "RearV4_13": {
+      "actual_pilot_ballast_m": 79.21516286615646,
+      "actual_pilot_centerline_m": 81.00240538134702,
+      "reserved_haul_axis_m": 52.04621528523413,
+      "reserved_depot_perimeter_m": 42.89966250959929,
+      "reserved_quarry_ring_m": 271.2922497084188,
+      "reserved_cavern_approach_m": 24.02881664474512
+    },
+    "RearV4_14": {
+      "actual_pilot_ballast_m": 78.69262277508926,
+      "actual_pilot_centerline_m": 80.48087694002194,
+      "reserved_haul_axis_m": 51.58664780804935,
+      "reserved_depot_perimeter_m": 42.41267759557745,
+      "reserved_quarry_ring_m": 270.7729019031139,
+      "reserved_cavern_approach_m": 23.9455117674921
+    },
+    "RearV4_15": {
+      "actual_pilot_ballast_m": 78.170115648713,
+      "actual_pilot_centerline_m": 79.95939393533263,
+      "reserved_haul_axis_m": 51.12820802893258,
+      "reserved_depot_perimeter_m": 41.92651249593214,
+      "reserved_quarry_ring_m": 270.25355409780724,
+      "reserved_cavern_approach_m": 23.86220689024328
+    },
+    "RearV4_16": {
+      "actual_pilot_ballast_m": 77.64764215250831,
+      "actual_pilot_centerline_m": 79.43795726210867,
+      "reserved_haul_axis_m": 50.67092331544965,
+      "reserved_depot_perimeter_m": 41.44119295711022,
+      "reserved_quarry_ring_m": 269.73420629250245,
+      "reserved_cavern_approach_m": 23.77890201299033
+    },
+    "RearV4_17": {
+      "actual_pilot_ballast_m": 77.12520296994224,
+      "actual_pilot_centerline_m": 78.91656783874649,
+      "reserved_haul_axis_m": 50.214821855575934,
+      "reserved_depot_perimeter_m": 40.95674576738654,
+      "reserved_quarry_ring_m": 269.21485848719584,
+      "reserved_cavern_approach_m": 23.69559713573733
+    },
+    "RearV4_18": {
+      "actual_pilot_ballast_m": 75.93118891757324,
+      "actual_pilot_centerline_m": 77.72500311415102,
+      "reserved_haul_axis_m": 49.17690474806192,
+      "reserved_depot_perimeter_m": 39.85286520976261,
+      "reserved_quarry_ring_m": 268.02777778935445,
+      "reserved_cavern_approach_m": 23.50518598773838
+    },
+    "RearV4_19": {
+      "actual_pilot_ballast_m": 75.18502692516203,
+      "actual_pilot_centerline_m": 76.9804082388799,
+      "reserved_haul_axis_m": 48.5315844800352,
+      "reserved_depot_perimeter_m": 39.1654861291395,
+      "reserved_quarry_ring_m": 267.28585235320276,
+      "reserved_cavern_approach_m": 23.386179020234067
+    },
+    "RearV4_20": {
+      "actual_pilot_ballast_m": 74.43894207361072,
+      "actual_pilot_centerline_m": 76.23591933042015,
+      "reserved_haul_axis_m": 47.88897470011718,
+      "reserved_depot_perimeter_m": 38.48017723654487,
+      "reserved_quarry_ring_m": 266.5439269170531,
+      "reserved_cavern_approach_m": 23.267172052734004
+    },
+    "RearV4_21": {
+      "actual_pilot_ballast_m": 73.69293670589741,
+      "actual_pilot_centerline_m": 75.49153952387013,
+      "reserved_haul_axis_m": 47.24917353871818,
+      "reserved_depot_perimeter_m": 37.79703798184515,
+      "reserved_quarry_ring_m": 265.8020014809015,
+      "reserved_cavern_approach_m": 23.14816508523395
+    },
+    "RearV4_22": {
+      "actual_pilot_ballast_m": 72.94701326058896,
+      "actual_pilot_centerline_m": 74.74727207874454,
+      "reserved_haul_axis_m": 46.61228346007267,
+      "reserved_depot_perimeter_m": 37.11617394205665,
+      "reserved_quarry_ring_m": 265.0600762070075,
+      "reserved_cavern_approach_m": 23.029158117729637
+    },
+    "RearV4_23": {
+      "actual_pilot_ballast_m": 72.20117427674951,
+      "actual_pilot_centerline_m": 74.00312038518082,
+      "reserved_haul_axis_m": 45.97841147254963,
+      "reserved_depot_perimeter_m": 36.437697269704834,
+      "reserved_quarry_ring_m": 264.3181768617625,
+      "reserved_cavern_approach_m": 22.910151150229538
+    },
+    "RearV4_24": {
+      "actual_pilot_ballast_m": 71.45542239916148,
+      "actual_pilot_centerline_m": 73.25908797052611,
+      "reserved_haul_axis_m": 45.34766934863095,
+      "reserved_depot_perimeter_m": 35.76172717775641,
+      "reserved_quarry_ring_m": 263.57632234746524,
+      "reserved_cavern_approach_m": 22.791144182729475
+    },
+    "RearV4_25": {
+      "actual_pilot_ballast_m": 70.70976038386512,
+      "actual_pilot_centerline_m": 72.5151785063169,
+      "reserved_haul_axis_m": 44.72017385481827,
+      "reserved_depot_perimeter_m": 35.08839046422279,
+      "reserved_quarry_ring_m": 262.83451303525334,
+      "reserved_cavern_approach_m": 22.67213721522942
+    },
+    "RearV4_26": {
+      "actual_pilot_ballast_m": 69.96419110405508,
+      "actual_pilot_centerline_m": 71.77139581569247,
+      "reserved_haul_axis_m": 44.096046991648805,
+      "reserved_depot_perimeter_m": 34.41782207974013,
+      "reserved_quarry_ring_m": 262.0927493003479,
+      "reserved_cavern_approach_m": 22.553130247725043
+    },
+    "RearV4_27": {
+      "actual_pilot_ballast_m": 68.77148067423344,
+      "actual_pilot_centerline_m": 70.58161720292628,
+      "reserved_haul_axis_m": 43.104771107419424,
+      "reserved_depot_perimeter_m": 33.35103301746955,
+      "reserved_quarry_ring_m": 260.90602307375457,
+      "reserved_cavern_approach_m": 22.362719099722476
+    },
+    "RearV4_28": {
+      "actual_pilot_ballast_m": 68.07585124359892,
+      "actual_pilot_centerline_m": 69.88774108722268,
+      "reserved_haul_axis_m": 42.53087925520805,
+      "reserved_depot_perimeter_m": 32.73243526691514,
+      "reserved_quarry_ring_m": 260.21382106556996,
+      "reserved_cavern_approach_m": 22.251645930057087
+    },
+    "RearV4_29": {
+      "actual_pilot_ballast_m": 67.38031233939931,
+      "actual_pilot_centerline_m": 69.19398833402491,
+      "reserved_haul_axis_m": 41.96033712407643,
+      "reserved_depot_perimeter_m": 32.11672950081743,
+      "reserved_quarry_ring_m": 259.5216599443713,
+      "reserved_cavern_approach_m": 22.140572760387904
+    },
+    "RearV4_30": {
+      "actual_pilot_ballast_m": 66.68486679426798,
+      "actual_pilot_centerline_m": 68.50036269147435,
+      "reserved_haul_axis_m": 41.39326569067013,
+      "reserved_depot_perimeter_m": 31.504062054813616,
+      "reserved_quarry_ring_m": 258.829540030747,
+      "reserved_cavern_approach_m": 22.029499590718338
+    },
+    "RearV4_31": {
+      "actual_pilot_ballast_m": 65.98951755986376,
+      "actual_pilot_centerline_m": 67.80686806038123,
+      "reserved_haul_axis_m": 40.82979103730967,
+      "reserved_depot_perimeter_m": 30.894588508111838,
+      "reserved_quarry_ring_m": 258.1374616486275,
+      "reserved_cavern_approach_m": 21.918426421053432
+    },
+    "RearV4_32": {
+      "actual_pilot_ballast_m": 65.29426771316011,
+      "actual_pilot_centerline_m": 67.11350850203186,
+      "reserved_haul_axis_m": 40.2700445684838,
+      "reserved_depot_perimeter_m": 30.28847434831249,
+      "reserved_quarry_ring_m": 257.44542512532615,
+      "reserved_cavern_approach_m": 21.807353251383894
+    },
+    "RearV4_33": {
+      "actual_pilot_ballast_m": 64.5991204631474,
+      "actual_pilot_centerline_m": 66.42028824648997,
+      "reserved_haul_axis_m": 39.71416323352057,
+      "reserved_depot_perimeter_m": 29.685895685370753,
+      "reserved_quarry_ring_m": 256.75343079158057,
+      "reserved_cavern_approach_m": 21.696280081714804
+    },
+    "RearV4_34": {
+      "actual_pilot_ballast_m": 62.8666903527645,
+      "actual_pilot_centerline_m": 64.69282865681701,
+      "reserved_haul_axis_m": 38.346205931892186,
+      "reserved_depot_perimeter_m": 28.200400954934892,
+      "reserved_quarry_ring_m": 255.63979684233766,
+      "reserved_cavern_approach_m": 21.419391148562084
+    },
+    "RearV4_35": {
+      "actual_pilot_ballast_m": 62.35788889843792,
+      "actual_pilot_centerline_m": 64.1938516601224,
+      "reserved_haul_axis_m": 38.15151092303129,
+      "reserved_depot_perimeter_m": 27.933776282740332,
+      "reserved_quarry_ring_m": 255.02586185291943,
+      "reserved_cavern_approach_m": 21.419391148562084
+    },
+    "RearV4_36": {
+      "actual_pilot_ballast_m": 61.8522205179114,
+      "actual_pilot_centerline_m": 63.698072384258104,
+      "reserved_haul_axis_m": 37.9662504221866,
+      "reserved_depot_perimeter_m": 27.67883015167115,
+      "reserved_quarry_ring_m": 254.41221773101387,
+      "reserved_cavern_approach_m": 21.699038426847935
+    },
+    "RearV4_37": {
+      "actual_pilot_ballast_m": 61.34976268323926,
+      "actual_pilot_centerline_m": 63.20556607724974,
+      "reserved_haul_axis_m": 37.79054417055199,
+      "reserved_depot_perimeter_m": 27.435837943373627,
+      "reserved_quarry_ring_m": 253.79886653770944,
+      "reserved_cavern_approach_m": 21.97868570513804
+    },
+    "RearV4_38": {
+      "actual_pilot_ballast_m": 60.85059492519459,
+      "actual_pilot_centerline_m": 62.716409846131064,
+      "reserved_haul_axis_m": 37.62450761311375,
+      "reserved_depot_perimeter_m": 27.205070241543325,
+      "reserved_quarry_ring_m": 253.18581035260974,
+      "reserved_cavern_approach_m": 22.258332983423948
+    },
+    "RearV4_39": {
+      "actual_pilot_ballast_m": 60.354798876124335,
+      "actual_pilot_centerline_m": 62.230682689467166,
+      "reserved_haul_axis_m": 37.468251556591575,
+      "reserved_depot_perimeter_m": 26.98679162722684,
+      "reserved_quarry_ring_m": 252.57305127403828,
+      "reserved_cavern_approach_m": 22.537980261709755
+    },
+    "RearV4_40": {
+      "actual_pilot_ballast_m": 59.86245831213069,
+      "actual_pilot_centerline_m": 61.74846552889623,
+      "reserved_haul_axis_m": 37.321881831872815,
+      "reserved_depot_perimeter_m": 26.781259432432268,
+      "reserved_quarry_ring_m": 251.96059141923166,
+      "reserved_cavern_approach_m": 22.81762753999567
+    },
+    "RearV4_41": {
+      "actual_pilot_ballast_m": 59.373659194399856,
+      "actual_pilot_centerline_m": 61.26984123952343,
+      "reserved_haul_axis_m": 37.185498963067666,
+      "reserved_depot_perimeter_m": 26.588722462079996,
+      "reserved_quarry_ring_m": 251.34843292454894,
+      "reserved_cavern_approach_m": 23.09727481828579
+    },
+    "RearV4_42": {
+      "actual_pilot_ballast_m": 59.23390808016185,
+      "actual_pilot_centerline_m": 61.14489414030473,
+      "reserved_haul_axis_m": 37.185498963067666,
+      "reserved_depot_perimeter_m": 26.588722462079996,
+      "reserved_quarry_ring_m": 250.98968046444503,
+      "reserved_cavern_approach_m": 23.37692209657164
+    },
+    "RearV4_43": {
+      "actual_pilot_ballast_m": 59.1020937857893,
+      "actual_pilot_centerline_m": 61.02769761707041,
+      "reserved_haul_axis_m": 37.466162099593284,
+      "reserved_depot_perimeter_m": 26.816998808832277,
+      "reserved_quarry_ring_m": 250.63233031871528,
+      "reserved_cavern_approach_m": 23.976626614230028
+    },
+    "RearV4_44": {
+      "actual_pilot_ballast_m": 58.97826952681749,
+      "actual_pilot_centerline_m": 60.91829640223552,
+      "reserved_haul_axis_m": 37.75619199319879,
+      "reserved_depot_perimeter_m": 27.05889272440273,
+      "reserved_quarry_ring_m": 250.27638835348853,
+      "reserved_cavern_approach_m": 24.57850048880534
+    },
+    "RearV4_45": {
+      "actual_pilot_ballast_m": 58.86248572724768,
+      "actual_pilot_centerline_m": 60.816732563986676,
+      "reserved_haul_axis_m": 38.055403651788815,
+      "reserved_depot_perimeter_m": 27.31409839879573,
+      "reserved_quarry_ring_m": 249.92186044435732,
+      "reserved_cavern_approach_m": 25.183170388900976
+    },
+    "RearV4_46": {
+      "actual_pilot_ballast_m": 58.75478992134739,
+      "actual_pilot_centerline_m": 60.72304542813251,
+      "reserved_haul_axis_m": 38.36361129571384,
+      "reserved_depot_perimeter_m": 27.58230303459367,
+      "reserved_quarry_ring_m": 249.5687524761074,
+      "reserved_cavern_approach_m": 25.790525548995667
+    },
+    "RearV4_47": {
+      "actual_pilot_ballast_m": 58.655226659790586,
+      "actual_pilot_centerline_m": 60.637271504192306,
+      "reserved_haul_axis_m": 38.68062876203506,
+      "reserved_depot_perimeter_m": 27.8631883700847,
+      "reserved_quarry_ring_m": 249.21684088053686,
+      "reserved_cavern_approach_m": 26.400460523709114
+    },
+    "RearV4_48": {
+      "actual_pilot_ballast_m": 58.56383742054459,
+      "actual_pilot_centerline_m": 60.559444416028555,
+      "reserved_haul_axis_m": 39.00626988590838,
+      "reserved_depot_perimeter_m": 28.156432132483992,
+      "reserved_quarry_ring_m": 248.86506335558641,
+      "reserved_cavern_approach_m": 27.012874903268646
+    },
+    "RearV4_49": {
+      "actual_pilot_ballast_m": 58.480660524888584,
+      "actual_pilot_centerline_m": 60.48959483730797,
+      "reserved_haul_axis_m": 39.3403488585435,
+      "reserved_depot_perimeter_m": 28.461709411850414,
+      "reserved_quarry_ring_m": 248.51328583063804,
+      "reserved_cavern_approach_m": 27.62767304443097
+    },
+    "RearV4_50": {
+      "actual_pilot_ballast_m": 58.405731058972876,
+      "actual_pilot_centerline_m": 60.42775043209723,
+      "reserved_haul_axis_m": 39.682680561500405,
+      "reserved_depot_perimeter_m": 28.778693948534297,
+      "reserved_quarry_ring_m": 248.16150830568648,
+      "reserved_cavern_approach_m": 28.2447638162146
+    },
+    "RearV4_51": {
+      "actual_pilot_ballast_m": 58.405731058972876,
+      "actual_pilot_centerline_m": 60.42775043209723,
+      "reserved_haul_axis_m": 40.03308087726237,
+      "reserved_depot_perimeter_m": 29.10705932901805,
+      "reserved_quarry_ring_m": 248.0686295760491,
+      "reserved_cavern_approach_m": 28.864060359700886
+    },
+    "RearV4_52": {
+      "actual_pilot_ballast_m": 58.58372191800962,
+      "actual_pilot_centerline_m": 60.61693192138792,
+      "reserved_haul_axis_m": 40.53662270547744,
+      "reserved_depot_perimeter_m": 29.598028349123993,
+      "reserved_quarry_ring_m": 247.94062853623115,
+      "reserved_cavern_approach_m": 29.495698510126616
+    },
+    "RearV4_53": {
+      "actual_pilot_ballast_m": 58.76802809266181,
+      "actual_pilot_centerline_m": 60.812148849881346,
+      "reserved_haul_axis_m": 41.04333714258517,
+      "reserved_depot_perimeter_m": 30.093606741399626,
+      "reserved_quarry_ring_m": 247.84774980659188,
+      "reserved_cavern_approach_m": 30.127413119707278
+    },
+    "RearV4_54": {
+      "actual_pilot_ballast_m": 58.95859035740818,
+      "actual_pilot_centerline_m": 61.01334328503596,
+      "reserved_haul_axis_m": 41.553122769061986,
+      "reserved_depot_perimeter_m": 30.593601974130216,
+      "reserved_quarry_ring_m": 247.75487107695454,
+      "reserved_cavern_approach_m": 30.75920133376637
+    },
+    "RearV4_55": {
+      "actual_pilot_ballast_m": 59.15534825241972,
+      "actual_pilot_centerline_m": 61.22045629358527,
+      "reserved_haul_axis_m": 42.06588186612093,
+      "reserved_depot_perimeter_m": 31.09783051327866,
+      "reserved_quarry_ring_m": 247.66199234731715,
+      "reserved_cavern_approach_m": 31.39106043768591
+    },
+    "RearV4_56": {
+      "actual_pilot_ballast_m": 59.35824016677902,
+      "actual_pilot_centerline_m": 61.43342801497803,
+      "reserved_haul_axis_m": 42.58152028236274,
+      "reserved_depot_perimeter_m": 31.606117425061186,
+      "reserved_quarry_ring_m": 247.56911369474136,
+      "reserved_cavern_approach_m": 32.022987848422275
+    },
+    "RearV4_57": {
+      "actual_pilot_ballast_m": 59.56720342124977,
+      "actual_pilot_centerline_m": 61.6521977341259,
+      "reserved_haul_axis_m": 43.09994730366747,
+      "reserved_depot_perimeter_m": 32.118295987409205,
+      "reserved_quarry_ring_m": 247.4770279824948,
+      "reserved_cavern_approach_m": 32.65498110667091
+    },
+    "RearV4_58": {
+      "actual_pilot_ballast_m": 59.78217435038372,
+      "actual_pilot_centerline_m": 61.8767039532943,
+      "reserved_haul_axis_m": 43.62107552643149,
+      "reserved_depot_perimeter_m": 32.63420731170063,
+      "reserved_quarry_ring_m": 247.38649847345621,
+      "reserved_cavern_approach_m": 33.28703786954426
+    },
+    "RearV4_59": {
+      "actual_pilot_ballast_m": 60.00308838376895,
+      "actual_pilot_centerline_m": 62.10688446298911,
+      "reserved_haul_axis_m": 44.14482073431209,
+      "reserved_depot_perimeter_m": 33.153699975897304,
+      "reserved_quarry_ring_m": 247.29752683620853,
+      "reserved_cavern_approach_m": 33.91915590378059
+    },
+    "RearV4_60": {
+      "actual_pilot_ballast_m": 60.22988012623564,
+      "actual_pilot_centerline_m": 62.34267641170176,
+      "reserved_haul_axis_m": 44.671101778554664,
+      "reserved_depot_perimeter_m": 33.67662966988349,
+      "reserved_quarry_ring_m": 247.210114712939,
+      "reserved_cavern_approach_m": 34.551333079423415
+    },
+    "RearV4_61": {
+      "actual_pilot_ballast_m": 60.46248343684369,
+      "actual_pilot_centerline_m": 62.58401637438091,
+      "reserved_haul_axis_m": 45.19984046194183,
+      "reserved_depot_perimeter_m": 34.20285885354802,
+      "reserved_quarry_ring_m": 247.2429863474649,
+      "reserved_cavern_approach_m": 35.183567363911166
+    },
+    "RearV4_62": {
+      "actual_pilot_ballast_m": 60.804565210488846,
+      "actual_pilot_centerline_m": 62.93110110189757,
+      "reserved_haul_axis_m": 45.678841763738895,
+      "reserved_depot_perimeter_m": 34.681335490116794,
+      "reserved_quarry_ring_m": 247.36730241150497,
+      "reserved_cavern_approach_m": 35.648359363254755
+    },
+    "RearV4_63": {
+      "actual_pilot_ballast_m": 61.14861985378444,
+      "actual_pilot_centerline_m": 63.28003775872605,
+      "reserved_haul_axis_m": 46.15800054886252,
+      "reserved_depot_perimeter_m": 35.16002916791065,
+      "reserved_quarry_ring_m": 247.49249503857658,
+      "reserved_cavern_approach_m": 36.11353673702136
+    },
+    "RearV4_64": {
+      "actual_pilot_ballast_m": 61.4946142528646,
+      "actual_pilot_centerline_m": 63.630795878208644,
+      "reserved_haul_axis_m": 46.637312516582746,
+      "reserved_depot_perimeter_m": 35.638932217215284,
+      "reserved_quarry_ring_m": 247.61856293060146,
+      "reserved_cavern_approach_m": 36.57908997988266
+    },
+    "RearV4_65": {
+      "actual_pilot_ballast_m": 61.8425158503,
+      "actual_pilot_centerline_m": 63.98334550445706,
+      "reserved_haul_axis_m": 47.11677352006296,
+      "reserved_depot_perimeter_m": 36.118037322365076,
+      "reserved_quarry_ring_m": 247.51654991220335,
+      "reserved_cavern_approach_m": 37.04500988926441
+    },
+    "RearV4_66": {
+      "actual_pilot_ballast_m": 61.89581822410369,
+      "actual_pilot_centerline_m": 64.04306611825075,
+      "reserved_haul_axis_m": 47.42763203066705,
+      "reserved_depot_perimeter_m": 36.42789984944995,
+      "reserved_quarry_ring_m": 247.3194570151121,
+      "reserved_cavern_approach_m": 37.489510597031966
+    },
+    "RearV4_67": {
+      "actual_pilot_ballast_m": 61.95280672066344,
+      "actual_pilot_centerline_m": 64.10633770315108,
+      "reserved_haul_axis_m": 47.74097170236836,
+      "reserved_depot_perimeter_m": 36.7409717006804,
+      "reserved_quarry_ring_m": 247.12312404337274,
+      "reserved_cavern_approach_m": 37.93459160213114
+    },
+    "RearV4_68": {
+      "actual_pilot_ballast_m": 62.0134711776769,
+      "actual_pilot_centerline_m": 64.17314975590932,
+      "reserved_haul_axis_m": 48.05523597424202,
+      "reserved_depot_perimeter_m": 37.05523597255297,
+      "reserved_quarry_ring_m": 246.9275527666395,
+      "reserved_cavern_approach_m": 38.380239632308005
+    },
+    "RearV4_69": {
+      "actual_pilot_ballast_m": 62.07780081833791,
+      "actual_pilot_centerline_m": 64.24349123046059,
+      "reserved_haul_axis_m": 48.36950024611758,
+      "reserved_depot_perimeter_m": 37.369500244425446,
+      "reserved_quarry_ring_m": 246.73274495317318,
+      "reserved_cavern_approach_m": 38.82644180082356
+    },
+    "RearV4_70_0": {
+      "actual_pilot_ballast_m": 62.849149386575014,
+      "actual_pilot_centerline_m": 65.01562630164491,
+      "reserved_haul_axis_m": 49.054367515892494,
+      "reserved_depot_perimeter_m": 38.054367514203456,
+      "reserved_quarry_ring_m": 247.40671150563895,
+      "reserved_cavern_approach_m": 39.27162116090945
+    },
+    "RearV4_70_1": {
+      "actual_pilot_ballast_m": 62.14578426070285,
+      "actual_pilot_centerline_m": 64.31735054681647,
+      "reserved_haul_axis_m": 48.68376451799202,
+      "reserved_depot_perimeter_m": 37.68376451629484,
+      "reserved_quarry_ring_m": 246.59490957411313,
+      "reserved_cavern_approach_m": 39.273185593193375
+    },
+    "RearV4_71_0": {
+      "actual_pilot_ballast_m": 62.98277047097039,
+      "actual_pilot_centerline_m": 65.15506096975868,
+      "reserved_haul_axis_m": 49.42494344983809,
+      "reserved_depot_perimeter_m": 38.42494344814672,
+      "reserved_quarry_ring_m": 247.26745491394496,
+      "reserved_cavern_approach_m": 39.74915032579768
+    },
+    "RearV4_71_1": {
+      "actual_pilot_ballast_m": 62.29783551478278,
+      "actual_pilot_centerline_m": 64.4753930775024,
+      "reserved_haul_axis_m": 49.077648878939854,
+      "reserved_depot_perimeter_m": 38.07764887724093,
+      "reserved_quarry_ring_m": 246.45807018502998,
+      "reserved_cavern_approach_m": 39.774152388450815
+    },
+    "RearV4_72_0": {
+      "actual_pilot_ballast_m": 63.120021057873196,
+      "actual_pilot_centerline_m": 65.2979797628939,
+      "reserved_haul_axis_m": 49.795519383787465,
+      "reserved_depot_perimeter_m": 38.79551938209008,
+      "reserved_quarry_ring_m": 247.1290972718016,
+      "reserved_cavern_approach_m": 40.19454950933747
+    },
+    "RearV4_72_1": {
+      "actual_pilot_ballast_m": 62.453847006268695,
+      "actual_pilot_centerline_m": 64.63723331982258,
+      "reserved_haul_axis_m": 49.47153323988728,
+      "reserved_depot_perimeter_m": 38.47153323818368,
+      "reserved_quarry_ring_m": 246.32222840635987,
+      "reserved_cavern_approach_m": 40.25455227404339
+    },
+    "RearV4_73_0": {
+      "actual_pilot_ballast_m": 63.26087752361953,
+      "actual_pilot_centerline_m": 65.4443598549352,
+      "reserved_haul_axis_m": 50.166095317732456,
+      "reserved_depot_perimeter_m": 39.16609531603417,
+      "reserved_quarry_ring_m": 246.99164005407619,
+      "reserved_cavern_approach_m": 40.638032361076014
+    },
+    "RearV4_73_1": {
+      "actual_pilot_ballast_m": 62.61378913262178,
+      "actual_pilot_centerline_m": 64.80284282028407,
+      "reserved_haul_axis_m": 49.86541760083436,
+      "reserved_depot_perimeter_m": 38.86541759912651,
+      "reserved_quarry_ring_m": 246.18738585020168,
+      "reserved_cavern_approach_m": 40.73473549289855
+    },
+    "RearV4_74_0": {
+      "actual_pilot_ballast_m": 63.405315836565805,
+      "actual_pilot_centerline_m": 65.59417807316002,
+      "reserved_haul_axis_m": 50.53667125167799,
+      "reserved_depot_perimeter_m": 39.53667124997437,
+      "reserved_quarry_ring_m": 246.85508472923894,
+      "reserved_cavern_approach_m": 41.08183059483783
+    },
+    "RearV4_74_1": {
+      "actual_pilot_ballast_m": 62.77763185094724,
+      "actual_pilot_centerline_m": 64.97219275618104,
+      "reserved_haul_axis_m": 50.25930196178259,
+      "reserved_depot_perimeter_m": 39.2593019600725,
+      "reserved_quarry_ring_m": 246.05354412023885,
+      "reserved_cavern_approach_m": 41.21518607015517
+    },
+    "RearSpur_F4_0": {
+      "actual_pilot_ballast_m": 76.37716166320071,
+      "actual_pilot_centerline_m": 78.23604788678009,
+      "reserved_haul_axis_m": 51.085046430190985,
+      "reserved_depot_perimeter_m": 41.399660714557996,
+      "reserved_quarry_ring_m": 268.06290009953494,
+      "reserved_cavern_approach_m": 27.05957656172525
+    },
+    "RearSpur_F4_1": {
+      "actual_pilot_ballast_m": 77.16620331517062,
+      "actual_pilot_centerline_m": 79.04070129223099,
+      "reserved_haul_axis_m": 52.18225087413128,
+      "reserved_depot_perimeter_m": 42.44049239641893,
+      "reserved_quarry_ring_m": 268.5490829783595,
+      "reserved_cavern_approach_m": 28.162657084887606
+    },
+    "RearSpur_F4_2": {
+      "actual_pilot_ballast_m": 77.46349118473924,
+      "actual_pilot_centerline_m": 79.3436731894457,
+      "reserved_haul_axis_m": 52.5929169005102,
+      "reserved_depot_perimeter_m": 42.83099058289989,
+      "reserved_quarry_ring_m": 268.7305956061461,
+      "reserved_cavern_approach_m": 28.574483689935505
+    },
+    "RearSpur_F4_3": {
+      "actual_pilot_ballast_m": 77.76222364510785,
+      "actual_pilot_centerline_m": 79.64801263605467,
+      "reserved_haul_axis_m": 53.0041264005643,
+      "reserved_depot_perimeter_m": 43.22248882753869,
+      "reserved_quarry_ring_m": 268.91210823393067,
+      "reserved_cavern_approach_m": 28.98631029498754
+    },
+    "RearSpur_F4_4": {
+      "actual_pilot_ballast_m": 78.06238411161453,
+      "actual_pilot_centerline_m": 79.95370401555239,
+      "reserved_haul_axis_m": 53.41586809036008,
+      "reserved_depot_perimeter_m": 43.614962969814385,
+      "reserved_quarry_ring_m": 269.0936208617172,
+      "reserved_cavern_approach_m": 29.398136900035453
+    },
+    "RearSpur_F4_5": {
+      "actual_pilot_ballast_m": 78.3639561750202,
+      "actual_pilot_centerline_m": 80.26073188050151,
+      "reserved_haul_axis_m": 53.82813098219041,
+      "reserved_depot_perimeter_m": 44.00838956387488,
+      "reserved_quarry_ring_m": 269.27513348950373,
+      "reserved_cavern_approach_m": 29.809963505083303
+    },
+    "RearSpur_F4_6": {
+      "actual_pilot_ballast_m": 78.66692360112629,
+      "actual_pilot_centerline_m": 80.56908095190529,
+      "reserved_haul_axis_m": 54.24090437540891,
+      "reserved_depot_perimeter_m": 44.402745854724586,
+      "reserved_quarry_ring_m": 269.4566461172884,
+      "reserved_cavern_approach_m": 30.22179011013541
+    },
+    "RearSpur_F4_7": {
+      "actual_pilot_ballast_m": 78.97127033031855,
+      "actual_pilot_centerline_m": 80.8787361185215,
+      "reserved_haul_axis_m": 54.654177847579405,
+      "reserved_depot_perimeter_m": 44.79800975523188,
+      "reserved_quarry_ring_m": 269.638158745075,
+      "reserved_cavern_approach_m": 30.63361671518333
+    },
+    "RearSpur_F5_0": {
+      "actual_pilot_ballast_m": 69.26356854376455,
+      "actual_pilot_centerline_m": 71.14399318865917,
+      "reserved_haul_axis_m": 45.23953799432889,
+      "reserved_depot_perimeter_m": 35.14910622178134,
+      "reserved_quarry_ring_m": 260.9418058652254,
+      "reserved_cavern_approach_m": 25.917109673708865
+    },
+    "RearSpur_F5_1": {
+      "actual_pilot_ballast_m": 69.81747052981463,
+      "actual_pilot_centerline_m": 71.71771485486342,
+      "reserved_haul_axis_m": 46.235505085942854,
+      "reserved_depot_perimeter_m": 36.07470520399678,
+      "reserved_quarry_ring_m": 261.13435575112237,
+      "reserved_cavern_approach_m": 27.103661953506318
+    },
+    "RearSpur_F5_2": {
+      "actual_pilot_ballast_m": 69.94708602271841,
+      "actual_pilot_centerline_m": 71.85178161768307,
+      "reserved_haul_axis_m": 46.465655124399824,
+      "reserved_depot_perimeter_m": 36.28946943328988,
+      "reserved_quarry_ring_m": 261.1789366855438,
+      "reserved_cavern_approach_m": 27.37641462641809
+    },
+    "RearSpur_F5_3": {
+      "actual_pilot_ballast_m": 70.07754757888652,
+      "actual_pilot_centerline_m": 71.98665570076471,
+      "reserved_haul_axis_m": 46.69624392112641,
+      "reserved_depot_perimeter_m": 36.50495565933552,
+      "reserved_quarry_ring_m": 261.2235176199655,
+      "reserved_cavern_approach_m": 27.64916729932986
+    },
+    "RearSpur_F5_4": {
+      "actual_pilot_ballast_m": 70.20885048187455,
+      "actual_pilot_centerline_m": 72.12233257486376,
+      "reserved_haul_axis_m": 46.927265741496875,
+      "reserved_depot_perimeter_m": 36.72115269498107,
+      "reserved_quarry_ring_m": 261.2680985543862,
+      "reserved_cavern_approach_m": 27.921919972246357
+    },
+    "RearSpur_F5_5": {
+      "actual_pilot_ballast_m": 70.34099002014898,
+      "actual_pilot_centerline_m": 72.25880771789292,
+      "reserved_haul_axis_m": 47.158714939888945,
+      "reserved_depot_perimeter_m": 36.938049547227514,
+      "reserved_quarry_ring_m": 261.31267948880776,
+      "reserved_cavern_approach_m": 28.194672645158107
+    },
+    "RearSpur_F5_6": {
+      "actual_pilot_ballast_m": 70.4739614876063,
+      "actual_pilot_centerline_m": 72.39607661535975,
+      "reserved_haul_axis_m": 47.3905859582324,
+      "reserved_depot_perimeter_m": 37.155635414106904,
+      "reserved_quarry_ring_m": 261.35726042322744,
+      "reserved_cavern_approach_m": 28.467425318074085
+    },
+    "Market_0": {
+      "actual_pilot_ballast_m": 149.78997941382156,
+      "actual_pilot_centerline_m": 151.70030977444998,
+      "reserved_haul_axis_m": 122.68520285975478,
+      "reserved_depot_perimeter_m": 114.11689262969797,
+      "reserved_quarry_ring_m": 336.2424115720836,
+      "reserved_cavern_approach_m": 76.24563858928931
+    },
+    "Market_1": {
+      "actual_pilot_ballast_m": 150.2776035734281,
+      "actual_pilot_centerline_m": 152.18711184772485,
+      "reserved_haul_axis_m": 123.1449461531657,
+      "reserved_depot_perimeter_m": 114.58682143870041,
+      "reserved_quarry_ring_m": 336.73741884161996,
+      "reserved_cavern_approach_m": 76.61275241433061
+    },
+    "Market_2": {
+      "actual_pilot_ballast_m": 150.76528648956526,
+      "actual_pilot_centerline_m": 152.6739771898561,
+      "reserved_haul_axis_m": 123.60496159592387,
+      "reserved_depot_perimeter_m": 115.0569651681953,
+      "reserved_quarry_ring_m": 337.23243078311606,
+      "reserved_cavern_approach_m": 76.98101970083886
+    },
+    "Market_3": {
+      "actual_pilot_ballast_m": 151.2530275938907,
+      "actual_pilot_centerline_m": 153.1609051974908,
+      "reserved_haul_axis_m": 124.06524630041272,
+      "reserved_depot_perimeter_m": 115.52732130314766,
+      "reserved_quarry_ring_m": 337.7274473763852,
+      "reserved_cavern_approach_m": 77.35042735851512
+    },
+    "Market_4": {
+      "actual_pilot_ballast_m": 151.7408263253019,
+      "actual_pilot_centerline_m": 153.6478952748473,
+      "reserved_haul_axis_m": 124.52579741806869,
+      "reserved_depot_perimeter_m": 115.99788736650183,
+      "reserved_quarry_ring_m": 338.2224686013608,
+      "reserved_cavern_approach_m": 77.72096245476727
+    },
+    "Market_5": {
+      "actual_pilot_ballast_m": 152.22868212981928,
+      "actual_pilot_centerline_m": 154.1349468335947,
+      "reserved_haul_axis_m": 124.98661213875022,
+      "reserved_depot_perimeter_m": 116.46866091848612,
+      "reserved_quarry_ring_m": 338.7174944380869,
+      "reserved_cavern_approach_m": 78.09261221323263
+    },
+    "Market_6": {
+      "actual_pilot_ballast_m": 152.71659446048204,
+      "actual_pilot_centerline_m": 154.62205929274566,
+      "reserved_haul_axis_m": 125.44768769012893,
+      "reserved_depot_perimeter_m": 116.93963955594273,
+      "reserved_quarry_ring_m": 339.2125248667264,
+      "reserved_cavern_approach_m": 78.46536401229999
+    },
+    "Market_7": {
+      "actual_pilot_ballast_m": 153.20456277722946,
+      "actual_pilot_centerline_m": 155.10923207853412,
+      "reserved_haul_axis_m": 125.9090213370751,
+      "reserved_depot_perimeter_m": 117.41082091165512,
+      "reserved_quarry_ring_m": 339.70755986755114,
+      "reserved_cavern_approach_m": 78.83920538360735
+    },
+    "Market_8": {
+      "actual_pilot_ballast_m": 153.70367331552055,
+      "actual_pilot_centerline_m": 155.60753361521523,
+      "reserved_haul_axis_m": 126.381102258619,
+      "reserved_depot_perimeter_m": 117.89291536076506,
+      "reserved_quarry_ring_m": 340.19135844061776,
+      "reserved_cavern_approach_m": 79.22266197563413
+    },
+    "Market_9": {
+      "actual_pilot_ballast_m": 154.28797021002237,
+      "actual_pilot_centerline_m": 156.19091525608965,
+      "reserved_haul_axis_m": 126.93461004826884,
+      "reserved_depot_perimeter_m": 118.45789548000351,
+      "reserved_quarry_ring_m": 340.5893855065744,
+      "reserved_cavern_approach_m": 79.67447881627179
+    },
+    "Market_10": {
+      "actual_pilot_ballast_m": 154.8904446814167,
+      "actual_pilot_centerline_m": 156.79259120578794,
+      "reserved_haul_axis_m": 127.50875564371773,
+      "reserved_depot_perimeter_m": 119.04284756044134,
+      "reserved_quarry_ring_m": 340.9709055831949,
+      "reserved_cavern_approach_m": 80.15012250423013
+    },
+    "Market_11": {
+      "actual_pilot_ballast_m": 155.49979326506042,
+      "actual_pilot_centerline_m": 157.40129587527215,
+      "reserved_haul_axis_m": 128.09327071015602,
+      "reserved_depot_perimeter_m": 119.63714189553312,
+      "reserved_quarry_ring_m": 341.3467917780797,
+      "reserved_cavern_approach_m": 80.64201756764194
+    },
+    "Market_12": {
+      "actual_pilot_ballast_m": 156.10803431105822,
+      "actual_pilot_centerline_m": 158.00905899354504,
+      "reserved_haul_axis_m": 128.6805473950224,
+      "reserved_depot_perimeter_m": 120.23302098888227,
+      "reserved_quarry_ring_m": 341.7240274908373,
+      "reserved_cavern_approach_m": 81.14382722255473
+    },
+    "Market_13": {
+      "actual_pilot_ballast_m": 156.71975295748982,
+      "actual_pilot_centerline_m": 158.6204570223096,
+      "reserved_haul_axis_m": 129.2748831030601,
+      "reserved_depot_perimeter_m": 120.83488040960937,
+      "reserved_quarry_ring_m": 342.0971447940891,
+      "reserved_cavern_approach_m": 81.65896283338697
+    },
+    "Market_14": {
+      "actual_pilot_ballast_m": 157.33134346036536,
+      "actual_pilot_centerline_m": 159.2319007050703,
+      "reserved_haul_axis_m": 129.8727922990928,
+      "reserved_depot_perimeter_m": 121.43918447905683,
+      "reserved_quarry_ring_m": 342.4687032676367,
+      "reserved_cavern_approach_m": 82.18438389090234
+    },
+    "Market_15": {
+      "actual_pilot_ballast_m": 157.86544468445354,
+      "actual_pilot_centerline_m": 159.80078068751246,
+      "reserved_haul_axis_m": 130.47436455900024,
+      "reserved_depot_perimeter_m": 122.04604549456674,
+      "reserved_quarry_ring_m": 342.8376058620017,
+      "reserved_cavern_approach_m": 82.71999431666022
+    },
+    "Market_16": {
+      "actual_pilot_ballast_m": 158.26525775007246,
+      "actual_pilot_centerline_m": 160.22469100263623,
+      "reserved_haul_axis_m": 131.0804219224305,
+      "reserved_depot_perimeter_m": 122.65630219043088,
+      "reserved_quarry_ring_m": 343.2021327608285,
+      "reserved_cavern_approach_m": 83.26642798669573
+    },
+    "Market_17": {
+      "actual_pilot_ballast_m": 158.64789180020094,
+      "actual_pilot_centerline_m": 160.60734596111664,
+      "reserved_haul_axis_m": 131.6866939528415,
+      "reserved_depot_perimeter_m": 123.2656633231876,
+      "reserved_quarry_ring_m": 343.56539150767185,
+      "reserved_cavern_approach_m": 83.81974222013383
+    },
+    "Market_18": {
+      "actual_pilot_ballast_m": 159.02670314683877,
+      "actual_pilot_centerline_m": 160.98626504135646,
+      "reserved_haul_axis_m": 132.2984400413577,
+      "reserved_depot_perimeter_m": 123.87943935101322,
+      "reserved_quarry_ring_m": 343.92157539216953,
+      "reserved_cavern_approach_m": 84.38456530920368
+    },
+    "Market_19": {
+      "actual_pilot_ballast_m": 159.40945489848338,
+      "actual_pilot_centerline_m": 161.3692181288178,
+      "reserved_haul_axis_m": 132.90693196805998,
+      "reserved_depot_perimeter_m": 124.4394956876665,
+      "reserved_quarry_ring_m": 344.27778294255705,
+      "reserved_cavern_approach_m": 84.95282620440483
+    },
+    "Market_20": {
+      "actual_pilot_ballast_m": 159.78547843123732,
+      "actual_pilot_centerline_m": 161.74552364179306,
+      "reserved_haul_axis_m": 133.52073722119044,
+      "reserved_depot_perimeter_m": 124.87495741247764,
+      "reserved_quarry_ring_m": 344.62435933058237,
+      "reserved_cavern_approach_m": 85.53340895996517
+    },
+    "Market_21": {
+      "actual_pilot_ballast_m": 160.1668767777885,
+      "actual_pilot_centerline_m": 162.12730119858045,
+      "reserved_haul_axis_m": 134.04849346618616,
+      "reserved_depot_perimeter_m": 125.2598534311268,
+      "reserved_quarry_ring_m": 344.97213506754065,
+      "reserved_cavern_approach_m": 86.11389003414467
+    },
+    "Market_22": {
+      "actual_pilot_ballast_m": 160.5387246612161,
+      "actual_pilot_centerline_m": 162.49960038595358,
+      "reserved_haul_axis_m": 134.45043120728187,
+      "reserved_depot_perimeter_m": 125.63661221461248,
+      "reserved_quarry_ring_m": 345.3078902012067,
+      "reserved_cavern_approach_m": 86.70761197737264
+    },
+    "Market_23": {
+      "actual_pilot_ballast_m": 160.916441680703,
+      "actual_pilot_centerline_m": 162.87786957858694,
+      "reserved_haul_axis_m": 134.8355361282788,
+      "reserved_depot_perimeter_m": 126.02104275999088,
+      "reserved_quarry_ring_m": 345.6451141302137,
+      "reserved_cavern_approach_m": 87.29850976937638
+    },
+    "Market_24": {
+      "actual_pilot_ballast_m": 161.28448117483507,
+      "actual_pilot_centerline_m": 163.24652814891866,
+      "reserved_haul_axis_m": 135.21283182138612,
+      "reserved_depot_perimeter_m": 126.39712179371244,
+      "reserved_quarry_ring_m": 345.97035227042466,
+      "reserved_cavern_approach_m": 87.90103519253968
+    },
+    "Market_25": {
+      "actual_pilot_ballast_m": 161.65606244510784,
+      "actual_pilot_centerline_m": 163.61882654822904,
+      "reserved_haul_axis_m": 135.59609670222517,
+      "reserved_depot_perimeter_m": 126.77852448616261,
+      "reserved_quarry_ring_m": 346.2948938647739,
+      "reserved_cavern_approach_m": 88.50082659157567
+    },
+    "Market_26": {
+      "actual_pilot_ballast_m": 162.0193366294435,
+      "actual_pilot_centerline_m": 163.9828839795434,
+      "reserved_haul_axis_m": 135.97288909163024,
+      "reserved_depot_perimeter_m": 127.15292959142619,
+      "reserved_quarry_ring_m": 346.60872588843586,
+      "reserved_cavern_approach_m": 89.10910481474244
+    },
+    "Market_27": {
+      "actual_pilot_ballast_m": 162.42454954384587,
+      "actual_pilot_centerline_m": 164.38908054880463,
+      "reserved_haul_axis_m": 136.39598856558703,
+      "reserved_depot_perimeter_m": 127.57260999253478,
+      "reserved_quarry_ring_m": 346.9541349361595,
+      "reserved_cavern_approach_m": 89.67177501120763
+    },
+    "Market_28": {
+      "actual_pilot_ballast_m": 162.8897127729664,
+      "actual_pilot_centerline_m": 164.85544227803632,
+      "reserved_haul_axis_m": 136.88350558539605,
+      "reserved_depot_perimeter_m": 128.0557134711605,
+      "reserved_quarry_ring_m": 347.3475613338024,
+      "reserved_cavern_approach_m": 90.16940511271456
+    },
+    "Market_29": {
+      "actual_pilot_ballast_m": 163.3579342129823,
+      "actual_pilot_centerline_m": 165.3248642004659,
+      "reserved_haul_axis_m": 137.37417699053356,
+      "reserved_depot_perimeter_m": 128.5419568553331,
+      "reserved_quarry_ring_m": 347.7435472749212,
+      "reserved_cavern_approach_m": 90.66389286155741
+    },
+    "Market_30": {
+      "actual_pilot_ballast_m": 163.82632293052274,
+      "actual_pilot_centerline_m": 165.79444462540752,
+      "reserved_haul_axis_m": 137.86488924884642,
+      "reserved_depot_perimeter_m": 129.0282763662686,
+      "reserved_quarry_ring_m": 348.1397868755697,
+      "reserved_cavern_approach_m": 91.15839966097303
+    },
+    "Market_31": {
+      "actual_pilot_ballast_m": 164.2948774949117,
+      "actual_pilot_centerline_m": 166.2641822098837,
+      "reserved_haul_axis_m": 138.35564194371602,
+      "reserved_depot_perimeter_m": 129.5146711782902,
+      "reserved_quarry_ring_m": 348.536279285254,
+      "reserved_cavern_approach_m": 91.65292525783575
+    },
+    "Hauliers_0": {
+      "actual_pilot_ballast_m": 139.85078640675232,
+      "actual_pilot_centerline_m": 141.89615201911533,
+      "reserved_haul_axis_m": 116.49975058766222,
+      "reserved_depot_perimeter_m": 106.94842293841529,
+      "reserved_quarry_ring_m": 322.06881093320766,
+      "reserved_cavern_approach_m": 77.32690014908923
+    },
+    "Hauliers_1": {
+      "actual_pilot_ballast_m": 140.00192164520476,
+      "actual_pilot_centerline_m": 142.05085426042248,
+      "reserved_haul_axis_m": 116.75483850296227,
+      "reserved_depot_perimeter_m": 107.18239205972114,
+      "reserved_quarry_ring_m": 322.037511570472,
+      "reserved_cavern_approach_m": 77.73042378433902
+    },
+    "Hauliers_2": {
+      "actual_pilot_ballast_m": 140.15466859938053,
+      "actual_pilot_centerline_m": 142.207137283924,
+      "reserved_haul_axis_m": 117.01141946106543,
+      "reserved_depot_perimeter_m": 107.4180867928853,
+      "reserved_quarry_ring_m": 322.0069675291314,
+      "reserved_cavern_approach_m": 78.13482273683988
+    },
+    "Hauliers_3": {
+      "actual_pilot_ballast_m": 140.30902200551532,
+      "actual_pilot_centerline_m": 142.3649958836501,
+      "reserved_haul_axis_m": 117.26948413883237,
+      "reserved_depot_perimeter_m": 107.65549630707861,
+      "reserved_quarry_ring_m": 321.9771790202106,
+      "reserved_cavern_approach_m": 78.54008622994601
+    },
+    "Hauliers_4": {
+      "actual_pilot_ballast_m": 140.46497656773988,
+      "actual_pilot_centerline_m": 142.52442482432315,
+      "reserved_haul_axis_m": 117.52902323733899,
+      "reserved_depot_perimeter_m": 107.89460978410459,
+      "reserved_quarry_ring_m": 321.94814624959145,
+      "reserved_cavern_approach_m": 78.94620364071042
+    },
+    "Hauliers_5": {
+      "actual_pilot_ballast_m": 140.6225269588652,
+      "actual_pilot_centerline_m": 142.68541884210205,
+      "reserved_haul_axis_m": 117.7900274827409,
+      "reserved_depot_perimeter_m": 108.1354164199072,
+      "reserved_quarry_ring_m": 321.9196760106141,
+      "reserved_cavern_approach_m": 79.35316449767565
+    },
+    "Hauliers_6": {
+      "actual_pilot_ballast_m": 140.78166782115983,
+      "actual_pilot_centerline_m": 142.8479726453183,
+      "reserved_haul_axis_m": 118.05248762710896,
+      "reserved_depot_perimeter_m": 108.37790542603938,
+      "reserved_quarry_ring_m": 321.8912364126075,
+      "reserved_cavern_approach_m": 79.76095847868051
+    },
+    "Hauliers_7": {
+      "actual_pilot_ballast_m": 140.94239376712574,
+      "actual_pilot_centerline_m": 143.01208091521022,
+      "reserved_haul_axis_m": 118.31639444924315,
+      "reserved_depot_perimeter_m": 108.62206603109965,
+      "reserved_quarry_ring_m": 321.8627968146008,
+      "reserved_cavern_approach_m": 80.16957540869063
+    },
+    "Hauliers_8": {
+      "actual_pilot_ballast_m": 141.10469938027285,
+      "actual_pilot_centerline_m": 143.17773830665573,
+      "reserved_haul_axis_m": 118.58173875546576,
+      "reserved_depot_perimeter_m": 108.86788748213753,
+      "reserved_quarry_ring_m": 321.8343572165942,
+      "reserved_cavern_approach_m": 80.57900525765415
+    },
+    "Hauliers_9": {
+      "actual_pilot_ballast_m": 141.26857921589067,
+      "actual_pilot_centerline_m": 143.34493944890167,
+      "reserved_haul_axis_m": 118.84851138039242,
+      "reserved_depot_perimeter_m": 109.11535904602606,
+      "reserved_quarry_ring_m": 321.8059176185864,
+      "reserved_cavern_approach_m": 80.989238138381
+    },
+    "Hauliers_10": {
+      "actual_pilot_ballast_m": 141.43402780181572,
+      "actual_pilot_centerline_m": 143.51367894628925,
+      "reserved_haul_axis_m": 119.1167031876803,
+      "reserved_depot_perimeter_m": 109.3644700108011,
+      "reserved_quarry_ring_m": 321.7774780205798,
+      "reserved_cavern_approach_m": 81.40026430444541
+    },
+    "Hauliers_11": {
+      "actual_pilot_ballast_m": 141.6010396392026,
+      "actual_pilot_centerline_m": 143.68395137898224,
+      "reserved_haul_axis_m": 119.38630507076121,
+      "reserved_depot_perimeter_m": 109.61520968697472,
+      "reserved_quarry_ring_m": 321.74903842257316,
+      "reserved_cavern_approach_m": 81.81207414811786
+    },
+    "Hauliers_12": {
+      "actual_pilot_ballast_m": 141.76960920328034,
+      "actual_pilot_centerline_m": 143.85575130368068,
+      "reserved_haul_axis_m": 119.65730795354266,
+      "reserved_depot_perimeter_m": 109.86756740880557,
+      "reserved_quarry_ring_m": 321.7205988245665,
+      "reserved_cavern_approach_m": 82.22465819831268
+    },
+    "Hauliers_13": {
+      "actual_pilot_ballast_m": 141.93973094411638,
+      "actual_pilot_centerline_m": 144.0290732543421,
+      "reserved_haul_axis_m": 119.9297027910986,
+      "reserved_depot_perimeter_m": 110.12153253554835,
+      "reserved_quarry_ring_m": 321.6921592265598,
+      "reserved_cavern_approach_m": 82.63800711856881
+    },
+    "Hauliers_14": {
+      "actual_pilot_ballast_m": 142.11139928737245,
+      "actual_pilot_centerline_m": 144.2039117428941,
+      "reserved_haul_axis_m": 120.20348057033506,
+      "reserved_depot_perimeter_m": 110.37709445266715,
+      "reserved_quarry_ring_m": 321.6637196285532,
+      "reserved_cavern_approach_m": 83.05211170505164
+    },
+    "Hauliers_15": {
+      "actual_pilot_ballast_m": 142.2834277622202,
+      "actual_pilot_centerline_m": 144.3790591438226,
+      "reserved_haul_axis_m": 120.47675904729017,
+      "reserved_depot_perimeter_m": 110.63249098480563,
+      "reserved_quarry_ring_m": 321.63502126741776,
+      "reserved_cavern_approach_m": 83.46414190929048
+    },
+    "Hauliers_16": {
+      "actual_pilot_ballast_m": 142.4336598023279,
+      "actual_pilot_centerline_m": 144.53196370987544,
+      "reserved_haul_axis_m": 120.71437815503029,
+      "reserved_depot_perimeter_m": 110.85482132696187,
+      "reserved_quarry_ring_m": 321.60145573477115,
+      "reserved_cavern_approach_m": 83.82116429956608
+    },
+    "Hauliers_17": {
+      "actual_pilot_ballast_m": 142.56238835412356,
+      "actual_pilot_centerline_m": 144.66305897711408,
+      "reserved_haul_axis_m": 120.92115439358511,
+      "reserved_depot_perimeter_m": 111.04802851305294,
+      "reserved_quarry_ring_m": 321.5583083145547,
+      "reserved_cavern_approach_m": 84.13514415704776
+    },
+    "Hauliers_18": {
+      "actual_pilot_ballast_m": 142.68219617514956,
+      "actual_pilot_centerline_m": 144.78527969070785,
+      "reserved_haul_axis_m": 121.12136573002036,
+      "reserved_depot_perimeter_m": 111.23431646003664,
+      "reserved_quarry_ring_m": 321.5031145368093,
+      "reserved_cavern_approach_m": 84.44725284203479
+    },
+    "Hauliers_19": {
+      "actual_pilot_ballast_m": 142.79006717567432,
+      "actual_pilot_centerline_m": 144.89552573104106,
+      "reserved_haul_axis_m": 121.30917864616114,
+      "reserved_depot_perimeter_m": 111.40834820717707,
+      "reserved_quarry_ring_m": 321.4369337922327,
+      "reserved_cavern_approach_m": 84.74758136833364
+    },
+    "Hauliers_20": {
+      "actual_pilot_ballast_m": 142.8888529394801,
+      "actual_pilot_centerline_m": 144.99674009995823,
+      "reserved_haul_axis_m": 121.49057051992362,
+      "reserved_depot_perimeter_m": 111.57556160729177,
+      "reserved_quarry_ring_m": 321.3586896259283,
+      "reserved_cavern_approach_m": 85.04666291852945
+    },
+    "Hauliers_21": {
+      "actual_pilot_ballast_m": 142.9756713828339,
+      "actual_pilot_centerline_m": 145.08593431286525,
+      "reserved_haul_axis_m": 121.65901372627904,
+      "reserved_depot_perimeter_m": 111.73006411550473,
+      "reserved_quarry_ring_m": 321.27034411872006,
+      "reserved_cavern_approach_m": 85.33258790816629
+    },
+    "Hauliers_22": {
+      "actual_pilot_ballast_m": 143.05288858714485,
+      "actual_pilot_centerline_m": 145.16558117282355,
+      "reserved_haul_axis_m": 121.82059160931911,
+      "reserved_depot_perimeter_m": 111.8773018489001,
+      "reserved_quarry_ring_m": 321.16946996873105,
+      "reserved_cavern_approach_m": 85.61697517024454
+    },
+    "Hauliers_23": {
+      "actual_pilot_ballast_m": 143.11863648008722,
+      "actual_pilot_centerline_m": 145.23370849286437,
+      "reserved_haul_axis_m": 121.96979669789638,
+      "reserved_depot_perimeter_m": 112.01239555622206,
+      "reserved_quarry_ring_m": 321.0589999872245,
+      "reserved_cavern_approach_m": 85.88883411087147
+    },
+    "Hauliers_24": {
+      "actual_pilot_ballast_m": 143.17405743586448,
+      "actual_pilot_centerline_m": 145.29154620653026,
+      "reserved_haul_axis_m": 122.11088222359413,
+      "reserved_depot_perimeter_m": 112.13907031435667,
+      "reserved_quarry_ring_m": 320.9361079162895,
+      "reserved_cavern_approach_m": 86.15714334699133
+    },
+    "Hauliers_25": {
+      "actual_pilot_ballast_m": 143.21843006499174,
+      "actual_pilot_centerline_m": 145.33829385458554,
+      "reserved_haul_axis_m": 122.24030640191594,
+      "reserved_depot_perimeter_m": 112.25426645458039,
+      "reserved_quarry_ring_m": 320.80378570956134,
+      "reserved_cavern_approach_m": 86.41403319425365
+    },
+    "Hauliers_26": {
+      "actual_pilot_ballast_m": 143.25199859605402,
+      "actual_pilot_centerline_m": 145.37425842116448,
+      "reserved_haul_axis_m": 122.36058925448859,
+      "reserved_depot_perimeter_m": 112.3601220260408,
+      "reserved_quarry_ring_m": 320.6594155936574,
+      "reserved_cavern_approach_m": 86.66554534794803
+    },
+    "Hauliers_27": {
+      "actual_pilot_ballast_m": 143.2747549836147,
+      "actual_pilot_centerline_m": 145.399377628005,
+      "reserved_haul_axis_m": 122.46974868968834,
+      "reserved_depot_perimeter_m": 112.45498917200537,
+      "reserved_quarry_ring_m": 320.50559198879256,
+      "reserved_cavern_approach_m": 86.90661512360866
+    },
+    "Hauliers_28": {
+      "actual_pilot_ballast_m": 143.2855562645323,
+      "actual_pilot_centerline_m": 145.413470808115,
+      "reserved_haul_axis_m": 122.56898292877335,
+      "reserved_depot_perimeter_m": 112.53983122812241,
+      "reserved_quarry_ring_m": 320.34035795261303,
+      "reserved_cavern_approach_m": 87.14067463651746
+    },
+    "Hauliers_29": {
+      "actual_pilot_ballast_m": 143.27222091137958,
+      "actual_pilot_centerline_m": 145.4045890574331,
+      "reserved_haul_axis_m": 122.65745349875081,
+      "reserved_depot_perimeter_m": 112.61399590815724,
+      "reserved_quarry_ring_m": 320.16546205751865,
+      "reserved_cavern_approach_m": 87.36512619356853
+    },
+    "Hauliers_30": {
+      "actual_pilot_ballast_m": 143.24800358110082,
+      "actual_pilot_centerline_m": 145.3826816608958,
+      "reserved_haul_axis_m": 122.73545703597838,
+      "reserved_depot_perimeter_m": 112.67769140144038,
+      "reserved_quarry_ring_m": 319.98005051205087,
+      "reserved_cavern_approach_m": 87.58114052690553
+    },
+    "Hauliers_31": {
+      "actual_pilot_ballast_m": 143.21292800251632,
+      "actual_pilot_centerline_m": 145.34989738842074,
+      "reserved_haul_axis_m": 122.80287504988496,
+      "reserved_depot_perimeter_m": 112.73083870522929,
+      "reserved_quarry_ring_m": 319.784589215848,
+      "reserved_cavern_approach_m": 87.78822924549706
+    },
+    "Hauliers_32": {
+      "actual_pilot_ballast_m": 143.16700339333454,
+      "actual_pilot_centerline_m": 145.306236635346,
+      "reserved_haul_axis_m": 122.85952910010988,
+      "reserved_depot_perimeter_m": 112.77331526399047,
+      "reserved_quarry_ring_m": 319.579756711473,
+      "reserved_cavern_approach_m": 87.98566834291684
+    },
+    "Hauliers_33": {
+      "actual_pilot_ballast_m": 143.11018295852858,
+      "actual_pilot_centerline_m": 145.25166961817595,
+      "reserved_haul_axis_m": 122.90559199309769,
+      "reserved_depot_perimeter_m": 112.80518944186807,
+      "reserved_quarry_ring_m": 319.36431397516355,
+      "reserved_cavern_approach_m": 88.17470377175476
+    },
+    "Hauliers_34": {
+      "actual_pilot_ballast_m": 143.04279669178504,
+      "actual_pilot_centerline_m": 145.186495056631,
+      "reserved_haul_axis_m": 122.9408405053214,
+      "reserved_depot_perimeter_m": 112.82643476461357,
+      "reserved_quarry_ring_m": 319.14088486862113,
+      "reserved_cavern_approach_m": 88.3530994785565
+    },
+    "Hauliers_35": {
+      "actual_pilot_ballast_m": 142.96429185762892,
+      "actual_pilot_centerline_m": 145.1101994810985,
+      "reserved_haul_axis_m": 122.96530751148339,
+      "reserved_depot_perimeter_m": 112.83468984429344,
+      "reserved_quarry_ring_m": 318.906120798142,
+      "reserved_cavern_approach_m": 88.52344593454865
+    },
+    "Hauliers_36": {
+      "actual_pilot_ballast_m": 142.87575355452128,
+      "actual_pilot_centerline_m": 145.02381506022155,
+      "reserved_haul_axis_m": 122.97915658339159,
+      "reserved_depot_perimeter_m": 112.82045935092778,
+      "reserved_quarry_ring_m": 318.6649847313851,
+      "reserved_cavern_approach_m": 88.68239138599188
+    },
+    "Hauliers_37": {
+      "actual_pilot_ballast_m": 142.77569042685317,
+      "actual_pilot_centerline_m": 144.92591106897004,
+      "reserved_haul_axis_m": 122.96971115311007,
+      "reserved_depot_perimeter_m": 112.79578622173277,
+      "reserved_quarry_ring_m": 318.41163442472435,
+      "reserved_cavern_approach_m": 88.83346852301024
+    },
+    "Hauliers_38": {
+      "actual_pilot_ballast_m": 142.66637294824972,
+      "actual_pilot_centerline_m": 144.8186843711197,
+      "reserved_haul_axis_m": 122.9476740951662,
+      "reserved_depot_perimeter_m": 112.76037976659603,
+      "reserved_quarry_ring_m": 318.1537436134688,
+      "reserved_cavern_approach_m": 88.97261751244923
+    },
+    "Hauliers_39": {
+      "actual_pilot_ballast_m": 142.5449521505929,
+      "actual_pilot_centerline_m": 144.6993666688648,
+      "reserved_haul_axis_m": 122.91500618320805,
+      "reserved_depot_perimeter_m": 112.71420733785213,
+      "reserved_quarry_ring_m": 317.88264346324326,
+      "reserved_cavern_approach_m": 89.10388670443582
+    },
+    "Hauliers_40": {
+      "actual_pilot_ballast_m": 142.41526697993183,
+      "actual_pilot_centerline_m": 144.57170478875867,
+      "reserved_haul_axis_m": 122.87168278667193,
+      "reserved_depot_perimeter_m": 112.65782516994553,
+      "reserved_quarry_ring_m": 317.60894904481654,
+      "reserved_cavern_approach_m": 89.22297420835258
+    },
+    "Hauliers_41": {
+      "actual_pilot_ballast_m": 142.27298427005985,
+      "actual_pilot_centerline_m": 144.43145851303112,
+      "reserved_haul_axis_m": 122.81727931184483,
+      "reserved_depot_perimeter_m": 112.5902212246094,
+      "reserved_quarry_ring_m": 317.32160759152646,
+      "reserved_cavern_approach_m": 89.33373405174339
+    },
+    "Hauliers_42": {
+      "actual_pilot_ballast_m": 142.12284809060458,
+      "actual_pilot_centerline_m": 144.28328330038005,
+      "reserved_haul_axis_m": 122.7527413713712,
+      "reserved_depot_perimeter_m": 112.51290522236863,
+      "reserved_quarry_ring_m": 317.03188966969554,
+      "reserved_cavern_approach_m": 89.43284219667419
+    },
+    "Hauliers_43": {
+      "actual_pilot_ballast_m": 141.9602075187837,
+      "actual_pilot_centerline_m": 144.12260831253897,
+      "reserved_haul_axis_m": 122.6768561397528,
+      "reserved_depot_perimeter_m": 112.42415359570545,
+      "reserved_quarry_ring_m": 316.7293580775464,
+      "reserved_cavern_approach_m": 89.52289802021248
+    },
+    "Hauliers_44": {
+      "actual_pilot_ballast_m": 141.7702560980738,
+      "actual_pilot_centerline_m": 143.93488732505176,
+      "reserved_haul_axis_m": 122.58627338115573,
+      "reserved_depot_perimeter_m": 112.31897022458627,
+      "reserved_quarry_ring_m": 316.3796795085979,
+      "reserved_cavern_approach_m": 89.61321812219825
+    },
+    "Hauliers_45": {
+      "actual_pilot_ballast_m": 141.5583616191364,
+      "actual_pilot_centerline_m": 143.72548942402645,
+      "reserved_haul_axis_m": 122.4865865437441,
+      "reserved_depot_perimeter_m": 112.20299593904464,
+      "reserved_quarry_ring_m": 315.98690068982035,
+      "reserved_cavern_approach_m": 89.70915051346053
+    },
+    "Hauliers_46": {
+      "actual_pilot_ballast_m": 141.34790919771214,
+      "actual_pilot_centerline_m": 143.5175191088749,
+      "reserved_haul_axis_m": 122.38875963791668,
+      "reserved_depot_perimeter_m": 112.08903108194203,
+      "reserved_quarry_ring_m": 315.5944155791496,
+      "reserved_cavern_approach_m": 89.80726426678089
+    },
+    "Hauliers_47": {
+      "actual_pilot_ballast_m": 141.13890528456173,
+      "actual_pilot_centerline_m": 143.3109825946564,
+      "reserved_haul_axis_m": 122.29279691842217,
+      "reserved_depot_perimeter_m": 111.97708152632886,
+      "reserved_quarry_ring_m": 315.2022252532566,
+      "reserved_cavern_approach_m": 89.90755354030239
+    },
+    "Hauliers_48": {
+      "actual_pilot_ballast_m": 140.93135632418375,
+      "actual_pilot_centerline_m": 143.10588608934054,
+      "reserved_haul_axis_m": 122.19870257155603,
+      "reserved_depot_perimeter_m": 111.86715306371046,
+      "reserved_quarry_ring_m": 314.8103307932608,
+      "reserved_cavern_approach_m": 90.01001238415986
+    },
+    "Hauliers_49": {
+      "actual_pilot_ballast_m": 140.7252687540973,
+      "actual_pilot_centerline_m": 142.90223579312539,
+      "reserved_haul_axis_m": 122.10648071427971,
+      "reserved_depot_perimeter_m": 111.75925140264131,
+      "reserved_quarry_ring_m": 314.4187332847589,
+      "reserved_cavern_approach_m": 90.11463474217155
+    },
+    "Hauliers_50": {
+      "actual_pilot_ballast_m": 140.52064900412876,
+      "actual_pilot_centerline_m": 142.7000378977612,
+      "reserved_haul_axis_m": 122.01613539337907,
+      "reserved_depot_perimeter_m": 111.65338216735769,
+      "reserved_quarry_ring_m": 314.0274338178309,
+      "reserved_cavern_approach_m": 90.22141445349669
+    },
+    "Hauliers_51": {
+      "actual_pilot_ballast_m": 140.3175034956773,
+      "actual_pilot_centerline_m": 142.49929858585335,
+      "reserved_haul_axis_m": 121.92767058460454,
+      "reserved_depot_perimeter_m": 111.54955089639478,
+      "reserved_quarry_ring_m": 313.6364334870662,
+      "reserved_cavern_approach_m": 90.33034525436511
+    },
+    "Hauliers_52": {
+      "actual_pilot_ballast_m": 140.11583864098625,
+      "actual_pilot_centerline_m": 142.3000240301719,
+      "reserved_haul_axis_m": 121.84109019184532,
+      "reserved_depot_perimeter_m": 111.44776304123835,
+      "reserved_quarry_ring_m": 313.2457333915809,
+      "reserved_cavern_approach_m": 90.44142077977222
+    },
+    "Hauliers_53": {
+      "actual_pilot_ballast_m": 139.9156608423951,
+      "actual_pilot_centerline_m": 142.1022203929431,
+      "reserved_haul_axis_m": 121.75639804630524,
+      "reserved_depot_perimeter_m": 111.34802396497936,
+      "reserved_quarry_ring_m": 312.85533463502486,
+      "reserved_cavern_approach_m": 90.55463456522726
+    },
+    "Hauliers_54": {
+      "actual_pilot_ballast_m": 139.71697649158696,
+      "actual_pilot_centerline_m": 141.9058938251366,
+      "reserved_haul_axis_m": 121.67359790568086,
+      "reserved_depot_perimeter_m": 111.25033894097487,
+      "reserved_quarry_ring_m": 312.4652383256128,
+      "reserved_cavern_approach_m": 90.66998004850937
+    },
+    "Hauliers_55": {
+      "actual_pilot_ballast_m": 139.51979196883494,
+      "actual_pilot_centerline_m": 141.71105046575263,
+      "reserved_haul_axis_m": 121.5926934533753,
+      "reserved_depot_perimeter_m": 111.15471315154468,
+      "reserved_quarry_ring_m": 312.07544557613016,
+      "reserved_cavern_approach_m": 90.78745057141066
+    },
+    "Hauliers_56": {
+      "actual_pilot_ballast_m": 139.32411364222838,
+      "actual_pilot_centerline_m": 141.51769644109004,
+      "reserved_haul_axis_m": 121.51368829769434,
+      "reserved_depot_perimeter_m": 111.06115168665532,
+      "reserved_quarry_ring_m": 311.685957503961,
+      "reserved_cavern_approach_m": 90.9070393815395
+    },
+    "Hauliers_57": {
+      "actual_pilot_ballast_m": 139.12994786690587,
+      "actual_pilot_centerline_m": 141.32583786402165,
+      "reserved_haul_axis_m": 121.4365859710866,
+      "reserved_depot_perimeter_m": 110.96965954264924,
+      "reserved_quarry_ring_m": 311.2967752310949,
+      "reserved_cavern_approach_m": 91.02873963408175
+    },
+    "Hauliers_58": {
+      "actual_pilot_ballast_m": 138.93730098426514,
+      "actual_pilot_centerline_m": 141.13548083324721,
+      "reserved_haul_axis_m": 121.36138992936397,
+      "reserved_depot_perimeter_m": 110.88024162095961,
+      "reserved_quarry_ring_m": 310.9078998841542,
+      "reserved_cavern_approach_m": 91.15254439362771
+    },
+    "Hauliers_59": {
+      "actual_pilot_ballast_m": 138.74617932118625,
+      "actual_pilot_centerline_m": 140.9466314325611,
+      "reserved_haul_axis_m": 121.28810355097286,
+      "reserved_depot_perimeter_m": 110.79290272687803,
+      "reserved_quarry_ring_m": 310.5193325944051,
+      "reserved_cavern_approach_m": 91.27844663595295
+    },
+    "Hauliers_60": {
+      "actual_pilot_ballast_m": 138.5565891892207,
+      "actual_pilot_centerline_m": 140.7592957300858,
+      "reserved_haul_axis_m": 121.21673013623582,
+      "reserved_depot_perimeter_m": 110.70764756829834,
+      "reserved_quarry_ring_m": 310.13107449777937,
+      "reserved_cavern_approach_m": 91.40643924986736
+    },
+    "Hauliers_61": {
+      "actual_pilot_ballast_m": 138.36853688380174,
+      "actual_pilot_centerline_m": 140.5734797775282,
+      "reserved_haul_axis_m": 121.14727290665185,
+      "reserved_depot_perimeter_m": 110.6244807545221,
+      "reserved_quarry_ring_m": 309.74311592779765,
+      "reserved_cavern_approach_m": 91.53651503900801
+    },
+    "Hauliers_62": {
+      "actual_pilot_ballast_m": 138.18202868342456,
+      "actual_pilot_centerline_m": 140.38918960940592,
+      "reserved_haul_axis_m": 121.07973500417103,
+      "reserved_depot_perimeter_m": 110.54340679504485,
+      "reserved_quarry_ring_m": 309.3552416754977,
+      "reserved_cavern_approach_m": 91.66866672370399
+    },
+    "Hauliers_63": {
+      "actual_pilot_ballast_m": 137.99707084883858,
+      "actual_pilot_centerline_m": 140.20643124228707,
+      "reserved_haul_axis_m": 121.01411949052022,
+      "reserved_depot_perimeter_m": 110.46443009839696,
+      "reserved_quarry_ring_m": 308.9673674231965,
+      "reserved_cavern_approach_m": 91.80288694278521
+    },
+    "Hauliers_64": {
+      "actual_pilot_ballast_m": 137.81366962221452,
+      "actual_pilot_centerline_m": 140.0252106740051,
+      "reserved_haul_axis_m": 120.95042934650783,
+      "reserved_depot_perimeter_m": 110.3875549709707,
+      "reserved_quarry_ring_m": 308.5794931708954,
+      "reserved_cavern_approach_m": 91.93916825545514
+    },
+    "Hauliers_65": {
+      "actual_pilot_ballast_m": 137.63183122632847,
+      "actual_pilot_centerline_m": 139.84553388289177,
+      "reserved_haul_axis_m": 120.88866747138441,
+      "reserved_depot_perimeter_m": 110.31278561590747,
+      "reserved_quarry_ring_m": 308.19161891859426,
+      "reserved_cavern_approach_m": 92.07750314310867
+    },
+    "Hauliers_66": {
+      "actual_pilot_ballast_m": 137.46405550677414,
+      "actual_pilot_centerline_m": 139.67966848258104,
+      "reserved_haul_axis_m": 120.82843197892132,
+      "reserved_depot_perimeter_m": 110.24106540152347,
+      "reserved_quarry_ring_m": 307.8398333265215,
+      "reserved_cavern_approach_m": 92.20359774332827
+    },
+    "Hauliers_67": {
+      "actual_pilot_ballast_m": 137.3081582899767,
+      "actual_pilot_centerline_m": 139.52538494425232,
+      "reserved_haul_axis_m": 120.7647196932891,
+      "reserved_depot_perimeter_m": 110.16760786657252,
+      "reserved_quarry_ring_m": 307.52826981167146,
+      "reserved_cavern_approach_m": 92.30995714095317
+    },
+    "Hauliers_68": {
+      "actual_pilot_ballast_m": 137.14396873072644,
+      "actual_pilot_centerline_m": 139.36275561812593,
+      "reserved_haul_axis_m": 120.69089259824452,
+      "reserved_depot_perimeter_m": 110.0843162689792,
+      "reserved_quarry_ring_m": 307.2135162402655,
+      "reserved_cavern_approach_m": 92.40522075823608
+    },
+    "Hauliers_69": {
+      "actual_pilot_ballast_m": 136.96864483430227,
+      "actual_pilot_centerline_m": 139.18897342604913,
+      "reserved_haul_axis_m": 120.60607443531624,
+      "reserved_depot_perimeter_m": 109.9901076306215,
+      "reserved_quarry_ring_m": 306.88937515378774,
+      "reserved_cavern_approach_m": 92.49067235632239
+    },
+    "Hauliers_70": {
+      "actual_pilot_ballast_m": 136.78521711454042,
+      "actual_pilot_centerline_m": 139.00703600385728,
+      "reserved_haul_axis_m": 120.511357256195,
+      "reserved_depot_perimeter_m": 109.88627023914404,
+      "reserved_quarry_ring_m": 306.56227242722287,
+      "reserved_cavern_approach_m": 92.56518568270022
+    },
+    "Hauliers_71": {
+      "actual_pilot_ballast_m": 136.59029843342535,
+      "actual_pilot_centerline_m": 138.81359141660346,
+      "reserved_haul_axis_m": 120.40539148838252,
+      "reserved_depot_perimeter_m": 109.7712447791426,
+      "reserved_quarry_ring_m": 306.22541650124714,
+      "reserved_cavern_approach_m": 92.62967823992145
+    },
+    "Hauliers_72": {
+      "actual_pilot_ballast_m": 136.38824576851408,
+      "actual_pilot_centerline_m": 138.61295666007476,
+      "reserved_haul_axis_m": 120.29011697139484,
+      "reserved_depot_perimeter_m": 109.64721134327056,
+      "reserved_quarry_ring_m": 305.88727366780245,
+      "reserved_cavern_approach_m": 92.68329294211729
+    },
+    "Hauliers_73": {
+      "actual_pilot_ballast_m": 136.1742725652824,
+      "actual_pilot_centerline_m": 138.40038725021225,
+      "reserved_haul_axis_m": 120.16325230818782,
+      "reserved_depot_perimeter_m": 109.51163550844245,
+      "reserved_quarry_ring_m": 305.5389748305189,
+      "reserved_cavern_approach_m": 92.7265896010263
+    },
+    "Hauliers_74": {
+      "actual_pilot_ballast_m": 135.95426823281593,
+      "actual_pilot_centerline_m": 138.18172628545452,
+      "reserved_haul_axis_m": 120.0278136075212,
+      "reserved_depot_perimeter_m": 109.36781376731041,
+      "reserved_quarry_ring_m": 305.1911404298922,
+      "reserved_cavern_approach_m": 92.759215902998
+    },
+    "Hauliers_75": {
+      "actual_pilot_ballast_m": 135.72184570064016,
+      "actual_pilot_centerline_m": 137.95063482794035,
+      "reserved_haul_axis_m": 119.88036177578219,
+      "reserved_depot_perimeter_m": 109.21201476948185,
+      "reserved_quarry_ring_m": 304.8327185259811,
+      "reserved_cavern_approach_m": 92.7811386385194
+    },
+    "Hauliers_76": {
+      "actual_pilot_ballast_m": 135.4846222492939,
+      "actual_pilot_centerline_m": 137.71467833002146,
+      "reserved_haul_axis_m": 119.7252120230216,
+      "reserved_depot_perimeter_m": 109.04887012548558,
+      "reserved_quarry_ring_m": 304.47657521598296,
+      "reserved_cavern_approach_m": 92.79137581593713
+    },
+    "Hauliers_77": {
+      "actual_pilot_ballast_m": 135.2344203835752,
+      "actual_pilot_centerline_m": 137.46573265122916,
+      "reserved_haul_axis_m": 119.55754801365966,
+      "reserved_depot_perimeter_m": 108.8732362763973,
+      "reserved_quarry_ring_m": 304.10939300890374,
+      "reserved_cavern_approach_m": 92.77851244380136
+    },
+    "Hauliers_78": {
+      "actual_pilot_ballast_m": 134.9807687557751,
+      "actual_pilot_centerline_m": 137.21326994057955,
+      "reserved_haul_axis_m": 119.38319985807551,
+      "reserved_depot_perimeter_m": 108.69129145524332,
+      "reserved_quarry_ring_m": 303.746352073374,
+      "reserved_cavern_approach_m": 92.7546921991582
+    },
+    "Hauliers_79": {
+      "actual_pilot_ballast_m": 134.71365550821236,
+      "actual_pilot_centerline_m": 136.94733526957137,
+      "reserved_haul_axis_m": 119.1958440460564,
+      "reserved_depot_perimeter_m": 108.49635914784146,
+      "reserved_quarry_ring_m": 303.3720210226805,
+      "reserved_cavern_approach_m": 92.7203663222372
+    },
+    "Hauliers_80": {
+      "actual_pilot_ballast_m": 134.4441306615693,
+      "actual_pilot_centerline_m": 136.67892134895925,
+      "reserved_haul_axis_m": 119.00267311819569,
+      "reserved_depot_perimeter_m": 108.29598874651697,
+      "reserved_quarry_ring_m": 303.0030857146394,
+      "reserved_cavern_approach_m": 92.67560180413791
+    },
+    "Hauliers_81": {
+      "actual_pilot_ballast_m": 134.1612766309228,
+      "actual_pilot_centerline_m": 136.39716498233915,
+      "reserved_haul_axis_m": 118.7963901976383,
+      "reserved_depot_perimeter_m": 108.08254189108207,
+      "reserved_quarry_ring_m": 302.6235548771181,
+      "reserved_cavern_approach_m": 92.61990160831472
+    },
+    "Hauliers_82": {
+      "actual_pilot_ballast_m": 133.87632955859704,
+      "actual_pilot_centerline_m": 136.11325125462417,
+      "reserved_haul_axis_m": 118.58469069701117,
+      "reserved_depot_perimeter_m": 107.86403572822871,
+      "reserved_quarry_ring_m": 302.24958028200894,
+      "reserved_cavern_approach_m": 92.55427318267678
+    },
+    "Hauliers_83": {
+      "actual_pilot_ballast_m": 133.57888593821457,
+      "actual_pilot_centerline_m": 135.81682228432777,
+      "reserved_haul_axis_m": 118.36028852258755,
+      "reserved_depot_perimeter_m": 107.63289359237928,
+      "reserved_quarry_ring_m": 301.86662881912883,
+      "reserved_cavern_approach_m": 92.47742787703575
+    },
+    "Hauliers_84": {
+      "actual_pilot_ballast_m": 133.27939071104615,
+      "actual_pilot_centerline_m": 135.51828135305146,
+      "reserved_haul_axis_m": 118.13064523304709,
+      "reserved_depot_perimeter_m": 107.39684295388774,
+      "reserved_quarry_ring_m": 301.48905151708794,
+      "reserved_cavern_approach_m": 92.39105895426778
+    },
+    "Hauliers_85": {
+      "actual_pilot_ballast_m": 132.93872819047516,
+      "actual_pilot_centerline_m": 135.178667936489,
+      "reserved_haul_axis_m": 117.86773541168742,
+      "reserved_depot_perimeter_m": 107.1268713071594,
+      "reserved_quarry_ring_m": 301.06354461998035,
+      "reserved_cavern_approach_m": 92.28873202807412
+    },
+    "Hauliers_86": {
+      "actual_pilot_ballast_m": 132.5447017638804,
+      "actual_pilot_centerline_m": 134.78585457703412,
+      "reserved_haul_axis_m": 117.56439923369942,
+      "reserved_depot_perimeter_m": 106.81542505257877,
+      "reserved_quarry_ring_m": 300.5704055310284,
+      "reserved_cavern_approach_m": 92.17233538794285
+    },
+    "Hauliers_87": {
+      "actual_pilot_ballast_m": 132.1483250241023,
+      "actual_pilot_centerline_m": 134.39069599352396,
+      "reserved_haul_axis_m": 117.25998090168655,
+      "reserved_depot_perimeter_m": 106.50292119190978,
+      "reserved_quarry_ring_m": 300.0734644034139,
+      "reserved_cavern_approach_m": 92.05713211874601
+    },
+    "Hauliers_88": {
+      "actual_pilot_ballast_m": 131.75264364621086,
+      "actual_pilot_centerline_m": 133.99622832481535,
+      "reserved_haul_axis_m": 116.95683179829143,
+      "reserved_depot_perimeter_m": 106.19177599561795,
+      "reserved_quarry_ring_m": 299.576523275798,
+      "reserved_cavern_approach_m": 91.94403222620424
+    },
+    "Hauliers_89": {
+      "actual_pilot_ballast_m": 131.3576639140034,
+      "actual_pilot_centerline_m": 133.60245769078315,
+      "reserved_haul_axis_m": 116.65496133443389,
+      "reserved_depot_perimeter_m": 105.88200090131458,
+      "reserved_quarry_ring_m": 299.0795821481834,
+      "reserved_cavern_approach_m": 91.8330420919215
+    },
+    "Hauliers_90": {
+      "actual_pilot_ballast_m": 130.96339217587865,
+      "actual_pilot_centerline_m": 133.20939027279135,
+      "reserved_haul_axis_m": 116.35437897402667,
+      "reserved_depot_perimeter_m": 105.57360742414362,
+      "reserved_quarry_ring_m": 298.58264102056756,
+      "reserved_cavern_approach_m": 91.72416800359673
+    },
+    "Hauliers_91": {
+      "actual_pilot_ballast_m": 130.56983484546217,
+      "actual_pilot_centerline_m": 132.81703231426957,
+      "reserved_haul_axis_m": 116.05509423361876,
+      "reserved_depot_perimeter_m": 105.26660715641738,
+      "reserved_quarry_ring_m": 298.0856998929517,
+      "reserved_cavern_approach_m": 91.61741615333996
+    },
+    "Hauliers_92": {
+      "actual_pilot_ballast_m": 130.17699840224728,
+      "actual_pilot_centerline_m": 132.4253901213048,
+      "reserved_haul_axis_m": 115.75711668204154,
+      "reserved_depot_perimeter_m": 104.9610117672428,
+      "reserved_quarry_ring_m": 297.5887587653371,
+      "reserved_cavern_approach_m": 91.51279263604016
+    },
+    "Hauliers_93": {
+      "actual_pilot_ballast_m": 129.78488939224025,
+      "actual_pilot_centerline_m": 132.0344700632366,
+      "reserved_haul_axis_m": 115.46045594003493,
+      "reserved_depot_perimeter_m": 104.65683300211542,
+      "reserved_quarry_ring_m": 297.0918176377213,
+      "reserved_cavern_approach_m": 91.41030344774909
+    },
+    "Hauliers_94": {
+      "actual_pilot_ballast_m": 129.39351442859302,
+      "actual_pilot_centerline_m": 131.64427857323997,
+      "reserved_haul_axis_m": 115.1651216798256,
+      "reserved_depot_perimeter_m": 104.35408268245368,
+      "reserved_quarry_ring_m": 296.59487651010664,
+      "reserved_cavern_approach_m": 91.30995448404067
+    },
+    "Hauliers_95": {
+      "actual_pilot_ballast_m": 129.00288019226122,
+      "actual_pilot_centerline_m": 131.2548221489322,
+      "reserved_haul_axis_m": 114.87112362472222,
+      "reserved_depot_perimeter_m": 104.05277270513615,
+      "reserved_quarry_ring_m": 296.0979353824908,
+      "reserved_cavern_approach_m": 91.21175153844713
+    },
+    "Hauliers_96": {
+      "actual_pilot_ballast_m": 128.61299343264074,
+      "actual_pilot_centerline_m": 130.86610735295835,
+      "reserved_haul_axis_m": 114.57847154864655,
+      "reserved_depot_perimeter_m": 103.75291504196234,
+      "reserved_quarry_ring_m": 295.60099425487624,
+      "reserved_cavern_approach_m": 91.11570030084889
+    },
+    "Hauliers_97": {
+      "actual_pilot_ballast_m": 128.22386096823107,
+      "actual_pilot_centerline_m": 130.47814081360295,
+      "reserved_haul_axis_m": 114.28717527568357,
+      "reserved_depot_perimeter_m": 103.45452173911767,
+      "reserved_quarry_ring_m": 295.1040531272616,
+      "reserved_cavern_approach_m": 91.02180635594692
+    },
+    "Hauliers_98": {
+      "actual_pilot_ballast_m": 127.83548968727303,
+      "actual_pilot_centerline_m": 130.09092922537548,
+      "reserved_haul_axis_m": 113.99724467956318,
+      "reserved_depot_perimeter_m": 103.15760491655678,
+      "reserved_quarry_ring_m": 294.607111999647,
+      "reserved_cavern_approach_m": 90.93007518168912
+    },
+    "Hauliers_99": {
+      "actual_pilot_ballast_m": 127.44788654842188,
+      "actual_pilot_centerline_m": 129.7044793496308,
+      "reserved_haul_axis_m": 113.70868968316806,
+      "reserved_depot_perimeter_m": 102.86217676739746,
+      "reserved_quarry_ring_m": 294.1101708720311,
+      "reserved_cavern_approach_m": 90.8405121477857
+    },
+    "Hauliers_100": {
+      "actual_pilot_ballast_m": 127.0610585813888,
+      "actual_pilot_centerline_m": 129.3187980151575,
+      "reserved_haul_axis_m": 113.42152025796702,
+      "reserved_depot_perimeter_m": 102.56824955722577,
+      "reserved_quarry_ring_m": 293.61322974441657,
+      "reserved_cavern_approach_m": 90.75312251417708
+    },
+    "Hauliers_101": {
+      "actual_pilot_ballast_m": 126.67501288761214,
+      "actual_pilot_centerline_m": 128.93389211879594,
+      "reserved_haul_axis_m": 113.13574642346923,
+      "reserved_depot_perimeter_m": 102.27583562340575,
+      "reserved_quarry_ring_m": 293.11628861680066,
+      "reserved_cavern_approach_m": 90.66791142959015
+    },
+    "Hauliers_102": {
+      "actual_pilot_ballast_m": 126.28975664090827,
+      "actual_pilot_centerline_m": 128.5497686260347,
+      "reserved_haul_axis_m": 112.85137824661453,
+      "reserved_depot_perimeter_m": 101.98494737431001,
+      "reserved_quarry_ring_m": 292.61934748918475,
+      "reserved_cavern_approach_m": 90.5848839300582
+    },
+    "Hauliers_103": {
+      "actual_pilot_ballast_m": 125.90529708813737,
+      "actual_pilot_centerline_m": 128.16643457162243,
+      "reserved_haul_axis_m": 112.56842584116328,
+      "reserved_depot_perimeter_m": 101.6955972885329,
+      "reserved_quarry_ring_m": 292.12240636157014,
+      "reserved_cavern_approach_m": 90.50404493750413
+    },
+    "Hauliers_104": {
+      "actual_pilot_ballast_m": 125.52164154987112,
+      "actual_pilot_centerline_m": 127.78389706018042,
+      "reserved_haul_axis_m": 112.28689936706085,
+      "reserved_depot_perimeter_m": 101.40779791406158,
+      "reserved_quarry_ring_m": 291.62546523395434,
+      "reserved_cavern_approach_m": 90.4253992583492
+    },
+    "Hauliers_105": {
+      "actual_pilot_ballast_m": 125.13879742104645,
+      "actual_pilot_centerline_m": 127.40216326680158,
+      "reserved_haul_axis_m": 112.00680902974983,
+      "reserved_depot_perimeter_m": 101.12156186737802,
+      "reserved_quarry_ring_m": 291.12852410633974,
+      "reserved_cavern_approach_m": 90.34895158210786
+    },
+    "Hauliers_106": {
+      "actual_pilot_ballast_m": 124.75677217164193,
+      "actual_pilot_centerline_m": 127.02124043767111,
+      "reserved_haul_axis_m": 111.7281650794943,
+      "reserved_depot_perimeter_m": 100.83690183255456,
+      "reserved_quarry_ring_m": 290.6315829787239,
+      "reserved_cavern_approach_m": 90.27470648006896
+    },
+    "Hauliers_107": {
+      "actual_pilot_ballast_m": 124.37557334733141,
+      "actual_pilot_centerline_m": 126.64113589066432,
+      "reserved_haul_axis_m": 111.45097781063554,
+      "reserved_depot_perimeter_m": 100.55383056026359,
+      "reserved_quarry_ring_m": 290.13464185110934,
+      "reserved_cavern_approach_m": 90.20266840394103
+    },
+    "Hauliers_108": {
+      "actual_pilot_ballast_m": 123.9952085701611,
+      "actual_pilot_centerline_m": 126.26185701596766,
+      "reserved_haul_axis_m": 111.17525756086174,
+      "reserved_depot_perimeter_m": 100.27236086678191,
+      "reserved_quarry_ring_m": 289.6377007234935,
+      "reserved_cavern_approach_m": 90.13284168459028
+    },
+    "Hauliers_109": {
+      "actual_pilot_ballast_m": 123.61568553920351,
+      "actual_pilot_centerline_m": 125.88341127667604,
+      "reserved_haul_axis_m": 110.9010147104082,
+      "reserved_depot_perimeter_m": 99.99250563290722,
+      "reserved_quarry_ring_m": 289.14075959587893,
+      "reserved_cavern_approach_m": 90.06523053074346
+    },
+    "Hauliers_110": {
+      "actual_pilot_ballast_m": 123.23701203123451,
+      "actual_pilot_centerline_m": 125.5058062094132,
+      "reserved_haul_axis_m": 110.62825968127116,
+      "reserved_depot_perimeter_m": 99.71427780286808,
+      "reserved_quarry_ring_m": 288.64381846826296,
+      "reserved_cavern_approach_m": 89.99983902778588
+    },
+    "Hauliers_111": {
+      "actual_pilot_ballast_m": 122.85919590138779,
+      "actual_pilot_centerline_m": 125.12904942492906,
+      "reserved_haul_axis_m": 110.35700293635321,
+      "reserved_depot_perimeter_m": 99.43769038314642,
+      "reserved_quarry_ring_m": 288.1468773406471,
+      "reserved_cavern_approach_m": 89.93667113652955
+    },
+    "Hauliers_112": {
+      "actual_pilot_ballast_m": 122.48224508382297,
+      "actual_pilot_centerline_m": 124.75314860871065,
+      "reserved_haul_axis_m": 110.08725497860607,
+      "reserved_depot_perimeter_m": 99.16275644127633,
+      "reserved_quarry_ring_m": 287.64993621303256,
+      "reserved_cavern_approach_m": 89.87573069205379
+    },
+    "Hauliers_113": {
+      "actual_pilot_ballast_m": 122.12460160455556,
+      "actual_pilot_centerline_m": 124.39647965576141,
+      "reserved_haul_axis_m": 109.83080250869104,
+      "reserved_depot_perimeter_m": 98.90156343635485,
+      "reserved_quarry_ring_m": 287.18020473145475,
+      "reserved_cavern_approach_m": 89.81664162836972
+    },
+    "Hauliers_114": {
+      "actual_pilot_ballast_m": 121.820644148746,
+      "actual_pilot_centerline_m": 124.09329228496625,
+      "reserved_haul_axis_m": 109.60865360319929,
+      "reserved_depot_perimeter_m": 98.67567020990509,
+      "reserved_quarry_ring_m": 286.7902700505206,
+      "reserved_cavern_approach_m": 89.75644712715803
+    },
+    "Hauliers_115": {
+      "actual_pilot_ballast_m": 121.51398549014378,
+      "actual_pilot_centerline_m": 123.78735880705045,
+      "reserved_haul_axis_m": 109.38069404891948,
+      "reserved_depot_perimeter_m": 98.44418171004722,
+      "reserved_quarry_ring_m": 286.40538199616356,
+      "reserved_cavern_approach_m": 89.68661614152377
+    },
+    "Hauliers_116": {
+      "actual_pilot_ballast_m": 121.20501062333787,
+      "actual_pilot_centerline_m": 123.47906311250391,
+      "reserved_haul_axis_m": 109.14707777205291,
+      "reserved_depot_perimeter_m": 98.20725133678577,
+      "reserved_quarry_ring_m": 285.976233803391,
+      "reserved_cavern_approach_m": 89.60694761768626
+    },
+    "Hauliers_117": {
+      "actual_pilot_ballast_m": 120.88355127528077,
+      "actual_pilot_centerline_m": 123.15826465283565,
+      "reserved_haul_axis_m": 108.90054247936055,
+      "reserved_depot_perimeter_m": 97.95748659018321,
+      "reserved_quarry_ring_m": 285.3720357996232,
+      "reserved_cavern_approach_m": 89.515855072221
+    },
+    "Hauliers_118": {
+      "actual_pilot_ballast_m": 120.50988809098912,
+      "actual_pilot_centerline_m": 122.78534933113521,
+      "reserved_haul_axis_m": 108.61298872810605,
+      "reserved_depot_perimeter_m": 97.66632353344919,
+      "reserved_quarry_ring_m": 284.82235788570307,
+      "reserved_cavern_approach_m": 89.4077062297554
+    },
+    "Hauliers_119": {
+      "actual_pilot_ballast_m": 120.09417450865308,
+      "actual_pilot_centerline_m": 122.37046470330218,
+      "reserved_haul_axis_m": 108.29396491528024,
+      "reserved_depot_perimeter_m": 97.34339126049571,
+      "reserved_quarry_ring_m": 284.32398062123093,
+      "reserved_cavern_approach_m": 89.2895678917317
+    },
+    "Hauliers_120": {
+      "actual_pilot_ballast_m": 119.67909522642638,
+      "actual_pilot_centerline_m": 121.95620817787199,
+      "reserved_haul_axis_m": 107.97623044745131,
+      "reserved_depot_perimeter_m": 97.02187481913819,
+      "reserved_quarry_ring_m": 283.8256045648877,
+      "reserved_cavern_approach_m": 89.17358003452587
+    },
+    "Hauliers_121": {
+      "actual_pilot_ballast_m": 119.26465686701482,
+      "actual_pilot_centerline_m": 121.54258617717622,
+      "reserved_haul_axis_m": 107.65979613766373,
+      "reserved_depot_perimeter_m": 96.70178763726048,
+      "reserved_quarry_ring_m": 283.3272297229177,
+      "reserved_cavern_approach_m": 89.05974951941779
+    },
+    "Hauliers_122": {
+      "actual_pilot_ballast_m": 118.85086613519822,
+      "actual_pilot_centerline_m": 121.12960520136039,
+      "reserved_haul_axis_m": 107.34467287521436,
+      "reserved_depot_perimeter_m": 96.38314325225026,
+      "reserved_quarry_ring_m": 282.82885610160827,
+      "reserved_cavern_approach_m": 88.94808310847277
+    },
+    "Hauliers_123": {
+      "actual_pilot_ballast_m": 118.437729818908,
+      "actual_pilot_centerline_m": 120.71727182937985,
+      "reserved_haul_axis_m": 107.03087162546872,
+      "reserved_depot_perimeter_m": 96.06595531081628,
+      "reserved_quarry_ring_m": 282.33048370728784,
+      "reserved_cavern_approach_m": 88.83858746268666
+    },
+    "Hauliers_124": {
+      "actual_pilot_ballast_m": 118.02525479030496,
+      "actual_pilot_centerline_m": 120.30559271999479,
+      "reserved_haul_axis_m": 106.71840342964053,
+      "reserved_depot_perimeter_m": 95.75023756875026,
+      "reserved_quarry_ring_m": 281.83211254632886,
+      "reserved_cavern_approach_m": 88.73126914013989
+    },
+    "Hauliers_125": {
+      "actual_pilot_ballast_m": 117.61344800687135,
+      "actual_pilot_centerline_m": 119.89457461277802,
+      "reserved_haul_axis_m": 106.407279404538,
+      "reserved_depot_perimeter_m": 95.43600389063721,
+      "reserved_quarry_ring_m": 281.33374262515,
+      "reserved_cavern_approach_m": 88.62613459415135
+    },
+    "Hauliers_126": {
+      "actual_pilot_ballast_m": 117.20231651253089,
+      "actual_pilot_centerline_m": 119.4842243291496,
+      "reserved_haul_axis_m": 106.09751074231002,
+      "reserved_depot_perimeter_m": 95.12326824954478,
+      "reserved_quarry_ring_m": 280.8353739502149,
+      "reserved_cavern_approach_m": 88.52319017149047
+    },
+    "Hauliers_127": {
+      "actual_pilot_ballast_m": 116.79186743875381,
+      "actual_pilot_centerline_m": 119.07454877339501,
+      "reserved_haul_axis_m": 105.78910871012562,
+      "reserved_depot_perimeter_m": 94.8120447266263,
+      "reserved_quarry_ring_m": 280.33700652802844,
+      "reserved_cavern_approach_m": 88.42229582264248
+    },
+    "Hauliers_128": {
+      "actual_pilot_ballast_m": 116.38210800569414,
+      "actual_pilot_centerline_m": 118.66555493371425,
+      "reserved_haul_axis_m": 105.48208464984945,
+      "reserved_depot_perimeter_m": 94.5023475106979,
+      "reserved_quarry_ring_m": 279.83864036514535,
+      "reserved_cavern_approach_m": 88.32184538522901
+    },
+    "Hauliers_129": {
+      "actual_pilot_ballast_m": 115.9730455233288,
+      "actual_pilot_centerline_m": 118.25724988327146,
+      "reserved_haul_axis_m": 105.17644997766946,
+      "reserved_depot_perimeter_m": 94.19419089774613,
+      "reserved_quarry_ring_m": 279.3402754681619,
+      "reserved_cavern_approach_m": 88.22139494781194
+    },
+    "Hauliers_130": {
+      "actual_pilot_ballast_m": 115.56468739261419,
+      "actual_pilot_centerline_m": 117.84964078126059,
+      "reserved_haul_axis_m": 104.87221618371206,
+      "reserved_depot_perimeter_m": 93.88758929039993,
+      "reserved_quarry_ring_m": 278.84191184372366,
+      "reserved_cavern_approach_m": 88.12094451039474
+    },
+    "Hauliers_131": {
+      "actual_pilot_ballast_m": 115.15704110664922,
+      "actual_pilot_centerline_m": 117.44273487397643,
+      "reserved_haul_axis_m": 104.56939483160649,
+      "reserved_depot_perimeter_m": 93.58255719732837,
+      "reserved_quarry_ring_m": 278.3435494985229,
+      "reserved_cavern_approach_m": 88.02049407297717
+    },
+    "Hauliers_132": {
+      "actual_pilot_ballast_m": 114.75011425185825,
+      "actual_pilot_centerline_m": 117.03653949590388,
+      "reserved_haul_axis_m": 104.26799755803115,
+      "reserved_depot_perimeter_m": 93.2791092325958,
+      "reserved_quarry_ring_m": 277.8451884392966,
+      "reserved_cavern_approach_m": 87.92004363556426
+    },
+    "Hauliers_133": {
+      "actual_pilot_ballast_m": 114.3439145091669,
+      "actual_pilot_centerline_m": 116.6310620707988,
+      "reserved_haul_axis_m": 103.96803607220195,
+      "reserved_depot_perimeter_m": 92.97726011493391,
+      "reserved_quarry_ring_m": 277.3468286728279,
+      "reserved_cavern_approach_m": 87.81959319814707
+    },
+    "Hauliers_134": {
+      "actual_pilot_ballast_m": 113.9384496552156,
+      "actual_pilot_centerline_m": 116.22631011280562,
+      "reserved_haul_axis_m": 103.66952215536271,
+      "reserved_depot_perimeter_m": 92.67702466698962,
+      "reserved_quarry_ring_m": 276.8484702059546,
+      "reserved_cavern_approach_m": 87.71914276072943
+    },
+    "Hauliers_135": {
+      "actual_pilot_ballast_m": 113.53372756356727,
+      "actual_pilot_centerline_m": 115.82229122756716,
+      "reserved_haul_axis_m": 103.37246766021057,
+      "reserved_depot_perimeter_m": 92.3784178144813,
+      "reserved_quarry_ring_m": 276.35011304555593,
+      "reserved_cavern_approach_m": 87.61869232331227
+    },
+    "Hauliers_136": {
+      "actual_pilot_ballast_m": 113.12975620592525,
+      "actual_pilot_centerline_m": 115.41901311334395,
+      "reserved_haul_axis_m": 103.07688451029199,
+      "reserved_depot_perimeter_m": 92.08145458529776,
+      "reserved_quarry_ring_m": 275.85175719856113,
+      "reserved_cavern_approach_m": 87.51824188589518
+    },
+    "Hauliers_137": {
+      "actual_pilot_ballast_m": 112.72654365337179,
+      "actual_pilot_centerline_m": 115.01648356215222,
+      "reserved_haul_axis_m": 102.78278469936927,
+      "reserved_depot_perimeter_m": 91.78615010853932,
+      "reserved_quarry_ring_m": 275.35340267195124,
+      "reserved_cavern_approach_m": 87.41779144848175
+    },
+    "Hauliers_138": {
+      "actual_pilot_ballast_m": 112.3240980776091,
+      "actual_pilot_centerline_m": 114.61471046090354,
+      "reserved_haul_axis_m": 102.4901802907348,
+      "reserved_depot_perimeter_m": 91.49251961347726,
+      "reserved_quarry_ring_m": 274.85504947275297,
+      "reserved_cavern_approach_m": 87.3173410110646
+    },
+    "Hauliers_139": {
+      "actual_pilot_ballast_m": 111.92242775221915,
+      "actual_pilot_centerline_m": 114.21370179256178,
+      "reserved_haul_axis_m": 102.19908341650823,
+      "reserved_depot_perimeter_m": 91.20057842846597,
+      "reserved_quarry_ring_m": 274.3566976080473,
+      "reserved_cavern_approach_m": 87.2168905736475
+    },
+    "Hauliers_140": {
+      "actual_pilot_ballast_m": 111.5215410539264,
+      "actual_pilot_centerline_m": 113.81346563730153,
+      "reserved_haul_axis_m": 101.90950627687249,
+      "reserved_depot_perimeter_m": 90.91034197976299,
+      "reserved_quarry_ring_m": 273.8583470849611,
+      "reserved_cavern_approach_m": 87.11644013623035
+    },
+    "Hauliers_141": {
+      "actual_pilot_ballast_m": 111.12144646387657,
+      "actual_pilot_centerline_m": 113.41401017368148,
+      "reserved_haul_axis_m": 101.62146113928335,
+      "reserved_depot_perimeter_m": 90.62182579029069,
+      "reserved_quarry_ring_m": 273.3599979106766,
+      "reserved_cavern_approach_m": 87.01598969881692
+    },
+    "Hauliers_142": {
+      "actual_pilot_ballast_m": 110.7221525689198,
+      "actual_pilot_centerline_m": 113.01534367982076,
+      "reserved_haul_axis_m": 101.33496033762366,
+      "reserved_depot_perimeter_m": 90.33504547831002,
+      "reserved_quarry_ring_m": 272.8616500924226,
+      "reserved_cavern_approach_m": 86.91553926139983
+    },
+    "Hauliers_143": {
+      "actual_pilot_ballast_m": 110.32366806291218,
+      "actual_pilot_centerline_m": 112.61747453459249,
+      "reserved_haul_axis_m": 101.05001241870337,
+      "reserved_depot_perimeter_m": 90.05001241701552,
+      "reserved_quarry_ring_m": 272.36330363748357,
+      "reserved_cavern_approach_m": 86.81508882398269
+    },
+    "Hauliers_144": {
+      "actual_pilot_ballast_m": 109.92600174801865,
+      "actual_pilot_centerline_m": 112.22041121881733,
+      "reserved_haul_axis_m": 100.76574092031309,
+      "reserved_depot_perimeter_m": 89.76574091862405,
+      "reserved_quarry_ring_m": 271.8649585531956,
+      "reserved_cavern_approach_m": 86.71463838656501
+    },
+    "Hauliers_145": {
+      "actual_pilot_ballast_m": 109.5291625360359,
+      "actual_pilot_centerline_m": 111.82416231647592,
+      "reserved_haul_axis_m": 100.48146942193057,
+      "reserved_depot_perimeter_m": 89.48146942023662,
+      "reserved_quarry_ring_m": 271.36661484694565,
+      "reserved_cavern_approach_m": 86.61418794915213
+    },
+    "Hauliers_146": {
+      "actual_pilot_ballast_m": 109.13315944970367,
+      "actual_pilot_centerline_m": 111.4287365159084,
+      "reserved_haul_axis_m": 100.19719792354297,
+      "reserved_depot_perimeter_m": 89.19719792184603,
+      "reserved_quarry_ring_m": 270.86827252617377,
+      "reserved_cavern_approach_m": 86.51373751173494
+    },
+    "Hauliers_147": {
+      "actual_pilot_ballast_m": 108.73800162405435,
+      "actual_pilot_centerline_m": 111.03414261105115,
+      "reserved_haul_axis_m": 99.91292642515697,
+      "reserved_depot_perimeter_m": 88.91292642345469,
+      "reserved_quarry_ring_m": 270.36993159837544,
+      "reserved_cavern_approach_m": 86.41328707431738
+    },
+    "Hauliers_148": {
+      "actual_pilot_ballast_m": 108.34369830775118,
+      "actual_pilot_centerline_m": 110.64038950266091,
+      "reserved_haul_axis_m": 99.62865492676994,
+      "reserved_depot_perimeter_m": 88.62865492506417,
+      "reserved_quarry_ring_m": 269.87159207110136,
+      "reserved_cavern_approach_m": 86.31283663690026
+    },
+    "Hauliers_149": {
+      "actual_pilot_ballast_m": 107.95025886443571,
+      "actual_pilot_centerline_m": 110.24748619954697,
+      "reserved_haul_axis_m": 99.34438342838345,
+      "reserved_depot_perimeter_m": 88.34438342667359,
+      "reserved_quarry_ring_m": 269.37325395195234,
+      "reserved_cavern_approach_m": 86.2123861994831
+    },
+    "Hauliers_150": {
+      "actual_pilot_ballast_m": 107.5576927740926,
+      "actual_pilot_centerline_m": 109.85544181981987,
+      "reserved_haul_axis_m": 99.06011193000127,
+      "reserved_depot_perimeter_m": 88.0601119282853,
+      "reserved_quarry_ring_m": 268.8749172485894,
+      "reserved_cavern_approach_m": 86.1119357620697
+    },
+    "Hauliers_151": {
+      "actual_pilot_ballast_m": 107.16600963441175,
+      "actual_pilot_centerline_m": 109.46426559213594,
+      "reserved_haul_axis_m": 98.77584043161153,
+      "reserved_depot_perimeter_m": 87.7758404298947,
+      "reserved_quarry_ring_m": 268.37658196872457,
+      "reserved_cavern_approach_m": 86.01148532465255
+    },
+    "Hauliers_152": {
+      "actual_pilot_ballast_m": 106.77521916216855,
+      "actual_pilot_centerline_m": 109.07396685695942,
+      "reserved_haul_axis_m": 98.49156893322753,
+      "reserved_depot_perimeter_m": 87.49156893150419,
+      "reserved_quarry_ring_m": 267.8782481201293,
+      "reserved_cavern_approach_m": 85.91103488723542
+    },
+    "Hauliers_153": {
+      "actual_pilot_ballast_m": 106.38533119459989,
+      "actual_pilot_centerline_m": 108.68455506781895,
+      "reserved_haul_axis_m": 98.20729743483732,
+      "reserved_depot_perimeter_m": 87.20729743311276,
+      "reserved_quarry_ring_m": 267.3799157106318,
+      "reserved_cavern_approach_m": 85.8105844498178
+    },
+    "Hauliers_154": {
+      "actual_pilot_ballast_m": 105.99635569079949,
+      "actual_pilot_centerline_m": 108.29603979258273,
+      "reserved_haul_axis_m": 97.92302593645407,
+      "reserved_depot_perimeter_m": 86.92302593472532,
+      "reserved_quarry_ring_m": 266.88158474811513,
+      "reserved_cavern_approach_m": 85.71013401240486
+    },
+    "Hauliers_155": {
+      "actual_pilot_ballast_m": 105.60830273309648,
+      "actual_pilot_centerline_m": 107.9084307147159,
+      "reserved_haul_axis_m": 97.63875443806516,
+      "reserved_depot_perimeter_m": 86.63875443633472,
+      "reserved_quarry_ring_m": 266.38325524051874,
+      "reserved_cavern_approach_m": 85.60968357498773
+    },
+    "Hauliers_156": {
+      "actual_pilot_ballast_m": 105.22118252846981,
+      "actual_pilot_centerline_m": 107.52173763457301,
+      "reserved_haul_axis_m": 97.35448293968001,
+      "reserved_depot_perimeter_m": 86.35448293794336,
+      "reserved_quarry_ring_m": 265.88492719584735,
+      "reserved_cavern_approach_m": 85.5092331375701
+    },
+    "Hauliers_157": {
+      "actual_pilot_ballast_m": 104.83500540994643,
+      "actual_pilot_centerline_m": 107.1359704706734,
+      "reserved_haul_axis_m": 97.0702114412929,
+      "reserved_depot_perimeter_m": 86.07021143955278,
+      "reserved_quarry_ring_m": 265.3866006221574,
+      "reserved_cavern_approach_m": 85.40878270015297
+    },
+    "Hauliers_158": {
+      "actual_pilot_ballast_m": 104.44978183800772,
+      "actual_pilot_centerline_m": 106.75113926098416,
+      "reserved_haul_axis_m": 96.78593994290807,
+      "reserved_depot_perimeter_m": 85.78593994116535,
+      "reserved_quarry_ring_m": 264.88827552756715,
+      "reserved_cavern_approach_m": 85.30833226274005
+    },
+    "Hauliers_159": {
+      "actual_pilot_ballast_m": 104.06552240199638,
+      "actual_pilot_centerline_m": 106.36725416420292,
+      "reserved_haul_axis_m": 96.50166844452522,
+      "reserved_depot_perimeter_m": 85.50166844277473,
+      "reserved_quarry_ring_m": 264.38995192025317,
+      "reserved_cavern_approach_m": 85.20788182532286
+    },
+    "Hauliers_160": {
+      "actual_pilot_ballast_m": 103.6822378215418,
+      "actual_pilot_centerline_m": 105.9843254610586,
+      "reserved_haul_axis_m": 96.21739694613674,
+      "reserved_depot_perimeter_m": 85.21739694438338,
+      "reserved_quarry_ring_m": 263.89162980845464,
+      "reserved_cavern_approach_m": 85.1074313879053
+    },
+    "Hauliers_161": {
+      "actual_pilot_ballast_m": 103.32971699941872,
+      "actual_pilot_centerline_m": 105.6321085455525,
+      "reserved_haul_axis_m": 95.95338086037246,
+      "reserved_depot_perimeter_m": 84.95338085861869,
+      "reserved_quarry_ring_m": 263.3501160378871,
+      "reserved_cavern_approach_m": 85.01029232028735
+    },
+    "Hauliers_162": {
+      "actual_pilot_ballast_m": 103.00898885956322,
+      "actual_pilot_centerline_m": 105.31163000124742,
+      "reserved_haul_axis_m": 95.70892990198756,
+      "reserved_depot_perimeter_m": 84.70892990023123,
+      "reserved_quarry_ring_m": 262.7604387491841,
+      "reserved_cavern_approach_m": 84.91287669587265
+    },
+    "Hauliers_163": {
+      "actual_pilot_ballast_m": 102.62488566560612,
+      "actual_pilot_centerline_m": 104.9278106777692,
+      "reserved_haul_axis_m": 95.41552258151933,
+      "reserved_depot_perimeter_m": 84.41552257975641,
+      "reserved_quarry_ring_m": 262.2518756970886,
+      "reserved_cavern_approach_m": 84.79586154764976
+    },
+    "Hauliers_164": {
+      "actual_pilot_ballast_m": 102.23265184256465,
+      "actual_pilot_centerline_m": 104.53584952782651,
+      "reserved_haul_axis_m": 95.11521492185645,
+      "reserved_depot_perimeter_m": 84.11521492008826,
+      "reserved_quarry_ring_m": 261.7547660671902,
+      "reserved_cavern_approach_m": 84.67610627680227
+    },
+    "Hauliers_165": {
+      "actual_pilot_ballast_m": 101.84134969518682,
+      "actual_pilot_centerline_m": 104.14480149997401,
+      "reserved_haul_axis_m": 94.8149072621928,
+      "reserved_depot_perimeter_m": 83.81490726042328,
+      "reserved_quarry_ring_m": 261.25766246915003,
+      "reserved_cavern_approach_m": 84.55635100595903
+    },
+    "Hauliers_166": {
+      "actual_pilot_ballast_m": 101.45099000404447,
+      "actual_pilot_centerline_m": 103.75467691879095,
+      "reserved_haul_axis_m": 94.5145996025277,
+      "reserved_depot_perimeter_m": 83.51459960075523,
+      "reserved_quarry_ring_m": 260.76056493669125,
+      "reserved_cavern_approach_m": 84.43659573511161
+    },
+    "Hauliers_167": {
+      "actual_pilot_ballast_m": 101.0615836901116,
+      "actual_pilot_centerline_m": 103.36548624016474,
+      "reserved_haul_axis_m": 94.21429194286189,
+      "reserved_depot_perimeter_m": 83.21429194108623,
+      "reserved_quarry_ring_m": 260.2634735037849,
+      "reserved_cavern_approach_m": 84.3168404642636
+    },
+    "Hauliers_168": {
+      "actual_pilot_ballast_m": 100.67314181645644,
+      "actual_pilot_centerline_m": 102.97724005283361,
+      "reserved_haul_axis_m": 93.91398428320113,
+      "reserved_depot_perimeter_m": 82.91398428142136,
+      "reserved_quarry_ring_m": 259.76638820465564,
+      "reserved_cavern_approach_m": 84.19708519342046
+    },
+    "Hauliers_169": {
+      "actual_pilot_ballast_m": 100.28567558992823,
+      "actual_pilot_centerline_m": 102.589949079923,
+      "reserved_haul_axis_m": 93.61367662353744,
+      "reserved_depot_perimeter_m": 82.61367662175323,
+      "reserved_quarry_ring_m": 259.2693090737868,
+      "reserved_cavern_approach_m": 84.07732992257297
+    },
+    "Hauliers_170": {
+      "actual_pilot_ballast_m": 99.89919636288516,
+      "actual_pilot_centerline_m": 102.20362418052241,
+      "reserved_haul_axis_m": 93.31336896387745,
+      "reserved_depot_perimeter_m": 82.31336896208825,
+      "reserved_quarry_ring_m": 258.7722361459189,
+      "reserved_cavern_approach_m": 83.95757465172973
+    },
+    "Hauliers_171": {
+      "actual_pilot_ballast_m": 99.5137156348879,
+      "actual_pilot_centerline_m": 101.81827635122688,
+      "reserved_haul_axis_m": 93.01306130421108,
+      "reserved_depot_perimeter_m": 82.0130613024201,
+      "reserved_quarry_ring_m": 258.2751694560548,
+      "reserved_cavern_approach_m": 83.83781938088222
+    },
+    "Hauliers_172": {
+      "actual_pilot_ballast_m": 99.12924505443249,
+      "actual_pilot_centerline_m": 101.43391672771736,
+      "reserved_haul_axis_m": 92.71275364454723,
+      "reserved_depot_perimeter_m": 81.7127536427512,
+      "reserved_quarry_ring_m": 257.778109039458,
+      "reserved_cavern_approach_m": 83.71806411003432
+    },
+    "Hauliers_173": {
+      "actual_pilot_ballast_m": 98.74579642066942,
+      "actual_pilot_centerline_m": 101.05055658632651,
+      "reserved_haul_axis_m": 92.41244598488406,
+      "reserved_depot_perimeter_m": 81.41244598308623,
+      "reserved_quarry_ring_m": 257.2810549316582,
+      "reserved_cavern_approach_m": 83.59830883919108
+    },
+    "Hauliers_174": {
+      "actual_pilot_ballast_m": 98.36338168511661,
+      "actual_pilot_centerline_m": 100.66820734559803,
+      "reserved_haul_axis_m": 92.11213832522036,
+      "reserved_depot_perimeter_m": 81.11213832341808,
+      "reserved_quarry_ring_m": 256.78400716845584,
+      "reserved_cavern_approach_m": 83.47855356834359
+    },
+    "Hauliers_175": {
+      "actual_pilot_ballast_m": 97.98201295340452,
+      "actual_pilot_centerline_m": 100.28688056787794,
+      "reserved_haul_axis_m": 91.8118306655558,
+      "reserved_depot_perimeter_m": 80.81183066375003,
+      "reserved_quarry_ring_m": 256.28696578592195,
+      "reserved_cavern_approach_m": 83.35879829749615
+    },
+    "Hauliers_176": {
+      "actual_pilot_ballast_m": 97.6017024869971,
+      "actual_pilot_centerline_m": 99.90658796088118,
+      "reserved_haul_axis_m": 91.5115230058926,
+      "reserved_depot_perimeter_m": 80.51152300408506,
+      "reserved_quarry_ring_m": 255.78993082039779,
+      "reserved_cavern_approach_m": 83.23904302665292
+    },
+    "Hauliers_177": {
+      "actual_pilot_ballast_m": 97.22246270491372,
+      "actual_pilot_centerline_m": 99.52734137925934,
+      "reserved_haul_axis_m": 91.21121534622803,
+      "reserved_depot_perimeter_m": 80.21121534441605,
+      "reserved_quarry_ring_m": 255.29290230850506,
+      "reserved_cavern_approach_m": 83.11928775580492
+    },
+    "Hauliers_178": {
+      "actual_pilot_ballast_m": 96.84430618547555,
+      "actual_pilot_centerline_m": 99.14915282619276,
+      "reserved_haul_axis_m": 90.91090768656501,
+      "reserved_depot_perimeter_m": 79.91090768474804,
+      "reserved_quarry_ring_m": 254.79588028714136,
+      "reserved_cavern_approach_m": 82.99953248495754
+    },
+    "Hauliers_179": {
+      "actual_pilot_ballast_m": 96.46724566801886,
+      "actual_pilot_centerline_m": 98.77203445494987,
+      "reserved_haul_axis_m": 90.61060002690269,
+      "reserved_depot_perimeter_m": 79.61060002508306,
+      "reserved_quarry_ring_m": 254.29886479348346,
+      "reserved_cavern_approach_m": 82.88039653594134
+    },
+    "Hauliers_180": {
+      "actual_pilot_ballast_m": 96.09129405461634,
+      "actual_pilot_centerline_m": 98.39599857045481,
+      "reserved_haul_axis_m": 90.31029236723887,
+      "reserved_depot_perimeter_m": 79.31029236541491,
+      "reserved_quarry_ring_m": 253.801855865,
+      "reserved_cavern_approach_m": 82.763464231101
+    },
+    "Hauliers_181": {
+      "actual_pilot_ballast_m": 95.71646441180921,
+      "actual_pilot_centerline_m": 98.02105763086644,
+      "reserved_haul_axis_m": 90.00998470757756,
+      "reserved_depot_perimeter_m": 79.00998470574686,
+      "reserved_quarry_ring_m": 253.30485353943868,
+      "reserved_cavern_approach_m": 82.64882186489312
+    },
+    "Hauliers_182": {
+      "actual_pilot_ballast_m": 95.34276997231261,
+      "actual_pilot_centerline_m": 97.64722424913123,
+      "reserved_haul_axis_m": 89.70967704791256,
+      "reserved_depot_perimeter_m": 78.70967704608101,
+      "reserved_quarry_ring_m": 252.80785785483835,
+      "reserved_cavern_approach_m": 82.53647711821706
+    },
+    "Hauliers_183": {
+      "actual_pilot_ballast_m": 94.9702241367196,
+      "actual_pilot_centerline_m": 97.27451119453576,
+      "reserved_haul_axis_m": 89.40936938824733,
+      "reserved_depot_perimeter_m": 78.40936938641289,
+      "reserved_quarry_ring_m": 252.31086884953328,
+      "reserved_cavern_approach_m": 82.42643755138364
+    },
+    "Hauliers_184": {
+      "actual_pilot_ballast_m": 94.59884047520745,
+      "actual_pilot_centerline_m": 96.90293139426255,
+      "reserved_haul_axis_m": 89.10906172858331,
+      "reserved_depot_perimeter_m": 78.10906172674484,
+      "reserved_quarry_ring_m": 251.81388656214716,
+      "reserved_cavern_approach_m": 82.31871060177546
+    },
+    "Hauliers_185": {
+      "actual_pilot_ballast_m": 94.22863272922258,
+      "actual_pilot_centerline_m": 96.53249793492571,
+      "reserved_haul_axis_m": 88.80875406892262,
+      "reserved_depot_perimeter_m": 77.80875406707986,
+      "reserved_quarry_ring_m": 251.31691103160972,
+      "reserved_cavern_approach_m": 82.21330358149407
+    },
+    "Hauliers_186": {
+      "actual_pilot_ballast_m": 93.8596148131493,
+      "actual_pilot_centerline_m": 96.16322406409206,
+      "reserved_haul_axis_m": 88.50844640925814,
+      "reserved_depot_perimeter_m": 77.50844640741171,
+      "reserved_quarry_ring_m": 250.81994229714428,
+      "reserved_cavern_approach_m": 82.11022367502731
+    },
+    "Hauliers_187": {
+      "actual_pilot_ballast_m": 93.49180081598938,
+      "actual_pilot_centerline_m": 95.79512319181471,
+      "reserved_haul_axis_m": 88.20813874959632,
+      "reserved_depot_perimeter_m": 77.208138747746,
+      "reserved_quarry_ring_m": 250.3229803982793,
+      "reserved_cavern_approach_m": 82.00947793698336
+    },
+    "Hauliers_188": {
+      "actual_pilot_ballast_m": 93.12520500299442,
+      "actual_pilot_centerline_m": 95.42820889212142,
+      "reserved_haul_axis_m": 87.90783108993186,
+      "reserved_depot_perimeter_m": 76.90783108807786,
+      "reserved_quarry_ring_m": 249.82602537485295,
+      "reserved_cavern_approach_m": 81.91107328978731
+    },
+    "Hauliers_189": {
+      "actual_pilot_ballast_m": 92.75984181731002,
+      "actual_pilot_centerline_m": 95.06249490451688,
+      "reserved_haul_axis_m": 87.60752343026807,
+      "reserved_depot_perimeter_m": 76.6075234284097,
+      "reserved_quarry_ring_m": 249.32907726700873,
+      "reserved_cavern_approach_m": 81.81501652146622
+    },
+    "Hauliers_190": {
+      "actual_pilot_ballast_m": 92.3957258815851,
+      "actual_pilot_centerline_m": 94.69799513545283,
+      "reserved_haul_axis_m": 87.30721577060662,
+      "reserved_depot_perimeter_m": 76.30721576874473,
+      "reserved_quarry_ring_m": 248.83213611520586,
+      "reserved_cavern_approach_m": 81.72131428342291
+    },
+    "Hauliers_191": {
+      "actual_pilot_ballast_m": 92.03287199955632,
+      "actual_pilot_centerline_m": 94.33472365977573,
+      "reserved_haul_axis_m": 87.00690811094012,
+      "reserved_depot_perimeter_m": 76.00690810907658,
+      "reserved_quarry_ring_m": 248.3352019602197,
+      "reserved_cavern_approach_m": 81.62997308823812
+    },
+    "Hauliers_192": {
+      "actual_pilot_ballast_m": 91.67129515763261,
+      "actual_pilot_centerline_m": 93.9726947221778,
+      "reserved_haul_axis_m": 86.70660045127491,
+      "reserved_depot_perimeter_m": 75.70660044940769,
+      "reserved_quarry_ring_m": 247.83827484314116,
+      "reserved_cavern_approach_m": 81.5409993075436
+    },
+    "Hauliers_193": {
+      "actual_pilot_ballast_m": 91.31101052643672,
+      "actual_pilot_centerline_m": 93.61192273860834,
+      "reserved_haul_axis_m": 86.40629279161625,
+      "reserved_depot_perimeter_m": 75.40629278974271,
+      "reserved_quarry_ring_m": 247.34135480538393,
+      "reserved_cavern_approach_m": 81.45439916989125
+    },
+    "Hauliers_194": {
+      "actual_pilot_ballast_m": 90.9520334623111,
+      "actual_pilot_centerline_m": 93.25242229765294,
+      "reserved_haul_axis_m": 86.10598513195201,
+      "reserved_depot_perimeter_m": 75.10598513007466,
+      "reserved_quarry_ring_m": 246.84444188868835,
+      "reserved_cavern_approach_m": 81.37017875865341
+    },
+    "Hauliers_195": {
+      "actual_pilot_ballast_m": 90.59437950882602,
+      "actual_pilot_centerline_m": 92.894208161919,
+      "reserved_haul_axis_m": 85.80567747228686,
+      "reserved_depot_perimeter_m": 74.80567747040652,
+      "reserved_quarry_ring_m": 246.34753613512314,
+      "reserved_cavern_approach_m": 81.28834401000239
+    },
+    "Hauliers_196": {
+      "actual_pilot_ballast_m": 90.23806439822974,
+      "actual_pilot_centerline_m": 92.53729526936753,
+      "reserved_haul_axis_m": 85.50536981262275,
+      "reserved_depot_perimeter_m": 74.50536981074164,
+      "reserved_quarry_ring_m": 245.85063758708498,
+      "reserved_cavern_approach_m": 81.20890071088739
+    },
+    "Hauliers_197": {
+      "actual_pilot_ballast_m": 89.88310405286295,
+      "actual_pilot_centerline_m": 92.18169873461399,
+      "reserved_haul_axis_m": 85.20506215295867,
+      "reserved_depot_perimeter_m": 74.20506215107265,
+      "reserved_quarry_ring_m": 245.35374628730963,
+      "reserved_cavern_approach_m": 81.13185449704999
+    },
+    "Hauliers_198": {
+      "actual_pilot_ballast_m": 89.52951458656649,
+      "actual_pilot_centerline_m": 91.8274338502273,
+      "reserved_haul_axis_m": 84.90475449329405,
+      "reserved_depot_perimeter_m": 73.9047544914045,
+      "reserved_quarry_ring_m": 244.8568622788679,
+      "reserved_cavern_approach_m": 81.05721085112296
+    },
+    "Hauliers_199": {
+      "actual_pilot_ballast_m": 89.17731230601574,
+      "actual_pilot_centerline_m": 91.47451608796094,
+      "reserved_haul_axis_m": 84.60444683363292,
+      "reserved_depot_perimeter_m": 73.60444683173952,
+      "reserved_quarry_ring_m": 244.3599856051698,
+      "reserved_cavern_approach_m": 80.98497510072767
+    },
+    "Hauliers_200": {
+      "actual_pilot_ballast_m": 88.82651371202287,
+      "actual_pilot_centerline_m": 91.12296109995793,
+      "reserved_haul_axis_m": 84.30413917396807,
+      "reserved_depot_perimeter_m": 73.30413917207149,
+      "reserved_quarry_ring_m": 243.86311630997778,
+      "reserved_cavern_approach_m": 80.9151524166193
+    },
+    "Hauliers_201": {
+      "actual_pilot_ballast_m": 88.47713550081568,
+      "actual_pilot_centerline_m": 90.77278471993831,
+      "reserved_haul_axis_m": 84.00383151430741,
+      "reserved_depot_perimeter_m": 73.00383151240649,
+      "reserved_quarry_ring_m": 243.36625443739382,
+      "reserved_cavern_approach_m": 80.84774781091957
+    },
+    "Hauliers_202": {
+      "actual_pilot_ballast_m": 88.12919456522974,
+      "actual_pilot_centerline_m": 90.4240029643069,
+      "reserved_haul_axis_m": 83.70352385464298,
+      "reserved_depot_perimeter_m": 72.70352385273762,
+      "reserved_quarry_ring_m": 242.86940003187775,
+      "reserved_cavern_approach_m": 80.78276613533062
+    },
+    "Hauliers_203": {
+      "actual_pilot_ballast_m": 87.7827079958929,
+      "actual_pilot_centerline_m": 90.07663203326024,
+      "reserved_haul_axis_m": 83.40321619498006,
+      "reserved_depot_perimeter_m": 72.40321619306935,
+      "reserved_quarry_ring_m": 242.37255313824036,
+      "reserved_cavern_approach_m": 80.72021207946413
+    },
+    "Hauliers_204": {
+      "actual_pilot_ballast_m": 87.43769308232196,
+      "actual_pilot_centerline_m": 89.73068831181341,
+      "reserved_haul_axis_m": 83.10290853531767,
+      "reserved_depot_perimeter_m": 72.10290853340449,
+      "reserved_quarry_ring_m": 241.8757138016503,
+      "reserved_cavern_approach_m": 80.66009016917369
+    },
+    "Hauliers_205": {
+      "actual_pilot_ballast_m": 87.09416731396827,
+      "actual_pilot_centerline_m": 89.38618837078396,
+      "reserved_haul_axis_m": 82.80260087564955,
+      "reserved_depot_perimeter_m": 71.80260087373634,
+      "reserved_quarry_ring_m": 241.3788820676453,
+      "reserved_cavern_approach_m": 80.6024047649396
+    },
+    "Hauliers_206": {
+      "actual_pilot_ballast_m": 86.7521483812257,
+      "actual_pilot_centerline_m": 89.04314896774639,
+      "reserved_haul_axis_m": 82.5022932159898,
+      "reserved_depot_perimeter_m": 71.50229321406822,
+      "reserved_quarry_ring_m": 240.882057982122,
+      "reserved_cavern_approach_m": 80.54716006034607
+    },
+    "Hauliers_207": {
+      "actual_pilot_ballast_m": 86.411654176349,
+      "actual_pilot_centerline_m": 88.70158704790641,
+      "reserved_haul_axis_m": 82.20198555632504,
+      "reserved_depot_perimeter_m": 71.20198555440334,
+      "reserved_quarry_ring_m": 240.38524159134738,
+      "reserved_cavern_approach_m": 80.49436008057067
+    },
+    "Hauliers_208": {
+      "actual_pilot_ballast_m": 86.07380231351641,
+      "actual_pilot_centerline_m": 88.36262413679424,
+      "reserved_haul_axis_m": 81.90261733016438,
+      "reserved_depot_perimeter_m": 70.90261732823848,
+      "reserved_quarry_ring_m": 239.88656764106918,
+      "reserved_cavern_approach_m": 80.44394307104403
+    },
+    "Hauliers_209": {
+      "actual_pilot_ballast_m": 85.77462506188391,
+      "actual_pilot_centerline_m": 88.0624570527573,
+      "reserved_haul_axis_m": 81.63520803642923,
+      "reserved_depot_perimeter_m": 70.63520803450021,
+      "reserved_quarry_ring_m": 239.32523940626675,
+      "reserved_cavern_approach_m": 80.39380377945791
+    },
+    "Hauliers_210": {
+      "actual_pilot_ballast_m": 85.50222826341079,
+      "actual_pilot_centerline_m": 87.78918794480934,
+      "reserved_haul_axis_m": 81.38905777461315,
+      "reserved_depot_perimeter_m": 70.38905777267837,
+      "reserved_quarry_ring_m": 238.7152339081533,
+      "reserved_cavern_approach_m": 80.33790205844383
+    },
+    "Hauliers_211": {
+      "actual_pilot_ballast_m": 85.19806073704659,
+      "actual_pilot_centerline_m": 87.48404755309906,
+      "reserved_haul_axis_m": 81.11233778094717,
+      "reserved_depot_perimeter_m": 70.11233777901167,
+      "reserved_quarry_ring_m": 238.14516150892686,
+      "reserved_cavern_approach_m": 80.27043309215277
+    },
+    "Hauliers_212": {
+      "actual_pilot_ballast_m": 84.84220671016105,
+      "actual_pilot_centerline_m": 87.12700801514401,
+      "reserved_haul_axis_m": 80.7874797284706,
+      "reserved_depot_perimeter_m": 69.78747972653235,
+      "reserved_quarry_ring_m": 237.64786008269937,
+      "reserved_cavern_approach_m": 80.19365728501218
+    },
+    "Hauliers_213": {
+      "actual_pilot_ballast_m": 84.48409020093976,
+      "actual_pilot_centerline_m": 86.7676468333333,
+      "reserved_haul_axis_m": 80.45927230217004,
+      "reserved_depot_perimeter_m": 69.45927230022794,
+      "reserved_quarry_ring_m": 237.15561327030426,
+      "reserved_cavern_approach_m": 80.11850466511532
+    },
+    "Hauliers_214": {
+      "actual_pilot_ballast_m": 84.12740584851672,
+      "actual_pilot_centerline_m": 86.40966964643965,
+      "reserved_haul_axis_m": 80.13106487587005,
+      "reserved_depot_perimeter_m": 69.13106487392436,
+      "reserved_quarry_ring_m": 236.6633929271707,
+      "reserved_cavern_approach_m": 80.04578178364423
+    },
+    "Hauliers_215": {
+      "actual_pilot_ballast_m": 83.7721719463626,
+      "actual_pilot_centerline_m": 86.0530937265418,
+      "reserved_haul_axis_m": 79.80285744956811,
+      "reserved_depot_perimeter_m": 68.80285744761996,
+      "reserved_quarry_ring_m": 236.1711992146985,
+      "reserved_cavern_approach_m": 79.97549394282518
+    },
+    "Hauliers_216": {
+      "actual_pilot_ballast_m": 83.41840702453223,
+      "actual_pilot_centerline_m": 85.69793656501209,
+      "reserved_haul_axis_m": 79.47465002326862,
+      "reserved_depot_perimeter_m": 68.4746500213164,
+      "reserved_quarry_ring_m": 235.6790322955901,
+      "reserved_cavern_approach_m": 79.90764628201781
+    },
+    "Hauliers_217": {
+      "actual_pilot_ballast_m": 83.06612985145915,
+      "actual_pilot_centerline_m": 85.34421587419992,
+      "reserved_haul_axis_m": 79.14644259696887,
+      "reserved_depot_perimeter_m": 68.14644259501188,
+      "reserved_quarry_ring_m": 235.18689233387073,
+      "reserved_cavern_approach_m": 79.84224377588454
+    },
+    "Hauliers_218": {
+      "actual_pilot_ballast_m": 82.71535943570856,
+      "actual_pilot_centerline_m": 84.99194958908339,
+      "reserved_haul_axis_m": 78.81823517067185,
+      "reserved_depot_perimeter_m": 67.81823516871063,
+      "reserved_quarry_ring_m": 234.69477949489783,
+      "reserved_cavern_approach_m": 79.77929123261991
+    },
+    "Hauliers_219": {
+      "actual_pilot_ballast_m": 82.36611502764133,
+      "actual_pilot_centerline_m": 84.64115586884276,
+      "reserved_haul_axis_m": 78.4900277443703,
+      "reserved_depot_perimeter_m": 67.49002774240707,
+      "reserved_quarry_ring_m": 234.2026939453703,
+      "reserved_cavern_approach_m": 79.71879329220486
+    },
+    "Hauliers_220": {
+      "actual_pilot_ballast_m": 82.01841612104081,
+      "actual_pilot_centerline_m": 84.29185309840778,
+      "reserved_haul_axis_m": 78.16182031806684,
+      "reserved_depot_perimeter_m": 67.16182031610263,
+      "reserved_quarry_ring_m": 233.71063585335352,
+      "reserved_cavern_approach_m": 79.66075442476073
+    },
+    "Hauliers_221": {
+      "actual_pilot_ballast_m": 81.672282454645,
+      "actual_pilot_centerline_m": 83.94405988992264,
+      "reserved_haul_axis_m": 77.8336128917695,
+      "reserved_depot_perimeter_m": 66.83361288979825,
+      "reserved_quarry_ring_m": 233.21860538828287,
+      "reserved_cavern_approach_m": 79.6051789289141
+    },
+    "Hauliers_222": {
+      "actual_pilot_ballast_m": 81.32773401360741,
+      "actual_pilot_centerline_m": 83.59779508415244,
+      "reserved_haul_axis_m": 77.5054054654688,
+      "reserved_depot_perimeter_m": 66.50540546349458,
+      "reserved_quarry_ring_m": 232.72660272097858,
+      "reserved_cavern_approach_m": 79.55207093023772
+    },
+    "Hauliers_223": {
+      "actual_pilot_ballast_m": 80.98479103087347,
+      "actual_pilot_centerline_m": 83.25307775181868,
+      "reserved_haul_axis_m": 77.17719803916593,
+      "reserved_depot_perimeter_m": 66.17719803719017,
+      "reserved_quarry_ring_m": 232.23462802366691,
+      "reserved_cavern_approach_m": 79.50143437974485
+    },
+    "Hauliers_224": {
+      "actual_pilot_ballast_m": 80.64347398847563,
+      "actual_pilot_centerline_m": 82.90992719486808,
+      "reserved_haul_axis_m": 76.84899061286258,
+      "reserved_depot_perimeter_m": 65.84899061088575,
+      "reserved_quarry_ring_m": 231.74268146998543,
+      "reserved_cavern_approach_m": 79.45327305244302
+    },
+    "Hauliers_225": {
+      "actual_pilot_ballast_m": 80.30380361872857,
+      "actual_pilot_centerline_m": 82.56836294765667,
+      "reserved_haul_axis_m": 76.52078318656667,
+      "reserved_depot_perimeter_m": 65.52078318458217,
+      "reserved_quarry_ring_m": 231.2507632350052,
+      "reserved_cavern_approach_m": 79.40759054594616
+    },
+    "Hauliers_226": {
+      "actual_pilot_ballast_m": 79.9658009053281,
+      "actual_pilot_centerline_m": 82.2284047780539,
+      "reserved_haul_axis_m": 76.19257576026465,
+      "reserved_depot_perimeter_m": 65.19257575828085,
+      "reserved_quarry_ring_m": 230.75887349524223,
+      "reserved_cavern_approach_m": 79.36439027915173
+    },
+    "Hauliers_227": {
+      "actual_pilot_ballast_m": 79.62948708433876,
+      "actual_pilot_centerline_m": 81.89007268845252,
+      "reserved_haul_axis_m": 75.86436833396598,
+      "reserved_depot_perimeter_m": 64.86436833197642,
+      "reserved_quarry_ring_m": 230.26701242866739,
+      "reserved_cavern_approach_m": 79.32367549095886
+    },
+    "Hauliers_228": {
+      "actual_pilot_ballast_m": 79.29488364509308,
+      "actual_pilot_centerline_m": 81.55338691670796,
+      "reserved_haul_axis_m": 75.53616090766633,
+      "reserved_depot_perimeter_m": 64.53616090567286,
+      "reserved_quarry_ring_m": 229.7751802147338,
+      "reserved_cavern_approach_m": 79.28544923909344
+    },
+    "Hauliers_229": {
+      "actual_pilot_ballast_m": 78.96201233094445,
+      "actual_pilot_centerline_m": 81.21836793695071,
+      "reserved_haul_axis_m": 75.20795348136585,
+      "reserved_depot_perimeter_m": 64.20795347936844,
+      "reserved_quarry_ring_m": 229.28337703438032,
+      "reserved_cavern_approach_m": 79.24971439895124
+    },
+    "Hauliers_230": {
+      "actual_pilot_ballast_m": 78.6308951399202,
+      "actual_pilot_centerline_m": 80.88503646031857,
+      "reserved_haul_axis_m": 74.87974605506602,
+      "reserved_depot_perimeter_m": 63.87974605306401,
+      "reserved_quarry_ring_m": 228.7916030700494,
+      "reserved_cavern_approach_m": 79.21647366253102
+    },
+    "Hauliers_231": {
+      "actual_pilot_ballast_m": 78.30155432523485,
+      "actual_pilot_centerline_m": 80.5534134355702,
+      "reserved_haul_axis_m": 74.55153862876514,
+      "reserved_depot_perimeter_m": 63.551538626760475,
+      "reserved_quarry_ring_m": 228.29985850570702,
+      "reserved_cavern_approach_m": 79.18572953742698
+    },
+    "Hauliers_232": {
+      "actual_pilot_ballast_m": 77.97333120045596,
+      "actual_pilot_centerline_m": 80.22352004958468,
+      "reserved_haul_axis_m": 74.22333120246411,
+      "reserved_depot_perimeter_m": 63.22333120045596,
+      "reserved_quarry_ring_m": 227.8081435268565,
+      "reserved_cavern_approach_m": 79.15748434588785
+    },
+    "Hauliers_233": {
+      "actual_pilot_ballast_m": 77.64512377415556,
+      "actual_pilot_centerline_m": 79.89512377415555,
+      "reserved_haul_axis_m": 73.89512377616755,
+      "reserved_depot_perimeter_m": 62.89512377415555,
+      "reserved_quarry_ring_m": 227.31645832055,
+      "reserved_cavern_approach_m": 79.13174022395081
+    },
+    "Hauliers_234": {
+      "actual_pilot_ballast_m": 77.31691634785115,
+      "actual_pilot_centerline_m": 79.56691634785113,
+      "reserved_haul_axis_m": 73.5669163498639,
+      "reserved_depot_perimeter_m": 62.566916347851134,
+      "reserved_quarry_ring_m": 226.82480307541053,
+      "reserved_cavern_approach_m": 79.10849912061693
+    },
+    "Hauliers_235": {
+      "actual_pilot_ballast_m": 76.98870892154672,
+      "actual_pilot_centerline_m": 79.2387089215467,
+      "reserved_haul_axis_m": 73.23870892356436,
+      "reserved_depot_perimeter_m": 62.23870892154672,
+      "reserved_quarry_ring_m": 226.3331779816501,
+      "reserved_cavern_approach_m": 79.08776279714523
+    },
+    "Hauliers_236": {
+      "actual_pilot_ballast_m": 76.66050149524317,
+      "actual_pilot_centerline_m": 78.91050149524315,
+      "reserved_haul_axis_m": 72.9105014972659,
+      "reserved_depot_perimeter_m": 61.91050149524315,
+      "reserved_quarry_ring_m": 225.841583231075,
+      "reserved_cavern_approach_m": 79.06953282636836
+    },
+    "Hauliers_237": {
+      "actual_pilot_ballast_m": 76.33588976987389,
+      "actual_pilot_centerline_m": 78.58588976987389,
+      "reserved_haul_axis_m": 72.5858897718993,
+      "reserved_depot_perimeter_m": 61.58588976987389,
+      "reserved_quarry_ring_m": 225.34381820928257,
+      "reserved_cavern_approach_m": 79.05313992517716
+    },
+    "Hauliers_238": {
+      "actual_pilot_ballast_m": 76.05505777599073,
+      "actual_pilot_centerline_m": 78.30505777599072,
+      "reserved_haul_axis_m": 72.30505777801761,
+      "reserved_depot_perimeter_m": 61.30505777599073,
+      "reserved_quarry_ring_m": 224.7714326321732,
+      "reserved_cavern_approach_m": 79.0308840835133
+    },
+    "Hauliers_239": {
+      "actual_pilot_ballast_m": 75.78585772692304,
+      "actual_pilot_centerline_m": 78.03585772692303,
+      "reserved_haul_axis_m": 72.03585772895558,
+      "reserved_depot_perimeter_m": 61.03585772692303,
+      "reserved_quarry_ring_m": 224.1725872574527,
+      "reserved_cavern_approach_m": 78.99906511385059
+    },
+    "Hauliers_240": {
+      "actual_pilot_ballast_m": 75.50967230734541,
+      "actual_pilot_centerline_m": 77.75967230734541,
+      "reserved_haul_axis_m": 71.75967230937735,
+      "reserved_depot_perimeter_m": 60.75967230734541,
+      "reserved_quarry_ring_m": 223.57623655717137,
+      "reserved_cavern_approach_m": 78.95682358832771
+    },
+    "Hauliers_241": {
+      "actual_pilot_ballast_m": 75.22262582879291,
+      "actual_pilot_centerline_m": 77.47262582879289,
+      "reserved_haul_axis_m": 71.47262583082684,
+      "reserved_depot_perimeter_m": 60.4726258287929,
+      "reserved_quarry_ring_m": 222.98888132592595,
+      "reserved_cavern_approach_m": 78.90409020348562
+    },
+    "Hauliers_242": {
+      "actual_pilot_ballast_m": 74.93202159075399,
+      "actual_pilot_centerline_m": 77.18202159075396,
+      "reserved_haul_axis_m": 71.18202159279376,
+      "reserved_depot_perimeter_m": 60.182021590753976,
+      "reserved_quarry_ring_m": 222.4014760263896,
+      "reserved_cavern_approach_m": 78.84137156959483
+    },
+    "Hauliers_243": {
+      "actual_pilot_ballast_m": 74.62884518708094,
+      "actual_pilot_centerline_m": 76.87884518708093,
+      "reserved_haul_axis_m": 70.8788451891225,
+      "reserved_depot_perimeter_m": 59.87884518708093,
+      "reserved_quarry_ring_m": 221.82680864977826,
+      "reserved_cavern_approach_m": 78.76770318487837
+    },
+    "Hauliers_244": {
+      "actual_pilot_ballast_m": 74.3234423592282,
+      "actual_pilot_centerline_m": 76.57344235922818,
+      "reserved_haul_axis_m": 70.57344236126994,
+      "reserved_depot_perimeter_m": 59.57344235922818,
+      "reserved_quarry_ring_m": 221.2527560565114,
+      "reserved_cavern_approach_m": 78.68459264082384
+    },
+    "Hauliers_245": {
+      "actual_pilot_ballast_m": 74.00679098283847,
+      "actual_pilot_centerline_m": 76.25679098283844,
+      "reserved_haul_axis_m": 70.25679098488175,
+      "reserved_depot_perimeter_m": 59.25679098283845,
+      "reserved_quarry_ring_m": 220.69118333915858,
+      "reserved_cavern_approach_m": 78.59042153968362
+    },
+    "Hauliers_246": {
+      "actual_pilot_ballast_m": 73.68637308420102,
+      "actual_pilot_centerline_m": 75.93637308420101,
+      "reserved_haul_axis_m": 69.93637308624776,
+      "reserved_depot_perimeter_m": 58.93637308420101,
+      "reserved_quarry_ring_m": 220.13423755405756,
+      "reserved_cavern_approach_m": 78.48678511145845
+    },
+    "Hauliers_247": {
+      "actual_pilot_ballast_m": 73.35829994021091,
+      "actual_pilot_centerline_m": 75.6082999402109,
+      "reserved_haul_axis_m": 69.60829994226007,
+      "reserved_depot_perimeter_m": 58.6082999402109,
+      "reserved_quarry_ring_m": 219.58722062432216,
+      "reserved_cavern_approach_m": 78.37271490985994
+    },
+    "Hauliers_248": {
+      "actual_pilot_ballast_m": 72.99884465438579,
+      "actual_pilot_centerline_m": 75.24884465438578,
+      "reserved_haul_axis_m": 69.24884465643477,
+      "reserved_depot_perimeter_m": 58.248844654385785,
+      "reserved_quarry_ring_m": 219.07485836962704,
+      "reserved_cavern_approach_m": 78.24277683981724
+    },
+    "Hauliers_249": {
+      "actual_pilot_ballast_m": 72.57232297360453,
+      "actual_pilot_centerline_m": 74.82232297360453,
+      "reserved_haul_axis_m": 68.82232297565615,
+      "reserved_depot_perimeter_m": 57.82232297360452,
+      "reserved_quarry_ring_m": 218.6315040504693,
+      "reserved_cavern_approach_m": 78.09086560147809
+    },
+    "Hauliers_250": {
+      "actual_pilot_ballast_m": 72.14033014217787,
+      "actual_pilot_centerline_m": 74.39033014217786,
+      "reserved_haul_axis_m": 68.39033014422864,
+      "reserved_depot_perimeter_m": 57.39033014217786,
+      "reserved_quarry_ring_m": 218.19369977266243,
+      "reserved_cavern_approach_m": 77.93929334799404
+    },
+    "Hauliers_251": {
+      "actual_pilot_ballast_m": 71.70833731075436,
+      "actual_pilot_centerline_m": 73.95833731075435,
+      "reserved_haul_axis_m": 67.95833731281108,
+      "reserved_depot_perimeter_m": 56.95833731075435,
+      "reserved_quarry_ring_m": 217.75589549485684,
+      "reserved_cavern_approach_m": 77.79002969961745
+    },
+    "Hauliers_252": {
+      "actual_pilot_ballast_m": 71.27634447932769,
+      "actual_pilot_centerline_m": 73.52634447932768,
+      "reserved_haul_axis_m": 67.52634448138738,
+      "reserved_depot_perimeter_m": 56.52634447932768,
+      "reserved_quarry_ring_m": 217.31809121705126,
+      "reserved_cavern_approach_m": 77.64308524359686
+    },
+    "Hauliers_253": {
+      "actual_pilot_ballast_m": 70.84435164790419,
+      "actual_pilot_centerline_m": 73.09435164790418,
+      "reserved_haul_axis_m": 67.0943516499663,
+      "reserved_depot_perimeter_m": 56.09435164790418,
+      "reserved_quarry_ring_m": 216.88028693924437,
+      "reserved_cavern_approach_m": 77.49847046602845
+    },
+    "Hauliers_254": {
+      "actual_pilot_ballast_m": 70.41235881647751,
+      "actual_pilot_centerline_m": 72.6623588164775,
+      "reserved_haul_axis_m": 66.66235881854259,
+      "reserved_depot_perimeter_m": 55.66235881647751,
+      "reserved_quarry_ring_m": 216.4424826614399,
+      "reserved_cavern_approach_m": 77.35619574855187
+    },
+    "Hauliers_255": {
+      "actual_pilot_ballast_m": 69.98036598505402,
+      "actual_pilot_centerline_m": 72.23036598505402,
+      "reserved_haul_axis_m": 66.23036598712078,
+      "reserved_depot_perimeter_m": 55.23036598505402,
+      "reserved_quarry_ring_m": 216.00467838363303,
+      "reserved_cavern_approach_m": 77.2162713651173
+    },
+    "Hauliers_256": {
+      "actual_pilot_ballast_m": 69.54837315362812,
+      "actual_pilot_centerline_m": 71.7983731536281,
+      "reserved_haul_axis_m": 65.7983731556974,
+      "reserved_depot_perimeter_m": 54.79837315362812,
+      "reserved_quarry_ring_m": 215.56687410582742,
+      "reserved_cavern_approach_m": 77.07870747867695
+    },
+    "Hauliers_257": {
+      "actual_pilot_ballast_m": 69.11638032220462,
+      "actual_pilot_centerline_m": 71.3663803222046,
+      "reserved_haul_axis_m": 65.36638032427268,
+      "reserved_depot_perimeter_m": 54.3663803222046,
+      "reserved_quarry_ring_m": 215.12906982802048,
+      "reserved_cavern_approach_m": 76.9435141379523
+    },
+    "Hauliers_258": {
+      "actual_pilot_ballast_m": 68.68438749077794,
+      "actual_pilot_centerline_m": 70.93438749077792,
+      "reserved_haul_axis_m": 64.93438749284834,
+      "reserved_depot_perimeter_m": 53.93438749077793,
+      "reserved_quarry_ring_m": 214.6912655502149,
+      "reserved_cavern_approach_m": 76.81070127412991
+    },
+    "Hauliers_259": {
+      "actual_pilot_ballast_m": 68.25239465935454,
+      "actual_pilot_centerline_m": 70.50239465935452,
+      "reserved_haul_axis_m": 64.5023946614279,
+      "reserved_depot_perimeter_m": 53.50239465935453,
+      "reserved_quarry_ring_m": 214.253461272408,
+      "reserved_cavern_approach_m": 76.6802786976368
+    },
+    "Hauliers_260": {
+      "actual_pilot_ballast_m": 67.82040182792785,
+      "actual_pilot_centerline_m": 70.07040182792785,
+      "reserved_haul_axis_m": 64.07040183000277,
+      "reserved_depot_perimeter_m": 53.070401827927846,
+      "reserved_quarry_ring_m": 213.8156569946024,
+      "reserved_cavern_approach_m": 76.55225609484873
+    },
+    "Hauliers_261": {
+      "actual_pilot_ballast_m": 67.38840899650113,
+      "actual_pilot_centerline_m": 69.63840899650111,
+      "reserved_haul_axis_m": 63.638408998578825,
+      "reserved_depot_perimeter_m": 52.63840899650111,
+      "reserved_quarry_ring_m": 213.37785271679692,
+      "reserved_cavern_approach_m": 76.42664302487836
+    },
+    "Hauliers_262": {
+      "actual_pilot_ballast_m": 66.95641616507761,
+      "actual_pilot_centerline_m": 69.2064161650776,
+      "reserved_haul_axis_m": 63.20641616716051,
+      "reserved_depot_perimeter_m": 52.206416165077606,
+      "reserved_quarry_ring_m": 212.94004843898986,
+      "reserved_cavern_approach_m": 76.30344891632811
+    },
+    "WestT_MainEnvelope": {
+      "actual_pilot_ballast_m": 129.7301772310655,
+      "actual_pilot_centerline_m": 131.65657698175698,
+      "reserved_haul_axis_m": 103.44884394914297,
+      "reserved_depot_perimeter_m": 94.55140420071395,
+      "reserved_quarry_ring_m": 316.1801388882626,
+      "reserved_cavern_approach_m": 60.81417740958307
+    },
+    "WestT_SouthEnvelope": {
+      "actual_pilot_ballast_m": 137.16836685662554,
+      "actual_pilot_centerline_m": 139.13561914122027,
+      "reserved_haul_axis_m": 111.71472452848279,
+      "reserved_depot_perimeter_m": 102.63813846147424,
+      "reserved_quarry_ring_m": 322.10086540117464,
+      "reserved_cavern_approach_m": 69.43877420352214
+    },
+    "EastMerge_OldArm": {
+      "actual_pilot_ballast_m": 52.99115457754122,
+      "actual_pilot_centerline_m": 55.2411545775412,
+      "reserved_haul_axis_m": 49.24115457964863,
+      "reserved_depot_perimeter_m": 38.24115457754121,
+      "reserved_quarry_ring_m": 202.36233920432306,
+      "reserved_cavern_approach_m": 69.18281650881056
+    },
+    "EastMerge_HaulArm": {
+      "actual_pilot_ballast_m": 57.42834260816633,
+      "actual_pilot_centerline_m": 59.67834260816632,
+      "reserved_haul_axis_m": 53.67834261029716,
+      "reserved_depot_perimeter_m": 42.67834260816632,
+      "reserved_quarry_ring_m": 203.3268356222047,
+      "reserved_cavern_approach_m": 74.21867025566645
+    },
+    "EastMerge_CenterEnvelope": {
+      "actual_pilot_ballast_m": 53.76970078109688,
+      "actual_pilot_centerline_m": 56.01970078109687,
+      "reserved_haul_axis_m": 50.01970078327084,
+      "reserved_depot_perimeter_m": 39.01970078109687,
+      "reserved_quarry_ring_m": 201.0368099334488,
+      "reserved_cavern_approach_m": 72.79359729735104
+    }
+  },
+  "limitations": "Actual old ballast pad and source rail/consist saved proof; future rail reserves use frozen source engineering buffers. Rear includes split v4 terminal polyline and guard overhang. New West T uses conservative complete 20x11.3m outer rectangle and south arm. Live current map/rail guard still required by root; no placement authorized."
+}

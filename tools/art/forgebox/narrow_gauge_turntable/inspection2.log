@@ -1,0 +1,12 @@
+00:06.125  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_turntable\Turntable\Turntable.blend"
+Traceback (most recent call last):
+Ends 1176 672
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_turntable\verify.py", line 15, in <module>
+    print('Ends',len(src),len(dst));assert len(src)==56 and len(dst)==112
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'verify.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

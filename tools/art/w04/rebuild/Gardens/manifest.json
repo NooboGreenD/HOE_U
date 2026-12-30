@@ -1,0 +1,634 @@
+{
+  "zone": "Gardens",
+  "meshes": {
+    "GardensU1Ground1": {
+      "file": "GardensU1Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensU1Planting2": {
+      "file": "GardensU1Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensU2Ground1": {
+      "file": "GardensU2Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensU2Planting2": {
+      "file": "GardensU2Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensU3Ground1": {
+      "file": "GardensU3Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensU3Planting2": {
+      "file": "GardensU3Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensU4Ground1": {
+      "file": "GardensU4Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensU4Planting2": {
+      "file": "GardensU4Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensU5Ground1": {
+      "file": "GardensU5Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensU5Planting2": {
+      "file": "GardensU5Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensU6Ground1": {
+      "file": "GardensU6Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensU6Planting2": {
+      "file": "GardensU6Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensWestGround1": {
+      "file": "GardensWestGround1.json.gz",
+      "collision": "complex"
+    },
+    "GardensWestPlanting2": {
+      "file": "GardensWestPlanting2.json.gz",
+      "collision": "none"
+    },
+    "GardensEastGround1": {
+      "file": "GardensEastGround1.json.gz",
+      "collision": "complex"
+    },
+    "GardensEastPlanting2": {
+      "file": "GardensEastPlanting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth1Ground1": {
+      "file": "GardensSouth1Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensSouth1Planting2": {
+      "file": "GardensSouth1Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth1Planting3": {
+      "file": "GardensSouth1Planting3.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth2Ground1": {
+      "file": "GardensSouth2Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensSouth2Planting2": {
+      "file": "GardensSouth2Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth2Planting3": {
+      "file": "GardensSouth2Planting3.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth3Ground1": {
+      "file": "GardensSouth3Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensSouth3Planting2": {
+      "file": "GardensSouth3Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth4Ground1": {
+      "file": "GardensSouth4Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensSouth4Planting2": {
+      "file": "GardensSouth4Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth4Planting3": {
+      "file": "GardensSouth4Planting3.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth5Ground1": {
+      "file": "GardensSouth5Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensSouth5Planting2": {
+      "file": "GardensSouth5Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth5Planting3": {
+      "file": "GardensSouth5Planting3.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth6Ground1": {
+      "file": "GardensSouth6Ground1.json.gz",
+      "collision": "complex"
+    },
+    "GardensSouth6Planting2": {
+      "file": "GardensSouth6Planting2.json.gz",
+      "collision": "none"
+    },
+    "GardensSouth6Planting3": {
+      "file": "GardensSouth6Planting3.json.gz",
+      "collision": "none"
+    }
+  },
+  "instances": [
+    {
+      "id": "GardensU1Ground101",
+      "mesh": "GardensU1Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU1Planting201",
+      "mesh": "GardensU1Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU2Ground101",
+      "mesh": "GardensU2Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU2Planting201",
+      "mesh": "GardensU2Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU3Ground101",
+      "mesh": "GardensU3Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU3Planting201",
+      "mesh": "GardensU3Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU4Ground101",
+      "mesh": "GardensU4Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU4Planting201",
+      "mesh": "GardensU4Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU5Ground101",
+      "mesh": "GardensU5Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU5Planting201",
+      "mesh": "GardensU5Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU6Ground101",
+      "mesh": "GardensU6Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensU6Planting201",
+      "mesh": "GardensU6Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensWestGround101",
+      "mesh": "GardensWestGround1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensWestPlanting201",
+      "mesh": "GardensWestPlanting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensEastGround101",
+      "mesh": "GardensEastGround1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensEastPlanting201",
+      "mesh": "GardensEastPlanting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth1Ground101",
+      "mesh": "GardensSouth1Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth1Planting201",
+      "mesh": "GardensSouth1Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth1Planting301",
+      "mesh": "GardensSouth1Planting3",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth2Ground101",
+      "mesh": "GardensSouth2Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth2Planting201",
+      "mesh": "GardensSouth2Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth2Planting301",
+      "mesh": "GardensSouth2Planting3",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth3Ground101",
+      "mesh": "GardensSouth3Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth3Planting201",
+      "mesh": "GardensSouth3Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth4Ground101",
+      "mesh": "GardensSouth4Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth4Planting201",
+      "mesh": "GardensSouth4Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth4Planting301",
+      "mesh": "GardensSouth4Planting3",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth5Ground101",
+      "mesh": "GardensSouth5Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth5Planting201",
+      "mesh": "GardensSouth5Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth5Planting301",
+      "mesh": "GardensSouth5Planting3",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth6Ground101",
+      "mesh": "GardensSouth6Ground1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth6Planting201",
+      "mesh": "GardensSouth6Planting2",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "GardensSouth6Planting301",
+      "mesh": "GardensSouth6Planting3",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

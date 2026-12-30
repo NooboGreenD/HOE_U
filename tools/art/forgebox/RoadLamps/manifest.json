@@ -1,0 +1,146 @@
+{
+  "Cobbled": {
+    "file": "SM_Forgebox_RoadLamp_Cobbled.fbx",
+    "pivot_logical_cm": [
+      0,
+      0,
+      0
+    ],
+    "bounds_source_m": [
+      [
+        -0.24500000476837158,
+        -0.6893894076347351,
+        0.0
+      ],
+      [
+        0.24500000476837158,
+        0.24500000476837158,
+        3.1387298107147217
+      ]
+    ],
+    "emitter_logical_cm": [
+      0,
+      54.0,
+      273.0
+    ],
+    "emitter_source_m": [
+      0,
+      -0.54,
+      2.73
+    ],
+    "logical_arm": "local +Y points to road / source -Y",
+    "base_footprint_max_m": 0.49,
+    "road_width_m": 6,
+    "shoulder_width_m": 0.75,
+    "minimum_from_road_center_m": 3.995,
+    "material_slots": [
+      "StoneOre",
+      "BlackIron",
+      "Steel",
+      "IronOxide",
+      "Glass",
+      "Brass",
+      "Lamp"
+    ],
+    "vertices": 1720,
+    "polygons": 1498,
+    "source_material_directory": "../standard_rail/Textures",
+    "note": "Lamp slot visual emissive only, glass separate material; engine handles Point/Rect light at emitter; no bloom baked"
+  },
+  "Gravel": {
+    "file": "SM_Forgebox_RoadLamp_Gravel.fbx",
+    "pivot_logical_cm": [
+      0,
+      0,
+      0
+    ],
+    "bounds_source_m": [
+      [
+        -0.1599999964237213,
+        -0.5,
+        0.0
+      ],
+      [
+        0.1599999964237213,
+        0.12999999523162842,
+        2.490000009536743
+      ]
+    ],
+    "emitter_logical_cm": [
+      0,
+      34.0,
+      231.0
+    ],
+    "emitter_source_m": [
+      0,
+      -0.34,
+      2.31
+    ],
+    "logical_arm": "local +Y points to road / source -Y",
+    "base_footprint_max_m": 0.26,
+    "road_width_m": 4.5,
+    "shoulder_width_m": 0.5,
+    "minimum_from_road_center_m": 2.88,
+    "material_slots": [
+      "IronOxide",
+      "Steel",
+      "BlackIron",
+      "Glass",
+      "Lamp"
+    ],
+    "vertices": 932,
+    "polygons": 812,
+    "source_material_directory": "../standard_rail/Textures",
+    "note": "Lamp slot visual emissive only, glass separate material; engine handles Point/Rect light at emitter; no bloom baked"
+  },
+  "Dirt": {
+    "file": "SM_Forgebox_RoadLamp_Dirt.fbx",
+    "pivot_logical_cm": [
+      0,
+      0,
+      0
+    ],
+    "bounds_source_m": [
+      [
+        -0.125,
+        -0.5230500102043152,
+        0.0
+      ],
+      [
+        0.125,
+        0.125,
+        1.9500000476837158
+      ]
+    ],
+    "emitter_logical_cm": [
+      0,
+      40.0,
+      157.0
+    ],
+    "emitter_source_m": [
+      0,
+      -0.4,
+      1.57
+    ],
+    "logical_arm": "local +Y points to road / source -Y",
+    "base_footprint_max_m": 0.25,
+    "road_width_m": 3.2,
+    "shoulder_width_m": 0.35,
+    "minimum_from_road_center_m": 2.075,
+    "material_slots": [
+      "StoneOre",
+      "WoodDark",
+      "IronOxide",
+      "Steel",
+      "Wood",
+      "BlackIron",
+      "Glass",
+      "Brass",
+      "Lamp"
+    ],
+    "vertices": 376,
+    "polygons": 256,
+    "source_material_directory": "../standard_rail/Textures",
+    "note": "Lamp slot visual emissive only, glass separate material; engine handles Point/Rect light at emitter; no bloom baked"
+  }
+}

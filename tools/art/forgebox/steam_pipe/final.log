@@ -1,0 +1,12 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\build.py:11: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=mats[k]=b.data.materials.new(k);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs[0].default_value=(*c,1)
+<string>:17: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:24.687  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\02_Final\three.png'
+00:41.641  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\02_Final\side.png'
+01:02.609  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\02_Final\top.png'
+01:26.344  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\02_Final\flange.png'
+01:48.203  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\02_Final\valve.png'
+Info: Saved as "SteamPipe_02.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

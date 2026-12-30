@@ -1,0 +1,498 @@
+{
+  "status": "PASS",
+  "materials": {
+    "RoadCobble": {
+      "material": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_RoadCobble.M_W04_Pilot_RoadCobble",
+      "textures": {
+        "BaseColor": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_RoadCobble_BaseColor.T_W04_Pilot_RoadCobble_BaseColor",
+        "NormalDX": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_RoadCobble_NormalDX.T_W04_Pilot_RoadCobble_NormalDX",
+        "ORM": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_RoadCobble_ORM.T_W04_Pilot_RoadCobble_ORM"
+      },
+      "source": {
+        "world_tile_cm": [
+          240,
+          240,
+          240
+        ],
+        "approx_block_cm": [
+          26.666666666666668,
+          15.0
+        ],
+        "pixel_size": 1024,
+        "normal": "DirectX green down",
+        "ORM": "R AO; G roughness; B metallic=0",
+        "density": 144,
+        "base_colors_srgb": [
+          [
+            88,
+            85,
+            80
+          ],
+          [
+            96,
+            91,
+            82
+          ],
+          [
+            75,
+            76,
+            76
+          ],
+          [
+            111,
+            103,
+            91
+          ],
+          [
+            87,
+            87,
+            83
+          ],
+          [
+            70,
+            74,
+            78
+          ]
+        ]
+      }
+    },
+    "SidewalkPaver": {
+      "material": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_SidewalkPaver.M_W04_Pilot_SidewalkPaver",
+      "textures": {
+        "BaseColor": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_SidewalkPaver_BaseColor.T_W04_Pilot_SidewalkPaver_BaseColor",
+        "NormalDX": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_SidewalkPaver_NormalDX.T_W04_Pilot_SidewalkPaver_NormalDX",
+        "ORM": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_SidewalkPaver_ORM.T_W04_Pilot_SidewalkPaver_ORM"
+      },
+      "source": {
+        "world_tile_cm": [
+          270,
+          270,
+          270
+        ],
+        "approx_block_cm": [
+          45.0,
+          30.0
+        ],
+        "pixel_size": 1024,
+        "normal": "DirectX green down",
+        "ORM": "R AO; G roughness; B metallic=0",
+        "density": 54,
+        "base_colors_srgb": [
+          [
+            132,
+            127,
+            116
+          ],
+          [
+            122,
+            121,
+            118
+          ],
+          [
+            110,
+            108,
+            102
+          ],
+          [
+            141,
+            135,
+            123
+          ],
+          [
+            124,
+            117,
+            107
+          ]
+        ]
+      }
+    },
+    "FoundationStone": {
+      "material": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+      "textures": {
+        "BaseColor": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_FoundationStone_BaseColor.T_W04_Pilot_FoundationStone_BaseColor",
+        "NormalDX": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_FoundationStone_NormalDX.T_W04_Pilot_FoundationStone_NormalDX",
+        "ORM": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_FoundationStone_ORM.T_W04_Pilot_FoundationStone_ORM"
+      },
+      "source": {
+        "world_tile_cm": [
+          240,
+          240,
+          240
+        ],
+        "approx_block_cm": [
+          30.0,
+          20.0
+        ],
+        "pixel_size": 1024,
+        "normal": "DirectX green down",
+        "ORM": "R AO; G roughness; B metallic=0",
+        "density": 96,
+        "base_colors_srgb": [
+          [
+            139,
+            126,
+            108
+          ],
+          [
+            117,
+            114,
+            106
+          ],
+          [
+            131,
+            126,
+            117
+          ],
+          [
+            118,
+            111,
+            97
+          ],
+          [
+            148,
+            139,
+            123
+          ]
+        ]
+      }
+    },
+    "WarmPlaster": {
+      "material": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster",
+      "textures": {
+        "BaseColor": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_WarmPlaster_BaseColor.T_W04_Pilot_WarmPlaster_BaseColor",
+        "NormalDX": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_WarmPlaster_NormalDX.T_W04_Pilot_WarmPlaster_NormalDX",
+        "Roughness": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_WarmPlaster_Roughness.T_W04_Pilot_WarmPlaster_Roughness"
+      },
+      "source": {
+        "uv_scale": [
+          0.72,
+          0.72
+        ],
+        "pixel_size": 768,
+        "normal": "DirectX green down",
+        "source": "LimePlaster"
+      }
+    },
+    "WeatheredOak": {
+      "material": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+      "textures": {
+        "BaseColor": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_WeatheredOak_BaseColor.T_W04_Pilot_WeatheredOak_BaseColor",
+        "NormalDX": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_WeatheredOak_NormalDX.T_W04_Pilot_WeatheredOak_NormalDX",
+        "Roughness": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_WeatheredOak_Roughness.T_W04_Pilot_WeatheredOak_Roughness"
+      },
+      "source": {
+        "uv_scale": [
+          1,
+          1
+        ],
+        "pixel_size": 768,
+        "normal": "DirectX green down",
+        "source": "WeatheredOak"
+      }
+    }
+  },
+  "new_assets": 20,
+  "map_modified": false,
+  "texture_dimension_proof": {
+    "T_W04_Pilot_RoadCobble_BaseColor": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        1024,
+        1024
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\RoadCobble_BaseColor.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_RoadCobble_NormalDX": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        1024,
+        1024
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\RoadCobble_NormalDX.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_RoadCobble_ORM": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        32,
+        32
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\RoadCobble_ORM.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_SidewalkPaver_BaseColor": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        1024,
+        1024
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\SidewalkPaver_BaseColor.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_SidewalkPaver_NormalDX": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        1024,
+        1024
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\SidewalkPaver_NormalDX.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_SidewalkPaver_ORM": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        32,
+        32
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\SidewalkPaver_ORM.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_FoundationStone_BaseColor": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        1024,
+        1024
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\FoundationStone_BaseColor.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_FoundationStone_NormalDX": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        1024,
+        1024
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\FoundationStone_NormalDX.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_FoundationStone_ORM": {
+      "png_IHDR": [
+        1024,
+        1024
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          1024,
+          1024
+        ]
+      },
+      "platform_size_at_import": [
+        32,
+        32
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\FoundationStone_ORM.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_WarmPlaster_BaseColor": {
+      "png_IHDR": [
+        768,
+        768
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          768,
+          768
+        ]
+      },
+      "platform_size_at_import": [
+        768,
+        768
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\WarmPlaster_BaseColor.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_WarmPlaster_NormalDX": {
+      "png_IHDR": [
+        768,
+        768
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          768,
+          768
+        ]
+      },
+      "platform_size_at_import": [
+        768,
+        768
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\WarmPlaster_NormalDX.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_WarmPlaster_Roughness": {
+      "png_IHDR": [
+        768,
+        768
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          768,
+          768
+        ]
+      },
+      "platform_size_at_import": [
+        32,
+        32
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\WarmPlaster_Roughness.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_WeatheredOak_BaseColor": {
+      "png_IHDR": [
+        768,
+        768
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          768,
+          768
+        ]
+      },
+      "platform_size_at_import": [
+        768,
+        768
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\WeatheredOak_BaseColor.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_WeatheredOak_NormalDX": {
+      "png_IHDR": [
+        768,
+        768
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          768,
+          768
+        ]
+      },
+      "platform_size_at_import": [
+        768,
+        768
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\WeatheredOak_NormalDX.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    },
+    "T_W04_Pilot_WeatheredOak_Roughness": {
+      "png_IHDR": [
+        768,
+        768
+      ],
+      "UE_source_dimensions": {
+        "UE_AssetRegistry_Dimensions": [
+          768,
+          768
+        ]
+      },
+      "platform_size_at_import": [
+        32,
+        32
+      ],
+      "import_filename": "E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\StreetLookdev\\Maps\\WeatheredOak_Roughness.png",
+      "unavailable_methods": [
+        "Texture2D: Property 'Source' for attribute 'source' on 'Texture2D' is protected and cannot be read"
+      ]
+    }
+  }
+}

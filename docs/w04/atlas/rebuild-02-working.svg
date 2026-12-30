@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1000" viewBox="0 0 1180 1000">
+<rect width="1180" height="1000" fill="#19221e"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e9e9df}.caption{font-size:13px}.label{font-size:12px}.muted{fill:#abbcb1}.head{font-size:27px;font-weight:600}.sub{font-size:15px}</style>
+<text x="36.0" y="47.0" class="head" >ЧЕРНОКОРЬЕ · рабочая схема реконструкции 02</text>
+<text x="36.0" y="74.0" class="sub" >Совместная привязка маршрутов и объёмов к C1, не утверждённые границы города</text>
+<text x="36.0" y="97.0" class="caption" >Вид от подхода: +Y слева (промышленная скала), −Y справа (сады). Локальные метры.</text>
+<line x1="255.6" y1="162.7" x2="757.2" y2="162.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="159.7" class="muted label" >-100</text>
+<line x1="255.6" y1="228.7" x2="757.2" y2="228.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="225.7" class="muted label" >0</text>
+<line x1="255.6" y1="294.70000000000005" x2="757.2" y2="294.70000000000005" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="291.7" class="muted label" >100</text>
+<line x1="255.6" y1="360.70000000000005" x2="757.2" y2="360.70000000000005" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="357.7" class="muted label" >200</text>
+<line x1="255.6" y1="426.7" x2="757.2" y2="426.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="423.7" class="muted label" >300</text>
+<line x1="255.6" y1="492.7" x2="757.2" y2="492.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="489.7" class="muted label" >400</text>
+<line x1="255.6" y1="558.7" x2="757.2" y2="558.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="555.7" class="muted label" >500</text>
+<line x1="255.6" y1="624.7" x2="757.2" y2="624.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="621.7" class="muted label" >600</text>
+<line x1="255.6" y1="690.7" x2="757.2" y2="690.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="687.7" class="muted label" >700</text>
+<line x1="255.6" y1="756.7" x2="757.2" y2="756.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="753.7" class="muted label" >800</text>
+<line x1="255.6" y1="822.7" x2="757.2" y2="822.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="819.7" class="muted label" >900</text>
+<line x1="255.6" y1="888.7" x2="757.2" y2="888.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="885.7" class="muted label" >1000</text>
+<line x1="255.6" y1="954.7" x2="757.2" y2="954.7" stroke="#45534a" stroke-width=".6"/>
+<text x="250.6" y="951.7" class="muted label" >1100</text>
+<line x1="744.0" y1="142.9" x2="744.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="747.0" y="142.9" class="muted label" >-500</text>
+<line x1="678.0" y1="142.9" x2="678.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="681.0" y="142.9" class="muted label" >-400</text>
+<line x1="612.0" y1="142.9" x2="612.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="615.0" y="142.9" class="muted label" >-300</text>
+<line x1="546.0" y1="142.9" x2="546.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="549.0" y="142.9" class="muted label" >-200</text>
+<line x1="480.0" y1="142.9" x2="480.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="483.0" y="142.9" class="muted label" >-100</text>
+<line x1="414.0" y1="142.9" x2="414.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="417.0" y="142.9" class="muted label" >0</text>
+<line x1="348.0" y1="142.9" x2="348.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="351.0" y="142.9" class="muted label" >100</text>
+<line x1="282.0" y1="142.9" x2="282.0" y2="941.5" stroke="#45534a" stroke-width=".6"/>
+<text x="285.0" y="142.9" class="muted label" >200</text>
+<polyline points="437.76,150.16 455.58,163.36 465.48,204.94 468.78,225.40 470.76,240.58 468.78,249.16 463.50,252.46 448.39,252.46 414.00,252.46 379.61,252.46 364.50,252.46 359.22,249.16 356.58,240.58 359.88,228.70 363.84,193.72 373.74,164.68 392.22,150.16 437.76,150.16" stroke="#e6c286" stroke-width="2.4" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polyline points="455.58,163.36 465.48,204.94" stroke="#e5b46d" stroke-width="5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="433.14,162.70 394.86,162.70 394.86,187.12 433.14,187.12" stroke="#c5bd98" stroke-width="1.3" fill="#5b705c" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="450.50,174.12 377.50,174.12 377.50,197.09 450.50,197.09" stroke="#c5bd98" stroke-width="1.3" fill="#5b705c" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="241.1" y="147.4" class="label" >Резиденция барона</text>
+<text x="468.9" y="166.6" class="label" >18 м: первый участок</text>
+<polygon points="454.26,200.98 436.44,200.98 436.44,216.82 454.26,216.82" stroke="#7fbf82" stroke-width="1.3" fill="#466c46" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="434.46,223.42 423.90,223.42 423.90,240.58 434.46,240.58" stroke="#7fbf82" stroke-width="1.3" fill="#466c46" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="397.50,200.98 377.04,200.98 377.04,235.30 397.50,235.30" stroke="#c5bd98" stroke-width="1.3" fill="#4f5d53" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464.9" y="215.8" class="label" >Сады/караул</text>
+<polygon points="458.22,258.40 421.92,258.40 421.92,269.62 458.22,269.62" stroke="#a6ab89" stroke-width="1.3" fill="#45594b" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="406.08,258.40 374.40,258.40 374.40,269.62 406.08,269.62" stroke="#b2a57c" stroke-width="1.3" fill="#505648" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="458.22,277.54 421.92,277.54 421.92,290.74 458.22,290.74" stroke="#a6ab89" stroke-width="1.3" fill="#45594b" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="406.08,277.54 374.40,277.54 374.40,290.74 406.08,290.74" stroke="#b2a57c" stroke-width="1.3" fill="#505648" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="458.22,293.38 421.92,293.38 421.92,306.58 458.22,306.58" stroke="#a6ab89" stroke-width="1.3" fill="#45594b" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="406.08,293.38 374.40,293.38 374.40,306.58 406.08,306.58" stroke="#b2a57c" stroke-width="1.3" fill="#505648" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="458.22,307.90 421.92,307.90 421.92,319.12 458.22,319.12" stroke="#a6ab89" stroke-width="1.3" fill="#45594b" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="406.08,307.90 374.40,307.90 374.40,319.12 406.08,319.12" stroke="#b2a57c" stroke-width="1.3" fill="#505648" opacity="0.82" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polygon points="404.76,306.58 384.30,306.58 384.30,354.10 404.76,354.10" stroke="#ce9174" stroke-width="1.3" fill="#714b37" opacity="0.92" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<text x="277.3" y="322.7" class="label" >Галерея печей / плавильни</text>
+<text x="273.1" y="363.8" class="label" >Грузовой подъём (проект)</text>
+<polyline points="414.00,252.46 414.00,276.22 414.00,291.40 414.00,318.46 414.00,355.42 414.00,459.70" stroke="#949c9b" stroke-width="2" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<polygon points="534.78,492.70 293.22,492.70 293.22,621.40 534.78,621.40" stroke="#95a68b" stroke-width="1.3" fill="#32664e" opacity="0.17" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="253.9" y="483.4" class="label" >Нижний посад: пересмотр сетки</text>
+<polyline points="319.63,560.60 339.91,599.15" stroke="#75d4d8" stroke-width="5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="332.73,563.11 335.35,568.07 329.21,571.30 326.60,566.33" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="330.21,557.31 333.13,562.86 326.59,566.30 323.67,560.76" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="341.59,578.96 344.51,584.51 337.97,587.95 335.05,582.40" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="344.12,584.76 346.73,589.72 340.60,592.95 337.99,587.98" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="325.42,580.12 328.34,585.67 321.80,589.11 318.88,583.56" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="322.80,575.13 325.41,580.09 319.28,583.32 316.66,578.35" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="319.86,569.55 322.78,575.10 316.24,578.54 313.32,572.99" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="330.32,589.43 332.93,594.40 326.80,597.62 324.19,592.66" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="332.95,594.43 335.87,599.98 329.32,603.42 326.41,597.87" stroke="#9bdfcb" stroke-width="0.7" fill="#427e70" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="337.79,566.90 343.56,577.87 335.59,582.06 329.82,571.09" stroke="#ffe1a1" stroke-width="1.2" fill="#907f49" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="323.8" y="570.9" class="label" >H07 / ручной пилот</text>
+<polyline points="339.91,599.15 341.18,600.72 358.59,614.68 363.98,615.57" stroke="#7dacd6" stroke-width="2" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<polyline points="331.80,537.79 340.53,545.88 348.89,550.43 360.40,579.42 358.03,593.35 359.75,605.12 363.98,615.57" stroke="#7dacd6" stroke-width="2" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<polyline points="319.63,560.60 320.02,553.68 320.12,543.94 322.89,535.02 331.80,537.79" stroke="#7dacd6" stroke-width="2" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<polyline points="322.15,591.34 321.39,591.74 320.56,594.41 323.33,599.67 326.67,604.62 331.71,605.69 341.18,600.72" stroke="#7dacd6" stroke-width="2" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<polygon points="372.62,674.46 315.46,641.46 323.38,627.74 380.54,660.74" stroke="#e3a189" stroke-width="1.5" fill="#663e35" opacity="0.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<text x="230.0" y="644.1" class="label" >Депо: резерв 100×24 м</text>
+<polyline points="618.60,730.30 602.10,703.90 562.50,678.82 526.20,664.30 506.40,662.32 480.00,670.90 430.50,674.20 404.10,674.20 376.58,667.60 348.00,651.10 319.42,634.60" stroke="#cf906e" stroke-width="3" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
+<polyline points="356.57,656.05 339.43,646.15" stroke="#72dbc4" stroke-width="5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="228.2" y="668.1" class="label" >30 м проверено</text>
+<circle cx="305.1" cy="624.7" r="4" fill="#f3bf97"/>
+<text x="130.1" y="616.7" class="label" >Пещерный портал (выработка ещё нужна)</text>
+<polyline points="348.00,651.10 305.10,624.70 295.20,611.50" stroke="#cf906e" stroke-width="2.5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polyline points="552.02,922.91 545.97,921.06 539.97,919.11 534.01,917.04 528.12,914.86 522.28,912.57 516.52,910.18 510.83,907.69 505.23,905.10 499.72,902.41 494.31,899.63 489.00,896.76 483.81,893.81 478.73,890.77 473.77,887.66 468.95,884.47 464.26,881.21 459.71,877.88 455.31,874.50 451.06,871.05 446.97,867.55 443.04,864.00 439.28,860.41 435.69,856.77 432.28,853.10 429.05,849.39 426.00,845.66 423.14,841.90 420.47,838.13 418.00,834.34 415.72,830.54 413.65,826.74 411.77,822.94 410.11,819.14 408.65,815.35 407.39,811.57 406.35,807.82 405.53,804.08 404.91,800.38 404.51,796.70 404.32,793.06 404.35,789.47 404.59,785.92 405.05,782.41 405.72,778.96 406.60,775.57 407.69,772.25 409.00,768.99 410.51,765.79 412.23,762.68 414.15,759.64 416.28,756.68 418.60,753.81 421.13,751.03 423.85,748.33 426.75,745.74 429.85,743.24 433.13,740.85 436.59,738.55 440.22,736.37 444.02,734.30 447.99,732.34 452.12,730.49 456.41,728.76 460.85,727.15 465.43,725.66 470.16,724.30 475.01,723.06 480.00,721.94 485.11,720.95 490.33,720.10 495.67,719.37 501.11,718.77 506.64,718.30 512.26,717.97 517.97,717.77 523.75,717.70 529.60,717.76 535.52,717.96 541.48,718.29 547.50,718.75 553.55,719.34 559.64,720.06 565.75,720.92 571.88,721.90 578.03,723.01 584.17,724.24 590.31,725.60 596.43,727.09 602.54,728.69 608.62,730.41 614.67,732.26 620.67,734.21 626.63,736.28 632.52,738.46 638.36,740.75 644.12,743.14 649.81,745.63 655.41,748.22 660.92,750.91 666.33,753.69 671.64,756.56 676.83,759.51 681.91,762.55 686.87,765.66 691.69,768.85 696.38,772.11 700.93,775.44 705.33,778.82 709.58,782.27 713.67,785.77 717.60,789.32 721.36,792.91 724.95,796.55 728.36,800.22 731.59,803.93 734.64,807.66 737.50,811.42 740.17,815.19 742.64,818.98 744.92,822.78 746.99,826.58 748.87,830.38 750.53,834.18 751.99,837.97 753.25,841.75 754.29,845.50 755.11,849.24 755.73,852.94 756.13,856.62 756.32,860.26 756.29,863.85 756.05,867.40 755.59,870.91 754.92,874.36 754.04,877.75 752.95,881.07 751.64,884.33 750.13,887.53 748.41,890.64 746.49,893.68 744.36,896.64 742.04,899.51 739.51,902.29 736.79,904.99 733.89,907.58 730.79,910.08 727.51,912.47 724.05,914.77 720.42,916.95 716.62,919.02 712.65,920.98 708.52,922.83 704.23,924.56 699.79,926.17 695.21,927.66 690.48,929.02 685.63,930.26 680.64,931.38 675.53,932.37 670.31,933.22 664.97,933.95 659.53,934.55 654.00,935.02 648.38,935.35 642.67,935.55 636.89,935.62 631.04,935.56 625.12,935.36 619.16,935.03 613.14,934.57 607.09,933.98 601.00,933.26 594.89,932.40 588.76,931.42 582.61,930.31 576.47,929.08 570.33,927.72 564.21,926.23 558.10,924.63 552.02,922.91" stroke="#d59b73" stroke-width="2.7" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle cx="580.32" cy="826.6600000000001" r="5" fill="#bd8262"/>
+<text x="592.3" y="826.7" class="label" >Карьер</text>
+<polyline points="563.38,896.55 556.67,924.23" stroke="#d59b73" stroke-width="1.5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="563.3778" cy="896.5473999999999" r="3" fill="#f8c08f"/>
+<text x="569.4" y="896.5" class="label" >К1</text>
+<polyline points="653.65,897.70 686.93,929.95" stroke="#d59b73" stroke-width="1.5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="653.646" cy="897.7023999999999" r="3" fill="#f8c08f"/>
+<text x="659.6" y="897.7" class="label" >К2</text>
+<polyline points="477.97,827.33 414.18,827.75" stroke="#d59b73" stroke-width="1.5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="477.9738" cy="827.3332" r="3" fill="#f8c08f"/>
+<text x="484.0" y="827.3" class="label" >К3</text>
+<polyline points="585.95,895.78 588.85,931.44" stroke="#d59b73" stroke-width="1.5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="585.9498" cy="895.7818000000001" r="3" fill="#f8c08f"/>
+<text x="591.9" y="895.8" class="label" >К4</text>
+<polyline points="689.50,875.14 742.67,898.75" stroke="#d59b73" stroke-width="1.5" fill="none" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="689.5038" cy="875.1436000000001" r="3" fill="#f8c08f"/>
+<text x="695.5" y="875.1" class="label" >К5</text>
+<text x="687.5" y="869.6" class="label" >Кольцо ~1,37 км: резерв, не построено</text>
+<rect x="855" y="130" width="295" height="791" rx="8" fill="#28342e" stroke="#50675a"/>
+<text x="875.0" y="160.0" class="sub" >СТАТУСЫ</text>
+<line x1="875" y1="190" x2="906" y2="190" stroke="#75d4d8" stroke-width="3"/>
+<text x="917.0" y="194.0" class="label" >Ручная улица и 30 м пути: сохранены</text>
+<line x1="875" y1="220" x2="906" y2="220" stroke="#e5b46d" stroke-width="3"/>
+<text x="917.0" y="224.0" class="label" >64,8 м стены: проверено, монтаж</text>
+<line x1="875" y1="250" x2="906" y2="250" stroke="#7dacd6" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="917.0" y="254.0" class="label" >Продолжения улиц: кандидат</text>
+<line x1="875" y1="280" x2="906" y2="280" stroke="#cf906e" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="917.0" y="284.0" class="label" >Трасса, депо, карьер: проект</text>
+<line x1="875" y1="310" x2="906" y2="310" stroke="#9bdfcb" stroke-width="3"/>
+<text x="917.0" y="314.0" class="label" >Плотная застройка: пилот</text>
+<line x1="875" y1="340" x2="906" y2="340" stroke="#c5bd98" stroke-width="3" stroke-dasharray="5 3"/>
+<text x="917.0" y="344.0" class="label" >Верхние уровни: обмер/эскиз</text>
+<text x="875.0" y="386.0" class="sub" >ПРАВИЛА ПРИВЯЗКИ</text>
+<text x="875.0" y="415.0" class="caption" >Не фиксировать старый генплан.</text>
+<text x="875.0" y="437.0" class="caption" >Весь город не собран.</text>
+<text x="875.0" y="459.0" class="caption" >Кольцо требует фактического</text>
+<text x="875.0" y="481.0" class="caption" >обмера, пять платформ сохранены.</text>
+<text x="875.0" y="503.0" class="caption" >Пещера и грузовой подъём —</text>
+<text x="875.0" y="525.0" class="caption" >будущая инженерная конструкция.</text>
+<text x="875.0" y="547.0" class="caption" >Масштабы домов не сжимать.</text>
+<text x="875.0" y="569.0" class="caption" >10 гильдейских адресов —</text>
+<text x="875.0" y="591.0" class="caption" >в пяти узлах внизу и пяти наверху.</text>
+<text x="875.0" y="613.0" class="caption" >Проверять основание, уклоны,</text>
+<text x="875.0" y="635.0" class="caption" >проходы, сохранение и коллизии.</text>
+<text x="875.0" y="680.0" class="sub" >СНИМОК 29.12.2026</text>
+<text x="875.0" y="706.0" class="caption" >Pre-wall save / кандидат W04</text>
+<text x="875.0" y="729.0" class="caption" >Схема использует проверенные</text>
+<text x="875.0" y="751.0" class="caption" >данные и явно отмеченные</text>
+<text x="875.0" y="773.0" class="caption" >непроверенные предположения.</text>
+<path d="M285.29999999999995 937.5400000000001 h66" stroke="#e9e9df" stroke-width="3"/>
+<text x="285.3" y="955.5" class="caption" >100 м</text>
+<text x="35.0" y="976.0" class="muted caption" >HOE-Dev · документация рабочей реконструкции. Не для навигации игрока.</text>
+</svg>

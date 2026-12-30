@@ -1,0 +1,14 @@
+00:03.969  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\02_Detail\Wall610.blend"
+E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\look.py:18: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes:continue
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\look.py", line 23, in <module>
+    node.image=b.data.images.load(str(p),check_existing=False);node.image.colorspace_settings.name=cs;node.image.pack()
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot read 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\Maps': Permission denied
+
+
+Error: script failed, file: 'look.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -23,6 +23,7 @@
 #include "Interaction/HoeContractBoard.h"
 #include "Interaction/HoeCraftingBench.h"
 #include "Interaction/HoeInteractable.h"
+#include "World/HoeQuarryHoist.h"
 #include "Interaction/HoeInteractableRegistry.h"
 #include "LiveOps/HoeSeasonSubsystem.h"
 #include "PvP/HoePvpTerritoryComponent.h"
@@ -314,7 +315,7 @@ namespace
 		Page.Actions.Add(StandAction(C, FindStand<AHoeGuildChest>(C), TEXT("Сдать на склад цеха"), TEXT("Подойдите к сундуку цеха"), EHoeEconomyOpMode::Contribute, Id));
 		if (C.Economy->GetGuildId() <= 0)
 		{
-			Page.Actions.Last().Blocked = TEXT("Сначала вступите в цех");
+			Page.Actions.Last().Blocked = TEXT("Сначала учредите цех");
 		}
 		// Лом уходит связками по две штуки (UHoeSocialEconomyComponent::PickContributableItem).
 		const int32 Need = Id == FHoeCraftLibrary::BrassId() ? 2 : 1;
@@ -532,13 +533,9 @@ namespace
 		const TCHAR* Where = TEXT("Подойдите к сундуку цеха");
 		if (C.Economy->GetGuildId() <= 0)
 		{
-			const bool bExists = Manager && Manager->GetGuilds().Num() > 0;
 			Page.DetailTitle = TEXT("Вы не в цехе");
-			Page.DetailText = bExists
-				? FString::Printf(TEXT("В провинции есть «%s». У цеха общий склад и казна."), *Manager->GetGuilds()[0].GuildName)
-				: FString::Printf(TEXT("Цеха в провинции ещё нет. Учредить его стоит %d колёс, у вас %d."),
-					UHoeCombatSettings::Get().GuildCreationCostWheels, C.Economy->GetWheels());
-			Page.Actions.Add(StandAction(C, Chest, bExists ? TEXT("Вступить") : TEXT("Учредить цех"), Where, EHoeEconomyOpMode::Acquire));
+			Page.DetailText = FString::Printf(TEXT("В консоли: GuildCreate Латунь. Пошлина %d колёс, у вас %d."),
+				UHoeCombatSettings::Get().GuildCreationCostWheels, C.Economy->GetWheels());
 			return;
 		}
 		Page.Summary = C.Economy->GetGuildName();
@@ -883,6 +880,10 @@ FString HoeBook::GetPrompt(const AHoeInteractable& Target)
 	if (const AHoeVeinCut* Cut = Cast<AHoeVeinCut>(&Target))
 	{
 		return Cut->GetCutsLeft() <= 0 ? TEXT("Жила зарастает") : Cut->IsQuiet() ? TEXT("Резать жилу") : TEXT("Жила горит: ждите, пока погаснет");
+	}
+	if (const AHoeQuarryControl* Lever = Cast<AHoeQuarryControl>(&Target))
+	{
+		return Lever->GetPromptText();
 	}
 	if (const AHoeFerryStop* Booth = Cast<AHoeFerryStop>(&Target))
 	{

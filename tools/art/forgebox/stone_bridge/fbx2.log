@@ -1,0 +1,71 @@
+00:05.000  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\03_Final\StoneBridge_03.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_Deck.fbx'
+export finished in 0.1382 sec.
+Deck 11868 753020
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_ArchSpan.fbx'
+export finished in 0.2146 sec.
+ArchSpan 15272 1524572
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_Parapet.fbx'
+export finished in 0.0529 sec.
+Parapet 2508 270700
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_LampPedestal.fbx'
+export finished in 0.0169 sec.
+LampPedestal 176 32908
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_PierBase.fbx'
+export finished in 0.0483 sec.
+PierBase 3520 245996
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_PierShaft.fbx'
+export finished in 0.0327 sec.
+PierShaft 1496 90940
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_PierCap.fbx'
+export finished in 0.0197 sec.
+PierCap 132 31212
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_Cutwater.fbx'
+export finished in 0.0226 sec.
+Cutwater 616 90556
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_Abutment.fbx'
+export finished in 0.2371 sec.
+Abutment 21844 2510332
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_Wing.fbx'
+export finished in 0.0485 sec.
+Wing 4072 347212
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_bridge\\03_Final\\FBX\\SM_LampCorbel.fbx'
+export finished in 0.0142 sec.
+LampCorbel 264 34524
+Roundtrip Deck (6.0, 6.400000095367432, 0.25) (0.0, 0.0, 0.0) ['Mortar', 'Coping', 'Setts', 'DarkSetts', 'BuffSetts', 'Walk', 'Curb']
+Roundtrip ArchSpan (6.0, 6.400000095367432, 3.0) (0.0, 0.0, 0.0) ['Mortar', 'Coping', 'Ashlar', 'Umber', 'Dove', 'Voussoir', 'Warm']
+Roundtrip Parapet (6.0, 0.20000000298023224, 1.100000023841858) (0.0, 0.0, 0.0) ['Ashlar', 'Warm', 'Umber', 'Dove', 'Coping']
+Roundtrip LampPedestal (0.47600001096725464, 0.3919999897480011, 0.45399999618530273) (0.0, 0.0, 0.0) ['Coping', 'Ashlar']
+Roundtrip PierBase (2.3399999141693115, 9.553999900817871, 0.7950000762939453) (0.0, 0.0, 0.0) ['Umber', 'Dove', 'Footing']
+Roundtrip PierShaft (1.3200000524520874, 6.320000171661377, 0.7649999856948853) (0.0, 0.0, 0.0) ['Ashlar', 'Umber', 'Warm', 'Dove']
+Roundtrip PierCap (1.5460000038146973, 6.578999996185303, 0.44499993324279785) (0.0, 0.0, 0.0) ['Ashlar', 'Coping']
+Roundtrip Cutwater (1.4358940124511719, 1.1039999723434448, 2.5460000038146973) (0.0, 0.0, 0.0) ['Ashlar', 'Dove', 'Coping']
+Roundtrip Abutment (2.9600000381469727, 7.127999782562256, 6.019999980926514) (0.0, 0.0, 0.0) ['Footing', 'Umber', 'Ashlar', 'Dove', 'Warm', 'Coping', 'Mortar', 'DarkSetts', 'BuffSetts', 'Setts', 'Walk', 'Curb']
+Roundtrip Wing (3.299999952316284, 0.6980000138282776, 6.475488662719727) (0.0, 0.0, 0.0) ['Footing', 'Ashlar', 'Dove', 'Umber', 'Warm', 'Coping']
+Roundtrip LampCorbel (0.4099999964237213, 0.1340000033378601, 1.100000023841858) (0.0, 0.0, 0.0) ['Ashlar', 'Umber', 'Coping']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Deck.fbx' took 54.56 ms
+FBX import of 'SM_ArchSpan.fbx' took 70.75 ms
+FBX import of 'SM_Parapet.fbx' took 10.69 ms
+FBX import of 'SM_LampPedestal.fbx' took 2.81 ms
+FBX import of 'SM_PierBase.fbx' took 18.14 ms
+FBX import of 'SM_PierShaft.fbx' took 6.84 ms
+FBX import of 'SM_PierCap.fbx' took 2.12 ms
+FBX import of 'SM_Cutwater.fbx' took 3.66 ms
+FBX import of 'SM_Abutment.fbx' took 114.57 ms
+FBX import of 'SM_Wing.fbx' took 19.81 ms
+FBX import of 'SM_LampCorbel.fbx' took 5.00 ms
+
+Blender quit

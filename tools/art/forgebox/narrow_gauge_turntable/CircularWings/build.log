@@ -1,0 +1,11 @@
+00:03.812  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_turntable\Turntable\Turntable.blend"
+00:20.203  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_turntable\CircularWings\top.png'
+00:35.421  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_turntable\CircularWings\quarter.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\narrow_gauge_turntable\\CircularWings\\SM_Forgebox_TurntablePreview_CircularWings.fbx'
+export finished in 0.0196 sec.
+Info: Saved as "Turntable_CircularWings.blend"
+WING SOURCE PASS {'file': 'SM_Forgebox_TurntablePreview_CircularWings.fbx', 'bounds_m': [[-2.9340920448303223, -3.2100000381469727, -0.2160000056028366], [2.9340920448303223, 3.2100000381469727, 0.054999999701976776]], 'rest_pivot_ue_cm': [0, 0, 0], 'parent': 'Deck', 'vertices': 3852, 'materials': ['wood', 'Casting', 'edge'], 'radial_max_m': 3.210000126646126, 'clearance_to_fixed_wall_min_m': 0.039999873353874005, 'wood_top_z_m': 0.055, 'deck_width_existing_m': 2.6, 'inner_wing_y_m': 1.3015, 'railhead_existing_z_m': 0.155, 'rail_port_radius_existing_m': 3.23}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

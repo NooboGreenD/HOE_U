@@ -10,6 +10,10 @@ class USpringArmComponent;
 class UCameraComponent;
 class UStaticMeshComponent;
 class AHoeInteractable;
+class AHOERailVehiclePrototype;
+class AHOERailWagonPrototype;
+class AHOERailTurnoutVisual;
+class AHOERailTurntablePrototype;
 class UHoeCombatComponent;
 class UHoeInventoryComponent;
 class UHoeMasteryComponent;
@@ -118,6 +122,16 @@ public:
 	/** Камера машиниста; nullptr: обычная. */
 	void ApplyDriverView(const class AHoeDriverSeat* Seat);
 
+    // Independent narrow-gauge input; RPCs run on the possessed character, not an unowned locomotive.
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailInteract(AHOERailVehiclePrototype* Target);
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailNotch(int32 Delta);
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailAux(uint8 Action);
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailPassenger(AHOERailWagonPrototype* Wagon,uint8 Action);
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailCouple(AHOERailVehiclePrototype* Lead,AHOERailWagonPrototype* Wagon,bool bDetach);
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailSwitch(AHOERailTurnoutVisual* Lever);
+    UFUNCTION(BlueprintCallable,Category="HOE|NarrowRail") void NarrowRailTable(AHOERailTurntablePrototype* Table,int32 Index);
+    FString NarrowRailKeyLabel(int32 Action)const;
+
 	/** На чём персонаж едет; nullptr: пешком. Ставит сам AHoeMount на обеих сторонах. */
 	class AHoeMount* GetMount() const { return Mount; }
 	void SetMount(AHoeMount* InMount) { Mount = InMount; }
@@ -135,6 +149,12 @@ public:
 	/** Фидбек крафта/прошивки на экран конкретного игрока (работает и в сетевом PIE на 2+ окна). */
 	UFUNCTION(Client, Reliable)
 	void ClientNotifyCraftMessage(const FString& Message, FColor Color);
+
+	UFUNCTION(Exec)
+	void GuildCreate(const FString& GuildTitle);
+
+	UFUNCTION(Server, Reliable)
+	void ServerGuildCreate(const FString& GuildTitle);
 
 	/** Фидбек киосков MMO-экономики (аукцион, цех, почта-телеграф). */
 	UFUNCTION(Client, Reliable)
@@ -330,6 +350,20 @@ private:
 	/** E: интеракт уходит серверу (взрывы/шлюзы живут там). */
 	UFUNCTION(Server, Reliable)
 	void ServerInteract(AHoeInteractable* Target);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailInteract(AHOERailVehiclePrototype* Target);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailNotch(int32 Delta);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailAux(uint8 Action);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailPassenger(AHOERailWagonPrototype* Wagon,uint8 Action);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailCouple(AHOERailVehiclePrototype* Lead,AHOERailWagonPrototype* Wagon,bool bDetach);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailSwitch(AHOERailTurnoutVisual* Lever);
+    UFUNCTION(Server,Reliable) void ServerNarrowRailTable(AHOERailTurntablePrototype* Table,int32 Index);
+    double NextNarrowRailNotchLocal=0.;
+
+    UFUNCTION(Server, Reliable)
+    void ServerQuarry(AHoeInteractable* Target, uint32 Revision, uint32 Serial, uint8 Mode);
+    friend class FHoeQuarryNetProbe;
+    uint32 QuarrySerial = 0;
+    uint32 LastQuarrySerial = 0;
 	/** Спринт 29 / F4.4: состояние спринта на сервере (CMC сервера и порог анти-чита знают о 600 см/с). */
 	UFUNCTION(Server, Reliable)
 	void ServerSetSprinting(bool bNewSprinting);

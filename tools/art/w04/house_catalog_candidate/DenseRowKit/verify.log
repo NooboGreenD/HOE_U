@@ -1,0 +1,20 @@
+SM_W04_DenseResidence_A PASS 7 8 18
+SM_W04_DenseCraftHome_B PASS 7 14 36
+DENSE ROW SOURCE REIMPORT AND BASIC CLEARANCE PASS
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_W04_DenseResidence_A_Shell.fbx' took 319.79 ms
+FBX import of 'SM_W04_DenseResidence_A_Trim.fbx' took 37.95 ms
+FBX import of 'SM_W04_DenseResidence_A_Glass.fbx' took 2.03 ms
+FBX import of 'SM_W04_DenseResidence_A_Roof.fbx' took 46.28 ms
+FBX import of 'SM_W04_DenseResidence_A_FloorsStairs.fbx' took 4.09 ms
+FBX import of 'SM_W04_DenseResidence_A_DoorRear.fbx' took 3.92 ms
+FBX import of 'SM_W04_DenseResidence_A_DoorFront.fbx' took 2.48 ms
+FBX import of 'SM_W04_DenseCraftHome_B_Shell.fbx' took 156.29 ms
+FBX import of 'SM_W04_DenseCraftHome_B_Trim.fbx' took 40.69 ms
+FBX import of 'SM_W04_DenseCraftHome_B_Glass.fbx' took 1.38 ms
+FBX import of 'SM_W04_DenseCraftHome_B_Roof.fbx' took 63.36 ms
+FBX import of 'SM_W04_DenseCraftHome_B_FloorsStairs.fbx' took 3.15 ms
+FBX import of 'SM_W04_DenseCraftHome_B_DoorRear.fbx' took 2.26 ms
+FBX import of 'SM_W04_DenseCraftHome_B_DoorFront.fbx' took 3.28 ms
+
+Blender quit

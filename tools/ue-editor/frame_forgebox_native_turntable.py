@@ -1,0 +1,10 @@
+import unreal
+w=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+assert w and "Chernokorye_CityBuilding" in w.get_path_name()
+sub=unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+t=next(a for a in sub.get_all_level_actors() if a.get_actor_label().startswith("R479_Turntable_") and a.get_class().get_name()=="HOERailTurntablePrototype")
+q=t.get_actor_location()+unreal.Vector(-350,200,0)
+cam=q+unreal.Vector(-1500,2000,1600)
+sub.clear_actor_selection_set()
+unreal.EditorLevelLibrary.set_level_viewport_camera_info(cam,unreal.MathLibrary.find_look_at_rotation(cam,q))
+print("HOE NATIVE TURNTABLE CAMERA FRAMED")

@@ -1,0 +1,16 @@
+PASS 7a7c95cfeb139ae136cc4b5a262cc04389f01828107a326b4f1a9432b5b84e22 ['Ashlar', 'Foot', 'Crown', 'Dress', 'Paving', 'Metal'] 324
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_GateVault.fbx' took 3.57 ms
+FBX import of 'SM_GateBase.fbx' took 1.24 ms
+FBX import of 'SM_GateShell.fbx' took 1.79 ms
+FBX import of 'SM_GateFacade.fbx' took 6.57 ms
+FBX import of 'SM_GateQuoins.fbx' took 19.70 ms
+FBX import of 'SM_GateDecks.fbx' took 1.30 ms
+FBX import of 'SM_GateStairs.fbx' took 51.73 ms
+FBX import of 'SM_GateRails.fbx' took 67.26 ms
+FBX import of 'SM_GateRoof.fbx' took 10.28 ms
+FBX import of 'SM_GatePortal.fbx' took 15.21 ms
+FBX import of 'SM_GateFrieze.fbx' took 7.75 ms
+FBX import of 'GatehouseFinalLanding_Detailed_Compat.fbx' took 197.57 ms
+
+Blender quit

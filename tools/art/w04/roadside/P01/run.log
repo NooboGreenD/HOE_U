@@ -1,0 +1,33 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\P01\build.py:12: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\P01\\SM_W04_P01_A.fbx'
+export finished in 0.0218 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\P01\\SM_W04_P01_B.fbx'
+export finished in 0.0150 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\P01\\SM_W04_P01_End.fbx'
+export finished in 0.0147 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\P01\\SM_W04_P01_Loose.fbx'
+export finished in 0.1246 sec.
+Info: Saved as "P01.blend"
+FBX version: 7400
+SM_W04_P01_A (200.0, 48.76, 56.13) 1472 1 1 True
+FBX version: 7400
+SM_W04_P01_B (200.0, 46.82, 53.09) 1620 1 1 True
+FBX version: 7400
+SM_W04_P01_End (129.65, 45.25, 53.38) 900 1 1 True
+FBX version: 7400
+SM_W04_P01_Loose (26.65, 19.72, 14.0) 102 1 1 True
+00:17.922  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\P01\preview.png'
+joint 0 0 [True, True, True]
+joint 0 1 [True, True, True]
+joint 0 2 [True, True, True]
+joint 1 0 [True, True, True]
+joint 1 1 [True, True, True]
+joint 1 2 [True, True, True]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

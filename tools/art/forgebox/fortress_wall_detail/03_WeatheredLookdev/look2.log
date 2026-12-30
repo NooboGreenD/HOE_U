@@ -1,0 +1,12 @@
+00:03.515  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\02_Detail\Wall610.blend"
+E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\look.py:18: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes:continue
+unchanged vertices indices UV0 and transforms 3e52864c292a71c7577ca29731aae4e3a2887fc3873fee72d2d91d0fb5d77a01
+00:25.125  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\frieze.png'
+00:44.031  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\Crest.png'
+01:02.406  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\three.png'
+01:16.797  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\walk.png'
+Info: Saved as "Wall610_Weathered.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

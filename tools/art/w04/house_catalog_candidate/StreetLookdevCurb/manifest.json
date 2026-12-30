@@ -1,0 +1,36 @@
+{
+  "family": "CurbStone",
+  "tile_cm": [
+    240.0,
+    24.0
+  ],
+  "block_lengths_cm": [
+    54.0,
+    63.0,
+    64.0,
+    59.0
+  ],
+  "joint_nominal_mm": "4\u20136",
+  "size_px": [
+    1024,
+    128
+  ],
+  "uv0_metric_m": [
+    1.0,
+    1.0
+  ],
+  "material_tiling": [
+    0.4166666666666667,
+    4.166666666666667
+  ],
+  "normal": "DirectX green down",
+  "ORM": "R AO; G roughness; B metallic=0",
+  "roughness_mean": 0.7613515517290901,
+  "joint_fraction": 0.01122283935546875,
+  "material_slot": "Curb",
+  "files_sha256": {
+    "CurbStone_BaseColor.png": "4ed01145746cf9798b24838a36770534112d9cc728ca238346131c23c58e9a0f",
+    "CurbStone_NormalDX.png": "d1f143644ba1d6afb4229ae71fc6ec45be2413bee8dbbf828463c9d62e6d1a05",
+    "CurbStone_ORM.png": "c7fe2fc126a631148085dee9a86b9221cc7c388dccadddede21b565bc6968410"
+  }
+}

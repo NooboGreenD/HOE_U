@@ -1,0 +1,124 @@
+{
+  "status": "IMPORT PASS only; needs actual UE throughpath and capsule/vehicle traces",
+  "asset_destination": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch",
+  "source_to_ue_axis": {
+    "x": 1,
+    "y": -1,
+    "z": 1,
+    "meters_to_cm": 100
+  },
+  "front_axis_y_sign": -1,
+  "parts": {
+    "SM_W04_DensePassThroughArch_C_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch/Meshes/SM_W04_DensePassThroughArch_C_Shell.SM_W04_DensePassThroughArch_C_Shell",
+      "bounds_cm": [
+        -320.0000305175781,
+        -410.0000305175781,
+        0.0,
+        320.0000305175781,
+        410.0000305175781,
+        1200.0
+      ],
+      "bounds_error_cm": 4.00543212890625e-05,
+      "relative_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 1420,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime",
+        "W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch/Collision/SM_W04_DensePassThroughArch_C_Shell_Collision.SM_W04_DensePassThroughArch_C_Shell_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DensePassThroughArch_C_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch/Meshes/SM_W04_DensePassThroughArch_C_Trim.SM_W04_DensePassThroughArch_C_Trim",
+      "bounds_cm": [
+        -318.0000305175781,
+        -449.0,
+        0.6000000238418579,
+        318.0000305175781,
+        449.0,
+        972.0
+      ],
+      "bounds_error_cm": 2.6702880859375e-05,
+      "relative_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 3080,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Iron",
+        "W04_Lamp",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Copper"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DensePassThroughArch_C_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch/Meshes/SM_W04_DensePassThroughArch_C_Glass.SM_W04_DensePassThroughArch_C_Glass",
+      "bounds_cm": [
+        -194.5000457763672,
+        -406.0,
+        757.5,
+        194.5000457763672,
+        406.0,
+        902.4999389648438
+      ],
+      "bounds_error_cm": 4.0531158447265625e-05,
+      "relative_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 48,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch/Collision/SM_W04_DensePassThroughArch_C_Glass_Collision.SM_W04_DensePassThroughArch_C_Glass_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DensePassThroughArch_C_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DensePassThroughArch/Meshes/SM_W04_DensePassThroughArch_C_Roof.SM_W04_DensePassThroughArch_C_Roof",
+      "bounds_cm": [
+        -320.0000305175781,
+        -441.0,
+        957.5,
+        320.0000305175781,
+        441.0,
+        1289.0
+      ],
+      "bounds_error_cm": 3.4332275390625e-05,
+      "relative_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 8968,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Tile",
+        "W04_Ashlar"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    }
+  },
+  "clear_rect_cm": [
+    360,
+    420
+  ],
+  "depth_cm": 820,
+  "no_ground_pavement": true,
+  "placement": "root at center XY ground Z; use existing street pavement; upper volume decorative, no access; never place collision proxy visibly"
+}

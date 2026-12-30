@@ -1,0 +1,6 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\final.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=mats[k]=b.data.materials.new(k);m.use_nodes=True;m.diffuse_color=color(h)
+view03.py:17: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('Overcast');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.68,.765,.9,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.59
+00:43.187  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\03_Final\three.png'
+01:11.281  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\03_Final\side.png'

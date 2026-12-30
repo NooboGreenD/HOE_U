@@ -1,0 +1,209 @@
+{
+  "Wall": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        1.2,
+        0
+      ],
+      [
+        0,
+        0,
+        1.2,
+        0
+      ],
+      [
+        4,
+        0,
+        1.2,
+        0
+      ]
+    ],
+    "materials": [
+      "Wet",
+      "Wall"
+    ],
+    "size_m": [
+      4.0,
+      0.8,
+      2
+    ]
+  },
+  "Plinth": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0.1,
+        0
+      ],
+      [
+        0,
+        0,
+        0.1,
+        0
+      ],
+      [
+        4,
+        0,
+        0.1,
+        0
+      ]
+    ],
+    "materials": [
+      "Moss"
+    ],
+    "size_m": [
+      4.0,
+      1.0,
+      0.2
+    ]
+  },
+  "Coping": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        2.3,
+        0
+      ],
+      [
+        0,
+        0,
+        2.3,
+        0
+      ],
+      [
+        4,
+        0,
+        2.3,
+        0
+      ]
+    ],
+    "materials": [
+      "Stone"
+    ],
+    "size_m": [
+      4.0,
+      1.0,
+      0.2
+    ]
+  },
+  "Walk": {
+    "rule": "BackfillTop",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        1.5,
+        2.3,
+        0
+      ],
+      [
+        0,
+        1.5,
+        2.3,
+        0
+      ],
+      [
+        4,
+        1.5,
+        2.3,
+        0
+      ]
+    ],
+    "materials": [
+      "Stone"
+    ],
+    "size_m": [
+      4.0,
+      2.0,
+      0.2
+    ],
+    "optional": true
+  },
+  "Corner": {
+    "rule": "EndOrCorner",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -6.55,
+        0,
+        1.4,
+        0
+      ],
+      [
+        6.55,
+        0,
+        1.4,
+        0
+      ]
+    ],
+    "materials": [
+      "Moss",
+      "Wall",
+      "Stone"
+    ],
+    "size_m": [
+      1.1,
+      1.1,
+      2.8
+    ]
+  },
+  "Drain": {
+    "rule": "FaceCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        1.36,
+        -0.4,
+        1.41,
+        0
+      ],
+      [
+        -3.24,
+        -0.4,
+        1.41,
+        0
+      ]
+    ],
+    "materials": [
+      "Stone",
+      "Steel"
+    ],
+    "size_m": [
+      0.52,
+      0.37,
+      0.455
+    ],
+    "optional": true
+  },
+  "Bollard": {
+    "rule": "CopingTop",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4.5,
+        -0.178,
+        2.4,
+        0
+      ],
+      [
+        2.5,
+        -0.178,
+        2.4,
+        0
+      ]
+    ],
+    "materials": [
+      "Steel"
+    ],
+    "size_m": [
+      0.614,
+      0.434,
+      0.396
+    ],
+    "optional": true,
+    "variant": "Quay"
+  }
+}

@@ -1,0 +1,24 @@
+00:05.610  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Ore\Ore.blend"
+00:25.250  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Ore\three.png'
+00:39.469  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Ore\side.png'
+00:52.938  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Ore\front.png'
+00:52.953  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Passenger\Passenger.blend"
+01:12.016  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Passenger\three.png'
+01:26.922  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Passenger\side.png'
+01:40.485  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Passenger\front.png'
+01:59.922  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Passenger\open.png'
+01:59.938  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Water\Water.blend"
+02:19.282  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Water\three.png'
+02:33.547  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Water\side.png'
+02:46.344  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Water\front.png'
+02:46.360  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Timber\Timber.blend"
+03:02.797  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Timber\three.png'
+03:14.375  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Timber\side.png'
+03:25.157  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Timber\front.png'
+03:25.172  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Freight\Freight.blend"
+03:41.875  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Freight\three.png'
+03:55.000  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Freight\side.png'
+04:06.610  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Freight\front.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

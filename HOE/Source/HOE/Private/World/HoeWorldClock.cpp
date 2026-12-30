@@ -9,6 +9,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Net/UnrealNetwork.h"
 #include "TimerManager.h"
+#include "HOEStandardRailVehicles.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogHoeClock, Log, All);
 
@@ -126,12 +127,19 @@ void AHoeWorldClock::BeginPlay()
 		SetWorldDays(Days);
 		UE_LOG(LogHoeClock, Log, TEXT("[HOE] Часы мира: %s, %s. %s"), *FormatTime(), *FormatDate(), *FormatForecast());
 	}
+	if (HasAuthority())GetWorldTimerManager().SetTimer(RailLampTimer,this,&AHoeWorldClock::UpdateStandardRailHeadlamps,1.0f,true);
 	if (GetNetMode() != NM_DedicatedServer)
 	{
 		GetWorldTimerManager().SetTimer(PartTimer, this, &AHoeWorldClock::WatchDayPart, 1.0f, true);
 	}
 }
 
+void AHoeWorldClock::UpdateStandardRailHeadlamps()
+{
+    if(!HasAuthority()||!GetWorld())return;
+    const double Hour=GetHour();
+    for(TActorIterator<AHOEStandardRailVehicle> It(GetWorld());It;++It)It->UpdateHeadlampFromWorldHour(Hour);
+}
 double AHoeWorldClock::GetServerSeconds() const
 {
 	const UWorld* World = GetWorld();

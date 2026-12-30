@@ -1,0 +1,387 @@
+{
+  "name": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+  "catalog_code": "F7",
+  "status": "BLOCKOUT ONLY; room-capable structural envelope, no finished interior or interaction claim",
+  "footprint_m": [
+    8.6,
+    12.8
+  ],
+  "ground_pivot_m": [
+    0,
+    0,
+    0
+  ],
+  "street_front_source": "+Y",
+  "floor_levels_m": [
+    0.2,
+    3.3000000000000003,
+    6.4
+  ],
+  "story_height_m": 3.1,
+  "expected_roof_top_m": 13.15,
+  "party_wall_contract": "Both X blind",
+  "window_and_door_voids": [
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -2.958,
+        -1.8579999999999999,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        1.0819999999999999,
+        2.702,
+        0.8600000000000001,
+        2.24
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -2.78,
+        -1.52,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        1.52,
+        2.78,
+        4.130000000000001,
+        5.51
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -2.78,
+        -1.52,
+        7.155,
+        8.685
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        1.52,
+        2.78,
+        7.23,
+        8.61
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        1.9439999999999997,
+        3.0439999999999996,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -2.552,
+        -0.3719999999999999,
+        0.2,
+        2.68
+      ],
+      "kind": "open shop/service bay"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -3.2099999999999995,
+        -1.9499999999999997,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -0.974,
+        0.28600000000000003,
+        4.130000000000001,
+        5.51
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        1.8639999999999999,
+        3.1239999999999997,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -2.8659999999999997,
+        -1.6059999999999999,
+        7.155,
+        8.685
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        0.574,
+        1.834,
+        7.23,
+        8.61
+      ],
+      "kind": "window"
+    }
+  ],
+  "stairs_reserve_m": [
+    [
+      -3.84,
+      -2.5599999999999996,
+      -5.760000000000001,
+      -0.7800000000000009
+    ],
+    [
+      2.5599999999999996,
+      3.84,
+      -5.760000000000001,
+      -0.7800000000000009
+    ]
+  ],
+  "stairs_nominal_width_m": 1.1,
+  "stairs_nominal_rise_m": 0.17222222222222222,
+  "stairs_nominal_tread_m": 0.26,
+  "entry_datum_m": 0.2,
+  "door_clear_m": [
+    1.1,
+    2.24
+  ],
+  "future_replacement": "same ground pivot/footprint/floor & entry/party side contract, no world scale",
+  "attic": "unoccupied and no access claim",
+  "roof_kind": "front_gable",
+  "parts": [
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Shell",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.300000190734863,
+          -6.400000095367432,
+          0.0
+        ],
+        [
+          4.300000190734863,
+          6.400000095367432,
+          12.800000190734863
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "vertices": 604,
+      "polygons": 454
+    },
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Trim",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.28000020980835,
+          -6.574999809265137,
+          0.20000000298023224
+        ],
+        [
+          4.28000020980835,
+          6.574999809265137,
+          9.5
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "vertices": 872,
+      "polygons": 654
+    },
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Glass",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.1649999618530273,
+          -6.355000019073486,
+          0.9049999713897705
+        ],
+        [
+          3.0789999961853027,
+          6.355000019073486,
+          8.640000343322754
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 80,
+      "polygons": 60
+    },
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_Roof",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -4.300000190734863,
+          -6.599999904632568,
+          9.369999885559082
+        ],
+        [
+          4.300000190734863,
+          6.599999904632568,
+          13.149999618530273
+        ]
+      ],
+      "materials": [
+        "W04_Tile",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "vertices": 48,
+      "polygons": 36
+    },
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.990000009536743,
+          -6.090000152587891,
+          -0.03999999910593033
+        ],
+        [
+          3.990000009536743,
+          6.090000152587891,
+          7.390000343322754
+        ]
+      ],
+      "materials": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "vertices": 712,
+      "polygons": 534
+    },
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear.fbx",
+      "pivot_source_m": [
+        -2.933000087738037,
+        -6.315000057220459,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.0430000014603138,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront",
+      "file": "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront.fbx",
+      "pivot_source_m": [
+        1.968999981880188,
+        6.315000057220459,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.07999999821186066,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

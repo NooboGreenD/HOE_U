@@ -76,6 +76,41 @@ FString UHoePersistenceSubsystem::GetRegionFilePath()
 	return FPaths::Combine(GetPersistenceRootDir(), TEXT("region_ashwood.json"));
 }
 
+bool UHoePersistenceSubsystem::ReadGuildReservations(const FString& CurrentSlot,
+	TMultiMap<int32, FString>& OutProfiles, bool& bAlreadyMember)
+{
+	bAlreadyMember = false;
+	OutProfiles.Reset();
+	const FString Directory = FPaths::Combine(GetPersistenceRootDir(), TEXT("characters"));
+	TArray<FString> Files;
+	IFileManager::Get().FindFiles(Files, *Directory, TEXT("json"));
+	for (const FString& File : Files)
+	{
+		FString Json;
+		TSharedPtr<FJsonObject> Root;
+		if (!FFileHelper::LoadFileToString(Json, *FPaths::Combine(Directory, File))
+			|| !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Root) || !Root.IsValid())
+		{
+			return false;
+		}
+		const TSharedPtr<FJsonObject>* Economy = nullptr;
+		if (!Root->TryGetObjectField(TEXT("economy"), Economy) || !Economy || !Economy->IsValid())
+		{
+			continue;
+		}
+		int32 Id = 0;
+		FString Name;
+		(*Economy)->TryGetNumberField(TEXT("guild_id"), Id);
+		(*Economy)->TryGetStringField(TEXT("guild_name"), Name);
+		if (Id > 0 || !Name.IsEmpty())
+		{
+			OutProfiles.Add(Id, Name);
+			bAlreadyMember |= FPaths::GetBaseFilename(File).Equals(CurrentSlot, ESearchCase::IgnoreCase);
+		}
+	}
+	return true;
+}
+
 void UHoePersistenceSubsystem::PostSnapshotToBackendAsync(const FString& EndpointSuffix, const FString& JsonPayload) const
 {
 	FString BaseUrl = UHoeCombatSettings::Get().PersistenceServerUrl;
@@ -825,6 +860,7 @@ bool UHoePersistenceSubsystem::SaveRegionSnapshot(const AHoeRegionEconomyManager
 		GObj->SetNumberField(TEXT("guild_id"), G.GuildId);
 		GObj->SetStringField(TEXT("guild_name"), G.GuildName);
 		GObj->SetStringField(TEXT("founder"), G.FounderCallsign);
+		GObj->SetStringField(TEXT("founder_slot"), G.FounderSlot);
 		GObj->SetNumberField(TEXT("member_count"), G.MemberCount);
 		GObj->SetNumberField(TEXT("treasury_wheels"), G.TreasuryWheels);
 		GObj->SetNumberField(TEXT("platform_tier"), G.PlatformTier);
@@ -939,6 +975,7 @@ bool UHoePersistenceSubsystem::LoadRegionSnapshot(AHoeRegionEconomyManager* Mana
 				GObj->TryGetNumberField(TEXT("guild_id"), GIdNum);
 				GObj->TryGetStringField(TEXT("guild_name"), G.GuildName);
 				GObj->TryGetStringField(TEXT("founder"), G.FounderCallsign);
+				GObj->TryGetStringField(TEXT("founder_slot"), G.FounderSlot);
 				GObj->TryGetNumberField(TEXT("member_count"), MemberCntNum);
 				GObj->TryGetNumberField(TEXT("treasury_wheels"), TreasNum);
 				GObj->TryGetNumberField(TEXT("platform_tier"), PlatTierNum);

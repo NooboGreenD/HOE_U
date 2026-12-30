@@ -1,0 +1,27 @@
+Parapet610_StraightA 1 PASS 0.0
+Parapet610_StraightA 2 PASS 0.0
+Parapet610_StraightB 1 PASS 0.0
+Parapet610_StraightB 2 PASS 0.0
+Parapet610_CurveA 1 PASS 0.0
+Parapet610_CurveA 2 PASS 0.0
+Parapet610_CurveB 1 PASS 0.0
+Parapet610_CurveB 2 PASS 0.0
+ROUNDTRIP PASS
+00:07.187  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\05_AuthoredLOD\Wall610_AuthoredLOD.blend"
+00:20.375  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\05_AuthoredLOD\Straight_comparison.png'
+00:32.812  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\05_AuthoredLOD\Curve_comparison.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Parapet610_StraightA.fbx' took 16.59 ms
+FBX import of 'SM_Parapet610_StraightA_LOD1.fbx' took 9.55 ms
+FBX import of 'SM_Parapet610_StraightA_LOD2.fbx' took 7.00 ms
+FBX import of 'SM_Parapet610_StraightB.fbx' took 18.83 ms
+FBX import of 'SM_Parapet610_StraightB_LOD1.fbx' took 11.30 ms
+FBX import of 'SM_Parapet610_StraightB_LOD2.fbx' took 7.37 ms
+FBX import of 'SM_Parapet610_CurveA.fbx' took 25.78 ms
+FBX import of 'SM_Parapet610_CurveA_LOD1.fbx' took 14.10 ms
+FBX import of 'SM_Parapet610_CurveA_LOD2.fbx' took 12.69 ms
+FBX import of 'SM_Parapet610_CurveB.fbx' took 24.99 ms
+FBX import of 'SM_Parapet610_CurveB_LOD1.fbx' took 13.89 ms
+FBX import of 'SM_Parapet610_CurveB_LOD2.fbx' took 10.56 ms
+
+Blender quit

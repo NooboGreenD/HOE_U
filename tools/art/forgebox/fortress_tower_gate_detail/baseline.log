@@ -1,0 +1,18 @@
+00:04.594  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\w04\city_tools\TowerModules_Prototype.blend"
+00:04.640  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\w04\city_tools\TowerSafetyRoof_Prototype.blend"
+00:04.672  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\w04\city_tools\GatehouseFinalLanding_Prototype.blend"
+physical [-13.29  -18.745 -18.   ] [13.335 18.745 31.15 ] 20408
+Tower_ShellSector30 {'bounds': [[6.181925296783447, -2.432898998260498, 0.0], [9.399999618530273, 2.432898998260498, 3.200000047683716]], 'pivot': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'rotation': [0.0, -0.0, 8.742277657347586e-08], 'v': 36, 'triangles': 68}
+Tower_DoorSector30 {'bounds': [[6.181925296783447, -2.432898998260498, 0.0], [9.399999618530273, 2.432898998260498, 3.200000047683716]], 'pivot': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'rotation': [0.0, -0.0, 8.742277657347586e-08], 'v': 108, 'triangles': 204}
+Tower_RadialLanding {'bounds': [[4.349999904632568, -1.100000023841858, -0.2199999988079071], [9.399999618530273, 1.100000023841858, 0.0]], 'pivot': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'rotation': [0.0, -0.0, 8.742277657347586e-08], 'v': 8, 'triangles': 12}
+Tower_ObservationRoof {'bounds': [[-10.300000190734863, -10.300000190734863, -0.3799999952316284], [10.300000190734863, 10.300000190734863, 1.600000023841858]], 'pivot': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'rotation': [0.0, -0.0, 8.742277657347586e-08], 'v': 3084, 'triangles': 5484}
+GatehouseFinalLanding {'bounds': [[-4.429999828338623, -10.068743705749512, -8.640000343322754], [4.445000171661377, 10.068743705749512, 14.95199966430664]], 'pivot': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'rotation': [0.0, -0.0, 8.742277657347586e-08], 'v': 20408, 'triangles': 32604}
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_HOE_Tower_ShellSector30_Proto.fbx' took 15.21 ms
+FBX import of 'SM_HOE_Tower_DoorSector30_Proto.fbx' took 19.78 ms
+FBX import of 'SM_HOE_Tower_RadialLanding_Proto.fbx' took 18.51 ms
+FBX import of 'SM_HOE_Tower_ObservationRoof_Proto.fbx' took 32.79 ms
+FBX import of 'SM_HOE_GatehouseFinalLanding_Proto.fbx' took 88.65 ms
+
+Blender quit

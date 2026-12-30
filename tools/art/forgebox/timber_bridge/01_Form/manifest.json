@@ -1,0 +1,189 @@
+{
+  "Span": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Oak",
+      "End"
+    ],
+    "size_m": [
+      4.0,
+      2.4,
+      0.51
+    ]
+  },
+  "Panels": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "End"
+    ],
+    "size_m": [
+      3.82,
+      2.318,
+      0.616
+    ]
+  },
+  "MidPost": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      0.18,
+      2.452,
+      1.225
+    ]
+  },
+  "JointPost": {
+    "rule": "AllBoundaries",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      0.18,
+      2.452,
+      1.225
+    ]
+  },
+  "Trestle": {
+    "rule": "InteriorBoundary",
+    "instances_xyz_m_yaw_deg": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Oak",
+      "Moss",
+      "Stone",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      2.59,
+      2.7,
+      2.14
+    ]
+  },
+  "Bank": {
+    "rule": "Start + End",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        180
+      ]
+    ],
+    "materials": [
+      "Moss",
+      "Stone"
+    ],
+    "size_m": [
+      0.64,
+      2.6,
+      1.89
+    ],
+    "rules": [
+      "Start",
+      "End"
+    ]
+  },
+  "Steps": {
+    "rule": "Start",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Oak",
+      "End"
+    ],
+    "size_m": [
+      1.8,
+      2.4,
+      2.149
+    ]
+  }
+}

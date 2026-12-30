@@ -1,0 +1,12 @@
+00:05.922  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_track\Turnout\Turnout.blend"
+Approach 4m 4 4
+Top mismatch m 0.0
+Main extension 4 4
+Top mismatch m 0.0
+Curve extension 4 4
+Top mismatch m 1.922192036699903e-06
+00:25.594  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_track\assembly.png'
+Info: Saved as "Assembly.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

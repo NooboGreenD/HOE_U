@@ -1,0 +1,438 @@
+{
+  "Core610_Straight": {
+    "materials": [
+      "Ashlar",
+      "Foot",
+      "Dress",
+      "Paving"
+    ],
+    "anchor": "base",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      26.4
+    ],
+    "instances": [
+      [
+        -12.2,
+        0,
+        0,
+        0
+      ],
+      [
+        -6.1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.0,
+        0,
+        0,
+        0
+      ],
+      [
+        6.1,
+        0,
+        0,
+        0
+      ],
+      [
+        12.2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      26.4
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        -3.0
+      ],
+      [
+        3.05,
+        3.84,
+        23.4
+      ]
+    ],
+    "fbx": "FBX/SM_Core610_Straight.fbx",
+    "triangles": 516,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      2640.0
+    ]
+  },
+  "Parapet610_StraightA": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": [
+      [
+        -12.2,
+        0,
+        23.4,
+        0
+      ],
+      [
+        0.0,
+        0,
+        23.4,
+        0
+      ],
+      [
+        12.2,
+        0,
+        23.4,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        0.0
+      ],
+      [
+        3.05,
+        3.84,
+        1.6
+      ]
+    ],
+    "fbx": "FBX/SM_Parapet610_StraightA.fbx",
+    "triangles": 7080,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      160.0
+    ]
+  },
+  "Parapet610_StraightB": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": [
+      [
+        -6.1,
+        0,
+        23.4,
+        0
+      ],
+      [
+        6.1,
+        0,
+        23.4,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        0.0
+      ],
+      [
+        3.05,
+        3.84,
+        1.6
+      ]
+    ],
+    "fbx": "FBX/SM_Parapet610_StraightB.fbx",
+    "triangles": 7320,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      160.0
+    ]
+  },
+  "Core610_Curve": {
+    "materials": [
+      "Ashlar",
+      "Foot",
+      "Dress",
+      "Paving"
+    ],
+    "anchor": "base",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      26.4
+    ],
+    "instances": [],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      26.4
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        -3.0
+      ],
+      [
+        3.05,
+        3.84,
+        23.4
+      ]
+    ],
+    "fbx": "FBX/SM_Core610_Curve.fbx",
+    "triangles": 1768,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      2640.0
+    ]
+  },
+  "Parapet610_CurveA": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": [],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        0.0
+      ],
+      [
+        3.05,
+        3.84,
+        1.6
+      ]
+    ],
+    "fbx": "FBX/SM_Parapet610_CurveA.fbx",
+    "triangles": 11376,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      160.0
+    ]
+  },
+  "Parapet610_CurveB": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": [],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        0.0
+      ],
+      [
+        3.05,
+        3.84,
+        1.6
+      ]
+    ],
+    "fbx": "FBX/SM_Parapet610_CurveB.fbx",
+    "triangles": 11544,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      160.0
+    ]
+  },
+  "Foundation610": {
+    "materials": [
+      "Foot"
+    ],
+    "anchor": "core_bottom",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      18.0
+    ],
+    "instances": [],
+    "size_m_before_bevel": [
+      6.1,
+      7.68,
+      18
+    ],
+    "bounds_local_m": [
+      [
+        -3.05,
+        -3.84,
+        -18.0
+      ],
+      [
+        3.05,
+        3.84,
+        0.0
+      ]
+    ],
+    "fbx": "FBX/SM_Foundation610.fbx",
+    "triangles": 196,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      610.0,
+      768.0,
+      1800.0
+    ]
+  },
+  "Scupper": {
+    "materials": [
+      "Metal"
+    ],
+    "anchor": "wall_face",
+    "forward": "X",
+    "size_m": [
+      0.284,
+      0.209,
+      0.232
+    ],
+    "instances": [
+      [
+        -10.2,
+        -3.62,
+        21.3,
+        0
+      ],
+      [
+        -1.51,
+        -3.62,
+        21.3,
+        0
+      ],
+      [
+        7.44,
+        -3.62,
+        21.3,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.284,
+      0.209,
+      0.232
+    ],
+    "bounds_local_m": [
+      [
+        -0.142,
+        -0.209,
+        -0.116
+      ],
+      [
+        0.142,
+        0.0,
+        0.116
+      ]
+    ],
+    "fbx": "FBX/SM_Scupper.fbx",
+    "triangles": 124,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      28.4,
+      20.9,
+      23.2
+    ]
+  }
+}

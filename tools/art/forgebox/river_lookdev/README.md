@@ -1,0 +1,3 @@
+# River Lookdev — original test maps
+
+Deterministic original procedural 512×512 periodic noise fields and gravel PBR maps. No external textures, no downloaded files. The flow shader combines differently scaled, advected layers to reduce identifiable repetition. Noise/normal/roughness are linear; color is sRGB. Generated with standard-library Python by `generate_river_lookdev_textures.py` in this folder. Source seed and algorithms are retained. The art pass uses a separate destination and is opt-in; it does not overwrite the stable 0.27 preview materials.

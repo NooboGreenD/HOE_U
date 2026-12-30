@@ -1,0 +1,4 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\build.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=mats[k]=b.data.materials.new(k);m.diffuse_color=(c,c*.974,c*.92,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs[0].default_value=m.diffuse_color;p.inputs['Roughness'].default_value=.79
+<string>:13: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:49.828  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\02_Detail\three.png'

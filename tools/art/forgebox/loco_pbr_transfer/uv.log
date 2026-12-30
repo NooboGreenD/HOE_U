@@ -1,0 +1,41 @@
+00:04.515  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\07\VeinLocomotive_07_rigid.blend"
+Source UV Counter({('UVMap',): 971})
+Slots ['Casting', 'Journal', 'Oil', 'Track', 'Vein_Living', 'brass', 'copper', 'dark', 'edge', 'face', 'glass', 'iron', 'rim', 'seat', 'wood']
+Cameras [('three', (-5.3, -10.7, 3.54)), ('side', (-0.08, -10.0, 1.4)), ('front', (-10.0, 0.0, 1.4)), ('cab', (3.32, -3.19, 2.52)), ('section', (-2.01, -3.0, 0.82)), ('fit', (1.63, -3.04, 1.77)), ('right', (-0.08, 10.0, 1.4)), ('rear', (10.0, 0.0, 1.4)), ('top', (-0.08, 0.0, 10.0)), ('reservoir', (-0.83, -5.24, 2.21))] three
+Mask [('VeinFlex', 'POINT', 'FLOAT_COLOR')]
+face (0.8277257680892944, 0.7082977890968323, 0.45345646142959595, 1.0)
+wood (0.11657577753067017, 0.032875917851924896, 0.011126082390546799, 1.0)
+glass (0.05112205073237419, 0.23882798850536346, 0.3157627582550049, 1.0)
+seat (0.041451890021562576, 0.012663720175623894, 0.006040593609213829, 1.0)
+Vein_Living [('Base Color', (0.800000011920929, 0.800000011920929, 0.800000011920929, 1.0)), ('Metallic', 0.0), ('Roughness', 0.3100000023841858), ('IOR', 1.5), ('Alpha', 1.0), ('Transmission Weight', 0.0)]
+glass [('Base Color', (0.05112205073237419, 0.23882798850536346, 0.3157627582550049, 1.0)), ('Metallic', 0.25), ('Roughness', 0.12399999797344208), ('IOR', 1.5), ('Alpha', 1.0), ('Transmission Weight', 0.0)]
+before export Body {'verts': 205542, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['iron', 'dark', 'edge', 'brass', 'rim', 'face', 'glass', 'copper', 'wood', 'seat', 'Journal', 'Oil'], 'collapsed': 0, 'tris': 407412}
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\loco_pbr_transfer\\FBX\\SM_Loco07_Body_UV.fbx'
+export finished in 1.1710 sec.
+after Body {'verts': 205542, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['iron', 'dark', 'edge', 'brass', 'rim', 'face', 'glass', 'copper', 'wood', 'seat', 'Journal', 'Oil'], 'collapsed': 0, 'tris': 407412}
+before export WheelFront {'verts': 19840, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Casting', 'Journal', 'Oil'], 'collapsed': 0, 'tris': 39476}
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\loco_pbr_transfer\\FBX\\SM_Loco07_WheelFront_UV.fbx'
+export finished in 0.2037 sec.
+after WheelFront {'verts': 19840, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Casting', 'Journal', 'Oil'], 'collapsed': 0, 'tris': 39476}
+before export WheelRear {'verts': 19840, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Casting', 'Journal', 'Oil'], 'collapsed': 0, 'tris': 39476}
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\loco_pbr_transfer\\FBX\\SM_Loco07_WheelRear_UV.fbx'
+export finished in 0.0876 sec.
+after WheelRear {'verts': 19840, 'origin': [0.0, 0.0, 0.0], 'scale': [1.0, 1.0, 1.0], 'uv': ['UVMap'], 'colors': [], 'slots': ['Track', 'Casting', 'Journal', 'Oil'], 'collapsed': 0, 'tris': 39476}
+RodLeft [2.53419755 2.54705393 4.0682745 ]
+RodRight [2.53419755 2.54705393 4.0682745 ]
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Forgebox_Loco07_Preview_Body.fbx' took 776.11 ms
+FBX import of 'SM_Loco07_Body_UV.fbx' took 778.66 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_WheelFront.fbx' took 66.64 ms
+FBX import of 'SM_Loco07_WheelFront_UV.fbx' took 58.47 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_WheelRear.fbx' took 62.08 ms
+FBX import of 'SM_Loco07_WheelRear_UV.fbx' took 61.71 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_RodLeft.fbx' took 3.22 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_RodRight.fbx' took 3.68 ms
+FBX import of 'SM_Forgebox_Loco07_Preview_Vein.fbx' took 49.49 ms
+
+Blender quit

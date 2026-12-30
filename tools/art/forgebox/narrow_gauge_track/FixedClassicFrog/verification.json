@@ -1,0 +1,38 @@
+{
+  "1": [
+    {
+      "side": -1,
+      "missing_samples": 0,
+      "missing_span": null,
+      "flange_hits": 0,
+      "flange_object_names": [],
+      "flange_span": null
+    },
+    {
+      "side": 1,
+      "missing_samples": 0,
+      "missing_span": null,
+      "flange_hits": 0,
+      "flange_object_names": [],
+      "flange_span": null
+    }
+  ],
+  "41": [
+    {
+      "side": -1,
+      "missing_samples": 0,
+      "missing_span": null,
+      "flange_hits": 0,
+      "flange_object_names": [],
+      "flange_span": null
+    },
+    {
+      "side": 1,
+      "missing_samples": 0,
+      "missing_span": null,
+      "flange_hits": 0,
+      "flange_object_names": [],
+      "flange_span": null
+    }
+  ]
+}

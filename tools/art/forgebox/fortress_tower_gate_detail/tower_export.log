@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\export.py", line 4, in <module>
+    root=Path(__file__).parent/sys.argv[-1]
+                               ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+
+Error: script failed, file: 'export.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,14 @@
+ROUNDTRIP & TREAD PASS 10 4.4037682118244875e-06
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_StdTurnout_StockClosure.fbx' took 150.26 ms
+FBX import of 'SM_StdTurnout_BladeStraight.fbx' took 6.38 ms
+FBX import of 'SM_StdTurnout_BladeDiverge.fbx' took 5.80 ms
+FBX import of 'SM_StdTurnout_CastFrog.fbx' took 10.70 ms
+FBX import of 'SM_StdTurnout_CheckRails.fbx' took 6.68 ms
+FBX import of 'SM_StdTurnout_LongSleepers.fbx' took 8.65 ms
+FBX import of 'SM_StdTurnout_Chairs.fbx' took 22.45 ms
+FBX import of 'SM_StdTurnout_LeverStand.fbx' took 3.24 ms
+FBX import of 'SM_StdTurnout_Lever.fbx' took 11.32 ms
+FBX import of 'SM_StdTurnout_Stretcher.fbx' took 2.94 ms
+
+Blender quit

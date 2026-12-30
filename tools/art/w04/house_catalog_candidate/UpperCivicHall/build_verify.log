@@ -1,0 +1,48 @@
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Shell.fbx'
+export finished in 0.0904 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Trim.fbx'
+export finished in 0.1688 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Glass.fbx'
+export finished in 0.0206 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Roof.fbx'
+export finished in 0.3070 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_FloorsStairs.fbx'
+export finished in 0.0167 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_StairGuards.fbx'
+export finished in 0.0102 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_DoorPublicLeft.fbx'
+export finished in 0.0127 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_DoorPublicRight.fbx'
+export finished in 0.0142 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_DoorService.fbx'
+export finished in 0.0120 sec.
+Info: Saved as "UpperCivicHall_Candidate.blend"
+UPPER CIVIC SOURCE EXPORT DONE; NO RENDER
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\w04\house_catalog_candidate\UpperCivicHall\verify_upper_civic.py", line 29, in <module>
+    hit=T.ray_cast(a,d,depth)[0];assert hit is None,(rec,a,hit)
+                                        ^^^^^^^^^^^
+AssertionError: ({'axis': 'X', 'side': 1, 'wall_x_m': 11.8, 'holes': [-7.0, 1.6, 1.15, 2.75], 'aperture': 'glass', 'mapped_local_x_to_y': -1}, (11.92, 7.4799999999999995, 1.3739999999999999), Vector((11.409998893737793, 7.480000019073486, 1.3739999532699585)))
+
+Error: script failed, file: 'E:\HOE_5\HOE_U\tools\art\w04\house_catalog_candidate\UpperCivicHall\verify_upper_civic.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_W04_UpperCivicHall_U1_Shell.fbx' took 204.23 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_Trim.fbx' took 142.11 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_Glass.fbx' took 7.19 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_Roof.fbx' took 235.83 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_FloorsStairs.fbx' took 8.74 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_StairGuards.fbx' took 4.35 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_DoorPublicLeft.fbx' took 3.40 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_DoorPublicRight.fbx' took 2.21 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_DoorService.fbx' took 2.20 ms
+
+Blender quit

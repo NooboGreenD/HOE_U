@@ -1,0 +1,19 @@
+{
+  "status": "WESTT_MARKET_COURT_BOUNDED_RECON_NO_PLACEMENT",
+  "frame_cm_yaw": [
+    -2314473.0435799686,
+    -905127.9978263649,
+    11962.567521171895,
+    102.35445404052739
+  ],
+  "source_westt_sha256": "C3854698B22E1BDBAEE1B51765EDB367892D654AFD3E6B39079FE14FC941A9A7",
+  "source_curb_readback_sha256": "8C6AB9F20826238ABCC54FA2EBA432AF860E5757404B8FA771EAE29895B0DE91",
+  "source_market_screen_sha256": "9ABA8AE04B081B2157613437770DC3044609419CAFE832E0CE10691784D63E63",
+  "candidate_count": 0,
+  "reject_counts": {
+    "known_road_or_roof": 3130,
+    "occupied_or_missing": 966
+  },
+  "courts": [],
+  "scope": "Actual historic WestT paver triangles and old terrain/occupancy screen plus current accepted/reserved protection. No current clearance or actual new surface proven."
+}

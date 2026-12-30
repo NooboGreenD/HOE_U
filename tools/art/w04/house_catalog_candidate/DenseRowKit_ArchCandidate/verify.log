@@ -1,0 +1,8 @@
+ARCH ACTUAL FBX ROUNDTRIP + FULL THROUGHPATH PASS 8540
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_W04_DensePassThroughArch_C_Shell.fbx' took 356.98 ms
+FBX import of 'SM_W04_DensePassThroughArch_C_Trim.fbx' took 27.69 ms
+FBX import of 'SM_W04_DensePassThroughArch_C_Glass.fbx' took 1.56 ms
+FBX import of 'SM_W04_DensePassThroughArch_C_Roof.fbx' took 59.95 ms
+
+Blender quit

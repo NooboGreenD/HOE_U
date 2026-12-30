@@ -1,0 +1,18 @@
+00:03.891  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\03_Final\StoneBridge_03.blend"
+Opening X, crown clear -6 5.103456993103027
+Opening X, crown clear 0 5.103456993103027
+Opening X, crown clear 6 5.103456993103027
+OK 11 unique 46 placed 175716 evaluated tris
+Crossing Abutment Wing_02 [Vector((8.034000396728516, -3.563999891281128, -5.756999969482422)), Vector((10.989999771118164, -3.563999891281128, -5.756999969482422)), Vector((10.989999771118164, -3.561999797821045, -5.755000114440918))] [Vector((10.55476188659668, -3.629936695098877, -5.76039981842041)), Vector((9.95721435546875, -3.3761119842529297, -5.755000114440918)), Vector((10.55260944366455, -3.6348891258239746, -5.755000114440918))]
+Crossing Abutment_01 Wing_01 [Vector((-8.034000396728516, 3.562000036239624, -6.019999980926514)), Vector((-10.99000072479248, 3.561999797821045, -6.019999980926514)), Vector((-10.99000072479248, 3.563999891281128, -6.017999649047852))] [Vector((-9.757251739501953, 3.8102166652679443, -6.014599800109863)), Vector((-9.27634334564209, 3.286905527114868, -6.019999980926514)), Vector((-9.759264945983887, 3.804460048675537, -6.019999980926514))]
+Module penetrations [('Abutment', 'Wing_02'), ('Abutment_01', 'Wing_01')]
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\verify03.py", line 73, in <module>
+    print('Module penetrations',problems);assert not problems
+                                                 ^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'verify03.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

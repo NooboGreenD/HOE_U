@@ -1,0 +1,25 @@
+{
+  "status": "MARKET_COURT_BOUNDED_RECON_NO_PLACEMENT",
+  "frame_cm_yaw": [
+    -2314473.0435799686,
+    -905127.9978263649,
+    11962.567521171895,
+    102.35445404052739
+  ],
+  "source_actual_corridor_sha256": "0DAD392A706B19381E87DA596C97E645B5D9BA5867C932CDD4CB104283D8B3FC",
+  "source_spine_sha256": "9C1662973B41DB006F4A1EE81EA075EE6DFBCBD9D47EF9A3BD5FC7A4D6737C5B",
+  "source_spine_readback_sha256": "3DF9B4ED64FF860C4310D009A6ED6433B7D93E295C22731F19AA00CCC5ABD4E5",
+  "source_dense_protected_sha256": "FAA6AD10ED81084C967CE4C2BC7728B8695D4F16AF04A79EA581CFB6F929D4AD",
+  "source_branch_house_sha256": "540E71ED9A739AD46F6A8D20A97BD7C18DFCF973EF53EE51E0FE80516CD95DB1",
+  "source_actor_count": 454,
+  "source_map_sha256": "6867071eefbca033169ad42beb330348e8316f7410a1aed095ae832608400800",
+  "candidate_count": 0,
+  "reject_counts": {
+    "occupied_or_missing": 55,
+    "protected": 1953,
+    "bend": 60,
+    "support_or_tie": 192
+  },
+  "courts": [],
+  "scope": "Historic actual terrain and protected accepted/reserved house polygons only; new current dense survey mandatory. Small trading court/vendor band, clear circulation, no B055 park or road overlap."
+}

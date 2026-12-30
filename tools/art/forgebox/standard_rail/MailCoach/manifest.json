@@ -1,0 +1,716 @@
+{
+  "role": "MailCoach",
+  "length_pin_to_pin_m": 18.0,
+  "coupler_pins_m": [
+    [
+      9.0,
+      0,
+      1
+    ],
+    [
+      -9.0,
+      0,
+      1
+    ]
+  ],
+  "bogies": [
+    {
+      "name": "SM_StdMailCoach_Bogie_Front",
+      "pivot_m": [
+        5.76,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdMailCoach_Wheel_Front_1",
+        "SM_StdMailCoach_Wheel_Front_2"
+      ],
+      "axle_x_m": [
+        4.71,
+        6.81
+      ],
+      "wheel_radius_m": 0.5
+    },
+    {
+      "name": "SM_StdMailCoach_Bogie_Rear",
+      "pivot_m": [
+        -5.76,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdMailCoach_Wheel_Rear_1",
+        "SM_StdMailCoach_Wheel_Rear_2"
+      ],
+      "axle_x_m": [
+        -6.81,
+        -4.71
+      ],
+      "wheel_radius_m": 0.5
+    }
+  ],
+  "doors": [
+    {
+      "part": "SM_StdMailCoach_Door_Left_Rear",
+      "pivot_m": [
+        -8.23,
+        -1.39,
+        1.36
+      ],
+      "axis": "Z",
+      "default": "open",
+      "close_delta_deg": 90,
+      "clear_width_m": 0.91
+    },
+    {
+      "part": "SM_StdMailCoach_Door_Left_Front",
+      "pivot_m": [
+        8.22,
+        -1.39,
+        1.36
+      ],
+      "axis": "Z",
+      "default": "open",
+      "close_delta_deg": -90,
+      "clear_width_m": 0.91
+    },
+    {
+      "part": "SM_StdMailCoach_CargoDoor_Left",
+      "pivot_m": [
+        2.23,
+        -1.54,
+        1.4
+      ],
+      "axis": "X",
+      "default": "open",
+      "close_delta_m": -2.23,
+      "clear_width_m": 2.16
+    },
+    {
+      "part": "SM_StdMailCoach_Door_Right_Rear",
+      "pivot_m": [
+        -8.23,
+        1.39,
+        1.36
+      ],
+      "axis": "Z",
+      "default": "open",
+      "close_delta_deg": -90,
+      "clear_width_m": 0.91
+    },
+    {
+      "part": "SM_StdMailCoach_Door_Right_Front",
+      "pivot_m": [
+        8.22,
+        1.39,
+        1.36
+      ],
+      "axis": "Z",
+      "default": "open",
+      "close_delta_deg": 90,
+      "clear_width_m": 0.91
+    },
+    {
+      "part": "SM_StdMailCoach_CargoDoor_Right",
+      "pivot_m": [
+        2.23,
+        1.54,
+        1.4
+      ],
+      "axis": "X",
+      "default": "open",
+      "close_delta_m": -2.23,
+      "clear_width_m": 2.16
+    }
+  ],
+  "roof": "separate, static gameplay default",
+  "interior": {
+    "floor_top_z_m": 1.36,
+    "day_seats": null,
+    "compartments": null,
+    "standing_aisle_width_m": 0.79,
+    "vestibule_entry_width_m": 0.91,
+    "remarks": "physical seating/boarding not tested in UE; visual geometry only"
+  },
+  "asset": "MailCoach",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdMailCoach_Body",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Body.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -8.923,
+          -1.606,
+          0.655
+        ],
+        [
+          8.923,
+          1.606,
+          4.05
+        ]
+      ],
+      "vertices": 5964,
+      "polygons": 4052,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel",
+        "WoodDark",
+        "MailOchre",
+        "Brass",
+        "Glass",
+        "RedLamp",
+        "Wood",
+        "Canvas"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Roof",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Roof.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        3.65
+      ],
+      "bounds_world_m": [
+        [
+          -8.46,
+          -1.50151,
+          3.338
+        ],
+        [
+          8.46,
+          1.50151,
+          4.215
+        ]
+      ],
+      "vertices": 4828,
+      "polygons": 3444,
+      "material_slots": [
+        "BlackIron",
+        "Brass",
+        "Lamp",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Door_Left_Rear",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Door_Left_Rear.fbx",
+      "pivot_m": [
+        -8.23,
+        -1.39,
+        1.36
+      ],
+      "bounds_world_m": [
+        [
+          -8.2725,
+          -1.39,
+          1.36
+        ],
+        [
+          -8.14,
+          -0.58,
+          3.4
+        ]
+      ],
+      "vertices": 80,
+      "polygons": 56,
+      "material_slots": [
+        "MailOchre",
+        "WoodDark",
+        "Glass",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Door_Left_Front",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Door_Left_Front.fbx",
+      "pivot_m": [
+        8.22,
+        -1.39,
+        1.36
+      ],
+      "bounds_world_m": [
+        [
+          8.1775,
+          -1.39,
+          1.36
+        ],
+        [
+          8.31,
+          -0.58,
+          3.4
+        ]
+      ],
+      "vertices": 80,
+      "polygons": 56,
+      "material_slots": [
+        "MailOchre",
+        "WoodDark",
+        "Glass",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_CargoDoor_Left",
+      "file": "MailCoach/FBX/SM_StdMailCoach_CargoDoor_Left.fbx",
+      "pivot_m": [
+        2.23,
+        -1.54,
+        1.4
+      ],
+      "bounds_world_m": [
+        [
+          1.14,
+          -1.577,
+          1.4
+        ],
+        [
+          3.32,
+          -1.425,
+          3.48
+        ]
+      ],
+      "vertices": 72,
+      "polygons": 50,
+      "material_slots": [
+        "MailOchre",
+        "Brass",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Door_Right_Rear",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Door_Right_Rear.fbx",
+      "pivot_m": [
+        -8.23,
+        1.39,
+        1.36
+      ],
+      "bounds_world_m": [
+        [
+          -8.2725,
+          0.58,
+          1.36
+        ],
+        [
+          -8.14,
+          1.39,
+          3.4
+        ]
+      ],
+      "vertices": 80,
+      "polygons": 56,
+      "material_slots": [
+        "MailOchre",
+        "WoodDark",
+        "Glass",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Door_Right_Front",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Door_Right_Front.fbx",
+      "pivot_m": [
+        8.22,
+        1.39,
+        1.36
+      ],
+      "bounds_world_m": [
+        [
+          8.1775,
+          0.58,
+          1.36
+        ],
+        [
+          8.31,
+          1.39,
+          3.4
+        ]
+      ],
+      "vertices": 80,
+      "polygons": 56,
+      "material_slots": [
+        "MailOchre",
+        "WoodDark",
+        "Glass",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_CargoDoor_Right",
+      "file": "MailCoach/FBX/SM_StdMailCoach_CargoDoor_Right.fbx",
+      "pivot_m": [
+        2.23,
+        1.54,
+        1.4
+      ],
+      "bounds_world_m": [
+        [
+          1.14,
+          1.425,
+          1.4
+        ],
+        [
+          3.32,
+          1.577,
+          3.48
+        ]
+      ],
+      "vertices": 72,
+      "polygons": 50,
+      "material_slots": [
+        "MailOchre",
+        "Brass",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Bogie_Front",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Bogie_Front.fbx",
+      "pivot_m": [
+        5.76,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          4.39,
+          -1.124,
+          0.385
+        ],
+        [
+          7.13,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Wheel_Front_1",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Wheel_Front_1.fbx",
+      "pivot_m": [
+        4.71,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          4.179,
+          -1.04,
+          -0.031
+        ],
+        [
+          5.241,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Wheel_Front_2",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Wheel_Front_2.fbx",
+      "pivot_m": [
+        6.81,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          6.279,
+          -1.04,
+          -0.031
+        ],
+        [
+          7.341,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Bogie_Rear",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Bogie_Rear.fbx",
+      "pivot_m": [
+        -5.76,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          -7.13,
+          -1.124,
+          0.385
+        ],
+        [
+          -4.39,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Wheel_Rear_1",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Wheel_Rear_1.fbx",
+      "pivot_m": [
+        -6.81,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -7.341,
+          -1.04,
+          -0.031
+        ],
+        [
+          -6.279,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Wheel_Rear_2",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Wheel_Rear_2.fbx",
+      "pivot_m": [
+        -4.71,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -5.241,
+          -1.04,
+          -0.031
+        ],
+        [
+          -4.179,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Coupler_Front",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Coupler_Front.fbx",
+      "pivot_m": [
+        9.0,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          8.51,
+          -0.2,
+          0.84
+        ],
+        [
+          9.105,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdMailCoach_Coupler_Rear",
+      "file": "MailCoach/FBX/SM_StdMailCoach_Coupler_Rear.fbx",
+      "pivot_m": [
+        -9.0,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          -9.105,
+          -0.2,
+          0.84
+        ],
+        [
+          -8.51,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "Wood": {
+      "base_srgb": [
+        0.37,
+        0.235,
+        0.145
+      ],
+      "metallic": 0,
+      "roughness": 0.57
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    },
+    "MailOchre": {
+      "base_srgb": [
+        0.38,
+        0.26,
+        0.125
+      ],
+      "metallic": 0.15,
+      "roughness": 0.48
+    },
+    "Canvas": {
+      "base_srgb": [
+        0.72,
+        0.59,
+        0.41
+      ],
+      "metallic": 0,
+      "roughness": 0.82
+    },
+    "Glass": {
+      "base_srgb": [
+        0.34,
+        0.53,
+        0.55
+      ],
+      "metallic": 0.0,
+      "roughness": 0.13
+    },
+    "Lamp": {
+      "base_srgb": [
+        1,
+        0.77,
+        0.34
+      ],
+      "metallic": 0,
+      "roughness": 0.23
+    },
+    "RedLamp": {
+      "base_srgb": [
+        0.56,
+        0.075,
+        0.035
+      ],
+      "metallic": 0,
+      "roughness": 0.25
+    }
+  }
+}

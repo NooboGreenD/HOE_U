@@ -1,0 +1,33 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\river_bank_art\bank.py:9: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;t=m.node_tree;link=t.links.new
+00:18.922  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\river_bank_art\kit.png'
+00:32.891  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\river_bank_art\detail.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\river_bank_art\\Shelf.fbx'
+export finished in 0.0133 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\river_bank_art\\Boulder.fbx'
+export finished in 0.0117 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\river_bank_art\\Shard.fbx'
+export finished in 0.0116 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\river_bank_art\\Cobble.fbx'
+export finished in 0.0112 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\river_bank_art\\Shingle.fbx'
+export finished in 0.0159 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\river_bank_art\\Snag.fbx'
+export finished in 0.0080 sec.
+Info: Saved as "RiverBank.blend"
+PASS 6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'Shelf.fbx' took 4.73 ms
+FBX import of 'Boulder.fbx' took 3.31 ms
+FBX import of 'Shard.fbx' took 4.46 ms
+FBX import of 'Cobble.fbx' took 3.39 ms
+FBX import of 'Shingle.fbx' took 5.27 ms
+FBX import of 'Snag.fbx' took 1.94 ms
+
+Blender quit

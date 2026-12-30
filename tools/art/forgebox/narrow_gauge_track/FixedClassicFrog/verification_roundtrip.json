@@ -1,0 +1,11 @@
+{
+  "roundtrip": "PASS",
+  "bounds_error_m": 1.0728836059570312e-06,
+  "UV0": true,
+  "pivot_m": [
+    0,
+    0,
+    0
+  ],
+  "rail_top_m": 0.1550000011920929
+}

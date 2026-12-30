@@ -1,0 +1,473 @@
+{
+  "role": "Covered freight wagon",
+  "length_pin_to_pin_m": 15.0,
+  "coupler_pins_m": [
+    [
+      7.5,
+      0,
+      1
+    ],
+    [
+      -7.5,
+      0,
+      1
+    ]
+  ],
+  "bogies": [
+    {
+      "name": "SM_StdBoxcar_Bogie_Front",
+      "pivot_m": [
+        4.35,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdBoxcar_Wheel_Front_1",
+        "SM_StdBoxcar_Wheel_Front_2"
+      ],
+      "axle_x_m": [
+        3.4349999999999996,
+        5.265
+      ],
+      "wheel_radius_m": 0.5
+    },
+    {
+      "name": "SM_StdBoxcar_Bogie_Rear",
+      "pivot_m": [
+        -4.35,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdBoxcar_Wheel_Rear_1",
+        "SM_StdBoxcar_Wheel_Rear_2"
+      ],
+      "axle_x_m": [
+        -5.265,
+        -3.4349999999999996
+      ],
+      "wheel_radius_m": 0.5
+    }
+  ],
+  "doors": [
+    {
+      "part": "SM_StdBoxcar_SlidingDoor_L",
+      "default": "open",
+      "axis": "X",
+      "close_delta_m": -2.81,
+      "doorway_width_m": 2.72
+    },
+    {
+      "part": "SM_StdBoxcar_SlidingDoor_R",
+      "default": "open",
+      "axis": "X",
+      "close_delta_m": -2.81,
+      "doorway_width_m": 2.72
+    }
+  ],
+  "cargo": "Visual only; independent payload module where present; no mass or loading gameplay",
+  "asset": "Boxcar",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdBoxcar_SlidingDoor_L",
+      "file": "Boxcar/FBX/SM_StdBoxcar_SlidingDoor_L.fbx",
+      "pivot_m": [
+        2.81,
+        -1.53,
+        1.43
+      ],
+      "bounds_world_m": [
+        [
+          1.435,
+          -1.602,
+          1.415
+        ],
+        [
+          4.185,
+          -1.415,
+          3.385
+        ]
+      ],
+      "vertices": 116,
+      "polygons": 78,
+      "material_slots": [
+        "Wood",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_SlidingDoor_R",
+      "file": "Boxcar/FBX/SM_StdBoxcar_SlidingDoor_R.fbx",
+      "pivot_m": [
+        2.81,
+        1.53,
+        1.43
+      ],
+      "bounds_world_m": [
+        [
+          1.435,
+          1.415,
+          1.415
+        ],
+        [
+          4.185,
+          1.602,
+          3.385
+        ]
+      ],
+      "vertices": 116,
+      "polygons": 78,
+      "material_slots": [
+        "Wood",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Roof",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Roof.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        3.52
+      ],
+      "bounds_world_m": [
+        [
+          -6.97,
+          -1.50433,
+          3.445
+        ],
+        [
+          6.97,
+          1.50433,
+          3.97
+        ]
+      ],
+      "vertices": 2836,
+      "polygons": 1826,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Body",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Body.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -7.423,
+          -1.5475,
+          0.71671
+        ],
+        [
+          7.423,
+          1.5475,
+          3.5875
+        ]
+      ],
+      "vertices": 3000,
+      "polygons": 1992,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel",
+        "WoodDark",
+        "Wood"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Bogie_Front",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Bogie_Front.fbx",
+      "pivot_m": [
+        4.35,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          3.115,
+          -1.124,
+          0.385
+        ],
+        [
+          5.585,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Wheel_Front_1",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Wheel_Front_1.fbx",
+      "pivot_m": [
+        3.435,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          2.904,
+          -1.04,
+          -0.031
+        ],
+        [
+          3.966,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Wheel_Front_2",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Wheel_Front_2.fbx",
+      "pivot_m": [
+        5.265,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          4.734,
+          -1.04,
+          -0.031
+        ],
+        [
+          5.796,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Bogie_Rear",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Bogie_Rear.fbx",
+      "pivot_m": [
+        -4.35,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          -5.585,
+          -1.124,
+          0.385
+        ],
+        [
+          -3.115,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Wheel_Rear_1",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Wheel_Rear_1.fbx",
+      "pivot_m": [
+        -5.265,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -5.796,
+          -1.04,
+          -0.031
+        ],
+        [
+          -4.734,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Wheel_Rear_2",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Wheel_Rear_2.fbx",
+      "pivot_m": [
+        -3.435,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -3.966,
+          -1.04,
+          -0.031
+        ],
+        [
+          -2.904,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Coupler_Front",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Coupler_Front.fbx",
+      "pivot_m": [
+        7.5,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          7.01,
+          -0.2,
+          0.84
+        ],
+        [
+          7.605,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdBoxcar_Coupler_Rear",
+      "file": "Boxcar/FBX/SM_StdBoxcar_Coupler_Rear.fbx",
+      "pivot_m": [
+        -7.5,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          -7.605,
+          -0.2,
+          0.84
+        ],
+        [
+          -7.01,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "Wood": {
+      "base_srgb": [
+        0.37,
+        0.235,
+        0.145
+      ],
+      "metallic": 0,
+      "roughness": 0.57
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    }
+  }
+}

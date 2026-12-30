@@ -1,0 +1,198 @@
+{
+  "Core610_Straight": {
+    "materials": [
+      "Ashlar",
+      "Foot",
+      "Dress",
+      "Paving"
+    ],
+    "anchor": "base",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      26.4
+    ],
+    "instances": [
+      [
+        -12.2,
+        0,
+        0,
+        0
+      ],
+      [
+        -6.1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.0,
+        0,
+        0,
+        0
+      ],
+      [
+        6.1,
+        0,
+        0,
+        0
+      ],
+      [
+        12.2,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Parapet610_StraightA": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": [
+      [
+        -12.2,
+        0,
+        23.4,
+        0
+      ],
+      [
+        0.0,
+        0,
+        23.4,
+        0
+      ],
+      [
+        12.2,
+        0,
+        23.4,
+        0
+      ]
+    ]
+  },
+  "Parapet610_StraightB": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": [
+      [
+        -6.1,
+        0,
+        23.4,
+        0
+      ],
+      [
+        6.1,
+        0,
+        23.4,
+        0
+      ]
+    ]
+  },
+  "Core610_Curve": {
+    "materials": [
+      "Ashlar",
+      "Foot",
+      "Dress",
+      "Paving"
+    ],
+    "anchor": "base",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      26.4
+    ],
+    "instances": []
+  },
+  "Parapet610_CurveA": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": []
+  },
+  "Parapet610_CurveB": {
+    "materials": [
+      "Dress",
+      "Crown"
+    ],
+    "anchor": "walk",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      1.6
+    ],
+    "instances": []
+  },
+  "Foundation610": {
+    "materials": [
+      "Foot"
+    ],
+    "anchor": "core_bottom",
+    "forward": "X",
+    "size_m": [
+      6.1,
+      7.68,
+      18
+    ],
+    "instances": []
+  },
+  "Scupper": {
+    "materials": [
+      "Metal"
+    ],
+    "anchor": "wall_face",
+    "forward": "X",
+    "size_m": [
+      0.284,
+      0.209,
+      0.232
+    ],
+    "instances": [
+      [
+        -10.2,
+        -3.62,
+        21.3,
+        0
+      ],
+      [
+        -1.51,
+        -3.62,
+        21.3,
+        0
+      ],
+      [
+        7.44,
+        -3.62,
+        21.3,
+        0
+      ]
+    ]
+  }
+}

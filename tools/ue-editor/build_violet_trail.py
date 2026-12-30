@@ -36,8 +36,9 @@ def vault(cave):
             for i in range(10):
                 for b in range(q.randint(2,7)):
                     shoe(m,'rock',(s*(997+208*i),75+sin(i)*51,b*121-96),(213,321,121),24,2)
+        # Spalled blocks at the foot of the arch, leaving the central path open.
         for j in range(13):
-            m.box('stone',(q.randint(-247,1333),q.randint(-330,176),q.randint(1479,2019)),(132,136,135),17*j,27*j)
+            m.box('stone',(q.choice([-1,1])*q.randint(847,1524),q.randint(-721,-369),q.randint(3,37)),(132,136,135),17*j,27*j)
         for j in range(25):
             m.box('rock',(q.choice([-1,1])*q.uniform(717,2431),q.uniform(381,1081),40),(141,176,129),j*27,j*19)
     return m

@@ -42,6 +42,7 @@
 #include "Train/HoeTrainMap.h"
 #include "Train/HoeTicketOffice.h"
 #include "Train/HoeDriverSeat.h"
+#include "HOERailVehiclePrototype.h"
 #include "Interaction/HoeBench.h"
 #include "Transport/HoeRentYard.h"
 #include "World/HoeAirMast.h"
@@ -49,6 +50,7 @@
 #include "Train/HoeTrainSegment.h"
 #include "World/HoeDistrictMap.h"
 #include "World/HoeWorldClock.h"
+#include "Visual/HoeLocalWeather.h"
 
 #include "CanvasItem.h"
 #include "Components/InputComponent.h"
@@ -412,7 +414,49 @@ void AHoeHUD::DrawHUD()
 		DrawPlayerHud(*Character);
 	}
 	DrawDistrictTitle(*Pawn);
-	DrawCrosshair(*Pawn);
+	if(!AHOERailVehiclePrototype::FindDriverVehicle(Cast<ACharacter>(Pawn)))DrawCrosshair(*Pawn);
+
+#if !UE_BUILD_SHIPPING && !UE_BUILD_TEST
+	if (PlayerOwner && GetWorld()->GetMapName().EndsWith(TEXT("Province_West")))
+	{
+		AHoeWorldClock* Clock = AHoeWorldClock::Find(GetWorld());
+		auto& Sky = HoeLocalWeather::Get(GetWorld());
+		Sky.Input(PlayerOwner, Clock);
+		const float Scale = GetUiScale();
+		const FLinearColor Ink(.88f,.84f,.72f), Gold(1.f,.67f,.25f), Back(.013f,.02f,.026f,.96f);
+		const float Left = 36.f * Scale;
+		if (!Sky.bPanel)
+		{
+			if (GetWorld()->GetTimeSeconds() < 22.f)
+			{
+				DrawRect(Back, Left, 96*Scale, 234*Scale, 36*Scale);
+				DrawLabel(TEXT("F7    Погода и время"), 17, 52, 103, Gold);
+			}
+		}
+		else
+		{
+			DrawRect(Back, Left, 96*Scale, 394*Scale, 254*Scale);
+			DrawRect(Gold, Left, 96*Scale, 3*Scale, 254*Scale);
+			DrawLabel(TEXT("ПОГОДА И ВРЕМЯ"), 19, 56, 111, Gold);
+			DrawLabel(TEXT("F7   Закрыть"), 15, 274, 114, Ink);
+			DrawRect(Gold.CopyWithNewOpacity(.35f), Left + 20*Scale, 145*Scale, 354*Scale, Scale);
+			DrawLabel(TEXT("F6"), 19, 56, 157, Gold);
+			DrawLabel(Sky.Label(), 21, 205, 155, Ink);
+			if (Clock && Clock->HasAuthority())
+			{
+				DrawLabel(TEXT("Shift / Ctrl + F6"), 17, 56, 193, Gold);
+				DrawLabel(FString::Printf(TEXT("%s      ±2 ч"), *Clock->FormatTime()),18,205,192,Ink);
+				DrawLabel(TEXT("Shift + F7"), 17, 56, 228, Gold);
+				DrawLabel(FString::Printf(TEXT("Ход часов    ×%d"), Sky.Rates[Sky.SpeedIndex]),18,205,227,Ink);
+			}
+			else DrawLabel(TEXT("Часами управляет сервер"), 16,56,192,Ink);
+			DrawRect(Gold.CopyWithNewOpacity(.35f), Left + 20*Scale, 264*Scale, 354*Scale, Scale);
+			const float Visible = Sky.bRoof ? 0.f : Sky.Spore * (1.f - .7f * Sky.Rain);
+			DrawLabel(FString::Printf(TEXT("Влажность  %.0f%%     Споры  %.0f%%"),100*Sky.Wet,100*Visible),17,56,276,Ink);
+			DrawLabel(Sky.bRoof ? TEXT("Под укрытием") : TEXT("Под открытым небом"),15,56,309,Gold);
+		}
+	}
+#endif
 }
 
 float AHoeHUD::GetUiScale() const
@@ -524,6 +568,7 @@ void AHoeHUD::DrawGauge(const TCHAR* Dial, float X, float Y, float Size, float R
 
 void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 {
+    const auto* NarrowRail=AHOERailVehiclePrototype::FindDriverVehicle(&Character);
 	const float Scale = GetUiScale();
 	const FLinearColor Normal = HoeBook::GetToneColor(EHoeUiTone::Normal);
 	const FLinearColor Brass = HoeBook::GetToneColor(EHoeUiTone::Good);
@@ -533,21 +578,24 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	// Слева внизу манометр здоровья, по центру силы. Числа есть в книге (docs/03 §9).
 	const float HealthRatio = Character.Health->GetMax() > 0.0f ? Character.Health->GetCurrent() / Character.Health->GetMax() : 0.0f;
 	const float StaminaRatio = Character.Stamina->GetMax() > 0.0f ? Character.Stamina->GetCurrent() / Character.Stamina->GetMax() : 0.0f;
-	DrawGauge(TEXT("GaugeHealth"), 36.0f, 884.0f, 160.0f, HealthRatio, 0.0f);
+    if(!NarrowRail)DrawGauge(TEXT("GaugeHealth"),36.0f,884.0f,160.0f,HealthRatio,0.0f);
+    else DrawBar(GetAnchoredX(749.f,.5f),995.f*Scale,422.f*Scale,10.f*Scale,HealthRatio,FLinearColor(.8f,.28f,.22f),FLinearColor(0,0,0,.6f));
 	DrawBar(GetAnchoredX(749.0f, 0.5f), 1021.0f * Scale, 422.0f * Scale, 14.0f * Scale, StaminaRatio, FLinearColor(0.80f, 0.60f, 0.28f), FLinearColor(0.0f, 0.0f, 0.0f, 0.6f));
 	DrawArt(TEXT("Bar"), 730.0f, 1012.0f, 460.0f, 32.0f, 0.5f);
 	const int32 TaintValue = Character.Taint->GetTaint();
-	if (TaintValue > 0)
+	if (TaintValue > 0 && !NarrowRail)
 	{
 		DrawPlate(TEXT("Plate"), 204.0f, 984.0f, 140.0f, 0.0f);
 		DrawLabel(FString::Printf(TEXT("Тлен %d"), TaintValue), 16, 228.0f, 997.0f, Vein);
 	}
-	if (!bBookHintDone)
+	if (!bBookHintDone && !NarrowRail)
 	{
 		DrawLabel(TEXT("F1: дорожная книга и все клавиши, I: сумка, M: карта"), 13, 40.0f, 852.0f, Normal);
 	}
 
 	// Справа внизу доска с оружием, инструментом и его нагревом.
+    if(!NarrowRail)
+    {
 	const UHoeCombatComponent& Combat = *Character.Combat;
 	const FString Weapon = HoeItemText::GetWeaponInHands(*Character.Inventory);
 	FString Ammo;
@@ -573,6 +621,7 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 	}
 	DrawLabel(Tool, 15, 1750.0f, LineY, Tools.IsOverheated() ? Alarm : Vein, 1.0f);
 
+    }
 	// Машинист видит ход состава над полосой сил.
 	const AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(&Character);
 	if (const AHoeTrainSegment* Train = Seat ? Seat->GetTrainSegment() : nullptr)
@@ -733,9 +782,12 @@ void AHoeHUD::DrawPlayerHud(AHoeCharacter& Character)
 			Target = Registry->FindNearest(Character.GetActorLocation(), 300.0f);
 		}
 		// Машинисту и седоку подсказывает их панель.
-		NearbyTarget = Target && !Seat && !Mount && Target->CanInteract(&Character) ? Target : nullptr;
+		NearbyTarget = Target && !Seat && !Mount && !NarrowRail && Target->CanInteract(&Character) ? Target : nullptr;
 	}
-	if (const AHoeInteractable* Target = Mount ? nullptr : NearbyTarget.Get())
+    if(NarrowRail){RailContextHint.Reset();DrawNarrowRailHud(Character,*NarrowRail);}
+    else if(!Mount&&!Seat)DrawRailContext(Character);
+    else RailContextHint.Reset();
+	if (const AHoeInteractable* Target = Mount||NarrowRail||!RailContextHint.IsEmpty() ? nullptr : NearbyTarget.Get())
 	{
 		const FString Prompt = HoeBook::GetPrompt(*Target);
 		const float PlateWidth = MeasureLabel(Prompt, 18).X + 60.0f;

@@ -103,6 +103,7 @@ public:
 
 	/** Добавить предмет/ресурс (сервер). */
 	void AddItem(FName Id, int32 Amount);
+    bool TryQuarryTransaction(bool bSort);
 
 	/** Списать, если хватает (сервер). */
 	bool TryConsume(FName Id, int32 Amount);

@@ -14,6 +14,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Interaction/HoeBench.h"
 #include "Train/HoeDriverSeat.h"
+#include "HOERailVehiclePrototype.h"
 #include "Transport/HoeMount.h"
 
 namespace
@@ -253,11 +254,15 @@ void FHoeBodyProxy::PreUpdate(UAnimInstance* Instance, float DeltaSeconds)
 	{
 		Saddle = Mount->IsAnimal() ? ESaddle::Astride : ESaddle::Levers;
 	}
+	else if (AHOERailVehiclePrototype::FindDriverVehicle(Character))
+	{
+		Saddle = ESaddle::Levers;
+	}
 	else if (SitAlpha <= 0.0f)
 	{
 		Saddle = ESaddle::Bench;
 	}
-	const bool bSitting = bAlive && (Mount || AHoeBench::FindUnder(Character) || AHoeDriverSeat::FindUnder(Character));
+	const bool bSitting = bAlive && (Mount || AHoeBench::FindUnder(Character) || AHoeDriverSeat::FindUnder(Character) || AHOERailVehiclePrototype::FindDriverVehicle(Character) || AHOERailWagonPrototype::FindPassengerVehicle(Character));
 	SitAlpha = FMath::FInterpConstantTo(SitAlpha, bSitting ? 1.0f : 0.0f, DeltaSeconds, 4.0f);
 	if (Character->Body)
 	{

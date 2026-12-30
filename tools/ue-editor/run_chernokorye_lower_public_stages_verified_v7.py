@@ -1,0 +1,147 @@
+"""Root-controlled transactional public city stages (street V4, B055 V4, R1 pedestrian connector, garden). Exact chained core/extra and only named packages. No ordinary Play."""
+import unreal as u,os,json,runpy,re,traceback,time,hashlib
+from pathlib import Path
+assert os.environ.get('HOE_CHERNOKORYE_REBUILD_AUTHORIZE')=='1';mode=os.environ['HOE_C1_PUBLIC_STAGE_MODE'];stage=os.environ['HOE_C1_PUBLIC_STAGE'];assert mode in('preflight','assemble','readback') and stage in('STREET','B055','R1','GARDEN','B055_PROPS','MIDSPINE','RIGHTCONTOUR');R=Path(r'E:/HOE_5/HOE_U/tools/ue-editor');D=Path(r'D:/HOEForgeboxBuilds/Chernokorye_BeforeRebuild_20261229');MAP='/Game/HOE/Maps/Chernokorye_RebuildCandidate';mapfile=R.parent.parent/'HOE/Content/HOE/Maps/Chernokorye_RebuildCandidate.umap';AS='/Game/HOE/World/West/Chernokorye/RebuildPilot/';GATE='C1LowerStreetSkeleton_TemporaryGardenGate';GATEPKG=AS+'LowerStreetSkeleton/SM_W04_LowerStreetSkeletonV4_TemporaryGardenGate'
+CFG={
+ 'STREET':dict(file='assemble_chernokorye_lower_street_skeleton_v4.py',sha='4CAC93FC2EC50E39150CB8CD6D8717C290231F0E53AE932795031700FA391E43',stem='lower_street_skeleton_v4',action='HOE_C1_STREET_SKELETON_ACTION',prefix='HOE_C1_STREET',status='LOWER_STREET_SKELETON',labels=['C1LowerStreetSkeleton_ConnectedPedestrian',GATE],packages=[AS+'LowerStreetSkeleton/SM_W04_LowerStreetSkeletonV4_ConnectedWalkway',GATEPKG],cells=463),
+ 'B055':dict(file='assemble_chernokorye_B055_open_forecourt_v4.py',sha='58C97DA3E384C2475BAD3289EA953674ABFC68195D742408F4F0927AF57B234F',stem='b055_open_forecourt_v4',action='HOE_C1_B055_FORECOURT_ACTION',prefix='HOE_C1_B055',status='B055_OPEN_FORECOURT',labels=['C1B055_OpenForecourt'],packages=[AS+'B055Forecourt/SM_W04_B055_OpenForecourtV2'],cells=72),
+ 'R1':dict(file='assemble_chernokorye_R1_hauliers_pedestrian_connector.py',sha='8ADCD39E43724725917887642E133B39F1090522695DC9608DDF9D32A7A80069',stem='r1_hauliers_connector',action='HOE_C1_R1_CONNECTOR_ACTION',prefix='HOE_C1_R1_CONNECTOR',status='R1_HAULIERS_CONNECTOR',labels=['C1R1_HauliersPedestrianConnector'],packages=[AS+'R1HauliersConnector/SM_W04_R1_HauliersPedestrianConnectorV1'],cells=30),
+ 'GARDEN':dict(file='assemble_chernokorye_lower_garden_arrival_v2.py',sha='A86A37CE6C348F45DDA8354FB92596BBD8FB73ED90E7A68E48333827AD292B9A',stem='lower_garden_arrival_v2',action='HOE_C1_GARDEN_ARRIVAL_ACTION',prefix='HOE_C1_GARDEN',status='LOWER_GARDEN_ARRIVAL',labels=['C1LowerGardenArrival_Terraces'],packages=[AS+'LowerGardenArrival/SM_W04_LowerGardenArrivalV1_Terraces'],cells=96),
+ 'B055_PROPS':dict(file='assemble_chernokorye_B055_park_props_v2.py',sha='97A0C6E1AD3D6A2C28ACA3E8D14C23D9CAFB66E797D3AFC8B0A8B37AA2514DD9',stem='b055_park_props_v2',action='HOE_C1_B055_PROPS_ACTION',prefix='HOE_C1_B055_PROPS',status='B055_PROPS',labels=['C1B055_Park_Bench','C1B055_Park_Tree01','C1B055_Park_Tree02'],packages=[],cells=0),
+ 'MIDSPINE':dict(file='assemble_chernokorye_intermediate_public_spine_v1.py',sha='A1EB8C291D0B5EA723678C4AA907F0378AE1244E94E871628D5954D52C96B29D',stem='intermediate_public_spine_v1',action='HOE_C1_MIDSPINE_ACTION',prefix='HOE_C1_MIDSPINE',status='INTERMEDIATE_PUBLIC_SPINE',labels=['C1Intermediate_PublicPedestrianSpine'],packages=[AS+'IntermediatePublicSpine/SM_W04_IntermediatePublicSpineV1_GreyStone'],cells=338),
+ 'RIGHTCONTOUR':dict(file='assemble_chernokorye_right_garden_contour_v1.py',sha='554A8185A54EC4F5B8D544043F5A052D19EE7A2C6E8A82B5AD1D9E78A1A95735',stem='right_garden_contour_v1',action='HOE_C1_RIGHTCONTOUR_ACTION',prefix='HOE_C1_RIGHTCONTOUR',status='RIGHT_GARDEN_CONTOUR',labels=['C1RightGarden_ConnectedPedestrianContour'],packages=[AS+'RightGardenContour/SM_W04_RightGardenContourV1_GreyStone'],cells=176)}
+cfg=CFG[stage];A=R/cfg['file'];stem=cfg['stem'];prefix=cfg['prefix'];labels=set(cfg['labels']);packages=set(cfg['packages']);removed={GATE}if stage=='GARDEN'else set();sourceproof=D/(stem+'_assembled_unsaved.json');sourceread=D/(stem+'_saved_readback.json');sp=D/(stem+'_saved_snapshot.json');ep=D/(stem+'_saved_extra.json');srp=D/(stem+'_saved.json');stamp=time.strftime('%Y%m%d_%H%M%S')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest().upper()
+assert sha(A)==cfg['sha'];ue=u.get_editor_subsystem(u.UnrealEditorSubsystem);level=u.get_editor_subsystem(u.LevelEditorSubsystem);sub=u.get_editor_subsystem(u.EditorActorSubsystem);w=ue.get_editor_world();assert w.get_path_name()==MAP+'.Chernokorye_RebuildCandidate' and not level.is_in_play_in_editor()
+normalize=lambda v:re.sub(r'0x[0-9A-Fa-f]+','0xADDR',str(v));G=lambda a,p:a.get_editor_property(p)
+# Preserve exact compatible root snapshot schema + stronger live component/actor state as a second independent comparison.
+def snap(a):
+ rows=[]
+ for c in a.get_components_by_class(u.SceneComponent):
+  row=[c.get_name(),c.get_class().get_path_name(),normalize(c.get_world_transform())]
+  if isinstance(c,u.StaticMeshComponent):
+   m=G(c,'static_mesh');row += [m.get_path_name() if m else None,[c.get_material(i).get_path_name() if c.get_material(i) else None for i in range(c.get_num_materials())]]
+   if isinstance(c,u.InstancedStaticMeshComponent):
+    n=c.get_instance_count();row += [n,[normalize(c.get_instance_transform(i,False)) for i in range(n)]]
+  if isinstance(c,u.LightComponent):
+   props={}
+   for k in ('intensity','light_color','temperature','use_temperature','cast_shadows','attenuation_radius','source_radius','source_length'):
+    try:props[k]=normalize(G(c,k))
+    except Exception:pass
+   row += [props]
+  rows.append(row)
+ return [a.get_actor_label(),a.get_class().get_path_name(),normalize(a.get_actor_transform()),sorted(rows,key=lambda x:x[0])]
+def extra(a):
+ props={};rows=[]
+ for k in ('tags','hidden','is_editor_only_actor','actor_enable_collision'):
+  try:props[k]=normalize(G(a,k))
+  except Exception:pass
+ for k in ('get_actor_enable_collision','is_hidden'):
+  try:props[k]=normalize(getattr(a,k)())
+  except Exception:pass
+ for c in a.get_components_by_class(u.SceneComponent):
+  v={}
+  for k in ('mobility','visible','hidden_in_game','cast_shadow','collision_profile_name','collision_enabled'):
+   try:v[k]=normalize(G(c,k))
+   except Exception:pass
+  for k in ('is_visible','get_collision_enabled','get_collision_profile_name','get_num_sections'):
+   try:v[k]=normalize(getattr(c,k)())
+   except Exception:pass
+  if isinstance(c,u.MeshComponent):v['materials']=[c.get_material(i).get_path_name() if c.get_material(i) else None for i in range(c.get_num_materials())]
+  if isinstance(c,u.SplineComponent):
+   n=c.get_number_of_spline_points();v['spline_points']=[normalize(c.get_location_at_spline_point(i,u.SplineCoordinateSpace.WORLD)) for i in range(n)];v['spline_tangents']=[normalize(c.get_tangent_at_spline_point(i,u.SplineCoordinateSpace.WORLD)) for i in range(n)]
+  rows.append([c.get_name(),c.get_class().get_path_name(),v])
+ # Native road properties/reflected profile exact snapshot, not mutable copy assumptions.
+ if isinstance(a,u.HOERoadProfileActor):
+  for k in ('profile','terrain_fit','rebuild_on_construction','last_build_valid','road_collision'):
+   try:props[k]=normalize(G(a,k))
+   except Exception:pass
+ if a.get_actor_label()=='C1HauliersStage1_NativeSource':
+  props['explicit_authored_cross_sections']=[list(G(q,'top_z_cm'))for q in G(a,'authored_cross_sections')];props['uv_origin_cm']=G(a,'uv_origin_cm')
+ return [props,sorted(rows,key=lambda x:x[0])]
+def actors():return {a.get_name():snap(a) for a in sub.get_all_level_actors()}
+def extras():return {a.get_name():extra(a) for a in sub.get_all_level_actors()}
+def dirty():return ([p.get_path_name()for p in u.EditorLoadingAndSavingUtils.get_dirty_map_packages()],[p.get_path_name()for p in u.EditorLoadingAndSavingUtils.get_dirty_content_packages()])
+def exact(p):return json.loads(p.read_text(encoding='utf8'))
+def save_json(p,value):assert not p.exists(),('refuse overwrite verified record',str(p));p.write_text(json.dumps(value,indent=2),encoding='utf8')
+
+oldcore=D/'next_east_two_v3_saved_snapshot.json';oldextra=D/'next_east_two_v3_saved_extra.json';assert sha(oldcore)=='870B4E058C6502387433CF2F3422333BF6B9425A2F2389A17953D80723CA9515' and sha(oldextra)=='57117D45BDF1CD24F5E613296D6C9A0470E283833BEAEEA93D9B37A05CD2AD3F';oldbase=exact(oldcore);oldex=exact(oldextra);assert len(oldbase)==len(oldex)==315
+# Current confirmed stage inputs are explicit paths and hashes. Never "latest" an unknown previous core/extra.
+def input_file(name):
+ p=Path(os.environ[name]);assert p.is_absolute()and p.parent==D and p.is_file()and sha(p)==os.environ[name+'_SHA256'].upper(),name;return p
+corepath=input_file('HOE_C1_PUBLIC_CURRENT_CORE');expath=input_file('HOE_C1_PUBLIC_CURRENT_EXTRA');currenthash=os.environ['HOE_C1_PUBLIC_CURRENT_MAP_SHA256'].upper();assert sha(mapfile)==currenthash and dirty()==([],[]);baseline=exact(corepath);expected_extra=exact(expath);assert len(baseline)==len(expected_extra)and set(baseline)==set(expected_extra)and all(baseline.get(k)==v for k,v in oldbase.items())and all(expected_extra.get(k)==v for k,v in oldex.items());extra_labels={v[0]for k,v in baseline.items()if k not in oldbase};assert extra_labels==set(filter(None,os.environ.get('HOE_C1_PUBLIC_CURRENT_EXTRA_LABELS','').split('|'))),('exact supplied extra labels differ',extra_labels)
+if mode!='readback':
+ assert not labels&set(v[0]for v in baseline.values())and removed.issubset(set(v[0]for v in baseline.values()))and all(not u.EditorAssetLibrary.does_asset_exist(p)for p in packages)
+ if mode=='assemble':assert os.environ.get('HOE_C1_PUBLIC_OWNER_APPROVED')=='1'and not any(p.exists()for p in(sp,ep,srp,sourceproof,sourceread))
+else:
+ sr=exact(srp);assert sr['status']==cfg['status']+'_EXPLICIT_SAVE_PASS'and sha(mapfile)==sr['map_sha256'] and corepath==sp and expath==ep and sha(sp)==sr['saved_snapshot_sha256'] and sha(ep)==sr['saved_extra_sha256'];assert all(u.EditorAssetLibrary.does_asset_exist(p)for p in packages)
+# Preserve gate asset itself even when garden removes only its actor. Physical source never modifies the asset.
+gatefile=R.parent.parent/'HOE/Content/HOE/World/West/Chernokorye/RebuildPilot/LowerStreetSkeleton/SM_W04_LowerStreetSkeletonV4_TemporaryGardenGate.uasset';gatehash=sha(gatefile)if stage=='GARDEN'else None
+if stage=='GARDEN':assert gatefile.is_file()
+
+def source_env(m):
+ os.environ[cfg['action']]=m;os.environ[prefix+'_BASELINE_PATH']=str(corepath);os.environ[prefix+'_BASELINE_SHA256']=sha(corepath);os.environ[prefix+'_BASELINE_MAP_SHA256']=currenthash;os.environ[prefix+'_BASELINE_EXTRA_LABELS']='|'.join(sorted(extra_labels))
+ if stage=='RIGHTCONTOUR' and m!='readback':
+  dense=input_file('HOE_C1_PUBLIC_DENSE_SURVEY');os.environ[prefix+'_DENSE_SURVEY_PATH']=str(dense);os.environ[prefix+'_DENSE_SURVEY_SHA256']=sha(dense)
+
+def no_change(b,e):assert actors()==b and extras()==e and dirty()==([],[])and sha(mapfile)==currenthash
+
+def prove(p,physical):
+ if stage=='B055_PROPS':
+  assert set(p['new_actor_labels'])==labels and not p['new_asset_packages']and p['no_auto_save'] and p['source_forecourt_readback_sha256']=='D15DD4C1FA1A84118DEA5E7F854BF54803337D887D2B3F07079D5212D43103D5' and len(p['props'])==3
+  assert [q['kind']for q in p['props']]==['bench','tree','tree'] and [q['uniform_scale']for q in p['props']]==[1.,.65,.70] and len(p['props'][0]['support'])==5 and all(abs(q['paver_z']-q['authored_expected_z'])<.025 for q in p['props'][0]['support'])
+  if physical:assert all(q['actual_transform_exact']for q in p['props']) and p['negative_bench_blocked'] and p['positive_clear_capsules']>=9 and all(q['passed']for q in p['walking_capsules'])
+  return
+ assert p['cells']==cfg['cells'] and set(p['new_actor_labels'])==labels and set(p['new_asset_packages'])==packages and p['actual_rail_margin_m'][0]>=15 and p['no_auto_save'] and p.get('vehicle_turns_certified',False)==False and p.get('traffic_ready',False)==False
+ if stage=='MIDSPINE':assert len(p['market_source_seams'])==3 and len(p['actual_top_rows'])==170 and p['route_length_m']>474 and p['max_actual_grade_pct']<=18.0001 and p['pedestrian_only'] and p['cliff_transfer_not_built'] and max(q['fill']for q in p['actual_fill_m'])<=1.05
+ if stage=='RIGHTCONTOUR':assert len(p['dual_source_seams'])==2 and all(len(q['records'])==5 for q in p['dual_source_seams']) and len(p['actual_top_rows'])==89 and p['route_length_m']>214 and p['max_actual_grade_pct']<=18.0001 and p['pedestrian_only'] and p['upper_stepped_route_not_built'] and max(q['fill']for q in p['actual_fill_m'])<=.95 and len(p['current_dense_survey_sha256'])==64
+ if not physical:return
+ assert len(p['physical_surface_probes'])==cfg['cells']*3 and p['walking_capsules'] and all(q['clear']for q in p['walking_capsules']) and p['actual_lod0_triangles']>0
+ if stage=='MIDSPINE':assert len(p['walking_capsules'])==170 and len(p['physical_guard_probes'])==len(p['guard_intervals'])
+ if stage=='RIGHTCONTOUR':assert len(p['walking_capsules'])==90 and len(p['physical_guard_probes'])==len(p['guard_intervals']) and len(p['physical_dual_seam_probes'])==20
+ if stage=='STREET':
+  # Frozen actual source readback explicitly compares live gate LOD0 to assembled report and checks collision enabled; it intentionally omits redundant JSON field.
+  gate_count=p.get('gate_authored_triangles')
+  if mode=='readback':
+   assert sha(sourceproof)==sr['sourceproof_sha256'];expected_gate=exact(sourceproof)['gate_authored_triangles'];assert expected_gate>0
+   gate=next(a for a in sub.get_all_level_actors()if a.get_actor_label()==GATE);gm=gate.get_component_by_class(u.StaticMeshComponent).static_mesh;assert gm.get_num_triangles(0)==expected_gate and gate.get_actor_enable_collision()
+   assert gate_count is None or gate_count==expected_gate;gate_count=expected_gate
+  assert p['temporary_gate_negative_capsule']['blocked_as_required']and p['temporary_gate_negative_capsule']['hit']['actor']==GATE and gate_count>0 and len(p['temporary_gate_intervals'])==2
+ if stage=='B055':assert len(p['feeder_seam_records'])==5 and sum(q['available_reserve']and q['kind']=='tree'for q in p['prop_reserves'])==2 and sum(q['available_reserve']and q['kind']=='bench'for q in p['prop_reserves'])==1 and all(not q['spawned']for q in p['prop_reserves'])
+ if stage=='R1':assert len(p['source_seam_records'])>=10
+ if stage=='GARDEN':assert len(p['shared_existing_node_edge_excluded_from_guard'])==1 and abs(p['shared_existing_node_edge_excluded_from_guard'][0]['width_m']-1.8)<1e-7 and p['temporary_gate_removed_after_supported_clear_route'] and p['expected_removed_actor_label']==GATE and len(p['source_seam_records'])==5 and sha(gatefile)==gatehash
+
+def diff_exact(before,bextra,after,aextra):
+ new=set(after)-set(before);gone=set(before)-set(after);same=set(before)&set(after);changed_core={k:before[k][0]for k in same if after[k]!=before[k]};changed_extra={k:before[k][0]for k in same if aextra[k]!=bextra[k]};d=dict(old_count=len(before),new_count=len(new),removed_count=len(gone),new_labels=sorted(after[k][0]for k in new),removed_labels=sorted(before[k][0]for k in gone),changed_core=changed_core,changed_extra=changed_extra);assert set(before)==set(bextra)and set(after)==set(aextra);assert d['new_labels']==sorted(labels)and d['removed_labels']==sorted(removed)and not changed_core and not changed_extra,d;return d
+
+u.EditorPythonScripting.set_keep_python_script_alive(True);state={'handle':None,'start':time.monotonic(),'phase':0,'finish':None,'busy':False,'terminated':False}
+def disarm():
+ if state['handle']is not None:h=state['handle'];state['handle']=None;u.unregister_slate_post_tick_callback(h)
+def stop():
+ if state['terminated']:return
+ state['terminated']=True;disarm();u.EditorPythonScripting.set_keep_python_script_alive(False)
+def tick(dt):
+ if state['busy']or state['terminated']or time.monotonic()-state['start']<8.:return
+ state['busy']=True
+ try:
+  if state['phase']==0:
+   b=actors();e=extras();assert b==baseline and e==expected_extra,('current candidate core/extra mismatch',len(b),len(baseline));state['before']=b;state['extra']=e;source_env(mode)
+   if mode=='readback':
+    pc=Path(sr['prior_core_path']);pe=Path(sr['prior_extra_path']);assert pc.parent==pe.parent==D and sha(pc)==sr['prior_core_sha256']and sha(pe)==sr['prior_extra_sha256'];diff_exact(exact(pc),exact(pe),b,e);assert sha(sourceproof)==sr['sourceproof_sha256'];os.environ[prefix+'_ASSEMBLED_REPORT']=str(sourceproof);assert not sourceread.exists();runpy.run_path(str(A),run_name='__main__');no_change(b,e);p=exact(sourceread);assert p['status']==cfg['status']+'_SAVED_READBACK_PASS';prove(p,True);assert stage=='B055_PROPS' or p['actual_lod0_triangles']==sr['proof']['actual_lod0_triangles'];save_json(D/(stem+'_verified_reload.json'),dict(status=cfg['status']+'_INDEPENDENT_RELOAD_PASS',map_sha256=currenthash,core_sha256=sha(corepath),extra_sha256=sha(expath),source_readback_sha256=sha(sourceread),actor_count=len(b),new_labels=sorted(labels),removed_labels=sorted(removed)));print('PUBLIC STAGE INDEPENDENT SAVED RELOAD PASS',stage,len(b));stop();return
+   if mode=='preflight':
+    old=set(D.glob(stem+'_actual_preflight_*.json'));runpy.run_path(str(A),run_name='__main__');no_change(b,e);published=set(D.glob(stem+'_actual_preflight_*.json'))-old;assert len(published)==1;pf=published.pop();p=exact(pf);assert p['status']==cfg['status']+'_PREFLIGHT_PASS_NO_PLACEMENT' and p['map_sha256']==currenthash and p['baseline_sha256']==sha(corepath);prove(p,False);save_json(D/(stem+'_preflight_verified_'+stamp+'.json'),dict(status=cfg['status']+'_STRICT_PREFLIGHT_VERIFIED',map_sha256=currenthash,core_sha256=sha(corepath),extra_sha256=sha(expath),preflight_path=str(pf),preflight_sha256=sha(pf),actor_count=len(b),new_labels=sorted(labels),removed_labels=sorted(removed),new_asset_packages=sorted(packages)));print('PUBLIC STAGE STRICT PREFLIGHT PASS',stage,len(b),str(pf),sha(pf));stop();return
+   pf=input_file('HOE_C1_PUBLIC_PREFLIGHT');p=exact(pf);assert p['status']==cfg['status']+'_PREFLIGHT_PASS_NO_PLACEMENT'and p['map_sha256']==currenthash and p['baseline_sha256']==sha(corepath);prove(p,False);os.environ[prefix+'_PREFLIGHT_PATH']=str(pf);os.environ[prefix+'_PREFLIGHT_SHA256']=sha(pf);os.environ[prefix+'_OWNER_APPROVED']='1';os.environ[prefix+'_DEFER_VERIFY']='1';
+   for pkg in packages:folder=pkg.rsplit('/',1)[0];assert u.EditorAssetLibrary.does_directory_exist(folder)or u.EditorAssetLibrary.make_directory(folder)
+   ns=runpy.run_path(str(A),run_name='__main__');state['finish']=ns['finish_physical_checks'];assert callable(state['finish']);state['phase']=1;state['start']=time.monotonic();return
+  disarm();state['finish']();p=exact(sourceproof);assert p['status']==cfg['status']+'_PHYSICAL_PASS_UNSAVED';prove(p,True);b=state['before'];be=state['extra'];a,e=actors(),extras();d=diff_exact(b,be,a,e);save_json(D/(stem+'_pre_save_diff_'+stamp+'.json'),d);dm,dc=dirty();assert set(dm)=={MAP}and set(dc)==packages,(dm,dc)
+  for pkg in sorted(packages):asset=u.load_asset(pkg);assert asset and u.EditorAssetLibrary.save_loaded_asset(asset,False),pkg
+  assert level.save_current_level()and a==actors()and e==extras()and dirty()==([],[])
+  if stage=='GARDEN':assert sha(gatefile)==gatehash
+  save_json(sp,a);save_json(ep,e);save_json(srp,dict(status=cfg['status']+'_EXPLICIT_SAVE_PASS',map_sha256=sha(mapfile),prior_map_sha256=currenthash,prior_core_path=str(corepath),prior_core_sha256=sha(corepath),prior_extra_path=str(expath),prior_extra_sha256=sha(expath),saved_snapshot_sha256=sha(sp),saved_extra_sha256=sha(ep),sourceproof_sha256=sha(sourceproof),prior_actor_count=len(b),total_actor_count=len(a),new_labels=sorted(labels),removed_labels=sorted(removed),saved_assets=sorted(packages),proof=p));print('PUBLIC STAGE EXPLICIT SAVE PASS',stage,len(a),sorted(labels),sorted(removed));stop()
+ except Exception:
+  (D/(stem+'_wrapper_'+mode+'_error_'+stamp+'.txt')).write_text(traceback.format_exc(),encoding='utf8');u.log_error(traceback.format_exc());stop()
+ finally:state['busy']=False
+state['handle']=u.register_slate_post_tick_callback(tick)
+
+
+

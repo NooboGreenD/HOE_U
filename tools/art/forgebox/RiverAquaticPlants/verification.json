@@ -1,0 +1,62 @@
+{
+  "SM_RiverAquatic_Ribbon": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 9.974080117380879e-09,
+    "root_pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "height_m": 0.4752331078052521,
+    "root_v_zero_count": 22,
+    "tip_v_one_count": 22,
+    "UV0_non_degenerate": true,
+    "material_face_counts": {
+      "RiverPlant_Olive": 32,
+      "RiverPlant_Deep": 32,
+      "RiverPlant_Rust": 24
+    },
+    "quad_count": 88,
+    "vertices": 198
+  },
+  "SM_RiverAquatic_LeafClump": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 2.2196216531433777e-08,
+    "root_pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "height_m": 0.346370130777359,
+    "root_v_zero_count": 18,
+    "tip_v_one_count": 18,
+    "UV0_non_degenerate": true,
+    "material_face_counts": {
+      "RiverPlant_Olive": 24,
+      "RiverPlant_Deep": 24,
+      "RiverPlant_Rust": 24
+    },
+    "quad_count": 72,
+    "vertices": 162
+  },
+  "SM_RiverAquatic_CoarseReeds": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.813687711127443e-08,
+    "root_pivot_m": [
+      0,
+      0,
+      0
+    ],
+    "height_m": 0.6982184648513794,
+    "root_v_zero_count": 14,
+    "tip_v_one_count": 14,
+    "UV0_non_degenerate": true,
+    "material_face_counts": {
+      "RiverPlant_Olive": 24,
+      "RiverPlant_Deep": 16,
+      "RiverPlant_Rust": 16
+    },
+    "quad_count": 56,
+    "vertices": 126
+  }
+}

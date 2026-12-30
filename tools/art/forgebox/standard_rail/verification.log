@@ -1,0 +1,127 @@
+00:03.610  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\Locomotive_232.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+Locomotive_232 PASS 18 parts 7 wheelsets errors []
+00:08.079  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\Tender.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+Tender PASS 9 parts 4 wheelsets errors []
+00:09.719  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\DayCoach\DayCoach.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+DayCoach PASS 14 parts 4 wheelsets errors []
+00:12.063  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\CompartmentCoach\CompartmentCoach.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+CompartmentCoach PASS 14 parts 4 wheelsets errors []
+00:14.500  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\MailCoach\MailCoach.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+MailCoach PASS 16 parts 4 wheelsets errors []
+00:17.157  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Boxcar\Boxcar.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+Boxcar PASS 12 parts 4 wheelsets errors []
+00:19.141  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Flatcar\Flatcar.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+Flatcar PASS 10 parts 4 wheelsets errors []
+00:21.079  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Gondola\Gondola.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+Gondola PASS 10 parts 4 wheelsets errors []
+00:22.875  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTrack\StandardTrack.blend"
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+StandardTrack PASS 3 parts 0 wheelsets errors []
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

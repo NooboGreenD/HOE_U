@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\model.py", line 12, in <module>
+    mats={k:b.data.materials[k] for k in keys}
+            ~~~~~~~~~~~~~~~~^^^
+TypeError: bpy_prop_collection[key]: invalid key, must be a string or an int, not Material
+
+Error: script failed, file: 'model.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

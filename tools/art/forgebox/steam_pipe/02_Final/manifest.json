@@ -1,0 +1,541 @@
+{
+  "PipeBody": {
+    "materials": [
+      "Copper"
+    ],
+    "size_m": [
+      0.6,
+      0.6,
+      3.0
+    ],
+    "origin": "center Z +/-1.5",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        -2.5,
+        0,
+        1.1,
+        0,
+        90,
+        0
+      ],
+      [
+        0.5,
+        0,
+        1.1,
+        0,
+        90,
+        0
+      ],
+      [
+        3.15,
+        3.85,
+        1.1,
+        -90,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.6,
+      0.6,
+      3.0
+    ],
+    "bounds_local_m": [
+      [
+        -0.3,
+        -0.3,
+        -1.5
+      ],
+      [
+        0.3,
+        0.3,
+        1.5
+      ]
+    ],
+    "fbx": "FBX/SM_PipeBody.fbx",
+    "triangles": 5952,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      60.0,
+      60.0,
+      300.0
+    ]
+  },
+  "Flange": {
+    "materials": [
+      "Seal",
+      "Steel",
+      "Bright",
+      "Brass"
+    ],
+    "size_m": [
+      0.76,
+      0.76,
+      0.1
+    ],
+    "origin": "center bore 0.60 m",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        -4,
+        0,
+        1.1,
+        0,
+        90,
+        0
+      ],
+      [
+        -1,
+        0,
+        1.1,
+        0,
+        90,
+        0
+      ],
+      [
+        2,
+        0,
+        1.1,
+        0,
+        90,
+        0
+      ],
+      [
+        3.15,
+        1.15,
+        1.1,
+        -90,
+        0,
+        0
+      ],
+      [
+        3.15,
+        2.35,
+        1.1,
+        -90,
+        0,
+        0
+      ],
+      [
+        3.15,
+        5.35,
+        1.1,
+        -90,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.76,
+      0.76,
+      0.1
+    ],
+    "bounds_local_m": [
+      [
+        -0.38,
+        -0.38,
+        -0.05
+      ],
+      [
+        0.38,
+        0.38,
+        0.05
+      ]
+    ],
+    "fbx": "FBX/SM_Flange.fbx",
+    "triangles": 12672,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      76.0,
+      76.0,
+      10.0
+    ]
+  },
+  "Elbow90": {
+    "materials": [
+      "Copper"
+    ],
+    "size_m": [
+      1.45,
+      0.6,
+      1.45
+    ],
+    "origin": "inlet +Z, outlet (1.15,0,1.15) tangent +X",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        2,
+        0,
+        1.1,
+        90,
+        0,
+        90
+      ]
+    ],
+    "size_m_before_bevel": [
+      1.45,
+      0.6,
+      1.45
+    ],
+    "bounds_local_m": [
+      [
+        -0.3,
+        -0.3,
+        0.0
+      ],
+      [
+        1.15,
+        0.3,
+        1.45
+      ]
+    ],
+    "fbx": "FBX/SM_Elbow90.fbx",
+    "triangles": 5568,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      145.0,
+      60.0,
+      145.0
+    ]
+  },
+  "Valve": {
+    "materials": [
+      "Steel",
+      "Brass",
+      "Bright"
+    ],
+    "size_m": [
+      0.83,
+      1.2,
+      1.148
+    ],
+    "origin": "line +Y, stem +Z",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        3.15,
+        1.75,
+        1.1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.83,
+      1.2,
+      1.148
+    ],
+    "bounds_local_m": [
+      [
+        -0.415,
+        -0.6,
+        -0.415
+      ],
+      [
+        0.415,
+        0.6,
+        0.733
+      ]
+    ],
+    "fbx": "FBX/SM_Valve.fbx",
+    "triangles": 8592,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      83.0,
+      120.0,
+      114.8
+    ]
+  },
+  "Stem": {
+    "materials": [
+      "Bright",
+      "Steel"
+    ],
+    "size_m": [
+      0.084,
+      0.084,
+      0.39
+    ],
+    "origin": "top Z, rotation Z",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        3.15,
+        1.75,
+        2.03,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.084,
+      0.084,
+      0.39
+    ],
+    "bounds_local_m": [
+      [
+        -0.042,
+        -0.042,
+        -0.39
+      ],
+      [
+        0.042,
+        0.042,
+        0.0
+      ]
+    ],
+    "fbx": "FBX/SM_Stem.fbx",
+    "triangles": 2496,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      8.4,
+      8.4,
+      39.0
+    ]
+  },
+  "Handwheel": {
+    "materials": [
+      "Steel",
+      "Brass",
+      "Bright"
+    ],
+    "size_m": [
+      0.646,
+      0.646,
+      0.111
+    ],
+    "origin": "center rotation +Z",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        3.15,
+        1.75,
+        2.002,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.646,
+      0.646,
+      0.111
+    ],
+    "bounds_local_m": [
+      [
+        -0.323,
+        -0.323,
+        -0.059
+      ],
+      [
+        0.323,
+        0.323,
+        0.052
+      ]
+    ],
+    "fbx": "FBX/SM_Handwheel.fbx",
+    "triangles": 3560,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      64.6,
+      64.6,
+      11.1
+    ]
+  },
+  "Bracket": {
+    "materials": [
+      "Steel",
+      "Brass",
+      "Bright"
+    ],
+    "size_m": [
+      0.264,
+      0.838,
+      0.728
+    ],
+    "origin": "pipe axis +X, base -0.394",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        -3.32,
+        0,
+        1.1,
+        0,
+        0,
+        0
+      ],
+      [
+        -0.37,
+        0,
+        1.1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.51,
+        0,
+        1.1,
+        0,
+        0,
+        0
+      ],
+      [
+        3.15,
+        2.91,
+        1.1,
+        0,
+        0,
+        90
+      ],
+      [
+        3.15,
+        4.81,
+        1.1,
+        0,
+        0,
+        90
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.264,
+      0.838,
+      0.728
+    ],
+    "bounds_local_m": [
+      [
+        -0.132,
+        -0.419,
+        -0.394
+      ],
+      [
+        0.132,
+        0.419,
+        0.334
+      ]
+    ],
+    "fbx": "FBX/SM_Bracket.fbx",
+    "triangles": 4224,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      26.4,
+      83.8,
+      72.8
+    ]
+  },
+  "Stand": {
+    "materials": [
+      "Steel",
+      "Bright"
+    ],
+    "size_m": [
+      0.432,
+      0.492,
+      0.706
+    ],
+    "origin": "foot at Z0, top .706",
+    "instances_xyz_m_rotXYZ_deg": [
+      [
+        -3.32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -0.37,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1.51,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3.15,
+        2.91,
+        0,
+        0,
+        0,
+        90
+      ],
+      [
+        3.15,
+        4.81,
+        0,
+        0,
+        0,
+        90
+      ]
+    ],
+    "size_m_before_bevel": [
+      0.432,
+      0.492,
+      0.706
+    ],
+    "bounds_local_m": [
+      [
+        -0.216,
+        -0.246,
+        0.0
+      ],
+      [
+        0.216,
+        0.246,
+        0.706
+      ]
+    ],
+    "fbx": "FBX/SM_Stand.fbx",
+    "triangles": 1692,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      43.2,
+      49.2,
+      70.6
+    ]
+  }
+}

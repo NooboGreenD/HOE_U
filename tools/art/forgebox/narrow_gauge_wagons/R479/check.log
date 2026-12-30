@@ -1,0 +1,12 @@
+00:05.609  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\Ore\Ore.blend"
+Ore 459 contacts [('Axle', 'Liner'), ('Axle', 'Liner.002'), ('Axle.001', 'Liner.004'), ('Axle.001', 'Liner.006')] UV/closed OK length 3.132
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\R479\verify.py", line 40, in <module>
+    assert not hits
+           ^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'verify.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

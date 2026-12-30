@@ -1,0 +1,845 @@
+{
+  "role": "Locomotive 2-3-2 inspired by preserved early HOE prototype; separate new model",
+  "length_pin_to_pin_m": 16.8,
+  "coupler_pins_m": [
+    [
+      8.4,
+      0,
+      1
+    ],
+    [
+      -8.4,
+      0,
+      1
+    ]
+  ],
+  "vehicle_length_body_m": 16.16,
+  "nominal_width_m": 3.04,
+  "nominal_height_m": 4.55,
+  "driving_axles": [
+    {
+      "part": "SM_StdLoco_232_Driver_1",
+      "center_m": [
+        -3.0,
+        0,
+        0.82
+      ],
+      "radius_m": 0.82,
+      "crank_m": 0.24
+    },
+    {
+      "part": "SM_StdLoco_232_Driver_2",
+      "center_m": [
+        -0.9,
+        0,
+        0.82
+      ],
+      "radius_m": 0.82,
+      "crank_m": 0.24
+    },
+    {
+      "part": "SM_StdLoco_232_Driver_3",
+      "center_m": [
+        1.2,
+        0,
+        0.82
+      ],
+      "radius_m": 0.82,
+      "crank_m": 0.24
+    }
+  ],
+  "bogies": [
+    {
+      "name": "SM_StdLoco_232_Bogie_Front",
+      "pivot_m": [
+        5.35,
+        0,
+        1.0499999999999998
+      ],
+      "wheel_names": [
+        "SM_StdLoco_232_Wheel_Front_1",
+        "SM_StdLoco_232_Wheel_Front_2"
+      ],
+      "axle_x_m": [
+        4.3999999999999995,
+        6.3
+      ],
+      "wheel_radius_m": 0.48
+    },
+    {
+      "name": "SM_StdLoco_232_Bogie_Rear",
+      "pivot_m": [
+        -5.7,
+        0,
+        1.0499999999999998
+      ],
+      "wheel_names": [
+        "SM_StdLoco_232_Wheel_Rear_1",
+        "SM_StdLoco_232_Wheel_Rear_2"
+      ],
+      "axle_x_m": [
+        -6.4,
+        -5.0
+      ],
+      "wheel_radius_m": 0.48
+    }
+  ],
+  "rods": [
+    {
+      "part": "SM_StdLoco_232_Rod_Left",
+      "pin_base_m": [
+        -2.76,
+        -1.0074999999999998,
+        0.82
+      ],
+      "span_m": 4.2,
+      "drives": [
+        "Driver_1",
+        "Driver_2",
+        "Driver_3"
+      ],
+      "kinematics": "same angle all axles, translation follows first crank; left/right quartered 90°"
+    },
+    {
+      "part": "SM_StdLoco_232_ConnectingRod_Left",
+      "pin_base_m": [
+        1.4400000000000004,
+        -1.0074999999999998,
+        0.82
+      ],
+      "idle_crosshead_m": [
+        2.91,
+        -1.0074999999999998,
+        1.06
+      ],
+      "kinematics": "rotate about driver pin, slider target along X; rig in engine"
+    },
+    {
+      "part": "SM_StdLoco_232_Rod_Right",
+      "pin_base_m": [
+        -3,
+        1.0074999999999998,
+        1.06
+      ],
+      "span_m": 4.2,
+      "drives": [
+        "Driver_1",
+        "Driver_2",
+        "Driver_3"
+      ],
+      "kinematics": "same angle all axles, translation follows first crank; left/right quartered 90°"
+    },
+    {
+      "part": "SM_StdLoco_232_ConnectingRod_Right",
+      "pin_base_m": [
+        1.2000000000000002,
+        1.0074999999999998,
+        1.06
+      ],
+      "idle_crosshead_m": [
+        2.91,
+        1.0074999999999998,
+        1.06
+      ],
+      "kinematics": "rotate about driver pin, slider target along X; rig in engine"
+    }
+  ],
+  "doors": [
+    {
+      "part": "SM_StdLoco_232_EntryGate_Left",
+      "hinge_axis": "Z",
+      "default": "open",
+      "close_delta_deg": -90,
+      "entry_clear_m": 0.98
+    },
+    {
+      "part": "SM_StdLoco_232_EntryGate_Right",
+      "hinge_axis": "Z",
+      "default": "open",
+      "close_delta_deg": 90,
+      "entry_clear_m": 0.98
+    }
+  ],
+  "cab": {
+    "floor_top_z_m": 1.538,
+    "entry_x_interval_m": [
+      -7.51,
+      -6.66
+    ],
+    "open_width_m": 0.85,
+    "standing_clear_height_m": 2.35,
+    "standing_clear_width_m": 0.92,
+    "driver_seat_center_m": [
+      -5.31,
+      -0.82,
+      2.125
+    ],
+    "driver_pose_capsule_center_m": [
+      -5.23,
+      -0.82,
+      2.62
+    ],
+    "driver_forward": "+X",
+    "entry_position_m": [
+      -7.08,
+      -1.86,
+      0.9
+    ],
+    "notes": "70×180 standing clearance planned in open entry, seated animation not built; mesh static until integration"
+  },
+  "source_visual": "Read-only tools/ue-editor/build_kit_meshes.py: locomotive(); docs/assets/train/train-09-locomotive-side.jpg. No original mesh exported or touched.",
+  "asset": "Locomotive_232",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdLoco_232_Body",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Body.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -8.16,
+          -1.5955,
+          0.14
+        ],
+        [
+          8.14,
+          1.5955,
+          4.54
+        ]
+      ],
+      "vertices": 28732,
+      "polygons": 21422,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide",
+        "WoodDark",
+        "Brass",
+        "CopperPaint",
+        "Lamp",
+        "Wood",
+        "Glass",
+        "RedLamp",
+        "VeinIndicator",
+        "GaugePaper",
+        "Leather"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_EntryGate_Left",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_EntryGate_Left.fbx",
+      "pivot_m": [
+        -7.65,
+        -1.375,
+        1.5
+      ],
+      "bounds_world_m": [
+        [
+          -7.695,
+          -1.42,
+          1.59
+        ],
+        [
+          -7.591,
+          -0.585,
+          2.3
+        ]
+      ],
+      "vertices": 72,
+      "polygons": 48,
+      "material_slots": [
+        "WoodDark",
+        "Brass",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_EntryGate_Right",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_EntryGate_Right.fbx",
+      "pivot_m": [
+        -7.65,
+        1.375,
+        1.5
+      ],
+      "bounds_world_m": [
+        [
+          -7.695,
+          0.585,
+          1.59
+        ],
+        [
+          -7.591,
+          1.42,
+          2.3
+        ]
+      ],
+      "vertices": 72,
+      "polygons": 48,
+      "material_slots": [
+        "WoodDark",
+        "Brass",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Driver_1",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Driver_1.fbx",
+      "pivot_m": [
+        -3.0,
+        0.0,
+        0.82
+      ],
+      "bounds_world_m": [
+        [
+          -3.851,
+          -1.0325,
+          -0.031
+        ],
+        [
+          -2.149,
+          1.0325,
+          1.671
+        ]
+      ],
+      "vertices": 2736,
+      "polygons": 2298,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Driver_2",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Driver_2.fbx",
+      "pivot_m": [
+        -0.9,
+        0.0,
+        0.82
+      ],
+      "bounds_world_m": [
+        [
+          -1.751,
+          -1.0325,
+          -0.031
+        ],
+        [
+          -0.049,
+          1.0325,
+          1.671
+        ]
+      ],
+      "vertices": 2736,
+      "polygons": 2298,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Driver_3",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Driver_3.fbx",
+      "pivot_m": [
+        1.2,
+        0.0,
+        0.82
+      ],
+      "bounds_world_m": [
+        [
+          0.349,
+          -1.0325,
+          -0.031
+        ],
+        [
+          2.051,
+          1.0325,
+          1.671
+        ]
+      ],
+      "vertices": 2736,
+      "polygons": 2298,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Bogie_Front",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Bogie_Front.fbx",
+      "pivot_m": [
+        5.35,
+        0.0,
+        1.05
+      ],
+      "bounds_world_m": [
+        [
+          4.11,
+          -0.552,
+          0.36675
+        ],
+        [
+          6.59,
+          0.552,
+          1.13
+        ]
+      ],
+      "vertices": 1816,
+      "polygons": 1264,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Wheel_Front_1",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Wheel_Front_1.fbx",
+      "pivot_m": [
+        4.4,
+        0.0,
+        0.48
+      ],
+      "bounds_world_m": [
+        [
+          3.889,
+          -0.8975,
+          -0.031
+        ],
+        [
+          4.911,
+          0.8975,
+          0.991
+        ]
+      ],
+      "vertices": 2184,
+      "polygons": 1970,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Wheel_Front_2",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Wheel_Front_2.fbx",
+      "pivot_m": [
+        6.3,
+        0.0,
+        0.48
+      ],
+      "bounds_world_m": [
+        [
+          5.789,
+          -0.8975,
+          -0.031
+        ],
+        [
+          6.811,
+          0.8975,
+          0.991
+        ]
+      ],
+      "vertices": 2184,
+      "polygons": 1970,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Bogie_Rear",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Bogie_Rear.fbx",
+      "pivot_m": [
+        -5.7,
+        0.0,
+        1.05
+      ],
+      "bounds_world_m": [
+        [
+          -6.69,
+          -0.552,
+          0.36675
+        ],
+        [
+          -4.71,
+          0.552,
+          1.13
+        ]
+      ],
+      "vertices": 1816,
+      "polygons": 1264,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Wheel_Rear_1",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Wheel_Rear_1.fbx",
+      "pivot_m": [
+        -6.4,
+        0.0,
+        0.48
+      ],
+      "bounds_world_m": [
+        [
+          -6.911,
+          -0.8975,
+          -0.031
+        ],
+        [
+          -5.889,
+          0.8975,
+          0.991
+        ]
+      ],
+      "vertices": 2184,
+      "polygons": 1970,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Wheel_Rear_2",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Wheel_Rear_2.fbx",
+      "pivot_m": [
+        -5.0,
+        0.0,
+        0.48
+      ],
+      "bounds_world_m": [
+        [
+          -5.511,
+          -0.8975,
+          -0.031
+        ],
+        [
+          -4.489,
+          0.8975,
+          0.991
+        ]
+      ],
+      "vertices": 2184,
+      "polygons": 1970,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Rod_Left",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Rod_Left.fbx",
+      "pivot_m": [
+        -2.76,
+        -1.0075,
+        0.82
+      ],
+      "bounds_world_m": [
+        [
+          -2.902,
+          -1.0955,
+          0.67904
+        ],
+        [
+          1.582,
+          -0.9285,
+          0.96096
+        ]
+      ],
+      "vertices": 404,
+      "polygons": 222,
+      "material_slots": [
+        "Steel",
+        "IronOxide",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_ConnectingRod_Left",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_ConnectingRod_Left.fbx",
+      "pivot_m": [
+        1.44,
+        -1.0075,
+        0.82
+      ],
+      "bounds_world_m": [
+        [
+          1.318,
+          -1.0735,
+          0.698
+        ],
+        [
+          2.997,
+          -0.9415,
+          1.147
+        ]
+      ],
+      "vertices": 96,
+      "polygons": 54,
+      "material_slots": [
+        "Steel",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Rod_Right",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Rod_Right.fbx",
+      "pivot_m": [
+        -3.0,
+        1.0075,
+        1.06
+      ],
+      "bounds_world_m": [
+        [
+          -3.142,
+          0.9285,
+          0.91904
+        ],
+        [
+          1.342,
+          1.0955,
+          1.20096
+        ]
+      ],
+      "vertices": 404,
+      "polygons": 222,
+      "material_slots": [
+        "Steel",
+        "IronOxide",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_ConnectingRod_Right",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_ConnectingRod_Right.fbx",
+      "pivot_m": [
+        1.2,
+        1.0075,
+        1.06
+      ],
+      "bounds_world_m": [
+        [
+          1.078,
+          0.9415,
+          0.938
+        ],
+        [
+          2.997,
+          1.0735,
+          1.182
+        ]
+      ],
+      "vertices": 96,
+      "polygons": 54,
+      "material_slots": [
+        "Steel",
+        "Brass"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Coupler_Front",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Coupler_Front.fbx",
+      "pivot_m": [
+        8.4,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          7.91,
+          -0.2,
+          0.84
+        ],
+        [
+          8.505,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdLoco_232_Coupler_Rear",
+      "file": "Locomotive_232/FBX/SM_StdLoco_232_Coupler_Rear.fbx",
+      "pivot_m": [
+        -8.4,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          -8.505,
+          -0.2,
+          0.84
+        ],
+        [
+          -7.91,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "CopperPaint": {
+      "base_srgb": [
+        0.48,
+        0.24,
+        0.14
+      ],
+      "metallic": 0.68,
+      "roughness": 0.46
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "Wood": {
+      "base_srgb": [
+        0.37,
+        0.235,
+        0.145
+      ],
+      "metallic": 0,
+      "roughness": 0.57
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    },
+    "Leather": {
+      "base_srgb": [
+        0.23,
+        0.12,
+        0.075
+      ],
+      "metallic": 0,
+      "roughness": 0.47
+    },
+    "Glass": {
+      "base_srgb": [
+        0.34,
+        0.53,
+        0.55
+      ],
+      "metallic": 0.0,
+      "roughness": 0.13
+    },
+    "Lamp": {
+      "base_srgb": [
+        1,
+        0.77,
+        0.34
+      ],
+      "metallic": 0,
+      "roughness": 0.23
+    },
+    "RedLamp": {
+      "base_srgb": [
+        0.56,
+        0.075,
+        0.035
+      ],
+      "metallic": 0,
+      "roughness": 0.25
+    },
+    "GaugePaper": {
+      "base_srgb": [
+        0.76,
+        0.66,
+        0.48
+      ],
+      "metallic": 0,
+      "roughness": 0.85
+    },
+    "VeinIndicator": {
+      "base_srgb": [
+        0.055,
+        0.43,
+        0.35
+      ],
+      "metallic": 0,
+      "roughness": 0.21
+    }
+  }
+}

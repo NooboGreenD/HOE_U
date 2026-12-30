@@ -1,0 +1,48 @@
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Shell.fbx'
+export finished in 0.0697 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Trim.fbx'
+export finished in 0.1892 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Glass.fbx'
+export finished in 0.0169 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_Roof.fbx'
+export finished in 0.3187 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_FloorsStairs.fbx'
+export finished in 0.0151 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_StairGuards.fbx'
+export finished in 0.0095 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_DoorPublicLeft.fbx'
+export finished in 0.0156 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_DoorPublicRight.fbx'
+export finished in 0.0142 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\UpperCivicHall\\SM_W04_UpperCivicHall_U1_DoorService.fbx'
+export finished in 0.0116 sec.
+Info: Saved as "UpperCivicHall_Candidate.blend"
+UPPER CIVIC SOURCE EXPORT DONE; NO RENDER
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\w04\house_catalog_candidate\UpperCivicHall\verify_upper_civic.py", line 44, in <module>
+    b0,b1=shell_record['bounds_local_m'];assert abs(b1[0]-b0[0]-23.6)<.002 and abs(b1[1]-b0[1]-22.0)<.002
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'E:\HOE_5\HOE_U\tools\art\w04\house_catalog_candidate\UpperCivicHall\verify_upper_civic.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_W04_UpperCivicHall_U1_Shell.fbx' took 193.41 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_Trim.fbx' took 141.35 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_Glass.fbx' took 7.52 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_Roof.fbx' took 284.43 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_FloorsStairs.fbx' took 9.25 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_StairGuards.fbx' took 6.17 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_DoorPublicLeft.fbx' took 3.54 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_DoorPublicRight.fbx' took 3.21 ms
+FBX import of 'SM_W04_UpperCivicHall_U1_DoorService.fbx' took 3.20 ms
+
+Blender quit

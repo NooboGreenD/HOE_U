@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чернокорье · Дом мастера</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;max-width:1390px;background:#191e1e;color:#ede5d3;font:16px/1.5 system-ui}a,small{color:#dfbb81}h1{font:clamp(28px,4vw,54px) Georgia;margin:12px 0}nav,footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}button{background:#293332;color:inherit;padding:9px 16px;border:1px solid #68716a;border-radius:4px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#e5c494;color:#201f19}section{position:relative;background:#111;--x:50%;overflow:hidden}img{width:100%;display:block}#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}section:after{content:"";position:absolute;left:var(--x);height:100%;top:0;width:2px;background:#ffedc5;pointer-events:none}span{position:absolute;top:10px;padding:4px 10px;background:#191d1ee0}#l{left:10px}#r{right:10px}input{width:100%;accent-color:#e5c494;cursor:ew-resize;margin:12px 0}p{color:#c9c5b8}footer a{margin-left:auto}section{touch-action:pan-y;cursor:ew-resize;user-select:none}img{pointer-events:none}
+</style>
+<small>ОКОВЬЕ　 /　 W04　 /　 ЧЕРНОКОРЬЕ</small><h1>Дом №000 · художественная доработка</h1>
+<nav id="views" aria-label="Ракурс"></nav>
+<section id="frame"><img id="newer" alt="После доработки"><img id="old" alt="До доработки"><span id="l">H03</span><span id="r">H04</span></section>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Доля исходного кадра">
+<footer><button data-x="100">До</button><button data-x="50">Сравнить</button><button data-x="0">После</button><a id="art" target="_blank" rel="noopener">Открыть художественный ориентир ↗</a></footer>
+<a href="H03.svg">Поэтажный план ↗</a><nav aria-label="Крупные планы"><a href="H04-Plane.png">Верстак ↗</a>　<a href="H04-Post.png">Крепёж ↗</a>　<a href="H04-Foot.png">Основание ↗</a>　<a href="H04-Supper.png">Стол ↗</a>　<a href="H04-Linen.png">Покрывало ↗</a>　</nav><p id="note"></p><small>Снимки редактора UE 5.8 · Province_West · №000. Перетащите границу на изображении или используйте стрелки на ползунке.</small>
+<script>
+const el=id=>document.getElementById(id),frame=el('frame'),split=el('split');
+function move(v){split.value=v;frame.style.setProperty('--x',split.value+'%');el('l').hidden=split.value<10;el('r').hidden=split.value>90}
+function drag(e){let b=frame.getBoundingClientRect();move(100*(e.clientX-b.left)/b.width)}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag(e)};
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))drag(e)};
+split.oninput=()=>move(split.value);document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>move(b.dataset.x));
+const rows=[["Front", "Дом с улицы", "08-neighbours", "Пропорции крыши, силуэт и видимость входа мастерской."], ["Side", "Двор", "16-stair", "Связь лестницы с землёй, опорные стойки и навес."], ["Approach", "Подъём", "17-approach", "Поручни, оголовки стоек и следы износа на ступенях."], ["Shop", "Верстак", "14-bench", "Кромки и столярные узлы, инструмент и стружка."], ["Assembly", "Сборка", "10-joiner", "Место для сборки и хранения заготовок."], ["Kitchen", "Кухня", "18-kitchen", "Лён, утварь и поверхность печи на втором этаже."], ["Stairs", "Внутри", "16-stair", "Направление подъёма на третий этаж и крепления перил."], ["Landing", "Площадка", "15-alcove", "Проём в перекрытии и ограждение у выхода."], ["Bedroom", "Спальня", "19-bedroom", "Контуры белья и складки за перегородкой."]];
+rows.forEach(([id,name,ref,note],i)=>{let b=document.createElement('button');b.textContent=name;el('views').append(b);b.onclick=()=>{for(const t of el('views').children)t.setAttribute('aria-pressed',String(t===b));el('old').src='H03-'+id+'.png';el('newer').src='H04-'+id+'.png';el('art').href='../../assets/references/w04-c'+ref+'.png';el('note').textContent=note;move(50)}});
+el('views').firstChild.click();
+
+</script></html>

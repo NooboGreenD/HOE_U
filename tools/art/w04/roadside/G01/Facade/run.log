@@ -1,0 +1,33 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\G01\Facade\build.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*rgb,1);m.metallic=metal;m.roughness=.38 if metal else .73
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\Facade\\SM_W04_G01_LampL.fbx'
+export finished in 0.0215 sec.
+bounds cm SM_W04_G01_LampL [[-26.61, -56.61, -19.831], [8.61, 0.0, 77.0]]
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\Facade\\SM_W04_G01_LampR.fbx'
+export finished in 0.0227 sec.
+bounds cm SM_W04_G01_LampR [[-8.61, -56.61, -19.831], [26.61, 0.0, 77.0]]
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\Facade\\SM_W04_G01_Copper.fbx'
+export finished in 0.0269 sec.
+bounds cm SM_W04_G01_Copper [[-13.0, -72.0, 0.0], [46.0, 3.5, 1015.0]]
+Info: Saved as "Facade.blend"
+FBX version: 7400
+SM_W04_G01_LampL (35.22, 56.61, 96.83) 2908 1 4 True
+max mm 5.372690026206328e-05
+max mm 5.372690026206328e-05
+FBX version: 7400
+SM_W04_G01_LampR (35.22, 56.61, 96.83) 2908 1 4 True
+max mm 5.372690026206328e-05
+max mm 5.372690026206328e-05
+FBX version: 7400
+SM_W04_G01_Copper (59.0, 75.5, 1015.0) 5972 1 3 True
+max mm 8.429369557916289e-05
+max mm 8.429369557916289e-05
+00:16.656  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\G01\Facade\preview.png'
+00:23.000  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\G01\Facade\pipe.png'
+00:30.672  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\G01\Facade\valve.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

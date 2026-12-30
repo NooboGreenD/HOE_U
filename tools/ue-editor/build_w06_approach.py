@@ -54,7 +54,7 @@ def courtbase():
         m.box('Bluestone',(x,-3300,57),(84,7000,231))
         for y in range(-6510,0,1000):m.box('rock',(x,y,-1583),(330,265,3410))
     save('PortTerrace',m,plan['station'],plan['angle'])
-def causeway(entry=None):
+def causeway(entry=None, junction=False):
     m=Mesh(87);org=plan['road'][0]
     for k,w in ([('road',405)] if entry else [('road',405),('lane',288)]):
         path=[[v-u for v,u in zip(p,org)] for p in (entry or plan[k])]
@@ -72,6 +72,7 @@ def causeway(entry=None):
             end=entry and i==len(path)-2
             m.box('Bluestone',at(L/2-(17 if end else 0),0,-dep/2-31),(L+(34 if end else 68),w*2-19,dep),yaw)
             for d in [-1,1]:
+                if junction and k=='road' and d==-1 and 92<=i<=109:continue
                 beam(m,'Bluestone',at(-16,w*d,-21),at(L-.5 if end else L+16,w*d,-21),43,58)
                 if raised:
                     beam(m,'Reef',at(-15,d*w,29),at(L+15,d*w,29),48,88)

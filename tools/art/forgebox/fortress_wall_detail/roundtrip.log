@@ -1,0 +1,53 @@
+00:04.000  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\02_Detail\Wall610.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Core610_Straight.fbx'
+export finished in 0.0153 sec.
+Core610_Straight 516 38892
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Parapet610_StraightA.fbx'
+export finished in 0.0501 sec.
+Parapet610_StraightA 7080 389676
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Parapet610_StraightB.fbx'
+export finished in 0.0507 sec.
+Parapet610_StraightB 7320 403260
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Core610_Curve.fbx'
+export finished in 0.0204 sec.
+Core610_Curve 1768 90684
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Parapet610_CurveA.fbx'
+export finished in 0.0798 sec.
+Parapet610_CurveA 11376 626444
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Parapet610_CurveB.fbx'
+export finished in 0.0810 sec.
+Parapet610_CurveB 11544 632268
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Foundation610.fbx'
+export finished in 0.0087 sec.
+Foundation610 196 22524
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\02_Detail\\FBX\\SM_Scupper.fbx'
+export finished in 0.0097 sec.
+Scupper 124 24524
+Roundtrip Core610_Straight (6.099999904632568, 7.679999828338623, 26.399999618530273) (0.0, 0.0, 0.0) ['Ashlar', 'Foot', 'Dress', 'Paving']
+Roundtrip Parapet610_StraightA (6.099999904632568, 7.679999828338623, 1.600000023841858) (0.0, 0.0, 0.0) ['Dress', 'Crown']
+Roundtrip Parapet610_StraightB (6.099999904632568, 7.679999828338623, 1.600000023841858) (0.0, 0.0, 0.0) ['Dress', 'Crown']
+Roundtrip Core610_Curve (6.099999904632568, 7.679999828338623, 26.399999618530273) (0.0, 0.0, 0.0) ['Ashlar', 'Foot', 'Dress', 'Paving']
+Roundtrip Parapet610_CurveA (6.099999904632568, 7.679999828338623, 1.600000023841858) (0.0, 0.0, 0.0) ['Dress', 'Crown']
+Roundtrip Parapet610_CurveB (6.099999904632568, 7.679999828338623, 1.600000023841858) (0.0, 0.0, 0.0) ['Dress', 'Crown']
+Roundtrip Foundation610 (6.099999904632568, 7.679999828338623, 18.0) (0.0, 0.0, 0.0) ['Foot']
+Roundtrip Scupper (0.2840000092983246, 0.20900000631809235, 0.23199999332427979) (0.0, 0.0, 0.0) ['Metal']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Core610_Straight.fbx' took 3.85 ms
+FBX import of 'SM_Parapet610_StraightA.fbx' took 42.06 ms
+FBX import of 'SM_Parapet610_StraightB.fbx' took 45.77 ms
+FBX import of 'SM_Core610_Curve.fbx' took 9.14 ms
+FBX import of 'SM_Parapet610_CurveA.fbx' took 77.25 ms
+FBX import of 'SM_Parapet610_CurveB.fbx' took 76.66 ms
+FBX import of 'SM_Foundation610.fbx' took 2.28 ms
+FBX import of 'SM_Scupper.fbx' took 7.01 ms
+
+Blender quit

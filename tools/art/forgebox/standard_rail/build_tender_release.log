@@ -1,0 +1,34 @@
+00:10.125  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\side.png'
+00:12.625  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\three.png'
+00:14.969  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\top.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Body.fbx'
+export finished in 0.0587 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Bogie_Front.fbx'
+export finished in 0.0251 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Front_1.fbx'
+export finished in 0.0216 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Front_2.fbx'
+export finished in 0.0212 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Bogie_Rear.fbx'
+export finished in 0.0219 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Rear_1.fbx'
+export finished in 0.0179 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Rear_2.fbx'
+export finished in 0.0208 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Coupler_Front.fbx'
+export finished in 0.0136 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Coupler_Rear.fbx'
+export finished in 0.0158 sec.
+Info: Saved as "Tender.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

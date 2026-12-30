@@ -1,0 +1,20 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\B05\build.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*rgb,1);m.metallic=metal;m.roughness= .282 if metal else .73
+Cut 2978 1140
+Oak 946 392
+Beam 120 60
+Pewter 1046 416
+Barrel 2008 [-37.999937 -37.999937   0.      ] [37.999937 37.999937 90.999997]
+Pewter 1144 512
+Hoop 512 [-36.201137 -35.9        0.      ] [36.201137 35.9       5.      ]
+Beam 1198 434
+Cut 192 92
+Oak 840 360
+Block 886 [-26.959494 -26.999807   0.      ] [27.38699  27.074233 57.339996]
+total 3918
+assembly cm [-118.28743321  -38.28743321    0.        ] [96.38699    38.28743321 90.999997  ] [214.67442321  76.57486642  90.999997  ]
+00:18.219  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\B05\preview.png'
+Info: Saved as "B05.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

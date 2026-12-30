@@ -1,0 +1,888 @@
+{
+  "status": "ACTUAL_REPORT_REFINED_SOURCE_PAVER_CLASSIFICATION_NEW_LIVE_PROBES_REQUIRED",
+  "actual_east_report_sha256": "10FCBA4569616D7964B99B642BA0292CD525BBCA5AA444E8341CB518189ADDE5",
+  "baseline_plan_sha256": "6CD20074A575F0877D864EB97C63C81B05395EBC95A733DBDB241B3648171AAB",
+  "fitted_stone_original_source_sha256": "B5DF29EC68A48AE39D2073229659A374C9DC0A0055B5D95176A4DD429A650EB5",
+  "east_curve_sha256": "C87D11171AFEE88D0AAD72E945F4FCA32734120500B4B6B6F9EA9560C80FF2F1",
+  "source_paver_actor": "C1Stage2A_FittedStone",
+  "source_paver_classification": "Actual Stage2A Paver polygons reconstructed from exact accepted curve stations and original side-row formula; on measured original native-edge points visible fitted top is +.1125m, matching paver overlay. Need new fitted-only/visible/simple/complex boundary probes at source outer seam; do not blanket accept any FittedStone geometry.",
+  "lots": {
+    "NEXT_01_D5": {
+      "id": "NEXT_01_D5",
+      "root_local_xyz_actual": [
+        74.54065536025693,
+        5.066979995629248,
+        -8.53588354376403
+      ],
+      "keep_root_xy": true,
+      "yaw_world_deg": 32.790561393078576,
+      "actual_ground_relief_m": 0.5304310103349419,
+      "actual_root_delta_m": -0.007952678854964645,
+      "source_paver_boundary_requests": [
+        {
+          "portal": "work_bay",
+          "offset_m": -1.15,
+          "door_threshold_local": [
+            68.47155889515452,
+            3.788321285385825,
+            -8.33588354376403
+          ],
+          "source_paver_outer_xy": [
+            66.91916104788287,
+            2.0535246701596765
+          ],
+          "source_paver_quad_id": [
+            54,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              65.58849576789514,
+              1.440320760899958
+            ],
+            [
+              66.33801597060071,
+              1.0036701714962986
+            ],
+            [
+              66.96588219466017,
+              2.0263059838387547
+            ],
+            [
+              66.16852503381541,
+              2.4908282814232403
+            ]
+          ],
+          "source_run_m": 2.3279730179737377,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              66.91905969938446,
+              2.053411413732615,
+              -8.493731488746125
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7D4BDF0) {x: -0.003034, y: 0.070183, z: 0.997530}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              66.91906082302467,
+              2.053411448213472,
+              -8.381231076608783
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7D4BC60) {x: -0.003034, y: 0.070182, z: 0.997530}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250041213734185,
+          "previous_hit_to_analytic_edge_distance_m": 0.00015198202626182322,
+          "estimated_paver_top_m": -8.381231076608783,
+          "estimated_grade_pct": 1.947940654579544,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "work_bay",
+          "offset_m": 0.0,
+          "door_threshold_local": [
+            69.32853450960839,
+            3.021449199421409,
+            -8.33588354376403
+          ],
+          "source_paver_outer_xy": [
+            67.89261770146824,
+            1.4168195467290563
+          ],
+          "source_paver_quad_id": [
+            56,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              67.04520181725574,
+              0.5472007614986865
+            ],
+            [
+              67.71125282235664,
+              0.07402525441345564
+            ],
+            [
+              68.42745884238974,
+              1.0368590598380203
+            ],
+            [
+              67.7185806852752,
+              1.5404584823872935
+            ]
+          ],
+          "source_run_m": 2.1532982613188936,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              67.8927332399639,
+              1.4169486604018005,
+              -8.545248018558269
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAC600) {x: -0.003034, y: 0.070182, z: 0.997530}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              67.8927332399639,
+              1.4169486604018005,
+              -8.545248018558269
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7D4BF30) {x: -0.003034, y: 0.070182, z: 0.997530}>"
+          },
+          "previous_visible_paver_lift_m": null,
+          "previous_hit_to_analytic_edge_distance_m": 0.00017326131889080145,
+          "estimated_paver_top_m": -8.432737548085406,
+          "estimated_grade_pct": 4.4979372370854325,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "work_bay",
+          "offset_m": 1.15,
+          "door_threshold_local": [
+            70.18551012406226,
+            2.2545771134569934,
+            -8.33588354376403
+          ],
+          "source_paver_outer_xy": [
+            68.82167806080764,
+            0.7305017926690824
+          ],
+          "source_paver_quad_id": [
+            57,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              67.71125282235664,
+              0.07402525441345564
+            ],
+            [
+              68.33751226136556,
+              -0.4126592886646083
+            ],
+            [
+              69.0935706441816,
+              0.519207505342774
+            ],
+            [
+              68.42745884238974,
+              1.0368590598380203
+            ]
+          ],
+          "source_run_m": 2.045200107616884,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              68.82264505824526,
+              0.7315824073359707,
+              -8.58199110163121
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DACCE0) {x: -0.003038, y: 0.045370, z: 0.998966}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              68.82264505824526,
+              0.7315824073359707,
+              -8.58199110163121
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DACA10) {x: -0.003038, y: 0.045370, z: 0.998966}>"
+          },
+          "previous_visible_paver_lift_m": null,
+          "previous_hit_to_analytic_edge_distance_m": 0.0014501076168913572,
+          "estimated_paver_top_m": -8.467827849500681,
+          "estimated_grade_pct": 6.451413005761847,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "work_bay",
+          "offset_m": -0.9800000000000001,
+          "door_threshold_local": [
+            71.01267789105687,
+            1.5143788391782964,
+            -8.33588354376403
+          ],
+          "source_paver_outer_xy": [
+            69.67920622868323,
+            0.024231110326808913
+          ],
+          "source_paver_quad_id": [
+            58,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              68.33751226136556,
+              -0.4126592886646083
+            ],
+            [
+              68.92547501823431,
+              -0.9096076187550115
+            ],
+            [
+              69.71819748156302,
+              -0.008724110118042194
+            ],
+            [
+              69.0935706441816,
+              0.519207505342774
+            ]
+          ],
+          "source_run_m": 1.999671705094309,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              69.67898730677089,
+              0.023986466214680036,
+              -8.608197945346838
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAD050) {x: -0.003038, y: 0.045371, z: 0.998966}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              69.6789884767533,
+              0.02398646661888293,
+              -8.495695624164728
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAC6F0) {x: -0.007013, y: 0.051161, z: 0.998666}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250232118210945,
+          "previous_hit_to_analytic_edge_distance_m": 0.000328294905699142,
+          "estimated_paver_top_m": -8.495695624164728,
+          "estimated_grade_pct": 7.991915872668763,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "work_bay",
+          "offset_m": 0.0,
+          "door_threshold_local": [
+            71.74297015380886,
+            0.8608704528781854,
+            -8.33588354376403
+          ],
+          "source_paver_outer_xy": [
+            70.40058699888436,
+            -0.6392358230950925
+          ],
+          "source_paver_quad_id": [
+            60,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              69.47678298359777,
+              -1.4135597575127512
+            ],
+            [
+              69.99320939325636,
+              -1.9212683453914243
+            ],
+            [
+              70.84920088459062,
+              -1.0802697920256241
+            ],
+            [
+              70.30284125547098,
+              -0.5431416215172638
+            ]
+          ],
+          "source_run_m": 2.0130353632858635,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              70.40094400337154,
+              -0.6388368724177269,
+              -8.628164225207183
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAD0A0) {x: -0.013834, y: 0.047437, z: 0.998778}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              70.40094400337154,
+              -0.6388368724177269,
+              -8.628164225207183
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAC9C0) {x: -0.013834, y: 0.047437, z: 0.998778}>"
+          },
+          "previous_visible_paver_lift_m": null,
+          "previous_hit_to_analytic_edge_distance_m": 0.000535363285859691,
+          "estimated_paver_top_m": -8.510838779548461,
+          "estimated_grade_pct": 8.691115862905292,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "work_bay",
+          "offset_m": 0.9800000000000001,
+          "door_threshold_local": [
+            72.47326241656084,
+            0.20736206657807443,
+            -8.33588354376403
+          ],
+          "source_paver_outer_xy": [
+            71.0923039438112,
+            -1.3358519287932584
+          ],
+          "source_paver_quad_id": [
+            61,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              69.99320939325636,
+              -1.9212683453914243
+            ],
+            [
+              70.4766343469972,
+              -2.429517561287489
+            ],
+            [
+              71.35913558358723,
+              -1.6163806924781503
+            ],
+            [
+              70.84920088459062,
+              -1.0802697920256241
+            ]
+          ],
+          "source_run_m": 2.0708828404738293,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              71.09372621844052,
+              -1.3342625442067124,
+              -8.636248073508067
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DADA00) {x: -0.017416, y: 0.045363, z: 0.998819}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              71.09372621844052,
+              -1.3342625442067124,
+              -8.636248073508067
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAD6E0) {x: -0.017416, y: 0.045363, z: 0.998819}>"
+          },
+          "previous_visible_paver_lift_m": null,
+          "previous_hit_to_analytic_edge_distance_m": 0.0021328404738294323,
+          "estimated_paver_top_m": -8.521775590515292,
+          "estimated_grade_pct": 8.976463714805245,
+          "actual_new_boundary_probe_required": true
+        }
+      ],
+      "estimated_seams": [
+        {
+          "portal": "work_bay",
+          "estimated_max_grade_pct_using_source_paver_edge": 6.451413005761847,
+          "estimated_min_run": 2.045200107616884,
+          "no_actual_new_grade_claim": true
+        },
+        {
+          "portal": "work_bay",
+          "estimated_max_grade_pct_using_source_paver_edge": 8.976463714805245,
+          "estimated_min_run": 1.999671705094309,
+          "no_actual_new_grade_claim": true
+        }
+      ],
+      "status": "REVISED_FITTED_PAVER_EDGE_PROBE_ONLY",
+      "approach": "Retain actual root, two separately fitted cargo ramps if all actual visible paver lanes prove grade <=12.5%. If not, reserve extra setback only after new whole lot/approach survey (not move now)."
+    },
+    "NEXT_02_E6": {
+      "id": "NEXT_02_E6",
+      "root_local_xyz_actual": [
+        68.60879239997837,
+        14.396133143402514,
+        -8.337952993150394
+      ],
+      "keep_root_xy": true,
+      "yaw_world_deg": 50.81489869759594,
+      "actual_ground_relief_m": 0.7586128599982835,
+      "actual_root_delta_m": -3.019806626980426e-14,
+      "source_paver_boundary_requests": [
+        {
+          "portal": "pedestrian door",
+          "offset_m": -0.43000000000000005,
+          "door_threshold_local": [
+            64.33826183546145,
+            10.596337793975536,
+            -8.137952993150394
+          ],
+          "source_paver_outer_xy": [
+            61.67043884333103,
+            4.547490453756373
+          ],
+          "source_paver_quad_id": [
+            47,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              60.99527727850894,
+              3.5326615819701175
+            ],
+            [
+              61.58786987110153,
+              3.2745970658410846
+            ],
+            [
+              62.06698999183748,
+              4.374798824568078
+            ],
+            [
+              61.474397399244886,
+              4.632863340697111
+            ]
+          ],
+          "source_run_m": 6.611038773340858,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              61.669849178951324,
+              4.546153487314962,
+              -8.195727100148833
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DADC30) {x: -0.003034, y: 0.070183, z: 0.997530}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              61.66985021445222,
+              4.54615356365124,
+              -8.083226750261638
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAD140) {x: -0.003033, y: 0.070183, z: 0.997530}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250034988719548,
+          "previous_hit_to_analytic_edge_distance_m": 0.001461226659143799,
+          "estimated_paver_top_m": -8.083226750261638,
+          "estimated_grade_pct": -0.8278009669137224,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "pedestrian door",
+          "offset_m": 0.0,
+          "door_threshold_local": [
+            64.73169537071507,
+            10.422815307427424,
+            -8.137952993150394
+          ],
+          "source_paver_outer_xy": [
+            62.06468209913449,
+            4.3758038746161585
+          ],
+          "source_paver_quad_id": [
+            47,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              60.99527727850894,
+              3.5326615819701175
+            ],
+            [
+              61.58786987110153,
+              3.2745970658410846
+            ],
+            [
+              62.06698999183748,
+              4.374798824568078
+            ],
+            [
+              61.474397399244886,
+              4.632863340697111
+            ]
+          ],
+          "source_run_m": 6.609032233189452,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              62.0645437787873,
+              4.375490256108618,
+              -8.218496576011166
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAE1D0) {x: -0.003034, y: 0.070182, z: 0.997530}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              62.06454482091591,
+              4.375490329579021,
+              -8.105996420470147
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DADC30) {x: -0.003033, y: 0.070183, z: 0.997530}>"
+          },
+          "previous_visible_paver_lift_m": 0.112500155541019,
+          "previous_hit_to_analytic_edge_distance_m": 0.0003427668105498568,
+          "estimated_paver_top_m": -8.105996420470147,
+          "estimated_grade_pct": -0.4835287762672237,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "pedestrian door",
+          "offset_m": 0.43000000000000005,
+          "door_threshold_local": [
+            65.1251289059687,
+            10.249292820879312,
+            -8.137952993150394
+          ],
+          "source_paver_outer_xy": [
+            62.45892535493794,
+            4.204117295475939
+          ],
+          "source_paver_quad_id": [
+            48,
+            1
+          ],
+          "source_paver_quad": [
+            [
+              61.58786987110153,
+              3.2745970658410846
+            ],
+            [
+              62.18046246369411,
+              3.0165325497120525
+            ],
+            [
+              62.65958258443006,
+              4.116734308439047
+            ],
+            [
+              62.06698999183748,
+              4.374798824568078
+            ]
+          ],
+          "source_run_m": 6.607025693038051,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              62.45797731404118,
+              4.201967769559454,
+              -8.241119633777162
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAE810) {x: -0.003033, y: 0.070183, z: 0.997530}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              62.45797836277607,
+              4.201967840114619,
+              -8.12861940514984
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAE5E0) {x: -0.003034, y: 0.070182, z: 0.997530}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250022862732223,
+          "previous_hit_to_analytic_edge_distance_m": 0.002349306961948453,
+          "estimated_paver_top_m": -8.12861940514984,
+          "estimated_grade_pct": -0.14126762077510469,
+          "actual_new_boundary_probe_required": true
+        }
+      ],
+      "estimated_seams": [
+        {
+          "portal": "pedestrian door",
+          "estimated_max_grade_pct_using_source_paver_edge": 0.8278009669137224,
+          "estimated_min_run": 6.607025693038051,
+          "no_actual_new_grade_claim": true
+        }
+      ],
+      "status": "REVISED_FITTED_PAVER_EDGE_PROBE_ONLY",
+      "approach": "Retain actual root; narrow 1.38m gentle pedestrian approach (long frontage setback) to real visible paver outer seam, grade/crossfall and both threshold sides verified after construction."
+    },
+    "NEXT_03_E6": {
+      "id": "NEXT_03_E6",
+      "root_local_xyz_actual": [
+        61.21042966837115,
+        -11.884888158676812,
+        -7.1366814678854285
+      ],
+      "keep_root_xy": true,
+      "yaw_world_deg": 204.1824640298798,
+      "actual_ground_relief_m": 0.9419727171418346,
+      "actual_root_delta_m": -0.0008316153486553901,
+      "source_paver_boundary_requests": [
+        {
+          "portal": "pedestrian door",
+          "offset_m": -0.43000000000000005,
+          "door_threshold_local": [
+            66.7311755733794,
+            -10.40257892901705,
+            -6.936681467885428
+          ],
+          "source_paver_outer_xy": [
+            68.19455279874978,
+            -9.1933502388731
+          ],
+          "source_paver_quad_id": [
+            68,
+            -1
+          ],
+          "source_paver_quad": [
+            [
+              68.91051067663567,
+              -8.13528229569209
+            ],
+            [
+              69.2061112800224,
+              -8.54438401090504
+            ],
+            [
+              68.23237642562776,
+              -9.245697374058109
+            ],
+            [
+              67.93954365631895,
+              -8.840422739474226
+            ]
+          ],
+          "source_run_m": 1.8983432062722414,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              68.19582997255105,
+              -9.192294875175712,
+              -8.249406722652239
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAE8B0) {x: -0.015981, y: 0.065745, z: 0.997708}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              68.1958311176304,
+              -9.192295029523855,
+              -8.13690656228253
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DADAF0) {x: -0.015981, y: 0.065745, z: 0.997708}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250016036970933,
+          "previous_hit_to_analytic_edge_distance_m": 0.001656793727766727,
+          "estimated_paver_top_m": -8.13690656228253,
+          "estimated_grade_pct": 63.22487369151609,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "pedestrian door",
+          "offset_m": 0.0,
+          "door_threshold_local": [
+            66.45726918224639,
+            -10.071104512362476,
+            -6.936681467885428
+          ],
+          "source_paver_outer_xy": [
+            67.94218481339293,
+            -8.844078047486931
+          ],
+          "source_paver_quad_id": [
+            68,
+            -1
+          ],
+          "source_paver_quad": [
+            [
+              68.91051067663567,
+              -8.13528229569209
+            ],
+            [
+              69.2061112800224,
+              -8.54438401090504
+            ],
+            [
+              68.23237642562776,
+              -9.245697374058109
+            ],
+            [
+              67.93954365631895,
+              -8.840422739474226
+            ]
+          ],
+          "source_run_m": 1.92628356612631,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              67.94360432087929,
+              -8.842905069563422,
+              -8.24595798942246
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAF080) {x: -0.015981, y: 0.065745, z: 0.997708}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              67.94360546172301,
+              -8.842905218045047,
+              -8.133457685552312
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAE8B0) {x: -0.015981, y: 0.065745, z: 0.997708}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250030387014753,
+          "previous_hit_to_analytic_edge_distance_m": 0.0018414338736953708,
+          "estimated_paver_top_m": -8.133457685552312,
+          "estimated_grade_pct": 62.12876643460959,
+          "actual_new_boundary_probe_required": true
+        },
+        {
+          "portal": "pedestrian door",
+          "offset_m": 0.43000000000000005,
+          "door_threshold_local": [
+            66.18336279111338,
+            -9.739630095707902,
+            -6.936681467885428
+          ],
+          "source_paver_outer_xy": [
+            67.68768100817051,
+            -8.49657074256588
+          ],
+          "source_paver_quad_id": [
+            67,
+            -1
+          ],
+          "source_paver_quad": [
+            [
+              68.60938674323077,
+              -7.724184302701225
+            ],
+            [
+              68.91051067663567,
+              -8.13528229569209
+            ],
+            [
+              67.93954365631895,
+              -8.840422739474226
+            ],
+            [
+              67.64477660062853,
+              -8.43799609357392
+            ]
+          ],
+          "source_run_m": 1.9514532670816924,
+          "previous_native_hit": {
+            "actor": "C1Stage2A_EastStreet",
+            "component": "RoadSurfaceAndShoulders",
+            "xyz": [
+              67.68896969815528,
+              -8.495505862725576,
+              -8.242300700639243
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAE9A0) {x: -0.015981, y: 0.065745, z: 0.997709}>"
+          },
+          "previous_visible_top": {
+            "actor": "C1Stage2A_FittedStone",
+            "component": "StaticMeshComponent0",
+            "xyz": [
+              67.68897083472467,
+              -8.495506005375493,
+              -8.129800410093667
+            ],
+            "normal": "<Struct 'Vector' (0x0000026AE7DAF350) {x: -0.015981, y: 0.065745, z: 0.997708}>"
+          },
+          "previous_visible_paver_lift_m": 0.11250029054557587,
+          "previous_hit_to_analytic_edge_distance_m": 0.0016717329183098782,
+          "estimated_paver_top_m": -8.129800410093667,
+          "estimated_grade_pct": 61.14002125157178,
+          "actual_new_boundary_probe_required": true
+        }
+      ],
+      "estimated_seams": [
+        {
+          "portal": "pedestrian door",
+          "estimated_max_grade_pct_using_source_paver_edge": 63.22487369151609,
+          "estimated_min_run": 1.8983432062722414,
+          "no_actual_new_grade_claim": true
+        }
+      ],
+      "status": "DEFER_REPLAN_PARCEL_OR_WIDEN_CONNECTION",
+      "approach": "Retain lot as CONDITIONAL. Parallel stair along facade only if exact new lower landing and seam probe validates both levels and future merge exclusion. No direct stair in 1.9m deep strip.",
+      "parallel_stair_nominal": {
+        "width_m": 1.38,
+        "upper_landing_x": [
+          -2.544,
+          -1.3440000000000003
+        ],
+        "treads_x": [
+          -1.3440000000000003,
+          0.7359999999999998
+        ],
+        "lower_landing_x": [
+          0.7359999999999998,
+          1.9359999999999997
+        ],
+        "front_strip_y": [
+          -6.58,
+          -5.2
+        ],
+        "strip_polygon": [
+          [
+            67.9032657628583,
+            -9.654578536151288
+          ],
+          [
+            65.0495433622167,
+            -6.201077637052471
+          ],
+          [
+            63.98574174597644,
+            -7.08012605510725
+          ],
+          [
+            66.83946414661804,
+            -10.533626954206067
+          ]
+        ],
+        "nearest_protected": [
+          1.4407172129373595,
+          "FutureEastMergeJunction"
+        ],
+        "lower_approach_origin": [
+          65.43173832658834,
+          -6.663600078896064
+        ],
+        "lower_paver_outer_prediction": [
+          65.8755241086724,
+          -6.296887729769417
+        ],
+        "probe_quad": [
+          61,
+          -1
+        ],
+        "estimated_lower_ground": [
+          -8.183729060286021,
+          -8.091718200742886,
+          -8.168871073751347,
+          -8.076826290221051
+        ],
+        "estimated_base_z": -8.021826290221052,
+        "estimated_riser_m": 0.1356431027919529,
+        "estimated_lower_ramp_grade_pct": 12.655663843665105,
+        "estimated_lower_ramp_run_m": 0.5756941613234741,
+        "nominal_source_screen_pass": false,
+        "steps": 8,
+        "tread_m": 0.26,
+        "source_grid_estimates_only": true
+      }
+    }
+  }
+}

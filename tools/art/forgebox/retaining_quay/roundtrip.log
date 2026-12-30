@@ -1,0 +1,48 @@
+00:05.219  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\retaining_quay\02_Final\RetainingQuay_02.blend"
+Module penetrations []
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Wall.fbx'
+export finished in 0.0271 sec.
+Wall 200 21580
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Plinth.fbx'
+export finished in 0.0190 sec.
+Plinth 264 39020
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Coping.fbx'
+export finished in 0.0186 sec.
+Coping 352 43788
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Walk.fbx'
+export finished in 0.0305 sec.
+Walk 1408 108700
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Corner.fbx'
+export finished in 0.0226 sec.
+Corner 264 41212
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Drain.fbx'
+export finished in 0.0231 sec.
+Drain 668 80044
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\retaining_quay\\02_Final\\FBX\\SM_Bollard.fbx'
+export finished in 0.0402 sec.
+Bollard 2284 229660
+Roundtrip Wall (4.0, 0.800000011920929, 2.0) (0.0, 0.0, 0.0) ['Wet', 'Wall']
+Roundtrip Plinth (4.0, 1.0, 0.20000000298023224) (0.0, 0.0, 0.0) ['Moss']
+Roundtrip Coping (4.0, 1.0, 0.20000000298023224) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip Walk (4.0, 2.0, 0.20000000298023224) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip Corner (1.100000023841858, 1.100000023841858, 2.799999952316284) (0.0, 0.0, 0.0) ['Moss', 'Wall', 'Stone']
+Roundtrip Drain (0.5199999809265137, 0.3700000047683716, 0.45500001311302185) (0.0, 0.0, 0.0) ['Stone', 'Steel']
+Roundtrip Bollard (0.6140000224113464, 0.4339999854564667, 0.3959999978542328) (0.0, 0.0, 0.0) ['Steel']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Wall.fbx' took 2.68 ms
+FBX import of 'SM_Plinth.fbx' took 8.14 ms
+FBX import of 'SM_Coping.fbx' took 9.67 ms
+FBX import of 'SM_Walk.fbx' took 15.47 ms
+FBX import of 'SM_Corner.fbx' took 13.32 ms
+FBX import of 'SM_Drain.fbx' took 15.44 ms
+FBX import of 'SM_Bollard.fbx' took 27.34 ms
+
+Blender quit

@@ -1,0 +1,107 @@
+{
+  "parts": {
+    "SM_W04_UpperCivicHall_U1_Shell": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 9.5367431640625e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 35580
+    },
+    "SM_W04_UpperCivicHall_U1_Trim": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 9.5367431640625e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 71792
+    },
+    "SM_W04_UpperCivicHall_U1_Glass": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 9.5367431640625e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 2016
+    },
+    "SM_W04_UpperCivicHall_U1_Roof": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 9.5367431640625e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 123224
+    },
+    "SM_W04_UpperCivicHall_U1_FloorsStairs": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 9.5367431640625e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 3868
+    },
+    "SM_W04_UpperCivicHall_U1_StairGuards": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 9.5367431640625e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles": 2016
+    },
+    "SM_W04_UpperCivicHall_U1_DoorPublicLeft": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 8.940696716308594e-08,
+      "UV0": true,
+      "pivot_source_m": [
+        -1.225000023841858,
+        7.789999961853027,
+        0.20000000298023224
+      ],
+      "triangles": 472
+    },
+    "SM_W04_UpperCivicHall_U1_DoorPublicRight": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 1.043081283569336e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        1.225000023841858,
+        7.789999961853027,
+        0.20000000298023224
+      ],
+      "triangles": 472
+    },
+    "SM_W04_UpperCivicHall_U1_DoorService": {
+      "actual_FBXReread": "PASS",
+      "bounds_error_m": 1.0058283805847168e-07,
+      "UV0": true,
+      "pivot_source_m": [
+        7.570000171661377,
+        -10.84000015258789,
+        0.20000000298023224
+      ],
+      "triangles": 472
+    }
+  },
+  "actual_shell_opening_rays": 5670,
+  "actual_full_gallery_depth_rays": 405,
+  "actual_stair_tread_measurements": 112,
+  "scope": "Blender actual exported FBX source readback; not Unreal or placement proof"
+}

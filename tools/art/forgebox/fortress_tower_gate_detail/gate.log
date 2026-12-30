@@ -1,0 +1,10 @@
+<string>:11: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+<string>:29: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+00:25.641  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\02_Gate\three.png'
+00:41.500  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\02_Gate\portal.png'
+00:56.828  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\02_Gate\interior.png'
+01:11.313  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\02_Gate\roof.png'
+Info: Saved as "Detail.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

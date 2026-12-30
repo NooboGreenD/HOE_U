@@ -1,0 +1,12751 @@
+[
+ {
+  "collection": "015 • Press",
+  "name": "Apron",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.358,
+    -1.0855,
+    0.605
+   ],
+   [
+    2.582,
+    -1.0025,
+    0.799
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Apron.001",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.358,
+    -1.0855,
+    0.605
+   ],
+   [
+    2.582,
+    -1.0025,
+    0.799
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Apron.002",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.6785,
+    -1.621,
+    0.512
+   ],
+   [
+    -1.4935,
+    -1.538,
+    0.706
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Apron.003",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.6785,
+    -1.621,
+    0.512
+   ],
+   [
+    -1.4935,
+    -1.538,
+    0.706
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Apron.004",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.224,
+    -0.922,
+    0.671
+   ],
+   [
+    2.658,
+    -0.839,
+    0.865
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Apron.005",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.224,
+    -0.922,
+    0.671
+   ],
+   [
+    2.658,
+    -0.839,
+    0.865
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Apron.006",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.386,
+    3.2995,
+    0.79
+   ],
+   [
+    2.682,
+    3.3825,
+    0.984
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Apron.007",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.386,
+    3.2995,
+    0.79
+   ],
+   [
+    2.682,
+    3.3825,
+    0.984
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Arm",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.388,
+    4.21,
+    2.561
+   ],
+   [
+    1.45,
+    5.51,
+    2.623
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Back rail",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3105,
+    -3.985,
+    2.2475
+   ],
+   [
+    2.7505,
+    -3.883,
+    2.3745
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bail",
+  "material": "Pewter",
+  "vertices": 328,
+  "triangles": 396,
+  "bounds": [
+   [
+    1.7926,
+    -0.48639,
+    1.213
+   ],
+   [
+    2.29755,
+    -0.44961,
+    1.6905
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bail.001",
+  "material": "Pewter",
+  "vertices": 328,
+  "triangles": 396,
+  "bounds": [
+   [
+    1.92945,
+    3.56378,
+    1.30409
+   ],
+   [
+    2.37468,
+    3.59622,
+    1.72511
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Bail.002",
+  "material": "Pewter",
+  "vertices": 328,
+  "triangles": 396,
+  "bounds": [
+   [
+    2.38404,
+    0.60709,
+    4.66502
+   ],
+   [
+    2.63693,
+    0.62551,
+    4.90415
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Band",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.458,
+    -0.7205,
+    1.025
+   ],
+   [
+    1.608,
+    -0.5275,
+    1.085
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Band.001",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.458,
+    -0.7205,
+    1.823
+   ],
+   [
+    1.608,
+    -0.5275,
+    1.883
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Band.002",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.458,
+    -0.7205,
+    2.036
+   ],
+   [
+    1.608,
+    -0.5275,
+    2.096
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Band.003",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.292,
+    -0.7205,
+    1.025
+   ],
+   [
+    2.442,
+    -0.5275,
+    1.085
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Band.004",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.292,
+    -0.7205,
+    1.823
+   ],
+   [
+    2.442,
+    -0.5275,
+    1.883
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Band.005",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.292,
+    -0.7205,
+    2.036
+   ],
+   [
+    2.442,
+    -0.5275,
+    2.096
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.472,
+    -0.235,
+    0.222
+   ],
+   [
+    0.491,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.001",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.475,
+    -0.235,
+    0.2255
+   ],
+   [
+    0.88925,
+    -0.219,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.002",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.87325,
+    -0.235,
+    0.222
+   ],
+   [
+    0.89225,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.003",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.475,
+    -0.235,
+    0.7475
+   ],
+   [
+    0.88925,
+    -0.219,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.004",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.99725,
+    -0.235,
+    0.222
+   ],
+   [
+    1.01625,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.005",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.00025,
+    -0.235,
+    0.2255
+   ],
+   [
+    1.4145,
+    -0.219,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.006",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.3985,
+    -0.235,
+    0.222
+   ],
+   [
+    1.4175,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.007",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.00025,
+    -0.235,
+    0.7475
+   ],
+   [
+    1.4145,
+    -0.219,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.008",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.5225,
+    -0.235,
+    0.222
+   ],
+   [
+    1.5415,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.009",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.5255,
+    -0.235,
+    0.2255
+   ],
+   [
+    1.93975,
+    -0.219,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.010",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.92375,
+    -0.235,
+    0.222
+   ],
+   [
+    1.94275,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.011",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.5255,
+    -0.235,
+    0.7475
+   ],
+   [
+    1.93975,
+    -0.219,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.012",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.04775,
+    -0.235,
+    0.222
+   ],
+   [
+    2.06675,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.013",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.05075,
+    -0.235,
+    0.2255
+   ],
+   [
+    2.465,
+    -0.219,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.014",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.449,
+    -0.235,
+    0.222
+   ],
+   [
+    2.468,
+    -0.219,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bead.015",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.05075,
+    -0.235,
+    0.7475
+   ],
+   [
+    2.465,
+    -0.219,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.016",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.5645,
+    -0.9435,
+    0.222
+   ],
+   [
+    -2.5455,
+    -0.9275,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.017",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.5615,
+    -0.9435,
+    0.2255
+   ],
+   [
+    -2.1415,
+    -0.9275,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.018",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.1575,
+    -0.9435,
+    0.222
+   ],
+   [
+    -2.1385,
+    -0.9275,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.019",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.5615,
+    -0.9435,
+    0.7475
+   ],
+   [
+    -2.1415,
+    -0.9275,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.020",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.0335,
+    -0.9435,
+    0.222
+   ],
+   [
+    -2.0145,
+    -0.9275,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.021",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.0305,
+    -0.9435,
+    0.2255
+   ],
+   [
+    -1.6105,
+    -0.9275,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.022",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.6265,
+    -0.9435,
+    0.222
+   ],
+   [
+    -1.6075,
+    -0.9275,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Bead.023",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.0305,
+    -0.9435,
+    0.7475
+   ],
+   [
+    -1.6105,
+    -0.9275,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.024",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.338,
+    -0.1345,
+    0.222
+   ],
+   [
+    0.357,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.025",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.341,
+    -0.1345,
+    0.2255
+   ],
+   [
+    0.80775,
+    -0.1185,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.026",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.79175,
+    -0.1345,
+    0.222
+   ],
+   [
+    0.81075,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.027",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.341,
+    -0.1345,
+    0.7475
+   ],
+   [
+    0.80775,
+    -0.1185,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.028",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.91575,
+    -0.1345,
+    0.222
+   ],
+   [
+    0.93475,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.029",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.91875,
+    -0.1345,
+    0.2255
+   ],
+   [
+    1.3855,
+    -0.1185,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.030",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.3695,
+    -0.1345,
+    0.222
+   ],
+   [
+    1.3885,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.031",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.91875,
+    -0.1345,
+    0.7475
+   ],
+   [
+    1.3855,
+    -0.1185,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.032",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.4935,
+    -0.1345,
+    0.222
+   ],
+   [
+    1.5125,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.033",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.4965,
+    -0.1345,
+    0.2255
+   ],
+   [
+    1.96325,
+    -0.1185,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.034",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.94725,
+    -0.1345,
+    0.222
+   ],
+   [
+    1.96625,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.035",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.4965,
+    -0.1345,
+    0.7475
+   ],
+   [
+    1.96325,
+    -0.1185,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.036",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.07125,
+    -0.1345,
+    0.222
+   ],
+   [
+    2.09025,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.037",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.07425,
+    -0.1345,
+    0.2255
+   ],
+   [
+    2.541,
+    -0.1185,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.038",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.525,
+    -0.1345,
+    0.222
+   ],
+   [
+    2.544,
+    -0.1185,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Bead.039",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.07425,
+    -0.1345,
+    0.7475
+   ],
+   [
+    2.541,
+    -0.1185,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.040",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.5,
+    3.906,
+    0.222
+   ],
+   [
+    1.519,
+    3.922,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.041",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.503,
+    3.906,
+    0.2255
+   ],
+   [
+    1.9785,
+    3.922,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.042",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.9625,
+    3.906,
+    0.222
+   ],
+   [
+    1.9815,
+    3.922,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.043",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.503,
+    3.906,
+    0.7475
+   ],
+   [
+    1.9785,
+    3.922,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.044",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.0865,
+    3.906,
+    0.222
+   ],
+   [
+    2.1055,
+    3.922,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.045",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.0895,
+    3.906,
+    0.2255
+   ],
+   [
+    2.565,
+    3.922,
+    0.2445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.046",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.549,
+    3.906,
+    0.222
+   ],
+   [
+    2.568,
+    3.922,
+    0.77
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Bead.047",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.0895,
+    3.906,
+    0.7475
+   ],
+   [
+    2.565,
+    3.922,
+    0.7665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Bed",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.428,
+    -0.961,
+    0.911
+   ],
+   [
+    2.472,
+    -0.287,
+    1.031
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Boards",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6995,
+    -0.8115,
+    1.031
+   ],
+   [
+    2.2005,
+    -0.4365,
+    1.049
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Boards.001",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6995,
+    -0.8115,
+    1.091
+   ],
+   [
+    2.2005,
+    -0.4365,
+    1.109
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Boards.002",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6995,
+    -0.8115,
+    1.109
+   ],
+   [
+    2.2005,
+    -0.4365,
+    1.127
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Boards.003",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6995,
+    -0.8115,
+    1.169
+   ],
+   [
+    2.2005,
+    -0.4365,
+    1.187
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Boards.004",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.5165,
+    0.911
+   ],
+   [
+    0.563,
+    -0.3075,
+    0.929
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Boards.005",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.5165,
+    0.965
+   ],
+   [
+    0.563,
+    -0.3075,
+    0.983
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Boards.006",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.5165,
+    0.983
+   ],
+   [
+    0.563,
+    -0.3075,
+    1.001
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Boards.007",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.5165,
+    1.037
+   ],
+   [
+    0.563,
+    -0.3075,
+    1.055
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Boards.008",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.5165,
+    1.055
+   ],
+   [
+    0.563,
+    -0.3075,
+    1.073
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Boards.009",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.5165,
+    1.109
+   ],
+   [
+    0.563,
+    -0.3075,
+    1.127
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Brace",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.395,
+    4.23063,
+    2.10604
+   ],
+   [
+    1.443,
+    4.80437,
+    2.60696
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Crosshead",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.3655,
+    -0.7225,
+    1.8785
+   ],
+   [
+    2.5345,
+    -0.5255,
+    2.0515
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "End rail",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.546,
+    -1.079,
+    0.1515
+   ],
+   [
+    2.649,
+    -0.267,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "End rail.001",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.291,
+    -1.079,
+    0.1515
+   ],
+   [
+    0.394,
+    -0.267,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "End rail.002",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.5295,
+    -1.6145,
+    0.1515
+   ],
+   [
+    -1.4265,
+    -0.9755,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "End rail.003",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.7455,
+    -1.6145,
+    0.1515
+   ],
+   [
+    -2.6425,
+    -0.9755,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "End rail.004",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.622,
+    -0.9155,
+    0.1515
+   ],
+   [
+    2.725,
+    -0.1665,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "End rail.005",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.157,
+    -0.9155,
+    0.1515
+   ],
+   [
+    0.26,
+    -0.1665,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "End rail.006",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.646,
+    3.306,
+    0.1515
+   ],
+   [
+    2.749,
+    3.874,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "End rail.007",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.319,
+    3.306,
+    0.1515
+   ],
+   [
+    1.422,
+    3.874,
+    0.2825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.658,
+    -0.7825,
+    0.9815
+   ],
+   [
+    0.832,
+    -0.7775,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.001",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.64327,
+    -0.7455,
+    0.9815
+   ],
+   [
+    0.84673,
+    -0.7405,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.002",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.64209,
+    -0.7085,
+    0.9815
+   ],
+   [
+    0.84791,
+    -0.7035,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.003",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.65553,
+    -0.6715,
+    0.9815
+   ],
+   [
+    0.83447,
+    -0.6665,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.004",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.67124,
+    -0.6345,
+    0.9815
+   ],
+   [
+    0.81876,
+    -0.6295,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.005",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.67478,
+    -0.5975,
+    0.9815
+   ],
+   [
+    0.81522,
+    -0.5925,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.006",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.66289,
+    -0.5605,
+    0.9815
+   ],
+   [
+    0.82711,
+    -0.5555,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.007",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.93,
+    -0.7825,
+    0.9815
+   ],
+   [
+    1.104,
+    -0.7775,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.008",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.91527,
+    -0.7455,
+    0.9815
+   ],
+   [
+    1.11873,
+    -0.7405,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.009",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.91409,
+    -0.7085,
+    0.9815
+   ],
+   [
+    1.11991,
+    -0.7035,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.010",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.92753,
+    -0.6715,
+    0.9815
+   ],
+   [
+    1.10647,
+    -0.6665,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.011",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.94324,
+    -0.6345,
+    0.9815
+   ],
+   [
+    1.09076,
+    -0.6295,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.012",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.94678,
+    -0.5975,
+    0.9815
+   ],
+   [
+    1.08722,
+    -0.5925,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Entries.013",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.93489,
+    -0.5605,
+    0.9815
+   ],
+   [
+    1.09911,
+    -0.5555,
+    0.9825
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.014",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.491,
+    -0.7055,
+    1.0475
+   ],
+   [
+    0.665,
+    -0.7005,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.015",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.47627,
+    -0.6685,
+    1.0475
+   ],
+   [
+    0.67973,
+    -0.6635,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.016",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.47509,
+    -0.6315,
+    1.0475
+   ],
+   [
+    0.68091,
+    -0.6265,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.017",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.48853,
+    -0.5945,
+    1.0475
+   ],
+   [
+    0.66747,
+    -0.5895,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.018",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.50424,
+    -0.5575,
+    1.0475
+   ],
+   [
+    0.65176,
+    -0.5525,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.019",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.50778,
+    -0.5205,
+    1.0475
+   ],
+   [
+    0.64822,
+    -0.5155,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.020",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.49589,
+    -0.4835,
+    1.0475
+   ],
+   [
+    0.66011,
+    -0.4785,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.021",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.763,
+    -0.7055,
+    1.0475
+   ],
+   [
+    0.937,
+    -0.7005,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.022",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.74827,
+    -0.6685,
+    1.0475
+   ],
+   [
+    0.95173,
+    -0.6635,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.023",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.74709,
+    -0.6315,
+    1.0475
+   ],
+   [
+    0.95291,
+    -0.6265,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.024",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.76053,
+    -0.5945,
+    1.0475
+   ],
+   [
+    0.93947,
+    -0.5895,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.025",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.77624,
+    -0.5575,
+    1.0475
+   ],
+   [
+    0.92376,
+    -0.5525,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.026",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.77978,
+    -0.5205,
+    1.0475
+   ],
+   [
+    0.92022,
+    -0.5155,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Entries.027",
+  "material": "Beam",
+  "vertices": 24,
+  "triangles": 12,
+  "bounds": [
+   [
+    0.76789,
+    -0.4835,
+    1.0475
+   ],
+   [
+    0.93211,
+    -0.4785,
+    1.0485
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Folded signatures",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.4705,
+    -1.2855,
+    0.8185
+   ],
+   [
+    -1.7195,
+    -0.9585,
+    0.8455
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Folded signatures.001",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.4705,
+    -1.2855,
+    0.8465
+   ],
+   [
+    -1.7195,
+    -0.9585,
+    0.8735
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Folded signatures.002",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.4705,
+    -1.2855,
+    0.8745
+   ],
+   [
+    -1.7195,
+    -0.9585,
+    0.9015
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Folded signatures.003",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.4705,
+    -1.2855,
+    0.9025
+   ],
+   [
+    -1.7195,
+    -0.9585,
+    0.9295
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Folded signatures.004",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.4705,
+    -1.2855,
+    0.9305
+   ],
+   [
+    -1.7195,
+    -0.9585,
+    0.9575
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Folded signatures.005",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.4705,
+    -1.2855,
+    0.9585
+   ],
+   [
+    -1.7195,
+    -0.9585,
+    0.9855
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5135,
+    -0.3835,
+    0.04
+   ],
+   [
+    2.6815,
+    -0.2205,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.001",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5135,
+    -0.3835,
+    0.663
+   ],
+   [
+    2.6815,
+    -0.2205,
+    0.777
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.002",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5135,
+    -1.1255,
+    0.04
+   ],
+   [
+    2.6815,
+    -0.9625,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.003",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5135,
+    -1.1255,
+    0.663
+   ],
+   [
+    2.6815,
+    -0.9625,
+    0.777
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.004",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2585,
+    -0.3835,
+    0.04
+   ],
+   [
+    0.4265,
+    -0.2205,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.005",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2585,
+    -0.3835,
+    0.663
+   ],
+   [
+    0.4265,
+    -0.2205,
+    0.777
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.006",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2585,
+    -1.1255,
+    0.04
+   ],
+   [
+    0.4265,
+    -0.9625,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Foot block.007",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2585,
+    -1.1255,
+    0.663
+   ],
+   [
+    0.4265,
+    -0.9625,
+    0.777
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.008",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.562,
+    -1.092,
+    0.04
+   ],
+   [
+    -1.394,
+    -0.929,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.009",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.562,
+    -1.092,
+    0.57
+   ],
+   [
+    -1.394,
+    -0.929,
+    0.684
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.010",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.562,
+    -1.661,
+    0.04
+   ],
+   [
+    -1.394,
+    -1.498,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.011",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.562,
+    -1.661,
+    0.57
+   ],
+   [
+    -1.394,
+    -1.498,
+    0.684
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.012",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.778,
+    -1.092,
+    0.04
+   ],
+   [
+    -2.61,
+    -0.929,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.013",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.778,
+    -1.092,
+    0.57
+   ],
+   [
+    -2.61,
+    -0.929,
+    0.684
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.014",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.778,
+    -1.661,
+    0.04
+   ],
+   [
+    -2.61,
+    -1.498,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Foot block.015",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.778,
+    -1.661,
+    0.57
+   ],
+   [
+    -2.61,
+    -1.498,
+    0.684
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.016",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5895,
+    -0.283,
+    0.04
+   ],
+   [
+    2.7575,
+    -0.12,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.017",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5895,
+    -0.283,
+    0.729
+   ],
+   [
+    2.7575,
+    -0.12,
+    0.843
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.018",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5895,
+    -0.962,
+    0.04
+   ],
+   [
+    2.7575,
+    -0.799,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.019",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5895,
+    -0.962,
+    0.729
+   ],
+   [
+    2.7575,
+    -0.799,
+    0.843
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.020",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.1245,
+    -0.283,
+    0.04
+   ],
+   [
+    0.2925,
+    -0.12,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.021",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.1245,
+    -0.283,
+    0.729
+   ],
+   [
+    0.2925,
+    -0.12,
+    0.843
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.022",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.1245,
+    -0.962,
+    0.04
+   ],
+   [
+    0.2925,
+    -0.799,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Foot block.023",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.1245,
+    -0.962,
+    0.729
+   ],
+   [
+    0.2925,
+    -0.799,
+    0.843
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.024",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6135,
+    3.7575,
+    0.04
+   ],
+   [
+    2.7815,
+    3.9205,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.025",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6135,
+    3.7575,
+    0.848
+   ],
+   [
+    2.7815,
+    3.9205,
+    0.962
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.026",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6135,
+    3.2595,
+    0.04
+   ],
+   [
+    2.7815,
+    3.4225,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.027",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6135,
+    3.2595,
+    0.848
+   ],
+   [
+    2.7815,
+    3.4225,
+    0.962
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.028",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2865,
+    3.7575,
+    0.04
+   ],
+   [
+    1.4545,
+    3.9205,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.029",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2865,
+    3.7575,
+    0.848
+   ],
+   [
+    1.4545,
+    3.9205,
+    0.962
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.030",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2865,
+    3.2595,
+    0.04
+   ],
+   [
+    1.4545,
+    3.4225,
+    0.154
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Foot block.031",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2865,
+    3.2595,
+    0.848
+   ],
+   [
+    1.4545,
+    3.4225,
+    0.962
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Framed inset",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.456,
+    -0.264,
+    0.213
+   ],
+   [
+    0.90825,
+    -0.234,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Framed inset.001",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.98125,
+    -0.264,
+    0.213
+   ],
+   [
+    1.4335,
+    -0.234,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Framed inset.002",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.5065,
+    -0.264,
+    0.213
+   ],
+   [
+    1.95875,
+    -0.234,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Framed inset.003",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.03175,
+    -0.264,
+    0.213
+   ],
+   [
+    2.484,
+    -0.234,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Framed inset.004",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.5805,
+    -0.9725,
+    0.213
+   ],
+   [
+    -2.1225,
+    -0.9425,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Framed inset.005",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.0495,
+    -0.9725,
+    0.213
+   ],
+   [
+    -1.5915,
+    -0.9425,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Framed inset.006",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.322,
+    -0.1635,
+    0.213
+   ],
+   [
+    0.82675,
+    -0.1335,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Framed inset.007",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.89975,
+    -0.1635,
+    0.213
+   ],
+   [
+    1.4045,
+    -0.1335,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Framed inset.008",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.4775,
+    -0.1635,
+    0.213
+   ],
+   [
+    1.98225,
+    -0.1335,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Framed inset.009",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.05525,
+    -0.1635,
+    0.213
+   ],
+   [
+    2.56,
+    -0.1335,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Framed inset.010",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.484,
+    3.877,
+    0.213
+   ],
+   [
+    1.9975,
+    3.907,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Framed inset.011",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.0705,
+    3.877,
+    0.213
+   ],
+   [
+    2.584,
+    3.907,
+    0.779
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Gold tooling",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.75713,
+    -0.4345,
+    1.037
+   ],
+   [
+    1.77013,
+    -0.4285,
+    1.103
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Gold tooling.001",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.12987,
+    -0.4345,
+    1.037
+   ],
+   [
+    2.14287,
+    -0.4285,
+    1.103
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Gold tooling.002",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.75713,
+    -0.4345,
+    1.115
+   ],
+   [
+    1.77013,
+    -0.4285,
+    1.181
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Gold tooling.003",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.12987,
+    -0.4345,
+    1.115
+   ],
+   [
+    2.14287,
+    -0.4285,
+    1.181
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Gold tooling.004",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3106,
+    -0.3055,
+    0.917
+   ],
+   [
+    0.3236,
+    -0.2995,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Gold tooling.005",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5204,
+    -0.3055,
+    0.917
+   ],
+   [
+    0.5334,
+    -0.2995,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Gold tooling.006",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3106,
+    -0.3055,
+    0.989
+   ],
+   [
+    0.3236,
+    -0.2995,
+    1.049
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Gold tooling.007",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5204,
+    -0.3055,
+    0.989
+   ],
+   [
+    0.5334,
+    -0.2995,
+    1.049
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Gold tooling.008",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3106,
+    -0.3055,
+    1.061
+   ],
+   [
+    0.3236,
+    -0.2995,
+    1.121
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Gold tooling.009",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5204,
+    -0.3055,
+    1.061
+   ],
+   [
+    0.5334,
+    -0.2995,
+    1.121
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Goose feather",
+  "material": "Flax",
+  "vertices": 156,
+  "triangles": 156,
+  "bounds": [
+   [
+    1.3263,
+    -0.734,
+    1.12686
+   ],
+   [
+    1.4237,
+    -0.72252,
+    1.32514
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Goose feather.001",
+  "material": "Flax",
+  "vertices": 156,
+  "triangles": 156,
+  "bounds": [
+   [
+    1.1593,
+    -0.657,
+    1.19286
+   ],
+   [
+    1.2567,
+    -0.64552,
+    1.39114
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Gooseneck",
+  "material": "Copper",
+  "vertices": 108,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.56318,
+    -0.38861,
+    1.09037
+   ],
+   [
+    1.90836,
+    -0.18189,
+    1.41909
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Gooseneck.001",
+  "material": "Copper",
+  "vertices": 108,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.72717,
+    3.65,
+    1.19596
+   ],
+   [
+    2.03152,
+    3.83227,
+    1.4858
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Gooseneck.002",
+  "material": "Copper",
+  "vertices": 108,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.26915,
+    0.65606,
+    4.6036
+   ],
+   [
+    2.44202,
+    0.75959,
+    4.76823
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Grip",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.24855,
+    -0.57698,
+    1.17255
+   ],
+   [
+    2.36951,
+    -0.35948,
+    1.24109
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Grip.001",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.72049,
+    -0.57698,
+    1.17255
+   ],
+   [
+    1.84145,
+    -0.35948,
+    1.24109
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Grip.002",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.46253,
+    -0.7416,
+    1.09471
+   ],
+   [
+    1.53534,
+    -0.61068,
+    1.13597
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Grip.003",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.14466,
+    -0.7416,
+    1.09471
+   ],
+   [
+    1.21747,
+    -0.61068,
+    1.13597
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.004",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    0.32823,
+    -3.76273,
+    0.46232
+   ],
+   [
+    0.4478,
+    -3.54772,
+    0.53007
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.005",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    -0.1938,
+    -3.76273,
+    0.46232
+   ],
+   [
+    -0.07423,
+    -3.54772,
+    0.53007
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.006",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    0.9848,
+    -3.72931,
+    0.40235
+   ],
+   [
+    1.06728,
+    -3.581,
+    0.44908
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.007",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    0.62472,
+    -3.72931,
+    0.40235
+   ],
+   [
+    0.7072,
+    -3.581,
+    0.44908
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.008",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.7473,
+    -3.7526,
+    0.44414
+   ],
+   [
+    1.85563,
+    -3.55781,
+    0.50552
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.009",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.27437,
+    -3.7526,
+    0.44414
+   ],
+   [
+    1.3827,
+    -3.55781,
+    0.50552
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.010",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.41549,
+    -3.7254,
+    0.39533
+   ],
+   [
+    2.49363,
+    -3.5849,
+    0.4396
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.011",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.07437,
+    -3.7254,
+    0.39533
+   ],
+   [
+    2.15251,
+    -3.5849,
+    0.4396
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.012",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    0.2658,
+    -3.72931,
+    1.25335
+   ],
+   [
+    0.34828,
+    -3.581,
+    1.30008
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.013",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    -0.09428,
+    -3.72931,
+    1.25335
+   ],
+   [
+    -0.0118,
+    -3.581,
+    1.30008
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.014",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.0283,
+    -3.7526,
+    1.29514
+   ],
+   [
+    1.13663,
+    -3.55781,
+    1.35652
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.015",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    0.55537,
+    -3.7526,
+    1.29514
+   ],
+   [
+    0.6637,
+    -3.55781,
+    1.35652
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.016",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.69649,
+    -3.7254,
+    1.24633
+   ],
+   [
+    1.77463,
+    -3.5849,
+    1.2906
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.017",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.35537,
+    -3.7254,
+    1.24633
+   ],
+   [
+    1.43351,
+    -3.5849,
+    1.2906
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.018",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.48523,
+    -3.76273,
+    1.31332
+   ],
+   [
+    2.6048,
+    -3.54772,
+    1.38107
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Grip.019",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.9632,
+    -3.76273,
+    1.31332
+   ],
+   [
+    2.08277,
+    -3.54772,
+    1.38107
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Grip.020",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.33148,
+    3.48391,
+    1.26842
+   ],
+   [
+    2.43813,
+    3.67568,
+    1.32885
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Grip.021",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.86587,
+    3.48391,
+    1.26842
+   ],
+   [
+    1.97252,
+    3.67568,
+    1.32885
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Grip.022",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.70032,
+    3.52916,
+    1.22313
+   ],
+   [
+    1.77896,
+    3.67054,
+    1.26768
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Grip.023",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    1.35704,
+    3.52916,
+    1.22313
+   ],
+   [
+    1.43568,
+    3.67054,
+    1.26768
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Grip.024",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.74193,
+    3.54436,
+    1.19585
+   ],
+   [
+    2.80369,
+    3.65541,
+    1.23084
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Grip.025",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.47231,
+    3.54436,
+    1.19585
+   ],
+   [
+    2.53407,
+    3.65541,
+    1.23084
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Grip.026",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.61239,
+    0.56172,
+    4.64476
+   ],
+   [
+    2.67297,
+    0.67065,
+    4.67908
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Grip.027",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.34793,
+    0.56172,
+    4.64476
+   ],
+   [
+    2.40851,
+    0.67065,
+    4.67908
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Grip.028",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.63427,
+    -0.29287,
+    8.59931
+   ],
+   [
+    2.69505,
+    -0.18359,
+    8.63374
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Grip.029",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.36895,
+    -0.29287,
+    8.59931
+   ],
+   [
+    2.42973,
+    -0.18359,
+    8.63374
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Grip.030",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.63427,
+    0.14026,
+    8.59931
+   ],
+   [
+    2.69505,
+    0.24954,
+    8.63374
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Grip.031",
+  "material": "Pewter",
+  "vertices": 160,
+  "triangles": 152,
+  "bounds": [
+   [
+    2.36895,
+    0.14026,
+    8.59931
+   ],
+   [
+    2.42973,
+    0.24954,
+    8.63374
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Hammered copper",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    1.80348,
+    -0.70952,
+    0.977
+   ],
+   [
+    2.28652,
+    -0.22648,
+    1.30066
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Hammered copper.001",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.83658,
+    -0.67642,
+    1.26879
+   ],
+   [
+    2.25342,
+    -0.25958,
+    1.28227
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Hammered copper.002",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    1.83535,
+    -0.67765,
+    1.30066
+   ],
+   [
+    2.25465,
+    -0.25835,
+    1.37422
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Hammered copper.003",
+  "material": "Beam",
+  "vertices": 252,
+  "triangles": 236,
+  "bounds": [
+   [
+    1.99964,
+    -0.51336,
+    1.373
+   ],
+   [
+    2.09036,
+    -0.42264,
+    1.44656
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Hammered copper.004",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    1.19461,
+    -0.82139,
+    0.977
+   ],
+   [
+    1.48539,
+    -0.53061,
+    1.17183
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Hammered copper.005",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.21454,
+    -0.80146,
+    1.15264
+   ],
+   [
+    1.46546,
+    -0.55054,
+    1.16076
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.006",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    -0.11176,
+    -3.89376,
+    0.269
+   ],
+   [
+    0.36576,
+    -3.41624,
+    0.58897
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.007",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    -0.07904,
+    -3.86104,
+    0.55746
+   ],
+   [
+    0.33304,
+    -3.44896,
+    0.57079
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.008",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    -0.08025,
+    -3.86225,
+    0.58897
+   ],
+   [
+    0.33425,
+    -3.44775,
+    0.66169
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.009",
+  "material": "Beam",
+  "vertices": 244,
+  "triangles": 236,
+  "bounds": [
+   [
+    0.08216,
+    -3.69984,
+    0.66048
+   ],
+   [
+    0.17184,
+    -3.61016,
+    0.7332
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.010",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    0.68131,
+    -3.81969,
+    0.269
+   ],
+   [
+    1.01069,
+    -3.49031,
+    0.4897
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.011",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    0.70388,
+    -3.79712,
+    0.46797
+   ],
+   [
+    0.98812,
+    -3.51288,
+    0.47716
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.012",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    1.34869,
+    -3.87131,
+    0.269
+   ],
+   [
+    1.78131,
+    -3.43869,
+    0.55887
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.013",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.37834,
+    -3.84166,
+    0.53032
+   ],
+   [
+    1.75166,
+    -3.46834,
+    0.5424
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.014",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    1.37724,
+    -3.84276,
+    0.55887
+   ],
+   [
+    1.75276,
+    -3.46724,
+    0.62475
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.015",
+  "material": "Beam",
+  "vertices": 244,
+  "triangles": 236,
+  "bounds": [
+   [
+    1.52437,
+    -3.69563,
+    0.62365
+   ],
+   [
+    1.60563,
+    -3.61437,
+    0.68953
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.016",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    2.12798,
+    -3.81102,
+    0.269
+   ],
+   [
+    2.44002,
+    -3.49898,
+    0.47809
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.017",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.14936,
+    -3.78964,
+    0.4575
+   ],
+   [
+    2.41864,
+    -3.52036,
+    0.46621
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.018",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    -0.03769,
+    -3.81969,
+    1.12
+   ],
+   [
+    0.29169,
+    -3.49031,
+    1.3407
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.019",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    -0.01512,
+    -3.79712,
+    1.31897
+   ],
+   [
+    0.26912,
+    -3.51288,
+    1.32816
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.020",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    0.62969,
+    -3.87131,
+    1.12
+   ],
+   [
+    1.06231,
+    -3.43869,
+    1.40987
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.021",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    0.65934,
+    -3.84166,
+    1.38132
+   ],
+   [
+    1.03266,
+    -3.46834,
+    1.3934
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.022",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    0.65824,
+    -3.84276,
+    1.40987
+   ],
+   [
+    1.03376,
+    -3.46724,
+    1.47575
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.023",
+  "material": "Beam",
+  "vertices": 244,
+  "triangles": 236,
+  "bounds": [
+   [
+    0.80537,
+    -3.69563,
+    1.47465
+   ],
+   [
+    0.88663,
+    -3.61437,
+    1.54053
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.024",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    1.40898,
+    -3.81102,
+    1.12
+   ],
+   [
+    1.72102,
+    -3.49898,
+    1.32909
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.025",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.43036,
+    -3.78964,
+    1.3085
+   ],
+   [
+    1.69964,
+    -3.52036,
+    1.31721
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.026",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    2.04524,
+    -3.89376,
+    1.12
+   ],
+   [
+    2.52276,
+    -3.41624,
+    1.43997
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.027",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.07796,
+    -3.86104,
+    1.40846
+   ],
+   [
+    2.49004,
+    -3.44896,
+    1.42179
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.028",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.07675,
+    -3.86225,
+    1.43997
+   ],
+   [
+    2.49125,
+    -3.44775,
+    1.51269
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hammered copper.029",
+  "material": "Beam",
+  "vertices": 244,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.23916,
+    -3.69984,
+    1.51148
+   ],
+   [
+    2.32884,
+    -3.61016,
+    1.5842
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.030",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    1.93904,
+    3.36704,
+    1.096
+   ],
+   [
+    2.36496,
+    3.79296,
+    1.38138
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.031",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.96823,
+    3.39623,
+    1.35328
+   ],
+   [
+    2.33577,
+    3.76377,
+    1.36517
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.032",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    1.96715,
+    3.39515,
+    1.38138
+   ],
+   [
+    2.33685,
+    3.76485,
+    1.44624
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.033",
+  "material": "Beam",
+  "vertices": 252,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.112,
+    3.54,
+    1.44516
+   ],
+   [
+    2.192,
+    3.62,
+    1.51002
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.034",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    1.41099,
+    3.44299,
+    1.096
+   ],
+   [
+    1.72501,
+    3.75701,
+    1.30641
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.035",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    1.43251,
+    3.46451,
+    1.28569
+   ],
+   [
+    1.70349,
+    3.73549,
+    1.29445
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.036",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    2.51468,
+    3.47668,
+    1.096
+   ],
+   [
+    2.76132,
+    3.72332,
+    1.26126
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.037",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.53158,
+    3.49358,
+    1.24499
+   ],
+   [
+    2.74442,
+    3.70642,
+    1.25187
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.038",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.53095,
+    3.49295,
+    1.26126
+   ],
+   [
+    2.74505,
+    3.70705,
+    1.29882
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Hammered copper.039",
+  "material": "Beam",
+  "vertices": 252,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.61484,
+    3.57684,
+    1.2982
+   ],
+   [
+    2.66116,
+    3.62316,
+    1.33576
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.040",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    2.38949,
+    0.49534,
+    4.54682
+   ],
+   [
+    2.63141,
+    0.73726,
+    4.70892
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.041",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.40607,
+    0.51192,
+    4.69296
+   ],
+   [
+    2.61483,
+    0.72068,
+    4.69971
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.042",
+  "material": "Copper",
+  "vertices": 200,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.40546,
+    0.51131,
+    4.70892
+   ],
+   [
+    2.61544,
+    0.72129,
+    4.74576
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.043",
+  "material": "Beam",
+  "vertices": 244,
+  "triangles": 236,
+  "bounds": [
+   [
+    2.48773,
+    0.59358,
+    4.74515
+   ],
+   [
+    2.53317,
+    0.63902,
+    4.78199
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.044",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    2.41065,
+    -0.35947,
+    8.50105
+   ],
+   [
+    2.65335,
+    -0.11676,
+    8.66368
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.045",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.42728,
+    -0.34284,
+    8.64766
+   ],
+   [
+    2.63672,
+    -0.1334,
+    8.65444
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.046",
+  "material": "Copper",
+  "vertices": 528,
+  "triangles": 620,
+  "bounds": [
+   [
+    2.41065,
+    0.07367,
+    8.50105
+   ],
+   [
+    2.65335,
+    0.31637,
+    8.66368
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Upper rooms",
+  "name": "Hammered copper.047",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 92,
+  "bounds": [
+   [
+    2.42728,
+    0.0903,
+    8.64766
+   ],
+   [
+    2.63672,
+    0.29974,
+    8.65444
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Handle",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.029,
+    -3.766,
+    1.698
+   ],
+   [
+    0.085,
+    -3.71,
+    2.333
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Handle.001",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.606,
+    -3.766,
+    1.811
+   ],
+   [
+    0.662,
+    -3.71,
+    2.333
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Handle.002",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.183,
+    -3.766,
+    1.698
+   ],
+   [
+    1.239,
+    -3.71,
+    2.333
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Handle.003",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.76,
+    -3.766,
+    1.811
+   ],
+   [
+    1.816,
+    -3.71,
+    2.333
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Handle.004",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.337,
+    -3.766,
+    1.698
+   ],
+   [
+    2.393,
+    -3.71,
+    2.333
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Hemp cord",
+  "material": "Straw",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.3855,
+    -1.2955,
+    0.818
+   ],
+   [
+    -2.3785,
+    -1.2885,
+    1.48
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Hemp cord.001",
+  "material": "Straw",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.1975,
+    -1.2955,
+    0.818
+   ],
+   [
+    -2.1905,
+    -1.2885,
+    1.48
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Hemp cord.002",
+  "material": "Straw",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.0095,
+    -1.2955,
+    0.818
+   ],
+   [
+    -2.0025,
+    -1.2885,
+    1.48
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Hemp cord.003",
+  "material": "Straw",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.8215,
+    -1.2955,
+    0.818
+   ],
+   [
+    -1.8145,
+    -1.2885,
+    1.48
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hook",
+  "material": "Pewter",
+  "vertices": 48,
+  "triangles": 32,
+  "bounds": [
+   [
+    0.03382,
+    -3.934,
+    2.29182
+   ],
+   [
+    0.08018,
+    -3.66643,
+    2.39775
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hook.001",
+  "material": "Pewter",
+  "vertices": 48,
+  "triangles": 32,
+  "bounds": [
+   [
+    0.61082,
+    -3.934,
+    2.29182
+   ],
+   [
+    0.65718,
+    -3.66643,
+    2.39775
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hook.002",
+  "material": "Pewter",
+  "vertices": 48,
+  "triangles": 32,
+  "bounds": [
+   [
+    1.18782,
+    -3.934,
+    2.29182
+   ],
+   [
+    1.23418,
+    -3.66643,
+    2.39775
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hook.003",
+  "material": "Pewter",
+  "vertices": 48,
+  "triangles": 32,
+  "bounds": [
+   [
+    1.76482,
+    -3.934,
+    2.29182
+   ],
+   [
+    1.81118,
+    -3.66643,
+    2.39775
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Hook.004",
+  "material": "Pewter",
+  "vertices": 52,
+  "triangles": 32,
+  "bounds": [
+   [
+    2.34182,
+    -3.934,
+    2.29182
+   ],
+   [
+    2.38818,
+    -3.66643,
+    2.39775
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Ink",
+  "material": "Glaze",
+  "vertices": 208,
+  "triangles": 188,
+  "bounds": [
+   [
+    1.204,
+    -0.795,
+    0.911
+   ],
+   [
+    1.326,
+    -0.673,
+    1.012
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Ink.001",
+  "material": "Glaze",
+  "vertices": 208,
+  "triangles": 188,
+  "bounds": [
+   [
+    1.037,
+    -0.718,
+    0.977
+   ],
+   [
+    1.159,
+    -0.596,
+    1.078
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Leather board",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.372,
+    4.43677,
+    1.61793
+   ],
+   [
+    1.428,
+    4.95523,
+    2.28806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Leather board.001",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.41,
+    4.43677,
+    1.61793
+   ],
+   [
+    1.466,
+    4.95523,
+    2.28806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Leather board.002",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.372,
+    4.89677,
+    1.61793
+   ],
+   [
+    1.428,
+    5.41523,
+    2.28806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Leather board.003",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.41,
+    4.89677,
+    1.61793
+   ],
+   [
+    1.466,
+    5.41523,
+    2.28806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Leather spine",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6995,
+    -0.4585,
+    1.031
+   ],
+   [
+    2.2005,
+    -0.4325,
+    1.109
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Leather spine.001",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6995,
+    -0.4585,
+    1.109
+   ],
+   [
+    2.2005,
+    -0.4325,
+    1.187
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Leather spine.002",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.3295,
+    0.911
+   ],
+   [
+    0.563,
+    -0.3035,
+    0.983
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Leather spine.003",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.3295,
+    0.983
+   ],
+   [
+    0.563,
+    -0.3035,
+    1.055
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Leather spine.004",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.281,
+    -0.3295,
+    1.055
+   ],
+   [
+    0.563,
+    -0.3035,
+    1.127
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Ledger",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.609,
+    -0.8445,
+    0.955
+   ],
+   [
+    0.875,
+    -0.4835,
+    0.981
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Ledger.001",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.887,
+    -0.8445,
+    0.955
+   ],
+   [
+    1.153,
+    -0.4835,
+    0.981
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Ledger.002",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.442,
+    -0.7675,
+    1.021
+   ],
+   [
+    0.708,
+    -0.4065,
+    1.047
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Ledger.003",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.72,
+    -0.7675,
+    1.021
+   ],
+   [
+    0.986,
+    -0.4065,
+    1.047
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Lever",
+  "material": "Oak",
+  "vertices": 166,
+  "triangles": 140,
+  "bounds": [
+   [
+    1.33533,
+    -0.82365,
+    2.124
+   ],
+   [
+    2.42194,
+    -0.46514,
+    2.232
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Link",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.408,
+    4.593,
+    2.234
+   ],
+   [
+    1.43,
+    4.615,
+    2.59
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Link.001",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.408,
+    5.237,
+    2.234
+   ],
+   [
+    1.43,
+    5.259,
+    2.59
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Lozenge",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6001,
+    -0.2295,
+    0.41398
+   ],
+   [
+    0.76415,
+    -0.2085,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Lozenge.001",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.12535,
+    -0.2295,
+    0.41398
+   ],
+   [
+    1.2894,
+    -0.2085,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Lozenge.002",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.6506,
+    -0.2295,
+    0.41398
+   ],
+   [
+    1.81465,
+    -0.2085,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Lozenge.003",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.17585,
+    -0.2295,
+    0.41398
+   ],
+   [
+    2.3399,
+    -0.2085,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Lozenge.004",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.43352,
+    -0.938,
+    0.41398
+   ],
+   [
+    -2.26948,
+    -0.917,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Lozenge.005",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.90252,
+    -0.938,
+    0.41398
+   ],
+   [
+    -1.73848,
+    -0.917,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Lozenge.006",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.49235,
+    -0.129,
+    0.41398
+   ],
+   [
+    0.6564,
+    -0.108,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Lozenge.007",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.0701,
+    -0.129,
+    0.41398
+   ],
+   [
+    1.23415,
+    -0.108,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Lozenge.008",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.64785,
+    -0.129,
+    0.41398
+   ],
+   [
+    1.8119,
+    -0.108,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Lozenge.009",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.2256,
+    -0.129,
+    0.41398
+   ],
+   [
+    2.38965,
+    -0.108,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Lozenge.010",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.65873,
+    3.9115,
+    0.41398
+   ],
+   [
+    1.82277,
+    3.9325,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Lozenge.011",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.24523,
+    3.9115,
+    0.41398
+   ],
+   [
+    2.40927,
+    3.9325,
+    0.57802
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Mortised leg",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5315,
+    -0.369,
+    0.0
+   ],
+   [
+    2.6635,
+    -0.235,
+    0.806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Mortised leg.001",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5315,
+    -1.111,
+    0.0
+   ],
+   [
+    2.6635,
+    -0.977,
+    0.806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Mortised leg.002",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2765,
+    -0.369,
+    0.0
+   ],
+   [
+    0.4085,
+    -0.235,
+    0.806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Mortised leg.003",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2765,
+    -1.111,
+    0.0
+   ],
+   [
+    0.4085,
+    -0.977,
+    0.806
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Mortised leg.004",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.544,
+    -1.0775,
+    0.0
+   ],
+   [
+    -1.412,
+    -0.9435,
+    0.713
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Mortised leg.005",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.544,
+    -1.6465,
+    0.0
+   ],
+   [
+    -1.412,
+    -1.5125,
+    0.713
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Mortised leg.006",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.76,
+    -1.0775,
+    0.0
+   ],
+   [
+    -2.628,
+    -0.9435,
+    0.713
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Mortised leg.007",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.76,
+    -1.6465,
+    0.0
+   ],
+   [
+    -2.628,
+    -1.5125,
+    0.713
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Mortised leg.008",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6075,
+    -0.2685,
+    0.0
+   ],
+   [
+    2.7395,
+    -0.1345,
+    0.872
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Mortised leg.009",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6075,
+    -0.9475,
+    0.0
+   ],
+   [
+    2.7395,
+    -0.8135,
+    0.872
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Mortised leg.010",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.1425,
+    -0.2685,
+    0.0
+   ],
+   [
+    0.2745,
+    -0.1345,
+    0.872
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Mortised leg.011",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.1425,
+    -0.9475,
+    0.0
+   ],
+   [
+    0.2745,
+    -0.8135,
+    0.872
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Mortised leg.012",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6315,
+    3.772,
+    0.0
+   ],
+   [
+    2.7635,
+    3.906,
+    0.991
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Mortised leg.013",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.6315,
+    3.274,
+    0.0
+   ],
+   [
+    2.7635,
+    3.408,
+    0.991
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Mortised leg.014",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.3045,
+    3.772,
+    0.0
+   ],
+   [
+    1.4365,
+    3.906,
+    0.991
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Mortised leg.015",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.3045,
+    3.274,
+    0.0
+   ],
+   [
+    1.4365,
+    3.408,
+    0.991
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Mount",
+  "material": "Pewter",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.3555,
+    4.108,
+    1.966
+   ],
+   [
+    1.4825,
+    4.326,
+    2.698
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Open folio",
+  "material": "Straw",
+  "vertices": 172,
+  "triangles": 204,
+  "bounds": [
+   [
+    1.323,
+    4.489,
+    1.6745
+   ],
+   [
+    1.3736,
+    4.914,
+    2.2665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Open folio.001",
+  "material": "Straw",
+  "vertices": 172,
+  "triangles": 204,
+  "bounds": [
+   [
+    1.4644,
+    4.489,
+    1.6745
+   ],
+   [
+    1.515,
+    4.914,
+    2.2665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Open folio.002",
+  "material": "Straw",
+  "vertices": 172,
+  "triangles": 204,
+  "bounds": [
+   [
+    1.323,
+    4.938,
+    1.6745
+   ],
+   [
+    1.3736,
+    5.363,
+    2.2665
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Open folio.003",
+  "material": "Straw",
+  "vertices": 172,
+  "triangles": 204,
+  "bounds": [
+   [
+    1.4644,
+    4.938,
+    1.6745
+   ],
+   [
+    1.515,
+    5.363,
+    2.2665
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Pan",
+  "material": "Copper",
+  "vertices": 344,
+  "triangles": 380,
+  "bounds": [
+   [
+    -0.178,
+    -3.812,
+    1.333
+   ],
+   [
+    0.292,
+    -3.676,
+    1.803
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Pan.001",
+  "material": "Copper",
+  "vertices": 344,
+  "triangles": 380,
+  "bounds": [
+   [
+    0.399,
+    -3.812,
+    1.446
+   ],
+   [
+    0.869,
+    -3.676,
+    1.916
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Pan.002",
+  "material": "Copper",
+  "vertices": 344,
+  "triangles": 380,
+  "bounds": [
+   [
+    0.976,
+    -3.812,
+    1.333
+   ],
+   [
+    1.446,
+    -3.676,
+    1.803
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Pan.003",
+  "material": "Copper",
+  "vertices": 344,
+  "triangles": 380,
+  "bounds": [
+   [
+    1.553,
+    -3.812,
+    1.446
+   ],
+   [
+    2.023,
+    -3.676,
+    1.916
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Pan.004",
+  "material": "Copper",
+  "vertices": 344,
+  "triangles": 380,
+  "bounds": [
+   [
+    2.13,
+    -3.812,
+    1.333
+   ],
+   [
+    2.6,
+    -3.676,
+    1.803
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Panel",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.4215,
+    -0.3255,
+    0.116
+   ],
+   [
+    0.94275,
+    -0.2545,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Panel.001",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.94675,
+    -0.3255,
+    0.116
+   ],
+   [
+    1.468,
+    -0.2545,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Panel.002",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.472,
+    -0.3255,
+    0.116
+   ],
+   [
+    1.99325,
+    -0.2545,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Panel.003",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.99725,
+    -0.3255,
+    0.116
+   ],
+   [
+    2.5185,
+    -0.2545,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Panel.004",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.615,
+    -1.034,
+    0.116
+   ],
+   [
+    -2.088,
+    -0.963,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Panel.005",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.084,
+    -1.034,
+    0.116
+   ],
+   [
+    -1.557,
+    -0.963,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Panel.006",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2875,
+    -0.225,
+    0.116
+   ],
+   [
+    0.86125,
+    -0.154,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Panel.007",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.86525,
+    -0.225,
+    0.116
+   ],
+   [
+    1.439,
+    -0.154,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Panel.008",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.443,
+    -0.225,
+    0.116
+   ],
+   [
+    2.01675,
+    -0.154,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Panel.009",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.02075,
+    -0.225,
+    0.116
+   ],
+   [
+    2.5945,
+    -0.154,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Panel.010",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.4495,
+    3.8155,
+    0.116
+   ],
+   [
+    2.032,
+    3.8865,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Panel.011",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.036,
+    3.8155,
+    0.116
+   ],
+   [
+    2.6185,
+    3.8865,
+    0.862
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.5765,
+    -0.22656,
+    0.699
+   ],
+   [
+    2.6185,
+    -0.20766,
+    0.741
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.001",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.5765,
+    -0.96856,
+    0.699
+   ],
+   [
+    2.6185,
+    -0.94966,
+    0.741
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.002",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.3215,
+    -0.22656,
+    0.699
+   ],
+   [
+    0.3635,
+    -0.20766,
+    0.741
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.003",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.3215,
+    -0.96856,
+    0.699
+   ],
+   [
+    0.3635,
+    -0.94966,
+    0.741
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.004",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.64512,
+    -0.21832,
+    0.459
+   ],
+   [
+    0.71912,
+    -0.18502,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.005",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.17038,
+    -0.21832,
+    0.459
+   ],
+   [
+    1.24437,
+    -0.18502,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.006",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.69563,
+    -0.21832,
+    0.459
+   ],
+   [
+    1.76962,
+    -0.18502,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.007",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.22088,
+    -0.21832,
+    0.459
+   ],
+   [
+    2.29487,
+    -0.18502,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.008",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.516,
+    -0.52812,
+    1.038
+   ],
+   [
+    1.55,
+    -0.51282,
+    1.072
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.009",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.516,
+    -0.52812,
+    1.836
+   ],
+   [
+    1.55,
+    -0.51282,
+    1.87
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.010",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.516,
+    -0.52812,
+    2.049
+   ],
+   [
+    1.55,
+    -0.51282,
+    2.083
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.011",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.35,
+    -0.52812,
+    1.038
+   ],
+   [
+    2.384,
+    -0.51282,
+    1.072
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.012",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.35,
+    -0.52812,
+    1.836
+   ],
+   [
+    2.384,
+    -0.51282,
+    1.87
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Peened fastener.013",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.35,
+    -0.52812,
+    2.049
+   ],
+   [
+    2.384,
+    -0.51282,
+    2.083
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Peened fastener.014",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    -1.499,
+    -0.93506,
+    0.606
+   ],
+   [
+    -1.457,
+    -0.91616,
+    0.648
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Peened fastener.015",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    -1.499,
+    -1.50406,
+    0.606
+   ],
+   [
+    -1.457,
+    -1.48516,
+    0.648
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Peened fastener.016",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    -2.715,
+    -0.93506,
+    0.606
+   ],
+   [
+    -2.673,
+    -0.91616,
+    0.648
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Peened fastener.017",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    -2.715,
+    -1.50406,
+    0.606
+   ],
+   [
+    -2.673,
+    -1.48516,
+    0.648
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Peened fastener.018",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    -2.3885,
+    -0.92682,
+    0.459
+   ],
+   [
+    -2.3145,
+    -0.89352,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Peened fastener.019",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    -1.8575,
+    -0.92682,
+    0.459
+   ],
+   [
+    -1.7835,
+    -0.89352,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.020",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.6525,
+    -0.12606,
+    0.765
+   ],
+   [
+    2.6945,
+    -0.10716,
+    0.807
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.021",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.6525,
+    -0.80506,
+    0.765
+   ],
+   [
+    2.6945,
+    -0.78616,
+    0.807
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.022",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.1875,
+    -0.12606,
+    0.765
+   ],
+   [
+    0.2295,
+    -0.10716,
+    0.807
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.023",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.1875,
+    -0.80506,
+    0.765
+   ],
+   [
+    0.2295,
+    -0.78616,
+    0.807
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.024",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.53737,
+    -0.11782,
+    0.459
+   ],
+   [
+    0.61137,
+    -0.08452,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.025",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.11512,
+    -0.11782,
+    0.459
+   ],
+   [
+    1.18913,
+    -0.08452,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.026",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.69287,
+    -0.11782,
+    0.459
+   ],
+   [
+    1.76688,
+    -0.08452,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Peened fastener.027",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.27063,
+    -0.11782,
+    0.459
+   ],
+   [
+    2.34462,
+    -0.08452,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Peened fastener.028",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.039,
+    -3.67748,
+    1.744
+   ],
+   [
+    0.075,
+    -3.66128,
+    1.78
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Peened fastener.029",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    0.616,
+    -3.67748,
+    1.857
+   ],
+   [
+    0.652,
+    -3.66128,
+    1.893
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Peened fastener.030",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.193,
+    -3.67748,
+    1.744
+   ],
+   [
+    1.229,
+    -3.66128,
+    1.78
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Peened fastener.031",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.77,
+    -3.67748,
+    1.857
+   ],
+   [
+    1.806,
+    -3.66128,
+    1.893
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Peened fastener.032",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.347,
+    -3.67748,
+    1.744
+   ],
+   [
+    2.383,
+    -3.66128,
+    1.78
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Peened fastener.033",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.6765,
+    3.91444,
+    0.884
+   ],
+   [
+    2.7185,
+    3.93334,
+    0.926
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Peened fastener.034",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.6765,
+    3.41644,
+    0.884
+   ],
+   [
+    2.7185,
+    3.43534,
+    0.926
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Peened fastener.035",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.3495,
+    3.91444,
+    0.884
+   ],
+   [
+    1.3915,
+    3.93334,
+    0.926
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Peened fastener.036",
+  "material": "gold",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.3495,
+    3.41644,
+    0.884
+   ],
+   [
+    1.3915,
+    3.43534,
+    0.926
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Peened fastener.037",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    1.70375,
+    3.92268,
+    0.459
+   ],
+   [
+    1.77775,
+    3.95598,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Peened fastener.038",
+  "material": "Beam",
+  "vertices": 112,
+  "triangles": 60,
+  "bounds": [
+   [
+    2.29025,
+    3.92268,
+    0.459
+   ],
+   [
+    2.36425,
+    3.95598,
+    0.533
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Platen",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.596,
+    -0.919,
+    1.1875
+   ],
+   [
+    2.304,
+    -0.329,
+    1.3185
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Press cheek",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.4675,
+    -0.709,
+    0.915
+   ],
+   [
+    1.5985,
+    -0.539,
+    2.121
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Press cheek.001",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.3015,
+    -0.709,
+    0.915
+   ],
+   [
+    2.4325,
+    -0.539,
+    2.121
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Quill",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2624,
+    -0.738,
+    0.98041
+   ],
+   [
+    1.4216,
+    -0.73,
+    1.32459
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Quill.001",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.0954,
+    -0.661,
+    1.04641
+   ],
+   [
+    1.2546,
+    -0.653,
+    1.39059
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Register",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5925,
+    -0.857,
+    0.911
+   ],
+   [
+    1.1695,
+    -0.471,
+    0.957
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Register.001",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.4255,
+    -0.78,
+    0.977
+   ],
+   [
+    1.0025,
+    -0.394,
+    1.023
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    1.77205
+   ],
+   [
+    1.34661,
+    4.84467,
+    1.80699
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.001",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    1.83105
+   ],
+   [
+    1.34661,
+    4.84467,
+    1.86599
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.002",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    1.89005
+   ],
+   [
+    1.34661,
+    4.84467,
+    1.92499
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.003",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    1.94905
+   ],
+   [
+    1.34661,
+    4.84467,
+    1.98399
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.004",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    2.00805
+   ],
+   [
+    1.34661,
+    4.84467,
+    2.04299
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.005",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    2.06705
+   ],
+   [
+    1.34661,
+    4.84467,
+    2.10199
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.006",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    4.55847,
+    2.12605
+   ],
+   [
+    1.34661,
+    4.84467,
+    2.16099
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.007",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    1.77202
+   ],
+   [
+    1.5238,
+    4.84452,
+    1.8069
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.008",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    1.83102
+   ],
+   [
+    1.5238,
+    4.84452,
+    1.8659
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.009",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    1.89002
+   ],
+   [
+    1.5238,
+    4.84452,
+    1.9249
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.010",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    1.94902
+   ],
+   [
+    1.5238,
+    4.84452,
+    1.9839
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.011",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    2.00802
+   ],
+   [
+    1.5238,
+    4.84452,
+    2.0429
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.012",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    2.06702
+   ],
+   [
+    1.5238,
+    4.84452,
+    2.1019
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.013",
+  "material": "Beam",
+  "vertices": 106,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    4.55833,
+    2.12602
+   ],
+   [
+    1.5238,
+    4.84452,
+    2.1609
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.014",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    1.77205
+   ],
+   [
+    1.34661,
+    5.29353,
+    1.80699
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.015",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    1.83105
+   ],
+   [
+    1.34661,
+    5.29353,
+    1.86599
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.016",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    1.89005
+   ],
+   [
+    1.34661,
+    5.29353,
+    1.92499
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.017",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    1.94905
+   ],
+   [
+    1.34661,
+    5.29353,
+    1.98399
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.018",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    2.00805
+   ],
+   [
+    1.34661,
+    5.29353,
+    2.04299
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.019",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    2.06705
+   ],
+   [
+    1.34661,
+    5.29353,
+    2.10199
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.020",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.31424,
+    5.00733,
+    2.12605
+   ],
+   [
+    1.34661,
+    5.29353,
+    2.16099
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.021",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    1.77202
+   ],
+   [
+    1.5238,
+    5.29367,
+    1.8069
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.022",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    1.83102
+   ],
+   [
+    1.5238,
+    5.29367,
+    1.8659
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.023",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    1.89002
+   ],
+   [
+    1.5238,
+    5.29367,
+    1.9249
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.024",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    1.94902
+   ],
+   [
+    1.5238,
+    5.29367,
+    1.9839
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.025",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    2.00802
+   ],
+   [
+    1.5238,
+    5.29367,
+    2.0429
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.026",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    2.06702
+   ],
+   [
+    1.5238,
+    5.29367,
+    2.1019
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Book sign",
+  "name": "Script.027",
+  "material": "Beam",
+  "vertices": 102,
+  "triangles": 104,
+  "bounds": [
+   [
+    1.49136,
+    5.00748,
+    2.12602
+   ],
+   [
+    1.5238,
+    5.29367,
+    2.1609
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Sewing beam",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.6765,
+    -1.3395,
+    1.467
+   ],
+   [
+    -1.5135,
+    -1.2445,
+    1.549
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Sewing post",
+  "material": "Cut",
+  "vertices": 180,
+  "triangles": 164,
+  "bounds": [
+   [
+    -2.65,
+    -1.36317,
+    0.818
+   ],
+   [
+    -2.504,
+    -1.22083,
+    1.612
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Sewing post.001",
+  "material": "Cut",
+  "vertices": 180,
+  "triangles": 164,
+  "bounds": [
+   [
+    -1.686,
+    -1.36317,
+    0.818
+   ],
+   [
+    -1.54,
+    -1.22083,
+    1.612
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Shelf",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.378,
+    -3.73,
+    0.0675
+   ],
+   [
+    1.518,
+    -3.246,
+    0.1305
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Shelf support",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2915,
+    -3.952,
+    0.0
+   ],
+   [
+    -0.1725,
+    -3.314,
+    1.102
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Shelf support.001",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1275,
+    -3.952,
+    0.0
+   ],
+   [
+    1.2465,
+    -3.314,
+    1.102
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Shelf support.002",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    2.5845,
+    -3.952,
+    0.0
+   ],
+   [
+    2.7035,
+    -3.314,
+    1.102
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Shelf.001",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.378,
+    -3.73,
+    0.5025
+   ],
+   [
+    1.518,
+    -3.246,
+    0.5655
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Shelf.002",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.378,
+    -3.73,
+    0.9375
+   ],
+   [
+    1.518,
+    -3.246,
+    1.0005
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Shelf.003",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.378,
+    -3.73,
+    1.3725
+   ],
+   [
+    1.518,
+    -3.246,
+    1.4355
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Shelf.004",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.378,
+    -3.73,
+    1.8075
+   ],
+   [
+    1.518,
+    -3.246,
+    1.8705
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Shelf.005",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.378,
+    -3.73,
+    2.2425
+   ],
+   [
+    1.518,
+    -3.246,
+    2.3055
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Shelf.006",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3675,
+    -3.98,
+    0.189
+   ],
+   [
+    2.7755,
+    -3.286,
+    0.269
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Hanging pans",
+  "name": "Shelf.007",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3675,
+    -3.98,
+    1.04
+   ],
+   [
+    2.7755,
+    -3.286,
+    1.12
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Slab",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2255,
+    -1.148,
+    0.805
+   ],
+   [
+    2.7145,
+    -0.9596,
+    0.911
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Slab.001",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2255,
+    -0.9576,
+    0.805
+   ],
+   [
+    2.7145,
+    -0.7692,
+    0.911
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Slab.002",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2255,
+    -0.7672,
+    0.805
+   ],
+   [
+    2.7145,
+    -0.5788,
+    0.911
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Slab.003",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2255,
+    -0.5768,
+    0.805
+   ],
+   [
+    2.7145,
+    -0.3884,
+    0.911
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Slab.004",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2255,
+    -0.3864,
+    0.805
+   ],
+   [
+    2.7145,
+    -0.198,
+    0.911
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Slab.005",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.811,
+    -1.6835,
+    0.712
+   ],
+   [
+    -1.361,
+    -1.5297,
+    0.818
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Slab.006",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.811,
+    -1.5277,
+    0.712
+   ],
+   [
+    -1.361,
+    -1.3739,
+    0.818
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Slab.007",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.811,
+    -1.3719,
+    0.712
+   ],
+   [
+    -1.361,
+    -1.2181,
+    0.818
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Slab.008",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.811,
+    -1.2161,
+    0.712
+   ],
+   [
+    -1.361,
+    -1.0623,
+    0.818
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Sewing",
+  "name": "Slab.009",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -2.811,
+    -1.0603,
+    0.712
+   ],
+   [
+    -1.361,
+    -0.9065,
+    0.818
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Slab.010",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.0915,
+    -0.9845,
+    0.871
+   ],
+   [
+    2.7905,
+    -0.8087,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Slab.011",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.0915,
+    -0.8067,
+    0.871
+   ],
+   [
+    2.7905,
+    -0.6309,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Slab.012",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.0915,
+    -0.6289,
+    0.871
+   ],
+   [
+    2.7905,
+    -0.4531,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Slab.013",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.0915,
+    -0.4511,
+    0.871
+   ],
+   [
+    2.7905,
+    -0.2753,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Shop",
+  "name": "Slab.014",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.0915,
+    -0.2733,
+    0.871
+   ],
+   [
+    2.7905,
+    -0.0975,
+    0.977
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Slab.015",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2535,
+    3.237,
+    0.99
+   ],
+   [
+    2.8145,
+    3.3766,
+    1.096
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Slab.016",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2535,
+    3.3786,
+    0.99
+   ],
+   [
+    2.8145,
+    3.5182,
+    1.096
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Slab.017",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2535,
+    3.5202,
+    0.99
+   ],
+   [
+    2.8145,
+    3.6598,
+    1.096
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Slab.018",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2535,
+    3.6618,
+    0.99
+   ],
+   [
+    2.8145,
+    3.8014,
+    1.096
+   ]
+  ]
+ },
+ {
+  "collection": "016 • Window display",
+  "name": "Slab.019",
+  "material": "Cut",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.2535,
+    3.8034,
+    0.99
+   ],
+   [
+    2.8145,
+    3.943,
+    1.096
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    0.18622
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    0.20122
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.001",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    0.35555
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    0.37055
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.002",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    0.17707
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    0.19207
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.003",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    0.3217
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    0.3367
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.004",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    0.17723
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    0.19223
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.005",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    0.32231
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    0.33731
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.006",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    0.18748
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    0.20248
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.007",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    0.36022
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    0.37522
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.008",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    0.18156
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    0.19656
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.009",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    0.33834
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    0.35334
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.010",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    0.17803
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    0.19303
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.011",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    0.32525
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    0.34025
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.012",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    0.17762
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    0.19262
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.013",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    0.32373
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    0.33873
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.014",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    0.17406
+   ],
+   [
+    0.3485,
+    -3.2815,
+    0.18906
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.015",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    0.31056
+   ],
+   [
+    0.3485,
+    -3.2815,
+    0.32556
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.016",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    0.19102
+   ],
+   [
+    0.5015,
+    -3.2815,
+    0.20602
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.017",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    0.37334
+   ],
+   [
+    0.5015,
+    -3.2815,
+    0.38834
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.018",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    0.18827
+   ],
+   [
+    0.6545,
+    -3.2815,
+    0.20327
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.019",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    0.36315
+   ],
+   [
+    0.6545,
+    -3.2815,
+    0.37815
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.020",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    0.18728
+   ],
+   [
+    0.8075,
+    -3.2815,
+    0.20228
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.021",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    0.3595
+   ],
+   [
+    0.8075,
+    -3.2815,
+    0.3745
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.022",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    0.17884
+   ],
+   [
+    0.9605,
+    -3.2815,
+    0.19384
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.023",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    0.32825
+   ],
+   [
+    0.9605,
+    -3.2815,
+    0.34325
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.024",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    0.18171
+   ],
+   [
+    1.1135,
+    -3.2815,
+    0.19671
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.025",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    0.33888
+   ],
+   [
+    1.1135,
+    -3.2815,
+    0.35388
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.026",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    0.17936
+   ],
+   [
+    1.2665,
+    -3.2815,
+    0.19436
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.027",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    0.33017
+   ],
+   [
+    1.2665,
+    -3.2815,
+    0.34517
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.028",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    0.60892
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    0.62392
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.029",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    0.74504
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    0.76004
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.030",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    0.6158
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    0.6308
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.031",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    0.77051
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    0.78551
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.032",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    0.61384
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    0.62884
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.033",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    0.76327
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    0.77827
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.034",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    0.61551
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    0.63051
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.035",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    0.76944
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    0.78444
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.036",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    0.61125
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    0.62625
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.037",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    0.75368
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    0.76868
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.038",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    0.61321
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    0.62821
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.039",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    0.76094
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    0.77594
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.040",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    0.61653
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    0.63153
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.041",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    0.77322
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    0.78822
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.042",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    0.61227
+   ],
+   [
+    0.3485,
+    -3.2815,
+    0.62727
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.043",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    0.75744
+   ],
+   [
+    0.3485,
+    -3.2815,
+    0.77244
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.044",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    0.62186
+   ],
+   [
+    0.5015,
+    -3.2815,
+    0.63686
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.045",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    0.79292
+   ],
+   [
+    0.5015,
+    -3.2815,
+    0.80792
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.046",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    0.62385
+   ],
+   [
+    0.6545,
+    -3.2815,
+    0.63885
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.047",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    0.80029
+   ],
+   [
+    0.6545,
+    -3.2815,
+    0.81529
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.048",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    0.61978
+   ],
+   [
+    0.8075,
+    -3.2815,
+    0.63478
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.049",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    0.78524
+   ],
+   [
+    0.8075,
+    -3.2815,
+    0.80024
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.050",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    0.6185
+   ],
+   [
+    0.9605,
+    -3.2815,
+    0.6335
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.051",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    0.78052
+   ],
+   [
+    0.9605,
+    -3.2815,
+    0.79552
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.052",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    0.6221
+   ],
+   [
+    1.1135,
+    -3.2815,
+    0.6371
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.053",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    0.79382
+   ],
+   [
+    1.1135,
+    -3.2815,
+    0.80882
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.054",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    0.61511
+   ],
+   [
+    1.2665,
+    -3.2815,
+    0.63011
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.055",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    0.76797
+   ],
+   [
+    1.2665,
+    -3.2815,
+    0.78297
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.056",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    1.0493
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    1.0643
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.057",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    1.19998
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    1.21498
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.058",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    1.05206
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    1.06706
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.059",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    1.21019
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    1.22519
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.060",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    1.04915
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    1.06415
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.061",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    1.19941
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    1.21441
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.062",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    1.05068
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    1.06568
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.063",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    1.20506
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    1.22006
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.064",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    1.06078
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    1.07578
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.065",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    1.24242
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    1.25742
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.066",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    1.05957
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    1.07457
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.067",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    1.23796
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    1.25296
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.068",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    1.05755
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    1.07255
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.069",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    1.23049
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    1.24549
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.070",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    1.06004
+   ],
+   [
+    0.3485,
+    -3.2815,
+    1.07504
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.071",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    1.23969
+   ],
+   [
+    0.3485,
+    -3.2815,
+    1.25469
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.072",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    1.05338
+   ],
+   [
+    0.5015,
+    -3.2815,
+    1.06838
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.073",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    1.21507
+   ],
+   [
+    0.5015,
+    -3.2815,
+    1.23007
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.074",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    1.04634
+   ],
+   [
+    0.6545,
+    -3.2815,
+    1.06134
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.075",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    1.18899
+   ],
+   [
+    0.6545,
+    -3.2815,
+    1.20399
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.076",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    1.05127
+   ],
+   [
+    0.8075,
+    -3.2815,
+    1.06627
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.077",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    1.20726
+   ],
+   [
+    0.8075,
+    -3.2815,
+    1.22226
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.078",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    1.05517
+   ],
+   [
+    0.9605,
+    -3.2815,
+    1.07017
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.079",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    1.22167
+   ],
+   [
+    0.9605,
+    -3.2815,
+    1.23667
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.080",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    1.05663
+   ],
+   [
+    1.1135,
+    -3.2815,
+    1.07163
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.081",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    1.22707
+   ],
+   [
+    1.1135,
+    -3.2815,
+    1.24207
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.082",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    1.0475
+   ],
+   [
+    1.2665,
+    -3.2815,
+    1.0625
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.083",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    1.1933
+   ],
+   [
+    1.2665,
+    -3.2815,
+    1.2083
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.084",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    1.48066
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    1.49566
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.085",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    1.62149
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    1.63649
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.086",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    1.48253
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    1.49753
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.087",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    1.62842
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    1.64342
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.088",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    1.48582
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    1.50082
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.089",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    1.64057
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    1.65557
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.090",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    1.49419
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    1.50919
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.091",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    1.67156
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    1.68656
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.092",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    1.48834
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    1.50334
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.093",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    1.64992
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    1.66492
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.094",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    1.4912
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    1.5062
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.095",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    1.66048
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    1.67548
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.096",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    1.48328
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    1.49828
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.097",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    1.63117
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    1.64617
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.098",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    1.49573
+   ],
+   [
+    0.3485,
+    -3.2815,
+    1.51073
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.099",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    1.67726
+   ],
+   [
+    0.3485,
+    -3.2815,
+    1.69226
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.100",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    1.48122
+   ],
+   [
+    0.5015,
+    -3.2815,
+    1.49622
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.101",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    1.62358
+   ],
+   [
+    0.5015,
+    -3.2815,
+    1.63858
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.102",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    1.48422
+   ],
+   [
+    0.6545,
+    -3.2815,
+    1.49922
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.103",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    1.63465
+   ],
+   [
+    0.6545,
+    -3.2815,
+    1.64965
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.104",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    1.48641
+   ],
+   [
+    0.8075,
+    -3.2815,
+    1.50141
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.105",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    1.64276
+   ],
+   [
+    0.8075,
+    -3.2815,
+    1.65776
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.106",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    1.49606
+   ],
+   [
+    0.9605,
+    -3.2815,
+    1.51106
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.107",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    1.67846
+   ],
+   [
+    0.9605,
+    -3.2815,
+    1.69346
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.108",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    1.49344
+   ],
+   [
+    1.1135,
+    -3.2815,
+    1.50844
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.109",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    1.66879
+   ],
+   [
+    1.1135,
+    -3.2815,
+    1.68379
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.110",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    1.4861
+   ],
+   [
+    1.2665,
+    -3.2815,
+    1.5011
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.111",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    1.64161
+   ],
+   [
+    1.2665,
+    -3.2815,
+    1.65661
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.112",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    1.91687
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    1.93187
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.113",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.1605,
+    -3.2965,
+    2.06096
+   ],
+   [
+    -1.0455,
+    -3.2815,
+    2.07596
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.114",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    1.92965
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    1.94465
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.115",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.0075,
+    -3.2965,
+    2.10826
+   ],
+   [
+    -0.8925,
+    -3.2815,
+    2.12326
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.116",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    1.91376
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    1.92876
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.117",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.8545,
+    -3.2965,
+    2.04946
+   ],
+   [
+    -0.7395,
+    -3.2815,
+    2.06446
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.118",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    1.92714
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    1.94214
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.119",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.7015,
+    -3.2965,
+    2.09898
+   ],
+   [
+    -0.5865,
+    -3.2815,
+    2.11398
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.120",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    1.92188
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    1.93688
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.121",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.5485,
+    -3.2965,
+    2.0795
+   ],
+   [
+    -0.4335,
+    -3.2815,
+    2.0945
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.122",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    1.93059
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    1.94559
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.123",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.3955,
+    -3.2965,
+    2.11174
+   ],
+   [
+    -0.2805,
+    -3.2815,
+    2.12674
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.124",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    1.91905
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    1.93405
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.125",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.2425,
+    -3.2965,
+    2.06904
+   ],
+   [
+    -0.1275,
+    -3.2815,
+    2.08404
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.126",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    1.9296
+   ],
+   [
+    0.3485,
+    -3.2815,
+    1.9446
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.127",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2335,
+    -3.2965,
+    2.10808
+   ],
+   [
+    0.3485,
+    -3.2815,
+    2.12308
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.128",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    1.92617
+   ],
+   [
+    0.5015,
+    -3.2815,
+    1.94117
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.129",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.3865,
+    -3.2965,
+    2.09539
+   ],
+   [
+    0.5015,
+    -3.2815,
+    2.11039
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.130",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    1.91913
+   ],
+   [
+    0.6545,
+    -3.2815,
+    1.93413
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.131",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.5395,
+    -3.2965,
+    2.06934
+   ],
+   [
+    0.6545,
+    -3.2815,
+    2.08434
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.132",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    1.91654
+   ],
+   [
+    0.8075,
+    -3.2815,
+    1.93154
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.133",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.6925,
+    -3.2965,
+    2.05974
+   ],
+   [
+    0.8075,
+    -3.2815,
+    2.07474
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.134",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    1.92618
+   ],
+   [
+    0.9605,
+    -3.2815,
+    1.94118
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.135",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.8455,
+    -3.2965,
+    2.09543
+   ],
+   [
+    0.9605,
+    -3.2815,
+    2.11043
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.136",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    1.91878
+   ],
+   [
+    1.1135,
+    -3.2815,
+    1.93378
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.137",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.9985,
+    -3.2965,
+    2.06802
+   ],
+   [
+    1.1135,
+    -3.2815,
+    2.08302
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.138",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    1.92224
+   ],
+   [
+    1.2665,
+    -3.2815,
+    1.93724
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Spine band.139",
+  "material": "gold",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.1515,
+    -3.2965,
+    2.08082
+   ],
+   [
+    1.2665,
+    -3.2815,
+    2.09582
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Stile",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.374,
+    -3.727,
+    0.0
+   ],
+   [
+    -1.292,
+    -3.249,
+    2.33
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Stile.001",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.005,
+    -3.727,
+    0.0
+   ],
+   [
+    0.087,
+    -3.249,
+    2.33
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Stile.002",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.431,
+    -3.727,
+    0.0
+   ],
+   [
+    1.513,
+    -3.249,
+    2.33
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Text block",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.709,
+    -0.808,
+    1.047
+   ],
+   [
+    2.191,
+    -0.45,
+    1.093
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Text block.001",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.709,
+    -0.808,
+    1.125
+   ],
+   [
+    2.191,
+    -0.45,
+    1.171
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Text block.002",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2905,
+    -0.513,
+    0.927
+   ],
+   [
+    0.5535,
+    -0.321,
+    0.967
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Text block.003",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2905,
+    -0.513,
+    0.999
+   ],
+   [
+    0.5535,
+    -0.321,
+    1.039
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Text block.004",
+  "material": "Flax",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.2905,
+    -0.513,
+    1.071
+   ],
+   [
+    0.5535,
+    -0.321,
+    1.111
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Thread",
+  "material": "Cut",
+  "vertices": 1848,
+  "triangles": 1776,
+  "bounds": [
+   [
+    1.87304,
+    -0.70095,
+    1.37623
+   ],
+   [
+    2.02696,
+    -0.54705,
+    1.87744
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.176,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -1.03,
+    -3.2945,
+    0.44408
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.001",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.023,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -0.877,
+    -3.2945,
+    0.39833
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.002",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.87,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -0.724,
+    -3.2945,
+    0.39916
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.003",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.717,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -0.571,
+    -3.2945,
+    0.45039
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.004",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.564,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -0.418,
+    -3.2945,
+    0.42082
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.005",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.411,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -0.265,
+    -3.2945,
+    0.40313
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.006",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.258,
+    -3.6255,
+    0.1305
+   ],
+   [
+    -0.112,
+    -3.2945,
+    0.40108
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.007",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.218,
+    -3.6255,
+    0.1305
+   ],
+   [
+    0.364,
+    -3.2945,
+    0.38329
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.008",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.371,
+    -3.6255,
+    0.1305
+   ],
+   [
+    0.517,
+    -3.2945,
+    0.46812
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.009",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.524,
+    -3.6255,
+    0.1305
+   ],
+   [
+    0.67,
+    -3.2945,
+    0.45435
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.010",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.677,
+    -3.6255,
+    0.1305
+   ],
+   [
+    0.823,
+    -3.2945,
+    0.44942
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.011",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.83,
+    -3.6255,
+    0.1305
+   ],
+   [
+    0.976,
+    -3.2945,
+    0.40719
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.012",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.983,
+    -3.6255,
+    0.1305
+   ],
+   [
+    1.129,
+    -3.2945,
+    0.42156
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.013",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.136,
+    -3.6255,
+    0.1305
+   ],
+   [
+    1.282,
+    -3.2945,
+    0.40978
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.014",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.176,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -1.03,
+    -3.2945,
+    0.81758
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.015",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.023,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -0.877,
+    -3.2945,
+    0.852
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.016",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.87,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -0.724,
+    -3.2945,
+    0.84222
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.017",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.717,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -0.571,
+    -3.2945,
+    0.85055
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.018",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.564,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -0.418,
+    -3.2945,
+    0.82925
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.019",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.411,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -0.265,
+    -3.2945,
+    0.83907
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.020",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.258,
+    -3.6255,
+    0.5655
+   ],
+   [
+    -0.112,
+    -3.2945,
+    0.85566
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.021",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.218,
+    -3.6255,
+    0.5655
+   ],
+   [
+    0.364,
+    -3.2945,
+    0.83433
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.022",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.371,
+    -3.6255,
+    0.5655
+   ],
+   [
+    0.517,
+    -3.2945,
+    0.88228
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.023",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.524,
+    -3.6255,
+    0.5655
+   ],
+   [
+    0.67,
+    -3.2945,
+    0.89225
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.024",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.677,
+    -3.6255,
+    0.5655
+   ],
+   [
+    0.823,
+    -3.2945,
+    0.8719
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.025",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.83,
+    -3.6255,
+    0.5655
+   ],
+   [
+    0.976,
+    -3.2945,
+    0.86552
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.026",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.983,
+    -3.6255,
+    0.5655
+   ],
+   [
+    1.129,
+    -3.2945,
+    0.8835
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.027",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.136,
+    -3.6255,
+    0.5655
+   ],
+   [
+    1.282,
+    -3.2945,
+    0.84857
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.028",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.176,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -1.03,
+    -3.2945,
+    1.27952
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.029",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.023,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -0.877,
+    -3.2945,
+    1.29332
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.030",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.87,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -0.724,
+    -3.2945,
+    1.27875
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.031",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.717,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -0.571,
+    -3.2945,
+    1.28639
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.032",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.564,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -0.418,
+    -3.2945,
+    1.33688
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.033",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.411,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -0.265,
+    -3.2945,
+    1.33085
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.034",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.258,
+    -3.6255,
+    1.0005
+   ],
+   [
+    -0.112,
+    -3.2945,
+    1.32075
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.035",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.218,
+    -3.6255,
+    1.0005
+   ],
+   [
+    0.364,
+    -3.2945,
+    1.33318
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.036",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.371,
+    -3.6255,
+    1.0005
+   ],
+   [
+    0.517,
+    -3.2945,
+    1.29991
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.037",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.524,
+    -3.6255,
+    1.0005
+   ],
+   [
+    0.67,
+    -3.2945,
+    1.26468
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.038",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.677,
+    -3.6255,
+    1.0005
+   ],
+   [
+    0.823,
+    -3.2945,
+    1.28936
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.039",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.83,
+    -3.6255,
+    1.0005
+   ],
+   [
+    0.976,
+    -3.2945,
+    1.30883
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.040",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.983,
+    -3.6255,
+    1.0005
+   ],
+   [
+    1.129,
+    -3.2945,
+    1.31614
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.041",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.136,
+    -3.6255,
+    1.0005
+   ],
+   [
+    1.282,
+    -3.2945,
+    1.27051
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.042",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.176,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -1.03,
+    -3.2945,
+    1.6963
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.043",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.023,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -0.877,
+    -3.2945,
+    1.70567
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.044",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.87,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -0.724,
+    -3.2945,
+    1.72209
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.045",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.717,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -0.571,
+    -3.2945,
+    1.76395
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.046",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.564,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -0.418,
+    -3.2945,
+    1.73472
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.047",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.411,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -0.265,
+    -3.2945,
+    1.74898
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.048",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.258,
+    -3.6255,
+    1.4355
+   ],
+   [
+    -0.112,
+    -3.2945,
+    1.70938
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.049",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.218,
+    -3.6255,
+    1.4355
+   ],
+   [
+    0.364,
+    -3.2945,
+    1.77166
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.050",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.371,
+    -3.6255,
+    1.4355
+   ],
+   [
+    0.517,
+    -3.2945,
+    1.69912
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.051",
+  "material": "Wool",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.524,
+    -3.6255,
+    1.4355
+   ],
+   [
+    0.67,
+    -3.2945,
+    1.71408
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.052",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.677,
+    -3.6255,
+    1.4355
+   ],
+   [
+    0.823,
+    -3.2945,
+    1.72504
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.053",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.83,
+    -3.6255,
+    1.4355
+   ],
+   [
+    0.976,
+    -3.2945,
+    1.77329
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.054",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.983,
+    -3.6255,
+    1.4355
+   ],
+   [
+    1.129,
+    -3.2945,
+    1.76021
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.055",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.136,
+    -3.6255,
+    1.4355
+   ],
+   [
+    1.282,
+    -3.2945,
+    1.72348
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.056",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.176,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -1.03,
+    -3.2945,
+    2.13734
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.057",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -1.023,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -0.877,
+    -3.2945,
+    2.20126
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.058",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.87,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -0.724,
+    -3.2945,
+    2.1218
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.059",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.717,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -0.571,
+    -3.2945,
+    2.18871
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.060",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.564,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -0.418,
+    -3.2945,
+    2.16239
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.061",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.411,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -0.265,
+    -3.2945,
+    2.20596
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.062",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    -0.258,
+    -3.6255,
+    1.8705
+   ],
+   [
+    -0.112,
+    -3.2945,
+    2.14826
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.063",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.218,
+    -3.6255,
+    1.8705
+   ],
+   [
+    0.364,
+    -3.2945,
+    2.20102
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.064",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.371,
+    -3.6255,
+    1.8705
+   ],
+   [
+    0.517,
+    -3.2945,
+    2.18387
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.065",
+  "material": "Wine",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.524,
+    -3.6255,
+    1.8705
+   ],
+   [
+    0.67,
+    -3.2945,
+    2.14866
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.066",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.677,
+    -3.6255,
+    1.8705
+   ],
+   [
+    0.823,
+    -3.2945,
+    2.13569
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.067",
+  "material": "Clay",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.83,
+    -3.6255,
+    1.8705
+   ],
+   [
+    0.976,
+    -3.2945,
+    2.18392
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.068",
+  "material": "Beam",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    0.983,
+    -3.6255,
+    1.8705
+   ],
+   [
+    1.129,
+    -3.2945,
+    2.14688
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Stock",
+  "name": "Volume.069",
+  "material": "Oak",
+  "vertices": 96,
+  "triangles": 44,
+  "bounds": [
+   [
+    1.136,
+    -3.6255,
+    1.8705
+   ],
+   [
+    1.282,
+    -3.2945,
+    2.16418
+   ]
+  ]
+ },
+ {
+  "collection": "015 • Press",
+  "name": "Wood screw",
+  "material": "Beam",
+  "vertices": 248,
+  "triangles": 220,
+  "bounds": [
+   [
+    1.837,
+    -0.737,
+    1.318
+   ],
+   [
+    2.063,
+    -0.511,
+    2.265
+   ]
+  ]
+ }
+]

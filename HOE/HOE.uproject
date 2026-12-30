@@ -78,12 +78,13 @@
 			"Enabled": true
 		},
 		{
-			"Name": "MedievalVillage",
-			"Enabled": false
+			"Name": "ProceduralVegetationEditor",
+			"Enabled": true
 		},
 		{
-			"Name": "ProceduralVegetationEditor",
+			"Name": "HOEWorldBuilderTools",
 			"Enabled": true
 		}
 	]
 }
+

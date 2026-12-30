@@ -1,0 +1,127 @@
+{
+  "role": "Standard rail visible shared pin link (visual only)",
+  "nominal_pin_span_m": 0.5,
+  "accepted_pin_span_m": [
+    0.25,
+    0.75
+  ],
+  "eye_pivot": "each actual world coupling pin, same eye yaw opposite 180deg",
+  "eye_center_offset_m": [
+    0,
+    0,
+    0.12
+  ],
+  "eye_inner_radius_m": 0.06,
+  "eye_outer_radius_m": 0.1,
+  "original_pin_radius_m": 0.055,
+  "eye_lug_offset_m": 0.12,
+  "stem_pivot": "midpoint actual pin transforms",
+  "nominal_stem_span_m": 0.26,
+  "stem_x_scale_formula": "(pin_distance_m - 0.24)/0.26; clamp at [0.25,0.75] distance only; do not scale fixed eye",
+  "no_collision": true,
+  "asset": "StandardCouplingLink",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdCoupling_LinkEye",
+      "file": "StandardCouplingLink/FBX/SM_StdCoupling_LinkEye.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -0.1,
+          -0.1,
+          0.072
+        ],
+        [
+          0.1295,
+          0.1,
+          0.168
+        ]
+      ],
+      "vertices": 336,
+      "polygons": 296,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdCoupling_LinkStem",
+      "file": "StandardCouplingLink/FBX/SM_StdCoupling_LinkStem.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -0.13,
+          -0.044,
+          0.076
+        ],
+        [
+          0.13,
+          0.044,
+          0.164
+        ]
+      ],
+      "vertices": 1748,
+      "polygons": 1682,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    }
+  }
+}

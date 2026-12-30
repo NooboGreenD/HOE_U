@@ -1,0 +1,33 @@
+{
+  "triangles": {
+    "ShellSector30": 68,
+    "DoorSector30": 2372,
+    "ObservationRoof": 6924,
+    "BracketSector30": 684,
+    "GateVault": 576,
+    "GateBase": 48,
+    "GateShell": 264,
+    "GateFacade": 1584,
+    "GateQuoins": 5600,
+    "GateDecks": 84,
+    "GateStairs": 12732,
+    "GateRails": 17604,
+    "GateRoof": 2664,
+    "GatePortal": 4368,
+    "GateFrieze": 2200
+  },
+  "gate_bounds": [
+    [
+      -13.28999948501587,
+      -18.745001579852815,
+      -18.000000715255737
+    ],
+    [
+      13.33500051498413,
+      18.745001579852815,
+      31.149999300638836
+    ]
+  ],
+  "stairs_samples_equal": 324,
+  "stairs_expected": 324
+}

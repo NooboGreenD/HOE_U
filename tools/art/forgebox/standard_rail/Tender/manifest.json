@@ -1,0 +1,384 @@
+{
+  "role": "Standard tender coal/water",
+  "length_pin_to_pin_m": 8,
+  "coupler_pins_m": [
+    [
+      4,
+      0,
+      1
+    ],
+    [
+      -4,
+      0,
+      1
+    ]
+  ],
+  "bogies": [
+    {
+      "name": "SM_StdTender_Bogie_Front",
+      "pivot_m": [
+        2.45,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdTender_Wheel_Front_1",
+        "SM_StdTender_Wheel_Front_2"
+      ],
+      "axle_x_m": [
+        1.6750000000000003,
+        3.225
+      ],
+      "wheel_radius_m": 0.5
+    },
+    {
+      "name": "SM_StdTender_Bogie_Rear",
+      "pivot_m": [
+        -2.45,
+        0,
+        1.0699999999999998
+      ],
+      "wheel_names": [
+        "SM_StdTender_Wheel_Rear_1",
+        "SM_StdTender_Wheel_Rear_2"
+      ],
+      "axle_x_m": [
+        -3.225,
+        -1.6750000000000003
+      ],
+      "wheel_radius_m": 0.5
+    }
+  ],
+  "capacity": "visual only; no mass simulation",
+  "asset": "Tender",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdTender_Body",
+      "file": "Tender/FBX/SM_StdTender_Body.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -3.893,
+          -1.57,
+          0.4925
+        ],
+        [
+          3.893,
+          1.57,
+          3.564
+        ]
+      ],
+      "vertices": 8417,
+      "polygons": 11366,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel",
+        "CopperPaint",
+        "Brass",
+        "Coal"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Bogie_Front",
+      "file": "Tender/FBX/SM_StdTender_Bogie_Front.fbx",
+      "pivot_m": [
+        2.45,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          1.355,
+          -1.124,
+          0.385
+        ],
+        [
+          3.545,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Wheel_Front_1",
+      "file": "Tender/FBX/SM_StdTender_Wheel_Front_1.fbx",
+      "pivot_m": [
+        1.675,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          1.144,
+          -1.04,
+          -0.031
+        ],
+        [
+          2.206,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Wheel_Front_2",
+      "file": "Tender/FBX/SM_StdTender_Wheel_Front_2.fbx",
+      "pivot_m": [
+        3.225,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          2.694,
+          -1.04,
+          -0.031
+        ],
+        [
+          3.756,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Bogie_Rear",
+      "file": "Tender/FBX/SM_StdTender_Bogie_Rear.fbx",
+      "pivot_m": [
+        -2.45,
+        0.0,
+        1.07
+      ],
+      "bounds_world_m": [
+        [
+          -3.545,
+          -1.124,
+          0.385
+        ],
+        [
+          -1.355,
+          1.124,
+          1.15
+        ]
+      ],
+      "vertices": 4360,
+      "polygons": 2968,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Wheel_Rear_1",
+      "file": "Tender/FBX/SM_StdTender_Wheel_Rear_1.fbx",
+      "pivot_m": [
+        -3.225,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -3.756,
+          -1.04,
+          -0.031
+        ],
+        [
+          -2.694,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Wheel_Rear_2",
+      "file": "Tender/FBX/SM_StdTender_Wheel_Rear_2.fbx",
+      "pivot_m": [
+        -1.675,
+        0.0,
+        0.5
+      ],
+      "bounds_world_m": [
+        [
+          -2.206,
+          -1.04,
+          -0.031
+        ],
+        [
+          -1.144,
+          1.04,
+          1.031
+        ]
+      ],
+      "vertices": 2200,
+      "polygons": 1946,
+      "material_slots": [
+        "Steel",
+        "BlackIron",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Coupler_Front",
+      "file": "Tender/FBX/SM_StdTender_Coupler_Front.fbx",
+      "pivot_m": [
+        4.0,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          3.51,
+          -0.2,
+          0.84
+        ],
+        [
+          4.105,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    },
+    {
+      "name": "SM_StdTender_Coupler_Rear",
+      "file": "Tender/FBX/SM_StdTender_Coupler_Rear.fbx",
+      "pivot_m": [
+        -4.0,
+        0.0,
+        1.0
+      ],
+      "bounds_world_m": [
+        [
+          -4.105,
+          -0.2,
+          0.84
+        ],
+        [
+          -3.51,
+          0.2,
+          1.16
+        ]
+      ],
+      "vertices": 272,
+      "polygons": 240,
+      "material_slots": [
+        "BlackIron",
+        "Steel",
+        "IronOxide"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "CopperPaint": {
+      "base_srgb": [
+        0.48,
+        0.24,
+        0.14
+      ],
+      "metallic": 0.68,
+      "roughness": 0.46
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "Coal": {
+      "base_srgb": [
+        0.036,
+        0.032,
+        0.029
+      ],
+      "metallic": 0.025,
+      "roughness": 0.91
+    }
+  }
+}

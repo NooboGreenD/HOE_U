@@ -1,0 +1,3355 @@
+{
+  "status": "IMPORT PASS - BLOCKOUT ONLY; placement, delayed UE collision and visual QA required",
+  "asset_destination": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog",
+  "source_to_ue_axis": {
+    "x": 1,
+    "y": -1,
+    "z": 1,
+    "meters_to_cm": 100
+  },
+  "parts": {
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        -360.0000305175781,
+        -520.0,
+        0.0,
+        360.0000305175781,
+        520.0,
+        935.0000610351562
+      ],
+      "bounds_error_cm": 4.00543212890625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 640,
+      "source_triangles": 640,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell_Collision.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell_Collision",
+      "proxy_triangles": 640,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        -358.0000305175781,
+        -537.5,
+        20.0,
+        358.0000305175781,
+        537.5,
+        640.0
+      ],
+      "bounds_error_cm": 3.814697265625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 816,
+      "source_triangles": 816,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        -233.1000518798828,
+        -515.5000610351562,
+        90.5,
+        233.1000518798828,
+        515.5000610351562,
+        554.0
+      ],
+      "bounds_error_cm": 4.291534423828125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 72,
+      "source_triangles": 72,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass_Collision.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass_Collision",
+      "proxy_triangles": 72,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        -360.0000305175781,
+        -540.0000610351562,
+        627.0,
+        360.0000305175781,
+        540.0000610351562,
+        970.0
+      ],
+      "bounds_error_cm": 5.14984130859375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 72,
+      "source_triangles": 72,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Slate",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        -329.0000305175781,
+        -489.0000305175781,
+        -4.0,
+        329.0000305175781,
+        489.0000305175781,
+        429.0000305175781
+      ],
+      "bounds_error_cm": 4.38690185546875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 540,
+      "source_triangles": 540,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs_Collision.SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs_Collision",
+      "proxy_triangles": 540,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        -254.09998893737793,
+        511.4999771118164,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        -246.90001010894775,
+        -511.4999771118164,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Shell.SM_W04_PosadBlockout_F7_TallArtisanHome_Shell",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        -430.00006103515625,
+        -640.0000610351562,
+        0.0,
+        430.00006103515625,
+        640.0000610351562,
+        1280.0
+      ],
+      "bounds_error_cm": 5.14984130859375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 904,
+      "source_triangles": 904,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_LimeWarm.M_DensePilot_W04_LimeWarm"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Shell_Collision.SM_W04_PosadBlockout_F7_TallArtisanHome_Shell_Collision",
+      "proxy_triangles": 904,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Trim.SM_W04_PosadBlockout_F7_TallArtisanHome_Trim",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        -428.0000915527344,
+        -657.5,
+        20.0,
+        428.0000915527344,
+        657.5,
+        950.0
+      ],
+      "bounds_error_cm": 7.05718994140625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 1308,
+      "source_triangles": 1308,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Glass.SM_W04_PosadBlockout_F7_TallArtisanHome_Glass",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        -316.50006103515625,
+        -635.5,
+        90.5,
+        307.8999328613281,
+        635.5,
+        864.0000610351562
+      ],
+      "bounds_error_cm": 6.67572021484375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 120,
+      "source_triangles": 120,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Glass_Collision.SM_W04_PosadBlockout_F7_TallArtisanHome_Glass_Collision",
+      "proxy_triangles": 120,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Roof.SM_W04_PosadBlockout_F7_TallArtisanHome_Roof",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        -430.0000915527344,
+        -660.0,
+        937.0,
+        430.0000915527344,
+        660.0,
+        1315.0
+      ],
+      "bounds_error_cm": 7.2479248046875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 72,
+      "source_triangles": 72,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Tile",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Tile.M_DensePilot_W04_Tile",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs.SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        -399.00006103515625,
+        -609.0000610351562,
+        -4.0,
+        399.00006103515625,
+        609.0000610351562,
+        739.0000610351562
+      ],
+      "bounds_error_cm": 6.008148193359375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 1068,
+      "source_triangles": 1068,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs_Collision.SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs_Collision",
+      "proxy_triangles": 1068,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear.SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        -293.3000087738037,
+        631.5000057220459,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront.SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront",
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        196.8999981880188,
+        -631.5000057220459,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Shell.SM_W04_PosadBlockout_G8_LongCoachHouse_Shell",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        -540.0000610351562,
+        -660.0000610351562,
+        0.0,
+        540.0000610351562,
+        660.0000610351562,
+        939.9999389648438
+      ],
+      "bounds_error_cm": 7.05718994140625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 756,
+      "source_triangles": 756,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_LimeWarm.M_DensePilot_W04_LimeWarm"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Shell_Collision.SM_W04_PosadBlockout_G8_LongCoachHouse_Shell_Collision",
+      "proxy_triangles": 756,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Trim.SM_W04_PosadBlockout_G8_LongCoachHouse_Trim",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        -538.0000610351562,
+        -677.5000610351562,
+        20.0,
+        538.0000610351562,
+        677.5000610351562,
+        640.0
+      ],
+      "bounds_error_cm": 5.14984130859375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 960,
+      "source_triangles": 960,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Glass.SM_W04_PosadBlockout_G8_LongCoachHouse_Glass",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        -393.3000793457031,
+        -655.5,
+        90.5,
+        371.7000732421875,
+        655.5,
+        554.0
+      ],
+      "bounds_error_cm": 7.2479248046875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 84,
+      "source_triangles": 84,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Glass_Collision.SM_W04_PosadBlockout_G8_LongCoachHouse_Glass_Collision",
+      "proxy_triangles": 84,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Roof.SM_W04_PosadBlockout_G8_LongCoachHouse_Roof",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        -540.0000610351562,
+        -680.0000610351562,
+        627.0,
+        540.0000610351562,
+        680.0000610351562,
+        975.0
+      ],
+      "bounds_error_cm": 5.14984130859375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 72,
+      "source_triangles": 72,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Tile",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Tile.M_DensePilot_W04_Tile",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs.SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        -509.00006103515625,
+        -629.0000610351562,
+        -4.0,
+        509.00006103515625,
+        629.0000610351562,
+        429.0000305175781
+      ],
+      "bounds_error_cm": 6.4849853515625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 540,
+      "source_triangles": 540,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs_Collision.SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs_Collision",
+      "proxy_triangles": 540,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear.SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        -354.9000024795532,
+        651.4999866485596,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront.SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront",
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        271.49999141693115,
+        -651.4999866485596,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Shell.SM_W04_PosadBlockout_H9_LowCornerResidence_Shell",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        -580.0000610351562,
+        -580.0000610351562,
+        0.0,
+        580.0000610351562,
+        580.0000610351562,
+        640.0
+      ],
+      "bounds_error_cm": 4.1961669921875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 960,
+      "source_triangles": 960,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Shell_Collision.SM_W04_PosadBlockout_H9_LowCornerResidence_Shell_Collision",
+      "proxy_triangles": 960,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Trim.SM_W04_PosadBlockout_H9_LowCornerResidence_Trim",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        -578.0000610351562,
+        -597.5,
+        20.0,
+        597.5,
+        597.5,
+        640.0
+      ],
+      "bounds_error_cm": 4.00543212890625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 1680,
+      "source_triangles": 1680,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Glass.SM_W04_PosadBlockout_H9_LowCornerResidence_Glass",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        -418.1000671386719,
+        -575.5000610351562,
+        90.5,
+        575.5000610351562,
+        575.5000610351562,
+        554.0
+      ],
+      "bounds_error_cm": 4.9591064453125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 168,
+      "source_triangles": 168,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Glass_Collision.SM_W04_PosadBlockout_H9_LowCornerResidence_Glass_Collision",
+      "proxy_triangles": 168,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Roof.SM_W04_PosadBlockout_H9_LowCornerResidence_Roof",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        -580.0000610351562,
+        -600.0000610351562,
+        627.0,
+        580.0000610351562,
+        600.0000610351562,
+        900.0
+      ],
+      "bounds_error_cm": 6.103515625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 88,
+      "source_triangles": 88,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Slate",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs.SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        -549.0,
+        -549.0,
+        -4.0,
+        549.0,
+        549.0,
+        429.0000305175781
+      ],
+      "bounds_error_cm": 2.288818359375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 540,
+      "source_triangles": 540,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs_Collision.SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs_Collision",
+      "proxy_triangles": 540,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear.SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        -377.30000019073486,
+        571.5000152587891,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront.SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront",
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        -365.70000648498535,
+        -571.5000152587891,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        -380.00006103515625,
+        -700.0000610351562,
+        0.0,
+        380.00006103515625,
+        700.0000610351562,
+        914.9999389648438
+      ],
+      "bounds_error_cm": 6.580352783203125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 568,
+      "source_triangles": 568,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_LimeWarm.M_DensePilot_W04_LimeWarm"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell_Collision.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell_Collision",
+      "proxy_triangles": 568,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        -378.00006103515625,
+        -717.5000610351562,
+        0.0,
+        378.00006103515625,
+        717.5000610351562,
+        640.0
+      ],
+      "bounds_error_cm": 6.389617919921875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 780,
+      "source_triangles": 780,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        -269.1000671386719,
+        -695.5,
+        410.0,
+        269.0999450683594,
+        695.5,
+        554.0
+      ],
+      "bounds_error_cm": 6.866455078125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 60,
+      "source_triangles": 60,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass_Collision.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass_Collision",
+      "proxy_triangles": 60,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        -380.00006103515625,
+        -720.0,
+        627.0,
+        380.00006103515625,
+        720.0,
+        950.0
+      ],
+      "bounds_error_cm": 6.580352783203125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 72,
+      "source_triangles": 72,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Slate",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs.SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        -349.00006103515625,
+        -669.0000610351562,
+        -4.0,
+        349.00006103515625,
+        669.0000610351562,
+        429.0000305175781
+      ],
+      "bounds_error_cm": 6.008148193359375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 540,
+      "source_triangles": 540,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs_Collision.SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs_Collision",
+      "proxy_triangles": 540,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear.SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        160.3000044822693,
+        691.4999961853027,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront.SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront",
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        152.69999504089355,
+        -691.4999961853027,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Shell.SM_W04_PosadBlockout_K11_LowGardenHome_Shell",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        -490.00006103515625,
+        -550.0000610351562,
+        0.0,
+        490.00006103515625,
+        550.0000610351562,
+        565.0
+      ],
+      "bounds_error_cm": 6.103515625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 348,
+      "source_triangles": 348,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Shell_Collision.SM_W04_PosadBlockout_K11_LowGardenHome_Shell_Collision",
+      "proxy_triangles": 348,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Trim.SM_W04_PosadBlockout_K11_LowGardenHome_Trim",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        -488.00006103515625,
+        -567.5,
+        20.0,
+        488.00006103515625,
+        567.5,
+        330.0
+      ],
+      "bounds_error_cm": 4.9591064453125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 360,
+      "source_triangles": 360,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Glass.SM_W04_PosadBlockout_K11_LowGardenHome_Glass",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        -331.300048828125,
+        -545.5,
+        90.5,
+        292.10003662109375,
+        545.5,
+        219.5
+      ],
+      "bounds_error_cm": 5.245208740234375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 24,
+      "source_triangles": 24,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Glass_Collision.SM_W04_PosadBlockout_K11_LowGardenHome_Glass_Collision",
+      "proxy_triangles": 24,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Roof.SM_W04_PosadBlockout_K11_LowGardenHome_Roof",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        -490.00006103515625,
+        -570.0,
+        317.0,
+        490.00006103515625,
+        570.0,
+        600.0
+      ],
+      "bounds_error_cm": 5.14984130859375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 72,
+      "source_triangles": 72,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_Tile",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Tile.M_DensePilot_W04_Tile",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs.SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        -459.00006103515625,
+        -519.0000610351562,
+        -4.0,
+        459.00006103515625,
+        519.0000610351562,
+        20.0
+      ],
+      "bounds_error_cm": 5.53131103515625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 12,
+      "source_triangles": 12,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs_Collision.SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs_Collision",
+      "proxy_triangles": 12,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear.SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        -326.9000053405762,
+        541.4999961853027,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront.SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront",
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        45.500001311302185,
+        -541.4999961853027,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangles": 472,
+      "triangle_delta": 0,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    }
+  },
+  "placement_manifest": {
+    "SM_W04_PosadBlockout_E6_NarrowGabledResidence": {
+      "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "catalog_code": "E6",
+      "status": "BLOCKOUT ONLY - not finished interior, gameplay or visual proof",
+      "source_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "front_ue_axis": "-Y",
+      "footprint_cm": [
+        720.0,
+        1040.0
+      ],
+      "floor_levels_cm": [
+        20.0,
+        330.0
+      ],
+      "threshold_z_cm": 20.0,
+      "party_wall_contract": "Both X blind",
+      "roof_kind": "front_gable",
+      "shell_bounds_cm": [
+        -360.0000305175781,
+        -520.0,
+        0.0,
+        360.0000305175781,
+        520.0,
+        935.0000610351562
+      ],
+      "roof_bounds_cm": [
+        -360.0000305175781,
+        -540.0000610351562,
+        627.0,
+        360.0000305175781,
+        540.0000610351562,
+        970.0
+      ],
+      "parts": [
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            -360.0000305175781,
+            -520.0,
+            0.0,
+            360.0000305175781,
+            520.0,
+            935.0000610351562
+          ],
+          "bounds_error_cm": 4.00543212890625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 640,
+          "source_triangles": 640,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell_Collision.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell_Collision",
+          "proxy_triangles": 640,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            -358.0000305175781,
+            -537.5,
+            20.0,
+            358.0000305175781,
+            537.5,
+            640.0
+          ],
+          "bounds_error_cm": 3.814697265625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 816,
+          "source_triangles": 816,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            -233.1000518798828,
+            -515.5000610351562,
+            90.5,
+            233.1000518798828,
+            515.5000610351562,
+            554.0
+          ],
+          "bounds_error_cm": 4.291534423828125e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 72,
+          "source_triangles": 72,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass_Collision.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass_Collision",
+          "proxy_triangles": 72,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            -360.0000305175781,
+            -540.0000610351562,
+            627.0,
+            360.0000305175781,
+            540.0000610351562,
+            970.0
+          ],
+          "bounds_error_cm": 5.14984130859375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 72,
+          "source_triangles": 72,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            -329.0000305175781,
+            -489.0000305175781,
+            -4.0,
+            329.0000305175781,
+            489.0000305175781,
+            429.0000305175781
+          ],
+          "bounds_error_cm": 4.38690185546875e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 540,
+          "source_triangles": 540,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs_Collision.SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs_Collision",
+          "proxy_triangles": 540,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            0.1999996304512024,
+            -4.300009250640869,
+            0.0,
+            104.79999542236328,
+            7.999992847442627,
+            219.5
+          ],
+          "bounds_error_cm": 9.104609489440918e-06,
+          "relative_pivot_cm": [
+            -254.09998893737793,
+            511.4999771118164,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_E6_NarrowGabledResidence/SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+          "family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+          "catalog_code": "E6",
+          "bounds_cm": [
+            0.1999996304512024,
+            -8.000007629394531,
+            0.0,
+            104.79999542236328,
+            4.300000190734863,
+            219.5
+          ],
+          "bounds_error_cm": 7.808208465576172e-06,
+          "relative_pivot_cm": [
+            -246.90001010894775,
+            -511.4999771118164,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        }
+      ],
+      "portal_clear_envelopes": [
+        {
+          "kind": "pedestrian door",
+          "source_side": -1,
+          "center_ground_cm": [
+            -201.60000000000005,
+            520.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000003,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "pedestrian door",
+          "source_side": 1,
+          "center_ground_cm": [
+            -194.4,
+            -520.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000001,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": -1
+        }
+      ],
+      "stair_reserve_boxes_cm": [
+        [
+          -314.0,
+          -186.0,
+          -41.99999999999993,
+          456.00000000000006
+        ]
+      ],
+      "replacement_contract": "same root transform and parcel/floor/entry datums, no actor scaling; fit terrain/foundations after survey"
+    },
+    "SM_W04_PosadBlockout_F7_TallArtisanHome": {
+      "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "catalog_code": "F7",
+      "status": "BLOCKOUT ONLY - not finished interior, gameplay or visual proof",
+      "source_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "front_ue_axis": "-Y",
+      "footprint_cm": [
+        860.0,
+        1280.0
+      ],
+      "floor_levels_cm": [
+        20.0,
+        330.0,
+        640.0
+      ],
+      "threshold_z_cm": 20.0,
+      "party_wall_contract": "Both X blind",
+      "roof_kind": "front_gable",
+      "shell_bounds_cm": [
+        -430.00006103515625,
+        -640.0000610351562,
+        0.0,
+        430.00006103515625,
+        640.0000610351562,
+        1280.0
+      ],
+      "roof_bounds_cm": [
+        -430.0000915527344,
+        -660.0,
+        937.0,
+        430.0000915527344,
+        660.0,
+        1315.0
+      ],
+      "parts": [
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Shell.SM_W04_PosadBlockout_F7_TallArtisanHome_Shell",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            -430.00006103515625,
+            -640.0000610351562,
+            0.0,
+            430.00006103515625,
+            640.0000610351562,
+            1280.0
+          ],
+          "bounds_error_cm": 5.14984130859375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 904,
+          "source_triangles": 904,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_LimeWarm.M_DensePilot_W04_LimeWarm"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Shell_Collision.SM_W04_PosadBlockout_F7_TallArtisanHome_Shell_Collision",
+          "proxy_triangles": 904,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Trim.SM_W04_PosadBlockout_F7_TallArtisanHome_Trim",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            -428.0000915527344,
+            -657.5,
+            20.0,
+            428.0000915527344,
+            657.5,
+            950.0
+          ],
+          "bounds_error_cm": 7.05718994140625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 1308,
+          "source_triangles": 1308,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Glass.SM_W04_PosadBlockout_F7_TallArtisanHome_Glass",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            -316.50006103515625,
+            -635.5,
+            90.5,
+            307.8999328613281,
+            635.5,
+            864.0000610351562
+          ],
+          "bounds_error_cm": 6.67572021484375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 120,
+          "source_triangles": 120,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Glass_Collision.SM_W04_PosadBlockout_F7_TallArtisanHome_Glass_Collision",
+          "proxy_triangles": 120,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_Roof.SM_W04_PosadBlockout_F7_TallArtisanHome_Roof",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            -430.0000915527344,
+            -660.0,
+            937.0,
+            430.0000915527344,
+            660.0,
+            1315.0
+          ],
+          "bounds_error_cm": 7.2479248046875e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 72,
+          "source_triangles": 72,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Tile",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Tile.M_DensePilot_W04_Tile",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs.SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            -399.00006103515625,
+            -609.0000610351562,
+            -4.0,
+            399.00006103515625,
+            609.0000610351562,
+            739.0000610351562
+          ],
+          "bounds_error_cm": 6.008148193359375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 1068,
+          "source_triangles": 1068,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs_Collision.SM_W04_PosadBlockout_F7_TallArtisanHome_FloorsStairs_Collision",
+          "proxy_triangles": 1068,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear.SM_W04_PosadBlockout_F7_TallArtisanHome_DoorRear",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            0.1999996304512024,
+            -4.300009250640869,
+            0.0,
+            104.79999542236328,
+            7.999992847442627,
+            219.5
+          ],
+          "bounds_error_cm": 9.104609489440918e-06,
+          "relative_pivot_cm": [
+            -293.3000087738037,
+            631.5000057220459,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_F7_TallArtisanHome/SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront.SM_W04_PosadBlockout_F7_TallArtisanHome_DoorFront",
+          "family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+          "catalog_code": "F7",
+          "bounds_cm": [
+            0.1999996304512024,
+            -8.000007629394531,
+            0.0,
+            104.79999542236328,
+            4.300000190734863,
+            219.5
+          ],
+          "bounds_error_cm": 7.808208465576172e-06,
+          "relative_pivot_cm": [
+            196.8999981880188,
+            -631.5000057220459,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        }
+      ],
+      "portal_clear_envelopes": [
+        {
+          "kind": "pedestrian door",
+          "source_side": -1,
+          "center_ground_cm": [
+            -240.79999999999998,
+            640.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000003,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "pedestrian door",
+          "source_side": 1,
+          "center_ground_cm": [
+            249.39999999999998,
+            -640.0,
+            20.0
+          ],
+          "clear_width_cm": 109.99999999999999,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": -1
+        },
+        {
+          "kind": "open shop/service bay",
+          "source_side": 1,
+          "center_ground_cm": [
+            -146.2,
+            -640.0,
+            20.0
+          ],
+          "clear_width_cm": 218.00000000000003,
+          "clear_height_cm": 248.0,
+          "portal_direction_ue_y": -1
+        }
+      ],
+      "stair_reserve_boxes_cm": [
+        [
+          -384.0,
+          -255.99999999999997,
+          78.00000000000009,
+          576.0000000000001
+        ],
+        [
+          255.99999999999997,
+          384.0,
+          78.00000000000009,
+          576.0000000000001
+        ]
+      ],
+      "replacement_contract": "same root transform and parcel/floor/entry datums, no actor scaling; fit terrain/foundations after survey"
+    },
+    "SM_W04_PosadBlockout_G8_LongCoachHouse": {
+      "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+      "catalog_code": "G8",
+      "status": "BLOCKOUT ONLY - not finished interior, gameplay or visual proof",
+      "source_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "front_ue_axis": "-Y",
+      "footprint_cm": [
+        1080.0,
+        1320.0
+      ],
+      "floor_levels_cm": [
+        20.0,
+        330.0
+      ],
+      "threshold_z_cm": 20.0,
+      "party_wall_contract": "Both X blind",
+      "roof_kind": "catslide",
+      "shell_bounds_cm": [
+        -540.0000610351562,
+        -660.0000610351562,
+        0.0,
+        540.0000610351562,
+        660.0000610351562,
+        939.9999389648438
+      ],
+      "roof_bounds_cm": [
+        -540.0000610351562,
+        -680.0000610351562,
+        627.0,
+        540.0000610351562,
+        680.0000610351562,
+        975.0
+      ],
+      "parts": [
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Shell.SM_W04_PosadBlockout_G8_LongCoachHouse_Shell",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            -540.0000610351562,
+            -660.0000610351562,
+            0.0,
+            540.0000610351562,
+            660.0000610351562,
+            939.9999389648438
+          ],
+          "bounds_error_cm": 7.05718994140625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 756,
+          "source_triangles": 756,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_LimeWarm.M_DensePilot_W04_LimeWarm"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Shell_Collision.SM_W04_PosadBlockout_G8_LongCoachHouse_Shell_Collision",
+          "proxy_triangles": 756,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Trim.SM_W04_PosadBlockout_G8_LongCoachHouse_Trim",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            -538.0000610351562,
+            -677.5000610351562,
+            20.0,
+            538.0000610351562,
+            677.5000610351562,
+            640.0
+          ],
+          "bounds_error_cm": 5.14984130859375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 960,
+          "source_triangles": 960,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Glass.SM_W04_PosadBlockout_G8_LongCoachHouse_Glass",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            -393.3000793457031,
+            -655.5,
+            90.5,
+            371.7000732421875,
+            655.5,
+            554.0
+          ],
+          "bounds_error_cm": 7.2479248046875e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 84,
+          "source_triangles": 84,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Glass_Collision.SM_W04_PosadBlockout_G8_LongCoachHouse_Glass_Collision",
+          "proxy_triangles": 84,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_Roof.SM_W04_PosadBlockout_G8_LongCoachHouse_Roof",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            -540.0000610351562,
+            -680.0000610351562,
+            627.0,
+            540.0000610351562,
+            680.0000610351562,
+            975.0
+          ],
+          "bounds_error_cm": 5.14984130859375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 72,
+          "source_triangles": 72,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Tile",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Tile.M_DensePilot_W04_Tile",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs.SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            -509.00006103515625,
+            -629.0000610351562,
+            -4.0,
+            509.00006103515625,
+            629.0000610351562,
+            429.0000305175781
+          ],
+          "bounds_error_cm": 6.4849853515625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 540,
+          "source_triangles": 540,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs_Collision.SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs_Collision",
+          "proxy_triangles": 540,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear.SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            0.1999996304512024,
+            -4.300009250640869,
+            0.0,
+            104.79999542236328,
+            7.999992847442627,
+            219.5
+          ],
+          "bounds_error_cm": 9.104609489440918e-06,
+          "relative_pivot_cm": [
+            -354.9000024795532,
+            651.4999866485596,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_G8_LongCoachHouse/SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront.SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront",
+          "family": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+          "catalog_code": "G8",
+          "bounds_cm": [
+            0.1999996304512024,
+            -8.000007629394531,
+            0.0,
+            104.79999542236328,
+            4.300000190734863,
+            219.5
+          ],
+          "bounds_error_cm": 7.808208465576172e-06,
+          "relative_pivot_cm": [
+            271.49999141693115,
+            -651.4999866485596,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        }
+      ],
+      "portal_clear_envelopes": [
+        {
+          "kind": "pedestrian door",
+          "source_side": -1,
+          "center_ground_cm": [
+            -302.40000000000003,
+            660.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000006,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "pedestrian door",
+          "source_side": 1,
+          "center_ground_cm": [
+            324.0,
+            -660.0,
+            20.0
+          ],
+          "clear_width_cm": 109.99999999999997,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": -1
+        },
+        {
+          "kind": "open shop/service bay",
+          "source_side": 1,
+          "center_ground_cm": [
+            -183.60000000000002,
+            -660.0,
+            20.0
+          ],
+          "clear_width_cm": 270.0,
+          "clear_height_cm": 248.0,
+          "portal_direction_ue_y": -1
+        }
+      ],
+      "stair_reserve_boxes_cm": [
+        [
+          -494.00000000000006,
+          -366.00000000000006,
+          98.00000000000001,
+          596.0
+        ]
+      ],
+      "replacement_contract": "same root transform and parcel/floor/entry datums, no actor scaling; fit terrain/foundations after survey"
+    },
+    "SM_W04_PosadBlockout_H9_LowCornerResidence": {
+      "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+      "catalog_code": "H9",
+      "status": "BLOCKOUT ONLY - not finished interior, gameplay or visual proof",
+      "source_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "front_ue_axis": "-Y",
+      "footprint_cm": [
+        1160.0,
+        1160.0
+      ],
+      "floor_levels_cm": [
+        20.0,
+        330.0
+      ],
+      "threshold_z_cm": 20.0,
+      "party_wall_contract": "X\u2212 blind; X+ exposed end only",
+      "roof_kind": "hipped",
+      "shell_bounds_cm": [
+        -580.0000610351562,
+        -580.0000610351562,
+        0.0,
+        580.0000610351562,
+        580.0000610351562,
+        640.0
+      ],
+      "roof_bounds_cm": [
+        -580.0000610351562,
+        -600.0000610351562,
+        627.0,
+        580.0000610351562,
+        600.0000610351562,
+        900.0
+      ],
+      "parts": [
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Shell.SM_W04_PosadBlockout_H9_LowCornerResidence_Shell",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            -580.0000610351562,
+            -580.0000610351562,
+            0.0,
+            580.0000610351562,
+            580.0000610351562,
+            640.0
+          ],
+          "bounds_error_cm": 4.1961669921875e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 960,
+          "source_triangles": 960,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Shell_Collision.SM_W04_PosadBlockout_H9_LowCornerResidence_Shell_Collision",
+          "proxy_triangles": 960,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Trim.SM_W04_PosadBlockout_H9_LowCornerResidence_Trim",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            -578.0000610351562,
+            -597.5,
+            20.0,
+            597.5,
+            597.5,
+            640.0
+          ],
+          "bounds_error_cm": 4.00543212890625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 1680,
+          "source_triangles": 1680,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Glass.SM_W04_PosadBlockout_H9_LowCornerResidence_Glass",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            -418.1000671386719,
+            -575.5000610351562,
+            90.5,
+            575.5000610351562,
+            575.5000610351562,
+            554.0
+          ],
+          "bounds_error_cm": 4.9591064453125e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 168,
+          "source_triangles": 168,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Glass_Collision.SM_W04_PosadBlockout_H9_LowCornerResidence_Glass_Collision",
+          "proxy_triangles": 168,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_Roof.SM_W04_PosadBlockout_H9_LowCornerResidence_Roof",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            -580.0000610351562,
+            -600.0000610351562,
+            627.0,
+            580.0000610351562,
+            600.0000610351562,
+            900.0
+          ],
+          "bounds_error_cm": 6.103515625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 88,
+          "source_triangles": 88,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs.SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            -549.0,
+            -549.0,
+            -4.0,
+            549.0,
+            549.0,
+            429.0000305175781
+          ],
+          "bounds_error_cm": 2.288818359375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 540,
+          "source_triangles": 540,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs_Collision.SM_W04_PosadBlockout_H9_LowCornerResidence_FloorsStairs_Collision",
+          "proxy_triangles": 540,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear.SM_W04_PosadBlockout_H9_LowCornerResidence_DoorRear",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            0.1999996304512024,
+            -4.300009250640869,
+            0.0,
+            104.79999542236328,
+            7.999992847442627,
+            219.5
+          ],
+          "bounds_error_cm": 9.104609489440918e-06,
+          "relative_pivot_cm": [
+            -377.30000019073486,
+            571.5000152587891,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_H9_LowCornerResidence/SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront.SM_W04_PosadBlockout_H9_LowCornerResidence_DoorFront",
+          "family": "SM_W04_PosadBlockout_H9_LowCornerResidence",
+          "catalog_code": "H9",
+          "bounds_cm": [
+            0.1999996304512024,
+            -8.000007629394531,
+            0.0,
+            104.79999542236328,
+            4.300000190734863,
+            219.5
+          ],
+          "bounds_error_cm": 7.808208465576172e-06,
+          "relative_pivot_cm": [
+            -365.70000648498535,
+            -571.5000152587891,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        }
+      ],
+      "portal_clear_envelopes": [
+        {
+          "kind": "pedestrian door",
+          "source_side": -1,
+          "center_ground_cm": [
+            -324.8,
+            580.0,
+            20.0
+          ],
+          "clear_width_cm": 109.99999999999997,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "pedestrian door",
+          "source_side": 1,
+          "center_ground_cm": [
+            -313.2,
+            -580.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000006,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": -1
+        }
+      ],
+      "stair_reserve_boxes_cm": [
+        [
+          -533.9999999999999,
+          -405.99999999999994,
+          18.000000000000032,
+          516.0
+        ]
+      ],
+      "replacement_contract": "same root transform and parcel/floor/entry datums, no actor scaling; fit terrain/foundations after survey"
+    },
+    "SM_W04_PosadBlockout_J10_CarriagePassageHouse": {
+      "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+      "catalog_code": "J10",
+      "status": "BLOCKOUT ONLY - not finished interior, gameplay or visual proof",
+      "source_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "front_ue_axis": "-Y",
+      "footprint_cm": [
+        760.0,
+        1400.0
+      ],
+      "floor_levels_cm": [
+        20.0,
+        330.0
+      ],
+      "threshold_z_cm": 20.0,
+      "party_wall_contract": "Both X blind",
+      "roof_kind": "ridge_x",
+      "shell_bounds_cm": [
+        -380.00006103515625,
+        -700.0000610351562,
+        0.0,
+        380.00006103515625,
+        700.0000610351562,
+        914.9999389648438
+      ],
+      "roof_bounds_cm": [
+        -380.00006103515625,
+        -720.0,
+        627.0,
+        380.00006103515625,
+        720.0,
+        950.0
+      ],
+      "parts": [
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            -380.00006103515625,
+            -700.0000610351562,
+            0.0,
+            380.00006103515625,
+            700.0000610351562,
+            914.9999389648438
+          ],
+          "bounds_error_cm": 6.580352783203125e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 568,
+          "source_triangles": 568,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_LimeWarm"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_LimeWarm.M_DensePilot_W04_LimeWarm"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell_Collision.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Shell_Collision",
+          "proxy_triangles": 568,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Trim",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            -378.00006103515625,
+            -717.5000610351562,
+            0.0,
+            378.00006103515625,
+            717.5000610351562,
+            640.0
+          ],
+          "bounds_error_cm": 6.389617919921875e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 780,
+          "source_triangles": 780,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            -269.1000671386719,
+            -695.5,
+            410.0,
+            269.0999450683594,
+            695.5,
+            554.0
+          ],
+          "bounds_error_cm": 6.866455078125e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 60,
+          "source_triangles": 60,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass_Collision.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Glass_Collision",
+          "proxy_triangles": 60,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof.SM_W04_PosadBlockout_J10_CarriagePassageHouse_Roof",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            -380.00006103515625,
+            -720.0,
+            627.0,
+            380.00006103515625,
+            720.0,
+            950.0
+          ],
+          "bounds_error_cm": 6.580352783203125e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 72,
+          "source_triangles": 72,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Slate",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs.SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            -349.00006103515625,
+            -669.0000610351562,
+            -4.0,
+            349.00006103515625,
+            669.0000610351562,
+            429.0000305175781
+          ],
+          "bounds_error_cm": 6.008148193359375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 540,
+          "source_triangles": 540,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Oak",
+            "W04_OakDark"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs_Collision.SM_W04_PosadBlockout_J10_CarriagePassageHouse_FloorsStairs_Collision",
+          "proxy_triangles": 540,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear.SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorRear",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            0.1999996304512024,
+            -4.300009250640869,
+            0.0,
+            104.79999542236328,
+            7.999992847442627,
+            219.5
+          ],
+          "bounds_error_cm": 9.104609489440918e-06,
+          "relative_pivot_cm": [
+            160.3000044822693,
+            691.4999961853027,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_J10_CarriagePassageHouse/SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront.SM_W04_PosadBlockout_J10_CarriagePassageHouse_DoorFront",
+          "family": "SM_W04_PosadBlockout_J10_CarriagePassageHouse",
+          "catalog_code": "J10",
+          "bounds_cm": [
+            0.1999996304512024,
+            -8.000007629394531,
+            0.0,
+            104.79999542236328,
+            4.300000190734863,
+            219.5
+          ],
+          "bounds_error_cm": 7.808208465576172e-06,
+          "relative_pivot_cm": [
+            152.69999504089355,
+            -691.4999961853027,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        }
+      ],
+      "portal_clear_envelopes": [
+        {
+          "kind": "pedestrian door",
+          "source_side": -1,
+          "center_ground_cm": [
+            212.8,
+            700.0,
+            20.0
+          ],
+          "clear_width_cm": 109.99999999999999,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "carriage through passage",
+          "source_side": -1,
+          "center_ground_cm": [
+            -229.0,
+            700.0,
+            0.0
+          ],
+          "clear_width_cm": 240.00000000000003,
+          "clear_height_cm": 260.0,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "pedestrian door",
+          "source_side": 1,
+          "center_ground_cm": [
+            205.20000000000002,
+            -700.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000003,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": -1
+        },
+        {
+          "kind": "carriage through passage",
+          "source_side": 1,
+          "center_ground_cm": [
+            -229.0,
+            -700.0,
+            0.0
+          ],
+          "clear_width_cm": 240.00000000000003,
+          "clear_height_cm": 260.0,
+          "portal_direction_ue_y": -1
+        }
+      ],
+      "stair_reserve_boxes_cm": [
+        [
+          205.99999999999997,
+          334.0,
+          138.00000000000006,
+          636.0
+        ]
+      ],
+      "replacement_contract": "same root transform and parcel/floor/entry datums, no actor scaling; fit terrain/foundations after survey",
+      "clear_carriage_passage_cm": [
+        240.0,
+        260.0,
+        1400.0
+      ],
+      "source_full_depth_clear_rays": 1200,
+      "passage_note": "No floor slab in lane; physical continuous ground/road required, do not close apertures or spawn trim collision. Verify actual delayed engine line and character sweeps after placement."
+    },
+    "SM_W04_PosadBlockout_K11_LowGardenHome": {
+      "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+      "catalog_code": "K11",
+      "status": "BLOCKOUT ONLY - not finished interior, gameplay or visual proof",
+      "source_pivot_cm": [
+        0,
+        0,
+        0
+      ],
+      "front_ue_axis": "-Y",
+      "footprint_cm": [
+        980.0000000000001,
+        1100.0
+      ],
+      "floor_levels_cm": [
+        20.0
+      ],
+      "threshold_z_cm": 20.0,
+      "party_wall_contract": "Both X blind",
+      "roof_kind": "catslide",
+      "shell_bounds_cm": [
+        -490.00006103515625,
+        -550.0000610351562,
+        0.0,
+        490.00006103515625,
+        550.0000610351562,
+        565.0
+      ],
+      "roof_bounds_cm": [
+        -490.00006103515625,
+        -570.0,
+        317.0,
+        490.00006103515625,
+        570.0,
+        600.0
+      ],
+      "parts": [
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Shell.SM_W04_PosadBlockout_K11_LowGardenHome_Shell",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            -490.00006103515625,
+            -550.0000610351562,
+            0.0,
+            490.00006103515625,
+            550.0000610351562,
+            565.0
+          ],
+          "bounds_error_cm": 6.103515625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 348,
+          "source_triangles": 348,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_Lime"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WarmPlaster.M_W04_Pilot_WarmPlaster"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Shell_Collision.SM_W04_PosadBlockout_K11_LowGardenHome_Shell_Collision",
+          "proxy_triangles": 348,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Trim.SM_W04_PosadBlockout_K11_LowGardenHome_Trim",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            -488.00006103515625,
+            -567.5,
+            20.0,
+            488.00006103515625,
+            567.5,
+            330.0
+          ],
+          "bounds_error_cm": 4.9591064453125e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 360,
+          "source_triangles": 360,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Ashlar",
+            "W04_OakDark",
+            "W04_Oak"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_WeatheredOak.M_W04_Pilot_WeatheredOak"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Glass.SM_W04_PosadBlockout_K11_LowGardenHome_Glass",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            -331.300048828125,
+            -545.5,
+            90.5,
+            292.10003662109375,
+            545.5,
+            219.5
+          ],
+          "bounds_error_cm": 5.245208740234375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 24,
+          "source_triangles": 24,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Glass"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Glass_Collision.SM_W04_PosadBlockout_K11_LowGardenHome_Glass_Collision",
+          "proxy_triangles": 24,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_Roof.SM_W04_PosadBlockout_K11_LowGardenHome_Roof",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            -490.00006103515625,
+            -570.0,
+            317.0,
+            490.00006103515625,
+            570.0,
+            600.0
+          ],
+          "bounds_error_cm": 5.14984130859375e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 72,
+          "source_triangles": 72,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_Tile",
+            "W04_OakDark",
+            "W04_Ashlar"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Tile.M_DensePilot_W04_Tile",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Materials/M_W04_Pilot_FoundationStone.M_W04_Pilot_FoundationStone"
+          ],
+          "component_profile": "NoCollision",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs.SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            -459.00006103515625,
+            -519.0000610351562,
+            -4.0,
+            459.00006103515625,
+            519.0000610351562,
+            20.0
+          ],
+          "bounds_error_cm": 5.53131103515625e-05,
+          "relative_pivot_cm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "triangles": 12,
+          "source_triangles": 12,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+          ],
+          "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Collision/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs_Collision.SM_W04_PosadBlockout_K11_LowGardenHome_FloorsStairs_Collision",
+          "proxy_triangles": 12,
+          "component_profile": "BlockAll",
+          "mobility": "STATIC"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear.SM_W04_PosadBlockout_K11_LowGardenHome_DoorRear",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            0.1999996304512024,
+            -4.300009250640869,
+            0.0,
+            104.79999542236328,
+            7.999992847442627,
+            219.5
+          ],
+          "bounds_error_cm": 9.104609489440918e-06,
+          "relative_pivot_cm": [
+            -326.9000053405762,
+            541.4999961853027,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        },
+        {
+          "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/LowerPosadBlockoutCatalog/Meshes/SM_W04_PosadBlockout_K11_LowGardenHome/SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront.SM_W04_PosadBlockout_K11_LowGardenHome_DoorFront",
+          "family": "SM_W04_PosadBlockout_K11_LowGardenHome",
+          "catalog_code": "K11",
+          "bounds_cm": [
+            0.1999996304512024,
+            -8.000007629394531,
+            0.0,
+            104.79999542236328,
+            4.300000190734863,
+            219.5
+          ],
+          "bounds_error_cm": 7.808208465576172e-06,
+          "relative_pivot_cm": [
+            45.500001311302185,
+            -541.4999961853027,
+            20.000000298023224
+          ],
+          "triangles": 472,
+          "source_triangles": 472,
+          "triangle_delta": 0,
+          "material_slots": [
+            "W04_OakDark",
+            "W04_Iron",
+            "W04_Copper"
+          ],
+          "material_paths": [
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+            "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+          ],
+          "component_profile": "BlockAllDynamic",
+          "mobility": "MOVABLE"
+        }
+      ],
+      "portal_clear_envelopes": [
+        {
+          "kind": "pedestrian door",
+          "source_side": -1,
+          "center_ground_cm": [
+            -274.4000000000001,
+            550.0,
+            20.0
+          ],
+          "clear_width_cm": 109.99999999999997,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": 1
+        },
+        {
+          "kind": "pedestrian door",
+          "source_side": 1,
+          "center_ground_cm": [
+            98.00000000000001,
+            -550.0,
+            20.0
+          ],
+          "clear_width_cm": 110.00000000000001,
+          "clear_height_cm": 224.00000000000003,
+          "portal_direction_ue_y": -1
+        }
+      ],
+      "stair_reserve_boxes_cm": [],
+      "replacement_contract": "same root transform and parcel/floor/entry datums, no actor scaling; fit terrain/foundations after survey"
+    }
+  },
+  "source_proof": {
+    "opening_rays": 2100,
+    "party_rays": 2299,
+    "stair_treads": 108,
+    "j10_clear_through_rays": 1200
+  },
+  "new_asset_count": 60,
+  "map_saved": false,
+  "actor_changes": 0
+}

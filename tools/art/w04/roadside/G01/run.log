@@ -1,0 +1,39 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\G01\build.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*rgb,1);m.metallic=metal;m.roughness=.38 if metal else .73
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\SM_W04_G01_Sale.fbx'
+export finished in 0.0223 sec.
+bounds cm SM_W04_G01_Sale [[-22.0, -6.65, -64.0], [22.0, 1.6, 4.19]]
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\SM_W04_G01_Blank.fbx'
+export finished in 0.0153 sec.
+bounds cm SM_W04_G01_Blank [[-22.0, -2.12, -64.0], [22.0, 1.6, 4.19]]
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\SM_W04_G01_Charter.fbx'
+export finished in 0.0263 sec.
+bounds cm SM_W04_G01_Charter [[-23.62, -16.03, 0.0], [23.62, 16.03, 4.437]]
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\roadside\\G01\\SM_W04_G01_Seal.fbx'
+export finished in 0.0155 sec.
+bounds cm SM_W04_G01_Seal [[-2.67, -2.67, 0.0], [2.67, 2.67, 9.32]]
+Info: Saved as "G01.blend"
+FBX version: 7400
+SM_W04_G01_Sale (44.0, 8.25, 68.19) 3704 1 6 True
+max mm 1.955777406692505e-05
+max mm 1.955777406692505e-05
+FBX version: 7400
+SM_W04_G01_Blank (44.0, 3.72, 68.19) 1472 1 4 True
+max mm 1.955777406692505e-05
+max mm 1.955777406692505e-05
+FBX version: 7400
+SM_W04_G01_Charter (47.24, 32.06, 4.44) 6016 1 4 True
+max mm 2.107342389479072e-05
+max mm 2.107342389479072e-05
+FBX version: 7400
+SM_W04_G01_Seal (5.34, 5.34, 9.32) 876 1 2 True
+max mm 2.63417798684884e-06
+max mm 2.63417798684884e-06
+00:21.610  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\G01\preview.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,53 @@
+00:04.141  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\steam_pipe\02_Final\SteamPipe_02.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_PipeBody.fbx'
+export finished in 0.0447 sec.
+PipeBody 5952 243052
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Flange.fbx'
+export finished in 0.1053 sec.
+Flange 12672 767260
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Elbow90.fbx'
+export finished in 0.0409 sec.
+Elbow90 5568 353084
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Valve.fbx'
+export finished in 0.0727 sec.
+Valve 8592 560044
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Stem.fbx'
+export finished in 0.0280 sec.
+Stem 2496 166412
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Handwheel.fbx'
+export finished in 0.0343 sec.
+Handwheel 3560 252668
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Bracket.fbx'
+export finished in 0.0399 sec.
+Bracket 4224 281724
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\steam_pipe\\02_Final\\FBX\\SM_Stand.fbx'
+export finished in 0.0198 sec.
+Stand 1692 104444
+Roundtrip PipeBody (0.6000000238418579, 0.6000000238418579, 3.0) (0.0, 0.0, 0.0) ['Copper']
+Roundtrip Flange (0.7599999904632568, 0.7599999904632568, 0.10000000149011612) (0.0, 0.0, 0.0) ['Seal', 'Steel', 'Bright', 'Brass']
+Roundtrip Elbow90 (1.4500000476837158, 0.6000000238418579, 1.4500000476837158) (0.0, 0.0, 0.0) ['Copper']
+Roundtrip Valve (0.8299999833106995, 1.2000000476837158, 1.1480000019073486) (0.0, 0.0, 0.0) ['Steel', 'Brass', 'Bright']
+Roundtrip Stem (0.08399999886751175, 0.08399999886751175, 0.38999998569488525) (0.0, 0.0, 0.0) ['Bright', 'Steel']
+Roundtrip Handwheel (0.6460000276565552, 0.6460000276565552, 0.11100000143051147) (0.0, 0.0, 0.0) ['Steel', 'Brass', 'Bright']
+Roundtrip Bracket (0.2639999985694885, 0.8379999995231628, 0.7279999852180481) (0.0, 0.0, 0.0) ['Steel', 'Brass', 'Bright']
+Roundtrip Stand (0.4320000112056732, 0.492000013589859, 0.7059999704360962) (0.0, 0.0, 0.0) ['Steel', 'Bright']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_PipeBody.fbx' took 21.37 ms
+FBX import of 'SM_Flange.fbx' took 59.96 ms
+FBX import of 'SM_Elbow90.fbx' took 22.23 ms
+FBX import of 'SM_Valve.fbx' took 42.57 ms
+FBX import of 'SM_Stem.fbx' took 16.37 ms
+FBX import of 'SM_Handwheel.fbx' took 23.92 ms
+FBX import of 'SM_Bracket.fbx' took 28.35 ms
+FBX import of 'SM_Stand.fbx' took 15.01 ms
+
+Blender quit

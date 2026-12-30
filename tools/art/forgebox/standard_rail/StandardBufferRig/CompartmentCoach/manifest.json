@@ -1,0 +1,324 @@
+{
+  "role": "Visual-only detachable buffer plunger/heads",
+  "source_body_unchanged": true,
+  "source_vertices": 8556,
+  "removed_cap_vertices": 288,
+  "heads": [
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_FrontLeft",
+      "pivot_m": [
+        10.36,
+        -0.925,
+        1.03
+      ],
+      "travel_axis": "X",
+      "outward_sign": 1,
+      "min_travel_m": 0,
+      "max_travel_m": 0.08,
+      "nominal_demo_travel_m": 0.065,
+      "original_cap_vertices": 48,
+      "original_rivet_vertices": 24
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_FrontRight",
+      "pivot_m": [
+        10.36,
+        0.925,
+        1.03
+      ],
+      "travel_axis": "X",
+      "outward_sign": 1,
+      "min_travel_m": 0,
+      "max_travel_m": 0.08,
+      "nominal_demo_travel_m": 0.065,
+      "original_cap_vertices": 48,
+      "original_rivet_vertices": 24
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_RearLeft",
+      "pivot_m": [
+        -10.36,
+        -0.925,
+        1.03
+      ],
+      "travel_axis": "X",
+      "outward_sign": -1,
+      "min_travel_m": 0,
+      "max_travel_m": 0.08,
+      "nominal_demo_travel_m": 0.065,
+      "original_cap_vertices": 48,
+      "original_rivet_vertices": 24
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_RearRight",
+      "pivot_m": [
+        -10.36,
+        0.925,
+        1.03
+      ],
+      "travel_axis": "X",
+      "outward_sign": -1,
+      "min_travel_m": 0,
+      "max_travel_m": 0.08,
+      "nominal_demo_travel_m": 0.065,
+      "original_cap_vertices": 48,
+      "original_rivet_vertices": 24
+    }
+  ],
+  "all_pivots_body_relative_m": true,
+  "travel_is_visual_only": true,
+  "asset": "StandardBufferRig/CompartmentCoach",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdCompartmentCoach_Body_BufferRig",
+      "file": "StandardBufferRig/CompartmentCoach/FBX/SM_StdCompartmentCoach_Body_BufferRig.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -10.36,
+          -1.606,
+          0.655
+        ],
+        [
+          10.36,
+          1.606,
+          4.05
+        ]
+      ],
+      "vertices": 8268,
+      "polygons": 5526,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel",
+        "WoodDark",
+        "MaroonEnamel",
+        "Brass",
+        "Glass",
+        "RedLamp",
+        "Leather"
+      ]
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_FrontLeft",
+      "file": "StandardBufferRig/CompartmentCoach/FBX/SM_StdCompartmentCoach_BufferHead_FrontLeft.fbx",
+      "pivot_m": [
+        10.36,
+        -0.925,
+        1.03
+      ],
+      "bounds_world_m": [
+        [
+          10.2,
+          -1.07,
+          0.885
+        ],
+        [
+          10.423,
+          -0.78,
+          1.175
+        ]
+      ],
+      "vertices": 112,
+      "polygons": 62,
+      "material_slots": [
+        "Steel",
+        "BlackIron"
+      ]
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_FrontRight",
+      "file": "StandardBufferRig/CompartmentCoach/FBX/SM_StdCompartmentCoach_BufferHead_FrontRight.fbx",
+      "pivot_m": [
+        10.36,
+        0.925,
+        1.03
+      ],
+      "bounds_world_m": [
+        [
+          10.2,
+          0.78,
+          0.885
+        ],
+        [
+          10.423,
+          1.07,
+          1.175
+        ]
+      ],
+      "vertices": 112,
+      "polygons": 62,
+      "material_slots": [
+        "Steel",
+        "BlackIron"
+      ]
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_RearLeft",
+      "file": "StandardBufferRig/CompartmentCoach/FBX/SM_StdCompartmentCoach_BufferHead_RearLeft.fbx",
+      "pivot_m": [
+        -10.36,
+        -0.925,
+        1.03
+      ],
+      "bounds_world_m": [
+        [
+          -10.423,
+          -1.07,
+          0.885
+        ],
+        [
+          -10.2,
+          -0.78,
+          1.175
+        ]
+      ],
+      "vertices": 112,
+      "polygons": 62,
+      "material_slots": [
+        "Steel",
+        "BlackIron"
+      ]
+    },
+    {
+      "name": "SM_StdCompartmentCoach_BufferHead_RearRight",
+      "file": "StandardBufferRig/CompartmentCoach/FBX/SM_StdCompartmentCoach_BufferHead_RearRight.fbx",
+      "pivot_m": [
+        -10.36,
+        0.925,
+        1.03
+      ],
+      "bounds_world_m": [
+        [
+          -10.423,
+          0.78,
+          0.885
+        ],
+        [
+          -10.2,
+          1.07,
+          1.175
+        ]
+      ],
+      "vertices": 112,
+      "polygons": 62,
+      "material_slots": [
+        "Steel",
+        "BlackIron"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    },
+    "MaroonEnamel": {
+      "base_srgb": [
+        0.34,
+        0.145,
+        0.12
+      ],
+      "metallic": 0.2,
+      "roughness": 0.45
+    },
+    "Leather": {
+      "base_srgb": [
+        0.23,
+        0.12,
+        0.075
+      ],
+      "metallic": 0,
+      "roughness": 0.47
+    },
+    "Glass": {
+      "base_srgb": [
+        0.34,
+        0.53,
+        0.55
+      ],
+      "metallic": 0.0,
+      "roughness": 0.13
+    },
+    "Lamp": {
+      "base_srgb": [
+        1,
+        0.77,
+        0.34
+      ],
+      "metallic": 0,
+      "roughness": 0.23
+    },
+    "RedLamp": {
+      "base_srgb": [
+        0.56,
+        0.075,
+        0.035
+      ],
+      "metallic": 0,
+      "roughness": 0.25
+    }
+  }
+}

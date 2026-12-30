@@ -1,0 +1,13 @@
+00:04.968  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\timber_bridge\02_Final\TimberBridge_02.blend"
+Crossing JointPost Steps [Vector((-4.084000110626221, 1.2000000476837158, 0.006000000052154064)), Vector((-3.9159998893737793, 1.2000000476837158, 0.006000000052154064)), Vector((-3.9159998893737793, 1.1982426643371582, 0.0017573591321706772))] [Vector((-4.00600004196167, 1.2000000476837158, -0.13350361585617065)), Vector((-4.00600004196167, 1.2000000476837158, 0.17270362377166748)), Vector((-4.001918792724609, 1.1982426643371582, 0.17546446621418))]
+Module penetrations [('JointPost', 'Steps')]
+Traceback (most recent call last):
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\timber_bridge\export.py", line 42, in <module>
+    print('Module penetrations',problems);assert not problems
+                                                 ^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'export.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

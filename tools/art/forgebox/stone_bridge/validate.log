@@ -1,0 +1,22 @@
+00:03.625  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\03_Final\StoneBridge_03.blend"
+Opening X, crown clear -6 5.103456993103027
+Opening X, crown clear 0 5.103456993103027
+Opening X, crown clear 6 5.103456993103027
+OK 11 unique 46 placed 175716 evaluated tris
+Crossing ArchSpan Abutment_01 (-8.345999717712402, -1.1416000127792358, -3.25) (-10.664000511169434, -0.7292308211326599, -3.252000093460083)
+Crossing ArchSpan_02 Abutment (8.993999481201172, -3.110790967941284, -1.50137460231781) (9.001999855041504, -3.1579999923706055, -1.5)
+Crossing Abutment Wing_02 (9.210797309875488, -3.424165964126587, -1.2430000305175781) (9.130208015441895, -3.6231324672698975, -1.024999976158142)
+Crossing Abutment Wing_03 (10.989999771118164, 3.563999891281128, -5.756999969482422) (9.91575813293457, 3.4444000720977783, -5.755000114440918)
+Crossing Abutment_01 Wing (-9.295859336853027, -3.223436117172241, 0.0) (-9.301849365234375, -3.228219747543335, -0.11960005760192871)
+Traceback (most recent call last):
+Crossing Abutment_01 Wing_01 (-8.034000396728516, 3.562000036239624, -6.019999980926514) (-9.757251739501953, 3.8102166652679443, -6.014599800109863)
+Module penetrations [('ArchSpan', 'Abutment_01'), ('ArchSpan_02', 'Abutment'), ('Abutment', 'Wing_02'), ('Abutment', 'Wing_03'), ('Abutment_01', 'Wing'), ('Abutment_01', 'Wing_01')]
+  File "E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\verify03.py", line 59, in <module>
+    print('Module penetrations',problems);assert not problems
+                                                 ^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'verify03.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

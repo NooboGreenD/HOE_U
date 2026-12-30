@@ -1,0 +1,12 @@
+{
+  "roundtrip": "PASS",
+  "bounds_error_m": 0.0,
+  "radius_m": 3.210000230200344,
+  "rim_clearance_m": 0.039999769799655915,
+  "UV0": true,
+  "pivot_m": [
+    0,
+    0,
+    0
+  ]
+}

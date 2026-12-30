@@ -1,0 +1,18 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\RiverAquaticPlants\build_aquatic_plants.py:11: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.diffuse_color=(*color,1.);m.use_nodes=True
+00:04.562  reports          | WARNING Path 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+00:04.562  reports          | WARNING Path 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\RiverAquaticPlants\\SM_RiverAquatic_Ribbon.fbx'
+export finished in 0.0099 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\RiverAquaticPlants\\SM_RiverAquatic_LeafClump.fbx'
+export finished in 0.0088 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\RiverAquaticPlants\\SM_RiverAquatic_CoarseReeds.fbx'
+export finished in 0.0085 sec.
+Info: Saved as "RiverAquaticPlants.blend"
+HOE RIVER AQUATIC SOURCE GENERATED ['SM_RiverAquatic_Ribbon', 'SM_RiverAquatic_LeafClump', 'SM_RiverAquatic_CoarseReeds']
+
+Blender quit

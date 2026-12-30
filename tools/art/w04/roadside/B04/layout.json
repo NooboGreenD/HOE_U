@@ -1,0 +1,52 @@
+[
+  {
+    "id": "BedA",
+    "mesh": "BedA",
+    "xyz_cm": [
+      -110,
+      35,
+      0
+    ],
+    "yaw_deg": 0
+  },
+  {
+    "id": "BedB",
+    "mesh": "BedB",
+    "xyz_cm": [
+      110,
+      35,
+      0
+    ],
+    "yaw_deg": 0
+  },
+  {
+    "id": "Chest",
+    "mesh": "Chest",
+    "xyz_cm": [
+      -110,
+      -100,
+      0
+    ],
+    "yaw_deg": 0
+  },
+  {
+    "id": "Chest.001",
+    "mesh": "Chest",
+    "xyz_cm": [
+      110,
+      -100,
+      0
+    ],
+    "yaw_deg": 0
+  },
+  {
+    "id": "Screen",
+    "mesh": "Screen",
+    "xyz_cm": [
+      0,
+      74,
+      0
+    ],
+    "yaw_deg": 90
+  }
+]

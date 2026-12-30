@@ -1,0 +1,155 @@
+{
+  "Body": {
+    "verts": 205542,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uv": [
+      "UVMap"
+    ],
+    "colors": [],
+    "slots": [
+      "iron",
+      "dark",
+      "edge",
+      "brass",
+      "rim",
+      "face",
+      "glass",
+      "copper",
+      "wood",
+      "seat",
+      "Journal",
+      "Oil"
+    ],
+    "collapsed": 30720,
+    "tris": 407412
+  },
+  "WheelFront": {
+    "verts": 19840,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uv": [
+      "UVMap"
+    ],
+    "colors": [],
+    "slots": [
+      "Track",
+      "Casting",
+      "Journal",
+      "Oil"
+    ],
+    "collapsed": 7680,
+    "tris": 39476
+  },
+  "WheelRear": {
+    "verts": 19840,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uv": [
+      "UVMap"
+    ],
+    "colors": [],
+    "slots": [
+      "Track",
+      "Casting",
+      "Journal",
+      "Oil"
+    ],
+    "collapsed": 7680,
+    "tris": 39476
+  },
+  "RodLeft": {
+    "verts": 736,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uv": [
+      "UVMap"
+    ],
+    "colors": [],
+    "slots": [
+      "Track",
+      "Journal"
+    ],
+    "collapsed": 0,
+    "tris": 1460
+  },
+  "RodRight": {
+    "verts": 736,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uv": [
+      "UVMap"
+    ],
+    "colors": [],
+    "slots": [
+      "Track",
+      "Journal"
+    ],
+    "collapsed": 0,
+    "tris": 1460
+  },
+  "Vein": {
+    "verts": 17112,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uv": [
+      "UVMap"
+    ],
+    "colors": [
+      "VeinFlex"
+    ],
+    "slots": [
+      "Vein_Living"
+    ],
+    "collapsed": 1020,
+    "tris": 33960
+  }
+}

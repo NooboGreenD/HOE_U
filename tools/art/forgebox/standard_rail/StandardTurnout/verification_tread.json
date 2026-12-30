@@ -1,0 +1,52 @@
+{
+  "straight": [
+    {
+      "side": -1,
+      "center_head_gap_spans": [],
+      "full_tread_gap_spans": [],
+      "samples": 1303
+    },
+    {
+      "side": 1,
+      "center_head_gap_spans": [
+        [
+          3.2417,
+          3.4817,
+          13
+        ],
+        [
+          20.5451,
+          20.8652,
+          17
+        ]
+      ],
+      "full_tread_gap_spans": [],
+      "samples": 1303
+    }
+  ],
+  "diverge": [
+    {
+      "side": -1,
+      "center_head_gap_spans": [
+        [
+          3.263,
+          3.4831,
+          12
+        ],
+        [
+          20.5335,
+          20.8537,
+          17
+        ]
+      ],
+      "full_tread_gap_spans": [],
+      "samples": 1309
+    },
+    {
+      "side": 1,
+      "center_head_gap_spans": [],
+      "full_tread_gap_spans": [],
+      "samples": 1296
+    }
+  ]
+}

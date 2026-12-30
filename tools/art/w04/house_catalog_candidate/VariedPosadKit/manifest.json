@@ -1,0 +1,759 @@
+{
+  "SM_W04_PosadCorner_C4": {
+    "footprint_m": [
+      9.2,
+      10.4
+    ],
+    "storeys": 3,
+    "party_side": "-X only",
+    "exposed_side": "+X",
+    "door_clear_m": [
+      1.1,
+      2.24
+    ],
+    "floor_z_m": [
+      0.2,
+      3.3,
+      6.4
+    ],
+    "roof": "front/rear gable ridge Y",
+    "facade_openings": [
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -2.75,
+          -1.6500000000000001,
+          0.2,
+          2.4400000000000004
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -0.78,
+          0.37999999999999995,
+          0.76,
+          2.2800000000000002
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          1.5,
+          2.66,
+          0.76,
+          2.2800000000000002
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -2.98,
+          -2.1199999999999997,
+          3.9299999999999997,
+          5.59
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -1.78,
+          -0.9200000000000002,
+          3.9299999999999997,
+          5.59
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          0.9299999999999999,
+          2.51,
+          3.97,
+          5.69
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -2.495,
+          -1.4649999999999999,
+          6.9,
+          8.36
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          0.755,
+          1.7850000000000001,
+          6.9,
+          8.36
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          2.465,
+          3.115,
+          7.03,
+          8.23
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          1.45,
+          2.55,
+          0.2,
+          2.4400000000000004
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          -2.79,
+          -1.6100000000000003,
+          0.74,
+          2.26
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          -3.2,
+          -2.0,
+          4.0249999999999995,
+          5.575
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          -0.58,
+          0.82,
+          4.0,
+          5.6
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          2.2800000000000002,
+          3.0,
+          4.04,
+          5.56
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          -1.65,
+          -0.15000000000000002,
+          7.01,
+          8.49
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          1.6,
+          2.7600000000000002,
+          7.005,
+          8.495
+        ]
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          -3.99,
+          -2.9699999999999998,
+          0.81,
+          2.29
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          -1.24,
+          -0.06000000000000005,
+          0.81,
+          2.29
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          2.17,
+          3.21,
+          0.8200000000000001,
+          2.2800000000000002
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          -3.41,
+          -2.29,
+          4.039999999999999,
+          5.66
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          -0.26,
+          0.62,
+          4.074999999999999,
+          5.625
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          2.23,
+          3.35,
+          4.029999999999999,
+          5.65
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          -3.0149999999999997,
+          -2.085,
+          7.175,
+          8.525
+        ],
+        "transform": "global Y=-local X"
+      },
+      {
+        "axis": "X",
+        "side": 1,
+        "box": [
+          1.38,
+          2.58,
+          7.109999999999999,
+          8.59
+        ],
+        "transform": "global Y=-local X"
+      }
+    ],
+    "stairs_openings": [
+      [
+        -4.119999999999999,
+        -2.8399999999999994,
+        -4.5600000000000005,
+        0.4199999999999993
+      ],
+      [
+        2.8399999999999994,
+        4.119999999999999,
+        -4.5600000000000005,
+        0.4199999999999993
+      ]
+    ],
+    "parts": [
+      {
+        "name": "SM_W04_PosadCorner_C4_Shell",
+        "file": "SM_W04_PosadCorner_C4_Shell.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -4.599999904632568,
+            -5.199999809265137,
+            0.0
+          ],
+          [
+            4.599999904632568,
+            5.199999809265137,
+            12.619999885559082
+          ]
+        ],
+        "material_slots": [
+          "W04_Ashlar",
+          "W04_Lime",
+          "W04_LimeWarm"
+        ],
+        "vertices": 1284,
+        "polygons": 964
+      },
+      {
+        "name": "SM_W04_PosadCorner_C4_Trim",
+        "file": "SM_W04_PosadCorner_C4_Trim.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -4.579999923706055,
+            -5.3979997634887695,
+            0.17000000178813934
+          ],
+          [
+            4.775000095367432,
+            5.715000152587891,
+            12.610507011413574
+          ]
+        ],
+        "material_slots": [
+          "W04_Ashlar",
+          "W04_OakDark",
+          "W04_Oak",
+          "W04_Iron",
+          "W04_Copper",
+          "W04_Lamp"
+        ],
+        "vertices": 3256,
+        "polygons": 2354
+      },
+      {
+        "name": "SM_W04_PosadCorner_C4_Glass",
+        "file": "SM_W04_PosadCorner_C4_Glass.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -3.1549999713897705,
+            -5.15500020980835,
+            0.7850000262260437
+          ],
+          [
+            4.554999828338623,
+            5.15500020980835,
+            8.545000076293945
+          ]
+        ],
+        "material_slots": [
+          "W04_Glass"
+        ],
+        "vertices": 176,
+        "polygons": 132
+      },
+      {
+        "name": "SM_W04_PosadCorner_C4_Roof",
+        "file": "SM_W04_PosadCorner_C4_Roof.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -4.599999904632568,
+            -5.46999979019165,
+            9.5
+          ],
+          [
+            4.599999904632568,
+            5.46999979019165,
+            13.765000343322754
+          ]
+        ],
+        "material_slots": [
+          "W04_OakDark",
+          "W04_Slate",
+          "W04_Ashlar"
+        ],
+        "vertices": 10008,
+        "polygons": 7492
+      },
+      {
+        "name": "SM_W04_PosadCorner_C4_FloorsStairs",
+        "file": "SM_W04_PosadCorner_C4_FloorsStairs.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -4.289999961853027,
+            -4.889999866485596,
+            -0.03999999910593033
+          ],
+          [
+            4.289999961853027,
+            4.889999866485596,
+            7.389595985412598
+          ]
+        ],
+        "material_slots": [
+          "W04_Oak",
+          "W04_OakDark"
+        ],
+        "vertices": 584,
+        "polygons": 438
+      },
+      {
+        "name": "SM_W04_PosadCorner_C4_DoorFront",
+        "file": "SM_W04_PosadCorner_C4_DoorFront.fbx",
+        "pivot_source_m": [
+          -2.7249999046325684,
+          5.114999771118164,
+          0.20000000298023224
+        ],
+        "bounds_local_m": [
+          [
+            0.0020000000949949026,
+            -0.0430000014603138,
+            -5.551115123125783e-17
+          ],
+          [
+            1.0479999780654907,
+            0.07999999821186066,
+            2.194999933242798
+          ]
+        ],
+        "material_slots": [
+          "W04_OakDark",
+          "W04_Iron",
+          "W04_Copper"
+        ],
+        "vertices": 256,
+        "polygons": 236
+      },
+      {
+        "name": "SM_W04_PosadCorner_C4_DoorRear",
+        "file": "SM_W04_PosadCorner_C4_DoorRear.fbx",
+        "pivot_source_m": [
+          1.475000023841858,
+          -5.114999771118164,
+          0.20000000298023224
+        ],
+        "bounds_local_m": [
+          [
+            0.0020000000949949026,
+            -0.07999999821186066,
+            -5.551115123125783e-17
+          ],
+          [
+            1.0479999780654907,
+            0.0430000014603138,
+            2.194999933242798
+          ]
+        ],
+        "material_slots": [
+          "W04_OakDark",
+          "W04_Iron",
+          "W04_Copper"
+        ],
+        "vertices": 256,
+        "polygons": 236
+      }
+    ],
+    "street_axis": "+Y source",
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "source_only": true
+  },
+  "SM_W04_PosadWorkshop_D5": {
+    "footprint_m": [
+      10.0,
+      10.0
+    ],
+    "storeys": "ground + storage loft; not dwelling",
+    "party_side": "both X",
+    "door_clear_m": [
+      1.1,
+      2.24
+    ],
+    "work_bays_clear_m": [
+      [
+        2.54,
+        2.63
+      ],
+      [
+        2.2,
+        2.43
+      ]
+    ],
+    "floor_z_m": [
+      0.2,
+      3.3
+    ],
+    "roof": "asymmetric catslide ridge X",
+    "facade_openings": [
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -3.79,
+          -1.25,
+          0.2,
+          2.83
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          -0.3800000000000001,
+          1.82,
+          0.2,
+          2.6300000000000003
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": 1,
+        "box": [
+          2.955,
+          4.005,
+          1.005,
+          2.355
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          2.25,
+          3.3499999999999996,
+          0.2,
+          2.4400000000000004
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          -3.885,
+          -2.415,
+          0.94,
+          2.36
+        ]
+      },
+      {
+        "axis": "Y",
+        "side": -1,
+        "box": [
+          -1.01,
+          -0.19,
+          0.9899999999999999,
+          2.31
+        ]
+      }
+    ],
+    "stairs_openings": [
+      "storage loft, partial platform only"
+    ],
+    "parts": [
+      {
+        "name": "SM_W04_PosadWorkshop_D5_Shell",
+        "file": "SM_W04_PosadWorkshop_D5_Shell.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -5.0,
+            -5.0,
+            0.0
+          ],
+          [
+            5.0,
+            5.0,
+            5.75
+          ]
+        ],
+        "material_slots": [
+          "W04_Ashlar",
+          "W04_LimeWarm"
+        ],
+        "vertices": 284,
+        "polygons": 212
+      },
+      {
+        "name": "SM_W04_PosadWorkshop_D5_Trim",
+        "file": "SM_W04_PosadWorkshop_D5_Trim.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -4.980000019073486,
+            -5.175000190734863,
+            0.1599999964237213
+          ],
+          [
+            4.980000019073486,
+            5.68614387512207,
+            4.050000190734863
+          ]
+        ],
+        "material_slots": [
+          "W04_Ashlar",
+          "W04_OakDark",
+          "W04_Oak",
+          "W04_Iron",
+          "W04_Copper",
+          "W04_Lamp"
+        ],
+        "vertices": 2016,
+        "polygons": 1492
+      },
+      {
+        "name": "SM_W04_PosadWorkshop_D5_Glass",
+        "file": "SM_W04_PosadWorkshop_D5_Glass.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -3.8399999141693115,
+            -4.954999923706055,
+            0.9850000143051147
+          ],
+          [
+            3.9600000381469727,
+            4.954999923706055,
+            2.315000057220459
+          ]
+        ],
+        "material_slots": [
+          "W04_Glass"
+        ],
+        "vertices": 24,
+        "polygons": 18
+      },
+      {
+        "name": "SM_W04_PosadWorkshop_D5_Roof",
+        "file": "SM_W04_PosadWorkshop_D5_Roof.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -5.0,
+            -5.260000228881836,
+            3.069999933242798
+          ],
+          [
+            5.0,
+            5.760000228881836,
+            6.559999942779541
+          ]
+        ],
+        "material_slots": [
+          "W04_OakDark",
+          "W04_Tile",
+          "W04_Slate",
+          "W04_Ashlar"
+        ],
+        "vertices": 9820,
+        "polygons": 7349
+      },
+      {
+        "name": "SM_W04_PosadWorkshop_D5_FloorsStairs",
+        "file": "SM_W04_PosadWorkshop_D5_FloorsStairs.fbx",
+        "pivot_source_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bounds_local_m": [
+          [
+            -4.690000057220459,
+            -4.690000057220459,
+            -0.03999999910593033
+          ],
+          [
+            4.695000171661377,
+            4.690000057220459,
+            4.289596080780029
+          ]
+        ],
+        "material_slots": [
+          "W04_OakDark",
+          "W04_Oak"
+        ],
+        "vertices": 320,
+        "polygons": 240
+      },
+      {
+        "name": "SM_W04_PosadWorkshop_D5_DoorRear",
+        "file": "SM_W04_PosadWorkshop_D5_DoorRear.fbx",
+        "pivot_source_m": [
+          2.2750000953674316,
+          -4.914999961853027,
+          0.20000000298023224
+        ],
+        "bounds_local_m": [
+          [
+            0.0020000000949949026,
+            -0.07999999821186066,
+            -5.551115123125783e-17
+          ],
+          [
+            1.0479999780654907,
+            0.0430000014603138,
+            2.194999933242798
+          ]
+        ],
+        "material_slots": [
+          "W04_OakDark",
+          "W04_Iron",
+          "W04_Copper"
+        ],
+        "vertices": 256,
+        "polygons": 236
+      }
+    ],
+    "street_axis": "+Y source",
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "source_only": true
+  }
+}

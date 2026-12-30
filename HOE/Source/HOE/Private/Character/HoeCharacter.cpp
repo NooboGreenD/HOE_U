@@ -1,4 +1,5 @@
 #include "Character/HoeCharacter.h"
+#include "World/HoeQuarryHoist.h"
 #include "Character/HoeBodyComponent.h"
 #include "HoeHUD.h"
 #include "Level/HoeLevelBootstrapSubsystem.h"
@@ -51,6 +52,9 @@
 #include "Economy/HoeTelegraphPost.h"
 #include "Interaction/HoeContractBoard.h"
 #include "Train/HoeDriverSeat.h"
+#include "HOERailVehiclePrototype.h"
+#include "HOERailTurnoutVisual.h"
+#include "HOERailTurntablePrototype.h"
 #include "Interaction/HoeBench.h"
 #include "World/HoeVessel.h"
 #include "Train/HoeTrainMap.h"
@@ -602,6 +606,16 @@ void AHoeCharacter::SetupProtoBindings(UEnhancedInputComponent* Input)
 
 void AHoeCharacter::OnMoveForward(const FInputActionValue& Value)
 {
+    if(AHOERailWagonPrototype::FindPassengerVehicle(this))return;
+    if (AHOERailVehiclePrototype::FindDriverVehicle(this))
+    {
+        const float Axis=Value.Get<float>();const double Now=GetWorld()->GetTimeSeconds();
+        if (FMath::Abs(Axis)>.5f&&Now>=NextNarrowRailNotchLocal)
+        {
+            NextNarrowRailNotchLocal=Now+.35;NarrowRailNotch(Axis>0.f?1:-1);
+        }
+        return;
+    }
 	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
 	{
 		Seat->HandleRegulatorInput(Value.Get<float>());
@@ -613,6 +627,8 @@ void AHoeCharacter::OnMoveForward(const FInputActionValue& Value)
 
 void AHoeCharacter::Jump()
 {
+    if(AHOERailWagonPrototype::FindPassengerVehicle(this))return;
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)){NarrowRailAux(1);return;}
 	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
 	{
 		Seat->HandleWhistleInput();
@@ -656,6 +672,7 @@ void AHoeCharacter::ApplyDriverView(const AHoeDriverSeat* Seat)
 
 void AHoeCharacter::OnMoveRight(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	RideInput.Y = Value.Get<float>();
 	AddMovementInput(GetActorRightVector(), Value.Get<float>());
 }
@@ -672,6 +689,7 @@ void AHoeCharacter::OnLookPitch(const FInputActionValue& Value)
 
 void AHoeCharacter::OnAttackLight(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	// В седле не дерутся: руки заняты поводом или рычагами (docs/43).
 	if (Mount)
 	{
@@ -682,6 +700,7 @@ void AHoeCharacter::OnAttackLight(const FInputActionValue& Value)
 
 void AHoeCharacter::OnAttackHeavy(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	if (Mount)
 	{
 		return;
@@ -691,6 +710,7 @@ void AHoeCharacter::OnAttackHeavy(const FInputActionValue& Value)
 
 void AHoeCharacter::OnBlockStart(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	if (Mount)
 	{
 		return;
@@ -716,6 +736,7 @@ void AHoeCharacter::OnBlockStop(const FInputActionValue& Value)
 
 void AHoeCharacter::OnCycleWeapon(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	if (Mount)
 	{
 		return;
@@ -741,6 +762,7 @@ void AHoeCharacter::OnCycleResonanceTool(const FInputActionValue& Value)
 
 void AHoeCharacter::OnUseResonanceTool(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	if (Mount)
 	{
 		return;
@@ -842,6 +864,7 @@ void AHoeCharacter::OnDebugSpawnGuardianBoss(const FInputActionValue& Value)
 
 void AHoeCharacter::OnParry(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	if (Mount)
 	{
 		return;
@@ -852,7 +875,7 @@ void AHoeCharacter::OnParry(const FInputActionValue& Value)
 void AHoeCharacter::OnDodge(const FInputActionValue& Value)
 {
 	const AHoeVessel* Vessel = AHoeVessel::FindUnder(this);
-	if (!Mount && !AHoeDriverSeat::FindUnder(this) && !AHoeBench::FindUnder(this) && !(Vessel && Vessel->IsFast()))
+	if (!Mount && !AHoeDriverSeat::FindUnder(this) && !AHOERailVehiclePrototype::FindDriverVehicle(this) && !AHOERailWagonPrototype::FindPassengerVehicle(this) && !AHoeBench::FindUnder(this) && !(Vessel && Vessel->IsFast()))
 	{
 		Combat->TryDodge(GetLastMovementInputVector());
 	}
@@ -895,6 +918,26 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 	{
 		return;
 	}
+    if(auto* Wagon=AHOERailWagonPrototype::FindPassengerVehicle(this)){NarrowRailPassenger(Wagon,3);return;}
+    if (auto* Vehicle=AHOERailVehiclePrototype::FindDriverVehicle(this))
+    {
+        NarrowRailInteract(Vehicle);return;
+    }
+    if (!Mount && Health && Health->IsAlive() && Hook && !Hook->IsActive())
+        if(auto* Vehicle=AHOERailVehiclePrototype::FindBoardingVehicle(this)){NarrowRailInteract(Vehicle);return;}
+    if(!Mount&&Health&&Health->IsAlive()&&Hook&&!Hook->IsActive())
+    {
+        AHOERailVehiclePrototype* Lead=nullptr;AHOERailWagonPrototype* Wagon=nullptr;bool bDetach=false;
+        if(AHOERailVehiclePrototype::FindCouplingTarget(this,Lead,Wagon,bDetach)){NarrowRailCouple(Lead,Wagon,bDetach);return;}
+        uint8 PassengerAction=0;if(AHOERailWagonPrototype::FindAccessTarget(this,Wagon,PassengerAction)){NarrowRailPassenger(Wagon,PassengerAction);return;}
+        if(auto* Lever=AHOERailTurnoutVisual::FindNearbyLever(this)){NarrowRailSwitch(Lever);return;}
+        if(auto* Table=AHOERailTurntablePrototype::FindNearbyConsole(this))
+        {
+            if(auto* PC=Cast<APlayerController>(Controller))
+                if(auto* Hud=PC->GetHUD<AHoeHUD>()){Hud->OpenRailConsole(Table);return;}
+        }
+    }
+
 
 	// Контекстное кольцо: ближайший интерактив в 3 м (диегетика без этикеток — docs/03 §9).
 	const UHoeInteractableRegistry* Registry = World->GetSubsystem<UHoeInteractableRegistry>();
@@ -912,7 +955,14 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 		// Стойка с выбором открывает страницу книги, действие выполнит её кнопка (docs/40).
 		const APlayerController* PC = Cast<APlayerController>(Controller);
 		AHoeHUD* Hud = PC ? PC->GetHUD<AHoeHUD>() : nullptr;
-		if (Hud && Hud->OpenStand(*Target))
+		if (AHoeQuarryControl* Lever = Cast<AHoeQuarryControl>(Target))
+        {
+            const uint8 Mode = PC && PC->IsInputKeyDown(EKeys::LeftAlt) ? 1 :
+                PC && PC->IsInputKeyDown(EKeys::LeftShift) ? 2 : 0;
+            ServerQuarry(Lever, Lever->Revision(), ++QuarrySerial, Mode);
+            return;
+        }
+        if (Hud && Hud->OpenStand(*Target))
 		{
 			return;
 		}
@@ -933,6 +983,179 @@ void AHoeCharacter::OnInteract(const FInputActionValue& Value)
 	}
 }
 
+void AHoeCharacter::NarrowRailInteract(AHOERailVehiclePrototype* Target)
+{
+    if(HasAuthority()){ServerNarrowRailInteract(Target);return;}
+    if(!IsLocallyControlled())return;
+    TWeakObjectPtr<AHOERailVehiclePrototype> Weak(Target);
+    // Dispatch on the normal pawn world tick (also works from editor test scripting, whose
+    // FEditorScriptExecutionGuard forces actor RPCs to execute locally).
+    GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,Weak]()
+    { if(IsLocallyControlled())ServerNarrowRailInteract(Weak.Get()); }));
+}
+void AHoeCharacter::NarrowRailNotch(int32 Delta)
+{
+    if(HasAuthority()){ServerNarrowRailNotch(Delta);return;}
+    if(IsLocallyControlled())GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,Delta]()
+    { if(IsLocallyControlled())ServerNarrowRailNotch(Delta); }));
+}
+void AHoeCharacter::NarrowRailAux(uint8 Action)
+{
+    if(HasAuthority()){ServerNarrowRailAux(Action);return;}
+    if(IsLocallyControlled())GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,Action]()
+    { if(IsLocallyControlled())ServerNarrowRailAux(Action); }));
+}
+void AHoeCharacter::NarrowRailPassenger(AHOERailWagonPrototype* Wagon,uint8 Action)
+{
+    if(HasAuthority()){ServerNarrowRailPassenger(Wagon,Action);return;}
+    if(!IsLocallyControlled())return;TWeakObjectPtr<AHOERailWagonPrototype> Weak(Wagon);
+    GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,Weak,Action]()
+    {if(IsLocallyControlled())ServerNarrowRailPassenger(Weak.Get(),Action);}));
+}
+void AHoeCharacter::ServerNarrowRailPassenger_Implementation(AHOERailWagonPrototype* Wagon,uint8 Action)
+{
+    if(!HasAuthority()||!Health||!Health->IsAlive()||Mount||!Hook||Hook->IsActive()||!IsValid(Wagon)||
+       !UHoeAntiCheatSubsystem::AdmitRpc(this,EHoeAcRpcChannel::Interact,TEXT("ServerNarrowRailPassenger")))return;
+    if(Wagon->RequestAccessAction(this,Action))
+    {
+        if(Action>=1&&Action<=3)UHoeAntiCheatSubsystem::NotifyLegalTeleport(this,TEXT("RailPassenger"));
+        NotifyActorToast(this,172,2.f,FColor::Green,TEXT("\u0413\u043e\u0442\u043e\u0432\u043e"));
+    }
+    else NotifyActorToast(this,172,2.f,FColor::Yellow,TEXT("\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435\u0441\u044c \u0438\u043b\u0438 \u043e\u0441\u0432\u043e\u0431\u043e\u0434\u0438\u0442\u0435 \u043f\u0440\u043e\u0445\u043e\u0434"));
+}
+void AHoeCharacter::NarrowRailCouple(AHOERailVehiclePrototype* Lead,AHOERailWagonPrototype* Wagon,bool bDetach)
+{
+    if(HasAuthority()){ServerNarrowRailCouple(Lead,Wagon,bDetach);return;}
+    if(!IsLocallyControlled())return;
+    TWeakObjectPtr<AHOERailVehiclePrototype> WeakLead(Lead);TWeakObjectPtr<AHOERailWagonPrototype> WeakWagon(Wagon);
+    GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,WeakLead,WeakWagon,bDetach]()
+    {if(IsLocallyControlled())ServerNarrowRailCouple(WeakLead.Get(),WeakWagon.Get(),bDetach);}));
+}
+void AHoeCharacter::ServerNarrowRailCouple_Implementation(AHOERailVehiclePrototype* Lead,AHOERailWagonPrototype* Wagon,bool bDetach)
+{
+    if(!HasAuthority()||!Health||!Health->IsAlive()||Mount||!Hook||Hook->IsActive()||!IsValid(Lead)||!IsValid(Wagon)||
+        !UHoeAntiCheatSubsystem::AdmitRpc(this,EHoeAcRpcChannel::Interact,TEXT("ServerNarrowRailCouple")))return;
+    const bool bOk=bDetach?Lead->RequestPlayerUncouple(this,Wagon):Lead->RequestPlayerCouple(this,Wagon);
+    NotifyActorToast(this,171,3.f,bOk?FColor::Green:FColor::Yellow,
+        bOk?(Lead->bStandardGaugeVehicle?(bDetach?TEXT("\u0412\u0430\u0433\u043e\u043d \u043e\u0442\u0446\u0435\u043f\u043b\u0451\u043d"):TEXT("\u0412\u0430\u0433\u043e\u043d \u043f\u0440\u0438\u0446\u0435\u043f\u043b\u0451\u043d")):
+        (bDetach?TEXT("\u0412\u0430\u0433\u043e\u043d\u0435\u0442\u043a\u0430 \u043e\u0442\u0446\u0435\u043f\u043b\u0435\u043d\u0430"):TEXT("\u0412\u0430\u0433\u043e\u043d\u0435\u0442\u043a\u0430 \u043f\u0440\u0438\u0446\u0435\u043f\u043b\u0435\u043d\u0430"))):
+        TEXT("\u0421\u0446\u0435\u043f\u043a\u0430 \u0437\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d\u0430"));
+}
+void AHoeCharacter::NarrowRailSwitch(AHOERailTurnoutVisual* Lever)
+{
+    if(HasAuthority()){ServerNarrowRailSwitch(Lever);return;}
+    if(!IsLocallyControlled())return;
+    TWeakObjectPtr<AHOERailTurnoutVisual> Weak(Lever);
+    GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,Weak]()
+    {if(IsLocallyControlled())ServerNarrowRailSwitch(Weak.Get());}));
+}
+void AHoeCharacter::NarrowRailTable(AHOERailTurntablePrototype* Table,int32 Index)
+{
+    if(HasAuthority()){ServerNarrowRailTable(Table,Index);return;}
+    if(!IsLocallyControlled())return;
+    TWeakObjectPtr<AHOERailTurntablePrototype> Weak(Table);
+    GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,Weak,Index]()
+    {if(IsLocallyControlled())ServerNarrowRailTable(Weak.Get(),Index);}));
+}
+void AHoeCharacter::ServerNarrowRailSwitch_Implementation(AHOERailTurnoutVisual* Lever)
+{
+    if(!HasAuthority()||!Health||!Health->IsAlive()||Mount||!Hook||Hook->IsActive()||!IsValid(Lever)||
+       !UHoeAntiCheatSubsystem::AdmitRpc(this,EHoeAcRpcChannel::Interact,TEXT("ServerNarrowRailSwitch")))return;
+    const bool bOk=Lever->RequestPlayerSwitch(this);
+    NotifyActorToast(this,172,3.f,bOk?FColor::Green:FColor::Yellow,bOk?
+        TEXT("\u0421\u0442\u0440\u0435\u043b\u043a\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0438\u0442\u0441\u044f"):
+        TEXT("\u0421\u0442\u0440\u0435\u043b\u043a\u0430 \u0437\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d\u0430"));
+}
+void AHoeCharacter::ServerNarrowRailTable_Implementation(AHOERailTurntablePrototype* Table,int32 Index)
+{
+    if(!HasAuthority()||!Health||!Health->IsAlive()||Mount||!Hook||Hook->IsActive()||!IsValid(Table)||
+       !UHoeAntiCheatSubsystem::AdmitRpc(this,EHoeAcRpcChannel::Interact,TEXT("ServerNarrowRailTable")))return;
+    const bool bOk=Table->RequestPlayerIndex(this,Index);
+    NotifyActorToast(this,173,3.f,bOk?FColor::Green:FColor::Yellow,bOk?
+        TEXT("\u041a\u0440\u0443\u0433 \u043f\u043e\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044f"):
+        TEXT("\u041f\u043e\u0432\u043e\u0440\u043e\u0442 \u0437\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d"));
+}
+FString AHoeCharacter::NarrowRailKeyLabel(int32 Action)const
+{
+    const UInputAction* A=nullptr;
+    switch(Action)
+    {
+        case 0:case 1:A=IA_MoveForward;break;
+        case 2:A=IA_DebugSpawnBotSwarm;break;
+        case 3:A=IA_Interact;break;
+        case 4:A=IA_Jump;break;
+        case 5:A=IA_DebugSpawnZones;break;
+        case 6:A=IA_DebugSpawnSurveyBeacon;break;
+        default:break;
+    }
+    const UInputMappingContext* Ctx=ImportedIMC?ImportedIMC.Get():ProtoIMC.Get();
+    if(A&&Ctx)
+        for(const auto& Mapping:Ctx->GetMappings())
+        {
+            if(Mapping.Action!=A)continue;
+            bool bNegate=false;
+            for(const auto& M:Mapping.Modifiers)if(M&&M->IsA<UInputModifierNegate>())bNegate=true;
+            if((Action==0&&bNegate)||(Action==1&&!bNegate))continue;
+            return Mapping.Key.GetDisplayName(false).ToString();
+        }
+    return TEXT("?");
+}
+void AHoeCharacter::ServerNarrowRailInteract_Implementation(AHOERailVehiclePrototype* Target)
+{
+    UE_LOG(LogHoeCharacter,Log,TEXT("HOE narrow server E authority=%d target=%s character=%s alive=%d attached=%s"),HasAuthority(),*GetNameSafe(Target),*GetName(),Health&&Health->IsAlive(),*GetNameSafe(GetAttachParentActor()));
+    if(!HasAuthority()||!IsValid(Target)||!Health||!Health->IsAlive()||Mount||!Hook||Hook->IsActive()||
+        !UHoeAntiCheatSubsystem::AdmitRpc(this,EHoeAcRpcChannel::Interact,TEXT("ServerNarrowRailInteract")))return;
+    if(Target!=AHOERailVehiclePrototype::FindDriverVehicle(this)&&!Target->CanBoardDriver(this))
+    {
+        UE_LOG(LogHoeCharacter,Warning,TEXT("HOE narrow E rejected: board range/pose"));return;
+    }
+    if(Target==AHOERailVehiclePrototype::FindDriverVehicle(this))
+    {
+        if(Target->RequestDriverExit(this))
+        {
+            UHoeAntiCheatSubsystem::NotifyLegalTeleport(this,TEXT("NarrowRailExit"));
+            NotifyActorToast(this,170,3.f,FColor::Green,TEXT("\u0412\u044b \u0432\u044b\u0448\u043b\u0438 \u0438\u0437 \u043f\u0430\u0440\u043e\u0432\u043e\u0437\u0430"));
+        }
+        else NotifyActorToast(this,170,3.f,FColor::Yellow,TEXT("\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u043f\u0430\u0440\u043e\u0432\u043e\u0437 \u0438 \u043e\u0441\u0432\u043e\u0431\u043e\u0434\u0438\u0442\u0435 \u0432\u044b\u0445\u043e\u0434"));
+    }
+    else if(Target->RequestDriverBoard(this))
+    {
+        bRifleAiming=false;Combat->ReleaseBlock();bSprinting=false;
+        UHoeAntiCheatSubsystem::NotifyLegalTeleport(this,TEXT("NarrowRailBoard"));
+        NotifyActorToast(this,170,5.f,FColor::Yellow,TEXT("W/S: \u0441\u0442\u0443\u043f\u0435\u043d\u0438 | B: \u0442\u043e\u0440\u043c\u043e\u0437 | V: \u043e\u0431\u0437\u043e\u0440 | E: \u0432\u044b\u0445\u043e\u0434 | Space: \u0441\u0432\u0438\u0441\u0442\u043e\u043a | L: \u0444\u043e\u043d\u0430\u0440\u044c"));
+    }
+}
+void AHoeCharacter::ServerNarrowRailNotch_Implementation(int32 Delta)
+{
+    if(HasAuthority()&&Health&&Health->IsAlive())
+        if(auto* Rail=AHOERailVehiclePrototype::FindDriverVehicle(this))Rail->RequestDriverNotch(this,Delta);
+}
+void AHoeCharacter::ServerNarrowRailAux_Implementation(uint8 Action)
+{
+    if(!HasAuthority()||!Health||!Health->IsAlive())return;
+    if(auto* Rail=AHOERailVehiclePrototype::FindDriverVehicle(this))
+    {
+        switch(Action)
+        {
+        case 0:Rail->RequestDriverBrake(this);break;
+        case 1:Rail->RequestDriverWhistle(this);break;
+        case 2:Rail->RequestDriverLantern(this);break;
+        default:break;
+        }
+    }
+}
+
+void AHoeCharacter::ServerQuarry_Implementation(AHoeInteractable* Target, uint32 Revision, uint32 Serial, uint8 Mode)
+{
+    if (Serial <= LastQuarrySerial || Mode > 2) return;
+    LastQuarrySerial = Serial;
+    if (AHoeQuarryControl* Lever = Cast<AHoeQuarryControl>(Target))
+    {
+        if (UHoeAntiCheatSubsystem::AdmitInteract(this, Lever))
+            Lever->Request(this, Revision, Mode);
+    }
+}
+
 void AHoeCharacter::ServerInteract_Implementation(AHoeInteractable* Target)
 {
 	// Спринт 29 / F4.4: частота интеракта и дистанция до цели (клиентский поиск — 300 см).
@@ -941,9 +1164,9 @@ void AHoeCharacter::ServerInteract_Implementation(AHoeInteractable* Target)
 		return;
 	}
 	// Валидация на сервере: цель существует и активна.
-	if (Target && Target->CanInteract(this))
-	{
-		Target->Interact(this);
+	if (Target && !Target->IsA<AHoeQuarryControl>() && Target->CanInteract(this))
+    {
+        Target->Interact(this);
 	}
 }
 
@@ -954,7 +1177,8 @@ void AHoeCharacter::ServerUseStand_Implementation(AHoeInteractable* Target, EHoe
 		return;
 	}
 
-	if (AHoeTrainMap* WallMap = Cast<AHoeTrainMap>(Target))
+	if (Target->IsA<AHoeQuarryControl>()) return;
+    if (AHoeTrainMap* WallMap = Cast<AHoeTrainMap>(Target))
 	{
 		WallMap->ChooseStation(this, Id.IsNone() ? FString() : Id.ToString());
 		return;
@@ -1080,6 +1304,7 @@ void AHoeCharacter::ServerDebugSpawn_Implementation(TSubclassOf<AActor> ActorCla
 
 void AHoeCharacter::OnShove(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	if (Mount)
 	{
 		return;
@@ -1130,6 +1355,8 @@ void AHoeCharacter::ServerCycleWeatherState_Implementation()
 
 void AHoeCharacter::OnDebugSpawnBotSwarm(const FInputActionValue& Value)
 {
+    if(AHOERailWagonPrototype::FindPassengerVehicle(this))return;
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)){NarrowRailAux(0);return;}
 	// Сеть: спавн роя ботов — сервер (нагрузочный тест зон, docs/05 §3).
 	SpawnDebugActorOrServer(AHoeBotSwarm::StaticClass(), 1400.0f, false);
 }
@@ -1378,6 +1605,22 @@ void AHoeCharacter::OnDebugSpawnBench(const FInputActionValue& Value)
 void AHoeCharacter::ClientNotifyCraftMessage_Implementation(const FString& Message, FColor Color)
 {
 	PushLocalHudToast(155, 3.5f, Color, Message);
+}
+
+void AHoeCharacter::GuildCreate(const FString& GuildTitle)
+{
+	if (IsLocallyControlled())
+	{
+		ServerGuildCreate(GuildTitle);
+	}
+}
+
+void AHoeCharacter::ServerGuildCreate_Implementation(const FString& GuildTitle)
+{
+	FString Reply = TEXT("Реестр цехов недоступен");
+	AHoeRegionEconomyManager* Registry = AHoeRegionEconomyManager::GetOrSpawn(GetWorld());
+	const bool bCreated = Registry && Registry->TryFoundGuild(this, GuildTitle, Reply);
+	ClientNotifyEconomyMessage(Reply, bCreated ? FColor::Green : FColor::Orange);
 }
 
 void AHoeCharacter::ClientNotifyEconomyMessage_Implementation(const FString& Message, FColor Color)
@@ -1668,6 +1911,8 @@ void AHoeCharacter::ServerTriggerManifestation_Implementation()
 
 void AHoeCharacter::OnDebugSpawnSurveyBeacon(const FInputActionValue& Value)
 {
+    if(AHOERailWagonPrototype::FindPassengerVehicle(this))return;
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)){NarrowRailAux(2);return;}
 	if (HasAuthority())
 	{
 		ServerDebugSpawnSurveyBeacon_Implementation();
@@ -2249,7 +2494,11 @@ void AHoeCharacter::ApplyLocalTactileImpulse(EHoeTactileImpulse Impulse, float I
 
 void AHoeCharacter::GetDesiredCameraBase(FVector& OutOffset, float& OutFov) const
 {
-	if (const AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
+    if (const auto* Rail=AHOERailVehiclePrototype::FindDriverVehicle(this))
+    {
+        OutOffset=Rail->GetDriverCameraOffset();OutFov=78.f;
+    }
+	else if (const AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
 	{
 		OutOffset = Seat->GetCameraOffset();
 		OutFov = 78.0f;
@@ -2364,6 +2613,8 @@ void AHoeCharacter::TickTactileCameraSpring()
 
 void AHoeCharacter::OnDebugSpawnZones(const FInputActionValue& Value)
 {
+    if(AHOERailWagonPrototype::FindPassengerVehicle(this))return;
+    if(auto* Rail=AHOERailVehiclePrototype::FindDriverVehicle(this)){Rail->ToggleDriverView(this);return;}
 	if (AHoeDriverSeat* Seat = AHoeDriverSeat::FindUnder(this))
 	{
 		Seat->ToggleView();
@@ -2426,6 +2677,11 @@ void AHoeCharacter::HandleDied()
 		return;
 	}
 
+    if(auto* Rail=AHOERailVehiclePrototype::FindDriverVehicle(this))
+    {
+        Rail->ForceDriverRelease(this);UHoeAntiCheatSubsystem::NotifyLegalTeleport(this,TEXT("NarrowRailDeath"));
+    }
+    if(auto* Wagon=AHOERailWagonPrototype::FindPassengerVehicle(this)){Wagon->ForcePassengerRelease(this);UHoeAntiCheatSubsystem::NotifyLegalTeleport(this,TEXT("RailPassengerDeath"));}
 	if (Mount)
 	{
 		Mount->Release();
@@ -2465,6 +2721,7 @@ void AHoeCharacter::Respawn()
 
 void AHoeCharacter::OnSprintStart(const FInputActionValue& Value)
 {
+    if(AHOERailVehiclePrototype::FindDriverVehicle(this)||AHOERailWagonPrototype::FindPassengerVehicle(this))return;
 	bSprinting = true;
 	ApplyCameraAimState();
 	if (!HasAuthority())

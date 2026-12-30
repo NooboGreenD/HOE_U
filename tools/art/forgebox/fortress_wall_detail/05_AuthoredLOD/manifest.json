@@ -1,0 +1,518 @@
+{
+  "Parapet610_StraightA": {
+    "original": {
+      "vertices": 3776,
+      "triangles": 7080,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": null,
+      "max_edge_x_m": null,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48
+    },
+    "original_fbx_sha256": "df1f7ff5976061ad6244e632b85aa32be93bdea9a191e011a7ce650b0fcf7860",
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "1": {
+      "vertices": 2144,
+      "triangles": 3816,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": null,
+      "max_edge_x_m": null,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 53.9,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_StraightA_LOD1.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    },
+    "2": {
+      "vertices": 1328,
+      "triangles": 2184,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": null,
+      "max_edge_x_m": null,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 30.85,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_StraightA_LOD2.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    }
+  },
+  "Parapet610_StraightB": {
+    "original": {
+      "vertices": 3904,
+      "triangles": 7320,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": null,
+      "max_edge_x_m": null,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48
+    },
+    "original_fbx_sha256": "6f7f44d4e079f5a6fde7b4f0e26d5a3c0358a921aa1c5358f3b83774ceefa6c7",
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "1": {
+      "vertices": 2208,
+      "triangles": 3928,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": null,
+      "max_edge_x_m": null,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 53.66,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_StraightB_LOD1.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    },
+    "2": {
+      "vertices": 1360,
+      "triangles": 2232,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": null,
+      "max_edge_x_m": null,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 30.49,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_StraightB_LOD2.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    }
+  },
+  "Parapet610_CurveA": {
+    "original": {
+      "vertices": 5924,
+      "triangles": 11376,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": 24,
+      "max_edge_x_m": 0.254166841506958,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48
+    },
+    "original_fbx_sha256": "4ca44ce9257dde2d493eee1a62691c6cb3707aea98a20eced5853ea97859f42d",
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "1": {
+      "vertices": 3336,
+      "triangles": 6200,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": 24,
+      "max_edge_x_m": 0.254166841506958,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 54.5,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_CurveA_LOD1.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    },
+    "2": {
+      "vertices": 2520,
+      "triangles": 4568,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": 24,
+      "max_edge_x_m": 0.254166841506958,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 40.15,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_CurveA_LOD2.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    }
+  },
+  "Parapet610_CurveB": {
+    "original": {
+      "vertices": 6016,
+      "triangles": 11544,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": 24,
+      "max_edge_x_m": 0.254166841506958,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48
+    },
+    "original_fbx_sha256": "581be3ce6688cdf3dee15c8d41432948299c307b4aa1a6cf36ade81f6b36b488",
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "1": {
+      "vertices": 3380,
+      "triangles": 6272,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": 24,
+      "max_edge_x_m": 0.254166841506958,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 54.33,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_CurveB_LOD1.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    },
+    "2": {
+      "vertices": 2532,
+      "triangles": 4576,
+      "bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "material_slots": [
+        "Dress",
+        "Crown"
+      ],
+      "UV0": "nondegenerate",
+      "sections": 24,
+      "max_edge_x_m": 0.254166841506958,
+      "merlons": 10,
+      "deck_clear_width_m": 6.48,
+      "retain_percent": 39.64,
+      "end_boundary_vertices_identical": true,
+      "fbx": "FBX/SM_Parapet610_CurveB_LOD2.fbx",
+      "roundtrip": "PASS",
+      "roundtrip_bounds_m": [
+        [
+          -3.049999952316284,
+          -3.8399999141693115,
+          0.0
+        ],
+        [
+          3.049999952316284,
+          3.8399999141693115,
+          1.600000023841858
+        ]
+      ],
+      "roundtrip_bound_max_error_m": 0.0,
+      "roundtrip_origin_m": [
+        0,
+        0,
+        0
+      ],
+      "roundtrip_end_plane_vertices_identical": true
+    }
+  }
+}

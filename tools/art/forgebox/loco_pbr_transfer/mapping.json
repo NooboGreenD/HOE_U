@@ -1,0 +1,654 @@
+{
+  "parts": {
+    "Body": {
+      "path": "FBX/SM_Loco07_Body_UV.fbx",
+      "slots": [
+        "iron",
+        "dark",
+        "edge",
+        "brass",
+        "rim",
+        "face",
+        "glass",
+        "copper",
+        "wood",
+        "seat",
+        "Journal",
+        "Oil"
+      ],
+      "pivot_ue_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "pivot_blender_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_m": [
+        [
+          -2.256999969482422,
+          2.256999969482422
+        ],
+        [
+          -1.0037884712219238,
+          0.8759999871253967
+        ],
+        [
+          0.2685000002384186,
+          2.7699999809265137
+        ]
+      ],
+      "verified": {
+        "verts": 205542,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "uv": [
+          "UVMap"
+        ],
+        "colors": [],
+        "slots": [
+          "iron",
+          "dark",
+          "edge",
+          "brass",
+          "rim",
+          "face",
+          "glass",
+          "copper",
+          "wood",
+          "seat",
+          "Journal",
+          "Oil"
+        ],
+        "collapsed": 0,
+        "tris": 407412
+      },
+      "max_position_error_m": 0.0,
+      "uv_per_m": 1,
+      "per_slot": [
+        {
+          "index": 0,
+          "slot": "iron",
+          "UV0_scale": 1.45
+        },
+        {
+          "index": 1,
+          "slot": "dark",
+          "UV0_scale": 1.6
+        },
+        {
+          "index": 2,
+          "slot": "edge",
+          "UV0_scale": 2.0
+        },
+        {
+          "index": 3,
+          "slot": "brass",
+          "UV0_scale": 2.2
+        },
+        {
+          "index": 4,
+          "slot": "rim",
+          "UV0_scale": 2.45
+        },
+        {
+          "index": 5,
+          "slot": "face",
+          "UV0_scale": null
+        },
+        {
+          "index": 6,
+          "slot": "glass",
+          "UV0_scale": null
+        },
+        {
+          "index": 7,
+          "slot": "copper",
+          "UV0_scale": 1.85
+        },
+        {
+          "index": 8,
+          "slot": "wood",
+          "UV0_scale": 1.5
+        },
+        {
+          "index": 9,
+          "slot": "seat",
+          "UV0_scale": 3.5
+        },
+        {
+          "index": 10,
+          "slot": "Journal",
+          "UV0_scale": 3.3
+        },
+        {
+          "index": 11,
+          "slot": "Oil",
+          "UV0_scale": 3.5
+        }
+      ]
+    },
+    "WheelFront": {
+      "path": "FBX/SM_Loco07_WheelFront_UV.fbx",
+      "slots": [
+        "Track",
+        "Casting",
+        "Journal",
+        "Oil"
+      ],
+      "pivot_ue_cm": [
+        -107.09999799728394,
+        -0.0,
+        47.90000021457672
+      ],
+      "pivot_blender_m": [
+        -1.0709999799728394,
+        0.0,
+        0.4790000021457672
+      ],
+      "bounds_m": [
+        [
+          -0.5040000081062317,
+          0.5040000081062317
+        ],
+        [
+          -0.7804999947547913,
+          0.7804999947547913
+        ],
+        [
+          -0.5040000081062317,
+          0.5040000081062317
+        ]
+      ],
+      "verified": {
+        "verts": 19840,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "uv": [
+          "UVMap"
+        ],
+        "colors": [],
+        "slots": [
+          "Track",
+          "Casting",
+          "Journal",
+          "Oil"
+        ],
+        "collapsed": 0,
+        "tris": 39476
+      },
+      "max_position_error_m": 0.0,
+      "uv_per_m": 1,
+      "per_slot": [
+        {
+          "index": 0,
+          "slot": "Track",
+          "UV0_scale": 2.4
+        },
+        {
+          "index": 1,
+          "slot": "Casting",
+          "UV0_scale": 2.0
+        },
+        {
+          "index": 2,
+          "slot": "Journal",
+          "UV0_scale": 3.3
+        },
+        {
+          "index": 3,
+          "slot": "Oil",
+          "UV0_scale": 3.5
+        }
+      ]
+    },
+    "WheelRear": {
+      "path": "FBX/SM_Loco07_WheelRear_UV.fbx",
+      "slots": [
+        "Track",
+        "Casting",
+        "Journal",
+        "Oil"
+      ],
+      "pivot_ue_cm": [
+        38.999998569488525,
+        -0.0,
+        47.90000021457672
+      ],
+      "pivot_blender_m": [
+        0.38999998569488525,
+        0.0,
+        0.4790000021457672
+      ],
+      "bounds_m": [
+        [
+          -0.5040000081062317,
+          0.5040000081062317
+        ],
+        [
+          -0.7804999947547913,
+          0.7804999947547913
+        ],
+        [
+          -0.5040000081062317,
+          0.5040000081062317
+        ]
+      ],
+      "verified": {
+        "verts": 19840,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "uv": [
+          "UVMap"
+        ],
+        "colors": [],
+        "slots": [
+          "Track",
+          "Casting",
+          "Journal",
+          "Oil"
+        ],
+        "collapsed": 0,
+        "tris": 39476
+      },
+      "max_position_error_m": 0.0,
+      "uv_per_m": 1,
+      "per_slot": [
+        {
+          "index": 0,
+          "slot": "Track",
+          "UV0_scale": 2.4
+        },
+        {
+          "index": 1,
+          "slot": "Casting",
+          "UV0_scale": 2.0
+        },
+        {
+          "index": 2,
+          "slot": "Journal",
+          "UV0_scale": 3.3
+        },
+        {
+          "index": 3,
+          "slot": "Oil",
+          "UV0_scale": 3.5
+        }
+      ]
+    },
+    "RodLeft": {
+      "path": "../rigid_preview_export/SM_Forgebox_Loco07_Preview_RodLeft.fbx",
+      "slots": [
+        "Track",
+        "Journal"
+      ],
+      "pivot_ue_cm": [
+        -89.70000147819519,
+        69.30000185966492,
+        47.90000021457672
+      ],
+      "pivot_blender_m": [
+        -0.8970000147819519,
+        -0.6930000185966492,
+        0.4790000021457672
+      ],
+      "bounds_m": [
+        [
+          -0.09300002455711365,
+          1.5540000200271606
+        ],
+        [
+          -0.05050002038478851,
+          0.05050002038478851
+        ],
+        [
+          -0.09300001710653305,
+          0.09300001710653305
+        ]
+      ],
+      "uv_per_m": 2.547053813934326,
+      "per_slot": [
+        {
+          "index": 0,
+          "slot": "Track",
+          "UV0_scale": 0.942265
+        },
+        {
+          "index": 1,
+          "slot": "Journal",
+          "UV0_scale": 1.295615
+        }
+      ]
+    },
+    "RodRight": {
+      "path": "../rigid_preview_export/SM_Forgebox_Loco07_Preview_RodRight.fbx",
+      "slots": [
+        "Track",
+        "Journal"
+      ],
+      "pivot_ue_cm": [
+        -89.70000147819519,
+        -69.30000185966492,
+        47.90000021457672
+      ],
+      "pivot_blender_m": [
+        -0.8970000147819519,
+        0.6930000185966492,
+        0.4790000021457672
+      ],
+      "bounds_m": [
+        [
+          -0.09300002455711365,
+          1.5540000200271606
+        ],
+        [
+          -0.05050002038478851,
+          0.05050002038478851
+        ],
+        [
+          -0.09300001710653305,
+          0.09300001710653305
+        ]
+      ],
+      "uv_per_m": 2.547053813934326,
+      "per_slot": [
+        {
+          "index": 0,
+          "slot": "Track",
+          "UV0_scale": 0.942265
+        },
+        {
+          "index": 1,
+          "slot": "Journal",
+          "UV0_scale": 1.295615
+        }
+      ]
+    },
+    "Vein": {
+      "path": "../rigid_preview_export/SM_Forgebox_Loco07_Preview_Vein.fbx",
+      "slots": [
+        "Vein_Living"
+      ],
+      "pivot_ue_cm": [
+        15.399999916553497,
+        66.60000085830688,
+        129.99999523162842
+      ],
+      "pivot_blender_m": [
+        0.15399999916553497,
+        -0.6660000085830688,
+        1.2999999523162842
+      ],
+      "bounds_m": [
+        [
+          -0.2020643651485443,
+          0.2347932755947113
+        ],
+        [
+          -0.19001108407974243,
+          0.1856578141450882
+        ],
+        [
+          -0.012018098495900631,
+          1.016730785369873
+        ]
+      ],
+      "per_slot": [
+        {
+          "index": 0,
+          "slot": "Vein_Living",
+          "UV0_scale": null
+        }
+      ]
+    }
+  },
+  "families": {
+    "Forge": {
+      "BaseColor": "Maps/Forge_BaseColor.png",
+      "NormalDX": "Maps/Forge_NormalDX.png",
+      "ORM": "Maps/Forge_ORM.png"
+    },
+    "Burnish": {
+      "BaseColor": "Maps/Burnish_BaseColor.png",
+      "NormalDX": "Maps/Burnish_NormalDX.png",
+      "ORM": "Maps/Burnish_ORM.png"
+    },
+    "Brass": {
+      "BaseColor": "Maps/Brass_BaseColor.png",
+      "NormalDX": "Maps/Brass_NormalDX.png",
+      "ORM": "Maps/Brass_ORM.png"
+    },
+    "Copper": {
+      "BaseColor": "Maps/Copper_BaseColor.png",
+      "NormalDX": "Maps/Copper_NormalDX.png",
+      "ORM": "Maps/Copper_ORM.png"
+    },
+    "Oak": {
+      "BaseColor": "Maps/Oak_BaseColor.png",
+      "NormalDX": "Maps/Oak_NormalDX.png",
+      "ORM": "Maps/Oak_ORM.png"
+    },
+    "Hide": {
+      "BaseColor": "Maps/Hide_BaseColor.png",
+      "NormalDX": "Maps/Hide_NormalDX.png",
+      "ORM": "Maps/Hide_ORM.png"
+    }
+  },
+  "slots": {
+    "iron": {
+      "family": "Forge",
+      "UV0_scale": 1.45,
+      "tint_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness_add": 0.0,
+      "metallic_multiplier": 1.0
+    },
+    "dark": {
+      "family": "Forge",
+      "UV0_scale": 1.6,
+      "tint_linear": [
+        0.37,
+        0.35,
+        0.36
+      ],
+      "roughness_add": 0.068,
+      "metallic_multiplier": 1.0
+    },
+    "edge": {
+      "family": "Forge",
+      "UV0_scale": 2,
+      "tint_linear": [
+        1.45,
+        1.42,
+        1.32
+      ],
+      "roughness_add": -0.044,
+      "metallic_multiplier": 1.0
+    },
+    "Casting": {
+      "family": "Forge",
+      "UV0_scale": 2,
+      "tint_linear": [
+        0.87,
+        0.88,
+        0.89
+      ],
+      "roughness_add": -0.021,
+      "metallic_multiplier": 1.0
+    },
+    "rim": {
+      "family": "Burnish",
+      "UV0_scale": 2.45,
+      "tint_linear": [
+        0.62,
+        0.55,
+        0.49
+      ],
+      "roughness_add": 0.115,
+      "metallic_multiplier": 1.0
+    },
+    "Track": {
+      "family": "Burnish",
+      "UV0_scale": 2.4,
+      "tint_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness_add": 0.0,
+      "metallic_multiplier": 1.0
+    },
+    "Journal": {
+      "family": "Burnish",
+      "UV0_scale": 3.3,
+      "tint_linear": [
+        0.62,
+        0.61,
+        0.58
+      ],
+      "roughness_add": -0.03,
+      "metallic_multiplier": 1.0
+    },
+    "Oil": {
+      "family": "Burnish",
+      "UV0_scale": 3.5,
+      "tint_linear": [
+        0.135,
+        0.089,
+        0.055
+      ],
+      "roughness_add": -0.08,
+      "metallic_multiplier": 0.49
+    },
+    "brass": {
+      "family": "Brass",
+      "UV0_scale": 2.2,
+      "tint_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness_add": 0.0,
+      "metallic_multiplier": 1.0
+    },
+    "copper": {
+      "family": "Copper",
+      "UV0_scale": 1.85,
+      "tint_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness_add": 0.0,
+      "metallic_multiplier": 1.0
+    },
+    "wood": {
+      "family": "Oak",
+      "UV0_scale": 1.5,
+      "tint_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness_add": 0.0,
+      "metallic_multiplier": 1.0
+    },
+    "seat": {
+      "family": "Hide",
+      "UV0_scale": 3.5,
+      "tint_linear": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "roughness_add": 0.0,
+      "metallic_multiplier": 1.0
+    },
+    "face": {
+      "color_linear": [
+        0.828,
+        0.708,
+        0.453
+      ],
+      "roughness": 0.49,
+      "metallic": 0
+    },
+    "glass": {
+      "model": "Thin Translucent",
+      "tint_linear": [
+        0.051,
+        0.239,
+        0.316
+      ],
+      "opacity": 0.19,
+      "roughness": 0.124,
+      "metallic": 0,
+      "ior": 1.5
+    },
+    "Vein_Living": {
+      "source": "Vein/Vein_Living.blend",
+      "vertex_color": "VeinFlex",
+      "channels": [
+        "bend",
+        "phase",
+        "emission"
+      ],
+      "base_ramp_linear": [
+        [
+          0,
+          0.003,
+          0.009,
+          0.012
+        ],
+        [
+          0.36,
+          0.009,
+          0.095,
+          0.086
+        ],
+        [
+          1,
+          0.08,
+          0.56,
+          0.47
+        ]
+      ],
+      "emissive_linear": [
+        0.025,
+        0.83,
+        1
+      ],
+      "intensity": "B^2.65 * (0.22 + 4.5 * EngineLoad)",
+      "EngineLoad": 0.42
+    }
+  }
+}

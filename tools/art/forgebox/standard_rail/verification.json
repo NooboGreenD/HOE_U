@@ -1,0 +1,1724 @@
+{
+  "pass": true,
+  "assets": {
+    "Locomotive_232": {
+      "pass": true,
+      "part_count": 18,
+      "fbx_count": 18,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdLoco_232_Driver_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdLoco_232_Driver_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdLoco_232_Driver_3",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdLoco_232_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdLoco_232_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdLoco_232_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdLoco_232_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [
+        {
+          "y_m": -1.87,
+          "hits": []
+        },
+        {
+          "y_m": -1.748,
+          "hits": []
+        },
+        {
+          "y_m": -1.626,
+          "hits": []
+        },
+        {
+          "y_m": -1.504,
+          "hits": []
+        },
+        {
+          "y_m": -1.382,
+          "hits": []
+        },
+        {
+          "y_m": -1.26,
+          "hits": []
+        },
+        {
+          "y_m": -1.138,
+          "hits": []
+        },
+        {
+          "y_m": -1.016,
+          "hits": []
+        },
+        {
+          "y_m": -0.894,
+          "hits": []
+        },
+        {
+          "y_m": -0.772,
+          "hits": []
+        },
+        {
+          "y_m": -0.65,
+          "hits": []
+        },
+        {
+          "y_m": -0.528,
+          "hits": []
+        },
+        {
+          "y_m": -0.406,
+          "hits": []
+        },
+        {
+          "y_m": -0.284,
+          "hits": []
+        }
+      ],
+      "part_bounds_max_error_m": 5e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdLoco_232_Body",
+          "bounds_error_m": 1e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "85fe5aaaa73ad3859e9e2bddde313fb580659013174e26817416ab7d7848ef67"
+        },
+        {
+          "part": "SM_StdLoco_232_EntryGate_Left",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "7459c45f4fb6ed5c8d348d17a1464e6b4e10584de6ce370485423333a76c4013"
+        },
+        {
+          "part": "SM_StdLoco_232_EntryGate_Right",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "41a9cb0b0ac44ef79575330306f4020599179aa554af15ec90fc9a208631b26c"
+        },
+        {
+          "part": "SM_StdLoco_232_Driver_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "19671269a153d934b8ff49bf25d465acd8f64da06bfcf912f38919a120fe7ab5"
+        },
+        {
+          "part": "SM_StdLoco_232_Driver_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "1011b56bb019bab4c49948745134890030546c39416256c6d46e65939d49a865"
+        },
+        {
+          "part": "SM_StdLoco_232_Driver_3",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "00c73727ae03fffeb9ceada706429b923e5d53d76278421d554019eac4a3aec4"
+        },
+        {
+          "part": "SM_StdLoco_232_Bogie_Front",
+          "bounds_error_m": 3e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "d7915b206cfb07b7e80374b29cc8a70689746ffe50d2b97313ab0804b4915f8c"
+        },
+        {
+          "part": "SM_StdLoco_232_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "bbb631a76de442d1615b212b20beff6a92c4f2118eed2be7500122f69a27bf4d"
+        },
+        {
+          "part": "SM_StdLoco_232_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "a5d57265ab2baaae1d03cbbe2685ba89e2597e49f9a4dde7dca680381bc34163"
+        },
+        {
+          "part": "SM_StdLoco_232_Bogie_Rear",
+          "bounds_error_m": 3e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "806801bc6eb750bae375aeebb9a7e92e929b54d031081b7ed9ee29d438c27b66"
+        },
+        {
+          "part": "SM_StdLoco_232_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "7b7161d7d58fedc8352622aaac17f284c0ce9c6ac5fb122fc9f6439dc30ee568"
+        },
+        {
+          "part": "SM_StdLoco_232_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "c64b69d029fad4355d27e345c40d5c5010c50dc00aa6401c226d0ebadfcadcf8"
+        },
+        {
+          "part": "SM_StdLoco_232_Rod_Left",
+          "bounds_error_m": 5e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0c6f413cfa91ca820b6f340889af54b64d32839efecfd7802c542dc5afcc83c6"
+        },
+        {
+          "part": "SM_StdLoco_232_ConnectingRod_Left",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "1f59b1b51028d5d884e69723e55422c7f3f928a4ab030901abc45bcfc0d896ea"
+        },
+        {
+          "part": "SM_StdLoco_232_Rod_Right",
+          "bounds_error_m": 5e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "2cff260b18166c2fd83f3b4e18189b006479863e65c2de53efffe23e1c301a64"
+        },
+        {
+          "part": "SM_StdLoco_232_ConnectingRod_Right",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "ace0dd9b1de5f5ee26b5dd66e25c18b0496f415d71c119f750ff37cd6af1b230"
+        },
+        {
+          "part": "SM_StdLoco_232_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "2d992f8b6b479d82cf837faa96c60cc057370572d4698775d7875aca5e200c8b"
+        },
+        {
+          "part": "SM_StdLoco_232_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "d55f42557bce6cc82b2d07f07b6476d8af98cc490ccb1cea5543515b5883c1a9"
+        }
+      ]
+    },
+    "Tender": {
+      "pass": true,
+      "part_count": 9,
+      "fbx_count": 9,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdTender_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdTender_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdTender_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdTender_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 1e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdTender_Body",
+          "bounds_error_m": 1e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "a9d718e7bc8260ae01d3fed1528de5aedf9b0c3973c8262b2a8475c6aaed2c22"
+        },
+        {
+          "part": "SM_StdTender_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "a6de1782e716e3c147a317e86dd0daaa436c35c58cae4fd4ae34e81e5ce61848"
+        },
+        {
+          "part": "SM_StdTender_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "9d0e58452e07129e8e48a611f2bd0259b4499bcd2bfcdcebe3802f0cd4f816e0"
+        },
+        {
+          "part": "SM_StdTender_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "4cafb9f588e16c39e4b075ecf90baeebf1fe73263a77f6e993bdbf3563af7d1e"
+        },
+        {
+          "part": "SM_StdTender_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "5156961f57999cbda4bfed443b47e02dbecacac49c91f5d1c52eecde36c1f5b2"
+        },
+        {
+          "part": "SM_StdTender_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "dc8c77929cbb2be787b40482acd092502c24dc977431d4b28093c03b3590fd58"
+        },
+        {
+          "part": "SM_StdTender_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "855c8c70d7b8d590a747074d3482ca1f909b8c43d87bb834a3516971db0e4ae2"
+        },
+        {
+          "part": "SM_StdTender_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "75ead454fd2884652726006f79b1c13f84863c006eac8f7a661e3a6868f8e247"
+        },
+        {
+          "part": "SM_StdTender_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "64f703ae0499f44ab9b7831e642d2cd72ee497a2d59352ec9de3007587556f2f"
+        }
+      ]
+    },
+    "DayCoach": {
+      "pass": true,
+      "part_count": 14,
+      "fbx_count": 14,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdDayCoach_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdDayCoach_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdDayCoach_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdDayCoach_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 2e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdDayCoach_Body",
+          "bounds_error_m": 2e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "ffa0e4e8a19cce72269c38efa05dc7888a93bdef3a5556e5eeb091b943036bd3"
+        },
+        {
+          "part": "SM_StdDayCoach_Roof",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "cf5001f6977d8ca866349a461eeccc6df180a404ca3c2a879ba9d7f7cea91782"
+        },
+        {
+          "part": "SM_StdDayCoach_Door_Left_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0254037a9489f8b990c9daa5afd26dbf804c9f8cf07a0271ce1dfb41dabb3d00"
+        },
+        {
+          "part": "SM_StdDayCoach_Door_Left_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "b64e0f66bab2a628b9d77c2dc47cbcdc98a7439610445ba91df71ade0e3dd8d7"
+        },
+        {
+          "part": "SM_StdDayCoach_Door_Right_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "a54216c9fea4cd39503addcc488c157302356649d01f70edbc21e0477d3ef609"
+        },
+        {
+          "part": "SM_StdDayCoach_Door_Right_Front",
+          "bounds_error_m": 1e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "9aeccbb6a20de03ec587db3a43fa5968926042f16083a3538c262ace3cb1f436"
+        },
+        {
+          "part": "SM_StdDayCoach_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "96149d464334b38c3d9caecc2a03f70c57f5c2833fe4299917d938c8923cfe0a"
+        },
+        {
+          "part": "SM_StdDayCoach_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "d30e413dcbe45f3522fcb77f6336a01079386d98621150d2d23073ac702aa9d0"
+        },
+        {
+          "part": "SM_StdDayCoach_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "f066becf4fc04a6025e4b6bb96a8839d00cbeff9939bc566542fdf3abf2c8a09"
+        },
+        {
+          "part": "SM_StdDayCoach_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "2169b2498669603cd7c31d575a58f84c20982a6cd86af9b854af03379b34dc23"
+        },
+        {
+          "part": "SM_StdDayCoach_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "44f38fe9e27cdd712b60b6a84b7bbeeb7e7a0e5c280902b99f16eab8e652af96"
+        },
+        {
+          "part": "SM_StdDayCoach_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "235a5389796dc14a63821a859e8b3e5383cc7a9a45f205a942d27ede114dd650"
+        },
+        {
+          "part": "SM_StdDayCoach_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "f7fcc93dc7a185edc6b07c33bd293b76ef4c3fc143d92f684b69c736a2527548"
+        },
+        {
+          "part": "SM_StdDayCoach_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "2a42b5ad27bd56dd75c0873dceacf8d8e8d3c51281483ea4645d014218aafc56"
+        }
+      ]
+    },
+    "CompartmentCoach": {
+      "pass": true,
+      "part_count": 14,
+      "fbx_count": 14,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdCompartmentCoach_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdCompartmentCoach_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdCompartmentCoach_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdCompartmentCoach_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 2e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdCompartmentCoach_Body",
+          "bounds_error_m": 2e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "efb78808b6d3fc6f8fecf7e3c8c7d5c816820a277e8291dee475bf5d49222f80"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Roof",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "c6ce2b13d6903d42cfe139b83015acee48e721f640b56113348f91218af7e1a5"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Door_Left_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "81dd97d396b1c1e7232be46db888fd78cdddfae28741d6e66d6c72f5f95f0162"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Door_Left_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "fb56118be8bfdf83fe416cc818121da1442f44174fc54529df66fb6b31eef572"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Door_Right_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "91c2aa1641411c979c760a362c3066665fdfcce5e74f37e13791e719588440be"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Door_Right_Front",
+          "bounds_error_m": 1e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "e26a0668906373f4ccedeac5e44c4d190b433de4f2603fc98b92074c0f03a67a"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0bd9a7842c1ee363b6302df61ecf2ff7f48ad2de4c130adc0f161cfe452b2deb"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "a5686f6705dd616bcc07e24856f13a93ba1da3f5cfd63098f8953ee6a7236dc8"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0cf4c769b5b01edc226db6e9582b4b1cd2f7d3097c6da1a51991098ba114bb93"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "5bebc48ad2ec0c96643b79050c9be7d281c9fafc30ab3abc8b8531caa1c7e989"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0e14b523ffca827ce268c895de22dee155c7376635fcdc4de2fc90ad4fcdc3b1"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "3396ff02ff5380a1ded3ee127551823bc41936b53198c450c675f97eda5cc7a7"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "655363a4e8e5e5f45ceb88eb14250e51f200f28e1761c156936899519dc65d60"
+        },
+        {
+          "part": "SM_StdCompartmentCoach_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "492d6d434156a8b417a12168aff6da0a5ad40cec892d9404543435b291c6bd09"
+        }
+      ]
+    },
+    "MailCoach": {
+      "pass": true,
+      "part_count": 16,
+      "fbx_count": 16,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdMailCoach_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdMailCoach_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdMailCoach_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdMailCoach_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 1e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdMailCoach_Body",
+          "bounds_error_m": 1e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "327c96dbd175ab0ee49757b769e059ef08f16aad4e059b4d46018a742d121a1f"
+        },
+        {
+          "part": "SM_StdMailCoach_Roof",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "782b4b97a564951b6470724b8c3a21aae75ad1a86aade7835cf9ddfc1a4d7b61"
+        },
+        {
+          "part": "SM_StdMailCoach_Door_Left_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "80ade857f3cab4ea765cfe3c3f4d0ecc145202fd1e6b03108ee6b2429fcf863e"
+        },
+        {
+          "part": "SM_StdMailCoach_Door_Left_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "91010338a5a14e3edb9bdc649533595274f75a1a1454b5b57d91a98c198e3af8"
+        },
+        {
+          "part": "SM_StdMailCoach_CargoDoor_Left",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "01c4f1665ac7ef4904670f31a723155a7ef88e268d2cc1321e6c3f46c6658ebd"
+        },
+        {
+          "part": "SM_StdMailCoach_Door_Right_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "6d68bd99216d156e42d628a1ccec51904093eeec12882ded795f8c60e6346a8e"
+        },
+        {
+          "part": "SM_StdMailCoach_Door_Right_Front",
+          "bounds_error_m": 1e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "1da4752764dbe18360672ca21c511d8a8dc8b1b92da45439d21bde8900571e6d"
+        },
+        {
+          "part": "SM_StdMailCoach_CargoDoor_Right",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "b7befc426e991159b2392571e151bf8aceccf133c648cef8264b11cc80f7f96d"
+        },
+        {
+          "part": "SM_StdMailCoach_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "e089007d721f3033e54da3c6cc85e4a47ff2ae3dc130412ef4b372f4f23e1ead"
+        },
+        {
+          "part": "SM_StdMailCoach_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "45d9a913c2becbf5c15629ed174cb75d82273dc696ce6458e0504240aa6ebc2f"
+        },
+        {
+          "part": "SM_StdMailCoach_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "516e7ddb588d65f201f225b3d7d0aa32e1c7bec42ddf649546cae3cf6ee97e10"
+        },
+        {
+          "part": "SM_StdMailCoach_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0fbc7225a6a88a25461229167e797c3c17c662206c9ee956fe661e73c5ade071"
+        },
+        {
+          "part": "SM_StdMailCoach_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "23517180384d18d29a5979113369ff12e9ede1e17e73978465182a9dac61d8b5"
+        },
+        {
+          "part": "SM_StdMailCoach_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "91e1cd83c8ba2586409ab479508230d421f9653950e0a608badf71ff23dc03c5"
+        },
+        {
+          "part": "SM_StdMailCoach_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "c1c52b19c3b956f8f74c60878d10ef1fe5fcd7037fcd3df01729999c7f5ff0c7"
+        },
+        {
+          "part": "SM_StdMailCoach_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "93b925658bb0e4a706d256a9d76d720eff04b53d43a6d065e980e2e30ad2098c"
+        }
+      ]
+    },
+    "Boxcar": {
+      "pass": true,
+      "part_count": 12,
+      "fbx_count": 12,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdBoxcar_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdBoxcar_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdBoxcar_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdBoxcar_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 4e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdBoxcar_SlidingDoor_L",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "ba399052087b8af54a5e870261413735546e5401260586531a46428f8b8d38cf"
+        },
+        {
+          "part": "SM_StdBoxcar_SlidingDoor_R",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "c8da6f24761cc47056f6c4a1457c8f0004d1eccaecfd71f9e17766a0cf4727fe"
+        },
+        {
+          "part": "SM_StdBoxcar_Roof",
+          "bounds_error_m": 4e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "7f495e06ab4a4a186f3e711ad54fcc8379490316130220badb23f03a93e2866e"
+        },
+        {
+          "part": "SM_StdBoxcar_Body",
+          "bounds_error_m": 3e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "6ed581308ecee8e1fea6aa7de91b121f59dfd60a81e628403d0191548753a495"
+        },
+        {
+          "part": "SM_StdBoxcar_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "5db17c7d3585b8e495c98745c949e38126b2a26f608690a51addeca4d7bf84de"
+        },
+        {
+          "part": "SM_StdBoxcar_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "77ae39780500e197cd5e0f467148c4680529146ee503e89c55d80031eb7d6410"
+        },
+        {
+          "part": "SM_StdBoxcar_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "3c5d2a30f7b5d505284422c6589ff54076142a863ec98003559ff4a9877a8271"
+        },
+        {
+          "part": "SM_StdBoxcar_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "ce6cbcc6a90899196bf223ef4b5b7c29992dd4afd9d2a605e83d5acc4407d47e"
+        },
+        {
+          "part": "SM_StdBoxcar_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "96c4c66b3ace990fb13d52a8e051e72908aca90564a9b70e19f4b30eca2ab274"
+        },
+        {
+          "part": "SM_StdBoxcar_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "ce40bc79aedbee55fb8741fb491c14549e0412850ac1354f778a9feefcf5503a"
+        },
+        {
+          "part": "SM_StdBoxcar_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "1534c0337da93fb1ba3e1ecb237f4bbcd9dbc5741f658f31bdad7527aee123bc"
+        },
+        {
+          "part": "SM_StdBoxcar_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "be99e4024bf452069a1d0948aacfc41ca081599efb92bb74e765803069a242d5"
+        }
+      ]
+    },
+    "Flatcar": {
+      "pass": true,
+      "part_count": 10,
+      "fbx_count": 10,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdFlatcar_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdFlatcar_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdFlatcar_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdFlatcar_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 5e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdFlatcar_Payload_Timber",
+          "bounds_error_m": 5e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "448d712ed64934cd2efac5f250d1752c1983d19a98812a5545e1683b04711520"
+        },
+        {
+          "part": "SM_StdFlatcar_Body",
+          "bounds_error_m": 3e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "f3ba916c3f5cc9560937cdd98da7939023e44f277e01ab6055ba8ca68caad255"
+        },
+        {
+          "part": "SM_StdFlatcar_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "fcbb69e638e89a055e861b9dacf7b89216258bda6e537780e641b96661eea737"
+        },
+        {
+          "part": "SM_StdFlatcar_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "fef59038d95b2144e2df0a6097229c2fd1c5ff03e97037f280c76ef450509c14"
+        },
+        {
+          "part": "SM_StdFlatcar_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "24745823264307b92051671bf6da5adf38935057c3004ac94479b1fd854dbf88"
+        },
+        {
+          "part": "SM_StdFlatcar_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "893196518a8f6eea368c92a7d3e40d166a6f686aa95a3cf3fc4febc8a6bf19d8"
+        },
+        {
+          "part": "SM_StdFlatcar_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "368c4c6d63a26257b13ac77466c579e5f730304c0c959492277c54cabbc62bb2"
+        },
+        {
+          "part": "SM_StdFlatcar_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "9235d692b3f0e1e84ac79845092873e9377b191161f9610afc91629c5054f7c8"
+        },
+        {
+          "part": "SM_StdFlatcar_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "f6022c8bb46c7b7c6e64fcebe730852d9374d8bb5401a137a4c19e62d97b51cd"
+        },
+        {
+          "part": "SM_StdFlatcar_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "0c5c98eaa513b252a275c419dd413767ff6b55ca98f26cafb8b30ee735a9ef25"
+        }
+      ]
+    },
+    "Gondola": {
+      "pass": true,
+      "part_count": 10,
+      "fbx_count": 10,
+      "wheel_checks": [
+        {
+          "wheel": "SM_StdGondola_Wheel_Front_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdGondola_Wheel_Front_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdGondola_Wheel_Rear_1",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        },
+        {
+          "wheel": "SM_StdGondola_Wheel_Rear_2",
+          "tread_center_rays_z_m": [
+            0.0,
+            0.0
+          ],
+          "max_below_rail_abs_y_m": 0.6905,
+          "flange_low_z_m": -0.031,
+          "pass": true
+        }
+      ],
+      "track_dimensions": {},
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 4e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdGondola_Payload_Ore",
+          "bounds_error_m": 4e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "99b119537796ebfad840bd9f2192337d6805291e9ef38beea030c95440470148"
+        },
+        {
+          "part": "SM_StdGondola_Body",
+          "bounds_error_m": 3e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "6058adc00c98fac8ac6969daa702d792e65c43e7513fec3a1c0078d9514749fa"
+        },
+        {
+          "part": "SM_StdGondola_Bogie_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "797678ddefeef03e20dbfddb939b9e69e016d0fd3aeff7827fd3f82c3de6417f"
+        },
+        {
+          "part": "SM_StdGondola_Wheel_Front_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "490f7631805c28f366014dc8b9af8e3f37b5d630e5f9c9b5e1c080773f0bab75"
+        },
+        {
+          "part": "SM_StdGondola_Wheel_Front_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "c10073e1c421bfa584e22699f17d00ab6c96e6042d2a4d53b2394e162efc3024"
+        },
+        {
+          "part": "SM_StdGondola_Bogie_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "2e3ef56f6026936e0ee845e75e2887ce6d1bde3d9fd215d18e7052e584b37505"
+        },
+        {
+          "part": "SM_StdGondola_Wheel_Rear_1",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "5b24b68de62a17e4f7268321c3716ff56e52b42fe2dd98569f361735a23b72ac"
+        },
+        {
+          "part": "SM_StdGondola_Wheel_Rear_2",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "6fd93c7558c49271f3fe03204475c178f18db217590feada0e388977493ddb90"
+        },
+        {
+          "part": "SM_StdGondola_Coupler_Front",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "69f100dc1d78de03edc8e4f12fa3e5628d2cdc79ab1bfff80ab5bfe90170febb"
+        },
+        {
+          "part": "SM_StdGondola_Coupler_Rear",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "ba7cd70e0d80f3669e48b69891e2dad6fa64979b98ee90d43a0c78bc6d2634ca"
+        }
+      ]
+    },
+    "StandardTrack": {
+      "pass": true,
+      "part_count": 3,
+      "fbx_count": 3,
+      "wheel_checks": [],
+      "track_dimensions": {
+        "rail_length_m": 4.0,
+        "rail_min_z_m": 0.10000000149011612,
+        "rail_max_z_m": 0.2800000011920929,
+        "head_width_m": 0.07000000029802322,
+        "sleeper_bounds_m": [
+          [
+            -0.125,
+            -1.2999999523162842,
+            0.0
+          ],
+          [
+            0.125,
+            1.2999999523162842,
+            0.10000000149011612
+          ]
+        ],
+        "fastener_bounds_m": [
+          [
+            -0.10499999672174454,
+            -0.1274999976158142,
+            0.10000000149011612
+          ],
+          [
+            0.10499999672174454,
+            0.1274999976158142,
+            0.16241267323493958
+          ]
+        ]
+      },
+      "capsule_static_sweep": [],
+      "part_bounds_max_error_m": 3e-06,
+      "errors": [],
+      "fbx": [
+        {
+          "part": "SM_StdTrack_Rail4m",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "f70184c14904349fd0500ed1761f1493a386e416f4009cf03d9b9f5521dc6f7f"
+        },
+        {
+          "part": "SM_StdTrack_Sleeper65",
+          "bounds_error_m": 0.0,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "a27fe5db9078b4d25474d8fcafd2f90e08e98b41663bc956b3817a2fe8c29f52"
+        },
+        {
+          "part": "SM_StdTrack_FastenerSingle",
+          "bounds_error_m": 3e-06,
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_layers": 1,
+          "sha256": "76de4946d852cc2115a3eecf822e8cdbdca9ef0c18f951ed70ac1c68acf66af1"
+        }
+      ]
+    }
+  },
+  "scope": "Blender reopen/FBX reimport; actual tread geometry and static cab doorway checks; no UE/collision/rig acceptance"
+}

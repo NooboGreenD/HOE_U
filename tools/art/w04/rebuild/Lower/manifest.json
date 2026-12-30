@@ -1,0 +1,349 @@
+{
+ "zone": "Lower",
+ "meshes": {
+  "LowerK01Body": {
+   "file": "LowerK01Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK01Trim0": {
+   "file": "LowerK01Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK02Body": {
+   "file": "LowerK02Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK02Trim0": {
+   "file": "LowerK02Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK03Body": {
+   "file": "LowerK03Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK03Trim0": {
+   "file": "LowerK03Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK04Body": {
+   "file": "LowerK04Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK04Trim0": {
+   "file": "LowerK04Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK05Body": {
+   "file": "LowerK05Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK05Trim0": {
+   "file": "LowerK05Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK06Body": {
+   "file": "LowerK06Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK06Trim0": {
+   "file": "LowerK06Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK07Body": {
+   "file": "LowerK07Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK07Trim0": {
+   "file": "LowerK07Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK08Body": {
+   "file": "LowerK08Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK08Trim0": {
+   "file": "LowerK08Trim0.json.gz",
+   "collision": "none"
+  },
+  "LowerK09Body": {
+   "file": "LowerK09Body.json.gz",
+   "collision": "complex"
+  },
+  "LowerK09Trim0": {
+   "file": "LowerK09Trim0.json.gz",
+   "collision": "none"
+  }
+ },
+ "instances": [
+  {
+   "id": "LowerK01Body",
+   "mesh": "LowerK01Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK01Trim0",
+   "mesh": "LowerK01Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK02Body",
+   "mesh": "LowerK02Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK02Trim0",
+   "mesh": "LowerK02Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK03Body",
+   "mesh": "LowerK03Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK03Trim0",
+   "mesh": "LowerK03Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK04Body",
+   "mesh": "LowerK04Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK04Trim0",
+   "mesh": "LowerK04Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK05Body",
+   "mesh": "LowerK05Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK05Trim0",
+   "mesh": "LowerK05Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK06Body",
+   "mesh": "LowerK06Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK06Trim0",
+   "mesh": "LowerK06Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK07Body",
+   "mesh": "LowerK07Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK07Trim0",
+   "mesh": "LowerK07Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK08Body",
+   "mesh": "LowerK08Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK08Trim0",
+   "mesh": "LowerK08Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK09Body",
+   "mesh": "LowerK09Body",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "LowerK09Trim0",
+   "mesh": "LowerK09Trim0",
+   "xyz": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

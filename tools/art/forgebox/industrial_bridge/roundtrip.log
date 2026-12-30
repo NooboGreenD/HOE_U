@@ -1,0 +1,54 @@
+00:03.750  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\industrial_bridge\02_Final\IndustrialBridge_02.blend"
+Module penetrations []
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_Deck.fbx'
+export finished in 0.0149 sec.
+Deck 440 53948
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_Girders.fbx'
+export finished in 0.0770 sec.
+Girders 9260 814844
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_Truss.fbx'
+export finished in 0.2305 sec.
+Truss 29072 2479228
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_CrownLink.fbx'
+export finished in 0.0098 sec.
+CrownLink 176 34380
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_Bearing.fbx'
+export finished in 0.0167 sec.
+Bearing 956 111484
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_Pier.fbx'
+export finished in 0.0687 sec.
+Pier 7832 763436
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_Abutment.fbx'
+export finished in 0.0402 sec.
+Abutment 4716 405036
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\industrial_bridge\\02_Final\\FBX\\SM_PipeSpan.fbx'
+export finished in 0.0513 sec.
+PipeSpan 5976 533964
+Roundtrip Deck (5.0, 4.400000095367432, 0.05999999865889549) (0.0, 0.0, 0.0) ['Tread']
+Roundtrip Girders (5.0, 4.440000057220459, 0.5) (0.0, 0.0, 0.0) ['Steel', 'Oxide', 'Iron']
+Roundtrip Truss (5.0, 4.426000118255615, 1.4320000410079956) (0.0, 0.0, 0.0) ['Steel', 'Oxide', 'Iron']
+Roundtrip CrownLink (1.6666666269302368, 4.360000133514404, 0.18400001525878906) (0.0, 0.0, 0.0) ['Steel']
+Roundtrip Bearing (0.6800000071525574, 4.745999813079834, 0.18199998140335083) (0.0, 0.0, 0.0) ['Steel', 'Oxide', 'Iron']
+Roundtrip Pier (1.159999966621399, 5.300000190734863, 3.809999942779541) (0.0, 0.0, 0.0) ['Steel', 'Oxide', 'Iron', 'Stone']
+Roundtrip Abutment (0.7300000190734863, 5.179999828338623, 3.7160000801086426) (0.0, 0.0, 0.0) ['Stone', 'Steel', 'Oxide', 'Iron']
+Roundtrip PipeSpan (5.0, 0.4440000057220459, 0.5730000138282776) (0.0, 0.0, 0.0) ['Copper', 'Brass', 'Steel', 'Oxide', 'Iron']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Deck.fbx' took 7.83 ms
+FBX import of 'SM_Girders.fbx' took 43.03 ms
+FBX import of 'SM_Truss.fbx' took 124.60 ms
+FBX import of 'SM_CrownLink.fbx' took 6.52 ms
+FBX import of 'SM_Bearing.fbx' took 17.65 ms
+FBX import of 'SM_Pier.fbx' took 44.01 ms
+FBX import of 'SM_Abutment.fbx' took 32.95 ms
+FBX import of 'SM_PipeSpan.fbx' took 42.60 ms
+
+Blender quit

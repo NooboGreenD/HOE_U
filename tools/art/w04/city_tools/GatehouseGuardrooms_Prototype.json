@@ -1,0 +1,16 @@
+{
+  "gate_width_m": 35,
+  "depth_m": 26.58,
+  "clear_width_m": 12,
+  "clear_height_center_m": 13.5,
+  "deck_m": 23.4,
+  "mezzanine_m": 17.55,
+  "stairs_count": 2,
+  "steps_per_stair": 144,
+  "riser_m": 0.1625,
+  "guardroom_door_m": [
+    3.4,
+    3.2
+  ],
+  "roof_m": 29
+}

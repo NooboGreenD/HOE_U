@@ -1,0 +1,167 @@
+{
+  "SM_W04_PosadCorner_C4": {
+    "parts": {
+      "SM_W04_PosadCorner_C4_Shell": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Ashlar",
+          "W04_Lime",
+          "W04_LimeWarm"
+        ],
+        "triangles": 1924
+      },
+      "SM_W04_PosadCorner_C4_Trim": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Ashlar",
+          "W04_OakDark",
+          "W04_Oak",
+          "W04_Iron",
+          "W04_Copper",
+          "W04_Lamp"
+        ],
+        "triangles": 5060
+      },
+      "SM_W04_PosadCorner_C4_Glass": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Glass"
+        ],
+        "triangles": 264
+      },
+      "SM_W04_PosadCorner_C4_Roof": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_OakDark",
+          "W04_Slate",
+          "W04_Ashlar"
+        ],
+        "triangles": 15024
+      },
+      "SM_W04_PosadCorner_C4_FloorsStairs": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Oak",
+          "W04_OakDark"
+        ],
+        "triangles": 876
+      },
+      "SM_W04_PosadCorner_C4_DoorFront": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true,
+        "materials": [
+          "W04_OakDark",
+          "W04_Iron",
+          "W04_Copper"
+        ],
+        "triangles": 472
+      },
+      "SM_W04_PosadCorner_C4_DoorRear": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "materials": [
+          "W04_OakDark",
+          "W04_Iron",
+          "W04_Copper"
+        ],
+        "triangles": 472
+      }
+    },
+    "actual_shell_opening_rays": 840,
+    "actual_blind_party_rays": 209,
+    "all_local_x_bounds_m": [
+      -4.600000381469727,
+      4.77500057220459
+    ],
+    "scope": "Source actual FBX reimport; not visual/UE gameplay collision proof"
+  },
+  "SM_W04_PosadWorkshop_D5": {
+    "parts": {
+      "SM_W04_PosadWorkshop_D5_Shell": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Ashlar",
+          "W04_LimeWarm"
+        ],
+        "triangles": 428
+      },
+      "SM_W04_PosadWorkshop_D5_Trim": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Ashlar",
+          "W04_OakDark",
+          "W04_Oak",
+          "W04_Iron",
+          "W04_Copper",
+          "W04_Lamp"
+        ],
+        "triangles": 3512
+      },
+      "SM_W04_PosadWorkshop_D5_Glass": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_Glass"
+        ],
+        "triangles": 36
+      },
+      "SM_W04_PosadWorkshop_D5_Roof": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_OakDark",
+          "W04_Tile",
+          "W04_Slate",
+          "W04_Ashlar"
+        ],
+        "triangles": 14738
+      },
+      "SM_W04_PosadWorkshop_D5_FloorsStairs": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true,
+        "materials": [
+          "W04_OakDark",
+          "W04_Oak"
+        ],
+        "triangles": 480
+      },
+      "SM_W04_PosadWorkshop_D5_DoorRear": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true,
+        "materials": [
+          "W04_OakDark",
+          "W04_Iron",
+          "W04_Copper"
+        ],
+        "triangles": 472
+      }
+    },
+    "actual_shell_opening_rays": 210,
+    "actual_blind_party_rays": 418,
+    "all_local_x_bounds_m": [
+      -5.000000476837158,
+      5.000000476837158
+    ],
+    "scope": "Source actual FBX reimport; not visual/UE gameplay collision proof"
+  }
+}

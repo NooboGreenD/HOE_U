@@ -1,0 +1,95 @@
+00:21.391  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\side.png'
+00:23.360  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\three.png'
+00:25.063  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\front.png'
+00:27.797  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\top.png'
+00:30.407  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\cab.png'
+00:33.047  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\detail.png'
+00:38.407  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\side.png'
+00:40.891  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\three.png'
+00:43.203  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\top.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Body.fbx'
+export finished in 0.1101 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_EntryGate_Left.fbx'
+export finished in 0.0122 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_EntryGate_Right.fbx'
+export finished in 0.0127 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Driver_1.fbx'
+export finished in 0.0225 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Driver_2.fbx'
+export finished in 0.0209 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Driver_3.fbx'
+export finished in 0.0224 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Bogie_Front.fbx'
+export finished in 0.0163 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Wheel_Front_1.fbx'
+export finished in 0.0178 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Wheel_Front_2.fbx'
+export finished in 0.0178 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Bogie_Rear.fbx'
+export finished in 0.0163 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Wheel_Rear_1.fbx'
+export finished in 0.0187 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Wheel_Rear_2.fbx'
+export finished in 0.0182 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Rod_Left.fbx'
+export finished in 0.0144 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_ConnectingRod_Left.fbx'
+export finished in 0.0111 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Rod_Right.fbx'
+export finished in 0.0134 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_ConnectingRod_Right.fbx'
+export finished in 0.0108 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Coupler_Front.fbx'
+export finished in 0.0128 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Locomotive_232\\FBX\\SM_StdLoco_232_Coupler_Rear.fbx'
+export finished in 0.0136 sec.
+Info: Saved as "Locomotive_232.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Body.fbx'
+export finished in 0.0720 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Bogie_Front.fbx'
+export finished in 0.0157 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Front_1.fbx'
+export finished in 0.0185 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Front_2.fbx'
+export finished in 0.0195 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Bogie_Rear.fbx'
+export finished in 0.0170 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Rear_1.fbx'
+export finished in 0.0186 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Wheel_Rear_2.fbx'
+export finished in 0.0212 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Coupler_Front.fbx'
+export finished in 0.0148 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\Tender\\FBX\\SM_StdTender_Coupler_Rear.fbx'
+export finished in 0.0143 sec.
+Info: Saved as "Tender.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

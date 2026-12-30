@@ -1,0 +1,33 @@
+{
+  "status": "isolated_source_candidate_only",
+  "file": "SM_Fortress_GatehouseFinalLanding_StairStoneSeamCandidate.fbx",
+  "sha256": "eb659d444e8f6f61898c44aa34c4dcc625e0fe1618000e198400c4cd21404a84",
+  "source_sha256": "9ecf875ab23f8006a9191ea40caf501e58df51d35f7a484e0b77355b7157881f",
+  "audit_sha256": "4c9f2f83cff17af0fa93f01a57b65ac4dd701bf93a405189068e9ea339278e5d",
+  "clip_physical_cm": 3,
+  "target_triangles": 96,
+  "moved_vertices": 32,
+  "bounds_m": [
+    [
+      -4.43,
+      -10.068744,
+      -8.64
+    ],
+    [
+      4.445,
+      10.068744,
+      14.952
+    ]
+  ],
+  "faces": 47724,
+  "source_material_slots": [
+    "Ashlar",
+    "Foot",
+    "Crown",
+    "Dress",
+    "Paving",
+    "Metal",
+    "StairStone"
+  ],
+  "collision_proxy_to_remain_exact_original": true
+}

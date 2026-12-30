@@ -1,0 +1,40 @@
+00:13.860  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTurnout\straight_overview.png'
+00:22.922  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTurnout\straight_points.png'
+00:30.672  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTurnout\diverge_overview.png'
+00:36.516  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTurnout\diverge_points.png'
+00:38.954  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardTurnout\frog_detail.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_StockClosure.fbx'
+export finished in 0.0441 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_BladeStraight.fbx'
+export finished in 0.0206 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_BladeDiverge.fbx'
+export finished in 0.0215 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_CastFrog.fbx'
+export finished in 0.0225 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_CheckRails.fbx'
+export finished in 0.0212 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_LongSleepers.fbx'
+export finished in 0.0107 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_Chairs.fbx'
+export finished in 0.0416 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_LeverStand.fbx'
+export finished in 0.0185 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_Lever.fbx'
+export finished in 0.0165 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardTurnout\\FBX\\SM_StdTurnout_Stretcher.fbx'
+export finished in 0.0125 sec.
+Info: Saved as "StandardTurnout.blend"
+BUILD PASS
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

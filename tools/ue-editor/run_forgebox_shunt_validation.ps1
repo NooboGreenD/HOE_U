@@ -1,0 +1,22 @@
+param([ValidateSet('Standard','Narrow','Table','NarrowRegression','Passenger','StandardAccess','StandardHook','Visual','SignalLamp','PassengerNet')][string]$Family='Standard',[ValidatePattern('^[A-Za-z0-9_]+$')][string]$Label='Live',[switch]$Sweep)
+$ErrorActionPreference='Stop'
+$root='E:\HOE_5\HOE_U';$backup='D:\HOEForgeboxBuilds\Forgebox_029_BeforeRailManualQA'
+if((Get-PSDrive C).Free -lt 1GB){throw 'C below 1GiB'}
+if(Get-Process UnrealEditor,ShaderCompileWorker,UnrealBuildTool -ErrorAction SilentlyContinue){throw 'Unreal active'}
+$ini=Join-Path $root 'HOE\Saved\Config\WindowsEditor\EditorPerProjectUserSettings.ini';$enc=[Text.Encoding]::GetEncoding(28591);$orig=[IO.File]::ReadAllBytes($ini);$raw=$enc.GetString($orig)
+[IO.File]::WriteAllBytes((Join-Path $backup ('ShuntSettingsBefore_'+$Family+'.ini')),$orig)
+$desired=[ordered]@{LastExecutedPlayModeLocation='PlayLocation_DefaultPlayerStart';PlayNetMode=$(if($Family -eq 'PassengerNet'){'PIE_Client'}else{'PIE_Standalone'});RunUnderOneProcess='True';PlayNumberOfClients=$(if($Family -eq 'PassengerNet'){'2'}else{'1'})};$old=@{}
+foreach($key in $desired.Keys){$rx='(?m)^'+[regex]::Escape($key)+'=[^\r\n]+';$matches=[regex]::Matches($raw,$rx);if($matches.Count -ne 1){throw "Missing or ambiguous play preference $key"};$old[$key]=$matches[0].Value;$raw=[regex]::Replace($raw,$rx,$key+'='+$desired[$key])}
+[IO.File]::WriteAllBytes($ini,$enc.GetBytes($raw))
+try {
+ if($Sweep){$env:HOE_SWEEP_TEST='1'}else{$env:HOE_SWEEP_TEST='0'}
+ $env:TEMP=Join-Path $backup 'Temp';$env:TMP=$env:TEMP;[Environment]::SetEnvironmentVariable('UE-LocalDataCachePath','D:\UnrealLocalDDC','Process')
+ $map=if($Family -in @('Standard','Visual')){'/Game/HOE/Maps/Forgebox_StandardSteamPlayTest'}elseif($Family -eq 'Table'){'/Game/HOE/Maps/Forgebox_NarrowRailPlayTest'}elseif($Family -eq 'NarrowRegression'){'/Game/HOE/Maps/Forgebox_NarrowRailDriveTest'}elseif($Family -in @('Passenger','PassengerNet')){'/Game/HOE/Maps/Forgebox_NarrowPassengerWalkTest'}elseif($Family -in @('StandardAccess','StandardHook')){'/Game/HOE/Maps/Forgebox_StandardAccessTest'}elseif($Family -eq 'SignalLamp'){if($env:HOE_NARROW_SIGNAL -eq '1'){'/Game/HOE/Maps/Forgebox_NarrowRailPlayTest'}else{'/Game/HOE/Maps/Forgebox_StandardTurnoutPlayTest'}}else{'/Game/HOE/Maps/Forgebox_NarrowRailCouplingTest'};if($Sweep -and $Family -in @('Standard','Narrow')){$map=if($Family -eq 'Narrow'){'/Game/HOE/Maps/Forgebox_NarrowMultiCollisionTest'}else{'/Game/HOE/Maps/Forgebox_StandardCollisionSweepTest'}};$script=if($Family -eq 'Table'){'validate_forgebox_table_walk_live.py'}elseif($Family -eq 'NarrowRegression'){'validate_forgebox_driver_live.py'}elseif($Family -eq 'Passenger'){'validate_forgebox_narrow_passenger_live.py'}elseif($Family -eq 'PassengerNet'){'validate_forgebox_narrow_passenger_net.py'}elseif($Family -eq 'StandardAccess'){'validate_forgebox_standard_access_live.py'}elseif($Family -eq 'StandardHook'){'validate_forgebox_standard_hook_live.py'}elseif($Family -eq 'Visual'){'capture_forgebox_manualqa_runtime.py'}elseif($Family -eq 'SignalLamp'){'validate_forgebox_signal_headlamp.py'}else{'validate_forgebox_shunt_live.py'}
+ $log=Join-Path $root ('HOE\Saved\Logs\Forgebox_29_Shunt_'+$Family+'_'+$Label+'.log')
+ $args=@("$root\HOE\HOE.uproject",$map,'-NoSplash','-NoSound','-unattended',"-ExecutePythonScript=$root\tools\ue-editor\$script","-abslog=$log");if($Family -ne 'Visual'){$args+='-NullRHI'}
+ $p=Start-Process 'D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe' -ArgumentList $args -WindowStyle Hidden -PassThru
+ while(!$p.HasExited){Start-Sleep -Seconds 3;if((Get-PSDrive C).Free -lt 1GB){$p.CloseMainWindow()|Out-Null;Start-Sleep 2;if(!$p.HasExited){$p.Kill()};throw 'C below safety threshold'}}
+ "EXIT $($p.ExitCode) Cfree=$((Get-PSDrive C).Free)";Select-String -Path $log -Pattern 'HOE SHUNT|HOE WALKABLE DISK|HOE UI|HOE DRIVER|HOE PASSENGER|HOE STANDARD ACCESS|HOE SIGNAL|HOE LAMP|HOE HOOK|HOE RAIL RUNTIME' |Select -Last 35
+}finally{
+ $now=$enc.GetString([IO.File]::ReadAllBytes($ini));foreach($key in $desired.Keys){$rx='(?m)^'+[regex]::Escape($key)+'=[^\r\n]+';if([regex]::IsMatch($now,$rx)){$now=[regex]::Replace($now,$rx,$old[$key])}else{$now=$now.Replace('[/Script/UnrealEd.LevelEditorPlaySettings]','[/Script/UnrealEd.LevelEditorPlaySettings]'+[Environment]::NewLine+$old[$key])}};[IO.File]::WriteAllBytes($ini,$enc.GetBytes($now));foreach($key in $desired.Keys){"Restored $($old[$key])"}
+}

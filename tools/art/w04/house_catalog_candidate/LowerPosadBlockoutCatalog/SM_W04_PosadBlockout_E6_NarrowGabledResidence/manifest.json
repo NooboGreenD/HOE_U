@@ -1,0 +1,325 @@
+{
+  "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+  "catalog_code": "E6",
+  "status": "BLOCKOUT ONLY; room-capable structural envelope, no finished interior or interaction claim",
+  "footprint_m": [
+    7.2,
+    10.4
+  ],
+  "ground_pivot_m": [
+    0,
+    0,
+    0
+  ],
+  "street_front_source": "+Y",
+  "floor_levels_m": [
+    0.2,
+    3.3000000000000003
+  ],
+  "story_height_m": 3.1,
+  "expected_roof_top_m": 9.700000000000001,
+  "party_wall_contract": "Both X blind",
+  "window_and_door_voids": [
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -2.5660000000000007,
+        -1.4660000000000004,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        0.864,
+        2.3040000000000003,
+        0.8600000000000001,
+        2.24
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -2.3760000000000003,
+        -1.224,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        1.224,
+        2.3760000000000003,
+        4.130000000000001,
+        5.51
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -2.494,
+        -1.3940000000000001,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        0.864,
+        2.3040000000000003,
+        0.8600000000000001,
+        2.24
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -2.3760000000000003,
+        -1.224,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        0.72,
+        1.872,
+        4.130000000000001,
+        5.51
+      ],
+      "kind": "window"
+    }
+  ],
+  "stairs_reserve_m": [
+    [
+      -3.14,
+      -1.8599999999999999,
+      -4.5600000000000005,
+      0.4199999999999993
+    ]
+  ],
+  "stairs_nominal_width_m": 1.1,
+  "stairs_nominal_rise_m": 0.17222222222222222,
+  "stairs_nominal_tread_m": 0.26,
+  "entry_datum_m": 0.2,
+  "door_clear_m": [
+    1.1,
+    2.24
+  ],
+  "future_replacement": "same ground pivot/footprint/floor & entry/party side contract, no world scale",
+  "attic": "unoccupied and no access claim",
+  "roof_kind": "front_gable",
+  "parts": [
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.5999999046325684,
+          -5.199999809265137,
+          0.0
+        ],
+        [
+          3.5999999046325684,
+          5.199999809265137,
+          9.350000381469727
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "vertices": 428,
+      "polygons": 322
+    },
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.5799999237060547,
+          -5.375,
+          0.20000000298023224
+        ],
+        [
+          3.5799999237060547,
+          5.375,
+          6.400000095367432
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "vertices": 544,
+      "polygons": 408
+    },
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -2.3310000896453857,
+          -5.15500020980835,
+          0.9049999713897705
+        ],
+        [
+          2.3310000896453857,
+          5.15500020980835,
+          5.539999961853027
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 48,
+      "polygons": 36
+    },
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.5999999046325684,
+          -5.400000095367432,
+          6.269999980926514
+        ],
+        [
+          3.5999999046325684,
+          5.400000095367432,
+          9.699999809265137
+        ]
+      ],
+      "materials": [
+        "W04_Slate",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "vertices": 48,
+      "polygons": 36
+    },
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.2899999618530273,
+          -4.889999866485596,
+          -0.03999999910593033
+        ],
+        [
+          3.2899999618530273,
+          4.889999866485596,
+          4.2900004386901855
+        ]
+      ],
+      "materials": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "vertices": 360,
+      "polygons": 270
+    },
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorRear.fbx",
+      "pivot_source_m": [
+        -2.5409998893737793,
+        -5.114999771118164,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.0430000014603138,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront",
+      "file": "SM_W04_PosadBlockout_E6_NarrowGabledResidence_DoorFront.fbx",
+      "pivot_source_m": [
+        -2.4690001010894775,
+        5.114999771118164,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.07999999821186066,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

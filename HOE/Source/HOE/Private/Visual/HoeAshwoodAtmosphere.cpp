@@ -1,4 +1,5 @@
 #include "Visual/HoeAshwoodAtmosphere.h"
+#include "Visual/HoeLocalWeather.h"
 #include "Settings/HoeCombatSettings.h"
 #include "Visual/HoeArtKit.h"
 #include "World/HoeBiomeManager.h"
@@ -207,6 +208,7 @@ void AHoeAshwoodAtmosphere::ApplyResonancePhase(EHoeResonanceState State)
 
 void AHoeAshwoodAtmosphere::ApplyLook()
 {
+	const HoeLocalWeather::FState& Weather = HoeLocalWeather::Get(GetWorld());
 	// Ночью туман тёмный и синий, но Явь всё равно светится холодным.
 	const FLinearColor NightFog = FMath::Lerp(FLinearColor(0.10f, 0.17f, 0.34f), FLinearColor(0.30f, 0.34f, 0.40f), FMath::Clamp(Look.Fringe, 0.0f, 1.0f));
 	const FLinearColor FogColor = Look.FogColor * FMath::Lerp(NightFog, FLinearColor::White, Daylight);
@@ -214,7 +216,7 @@ void AHoeAshwoodAtmosphere::ApplyLook()
 	{
 		if (UExponentialHeightFogComponent* Fog = Weak.Get())
 		{
-			Fog->SetFogDensity(Look.FogDensity);
+			Fog->SetFogDensity(Look.FogDensity + Weather.Fog);
 			Fog->SetFogHeightFalloff(Look.FogFalloff);
 			Fog->SetFogInscatteringColor(FogColor);
 		}
@@ -228,7 +230,8 @@ void AHoeAshwoodAtmosphere::ApplyLook()
 		PP.bOverride_VignetteIntensity = true;
 		PP.VignetteIntensity = Look.Vignette;
 		PP.bOverride_SceneColorTint = true;
-		PP.SceneColorTint = Look.Tint * FMath::Lerp(FLinearColor(0.86f, 0.95f, 1.12f), FLinearColor::White, Daylight);
+		PP.SceneColorTint = Look.Tint * FMath::Lerp(FLinearColor(0.86f, 0.95f, 1.12f), FLinearColor::White, Daylight)
+			* FMath::Lerp(FLinearColor::White, FLinearColor(.79f,.89f,1.f), Weather.Cover);
 	}
 }
 
@@ -307,9 +310,10 @@ void AHoeAshwoodAtmosphere::Tick(float DeltaSeconds)
 	{
 		return;
 	}
-	const APlayerController* Viewer = GetWorld()->GetFirstPlayerController();
+	APlayerController* Viewer = GetWorld()->GetFirstPlayerController();
 	if (Viewer && Viewer->PlayerCameraManager)
 	{
+		HoeLocalWeather::Advance(this, Viewer, DeltaSeconds, Look.Fringe);
 		// Лист и район ищем раз в полсекунды: районов много, а климат меняется только на границе провинции.
 		ClimateCheck -= DeltaSeconds;
 		if (ClimateCheck <= 0.0f)
@@ -371,8 +375,10 @@ void AHoeAshwoodAtmosphere::UpdateSky()
 	const float Tide = static_cast<float>(1.0 - FMath::SmoothStep(0.25, 1.0, ToTide));
 
 	// Солнце двигаем шагами: каждый сдвиг пересчитывает тени всей карты.
-	if (FMath::Abs(Angle - ShownSunAngle) >= SunStep)
+	HoeLocalWeather::FState& Weather = HoeLocalWeather::Get(GetWorld());
+	if (FMath::Abs(Angle - ShownSunAngle) >= SunStep || FMath::Abs(Weather.LastGain - Weather.SunGain) >= .012f)
 	{
+		Weather.LastGain = Weather.SunGain;
 		ShownSunAngle = Angle;
 		if (UDirectionalLightComponent* Light = Sun.Get())
 		{
@@ -380,22 +386,22 @@ void AHoeAshwoodAtmosphere::UpdateSky()
 			Light->SetVisibility(Power > 0.0f);
 			Light->SetCastShadows(Elevation > -1.0);
 			Light->SetWorldRotation((-ToSun).Rotation());
-			Light->SetIntensity(FMath::Lerp(7.5f, 5.6f, High) * Power);
+			Light->SetIntensity(FMath::Lerp(7.5f, 5.6f, High) * Power * Weather.SunGain);
 			Light->SetLightColor(FMath::Lerp(FLinearColor(1.0f, 0.60f, 0.33f), FLinearColor(1.0f, 0.82f, 0.62f), High));
 		}
 		const float MoonPower = Night * Night;
 		MoonLight->SetVisibility(Sun.IsValid() && MoonPower > 0.01f);
 		MoonLight->SetWorldRotation((-ToMoon).Rotation());
-		MoonLight->SetIntensity((0.9f + 0.5f * Tide) * MoonPower);
+		MoonLight->SetIntensity((0.9f + 0.5f * Tide) * MoonPower * (1.f - .58f * Weather.Cover));
 		MoonLight->SetLightColor(FMath::Lerp(FLinearColor(0.50f, 0.66f, 1.0f), FLinearColor(1.0f, 0.80f, 0.58f), Tide * 0.7f));
 		if (USkyLightComponent* Light = SkyLight.Get())
 		{
-			Light->SetIntensity(MapSkyLightIntensity * FMath::Lerp(1.0f, 0.7f, High));
+			Light->SetIntensity(MapSkyLightIntensity * FMath::Lerp(1.0f, 0.7f, High) * (1.f - .22f * Weather.Cover));
 			Light->SetLightColor(FMath::Lerp(FLinearColor(0.62f, 0.76f, 1.0f), MapSkyLightColor, Daylight));
 		}
 		if (USkyAtmosphereComponent* Air = SkyAir.Get())
 		{
-			Air->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor(0.36f, 0.30f, 0.27f), FLinearColor::White, Daylight));
+			Air->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor(0.36f, 0.30f, 0.27f), FLinearColor::White, Daylight) * (1.f - .48f * Weather.Cover));
 		}
 	}
 
@@ -415,7 +421,7 @@ void AHoeAshwoodAtmosphere::UpdateSky()
 	{
 		const bool bStars = Index == 0;
 		UStaticMeshComponent* Mesh = SkyMeshes[Index];
-		const float Fade = bStars ? Night * Night : 1.0f;
+		const float Fade = bStars ? Night * Night * (1.f - Weather.Cover) : 1.0f;
 		Mesh->SetVisibility(Fade > 0.01f);
 		Mesh->SetWorldTransform(bStars ? FTransform(FRotator(0.0, 360.0 * FMath::Frac(Days), 0.0), Eye) : MoonAt);
 		if (UMaterialInstanceDynamic* Material = SkyMaterials[Index])

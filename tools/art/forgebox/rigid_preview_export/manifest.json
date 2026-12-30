@@ -1,0 +1,219 @@
+{
+  "Body": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rigid_preview_export\\SM_Forgebox_Loco07_Preview_Body.fbx",
+    "pivot_blender_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pivot_ue_cm": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "bounds_m": [
+      [
+        -2.256999969482422,
+        2.256999969482422
+      ],
+      [
+        -1.0037884712219238,
+        0.8759999871253967
+      ],
+      [
+        0.2685000002384186,
+        2.7699999809265137
+      ]
+    ],
+    "vertices": 205542,
+    "materials": [
+      "iron",
+      "dark",
+      "edge",
+      "brass",
+      "rim",
+      "face",
+      "glass",
+      "copper",
+      "wood",
+      "seat",
+      "Journal",
+      "Oil"
+    ],
+    "colors": []
+  },
+  "WheelFront": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rigid_preview_export\\SM_Forgebox_Loco07_Preview_WheelFront.fbx",
+    "pivot_blender_m": [
+      -1.0709999799728394,
+      0.0,
+      0.4790000021457672
+    ],
+    "pivot_ue_cm": [
+      -107.09999799728394,
+      -0.0,
+      47.90000021457672
+    ],
+    "bounds_m": [
+      [
+        -0.5040000081062317,
+        0.5040000081062317
+      ],
+      [
+        -0.7804999947547913,
+        0.7804999947547913
+      ],
+      [
+        -0.5040000081062317,
+        0.5040000081062317
+      ]
+    ],
+    "vertices": 19840,
+    "materials": [
+      "",
+      "Track",
+      "Casting",
+      "Journal",
+      "Oil"
+    ],
+    "colors": []
+  },
+  "WheelRear": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rigid_preview_export\\SM_Forgebox_Loco07_Preview_WheelRear.fbx",
+    "pivot_blender_m": [
+      0.38999998569488525,
+      0.0,
+      0.4790000021457672
+    ],
+    "pivot_ue_cm": [
+      38.999998569488525,
+      -0.0,
+      47.90000021457672
+    ],
+    "bounds_m": [
+      [
+        -0.5040000081062317,
+        0.5040000081062317
+      ],
+      [
+        -0.7804999947547913,
+        0.7804999947547913
+      ],
+      [
+        -0.5040000081062317,
+        0.5040000081062317
+      ]
+    ],
+    "vertices": 19840,
+    "materials": [
+      "",
+      "Track",
+      "Casting",
+      "Journal",
+      "Oil"
+    ],
+    "colors": []
+  },
+  "RodLeft": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rigid_preview_export\\SM_Forgebox_Loco07_Preview_RodLeft.fbx",
+    "pivot_blender_m": [
+      -0.8970000147819519,
+      -0.6930000185966492,
+      0.4790000021457672
+    ],
+    "pivot_ue_cm": [
+      -89.70000147819519,
+      69.30000185966492,
+      47.90000021457672
+    ],
+    "bounds_m": [
+      [
+        -0.09300002455711365,
+        1.5540000200271606
+      ],
+      [
+        -0.05050002038478851,
+        0.05050002038478851
+      ],
+      [
+        -0.09300001710653305,
+        0.09300001710653305
+      ]
+    ],
+    "vertices": 736,
+    "materials": [
+      "",
+      "Track",
+      "Journal"
+    ],
+    "colors": []
+  },
+  "RodRight": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rigid_preview_export\\SM_Forgebox_Loco07_Preview_RodRight.fbx",
+    "pivot_blender_m": [
+      -0.8970000147819519,
+      0.6930000185966492,
+      0.4790000021457672
+    ],
+    "pivot_ue_cm": [
+      -89.70000147819519,
+      -69.30000185966492,
+      47.90000021457672
+    ],
+    "bounds_m": [
+      [
+        -0.09300002455711365,
+        1.5540000200271606
+      ],
+      [
+        -0.05050002038478851,
+        0.05050002038478851
+      ],
+      [
+        -0.09300001710653305,
+        0.09300001710653305
+      ]
+    ],
+    "vertices": 736,
+    "materials": [
+      "",
+      "Track",
+      "Journal"
+    ],
+    "colors": []
+  },
+  "Vein": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rigid_preview_export\\SM_Forgebox_Loco07_Preview_Vein.fbx",
+    "pivot_blender_m": [
+      0.15399999916553497,
+      -0.6660000085830688,
+      1.2999999523162842
+    ],
+    "pivot_ue_cm": [
+      15.399999916553497,
+      66.60000085830688,
+      129.99999523162842
+    ],
+    "bounds_m": [
+      [
+        -0.2020643651485443,
+        0.2347932755947113
+      ],
+      [
+        -0.19001108407974243,
+        0.1856578141450882
+      ],
+      [
+        -0.012018098495900631,
+        1.016730785369873
+      ]
+    ],
+    "vertices": 17112,
+    "materials": [
+      "Vein_Living"
+    ],
+    "colors": [
+      "VeinFlex"
+    ]
+  }
+}

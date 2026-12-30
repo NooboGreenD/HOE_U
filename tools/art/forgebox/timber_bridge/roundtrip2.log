@@ -1,0 +1,48 @@
+00:05.641  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\timber_bridge\02_Final\TimberBridge_02.blend"
+Module penetrations []
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_Span.fbx'
+export finished in 0.0445 sec.
+Span 2484 246668
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_Panels.fbx'
+export finished in 0.0218 sec.
+Panels 864 113132
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_MidPost.fbx'
+export finished in 0.0314 sec.
+MidPost 1744 216140
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_JointPost.fbx'
+export finished in 0.0371 sec.
+JointPost 1744 216972
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_Trestle.fbx'
+export finished in 0.0974 sec.
+Trestle 6620 749420
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_Bank.fbx'
+export finished in 0.0538 sec.
+Bank 3348 328172
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\timber_bridge\\02_Final\\FBX\\SM_Steps.fbx'
+export finished in 0.0677 sec.
+Steps 3800 452092
+Roundtrip Span (4.0, 2.4000000953674316, 0.5099999904632568) (0.0, 0.0, 0.0) ['Wood', 'Oak', 'End']
+Roundtrip Panels (3.819999933242798, 2.318000078201294, 0.6159999966621399) (0.0, 0.0, 0.0) ['Wood', 'End']
+Roundtrip MidPost (0.18000000715255737, 2.5, 1.225000023841858) (0.0, 0.0, 0.0) ['Wood', 'Iron', 'End']
+Roundtrip JointPost (0.18000000715255737, 2.5, 1.225000023841858) (0.0, 0.0, 0.0) ['Wood', 'Iron', 'End']
+Roundtrip Trestle (2.5839998722076416, 2.700000047683716, 2.140000104904175) (0.0, 0.0, 0.0) ['Oak', 'Moss', 'Stone', 'Iron', 'End']
+Roundtrip Bank (0.6399999856948853, 2.5999999046325684, 1.8900001049041748) (0.0, 0.0, 0.0) ['Moss', 'Stone']
+Roundtrip Steps (1.7999999523162842, 2.503999948501587, 2.1443066596984863) (0.0, 0.0, 0.0) ['Wood', 'Oak', 'Iron', 'End']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Span.fbx' took 31.71 ms
+FBX import of 'SM_Panels.fbx' took 18.36 ms
+FBX import of 'SM_MidPost.fbx' took 33.93 ms
+FBX import of 'SM_JointPost.fbx' took 28.40 ms
+FBX import of 'SM_Trestle.fbx' took 71.49 ms
+FBX import of 'SM_Bank.fbx' took 31.41 ms
+FBX import of 'SM_Steps.fbx' took 53.00 ms
+
+Blender quit

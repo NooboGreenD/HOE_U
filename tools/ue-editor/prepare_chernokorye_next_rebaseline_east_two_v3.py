@@ -1,0 +1,27 @@
+"""Offline chain D3E -> B823 courtyard -> 315 actor East two. No UE, no map writes."""
+import hashlib,json,os
+from pathlib import Path
+assert os.environ.get('HOE_C1_NEXT_REBASELINE_APPROVED')=='1'
+D=Path(r'D:/HOEForgeboxBuilds/Chernokorye_BeforeRebuild_20261229');R=Path(r'E:/HOE_5/HOE_U')
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper();read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+oldmap=D/'WestMassing_SavedBeforeNext.umap';oldc=D/'west_massing_saved_snapshot.json';olde=D/'west_massing_saved_extra.json'
+assert sha(oldmap)=='D3E3AF086FC09F2CEC15B8DA4546F4296BA404E686902E7AB3E860C8D69F3326' and sha(oldc)=='64470CAF2C49ADA2A84EE90DB281ECC6CDF2C33E3E4D76561ECCF49F2F03E513' and sha(olde)=='941F2EBDE067164B8F8D7A1B7928144A3AC971C609C96148C1CF5AFFCBFA0521'
+prev=D/'next_massing_controlled_rebaseline_v5c.json';assert sha(prev)=='12D88A218CA93902FD76C135A75A8FDE7C13DB818B382FC2884F4F1AC6EDE151'
+p=read(prev);assert p['status']=='CONTROLLED_REBASELINE_PASS_NO_PLACEMENT' and p['old_map_sha256']==sha(oldmap) and p['old_snapshot_sha256']==sha(oldc) and p['old_extra_sha256']==sha(olde) and p['current_map_sha256']=='B823184186B362D4F764C462AFF1DFAAFBE2045ED93C433FF7D7C0B30E67F4C6' and p['current_actor_count']==300
+bc=Path(p['current_snapshot_path']);be=Path(p['current_extra_path']);assert sha(bc)==p['current_snapshot_sha256']=='46AE25E914A6C8CEE35D8058D5FE70F700739F220FEFEB58E038EE8A55C9B1CC' and sha(be)==p['current_extra_sha256']=='8B98110710457085FCC4F648276C28D82A99059C724BF1A3D64E6B105925590A'
+saved=D/'next_east_two_v3_saved.json';reload=D/'next_east_two_v3_saved_readback.json';pre=D/'next_east_two_fit_v3_actual_preflight.json'
+assert sha(saved)=='3185C6E6B8100E7623EEBE2343792A04CC2636823DC8377AE30349622F5E8E4D' and sha(reload)=='76033F6BB1C24B58BB1262AF2B8E642E6C016A7E55E9232BE4B61204960235C5' and sha(pre)=='6C7B555540EE75D45A216BB2A21D31C618EC727A0281004C22174BFA0A97A764'
+s,r,f=read(saved),read(reload),read(pre);assert s['status']=='EAST_TWO_V3_EXPLICIT_SAVE_PASS' and r['status']=='EAST_TWO_V3_INDEPENDENT_SAVED_READBACK_PASS' and r['saved_report_sha256']==sha(saved) and r['prefit_sha256']==sha(pre) and r['no_save'] and r['no_actor_mutation']
+proof=s['proof'];assert proof['status']=='ACTUAL_EAST_TWO_PHYSICAL_PASS_UNSAVED' and proof['original_map_sha256']==p['current_map_sha256'] and proof['prefit_sha256']==sha(pre) and f['current_map_sha256']==p['current_map_sha256']
+assert proof['ids']==r['ids']==['NEXT_01_D5','NEXT_02_E6'] and all(f['lots'][id]['status']=='ACTUAL_EXACT_SUPPORT_PREFLIGHT_PASS_NOT_PLACED'for id in r['ids'])
+assert len(r['physical_surfaces'])==len(proof['physical_surfaces'])==1845 and len(r['walking_capsules'])==len(proof['walking_capsules'])==6 and all(q['clear']for q in r['walking_capsules']) and len(r['part_proof'])==len(proof['part_proof'])==13 and all(q['unit_scale']for q in r['part_proof']) and len(r['foundation_proof'])==2
+nc=D/'next_east_two_v3_saved_snapshot.json';ne=D/'next_east_two_v3_saved_extra.json';mapfile=R/'HOE/Content/HOE/Maps/Chernokorye_RebuildCandidate.umap'
+assert sha(mapfile)==s['map_sha256']==r['current_map_sha256']=='74047D075C23C6C8BBBBBD7B015EF7F54F843B4E66FF85B958597124F4B15884'
+assert sha(nc)==s['saved_snapshot_sha256']=='870B4E058C6502387433CF2F3422333BF6B9425A2F2389A17953D80723CA9515' and sha(ne)==s['saved_extra_sha256']=='57117D45BDF1CD24F5E613296D6C9A0470E283833BEAEEA93D9B37A05CD2AD3F'
+b,bx,n,nx=read(bc),read(be),read(nc),read(ne);assert len(b)==len(bx)==300 and len(n)==len(nx)==315 and set(b)<=set(n) and set(bx)<=set(nx)
+assert all(n[k]==b[k]for k in b) and all(nx[k]==bx[k]for k in bx),'Existing 300 actor/core/extra changed; stop.'
+allowed={'C1NextEast_'+id+'_'+part for id in r['ids'] for part in ('DoorRear','FloorsStairs','Foundation','Glass','Roof','Shell','Trim')};allowed.add('C1NextEast_NEXT_02_E6_DoorFront')
+assert len(allowed)==15 and {n[k][0]for k in set(n)-set(b)}==set(s['new_labels'])==set(proof['new_actor_labels'])==allowed
+assets={'/Game/HOE/World/West/Chernokorye/RebuildPilot/NextEastTwo/SM_W04_NextEast_'+id+'_Fit'for id in r['ids']};assert set(s['saved_assets'])==assets==set(proof['asset_paths'])
+out={'status':'CONTROLLED_REBASELINE_PASS_NO_PLACEMENT','old_map_sha256':p['old_map_sha256'],'old_snapshot_sha256':p['old_snapshot_sha256'],'old_extra_sha256':p['old_extra_sha256'],'prior_rebaseline_sha256':sha(prev),'prior_map_sha256':p['current_map_sha256'],'prior_snapshot_sha256':sha(bc),'prior_extra_sha256':sha(be),'prior_actor_count':300,'current_map_sha256':sha(mapfile),'current_snapshot_path':str(nc),'current_snapshot_sha256':sha(nc),'current_extra_path':str(ne),'current_extra_sha256':sha(ne),'current_actor_count':315,'old_actor_count':297,'new_actor_labels_since_prior':sorted(allowed),'new_actor_labels_since_original':sorted(allowed|set(p['new_actor_labels'])),'save_report_sha256':sha(saved),'independent_reload_report_sha256':sha(reload),'all_prior_300_actor_and_extra_states_exact':True,'scope':'Chained baseline only after saved + independent reload; no layout or placement authorization.'}
+dest=D/'next_massing_controlled_rebaseline_east_two_v3.json';assert not dest.exists();dest.write_text(json.dumps(out,indent=2),encoding='utf8');print('CHAINED CONTROLLED REBASELINE PASS',sha(dest),dest)

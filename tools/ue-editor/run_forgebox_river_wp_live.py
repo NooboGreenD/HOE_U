@@ -1,0 +1,72 @@
+"""Actual World Partition streaming of saved river sections, while protecting player persistence."""
+import unreal as u,time,traceback,pathlib,hashlib
+BASE=pathlib.Path(r"E:\HOE_5\HOE_U\tools\ue-editor")
+ue=u.get_editor_subsystem(u.UnrealEditorSubsystem);level=u.get_editor_subsystem(u.LevelEditorSubsystem);V=u.Vector;G=lambda a,p:a.get_editor_property(p)
+w=ue.get_editor_world();assert w and "Forgebox_RiverWPSectionsTest" in w.get_path_name() and not level.is_in_play_in_editor()
+# Verify persisted independent actor identities and actual meshes after loading the saved WP map.
+wp=u.WorldPartitionBlueprintLibrary;value=wp.get_actor_descs();descs=value[1] if isinstance(value,tuple) else value
+wanted=[d for d in descs if str(G(d,"label")).startswith("Forgebox_RiverWP_Source")]
+assert len(wanted)==17,(len(wanted),[str(G(d,"label")) for d in wanted])
+wp.load_actors([G(d,"guid") for d in wanted])
+sub=u.get_editor_subsystem(u.EditorActorSubsystem);acts=sub.get_all_level_actors()
+source=next(a for a in acts if a.get_actor_label()=="Forgebox_RiverWP_Source")
+api=u.HOEForgeboxRiverSectionAuthoring;v=api.validate_river_sections(source);ok,detail=(True,v) if isinstance(v,str) else (v if isinstance(v,tuple) and len(v)==2 else (False,repr(v)));assert ok,detail
+parts=sorted([a for a in acts if a.get_actor_label().startswith("Forgebox_RiverWP_Source_Section_")],key=lambda a:G(a,"section_index"));assert len(parts)==16
+print("HOE RIVER WP RELOAD IDENTITIES",[(a.get_name(),G(a,"section_index")) for a in parts]);print("HOE RIVER WP RELOAD SEAMS PASS",detail)
+config=u.get_default_object(u.load_class(None,'/Script/HOE.HoeCombatSettings'))
+props={'bEnableAutoPersistence':False,'bStoryForNewcomers':False,'PersistenceServerUrl':''};old={k:config.get_editor_property(k) for k in props}
+root=BASE.parent.parent/'HOE'/'Saved'/'Persistence'
+def hashes():return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*.json')}
+before=hashes()
+for k,v in props.items():config.set_editor_property(k,v,notify_mode=u.PropertyAccessChangeNotifyMode.NEVER)
+def restore():
+    for k,v in old.items():config.set_editor_property(k,v,notify_mode=u.PropertyAccessChangeNotifyMode.NEVER)
+    unchanged=hashes()==before;print('HOE RIVER WP LIVE PROFILE UNCHANGED',unchanged,len(before));return unchanged
+sec=u.load_class(None,"/Script/HOEWorldBuilderRuntime.HOERiverSectionActor");src=u.load_class(None,"/Script/HOEWorldBuilderRuntime.HOERiverSplineActor");assert sec and src
+u.EditorPythonScripting.set_keep_python_script_alive(True)
+phase=-2;started=time.monotonic();last_ids=None;stable=0.;handle=None;success=False;busy=False
+positions=[500.,299500.,150000.,500.]
+def move(x):
+    u.EditorLevelLibrary.set_level_viewport_camera_info(V(x,1800.,4000.-x*.01+600.),u.Rotator(pitch=-12,yaw=0));print("HOE RIVER WP LIVE SOURCE MOVED",x)
+def collide(gw,a):
+    p=a.get_actor_location();r=u.SystemLibrary.line_trace_single(gw,p+V(0,0,500),p-V(0,0,500),u.TraceTypeQuery.TRACE_TYPE_QUERY1,False,[],u.DrawDebugTrace.NONE,True)
+    h=r[1] if isinstance(r,tuple) else r;assert h and h.to_tuple()[0] and h.to_tuple()[9]==a,(a.get_name(),h)
+    z=p.z-h.to_tuple()[5].z;assert 160.<z<300.,("Expected generated channel bed below water, not overlapping source",z)
+    return z
+
+def callback(dt):
+    global phase,started,last_ids,stable,handle,success,busy
+    if busy:return
+    busy=True
+    try:
+        now=time.monotonic()
+        if phase==-2:level.editor_play_simulate();phase=-1;started=now
+        elif phase==-1:
+            gw=ue.get_game_world()
+            if gw and "Forgebox_RiverWPSectionsTest" in gw.get_path_name():phase=0;move(positions[phase]);started=now
+            elif now-started>90.:raise RuntimeError('No game world')
+        elif phase in range(4):
+            gw=ue.get_game_world();assert gw and "Forgebox_RiverWPSectionsTest" in gw.get_path_name()
+            if now-started>75.:raise RuntimeError('Section streaming timed out phase '+str(phase)+' ids '+str(last_ids))
+            parts={G(a,"section_index"):a for a in u.GameplayStatics.get_all_actors_of_class(gw,sec)};ids=sorted(parts)
+            if ids!=last_ids:last_ids=ids;stable=now;print("HOE RIVER WP LIVE LOADED",phase,ids)
+            if now-stable<1.5:return
+            ready=(0 in ids and 15 not in ids) if phase in (0,3) else ((15 in ids and 0 not in ids) if phase==1 else ((7 in ids or 8 in ids) and 0 not in ids and 15 not in ids))
+            if not ready:return
+            masters=u.GameplayStatics.get_all_actors_of_class(gw,src); assert not masters or all(not a.get_actor_enable_collision() for a in masters),"Authoring source collides in game"
+            index=0 if phase in (0,3) else (15 if phase==1 else (7 if 7 in ids else 8));a=parts[index]
+            assert G(a,"water_mesh").get_num_sections()==3 and G(a,"channel_mesh").get_num_sections()==5
+            z=collide(gw,a);print("HOE RIVER WP LIVE PHASE PASS",phase,ids,"bed depth",z,"source actors",len(masters));phase+=1
+            if phase==4:success=True;level.editor_request_end_play()
+            else:move(positions[phase]);started=now;last_ids=None
+        elif phase==4 and not level.is_in_play_in_editor():
+            print("HOE RIVER WP LIVE SESSION", "PASS" if restore() and success else "FAIL")
+            u.unregister_slate_post_tick_callback(handle);handle=None;u.EditorPythonScripting.set_keep_python_script_alive(False)
+    except Exception as e:
+        print("HOE RIVER WP LIVE FAIL",e,traceback.format_exc());success=False
+        if level.is_in_play_in_editor():phase=4;level.editor_request_end_play()
+        else:restore();u.unregister_slate_post_tick_callback(handle);handle=None;u.EditorPythonScripting.set_keep_python_script_alive(False)
+    finally:busy=False
+handle=u.register_slate_post_tick_callback(callback)
+
+

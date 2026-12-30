@@ -1,0 +1,840 @@
+{
+  "Ore": {
+    "source_hash": "d386b6660ef61298df7dba88b7a426ee1b4b31e333515fa330ac72ed1d8c0eec",
+    "parts": {
+      "Body": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Ore_Body.fbx",
+        "pivot_ue_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounds_m": [
+          [
+            -1.565999984741211,
+            1.565999984741211
+          ],
+          [
+            -0.8509535789489746,
+            0.8509535789489746
+          ],
+          [
+            0.3424999713897705,
+            2.254000186920166
+          ]
+        ],
+        "vertices": 73568,
+        "materials": [
+          "iron",
+          "edge",
+          "dark",
+          "rim",
+          "brass",
+          "oak",
+          "Journal",
+          "wood"
+        ]
+      },
+      "WheelFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Ore_WheelFront.fbx",
+        "pivot_ue_cm": [
+          -69.80000138282776,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "WheelRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Ore_WheelRear.fbx",
+        "pivot_ue_cm": [
+          69.80000138282776,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "LinkFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Ore_LinkFront.fbx",
+        "pivot_ue_cm": [
+          -146.8000054359436,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.08897186070680618,
+            0.02726283296942711
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2889699935913086,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      },
+      "LinkRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Ore_LinkRear.fbx",
+        "pivot_ue_cm": [
+          146.8000054359436,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.02726283296942711,
+            0.08882694691419601
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2888249456882477,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      }
+    },
+    "wheel_radius_cm": 47.9,
+    "tread_centers_cm": 85.0,
+    "coupler_pin_height_cm": 84.5
+  },
+  "Water": {
+    "source_hash": "02ec065b719718c4e619400d6ad3e066ebe50326d68f16f372d416275b5030ce",
+    "parts": {
+      "Body": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Water_Body.fbx",
+        "pivot_ue_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounds_m": [
+          [
+            -1.7209999561309814,
+            1.7209999561309814
+          ],
+          [
+            -0.7609999775886536,
+            0.7609999775886536
+          ],
+          [
+            0.3424999713897705,
+            2.7419168949127197
+          ]
+        ],
+        "vertices": 94080,
+        "materials": [
+          "iron",
+          "edge",
+          "dark",
+          "rim",
+          "brass",
+          "oak",
+          "teal",
+          "wood",
+          "Journal",
+          "copper"
+        ]
+      },
+      "WheelFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Water_WheelFront.fbx",
+        "pivot_ue_cm": [
+          -85.29999852180481,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "WheelRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Water_WheelRear.fbx",
+        "pivot_ue_cm": [
+          85.29999852180481,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "LinkFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Water_LinkFront.fbx",
+        "pivot_ue_cm": [
+          -162.30000257492065,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.08897186070680618,
+            0.02726283296942711
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2889699935913086,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      },
+      "LinkRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Water_LinkRear.fbx",
+        "pivot_ue_cm": [
+          162.30000257492065,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.02726283296942711,
+            0.08882694691419601
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2888249456882477,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      }
+    },
+    "wheel_radius_cm": 47.9,
+    "tread_centers_cm": 85.0,
+    "coupler_pin_height_cm": 84.5
+  },
+  "Timber": {
+    "source_hash": "d3d9240010922eccba10b0309bdb06ecca6d369c0a4500550993d3d2a1cbaa84",
+    "parts": {
+      "Body": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Timber_Body.fbx",
+        "pivot_ue_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounds_m": [
+          [
+            -2.5190000534057617,
+            2.5190000534057617
+          ],
+          [
+            -0.8538400530815125,
+            0.8538400530815125
+          ],
+          [
+            0.3424999713897705,
+            2.256999969482422
+          ]
+        ],
+        "vertices": 71488,
+        "materials": [
+          "iron",
+          "edge",
+          "dark",
+          "rim",
+          "brass",
+          "oak",
+          "wood",
+          "Upright oak",
+          "Journal"
+        ]
+      },
+      "WheelFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Timber_WheelFront.fbx",
+        "pivot_ue_cm": [
+          -132.83809423446655,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "WheelRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Timber_WheelRear.fbx",
+        "pivot_ue_cm": [
+          132.83809423446655,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "LinkFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Timber_LinkFront.fbx",
+        "pivot_ue_cm": [
+          -242.10000038146973,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.08897197991609573,
+            0.02726282738149166
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2889699935913086,
+            0.006371786352247
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      },
+      "LinkRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Timber_LinkRear.fbx",
+        "pivot_ue_cm": [
+          242.10000038146973,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.02726282738149166,
+            0.08882707357406616
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2888249456882477,
+            0.006371786352247
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      }
+    },
+    "wheel_radius_cm": 47.9,
+    "tread_centers_cm": 85.0,
+    "coupler_pin_height_cm": 84.5
+  },
+  "Freight": {
+    "source_hash": "47e48d18a425b12c448e314ca3761bca0f146e800ed9289896d4ae5615f1e97d",
+    "parts": {
+      "Body": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Freight_Body.fbx",
+        "pivot_ue_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounds_m": [
+          [
+            -1.9160000085830688,
+            1.9160000085830688
+          ],
+          [
+            -0.9058948159217834,
+            0.9058948159217834
+          ],
+          [
+            0.3424999713897705,
+            3.1616036891937256
+          ]
+        ],
+        "vertices": 100256,
+        "materials": [
+          "iron",
+          "edge",
+          "dark",
+          "rim",
+          "brass",
+          "oak",
+          "wood grain 2",
+          "oak grain 1",
+          "Journal",
+          "wood"
+        ]
+      },
+      "WheelFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Freight_WheelFront.fbx",
+        "pivot_ue_cm": [
+          -97.44200110435486,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "WheelRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Freight_WheelRear.fbx",
+        "pivot_ue_cm": [
+          97.44200110435486,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "LinkFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Freight_LinkFront.fbx",
+        "pivot_ue_cm": [
+          -181.79999589920044,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.08897185325622559,
+            0.02726283296942711
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2889699935913086,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      },
+      "LinkRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Freight_LinkRear.fbx",
+        "pivot_ue_cm": [
+          181.79999589920044,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.02726283296942711,
+            0.08882695436477661
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2888249456882477,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      }
+    },
+    "wheel_radius_cm": 47.9,
+    "tread_centers_cm": 85.0,
+    "coupler_pin_height_cm": 84.5
+  },
+  "Passenger": {
+    "source_hash": "ce75e43b6cf7bd5be840d5f2879412e390f140b7d2c15db48424ad94b803bc54",
+    "parts": {
+      "Body": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_Body.fbx",
+        "pivot_ue_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "bounds_m": [
+          [
+            -1.6449999809265137,
+            1.6449999809265137
+          ],
+          [
+            -1.6634999513626099,
+            0.826276957988739
+          ],
+          [
+            0.06780439615249634,
+            3.3016037940979004
+          ]
+        ],
+        "vertices": 89984,
+        "materials": [
+          "iron",
+          "edge",
+          "dark",
+          "rim",
+          "brass",
+          "oak",
+          "wood grain 2",
+          "oak grain 1",
+          "teal",
+          "seat",
+          "wood",
+          "Journal"
+        ]
+      },
+      "WheelFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_WheelFront.fbx",
+        "pivot_ue_cm": [
+          -77.70000100135803,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "WheelRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_WheelRear.fbx",
+        "pivot_ue_cm": [
+          77.70000100135803,
+          -0.0,
+          47.90000021457672
+        ],
+        "bounds_m": [
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ],
+          [
+            -0.5785000324249268,
+            0.5785000324249268
+          ],
+          [
+            -0.5040000081062317,
+            0.5040000081062317
+          ]
+        ],
+        "vertices": 14656,
+        "materials": [
+          "Journal",
+          "Track",
+          "Casting",
+          "rim",
+          "Oil",
+          "brass"
+        ]
+      },
+      "LinkFront": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_LinkFront.fbx",
+        "pivot_ue_cm": [
+          -154.70000505447388,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.08897186070680618,
+            0.02726283296942711
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2889699935913086,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      },
+      "LinkRear": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_LinkRear.fbx",
+        "pivot_ue_cm": [
+          154.70000505447388,
+          -0.0,
+          84.50000286102295
+        ],
+        "bounds_m": [
+          [
+            -0.02726283296942711,
+            0.08882694691419601
+          ],
+          [
+            -0.17299751937389374,
+            0.17257513105869293
+          ],
+          [
+            -0.2888249456882477,
+            0.006371770519763231
+          ]
+        ],
+        "vertices": 256,
+        "materials": [
+          "edge"
+        ]
+      },
+      "EntryBar1": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_EntryBar1.fbx",
+        "pivot_ue_cm": [
+          -52.20000147819519,
+          76.2000024318695,
+          201.99999809265137
+        ],
+        "bounds_m": [
+          [
+            0.0,
+            0.5130000114440918
+          ],
+          [
+            -0.024000000208616257,
+            0.024000000208616257
+          ],
+          [
+            -0.024000000208616257,
+            0.024000000208616257
+          ]
+        ],
+        "vertices": 160,
+        "materials": [
+          "brass"
+        ],
+        "open_y_degrees": -90
+      },
+      "EntryBar2": {
+        "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\wagon_preview_export\\SM_Forgebox_Wagon_Passenger_EntryBar2.fbx",
+        "pivot_ue_cm": [
+          52.20000147819519,
+          76.2000024318695,
+          201.99999809265137
+        ],
+        "bounds_m": [
+          [
+            -0.5130000114440918,
+            0.0
+          ],
+          [
+            -0.024000000208616257,
+            0.024000000208616257
+          ],
+          [
+            -0.024000000208616257,
+            0.024000000208616257
+          ]
+        ],
+        "vertices": 160,
+        "materials": [
+          "brass"
+        ],
+        "open_y_degrees": 90
+      }
+    },
+    "wheel_radius_cm": 47.9,
+    "tread_centers_cm": 85.0,
+    "coupler_pin_height_cm": 84.5
+  }
+}

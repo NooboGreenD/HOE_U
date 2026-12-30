@@ -1,0 +1,1040 @@
+{
+  "Deck": {
+    "size_m": [
+      6.0,
+      6.4,
+      0.25
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -0.125
+    ],
+    "materials": [
+      "Mortar",
+      "Coping",
+      "Setts",
+      "DarkSetts",
+      "BuffSetts",
+      "Walk",
+      "Curb"
+    ],
+    "triangles_before_bevel": 11868,
+    "instances": [
+      {
+        "name": "Deck",
+        "xyz_m": [
+          -6.0,
+          0.0,
+          -0.125
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Deck_01",
+        "xyz_m": [
+          0.0,
+          0.0,
+          -0.125
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Deck_02",
+        "xyz_m": [
+          6.0,
+          0.0,
+          -0.125
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      6.0,
+      6.4,
+      0.25
+    ],
+    "bounds_local_m": [
+      [
+        -3.0,
+        -3.2,
+        -0.125
+      ],
+      [
+        3.0,
+        3.2,
+        0.125
+      ]
+    ],
+    "fbx": "FBX/SM_Deck.fbx",
+    "triangles": 11868,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      600.0,
+      640.0,
+      25.0
+    ]
+  },
+  "ArchSpan": {
+    "size_m": [
+      6.0,
+      6.4,
+      3.0
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -1.75
+    ],
+    "materials": [
+      "Mortar",
+      "Coping",
+      "Ashlar",
+      "Umber",
+      "Dove",
+      "Voussoir",
+      "Warm"
+    ],
+    "triangles_before_bevel": 4200,
+    "instances": [
+      {
+        "name": "ArchSpan",
+        "xyz_m": [
+          -6.0,
+          0.0,
+          -1.75
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "ArchSpan_01",
+        "xyz_m": [
+          0.0,
+          0.0,
+          -1.75
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "ArchSpan_02",
+        "xyz_m": [
+          6.0,
+          0.0,
+          -1.75
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      6.0,
+      6.4,
+      3.0
+    ],
+    "bounds_local_m": [
+      [
+        -3.0,
+        -3.2,
+        -1.5
+      ],
+      [
+        3.0,
+        3.2,
+        1.5
+      ]
+    ],
+    "fbx": "FBX/SM_ArchSpan.fbx",
+    "triangles": 15272,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      600.0,
+      640.0,
+      300.0
+    ]
+  },
+  "Parapet": {
+    "size_m": [
+      6.0,
+      0.2,
+      1.1
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      0.550000011920929
+    ],
+    "materials": [
+      "Ashlar",
+      "Warm",
+      "Umber",
+      "Dove",
+      "Coping"
+    ],
+    "triangles_before_bevel": 684,
+    "instances": [
+      {
+        "name": "Parapet",
+        "xyz_m": [
+          -6.0,
+          -3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_01",
+        "xyz_m": [
+          -6.0,
+          3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_02",
+        "xyz_m": [
+          0.0,
+          -3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_03",
+        "xyz_m": [
+          0.0,
+          3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_04",
+        "xyz_m": [
+          6.0,
+          -3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_05",
+        "xyz_m": [
+          6.0,
+          3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      6.0,
+      0.2,
+      1.1
+    ],
+    "bounds_local_m": [
+      [
+        -3.0,
+        -0.1,
+        -0.55
+      ],
+      [
+        3.0,
+        0.1,
+        0.55
+      ]
+    ],
+    "fbx": "FBX/SM_Parapet.fbx",
+    "triangles": 2508,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      600.0,
+      20.0,
+      110.0
+    ]
+  },
+  "LampPedestal": {
+    "size_m": [
+      0.476,
+      0.392,
+      0.454
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      0.22699999809265137
+    ],
+    "materials": [
+      "Coping",
+      "Ashlar"
+    ],
+    "triangles_before_bevel": 48,
+    "instances": [
+      {
+        "name": "LampPedestal",
+        "xyz_m": [
+          -9.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_01",
+        "xyz_m": [
+          -9.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_02",
+        "xyz_m": [
+          -3.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_03",
+        "xyz_m": [
+          -3.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_04",
+        "xyz_m": [
+          3.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_05",
+        "xyz_m": [
+          3.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_06",
+        "xyz_m": [
+          9.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_07",
+        "xyz_m": [
+          9.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      0.476,
+      0.392,
+      0.454
+    ],
+    "bounds_local_m": [
+      [
+        -0.238,
+        -0.196,
+        -0.227
+      ],
+      [
+        0.238,
+        0.196,
+        0.227
+      ]
+    ],
+    "fbx": "FBX/SM_LampPedestal.fbx",
+    "triangles": 176,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      47.6,
+      39.2,
+      45.4
+    ]
+  },
+  "PierBase": {
+    "size_m": [
+      2.34,
+      9.554,
+      0.795
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -5.622499942779541
+    ],
+    "materials": [
+      "Umber",
+      "Dove",
+      "Footing"
+    ],
+    "triangles_before_bevel": 960,
+    "instances": [
+      {
+        "name": "PierBase",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -5.6225
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierBase_01",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -5.6225
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      2.34,
+      9.554,
+      0.795
+    ],
+    "bounds_local_m": [
+      [
+        -1.17,
+        -4.777,
+        -0.3975
+      ],
+      [
+        1.17,
+        4.777,
+        0.3975
+      ]
+    ],
+    "fbx": "FBX/SM_PierBase.fbx",
+    "triangles": 3520,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      234.0,
+      955.4,
+      79.5
+    ]
+  },
+  "PierShaft": {
+    "size_m": [
+      1.32,
+      6.32,
+      0.765
+    ],
+    "pivot_in_generator": [
+      0.0,
+      2.220446049250313e-16,
+      0.3824999928474426
+    ],
+    "materials": [
+      "Ashlar",
+      "Umber",
+      "Warm",
+      "Dove"
+    ],
+    "triangles_before_bevel": 408,
+    "instances": [
+      {
+        "name": "PierShaft",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -4.8425
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierShaft_01",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -4.0775
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierShaft_02",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -4.8425
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierShaft_03",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -4.0775
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      1.32,
+      6.32,
+      0.765
+    ],
+    "bounds_local_m": [
+      [
+        -0.66,
+        -3.16,
+        -0.3825
+      ],
+      [
+        0.66,
+        3.16,
+        0.3825
+      ]
+    ],
+    "fbx": "FBX/SM_PierShaft.fbx",
+    "triangles": 1496,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      132.0,
+      632.0,
+      76.5
+    ]
+  },
+  "PierCap": {
+    "size_m": [
+      1.546,
+      6.579,
+      0.445
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -3.4725000858306885
+    ],
+    "materials": [
+      "Ashlar",
+      "Coping"
+    ],
+    "triangles_before_bevel": 36,
+    "instances": [
+      {
+        "name": "PierCap",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -3.4725
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierCap_01",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -3.4725
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      1.546,
+      6.579,
+      0.445
+    ],
+    "bounds_local_m": [
+      [
+        -0.773,
+        -3.2895,
+        -0.2225
+      ],
+      [
+        0.773,
+        3.2895,
+        0.2225
+      ]
+    ],
+    "fbx": "FBX/SM_PierCap.fbx",
+    "triangles": 132,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      154.6,
+      657.9,
+      44.5
+    ]
+  },
+  "Cutwater": {
+    "size_m": [
+      1.435894,
+      1.104,
+      2.546
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.5519999861717224,
+      1.2730000019073486
+    ],
+    "materials": [
+      "Ashlar",
+      "Dove",
+      "Coping"
+    ],
+    "triangles_before_bevel": 168,
+    "instances": [
+      {
+        "name": "Cutwater",
+        "xyz_m": [
+          -3.0,
+          -3.712,
+          -3.952
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "Cutwater_01",
+        "xyz_m": [
+          -3.0,
+          3.712,
+          -3.952
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Cutwater_02",
+        "xyz_m": [
+          3.0,
+          -3.712,
+          -3.952
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "Cutwater_03",
+        "xyz_m": [
+          3.0,
+          3.712,
+          -3.952
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      1.443,
+      1.104,
+      2.546
+    ],
+    "bounds_local_m": [
+      [
+        -0.717947,
+        -0.552,
+        -1.273
+      ],
+      [
+        0.717947,
+        0.552,
+        1.273
+      ]
+    ],
+    "fbx": "FBX/SM_Cutwater.fbx",
+    "triangles": 616,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      143.5894,
+      110.4,
+      254.6
+    ]
+  },
+  "Abutment": {
+    "size_m": [
+      2.96,
+      7.128,
+      6.02
+    ],
+    "pivot_in_generator": [
+      0.5120000243186951,
+      0.0,
+      -3.009999990463257
+    ],
+    "materials": [
+      "Footing",
+      "Umber",
+      "Ashlar",
+      "Dove",
+      "Warm",
+      "Coping",
+      "Mortar",
+      "DarkSetts",
+      "BuffSetts",
+      "Setts",
+      "Walk",
+      "Curb"
+    ],
+    "triangles_before_bevel": 5988,
+    "instances": [
+      {
+        "name": "Abutment",
+        "xyz_m": [
+          9.512,
+          0.0,
+          -3.01
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Abutment_01",
+        "xyz_m": [
+          -9.512,
+          0.0,
+          -3.01
+        ],
+        "yaw_deg": 180.0
+      }
+    ],
+    "size_m_before_bevel": [
+      2.96,
+      7.128,
+      6.02
+    ],
+    "bounds_local_m": [
+      [
+        -1.48,
+        -3.564,
+        -3.01
+      ],
+      [
+        1.48,
+        3.564,
+        3.01
+      ]
+    ],
+    "fbx": "FBX/SM_Abutment.fbx",
+    "triangles": 21844,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      296.0,
+      712.8,
+      602.0
+    ]
+  },
+  "Wing": {
+    "size_m": [
+      3.3,
+      0.698,
+      6.475489
+    ],
+    "pivot_in_generator": [
+      1.649999976158142,
+      0.0,
+      -2.7799999713897705
+    ],
+    "materials": [
+      "Footing",
+      "Ashlar",
+      "Dove",
+      "Umber",
+      "Warm",
+      "Coping"
+    ],
+    "triangles_before_bevel": 1116,
+    "instances": [
+      {
+        "name": "Wing",
+        "xyz_m": [
+          10.723249,
+          4.083705,
+          -2.78
+        ],
+        "yaw_deg": 23.49126960036375
+      },
+      {
+        "name": "Wing_01",
+        "xyz_m": [
+          -10.723249,
+          -4.083705,
+          -2.78
+        ],
+        "yaw_deg": 203.49126960036375
+      }
+    ],
+    "size_m_before_bevel": [
+      3.3,
+      0.698,
+      6.48
+    ],
+    "bounds_local_m": [
+      [
+        -1.65,
+        -0.349,
+        -3.24
+      ],
+      [
+        1.65,
+        0.349,
+        3.235489
+      ]
+    ],
+    "fbx": "FBX/SM_Wing.fbx",
+    "triangles": 4072,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      330.0,
+      69.8,
+      647.5489
+    ]
+  },
+  "WingReturn": {
+    "size_m": [
+      3.3,
+      0.698,
+      6.475489
+    ],
+    "pivot_in_generator": [
+      1.649999976158142,
+      0.0,
+      -2.7799999713897705
+    ],
+    "materials": [
+      "Footing",
+      "Ashlar",
+      "Dove",
+      "Umber",
+      "Warm",
+      "Coping"
+    ],
+    "triangles_before_bevel": 1116,
+    "instances": [
+      {
+        "name": "WingReturn",
+        "xyz_m": [
+          10.723249,
+          -4.083705,
+          -2.78
+        ],
+        "yaw_deg": -23.49126960036375
+      },
+      {
+        "name": "WingReturn_01",
+        "xyz_m": [
+          -10.723249,
+          4.083706,
+          -2.78
+        ],
+        "yaw_deg": 156.50873039963625
+      }
+    ],
+    "size_m_before_bevel": [
+      3.3,
+      0.698,
+      6.48
+    ],
+    "bounds_local_m": [
+      [
+        -1.65,
+        -0.349,
+        -3.24
+      ],
+      [
+        1.65,
+        0.349,
+        3.235489
+      ]
+    ],
+    "fbx": "FBX/SM_WingReturn.fbx",
+    "triangles": 4072,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      330.0,
+      69.8,
+      647.5489
+    ]
+  },
+  "LampCorbel": {
+    "size_m": [
+      0.41,
+      0.134,
+      1.1
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.06700000166893005,
+      0.550000011920929
+    ],
+    "materials": [
+      "Ashlar",
+      "Umber",
+      "Coping"
+    ],
+    "triangles_before_bevel": 72,
+    "instances": [
+      {
+        "name": "LampCorbel",
+        "xyz_m": [
+          -9.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_01",
+        "xyz_m": [
+          -3.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_02",
+        "xyz_m": [
+          3.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_03",
+        "xyz_m": [
+          9.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_04",
+        "xyz_m": [
+          -9.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampCorbel_05",
+        "xyz_m": [
+          -3.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampCorbel_06",
+        "xyz_m": [
+          3.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampCorbel_07",
+        "xyz_m": [
+          9.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      }
+    ],
+    "size_m_before_bevel": [
+      0.41,
+      0.134,
+      1.1
+    ],
+    "bounds_local_m": [
+      [
+        -0.205,
+        -0.067,
+        -0.55
+      ],
+      [
+        0.205,
+        0.067,
+        0.55
+      ]
+    ],
+    "fbx": "FBX/SM_LampCorbel.fbx",
+    "triangles": 264,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      41.0,
+      13.4,
+      110.0
+    ]
+  }
+}

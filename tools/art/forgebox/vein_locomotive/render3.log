@@ -1,0 +1,15 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\build.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(k);mats[k]=m;m.use_nodes=True;m.diffuse_color=rgb(h)
+views.py:3: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('Studio');sc.world.color=(.64,.7,.8);sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.68,.74,.85,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.55
+00:28.188  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\three.png'
+00:45.844  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\side.png'
+00:59.610  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\front.png'
+01:25.610  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\cab.png'
+01:42.297  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\right.png'
+01:57.172  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\rear.png'
+02:17.828  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\vein_locomotive\03\top.png'
+Info: Saved as "VeinLocomotive_03.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

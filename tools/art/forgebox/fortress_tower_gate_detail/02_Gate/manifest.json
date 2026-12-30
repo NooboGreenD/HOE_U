@@ -1,0 +1,747 @@
+{
+  "GateVault": {
+    "materials": [
+      "Ashlar"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.03,
+        -6.0,
+        7.5
+      ],
+      [
+        13.03,
+        6.0,
+        17.55
+      ]
+    ],
+    "size_m": [
+      8.686666,
+      6.445714,
+      4.824
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.686666666666666,
+      6.445714285714286,
+      4.824
+    ],
+    "bounds_local_m": [
+      [
+        -4.343333,
+        -3.222857,
+        3.6
+      ],
+      [
+        4.343333,
+        3.222857,
+        8.424
+      ]
+    ],
+    "fbx": "FBX/SM_GateVault.fbx",
+    "triangles": 576,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      868.6666,
+      644.5714,
+      482.4
+    ]
+  },
+  "GateBase": {
+    "materials": [
+      "Foot"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.289999,
+        -18.729999,
+        -18.000001
+      ],
+      [
+        13.289999,
+        18.729999,
+        23.0
+      ]
+    ],
+    "size_m": [
+      8.86,
+      20.12137,
+      19.68
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.859999333333333,
+      20.121370354285713,
+      19.680000479999997
+    ],
+    "bounds_local_m": [
+      [
+        -4.43,
+        -10.060685,
+        -8.64
+      ],
+      [
+        4.43,
+        10.060685,
+        11.04
+      ]
+    ],
+    "fbx": "FBX/SM_GateBase.fbx",
+    "triangles": 48,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      886.0,
+      2012.137,
+      1968.0
+    ]
+  },
+  "GateShell": {
+    "materials": [
+      "Ashlar"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -12.189999,
+        -18.729999,
+        0.0
+      ],
+      [
+        12.189999,
+        18.729999,
+        29.0
+      ]
+    ],
+    "size_m": [
+      8.126666,
+      20.12137,
+      13.92
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.126666,
+      20.121370354285713,
+      13.919999999999998
+    ],
+    "bounds_local_m": [
+      [
+        -4.063333,
+        -10.060685,
+        0.0
+      ],
+      [
+        4.063333,
+        10.060685,
+        13.92
+      ]
+    ],
+    "fbx": "FBX/SM_GateShell.fbx",
+    "triangles": 264,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      812.6666,
+      2012.137,
+      1392.0
+    ]
+  },
+  "GateFacade": {
+    "materials": [
+      "Ashlar",
+      "Foot",
+      "Crown",
+      "Dress"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.289999,
+        -17.499999,
+        0.0
+      ],
+      [
+        13.289999,
+        17.499999,
+        29.0
+      ]
+    ],
+    "size_m": [
+      8.86,
+      18.799999,
+      13.92
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.859999333333333,
+      18.799998925714284,
+      13.919999999999998
+    ],
+    "bounds_local_m": [
+      [
+        -4.43,
+        -9.4,
+        0.0
+      ],
+      [
+        4.43,
+        9.4,
+        13.92
+      ]
+    ],
+    "fbx": "FBX/SM_GateFacade.fbx",
+    "triangles": 1584,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      886.0,
+      1879.9999,
+      1392.0
+    ]
+  },
+  "GateQuoins": {
+    "materials": [
+      "Crown",
+      "Dress"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.289999,
+        -17.499999,
+        0.0
+      ],
+      [
+        13.289999,
+        17.499999,
+        29.0
+      ]
+    ],
+    "size_m": [
+      8.86,
+      18.799999,
+      13.92
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.859999333333333,
+      18.799998925714284,
+      13.919999999999998
+    ],
+    "bounds_local_m": [
+      [
+        -4.43,
+        -9.4,
+        0.0
+      ],
+      [
+        4.43,
+        9.4,
+        13.92
+      ]
+    ],
+    "fbx": "FBX/SM_GateQuoins.fbx",
+    "triangles": 5600,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      886.0,
+      1879.9999,
+      1392.0
+    ]
+  },
+  "GateDecks": {
+    "materials": [
+      "Paving"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -12.14,
+        -16.35,
+        17.200001
+      ],
+      [
+        5.95,
+        16.35,
+        23.399999
+      ]
+    ],
+    "size_m": [
+      6.03,
+      17.564571,
+      2.975999
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      6.03,
+      17.56457142857143,
+      2.97599904
+    ],
+    "bounds_local_m": [
+      [
+        -4.046667,
+        -8.782286,
+        8.256001
+      ],
+      [
+        1.983333,
+        8.782286,
+        11.231999
+      ]
+    ],
+    "fbx": "FBX/SM_GateDecks.fbx",
+    "triangles": 84,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      603.0,
+      1756.4571,
+      297.5999
+    ]
+  },
+  "GateStairs": {
+    "materials": [
+      "Dress",
+      "Paving"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -3.4,
+        -18.700001,
+        -5.49
+      ],
+      [
+        13.289999,
+        18.700001,
+        29.55
+      ]
+    ],
+    "size_m": [
+      5.563333,
+      20.089144,
+      16.8192
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      5.563333,
+      20.089143931428573,
+      16.8192
+    ],
+    "bounds_local_m": [
+      [
+        -1.133333,
+        -10.044572,
+        -2.6352
+      ],
+      [
+        4.43,
+        10.044572,
+        14.184
+      ]
+    ],
+    "fbx": "FBX/SM_GateStairs.fbx",
+    "triangles": 12732,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      556.3333,
+      2008.9144,
+      1681.92
+    ]
+  },
+  "GateRails": {
+    "materials": [
+      "Metal"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -3.415,
+        -18.745002,
+        -5.22
+      ],
+      [
+        13.335001,
+        18.745002,
+        30.810114
+      ]
+    ],
+    "size_m": [
+      5.583333,
+      20.137487,
+      17.294455
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      5.583333666666667,
+      20.137487862857142,
+      17.294454719999997
+    ],
+    "bounds_local_m": [
+      [
+        -1.138333,
+        -10.068744,
+        -2.5056
+      ],
+      [
+        4.445,
+        10.068744,
+        14.788855
+      ]
+    ],
+    "fbx": "FBX/SM_GateRails.fbx",
+    "triangles": 17604,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      558.3333,
+      2013.7487,
+      1729.4455
+    ]
+  },
+  "GateRoof": {
+    "materials": [
+      "Paving",
+      "Ashlar",
+      "Crown"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.289999,
+        -17.499999,
+        29.0
+      ],
+      [
+        13.289999,
+        17.499999,
+        31.149999
+      ]
+    ],
+    "size_m": [
+      8.86,
+      18.799999,
+      1.032
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.859999333333333,
+      18.799998925714284,
+      1.0319995200000005
+    ],
+    "bounds_local_m": [
+      [
+        -4.43,
+        -9.4,
+        13.92
+      ],
+      [
+        4.43,
+        9.4,
+        14.952
+      ]
+    ],
+    "fbx": "FBX/SM_GateRoof.fbx",
+    "triangles": 2664,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      886.0,
+      1879.9999,
+      103.2
+    ]
+  },
+  "GatePortal": {
+    "materials": [
+      "Crown",
+      "Dress"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.289999,
+        -7.2,
+        0.0
+      ],
+      [
+        13.289999,
+        7.2,
+        14.699999
+      ]
+    ],
+    "size_m": [
+      8.86,
+      7.734857,
+      7.056
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.859999333333333,
+      7.734857142857143,
+      7.055999519999999
+    ],
+    "bounds_local_m": [
+      [
+        -4.43,
+        -3.867429,
+        0.0
+      ],
+      [
+        4.43,
+        3.867429,
+        7.056
+      ]
+    ],
+    "fbx": "FBX/SM_GatePortal.fbx",
+    "triangles": 4368,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      886.0,
+      773.4857,
+      705.6
+    ]
+  },
+  "GateFrieze": {
+    "materials": [
+      "Dress"
+    ],
+    "anchor": "gate center \u2022 BP scale",
+    "prototype": "GatehouseFinalLanding",
+    "scale_xyz": [
+      3.0,
+      1.8617021276595744,
+      2.0833333333333335
+    ],
+    "physical_bounds_m": [
+      [
+        -13.289999,
+        -16.080001,
+        27.040001
+      ],
+      [
+        13.289999,
+        16.080001,
+        28.28
+      ]
+    ],
+    "size_m": [
+      8.86,
+      17.274515,
+      0.5952
+    ],
+    "instances": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "size_m_before_bevel": [
+      8.859999333333333,
+      17.27451536,
+      0.5951995200000004
+    ],
+    "bounds_local_m": [
+      [
+        -4.43,
+        -8.637258,
+        12.9792
+      ],
+      [
+        4.43,
+        8.637258,
+        13.5744
+      ]
+    ],
+    "fbx": "FBX/SM_GateFrieze.fbx",
+    "triangles": 2200,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      886.0,
+      1727.4515,
+      59.52
+    ]
+  }
+}

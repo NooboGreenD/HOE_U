@@ -1,0 +1,12 @@
+<string>:11: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+00:24.375  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\01_Tower\three.png'
+00:40.188  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\01_Tower\crown.png'
+00:58.594  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\01_Tower\door.png'
+01:13.766  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\01_Tower\plan.png'
+Info: Saved as "Detail.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_HOE_Tower_ObservationRoof_Proto.fbx' took 13.27 ms
+FBX import of 'SM_HOE_Tower_RadialLanding_Proto.fbx' took 1.69 ms
+FBX import of 'SM_HOE_Tower_RadialLanding_Proto.fbx' took 1.45 ms
+
+Blender quit

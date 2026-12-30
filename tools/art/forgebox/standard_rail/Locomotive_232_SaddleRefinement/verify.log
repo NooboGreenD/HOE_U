@@ -1,0 +1,6 @@
+00:04.406  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232_SaddleRefinement\Locomotive_232_SaddleRefinement.blend"
+SADDLE VERIFIED {'roundtrip': 'PASS', 'bounds_local_m': [[-4.409999847412109, -0.9399999976158142, 1.309999942779541], [6.050000190734863, 0.9399999976158142, 2.234138011932373]], 'bounds_max_error_m': 1.9880676269679043e-06, 'axis_identity': True, 'UV0': True, 'materials': ['BlackIron', 'IronOxide', 'Steel'], 'dynamic_intersection_tests': 306, 'dynamic_intersections': 0, 'driver_samples_per_full_rotation': 36, 'bogie_yaw_deg': [-5, 0, 5], 'bogie_pitch_deg': [-2, 0, 2], 'scope': 'Sampled triangle intersections on exported additive geometry vs actual moving source parts. Not physics/collision acceptance.'}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_StdLoco_232_BoilerSaddleStructure.fbx' took 126.76 ms
+
+Blender quit

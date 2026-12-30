@@ -1,0 +1,35 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\B04\build.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*rgb,1);m.metallic=metal;m.roughness= .282 if metal else .73
+Beam 504 232
+Oak 864 424
+Lime 286 138
+Wool 1766 620
+Flax 414 144
+BedA 1558 [ -50.       -105.849993    0.      ] [ 50.       105.849993  88.      ]
+Beam 504 232
+Oak 864 424
+Lime 286 138
+Wine 1774 620
+Flax 416 144
+BedB 1558 [ -50.       -105.849993    0.      ] [ 50.       105.849993  88.      ]
+Beam 520 232
+Oak 384 176
+Pewter 240 116
+gold 480 268
+Chest 792 [-41.       -24.629998   0.      ] [41.       23.48     45.464998]
+Beam 620 264
+Oak 616 264
+Flax 252 156
+Wool 144 72
+Pewter 192 112
+Screen 868 [-70.396608 -14.661546   0.      ] [ 70.396608  15.099999 167.999995]
+approach (-15, -45) min radius cm 45.0
+approach (15, -45) min radius cm 45.0
+approach (-110, -174) min radius cm 49.370002
+approach (110, -174) min radius cm 49.370002
+00:21.219  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\B04\preview.png'
+00:33.063  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\B04\top.png'
+Info: Saved as "B04.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

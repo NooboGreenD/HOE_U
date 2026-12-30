@@ -1,0 +1,76 @@
+{
+  "pivot": "bottom XY center",
+  "units": "m",
+  "uv0": "box 1m repeat",
+  "materials": "Blender procedural preview. Separate matching periodic 512px approximations per slot for UE: {slot}_BaseColor sRGB, _ORM linear R AO G roughness B metallic, _NormalDX. UV0 1 m.",
+  "modules": {
+    "Shelf": {
+      "size_m": [
+        1.4816354513168335,
+        0.9042562246322632,
+        0.4339413642883301
+      ],
+      "tris": 1280,
+      "slots": [
+        "Slate"
+      ]
+    },
+    "Boulder": {
+      "size_m": [
+        1.1135363578796387,
+        0.9538182020187378,
+        0.9682077169418335
+      ],
+      "tris": 1280,
+      "slots": [
+        "Granite"
+      ]
+    },
+    "Shard": {
+      "size_m": [
+        0.7228590250015259,
+        0.5035400390625,
+        0.6835598945617676
+      ],
+      "tris": 1280,
+      "slots": [
+        "Silt"
+      ]
+    },
+    "Cobble": {
+      "size_m": [
+        0.4499654471874237,
+        0.3707255721092224,
+        0.28843724727630615
+      ],
+      "tris": 1280,
+      "slots": [
+        "Slate"
+      ]
+    },
+    "Shingle": {
+      "size_m": [
+        1.2613316774368286,
+        0.5784782767295837,
+        0.1061539500951767
+      ],
+      "tris": 1760,
+      "slots": [
+        "Slate",
+        "Silt",
+        "Granite"
+      ]
+    },
+    "Snag": {
+      "size_m": [
+        2.0823493003845215,
+        0.5856316089630127,
+        0.405691921710968
+      ],
+      "tris": 488,
+      "slots": [
+        "Drift"
+      ]
+    }
+  }
+}

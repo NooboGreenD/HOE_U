@@ -1,0 +1,18 @@
+{
+  "gate_width_m": 35,
+  "depth_m": 26.58,
+  "clear_width_m": 12,
+  "clear_height_center_m": 13.5,
+  "deck_m": 23.4,
+  "door_clear_m": [
+    3.2,
+    3.2
+  ],
+  "room_height_m": 5,
+  "room_width_m": 12,
+  "UE_transform_scale": [
+    3,
+    1.8617021276595744,
+    2.0833333333333335
+  ]
+}

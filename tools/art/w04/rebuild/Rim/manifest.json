@@ -1,0 +1,64 @@
+{
+  "zone": "Rim",
+  "meshes": {
+    "RimHills": {
+      "file": "RimHills.json.gz",
+      "collision": "none"
+    },
+    "RimCliff": {
+      "file": "RimCliff.json.gz",
+      "collision": "none"
+    },
+    "RimGate": {
+      "file": "RimGate.json.gz",
+      "collision": "none"
+    }
+  },
+  "instances": [
+    {
+      "id": "RimHills",
+      "mesh": "RimHills",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "RimCliff",
+      "mesh": "RimCliff",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "RimGate",
+      "mesh": "RimGate",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

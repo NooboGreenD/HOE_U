@@ -1,0 +1,19 @@
+MATCH 324 {'ShellSector30': 68, 'DoorSector30': 2372, 'ObservationRoof': 6924, 'BracketSector30': 684, 'GateVault': 576, 'GateBase': 48, 'GateShell': 264, 'GateFacade': 1584, 'GateQuoins': 5600, 'GateDecks': 84, 'GateStairs': 12732, 'GateRails': 17604, 'GateRoof': 2664, 'GatePortal': 4368, 'GateFrieze': 2200}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_ShellSector30.fbx' took 2.37 ms
+FBX import of 'SM_DoorSector30.fbx' took 11.37 ms
+FBX import of 'SM_ObservationRoof.fbx' took 35.08 ms
+FBX import of 'SM_BracketSector30.fbx' took 4.71 ms
+FBX import of 'SM_GateVault.fbx' took 3.70 ms
+FBX import of 'SM_GateBase.fbx' took 2.25 ms
+FBX import of 'SM_GateShell.fbx' took 2.77 ms
+FBX import of 'SM_GateFacade.fbx' took 8.48 ms
+FBX import of 'SM_GateQuoins.fbx' took 23.97 ms
+FBX import of 'SM_GateDecks.fbx' took 1.43 ms
+FBX import of 'SM_GateStairs.fbx' took 56.37 ms
+FBX import of 'SM_GateRails.fbx' took 81.46 ms
+FBX import of 'SM_GateRoof.fbx' took 13.34 ms
+FBX import of 'SM_GatePortal.fbx' took 19.07 ms
+FBX import of 'SM_GateFrieze.fbx' took 10.48 ms
+
+Blender quit

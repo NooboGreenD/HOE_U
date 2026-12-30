@@ -1,0 +1,322 @@
+{
+  "status": "IMPORT PASS; actual delayed collision readback and manual placement still required",
+  "asset_destination": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall",
+  "source_to_ue_axis": {
+    "x": 1,
+    "y": -1,
+    "z": 1,
+    "meters_to_cm": 100
+  },
+  "front_axis_y_sign": -1,
+  "parts": {
+    "SM_W04_UpperCivicHall_U1_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_Shell.SM_W04_UpperCivicHall_U1_Shell",
+      "bounds_cm": [
+        -1180.0001220703125,
+        -1100.0001220703125,
+        0.0,
+        1180.0001220703125,
+        1100.0001220703125,
+        1252.0
+      ],
+      "bounds_error_cm": 0.0001220703125,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 35580,
+      "source_triangulated_faces": 35580,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_Ashlar"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Materials/M_W04_CivicAshlar.M_W04_CivicAshlar"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Collision/SM_W04_UpperCivicHall_U1_Shell_Collision.SM_W04_UpperCivicHall_U1_Shell_Collision",
+      "proxy_triangles": 35580,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_UpperCivicHall_U1_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_Trim.SM_W04_UpperCivicHall_U1_Trim",
+      "bounds_cm": [
+        -1211.5001220703125,
+        -1165.5,
+        20.299999237060547,
+        1211.5001220703125,
+        1130.0001220703125,
+        1255.0
+      ],
+      "bounds_error_cm": 0.00014495849609375,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 71792,
+      "source_triangulated_faces": 71792,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Copper",
+        "W04_Iron",
+        "W04_Lamp"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Materials/M_W04_CivicAshlar.M_W04_CivicAshlar",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Lamp.M_DensePilot_W04_Lamp"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_UpperCivicHall_U1_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_Glass.SM_W04_UpperCivicHall_U1_Glass",
+      "bounds_cm": [
+        -1173.2000732421875,
+        -1093.2000732421875,
+        96.75,
+        1173.2000732421875,
+        1093.2000732421875,
+        1178.5
+      ],
+      "bounds_error_cm": 5.7220458984375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 2016,
+      "source_triangulated_faces": 2016,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_Glass"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Glass.M_DensePilot_W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Collision/SM_W04_UpperCivicHall_U1_Glass_Collision.SM_W04_UpperCivicHall_U1_Glass_Collision",
+      "proxy_triangles": 2016,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_UpperCivicHall_U1_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_Roof.SM_W04_UpperCivicHall_U1_Roof",
+      "bounds_cm": [
+        -1204.0001220703125,
+        -1126.0001220703125,
+        1252.0,
+        1204.0001220703125,
+        1126.0001220703125,
+        1806.0
+      ],
+      "bounds_error_cm": 0.000125885009765625,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 123224,
+      "source_triangulated_faces": 123224,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Ashlar",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Slate.M_DensePilot_W04_Slate",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Materials/M_W04_CivicAshlar.M_W04_CivicAshlar",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_UpperCivicHall_U1_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_FloorsStairs.SM_W04_UpperCivicHall_U1_FloorsStairs",
+      "bounds_cm": [
+        -1131.0001220703125,
+        -1146.0001220703125,
+        -5.568319320678711,
+        1131.0001220703125,
+        1145.9998779296875,
+        860.0000610351562
+      ],
+      "bounds_error_cm": 0.000125885009765625,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 3868,
+      "source_triangulated_faces": 3868,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_Ashlar",
+        "W04_OakDark"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Materials/M_W04_CivicAshlar.M_W04_CivicAshlar",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Collision/SM_W04_UpperCivicHall_U1_FloorsStairs_Collision.SM_W04_UpperCivicHall_U1_FloorsStairs_Collision",
+      "proxy_triangles": 3868,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_UpperCivicHall_U1_StairGuards": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_StairGuards.SM_W04_UpperCivicHall_U1_StairGuards",
+      "bounds_cm": [
+        -951.9999389648438,
+        228.99990844726562,
+        20.0,
+        952.0,
+        835.5000610351562,
+        960.9999389648438
+      ],
+      "bounds_error_cm": 0.0001068115234375,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 2016,
+      "source_triangulated_faces": 2016,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_Iron"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Collision/SM_W04_UpperCivicHall_U1_StairGuards_Collision.SM_W04_UpperCivicHall_U1_StairGuards_Collision",
+      "proxy_triangles": 2016,
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_UpperCivicHall_U1_DoorPublicLeft": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_DoorPublicLeft.SM_W04_UpperCivicHall_U1_DoorPublicLeft",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000008583068848,
+        0.0,
+        119.79999542236328,
+        4.300000190734863,
+        265.0
+      ],
+      "bounds_error_cm": 9.5367431640625e-06,
+      "relative_pivot_cm": [
+        -122.50000238418579,
+        -778.9999961853027,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangulated_faces": 472,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_UpperCivicHall_U1_DoorPublicRight": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_DoorPublicRight.SM_W04_UpperCivicHall_U1_DoorPublicRight",
+      "bounds_cm": [
+        -119.79999542236328,
+        -7.999998092651367,
+        0.0,
+        -0.2000041902065277,
+        4.300010681152344,
+        265.0
+      ],
+      "bounds_error_cm": 1.0535120964050293e-05,
+      "relative_pivot_cm": [
+        122.50000238418579,
+        -778.9999961853027,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangulated_faces": 472,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_UpperCivicHall_U1_DoorService": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/UpperCivicHall/Meshes/SM_W04_UpperCivicHall_U1_DoorService.SM_W04_UpperCivicHall_U1_DoorService",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.3000102043151855,
+        0.0,
+        115.80000305175781,
+        7.9999918937683105,
+        220.0
+      ],
+      "bounds_error_cm": 1.0058283805847168e-05,
+      "relative_pivot_cm": [
+        757.0000171661377,
+        1084.000015258789,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "source_triangulated_faces": 472,
+      "triangle_delta": 0,
+      "slot_ids": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "material_paths": [
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_OakDark.M_DensePilot_W04_OakDark",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Iron.M_DensePilot_W04_Iron",
+        "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Materials/M_DensePilot_W04_Copper.M_DensePilot_W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    }
+  },
+  "new_asset_count": 14,
+  "civic_stone_world_tile_cm": [
+    480,
+    480,
+    360
+  ],
+  "civic_stone_nominal_blocks_cm": [
+    60,
+    30
+  ],
+  "source_textures_read_only": {
+    "BaseColor": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_FoundationStone_BaseColor.T_W04_Pilot_FoundationStone_BaseColor",
+    "NormalDX": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_FoundationStone_NormalDX.T_W04_Pilot_FoundationStone_NormalDX",
+    "ORM": "/Game/HOE/World/West/Chernokorye/RebuildPilot/StreetLookdev/Textures/T_W04_Pilot_FoundationStone_ORM.T_W04_Pilot_FoundationStone_ORM"
+  },
+  "footprint_cm": [
+    2360,
+    2200
+  ],
+  "actor_changes": 0,
+  "map_saved": false
+}

@@ -1,0 +1,58 @@
+StandardCouplingLink PASS 2
+StandardKeeperHut PASS 2
+Boxcar PASS 5
+CompartmentCoach PASS 5
+DayCoach PASS 5
+Flatcar PASS 5
+Gondola PASS 5
+Locomotive_232 PASS 5
+MailCoach PASS 5
+Tender PASS 5
+ALL COMPONENTS ROUNDTRIP PASS 44 3.0112648010671705e-06
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_StdCoupling_LinkEye.fbx' took 123.84 ms
+FBX import of 'SM_StdCoupling_LinkStem.fbx' took 4.56 ms
+FBX import of 'SM_StdTurnout_KeeperHut_Body.fbx' took 39.38 ms
+FBX import of 'SM_StdTurnout_KeeperHut_Door.fbx' took 10.50 ms
+FBX import of 'SM_StdBoxcar_Body_BufferRig.fbx' took 38.69 ms
+FBX import of 'SM_StdBoxcar_BufferHead_FrontLeft.fbx' took 2.50 ms
+FBX import of 'SM_StdBoxcar_BufferHead_FrontRight.fbx' took 1.86 ms
+FBX import of 'SM_StdBoxcar_BufferHead_RearLeft.fbx' took 2.29 ms
+FBX import of 'SM_StdBoxcar_BufferHead_RearRight.fbx' took 1.73 ms
+FBX import of 'SM_StdCompartmentCoach_Body_BufferRig.fbx' took 91.74 ms
+FBX import of 'SM_StdCompartmentCoach_BufferHead_FrontLeft.fbx' took 2.01 ms
+FBX import of 'SM_StdCompartmentCoach_BufferHead_FrontRight.fbx' took 1.69 ms
+FBX import of 'SM_StdCompartmentCoach_BufferHead_RearLeft.fbx' took 1.69 ms
+FBX import of 'SM_StdCompartmentCoach_BufferHead_RearRight.fbx' took 1.66 ms
+FBX import of 'SM_StdDayCoach_Body_BufferRig.fbx' took 67.15 ms
+FBX import of 'SM_StdDayCoach_BufferHead_FrontLeft.fbx' took 2.37 ms
+FBX import of 'SM_StdDayCoach_BufferHead_FrontRight.fbx' took 1.78 ms
+FBX import of 'SM_StdDayCoach_BufferHead_RearLeft.fbx' took 1.95 ms
+FBX import of 'SM_StdDayCoach_BufferHead_RearRight.fbx' took 2.93 ms
+FBX import of 'SM_StdFlatcar_Body_BufferRig.fbx' took 38.51 ms
+FBX import of 'SM_StdFlatcar_BufferHead_FrontLeft.fbx' took 1.85 ms
+FBX import of 'SM_StdFlatcar_BufferHead_FrontRight.fbx' took 1.64 ms
+FBX import of 'SM_StdFlatcar_BufferHead_RearLeft.fbx' took 1.70 ms
+FBX import of 'SM_StdFlatcar_BufferHead_RearRight.fbx' took 1.75 ms
+FBX import of 'SM_StdGondola_Body_BufferRig.fbx' took 35.65 ms
+FBX import of 'SM_StdGondola_BufferHead_FrontLeft.fbx' took 2.28 ms
+FBX import of 'SM_StdGondola_BufferHead_FrontRight.fbx' took 1.66 ms
+FBX import of 'SM_StdGondola_BufferHead_RearLeft.fbx' took 1.67 ms
+FBX import of 'SM_StdGondola_BufferHead_RearRight.fbx' took 1.74 ms
+FBX import of 'SM_StdLoco_232_Body_BufferRig.fbx' took 113.14 ms
+FBX import of 'SM_StdLoco_232_BufferHead_FrontLeft.fbx' took 3.02 ms
+FBX import of 'SM_StdLoco_232_BufferHead_FrontRight.fbx' took 2.86 ms
+FBX import of 'SM_StdLoco_232_BufferHead_RearLeft.fbx' took 1.78 ms
+FBX import of 'SM_StdLoco_232_BufferHead_RearRight.fbx' took 1.71 ms
+FBX import of 'SM_StdMailCoach_Body_BufferRig.fbx' took 133.08 ms
+FBX import of 'SM_StdMailCoach_BufferHead_FrontLeft.fbx' took 1.90 ms
+FBX import of 'SM_StdMailCoach_BufferHead_FrontRight.fbx' took 1.67 ms
+FBX import of 'SM_StdMailCoach_BufferHead_RearLeft.fbx' took 1.70 ms
+FBX import of 'SM_StdMailCoach_BufferHead_RearRight.fbx' took 1.71 ms
+FBX import of 'SM_StdTender_Body_BufferRig.fbx' took 92.98 ms
+FBX import of 'SM_StdTender_BufferHead_FrontLeft.fbx' took 2.01 ms
+FBX import of 'SM_StdTender_BufferHead_FrontRight.fbx' took 2.06 ms
+FBX import of 'SM_StdTender_BufferHead_RearLeft.fbx' took 1.71 ms
+FBX import of 'SM_StdTender_BufferHead_RearRight.fbx' took 1.69 ms
+
+Blender quit

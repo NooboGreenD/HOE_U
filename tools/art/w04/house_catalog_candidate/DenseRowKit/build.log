@@ -1,0 +1,49 @@
+E:\HOE_5\HOE_U\tools\art\w04\house_catalog_candidate\DenseRowKit\build_dense_houses.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*c,1)
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_Shell.fbx'
+export finished in 0.1010 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_Trim.fbx'
+export finished in 0.0615 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_Glass.fbx'
+export finished in 0.0207 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_Roof.fbx'
+export finished in 0.0668 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_FloorsStairs.fbx'
+export finished in 0.0542 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_DoorRear.fbx'
+export finished in 0.0411 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseResidence_A\\SM_W04_DenseResidence_A_DoorFront.fbx'
+export finished in 0.0566 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_Shell.fbx'
+export finished in 0.1976 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_Trim.fbx'
+export finished in 0.7336 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_Glass.fbx'
+export finished in 0.2385 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_Roof.fbx'
+export finished in 0.1329 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_FloorsStairs.fbx'
+export finished in 0.3815 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_DoorRear.fbx'
+export finished in 0.2467 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit\\SM_W04_DenseCraftHome_B\\SM_W04_DenseCraftHome_B_DoorFront.fbx'
+export finished in 0.0177 sec.
+Info: Saved as "DenseRowKit_Candidate.blend"
+DENSE ROW SOURCE ONLY, render skipped
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

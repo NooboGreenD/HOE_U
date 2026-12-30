@@ -1,0 +1,24 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\road_profiles_art\kit.py:9: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;t=m.node_tree;link=t.links.new;bs=t.nodes.get('Principled BSDF');bs.inputs['Roughness'].default_value=.73
+E:\HOE_5\HOE_U\tools\art\forgebox\road_profiles_art\kit.py:32: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(k);m.use_nodes=True;t=m.node_tree;link=t.links.new;bs=t.nodes.get('Principled BSDF')
+00:14.015  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\road_profiles_art\samples.png'
+00:22.000  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\road_profiles_art\joint.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\road_profiles_art\\PostA.fbx'
+export finished in 0.0103 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\road_profiles_art\\PostB.fbx'
+export finished in 0.0082 sec.
+Warning: No mesh data to join
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\road_profiles_art\\Rail.fbx'
+export finished in 0.0094 sec.
+Info: Saved as "RoadSamples.blend"
+PASS
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'PostA.fbx' took 2.26 ms
+FBX import of 'PostB.fbx' took 1.77 ms
+FBX import of 'Rail.fbx' took 1.26 ms
+
+Blender quit

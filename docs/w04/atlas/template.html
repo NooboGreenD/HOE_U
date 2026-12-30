@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чернокорье · жизнь города</title>
+<style>body{background:#15231f;color:#ede4cf;font:16px/1.5 system-ui;margin:2vw auto;padding:0 3vw;max-width:1450px}small,a{color:#e4ba7e}h1,h2{font:normal 36px Georgia;margin:10px 0}h2{font-size:23px}main{display:grid;grid-template-columns:2.6fr 1fr;gap:14px}aside{background:#23332d;padding:16px;max-height:70vh;overflow:auto}button,select{cursor:pointer;background:#263f38;color:#fcf4df;border:1px solid #6f867a;padding:7px;margin:3px;font:inherit}button:hover,button.on{background:#e2bf8c;color:#15231f}svg{width:100%;background:#10201d;display:block;margin:10px 0}circle{cursor:pointer}circle:hover{stroke:white;stroke-width:2}p{margin:8px 0}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 12px}#legend{font-size:14px}article{padding:10px 0;border-top:1px solid #657065}aside button{font-size:14px}@media(max-width:850px){main{grid-template-columns:1fr}aside{max-height:none}}</style>
+<small>ЗАСЕВЬЕ　 /　 ЧЕРНОКОРЬЕ　 /　 ПРЕДВАРИТЕЛЬНЫЙ ПЛАН</small>
+<h1>Где работают и спят жители</h1>
+<p id="sum"></p><nav id="view"></nav><main><section><div id="legend"></div>
+<svg viewBox="-20 -205 650 410" id="map" aria-label="Адреса в местной системе C1"></svg>
+<div id="route"></div><small>Пунктир ведёт от адреса к оси улицы условно. Сплошная линия проходит по исходным осям. Навигация в Unreal требует проверки. Цифры у точек — номера адресов.</small>
+</section><aside><label>Адрес или служба <select id="sel"></select></label><div id="info"></div></aside></main>
+<p><a href="README.md">Правила проекта</a> · <a href="addresses.csv">Адреса</a> · <a href="residents.csv">Жители</a> · <a href="posts.csv">Служебные узлы</a> · <a href="junctions.csv">Связки</a></p>
+<script>
+const d=/*DATA*/null,$=k=>document.getElementById(k),h=d.h,p=d.p,all=Object.values(h),colors={'Жильё':'#97cea8','Лавка':'#ffb96a','Служба':'#97d8fc','Гильдия':'#e19ef7','Продажа':'#f6e18e','Аренда':'#c3a8ff','Производство':'#df8667','Склад':'#b89f8d','Гостевой':'#9ba6e3','Узел':'#fc7670'}
+const views={'Город':[-20,-205,650,410],'Крепость':[-18,-83,238,172],'Террасы':[190,-92,188,183],'Посад':[325,-176,285,367],'Торг':[434,82,150,106],'Жилой юг':[334,-188,247,146]}
+let view='Торг',active='B132',line=p.find(r=>r.work===active),filter=''
+$('sum').textContent=all.filter(a=>a.actor).length+' адреса · '+p.length+' жителей · '+p.filter(r=>r.shift!=='Дом').length+' работников · '+all.reduce((a,b)=>a+(b.beds||0),0)+' расчётных спальных места'
+function button(n,fn,parent){let b=document.createElement('button');b.textContent=n;b.onclick=fn;parent.append(b);return b}
+for(let n in views)button(n,()=>{view=n;draw()},$('view'))
+for(let n in colors){let b=button(n,()=>{filter=filter===n?'':n;draw()},$('legend'));b.style.borderBottom='3px solid '+colors[n]}
+for(let a of all){let o=document.createElement('option');o.textContent=a.id+' · '+a.title;o.value=a.id;$('sel').append(o)}
+$('sel').onchange=e=>pick(e.target.value,true)
+function pick(id,move){active=id;line=p.find(r=>r.work===id&&r.shift!=='Дом')||p.find(r=>r.home===id);if(move)view='Город';draw()}
+function draw(){
+ const a=h[active],s=views[view],r=view==='Город'?3.5:view==='Торг'?1.75:2.7
+ for(let b of $('view').children)b.className=b.textContent===view?'on':''
+ for(let b of $('legend').children)b.className=b.textContent===filter?'on':''
+ $('map').setAttribute('viewBox',s.join(' '));$('sel').value=active
+ let pic='<defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#30403b" stroke-width=".4"/></pattern></defs><rect x="-20" y="-205" width="650" height="410" fill="url(#g)"/>'
+ for(let x of [64,104,146,236,289,343])pic+='<path d="M'+x+' -61v122" stroke="#6b7260" stroke-width="4"/>'
+ pic+='<path d="M0 0H380" stroke="#6b7260" stroke-width="5" stroke-dasharray="6 3"/>'
+ for(let [n,v] of Object.entries(d.w))pic+='<polyline stroke="#586c62" fill="none" stroke-width="3" points="'+v.join(' ')+'"><title>'+n+'</title></polyline>'
+ let l=line&&d.r[line.id]
+ if(l){let w=h[line.work],b=h[line.home];pic+='<polyline fill="none" stroke="#ffce71" stroke-width="1.7" points="'+l.join(' ')+'"/><path d="M'+w.x+' '+w.y+'L'+l[0]+' M'+b.x+' '+b.y+'L'+l.at(-1)+'" stroke="#ffce71" stroke-width="1" stroke-dasharray="2 1"/>'}
+ for(let b of all){
+ let mark=b===a||line&&[line.work,line.home].includes(b.id),x=b.x,y=b.y+(b.id==='TOLL'?8:0)
+ pic+='<circle data-id="'+b.id+'" cx="'+x+'" cy="'+y+'" r="'+(mark?r*1.35:r)+'" fill="'+colors[b.kind]+'" opacity="'+(!filter||filter===b.kind||mark?1:.17)+'" stroke="'+(mark?'white':'#15231f')+'" stroke-width=".6"><title>'+b.id+' · '+b.title+'</title></circle>'
+ if(mark||view==='Торг'||view==='Крепость'||view==='Террасы')pic+='<text x="'+x+'" y="'+(y-r*1.8)+'" text-anchor="middle" fill="#fff1d2" font-size="'+(r*1.5)+'" pointer-events="none">'+b.id+'</text>'
+ }
+ $('map').innerHTML=pic;for(let el of $('map').querySelectorAll('circle'))el.onclick=()=>pick(el.dataset.id,false)
+ $('route').textContent=line?line.id+' · '+line.work+' → '+line.home+' · '+line.path+(line.axis_m!==''?' · '+line.axis_m+' м по осям':''):'Нет закреплённого постоянного жителя'
+ $('info').innerHTML='<h2>'+a.id+' · '+a.title+'</h2><small>'+a.zone+' / '+a.kind+'</small><p>Смена за сутки · '+a.staff+' чел.<br>Живут · '+(a.occupied||0)+' из '+(a.beds||0)+'</p><p>C1 · '+[a.x,a.y,a.z].join(' / ')+'</p>'
+ for(let m of p.filter(m=>m.home===active||m.work===active)){
+ let e=document.createElement('article');e.textContent=m.id+' · '+m.role+' · '+m.shift+' · место '+m.bed;e.append(document.createElement('br'));button(m.work+' → '+m.home,()=>{line=m;draw()},e);$('info').append(e)}
+}
+draw()</script></html>

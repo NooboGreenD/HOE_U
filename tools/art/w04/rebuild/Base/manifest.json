@@ -1,0 +1,83 @@
+{
+  "zone": "Base",
+  "meshes": {
+    "BaseTerrain": {
+      "file": "BaseTerrain.json.gz",
+      "collision": "complex"
+    },
+    "BaseArcades": {
+      "file": "BaseArcades.json.gz",
+      "collision": "complex"
+    },
+    "BaseFoundry": {
+      "file": "BaseFoundry.json.gz",
+      "collision": "complex"
+    },
+    "BaseForges": {
+      "file": "BaseForges.json.gz",
+      "collision": "complex"
+    }
+  },
+  "instances": [
+    {
+      "id": "BaseTerrain",
+      "mesh": "BaseTerrain",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BaseArcades",
+      "mesh": "BaseArcades",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BaseFoundry",
+      "mesh": "BaseFoundry",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BaseForges",
+      "mesh": "BaseForges",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

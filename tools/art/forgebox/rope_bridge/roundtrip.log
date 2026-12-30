@@ -1,0 +1,42 @@
+00:03.500  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\rope_bridge\02_Final\RopeBridge_02.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rope_bridge\\02_Final\\FBX\\SM_Plank.fbx'
+export finished in 0.0133 sec.
+Plank 188 34828
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rope_bridge\\02_Final\\FBX\\SM_Post.fbx'
+export finished in 0.0135 sec.
+Post 540 55500
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rope_bridge\\02_Final\\FBX\\SM_Rope.fbx'
+export finished in 0.0115 sec.
+Rope 640 42364
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rope_bridge\\02_Final\\FBX\\SM_Lashing.fbx'
+export finished in 0.0132 sec.
+Lashing 1152 75548
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rope_bridge\\02_Final\\FBX\\SM_CrossTie.fbx'
+export finished in 0.0124 sec.
+CrossTie 324 42652
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\rope_bridge\\02_Final\\FBX\\SM_Anchor.fbx'
+export finished in 0.0168 sec.
+Anchor 1188 97708
+Roundtrip Plank (0.4000000059604645, 1.7999999523162842, 0.10000000149011612) (0.0, 0.0, 0.0) ['Wood', 'End']
+Roundtrip Post (0.18000000715255737, 0.18000000715255737, 1.2999999523162842) (0.0, 0.0, 0.0) ['Oak', 'Iron', 'End']
+Roundtrip Rope (0.05999999865889549, 0.05999999865889549, 1.0) (0.0, 0.0, 0.0) ['Hemp']
+Rope radial envelope and UV V=Z+0.5 verified 1920
+Roundtrip Lashing (0.23799988627433777, 0.3029995560646057, 0.08399999886751175) (0.0, 0.0, 0.0) ['Hemp']
+Roundtrip CrossTie (0.1589999943971634, 1.899999976158142, 0.16600000858306885) (0.0, 0.0, 0.0) ['Oak', 'Iron', 'End']
+Roundtrip Anchor (0.7799999713897705, 0.7799999713897705, 1.7999999523162842) (0.0, 0.0, 0.0) ['Stone', 'Oak', 'Iron', 'End']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Plank.fbx' took 10.27 ms
+FBX import of 'SM_Post.fbx' took 15.39 ms
+FBX import of 'SM_Rope.fbx' took 6.35 ms
+FBX import of 'SM_Lashing.fbx' took 7.51 ms
+FBX import of 'SM_CrossTie.fbx' took 14.18 ms
+FBX import of 'SM_Anchor.fbx' took 21.52 ms
+
+Blender quit

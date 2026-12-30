@@ -1,0 +1,153 @@
+00:04.422  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Locomotive_232\Locomotive_232.blend"
+00:09.672  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardBufferRig\Locomotive_232\rest.png'
+00:11.719  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardBufferRig\Locomotive_232\extended.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Locomotive_232\\FBX\\SM_StdLoco_232_Body_BufferRig.fbx'
+export finished in 0.1174 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Locomotive_232\\FBX\\SM_StdLoco_232_BufferHead_FrontLeft.fbx'
+export finished in 0.0131 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Locomotive_232\\FBX\\SM_StdLoco_232_BufferHead_FrontRight.fbx'
+export finished in 0.0127 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Locomotive_232\\FBX\\SM_StdLoco_232_BufferHead_RearLeft.fbx'
+export finished in 0.0145 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Locomotive_232\\FBX\\SM_StdLoco_232_BufferHead_RearRight.fbx'
+export finished in 0.0124 sec.
+Info: Saved as "Locomotive_232_BufferRig.blend"
+Locomotive_232 PASS EXACT ISLAND SPLIT 288
+00:11.735  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Tender\Tender.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Tender\\FBX\\SM_StdTender_Body_BufferRig.fbx'
+export finished in 0.0580 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Tender\\FBX\\SM_StdTender_BufferHead_FrontLeft.fbx'
+export finished in 0.0137 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Tender\\FBX\\SM_StdTender_BufferHead_FrontRight.fbx'
+export finished in 0.0122 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Tender\\FBX\\SM_StdTender_BufferHead_RearLeft.fbx'
+export finished in 0.0158 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Tender\\FBX\\SM_StdTender_BufferHead_RearRight.fbx'
+export finished in 0.0183 sec.
+Info: Saved as "Tender_BufferRig.blend"
+Tender PASS EXACT ISLAND SPLIT 288
+00:14.250  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\DayCoach\DayCoach.blend"
+00:17.563  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardBufferRig\DayCoach\rest.png'
+00:19.828  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardBufferRig\DayCoach\extended.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\DayCoach\\FBX\\SM_StdDayCoach_Body_BufferRig.fbx'
+export finished in 0.0442 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\DayCoach\\FBX\\SM_StdDayCoach_BufferHead_FrontLeft.fbx'
+export finished in 0.0122 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\DayCoach\\FBX\\SM_StdDayCoach_BufferHead_FrontRight.fbx'
+export finished in 0.0168 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\DayCoach\\FBX\\SM_StdDayCoach_BufferHead_RearLeft.fbx'
+export finished in 0.0148 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\DayCoach\\FBX\\SM_StdDayCoach_BufferHead_RearRight.fbx'
+export finished in 0.0128 sec.
+Info: Saved as "DayCoach_BufferRig.blend"
+DayCoach PASS EXACT ISLAND SPLIT 288
+00:19.844  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\CompartmentCoach\CompartmentCoach.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_Body_BufferRig.fbx'
+export finished in 0.0490 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_BufferHead_FrontLeft.fbx'
+export finished in 0.0161 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_BufferHead_FrontRight.fbx'
+export finished in 0.0117 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_BufferHead_RearLeft.fbx'
+export finished in 0.0122 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\CompartmentCoach\\FBX\\SM_StdCompartmentCoach_BufferHead_RearRight.fbx'
+export finished in 0.0131 sec.
+Info: Saved as "CompartmentCoach_BufferRig.blend"
+CompartmentCoach PASS EXACT ISLAND SPLIT 288
+00:20.828  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\MailCoach\MailCoach.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\MailCoach\\FBX\\SM_StdMailCoach_Body_BufferRig.fbx'
+export finished in 0.0457 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\MailCoach\\FBX\\SM_StdMailCoach_BufferHead_FrontLeft.fbx'
+export finished in 0.0132 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\MailCoach\\FBX\\SM_StdMailCoach_BufferHead_FrontRight.fbx'
+export finished in 0.0156 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\MailCoach\\FBX\\SM_StdMailCoach_BufferHead_RearLeft.fbx'
+export finished in 0.0180 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\MailCoach\\FBX\\SM_StdMailCoach_BufferHead_RearRight.fbx'
+export finished in 0.0182 sec.
+Info: Saved as "MailCoach_BufferRig.blend"
+MailCoach PASS EXACT ISLAND SPLIT 288
+00:21.797  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Boxcar\Boxcar.blend"
+00:24.188  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardBufferRig\Boxcar\rest.png'
+00:25.703  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\StandardBufferRig\Boxcar\extended.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Boxcar\\FBX\\SM_StdBoxcar_Body_BufferRig.fbx'
+export finished in 0.0250 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Boxcar\\FBX\\SM_StdBoxcar_BufferHead_FrontLeft.fbx'
+export finished in 0.0156 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Boxcar\\FBX\\SM_StdBoxcar_BufferHead_FrontRight.fbx'
+export finished in 0.0128 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Boxcar\\FBX\\SM_StdBoxcar_BufferHead_RearLeft.fbx'
+export finished in 0.0121 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Boxcar\\FBX\\SM_StdBoxcar_BufferHead_RearRight.fbx'
+export finished in 0.0152 sec.
+Info: Saved as "Boxcar_BufferRig.blend"
+Boxcar PASS EXACT ISLAND SPLIT 288
+00:25.719  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Flatcar\Flatcar.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Flatcar\\FBX\\SM_StdFlatcar_Body_BufferRig.fbx'
+export finished in 0.0250 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Flatcar\\FBX\\SM_StdFlatcar_BufferHead_FrontLeft.fbx'
+export finished in 0.0121 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Flatcar\\FBX\\SM_StdFlatcar_BufferHead_FrontRight.fbx'
+export finished in 0.0138 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Flatcar\\FBX\\SM_StdFlatcar_BufferHead_RearLeft.fbx'
+export finished in 0.0151 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Flatcar\\FBX\\SM_StdFlatcar_BufferHead_RearRight.fbx'
+export finished in 0.0128 sec.
+Info: Saved as "Flatcar_BufferRig.blend"
+Flatcar PASS EXACT ISLAND SPLIT 288
+00:26.531  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\standard_rail\Gondola\Gondola.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Gondola\\FBX\\SM_StdGondola_Body_BufferRig.fbx'
+export finished in 0.0212 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Gondola\\FBX\\SM_StdGondola_BufferHead_FrontLeft.fbx'
+export finished in 0.0124 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Gondola\\FBX\\SM_StdGondola_BufferHead_FrontRight.fbx'
+export finished in 0.0124 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Gondola\\FBX\\SM_StdGondola_BufferHead_RearLeft.fbx'
+export finished in 0.0128 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\standard_rail\\StandardBufferRig\\Gondola\\FBX\\SM_StdGondola_BufferHead_RearRight.fbx'
+export finished in 0.0116 sec.
+Info: Saved as "Gondola_BufferRig.blend"
+Gondola PASS EXACT ISLAND SPLIT 288
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

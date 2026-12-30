@@ -1,0 +1,1769 @@
+{
+  "name": "SM_W04_ManorCentralPavilion_A",
+  "structural_footprint_m": [
+    24,
+    20
+  ],
+  "origin_m": [
+    0,
+    0,
+    0
+  ],
+  "front_source_axis": "+Y",
+  "floor_levels_m": [
+    0.2,
+    4.95,
+    9.0
+  ],
+  "eave_m": 12.82,
+  "gallery_depth_m": 3.04,
+  "three_open_loggia_bays_clear_m": [
+    3.65,
+    2.65
+  ],
+  "main_entry_clear_m": [
+    3.18,
+    2.77
+  ],
+  "balcony_entry_clear_m": [
+    1.98,
+    2.33
+  ],
+  "rear_service_door_clear_m": [
+    1.3,
+    2.33
+  ],
+  "wing_connection_interfaces": [
+    {
+      "source_plane_x_m": -12,
+      "source_y_m": -1.4,
+      "floor_levels_m": [
+        0.2,
+        4.95
+      ],
+      "clear_width_m": 1.72,
+      "clear_height_rect_m": 2.41,
+      "connection_requires_independently_verified_wing_door_clearance": true
+    },
+    {
+      "source_plane_x_m": 12,
+      "source_y_m": -1.4,
+      "floor_levels_m": [
+        0.2,
+        4.95
+      ],
+      "clear_width_m": 1.72,
+      "clear_height_rect_m": 2.41,
+      "connection_requires_independently_verified_wing_door_clearance": true
+    }
+  ],
+  "stairs": {
+    "split_stairs_width_m": 3.1,
+    "return_width_m": 1.6,
+    "tread_m": 0.32,
+    "risers": [
+      30,
+      28
+    ],
+    "service_tread_m": 0.31,
+    "service_risers": [
+      28,
+      28
+    ],
+    "floor_holes": [
+      [
+        [
+          -3.44,
+          3.44,
+          -7.079999999999999,
+          -0.575
+        ],
+        [
+          7.11,
+          10.690000000000001,
+          -8.125,
+          -2.12
+        ]
+      ],
+      [
+        [
+          -3.44,
+          3.44,
+          -6.76,
+          -0.575
+        ],
+        [
+          7.11,
+          10.690000000000001,
+          -8.125,
+          -2.12
+        ]
+      ]
+    ]
+  },
+  "roof_attic": "separate decorative lantern and dormers, no access/collision claim",
+  "apertures": [
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        -4.45,
+        3.65,
+        0.2,
+        2.85
+      ],
+      "kind": "open loggia",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        0,
+        3.65,
+        0.2,
+        2.85
+      ],
+      "kind": "open loggia",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        4.45,
+        3.65,
+        0.2,
+        2.85
+      ],
+      "kind": "open loggia",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        -9.45,
+        2.06,
+        1.0,
+        2.86
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        9.45,
+        2.06,
+        1.0,
+        2.86
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 6.96,
+      "opening": [
+        0,
+        3.18,
+        0.2,
+        2.97
+      ],
+      "kind": "inner entry",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 6.96,
+      "opening": [
+        -4.7,
+        2.08,
+        0.88,
+        2.8
+      ],
+      "kind": "inner entry",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 6.96,
+      "opening": [
+        4.7,
+        2.08,
+        0.88,
+        2.8
+      ],
+      "kind": "inner entry",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 8.77,
+      "opening": [
+        0,
+        1.98,
+        4.95,
+        7.28
+      ],
+      "kind": "balcony interior",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 8.77,
+      "opening": [
+        -4.45,
+        2.12,
+        5.55,
+        7.53
+      ],
+      "kind": "balcony interior",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 8.77,
+      "opening": [
+        4.45,
+        2.12,
+        5.55,
+        7.53
+      ],
+      "kind": "balcony interior",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        -9.545,
+        2.04,
+        5.55,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        9.545,
+        2.04,
+        5.55,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        -9.55,
+        1.55,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        -6.12,
+        1.75,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        -2.95,
+        1.75,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        0,
+        1.75,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        2.95,
+        1.75,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        6.12,
+        1.75,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 10,
+      "opening": [
+        9.55,
+        1.55,
+        9.62,
+        11.44
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        8.7,
+        1.3,
+        0.2,
+        2.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -9.0,
+        1.9,
+        1.02,
+        2.8
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -5.7,
+        1.9,
+        1.02,
+        2.8
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -1.9,
+        1.9,
+        1.02,
+        2.8
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        1.9,
+        1.9,
+        1.02,
+        2.8
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        5.7,
+        1.9,
+        1.02,
+        2.8
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -9.5,
+        1.84,
+        5.56,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -5.7,
+        1.84,
+        5.56,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -1.9,
+        1.84,
+        5.56,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        1.9,
+        1.84,
+        5.56,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        5.7,
+        1.84,
+        5.56,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        9.5,
+        1.84,
+        5.56,
+        7.53
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -9.5,
+        1.58,
+        9.6,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -5.7,
+        1.58,
+        9.6,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        -1.9,
+        1.58,
+        9.6,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        1.9,
+        1.58,
+        9.6,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        5.7,
+        1.58,
+        9.6,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "surface_m": -10,
+      "opening": [
+        9.5,
+        1.58,
+        9.6,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": null
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -1.4,
+        1.72,
+        0.2,
+        2.66
+      ],
+      "kind": "wing connector",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -1.4,
+        1.72,
+        4.95,
+        7.36
+      ],
+      "kind": "wing connector",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -6.9,
+        1.65,
+        1.0,
+        2.85
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -3.45,
+        1.65,
+        1.0,
+        2.85
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        5.94,
+        1.65,
+        1.0,
+        2.85
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -6.9,
+        1.65,
+        5.56,
+        7.55
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -3.45,
+        1.65,
+        5.56,
+        7.55
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        5.94,
+        1.65,
+        5.56,
+        7.55
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -6.9,
+        1.52,
+        9.62,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        -3.45,
+        1.52,
+        9.62,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -12,
+      "opening": [
+        5.94,
+        1.52,
+        9.62,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": 1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        1.4,
+        1.72,
+        0.2,
+        2.66
+      ],
+      "kind": "wing connector",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        1.4,
+        1.72,
+        4.95,
+        7.36
+      ],
+      "kind": "wing connector",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        -6.9,
+        1.65,
+        1.0,
+        2.85
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        -3.45,
+        1.65,
+        1.0,
+        2.85
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        5.94,
+        1.65,
+        1.0,
+        2.85
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        -6.9,
+        1.65,
+        5.56,
+        7.55
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        -3.45,
+        1.65,
+        5.56,
+        7.55
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        5.94,
+        1.65,
+        5.56,
+        7.55
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        -6.9,
+        1.52,
+        9.62,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        -3.45,
+        1.52,
+        9.62,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": -1
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 12,
+      "opening": [
+        5.94,
+        1.52,
+        9.62,
+        11.42
+      ],
+      "kind": "window",
+      "map_sign": -1
+    }
+  ],
+  "interior_room_apertures": [
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        -5.18,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "map_sign": 1,
+      "map_offset_y": -1.5699999999999998,
+      "level": 0,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        1.4699999999999998,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "map_sign": 1,
+      "map_offset_y": -1.5699999999999998,
+      "level": 0,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        5.369999999999999,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "map_sign": 1,
+      "map_offset_y": -1.5699999999999998,
+      "level": 0,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        5.18,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "map_sign": -1,
+      "map_offset_y": -1.5699999999999998,
+      "level": 0,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        -1.4699999999999998,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "map_sign": -1,
+      "map_offset_y": -1.5699999999999998,
+      "level": 0,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        -5.369999999999999,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "map_sign": -1,
+      "map_offset_y": -1.5699999999999998,
+      "level": 0,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 2.47,
+      "opening": [
+        -7.284999999999999,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "level": 0,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 2.47,
+      "opening": [
+        7.284999999999999,
+        1.18,
+        0.2,
+        2.35
+      ],
+      "level": 0,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        -6.11,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "map_sign": 1,
+      "map_offset_y": -0.6399999999999997,
+      "level": 1,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        0.5399999999999997,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "map_sign": 1,
+      "map_offset_y": -0.6399999999999997,
+      "level": 1,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        4.4399999999999995,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "map_sign": 1,
+      "map_offset_y": -0.6399999999999997,
+      "level": 1,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        6.11,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "map_sign": -1,
+      "map_offset_y": -0.6399999999999997,
+      "level": 1,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        -0.5399999999999997,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "map_sign": -1,
+      "map_offset_y": -0.6399999999999997,
+      "level": 1,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        -4.4399999999999995,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "map_sign": -1,
+      "map_offset_y": -0.6399999999999997,
+      "level": 1,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 2.47,
+      "opening": [
+        -7.284999999999999,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "level": 1,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 2.47,
+      "opening": [
+        7.284999999999999,
+        1.18,
+        4.95,
+        7.1
+      ],
+      "level": 1,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        -6.75,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": 1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        -0.1,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": 1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        3.8,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": 1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": -1,
+      "surface_m": -4.47,
+      "opening": [
+        6.8,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": 1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        6.75,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": -1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        0.1,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": -1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        -3.8,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": -1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "X",
+      "side": 1,
+      "surface_m": 4.47,
+      "opening": [
+        -6.8,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "map_sign": -1,
+      "map_offset_y": 0.0,
+      "level": 2,
+      "kind": "interior side room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 2.47,
+      "opening": [
+        -7.284999999999999,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "level": 2,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": -1.33,
+      "opening": [
+        -7.284999999999999,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "level": 2,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": 2.47,
+      "opening": [
+        7.284999999999999,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "level": 2,
+      "kind": "interior cross room door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "surface_m": -1.33,
+      "opening": [
+        7.284999999999999,
+        1.18,
+        9.0,
+        11.15
+      ],
+      "level": 2,
+      "kind": "interior cross room door"
+    }
+  ],
+  "interior_room_layout": "central ceremony spine and independent side salons, archive/private rooms, service staircase; unfurnished",
+  "scope": "staged source candidate; no export/UE/map fit proof",
+  "parts": [
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_Shell",
+      "file": "SM_W04_ManorCentralPavilion_A_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -12.0,
+          -10.0,
+          0.0
+        ],
+        [
+          12.0,
+          10.074999809265137,
+          12.819999694824219
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "vertices": 36400,
+      "polygons": 27372
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_Trim",
+      "file": "SM_W04_ManorCentralPavilion_A_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -12.305000305175781,
+          -10.300000190734863,
+          0.2029999941587448
+        ],
+        [
+          12.305000305175781,
+          10.595000267028809,
+          12.913788795471191
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "vertices": 51584,
+      "polygons": 36338
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_Glass",
+      "file": "SM_W04_ManorCentralPavilion_A_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -11.937000274658203,
+          -9.932000160217285,
+          0.9275000095367432
+        ],
+        [
+          11.937000274658203,
+          9.932000160217285,
+          12.239999771118164
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 1500,
+      "polygons": 1300
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_Roof",
+      "file": "SM_W04_ManorCentralPavilion_A_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -11.979999542236328,
+          -9.979999542236328,
+          12.819999694824219
+        ],
+        [
+          11.979999542236328,
+          9.979999542236328,
+          22.360000610351562
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Copper",
+        "W04_Ashlar"
+      ],
+      "vertices": 50852,
+      "polygons": 38120
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_FloorsStairs",
+      "file": "SM_W04_ManorCentralPavilion_A_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -11.520000457763672,
+          -10.0,
+          -0.09548014402389526
+        ],
+        [
+          11.520000457763672,
+          10.0,
+          9.0
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_Oak"
+      ],
+      "vertices": 2912,
+      "polygons": 1886
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_Guards",
+      "file": "SM_W04_ManorCentralPavilion_A_Guards.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -6.94249963760376,
+          -8.15250015258789,
+          0.20000000298023224
+        ],
+        [
+          10.717499732971191,
+          9.75,
+          10.047500610351562
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_Iron"
+      ],
+      "vertices": 18456,
+      "polygons": 16342
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_AtticDecor",
+      "file": "SM_W04_ManorCentralPavilion_A_AtticDecor.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -9.175000190734863,
+          -8.630000114440918,
+          14.220000267028809
+        ],
+        [
+          9.175000190734863,
+          8.630000114440918,
+          18.860000610351562
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Iron"
+      ],
+      "vertices": 15032,
+      "polygons": 10996
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_AtticGlass",
+      "file": "SM_W04_ManorCentralPavilion_A_AtticGlass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -8.694999694824219,
+          -8.26200008392334,
+          14.4975004196167
+        ],
+        [
+          8.694999694824219,
+          8.26200008392334,
+          18.165000915527344
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 480,
+      "polygons": 416
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorCeremonialL",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorCeremonialL.fbx",
+      "pivot_source_m": [
+        -1.5674999952316284,
+        6.869999885559082,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.5429999828338623,
+          0.07999999821186066,
+          2.7300000190734863
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorCeremonialR",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorCeremonialR.fbx",
+      "pivot_source_m": [
+        1.5674999952316284,
+        6.869999885559082,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          -1.5429999828338623,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          -0.0020000170916318893,
+          0.07999999821186066,
+          2.7300000190734863
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorBalconyL",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorBalconyL.fbx",
+      "pivot_source_m": [
+        -0.9674999713897705,
+        8.6899995803833,
+        4.949999809265137
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          0.0
+        ],
+        [
+          0.9430000185966492,
+          0.07999999821186066,
+          2.2699999809265137
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorBalconyR",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorBalconyR.fbx",
+      "pivot_source_m": [
+        0.9674999713897705,
+        8.6899995803833,
+        4.949999809265137
+      ],
+      "bounds_local_m": [
+        [
+          -0.9430000185966492,
+          -0.0430000014603138,
+          0.0
+        ],
+        [
+          -0.0019999814685434103,
+          0.07999999821186066,
+          2.2699999809265137
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorService",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorService.fbx",
+      "pivot_source_m": [
+        8.079999923706055,
+        -9.869999885559082,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.2380000352859497,
+          0.0430000014603138,
+          2.2799999713897705
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorWingWest0",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorWingWest0.fbx",
+      "pivot_source_m": [
+        -11.880000114440918,
+        -2.2300000190734863,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          -0.07999999821186066,
+          0.0020000000949949026,
+          -5.551115123125783e-17
+        ],
+        [
+          0.0430000014603138,
+          1.6579999923706055,
+          2.4100000858306885
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorWingWest1",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorWingWest1.fbx",
+      "pivot_source_m": [
+        -11.880000114440918,
+        -2.2300000190734863,
+        4.949999809265137
+      ],
+      "bounds_local_m": [
+        [
+          -0.07999999821186066,
+          0.0020000000949949026,
+          0.0
+        ],
+        [
+          0.0430000014603138,
+          1.6579999923706055,
+          2.4100000858306885
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorWingEast0",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorWingEast0.fbx",
+      "pivot_source_m": [
+        11.880000114440918,
+        -0.5699999928474426,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          -0.0430000014603138,
+          -1.6579999923706055,
+          -5.551115123125783e-17
+        ],
+        [
+          0.07999999821186066,
+          -0.0020000000949949026,
+          2.4100000858306885
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_ManorCentralPavilion_A_DoorWingEast1",
+      "file": "SM_W04_ManorCentralPavilion_A_DoorWingEast1.fbx",
+      "pivot_source_m": [
+        11.880000114440918,
+        -0.5699999928474426,
+        4.949999809265137
+      ],
+      "bounds_local_m": [
+        [
+          -0.0430000014603138,
+          -1.6579999923706055,
+          0.0
+        ],
+        [
+          0.07999999821186066,
+          -0.0020000000949949026,
+          2.4100000858306885
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

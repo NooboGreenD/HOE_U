@@ -1,0 +1,29 @@
+00:05.203  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\01_Tower\Detail.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\01_Tower\\FBX\\SM_ShellSector30.fbx'
+export finished in 0.0202 sec.
+ShellSector30 68 19340
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\01_Tower\\FBX\\SM_DoorSector30.fbx'
+export finished in 0.0389 sec.
+DoorSector30 2372 136620
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\01_Tower\\FBX\\SM_ObservationRoof.fbx'
+export finished in 0.0829 sec.
+ObservationRoof 6924 393932
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\01_Tower\\FBX\\SM_BracketSector30.fbx'
+export finished in 0.0204 sec.
+BracketSector30 684 65788
+Roundtrip ShellSector30 (3.218074321746826, 4.865797996520996, 3.200000047683716) (0.0, 0.0, 0.0) ['Ashlar']
+Roundtrip DoorSector30 (3.218074321746826, 4.865797996520996, 3.200000047683716) (0.0, 0.0, 0.0) ['Ashlar', 'Dress', 'Crown']
+Roundtrip ObservationRoof (20.600000381469727, 20.600000381469727, 1.9800000190734863) (0.0, 0.0, 0.0) ['Paving', 'Ashlar', 'Dress', 'Metal']
+Roundtrip BracketSector30 (1.0160808563232422, 4.082554340362549, 1.4700000286102295) (0.0, 0.0, 0.0) ['Dress']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_ShellSector30.fbx' took 1.91 ms
+FBX import of 'SM_DoorSector30.fbx' took 13.00 ms
+FBX import of 'SM_ObservationRoof.fbx' took 37.54 ms
+FBX import of 'SM_BracketSector30.fbx' took 3.18 ms
+
+Blender quit

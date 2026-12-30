@@ -1,0 +1,21 @@
+{
+  "status": "BRANCH_MARKET_COURT_BOUNDED_RECON_NO_PLACEMENT",
+  "frame_cm_yaw": [
+    -2314473.0435799686,
+    -905127.9978263649,
+    11962.567521171895,
+    102.35445404052739
+  ],
+  "source_actual_branch_survey_sha256": "D4F986B998D4EEAF928D782DB95CBC56A95D6DF522D4FEA87438E9D6C05F38D9",
+  "source_road_profile_sha256": "6F5BC84644ED2752075EAE758635D4E5517A3508C0B89651307D4A8C4D6B3EBA",
+  "source_branch_house_sha256": "540E71ED9A739AD46F6A8D20A97BD7C18DFCF973EF53EE51E0FE80516CD95DB1",
+  "candidate_count": 0,
+  "reject_counts": {
+    "protected": 957,
+    "support_or_tie": 499,
+    "measured_window": 269,
+    "occupied": 3
+  },
+  "courts": [],
+  "scope": "Actual fresh 862 branch dense-grid screen plus exact whole reserved16 foot/yard and all old roads. Candidate-only future physical survey and safe road-edge landing required; no placement."
+}

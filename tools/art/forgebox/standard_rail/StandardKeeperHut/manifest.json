@@ -1,0 +1,192 @@
+{
+  "role": "Optional keeper hut, later NPC/post; no NPC logic",
+  "axis_contract": "Source Blender Y=-logical Y; X forward, Z up",
+  "root_pivot_logical_m": [
+    5.95,
+    4.35,
+    0
+  ],
+  "footprint_m": [
+    2.2,
+    1.85
+  ],
+  "max_awning_local_front_m": 1.23,
+  "door_forward_logical": "-Y",
+  "door_pivot_source_m": [
+    -0.872,
+    0.89,
+    0.16
+  ],
+  "door_open_source_deg": -90,
+  "door_open_logical_deg": 90,
+  "door_nominal_clear_m": [
+    0.88,
+    1.98
+  ],
+  "lever_interact_logical_m": [
+    4.15,
+    2.55,
+    0.1
+  ],
+  "standing_clearance_target_m": [
+    0.7,
+    1.8
+  ],
+  "signals": "Independent signal props; reserve walking approach and door clearance",
+  "asset": "StandardKeeperHut",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "rail_top_z_m": 0,
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "flange_center_y_m": [
+    -0.6755,
+    0.6755
+  ],
+  "flange_outer_gap_m": 1.381,
+  "coupler_z_m": 1.0,
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdTurnout_KeeperHut_Body",
+      "file": "StandardKeeperHut/FBX/SM_StdTurnout_KeeperHut_Body.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -1.3325,
+          -1.1575,
+          0.0
+        ],
+        [
+          1.28,
+          1.23671,
+          2.74
+        ]
+      ],
+      "vertices": 2374,
+      "polygons": 1726,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "WoodDark",
+        "Steel",
+        "Wood",
+        "Glass",
+        "Lamp"
+      ]
+    },
+    {
+      "name": "SM_StdTurnout_KeeperHut_Door",
+      "file": "StandardKeeperHut/FBX/SM_StdTurnout_KeeperHut_Door.fbx",
+      "pivot_m": [
+        -0.872,
+        0.89,
+        0.16
+      ],
+      "bounds_world_m": [
+        [
+          -0.91,
+          0.8575,
+          0.17
+        ],
+        [
+          -0.045,
+          1.01,
+          2.13
+        ]
+      ],
+      "vertices": 160,
+      "polygons": 106,
+      "material_slots": [
+        "WoodDark",
+        "IronOxide",
+        "Wood",
+        "Steel",
+        "Brass"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "Brass": {
+      "base_srgb": [
+        0.67,
+        0.43,
+        0.2
+      ],
+      "metallic": 0.97,
+      "roughness": 0.31
+    },
+    "Wood": {
+      "base_srgb": [
+        0.37,
+        0.235,
+        0.145
+      ],
+      "metallic": 0,
+      "roughness": 0.57
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    },
+    "Glass": {
+      "base_srgb": [
+        0.34,
+        0.53,
+        0.55
+      ],
+      "metallic": 0.0,
+      "roughness": 0.13
+    },
+    "Lamp": {
+      "base_srgb": [
+        1,
+        0.77,
+        0.34
+      ],
+      "metallic": 0,
+      "roughness": 0.23
+    }
+  }
+}

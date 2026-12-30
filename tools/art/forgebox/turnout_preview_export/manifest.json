@@ -1,0 +1,239 @@
+{
+  "Fixed": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\turnout_preview_export\\SM_Forgebox_TurnoutPreview_Fixed.fbx",
+    "bounds_m": [
+      [
+        0.0,
+        22.07335090637207
+      ],
+      [
+        -2.619999885559082,
+        3.4617252349853516
+      ],
+      [
+        0.0,
+        0.47792091965675354
+      ]
+    ],
+    "start_pivot_ue_cm": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "end_pivot_ue_cm": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "delta_quat_ue_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "vertices": 103478,
+    "materials": [
+      "edge",
+      "Track",
+      "wood",
+      "iron",
+      "rim",
+      "brass",
+      "Journal",
+      "Casting"
+    ]
+  },
+  "BladeStraight": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\turnout_preview_export\\SM_Forgebox_TurnoutPreview_BladeStraight.fbx",
+    "bounds_m": [
+      [
+        -4.220000267028809,
+        0.0
+      ],
+      [
+        0.0,
+        0.07079997658729553
+      ],
+      [
+        0.0,
+        0.08900000154972076
+      ]
+    ],
+    "start_pivot_ue_cm": [
+      550.0,
+      -38.960000872612,
+      6.599999964237213
+    ],
+    "end_pivot_ue_cm": [
+      550.0,
+      -38.960000872612,
+      6.599999964237213
+    ],
+    "delta_quat_ue_xyzw": [
+      0.0,
+      0.0,
+      -0.01943495124578476,
+      0.9998111128807068
+    ],
+    "vertices": 1092,
+    "materials": [
+      "edge",
+      "Track"
+    ]
+  },
+  "BladeBranch": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\turnout_preview_export\\SM_Forgebox_TurnoutPreview_BladeBranch.fbx",
+    "bounds_m": [
+      [
+        -4.221647262573242,
+        0.003572828834876418
+      ],
+      [
+        -0.12968382239341736,
+        0.0
+      ],
+      [
+        0.0,
+        0.08900000154972076
+      ]
+    ],
+    "start_pivot_ue_cm": [
+      549.6840953826904,
+      18.854661285877228,
+      6.599999964237213
+    ],
+    "end_pivot_ue_cm": [
+      549.6840953826904,
+      18.854661285877228,
+      6.599999964237213
+    ],
+    "delta_quat_ue_xyzw": [
+      0.0,
+      0.0,
+      -0.01943495124578476,
+      0.9998111128807068
+    ],
+    "vertices": 1092,
+    "materials": [
+      "edge",
+      "Track"
+    ]
+  },
+  "Crossing": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\turnout_preview_export\\SM_Forgebox_TurnoutPreview_Crossing.fbx",
+    "bounds_m": [
+      [
+        -0.9699583053588867,
+        0.9699583053588867
+      ],
+      [
+        -0.14300000667572021,
+        0.14300000667572021
+      ],
+      [
+        -0.02499999850988388,
+        0.08900000154972076
+      ]
+    ],
+    "start_pivot_ue_cm": [
+      1030.9717178344727,
+      -42.500001192092896,
+      6.599999964237213
+    ],
+    "end_pivot_ue_cm": [
+      1030.9717178344727,
+      -42.500001192092896,
+      6.599999964237213
+    ],
+    "delta_quat_ue_xyzw": [
+      0.0,
+      0.0,
+      -0.07991469651460648,
+      0.9968017339706421
+    ],
+    "vertices": 388,
+    "materials": [
+      "edge",
+      "Track"
+    ]
+  },
+  "Lever": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\turnout_preview_export\\SM_Forgebox_TurnoutPreview_Lever.fbx",
+    "bounds_m": [
+      [
+        -0.16349999606609344,
+        0.16349999606609344
+      ],
+      [
+        -0.5635008811950684,
+        0.11288046836853027
+      ],
+      [
+        -0.15354841947555542,
+        0.8254032135009766
+      ]
+    ],
+    "start_pivot_ue_cm": [
+      200.0,
+      235.50000190734863,
+      29.399999976158142
+    ],
+    "end_pivot_ue_cm": [
+      200.0,
+      235.50000190734863,
+      29.399999976158142
+    ],
+    "delta_quat_ue_xyzw": [
+      0.5480239391326904,
+      0.0,
+      0.0,
+      0.836462676525116
+    ],
+    "vertices": 3582,
+    "materials": [
+      "iron",
+      "brass",
+      "Journal",
+      "wood",
+      "Casting"
+    ]
+  },
+  "Stretcher": {
+    "file": "E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\turnout_preview_export\\SM_Forgebox_TurnoutPreview_Stretcher.fbx",
+    "bounds_m": [
+      [
+        -0.04450000077486038,
+        0.04450000077486038
+      ],
+      [
+        -2.3940000534057617,
+        0.42549997568130493
+      ],
+      [
+        -0.031000003218650818,
+        0.16699999570846558
+      ]
+    ],
+    "start_pivot_ue_cm": [
+      200.0,
+      -6.795496493577957,
+      4.500000178813934
+    ],
+    "end_pivot_ue_cm": [
+      200.0,
+      6.795496493577957,
+      4.500000178813934
+    ],
+    "delta_quat_ue_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "vertices": 576,
+    "materials": [
+      "edge",
+      "rim"
+    ]
+  }
+}

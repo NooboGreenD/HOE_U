@@ -1,0 +1,186 @@
+{
+  "roundtrip": "PASS",
+  "bounds_error_m": 1.30385160446167e-08,
+  "checks": [
+    {
+      "pin_gap_m": 0.25,
+      "yaw_deg": [
+        0,
+        0
+      ],
+      "actual_lower_bar_gap_m": 0.1279999925624577,
+      "mesh_scale_x": 0.7191010818115602,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.25,
+      "yaw_deg": [
+        -5,
+        5
+      ],
+      "actual_lower_bar_gap_m": 0.1284642516884114,
+      "mesh_scale_x": 0.7217092791483788,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.25,
+      "yaw_deg": [
+        5,
+        -5
+      ],
+      "actual_lower_bar_gap_m": 0.1284642516884114,
+      "mesh_scale_x": 0.7217092791483788,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.25,
+      "yaw_deg": [
+        -8,
+        8
+      ],
+      "actual_lower_bar_gap_m": 0.1291872847993126,
+      "mesh_scale_x": 0.7257712629174866,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.3,
+      "yaw_deg": [
+        0,
+        0
+      ],
+      "actual_lower_bar_gap_m": 0.17800000012657616,
+      "mesh_scale_x": 1.000000000711102,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.3,
+      "yaw_deg": [
+        -5,
+        5
+      ],
+      "actual_lower_bar_gap_m": 0.17846426068342083,
+      "mesh_scale_x": 1.002608206086634,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.3,
+      "yaw_deg": [
+        5,
+        -5
+      ],
+      "actual_lower_bar_gap_m": 0.17846426068342083,
+      "mesh_scale_x": 1.002608206086634,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.3,
+      "yaw_deg": [
+        -8,
+        8
+      ],
+      "actual_lower_bar_gap_m": 0.17918729612513834,
+      "mesh_scale_x": 1.0066702029502155,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.45,
+      "yaw_deg": [
+        0,
+        0
+      ],
+      "actual_lower_bar_gap_m": 0.32799997672656606,
+      "mesh_scale_x": 1.8426964984638543,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.45,
+      "yaw_deg": [
+        -5,
+        5
+      ],
+      "actual_lower_bar_gap_m": 0.32846424186283296,
+      "mesh_scale_x": 1.8453047295664775,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.45,
+      "yaw_deg": [
+        5,
+        -5
+      ],
+      "actual_lower_bar_gap_m": 0.32846424186283296,
+      "mesh_scale_x": 1.8453047295664775,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    },
+    {
+      "pin_gap_m": 0.45,
+      "yaw_deg": [
+        -8,
+        8
+      ],
+      "actual_lower_bar_gap_m": 0.3291872744909832,
+      "mesh_scale_x": 1.849366710623501,
+      "surface_intersections": {
+        "L_Ring": 0,
+        "R_Ring": 0,
+        "L_Body": 0,
+        "R_Body": 0
+      }
+    }
+  ]
+}

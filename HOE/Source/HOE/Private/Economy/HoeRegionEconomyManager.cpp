@@ -1,5 +1,6 @@
 #include "Economy/HoeRegionEconomyManager.h"
 #include "Craft/HoeRawMaterials.h"
+#include "Character/HoeCharacter.h"
 #include "Components/HoeFactionComponent.h"
 #include "Components/HoeInventoryComponent.h"
 #include "Components/HoeMetricsLogger.h"
@@ -188,34 +189,70 @@ const FHoeGuildRecord* AHoeRegionEconomyManager::FindGuildById(int32 InGuildId) 
 	return nullptr;
 }
 
-FHoeGuildRecord* AHoeRegionEconomyManager::FindGuildByIdMutable(int32 InGuildId)
+const FHoeGuildRecord* AHoeRegionEconomyManager::FindMemberGuild(const UHoeSocialEconomyComponent& Member) const
 {
-	if (InGuildId <= 0)
+	const FHoeGuildRecord* Guild = FindGuildById(Member.GetGuildId());
+	if (!Guild || !Guild->GuildName.Equals(Member.GetGuildName(), ESearchCase::CaseSensitive)
+		|| (!Guild->FounderSlot.IsEmpty() && Guild->FounderSlot != Member.GetSlotSlug()))
 	{
 		return nullptr;
 	}
-	for (FHoeGuildRecord& G : Guilds)
+	return Guild;
+}
+
+FHoeGuildRecord* AHoeRegionEconomyManager::FindMemberGuildMutable(const UHoeSocialEconomyComponent& Member)
+{
+	return const_cast<FHoeGuildRecord*>(FindMemberGuild(Member));
+}
+
+namespace
+{
+	// FString::ToLower не гарантирует свёртку кириллицы на всех платформах.
+	FString GuildNameKey(const FString& Name)
 	{
-		if (G.GuildId == InGuildId)
+		FString Key;
+		for (TCHAR Ch : Name)
 		{
-			return &G;
+			if (Ch == ' ' && (Key.IsEmpty() || Key[Key.Len() - 1] == ' '))
+			{
+				continue;
+			}
+			if ((Ch >= 'A' && Ch <= 'Z') || (Ch >= 0x410 && Ch <= 0x42F))
+			{
+				Ch += 32;
+			}
+			Key.AppendChar(Ch == 0x401 ? 0x451 : Ch);
 		}
+		Key.TrimEndInline();
+		return Key;
 	}
-	return nullptr;
 }
 
 bool AHoeRegionEconomyManager::ValidateGuildName(const FString& CandidateName, FString& OutReason)
 {
-	const FString Trimmed = CandidateName.TrimStartAndEnd();
-	// Этап 1: длина и непустота.
-	if (Trimmed.Len() < 3 || Trimmed.Len() > 32)
+	if (CandidateName.Len() < 3 || CandidateName.Len() > 32)
 	{
 		OutReason = TEXT("Название цеха должно быть от 3 до 32 символов");
 		return false;
 	}
-
-	// Этап 2: базовый стоп-лист анти-токсичности (docs/04 §13).
-	const FString Lower = Trimmed.ToLower();
+	bool bSeparator = true;
+	for (const TCHAR Ch : CandidateName)
+	{
+		const bool bLetter = (Ch >= 'A' && Ch <= 'Z') || (Ch >= 'a' && Ch <= 'z')
+			|| (Ch >= 0x410 && Ch <= 0x44F) || Ch == 0x401 || Ch == 0x451;
+		if (!bLetter && (bSeparator || (Ch != ' ' && Ch != '-')))
+		{
+			OutReason = TEXT("Допустимы русские и латинские буквы, одиночный пробел или дефис между словами");
+			return false;
+		}
+		bSeparator = !bLetter;
+	}
+	if (bSeparator)
+	{
+		OutReason = TEXT("Название должно заканчиваться буквой");
+		return false;
+	}
+	const FString Lower = CandidateName.ToLower();
 	static const TCHAR* BlockedTokens[] = { TEXT("admin"), TEXT("moderator"), TEXT("synod_gm"), TEXT("test_exploit") };
 	for (const TCHAR* Token : BlockedTokens)
 	{
@@ -530,7 +567,7 @@ bool AHoeRegionEconomyManager::TryListPlayerItem(APawn* SellerPawn, FString& Out
 	return true;
 }
 
-bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& OutMessage)
+bool AHoeRegionEconomyManager::TryFoundGuild(APawn* ActorPawn, const FString& CandidateName, FString& OutMessage)
 {
 	if (!HasAuthority() || !ActorPawn)
 	{
@@ -543,7 +580,7 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 		return false;
 	}
 
-	FHoeEconOpGuard OpGuard(this, Econ, TEXT("GUILD_JOIN_OR_FOUND"), OutMessage);
+	FHoeEconOpGuard OpGuard(this, Econ, TEXT("GUILD_FOUND"), OutMessage);
 	if (!OpGuard.bAdmitted)
 	{
 		return false;
@@ -552,42 +589,72 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 	if (Econ->GetGuildId() > 0)
 	{
 		OutMessage = FString::Printf(TEXT("Ты уже состоишь в цехе «%s»"), *Econ->GetGuildName());
-		return true;
-	}
-
-	// В мультиплеере второй и следующие игроки вступают в открытый региональный цех и делят общий склад.
-	if (Guilds.Num() > 0)
-	{
-		FHoeGuildRecord& Existing = Guilds[0];
-		++Existing.MemberCount;
-		Econ->SetGuildMembership(Existing.GuildId, Existing.GuildName);
-
-		const int32 TxId = AllocateTxId();
-		UE_LOG(LogHoeEconomy, Log, TEXT("[ECON TX #%d] GUILD_JOIN | Player=%s | Guild=%s (#%d) | Members=%d"),
-			TxId, *Econ->GetCallsign(), *Existing.GuildName, Existing.GuildId, Existing.MemberCount);
-		{
-			FHoeLedgerTx Tx;
-			Tx.TxId = TxId;
-			Tx.Type = TEXT("GUILD_JOIN");
-			Tx.Actor = Econ->GetCallsign();
-			Tx.Guild = Existing.GuildName;
-			LedgerTx(this, Tx);
-		}
-
-		OutMessage = FString::Printf(TEXT("Цех: ты принят в «%s» (участников: %d, склад ячеек: %d)"),
-			*Existing.GuildName, Existing.MemberCount, Existing.Storage.Num());
-		return true;
-	}
-
-	const FString ProposedName = TEXT("Цех Пепельного Бора");
-	FString ModerationError;
-	if (!ValidateGuildName(ProposedName, ModerationError))
-	{
-		OutMessage = ModerationError;
 		return false;
 	}
 
-	const int32 CreationFee = UHoeCombatSettings::Get().GuildCreationCostWheels;
+	AHoeCharacter* Founder = Cast<AHoeCharacter>(ActorPawn);
+	const FString Slot = Econ->GetSlotSlug();
+	const FString& ProposedName = CandidateName;
+	if (!ValidateGuildName(ProposedName, OutMessage))
+	{
+		return false;
+	}
+	UHoePersistenceSubsystem* Persist = GetWorld()->GetSubsystem<UHoePersistenceSubsystem>();
+	if (!Founder || Slot.IsEmpty() || !Econ->GetGuildName().IsEmpty() || !Persist
+		|| !UHoeCombatSettings::Get().bEnableAutoPersistence)
+	{
+		OutMessage = TEXT("Для учреждения цеха нужен сохранённый профиль без членства и включённое сохранение");
+		return false;
+	}
+
+	TMultiMap<int32, FString> Reservations;
+	bool bMember = false;
+	if (!UHoePersistenceSubsystem::ReadGuildReservations(Slot, Reservations, bMember))
+	{
+		OutMessage = TEXT("Не удалось проверить сохранённые профили");
+		return false;
+	}
+	for (const FHoeGuildRecord& Existing : Guilds)
+	{
+		Reservations.Add(Existing.GuildId, Existing.GuildName);
+		bMember |= Existing.FounderSlot.IsEmpty() ? Existing.FounderCallsign == Econ->GetCallsign()
+			: Existing.FounderSlot == Slot;
+	}
+	for (TActorIterator<APawn> It(GetWorld()); It; ++It)
+	{
+		const auto* Other = It->FindComponentByClass<UHoeSocialEconomyComponent>();
+		if (Other && Other != Econ && Other->GetGuildId() > 0)
+		{
+			Reservations.Add(Other->GetGuildId(), Other->GetGuildName());
+			bMember |= Other->GetSlotSlug() == Slot;
+		}
+	}
+	if (bMember)
+	{
+		OutMessage = TEXT("За профилем уже зарегистрирован цех");
+		return false;
+	}
+	const FString Key = GuildNameKey(ProposedName);
+	for (const auto& Entry : Reservations)
+	{
+		if (GuildNameKey(Entry.Value) == Key)
+		{
+			OutMessage = TEXT("Это название цеха уже занято");
+			return false;
+		}
+	}
+	int32 FreeId = NextGuildId;
+	while (FreeId < MAX_int32 && Reservations.Contains(FreeId))
+	{
+		++FreeId;
+	}
+	if (FreeId <= 0 || FreeId == MAX_int32)
+	{
+		OutMessage = TEXT("Нет свободных номеров цехов");
+		return false;
+	}
+
+	const int32 CreationFee = FMath::Max(0, UHoeCombatSettings::Get().GuildCreationCostWheels);
 	if (!Econ->TrySpendWheels(CreationFee, TEXT("Пошлина учреждения цеха")))
 	{
 		OutMessage = FString::Printf(TEXT("Цех: нужна пошлина %d колёс на регистрацию подворья (у тебя %d)"),
@@ -596,7 +663,9 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 	}
 
 	FHoeGuildRecord NewGuild;
-	NewGuild.GuildId = NextGuildId++;
+	NewGuild.GuildId = FreeId;
+	NextGuildId = FreeId + 1;
+	NewGuild.FounderSlot = Slot;
 	NewGuild.GuildName = ProposedName;
 	NewGuild.FounderCallsign = Econ->GetCallsign();
 	NewGuild.MemberCount = 1;
@@ -639,6 +708,13 @@ bool AHoeRegionEconomyManager::TryJoinOrFoundGuild(APawn* ActorPawn, FString& Ou
 	OutMessage = FString::Printf(
 		TEXT("Учреждён «%s» (-%d колёс пошлины, Жестянщики +2)! Склад открыт"),
 		*NewGuild.GuildName, CreationFee);
+	const bool bRegionSaved = Persist->SaveRegionSnapshot(this, TEXT("GuildFound"));
+	const bool bProfileSaved = Persist->SaveCharacterSnapshot(Founder, TEXT("GuildFound"));
+	if (!bRegionSaved || !bProfileSaved)
+	{
+		OutMessage = TEXT("Цех создан, но сохранение неполное. Сообщите администратору");
+		UE_LOG(LogHoeEconomy, Error, TEXT("Guild #%d save failed: region=%d profile=%d"), FreeId, bRegionSaved, bProfileSaved);
+	}
 	return true;
 }
 
@@ -663,10 +739,11 @@ bool AHoeRegionEconomyManager::TryUpgradeGuildPlatform(APawn* MemberPawn, FStrin
 
 	if (Econ->GetGuildId() <= 0)
 	{
-		return TryJoinOrFoundGuild(MemberPawn, OutMessage);
+		OutMessage = TEXT("Сначала учредите цех в консоли: GuildCreate Латунь");
+		return false;
 	}
 
-	FHoeGuildRecord* Guild = FindGuildByIdMutable(Econ->GetGuildId());
+	FHoeGuildRecord* Guild = FindMemberGuildMutable(*Econ);
 	if (!Guild)
 	{
 		OutMessage = TEXT("Цех не найден в реестре региона");
@@ -737,13 +814,14 @@ bool AHoeRegionEconomyManager::TryGuildDeposit(APawn* MemberPawn, FString& OutMe
 
 	if (Econ->GetGuildId() <= 0)
 	{
-		OutMessage = TEXT("Склад цеха: сначала учреди или вступи в цех (переключи H в «Покупка / Выдача» и нажми E)");
+		OutMessage = TEXT("Сначала учредите цех в консоли: GuildCreate Латунь");
 		return false;
 	}
 
-	FHoeGuildRecord* Guild = FindGuildByIdMutable(Econ->GetGuildId());
+	FHoeGuildRecord* Guild = FindMemberGuildMutable(*Econ);
 	if (!Guild)
 	{
+		OutMessage = TEXT("Членство в цехе не подтверждено");
 		return false;
 	}
 
@@ -871,12 +949,14 @@ bool AHoeRegionEconomyManager::TryGuildWithdraw(APawn* MemberPawn, FString& OutM
 	// Если игрок ещё не в цехе — E в режиме «Покупка / Выдача» сразу учреждает или принимает в цех.
 	if (Econ->GetGuildId() <= 0)
 	{
-		return TryJoinOrFoundGuild(MemberPawn, OutMessage);
+		OutMessage = TEXT("Сначала учредите цех в консоли: GuildCreate Латунь");
+		return false;
 	}
 
-	FHoeGuildRecord* Guild = FindGuildByIdMutable(Econ->GetGuildId());
+	FHoeGuildRecord* Guild = FindMemberGuildMutable(*Econ);
 	if (!Guild)
 	{
+		OutMessage = TEXT("Членство в цехе не подтверждено");
 		return false;
 	}
 
@@ -1252,6 +1332,6 @@ void AHoeRegionEconomyManager::RestoreRegionSnapshot(
 	}
 	for (const FHoeGuildRecord& G : Guilds)
 	{
-		NextGuildId = FMath::Max(NextGuildId, G.GuildId + 1);
+		NextGuildId = FMath::Max(NextGuildId, G.GuildId < MAX_int32 ? G.GuildId + 1 : MAX_int32);
 	}
 }

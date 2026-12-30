@@ -1,0 +1,21 @@
+geometry.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(k);mats[k]=m;m.use_nodes=True;m.diffuse_color=rgb(h)
+E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\wagons.py:10: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=mats[name]=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=rgb(h)
+studio.py:3: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('Studio');sc.world.color=(.64,.7,.8);sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.68,.74,.85,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.55
+00:29.485  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Ore\three.png'
+00:45.235  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Ore\side.png'
+00:59.078  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Ore\front.png'
+01:21.563  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Water\three.png'
+01:37.953  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Water\side.png'
+01:51.938  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Water\front.png'
+02:13.281  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Timber\three.png'
+02:26.875  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Timber\side.png'
+02:39.156  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Timber\front.png'
+Info: Saved as "Ore.blend"
+Info: Saved as "Water.blend"
+Info: Saved as "Timber.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

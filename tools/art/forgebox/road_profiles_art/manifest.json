@@ -1,0 +1,102 @@
+{
+  "profiles_m": {
+    "Paving": [
+      6,
+      0.75
+    ],
+    "Gravel": [
+      4.5,
+      0.5
+    ],
+    "Ruts": [
+      3.2,
+      0.35
+    ],
+    "Path": [
+      1.2,
+      0.2
+    ]
+  },
+  "profile_format": "default deck width, single shoulder width. No baked wheel tracks.",
+  "tile_m": 2,
+  "materials": "Paving Gravel Ruts Path Shoulder. BaseColor sRGB, NormalDX and ORM linear AO/Roughness/Metal. Wood procedural preview only.",
+  "units": "m",
+  "socket": "Rail X 0..2 Y +/-0.026 Z 0.52..0.62, pivot at foot of first post. Straight joint only. Post slot Y +/-0.03 Z 0.514..0.626.",
+  "parts": {
+    "PostA": {
+      "size": [
+        0.11999999731779099,
+        0.11999999731779099,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "tris": 540,
+      "bounds": [
+        [
+          -0.05999999865889549,
+          -0.05999999865889549,
+          0.0
+        ],
+        [
+          0.05999999865889549,
+          0.05999999865889549,
+          0.75
+        ]
+      ]
+    },
+    "PostB": {
+      "size": [
+        0.11999999731779099,
+        0.11999999731779099,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "tris": 540,
+      "bounds": [
+        [
+          -0.05999999865889549,
+          -0.05999999865889549,
+          0.0
+        ],
+        [
+          0.05999999865889549,
+          0.05999999865889549,
+          0.75
+        ]
+      ]
+    },
+    "Rail": {
+      "size": [
+        2.0,
+        0.052000001072883606,
+        0.10000002384185791
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "tris": 108,
+      "bounds": [
+        [
+          0.0,
+          -0.026000000536441803,
+          0.5199999809265137
+        ],
+        [
+          2.0,
+          0.026000000536441803,
+          0.6200000047683716
+        ]
+      ]
+    }
+  }
+}

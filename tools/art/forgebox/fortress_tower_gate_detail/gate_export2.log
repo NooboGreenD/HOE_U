@@ -1,0 +1,71 @@
+00:03.750  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_tower_gate_detail\02_Gate\Detail.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateVault.fbx'
+export finished in 0.0127 sec.
+GateVault 576 37564
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateBase.fbx'
+export finished in 0.0096 sec.
+GateBase 48 17212
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateShell.fbx'
+export finished in 0.0090 sec.
+GateShell 264 23068
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateFacade.fbx'
+export finished in 0.0179 sec.
+GateFacade 1584 73628
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateQuoins.fbx'
+export finished in 0.0357 sec.
+GateQuoins 5600 213628
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateDecks.fbx'
+export finished in 0.0089 sec.
+GateDecks 84 18492
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateStairs.fbx'
+export finished in 0.0826 sec.
+GateStairs 12732 642284
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateRails.fbx'
+export finished in 0.1134 sec.
+GateRails 17604 882204
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateRoof.fbx'
+export finished in 0.0211 sec.
+GateRoof 2664 99020
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GatePortal.fbx'
+export finished in 0.0328 sec.
+GatePortal 4368 221052
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_tower_gate_detail\\02_Gate\\FBX\\SM_GateFrieze.fbx'
+export finished in 0.0178 sec.
+GateFrieze 2200 83676
+Roundtrip GateVault (8.686666488647461, 6.445714473724365, 4.823999881744385) (0.0, 0.0, 0.0) ['Ashlar']
+Roundtrip GateBase (8.859999656677246, 20.121370315551758, 19.68000030517578) (0.0, 0.0, 0.0) ['Foot']
+Roundtrip GateShell (8.126666069030762, 20.121370315551758, 13.920000076293945) (0.0, 0.0, 0.0) ['Ashlar']
+Roundtrip GateFacade (8.859999656677246, 18.799999237060547, 13.920000076293945) (0.0, 0.0, 0.0) ['Ashlar', 'Foot', 'Crown', 'Dress']
+Roundtrip GateQuoins (8.859999656677246, 18.799999237060547, 13.920000076293945) (0.0, 0.0, 0.0) ['Crown', 'Dress']
+Roundtrip GateDecks (6.029999732971191, 17.564571380615234, 2.975998878479004) (0.0, 0.0, 0.0) ['Paving']
+Roundtrip GateStairs (5.563333034515381, 20.089143753051758, 16.81920051574707) (0.0, 0.0, 0.0) ['Dress', 'Paving']
+Roundtrip GateRails (5.583333492279053, 20.137487411499023, 17.29445457458496) (0.0, 0.0, 0.0) ['Metal']
+Roundtrip GateRoof (8.859999656677246, 18.799999237060547, 1.0319995880126953) (0.0, 0.0, 0.0) ['Paving', 'Ashlar', 'Crown']
+Roundtrip GatePortal (8.859999656677246, 7.734857082366943, 7.055999755859375) (0.0, 0.0, 0.0) ['Crown', 'Dress']
+Roundtrip GateFrieze (8.859999656677246, 17.27451515197754, 0.5951995849609375) (0.0, 0.0, 0.0) ['Dress']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_GateVault.fbx' took 3.52 ms
+FBX import of 'SM_GateBase.fbx' took 1.17 ms
+FBX import of 'SM_GateShell.fbx' took 1.91 ms
+FBX import of 'SM_GateFacade.fbx' took 8.70 ms
+FBX import of 'SM_GateQuoins.fbx' took 33.80 ms
+FBX import of 'SM_GateDecks.fbx' took 1.49 ms
+FBX import of 'SM_GateStairs.fbx' took 81.54 ms
+FBX import of 'SM_GateRails.fbx' took 102.94 ms
+FBX import of 'SM_GateRoof.fbx' took 11.29 ms
+FBX import of 'SM_GatePortal.fbx' took 22.06 ms
+FBX import of 'SM_GateFrieze.fbx' took 9.19 ms
+
+Blender quit

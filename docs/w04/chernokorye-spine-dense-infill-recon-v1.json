@@ -1,0 +1,817 @@
+{
+  "status": "BOUNDED_CONNECTED_DENSE_SURVEY_ONLY_NO_TERRAIN_SUPPORT_CLAIM",
+  "actual_spine_sha256": "9C1662973B41DB006F4A1EE81EA075EE6DFBCBD9D47EF9A3BD5FC7A4D6737C5B",
+  "prior_prefit_sha256": "47B1F970B2BD0434DEB870DD427071511C1B4069675B0D1BAF5AACE85EF95587",
+  "strict_actual_infill_sha256": "99EDD8A934DC202AD15445C9563C98B55D452781E131C338ADD1AA64CE076E81",
+  "frame_cm_yaw": [
+    -2314473.0435799686,
+    -905127.9978263649,
+    11962.567521171895,
+    102.35445404052739
+  ],
+  "known_infill_count": 8,
+  "recon_windows": [
+    {
+      "station_m": 195,
+      "side": -1,
+      "catalog_probe": "E6",
+      "footprint_probe_m": [
+        7.2,
+        10.4
+      ],
+      "center_upper_local": [
+        320.9870417502081,
+        187.30656573609897
+      ],
+      "yaw_upper_local_deg": 135.00000000000037,
+      "source_route_center": [
+        314.3402380070546,
+        180.6597619929454,
+        -60.7155649161297
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          330.10871922751454,
+          190.48854625143852
+        ],
+        [
+          324.16902226554754,
+          196.42824321340547
+        ],
+        [
+          314.34023800705455,
+          186.59945895491236
+        ],
+        [
+          320.27993496902155,
+          180.65976199294542
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        313.54023800705454,
+        330.90871922751455,
+        179.8597619929454,
+        197.22824321340548
+      ],
+      "unknown_point_count": 4,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_01",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 205,
+      "side": -1,
+      "catalog_probe": "E6",
+      "footprint_probe_m": [
+        7.2,
+        10.4
+      ],
+      "center_upper_local": [
+        313.9159739383429,
+        194.3776335479642
+      ],
+      "yaw_upper_local_deg": 134.99999999999844,
+      "source_route_center": [
+        307.2691701951892,
+        187.73082980481084,
+        -59.15499269365379
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          323.0376514156495,
+          197.5596140633034
+        ],
+        [
+          317.09795445368263,
+          203.49931102527057
+        ],
+        [
+          307.2691701951893,
+          193.6705267667778
+        ],
+        [
+          313.2088671571562,
+          187.73082980481064
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        306.4691701951893,
+        323.83765141564953,
+        186.93082980481063,
+        204.29931102527058
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_02",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 215,
+      "side": 1,
+      "catalog_probe": "K11",
+      "footprint_probe_m": [
+        9.8,
+        11.0
+      ],
+      "center_upper_local": [
+        293.33916660581417,
+        187.94296183916674
+      ],
+      "yaw_upper_local_deg": 315.00000000000034,
+      "source_route_center": [
+        300.19810238332366,
+        194.80189761667629,
+        -57.690894101686936
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          283.08611827860926,
+          185.46808810501375
+        ],
+        [
+          290.86429287166135,
+          177.68991351196178
+        ],
+        [
+          301.1173411988662,
+          187.9429618391668
+        ],
+        [
+          293.3391666058141,
+          195.72113643221877
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        282.28611827860925,
+        301.9173411988662,
+        176.88991351196177,
+        196.52113643221878
+      ],
+      "unknown_point_count": 4,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_03",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 220,
+      "side": -1,
+      "catalog_probe": "F7",
+      "footprint_probe_m": [
+        8.6,
+        12.8
+      ],
+      "center_upper_local": [
+        304.1579003579684,
+        205.83276340318645
+      ],
+      "yaw_upper_local_deg": 134.99999999999963,
+      "source_route_center": [
+        296.66256847739095,
+        198.33743152260908,
+        -57.00706860299603
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          314.6230807195293,
+          209.36829730911913
+        ],
+        [
+          307.69343426390117,
+          216.29794376474732
+        ],
+        [
+          296.1675937305604,
+          204.77210323140665
+        ],
+        [
+          303.0972401861885,
+          197.84245677577846
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        295.3675937305604,
+        315.4230807195293,
+        197.04245677577845,
+        217.09794376474733
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_04",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 230,
+      "side": 1,
+      "catalog_probe": "G8",
+      "footprint_probe_m": [
+        10.8,
+        13.2
+      ],
+      "center_upper_local": [
+        281.9547474287108,
+        197.7717460976598
+      ],
+      "yaw_upper_local_deg": 315.00000000000034,
+      "source_route_center": [
+        289.5915006655255,
+        205.40849933447456,
+        -55.71605681343935
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          270.5703282516074,
+          194.87260829479487
+        ],
+        [
+          279.05560962584605,
+          186.38732692055635
+        ],
+        [
+          290.8642928716613,
+          198.19601016637176
+        ],
+        [
+          282.37901149742265,
+          206.6812915406103
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        269.7703282516074,
+        291.6642928716613,
+        185.58732692055634,
+        207.4812915406103
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_05",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 240,
+      "side": -1,
+      "catalog_probe": "K11",
+      "footprint_probe_m": [
+        9.8,
+        11.0
+      ],
+      "center_upper_local": [
+        289.37936863116954,
+        219.3385029238495
+      ],
+      "yaw_upper_local_deg": 134.99999999999963,
+      "source_route_center": [
+        282.52043285366,
+        212.47956714634003,
+        -54.52167430654186
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          299.63241695837445,
+          221.8133766580023
+        ],
+        [
+          291.8542423653225,
+          229.5915512510544
+        ],
+        [
+          281.6011940381175,
+          219.33850292384955
+        ],
+        [
+          289.3793686311695,
+          211.56032833079746
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        280.8011940381175,
+        300.43241695837446,
+        210.76032833079745,
+        230.3915512510544
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_06",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 245,
+      "side": 1,
+      "catalog_probe": "H9",
+      "footprint_probe_m": [
+        11.6,
+        11.6
+      ],
+      "center_upper_local": [
+        271.91383113586176,
+        208.9440332404073
+      ],
+      "yaw_upper_local_deg": 315.0,
+      "source_route_center": [
+        278.98489894772723,
+        216.01510105227277,
+        -53.96850460853402
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          260.812254671233,
+          206.89342357496628
+        ],
+        [
+          269.8632214704208,
+          197.8424567757785
+        ],
+        [
+          280.5405338663376,
+          208.51976917169537
+        ],
+        [
+          271.48956706714984,
+          217.57073597088316
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        260.012254671233,
+        281.34053386633764,
+        197.04245677577848,
+        218.37073597088317
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_07",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 260,
+      "side": -1,
+      "catalog_probe": "G8",
+      "footprint_probe_m": [
+        10.8,
+        13.2
+      ],
+      "center_upper_local": [
+        265.6354981365621,
+        230.8
+      ],
+      "yaw_upper_local_deg": 180.0,
+      "source_route_center": [
+        265.6354981365621,
+        220.0,
+        -51.976008667578455
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          271.6354981365621,
+          240.9
+        ],
+        [
+          259.6354981365621,
+          240.9
+        ],
+        [
+          259.6354981365621,
+          224.20000000000002
+        ],
+        [
+          271.6354981365621,
+          224.20000000000002
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        258.8354981365621,
+        272.4354981365621,
+        220.39999999999998,
+        241.70000000000002
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_08",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 270,
+      "side": 1,
+      "catalog_probe": "F7",
+      "footprint_probe_m": [
+        8.6,
+        12.8
+      ],
+      "center_upper_local": [
+        255.6354981365621,
+        209.4
+      ],
+      "yaw_upper_local_deg": 360.0,
+      "source_route_center": [
+        255.6354981365621,
+        220.0,
+        -50.59771883684112
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          250.7354981365621,
+          199.5
+        ],
+        [
+          260.53549813656207,
+          199.5
+        ],
+        [
+          260.53549813656207,
+          215.8
+        ],
+        [
+          250.7354981365621,
+          215.8
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        249.93549813656207,
+        261.3354981365621,
+        198.7,
+        219.60000000000002
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_09",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 280,
+      "side": -1,
+      "catalog_probe": "H9",
+      "footprint_probe_m": [
+        11.6,
+        11.6
+      ],
+      "center_upper_local": [
+        245.6354981365621,
+        230.0
+      ],
+      "yaw_upper_local_deg": 180.0,
+      "source_route_center": [
+        245.6354981365621,
+        220.0,
+        -49.205503594947174
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          252.0354981365621,
+          239.3
+        ],
+        [
+          239.2354981365621,
+          239.3
+        ],
+        [
+          239.2354981365621,
+          224.2
+        ],
+        [
+          252.0354981365621,
+          224.2
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        238.43549813656207,
+        252.8354981365621,
+        220.39999999999998,
+        240.10000000000002
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_10",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 285,
+      "side": 1,
+      "catalog_probe": "K11",
+      "footprint_probe_m": [
+        9.8,
+        11.0
+      ],
+      "center_upper_local": [
+        240.6354981365621,
+        210.3
+      ],
+      "yaw_upper_local_deg": 360.0,
+      "source_route_center": [
+        240.6354981365621,
+        220.0,
+        -48.45877766728143
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          235.1354981365621,
+          201.3
+        ],
+        [
+          246.1354981365621,
+          201.3
+        ],
+        [
+          246.1354981365621,
+          215.8
+        ],
+        [
+          235.1354981365621,
+          215.8
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        234.33549813656208,
+        246.9354981365621,
+        200.5,
+        219.60000000000002
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_11",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 300,
+      "side": -1,
+      "catalog_probe": "E6",
+      "footprint_probe_m": [
+        7.2,
+        10.4
+      ],
+      "center_upper_local": [
+        225.6354981365621,
+        229.4
+      ],
+      "yaw_upper_local_deg": 180.0,
+      "source_route_center": [
+        225.6354981365621,
+        220.0,
+        -46.1535383885669
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          229.83549813656208,
+          238.1
+        ],
+        [
+          221.4354981365621,
+          238.1
+        ],
+        [
+          221.4354981365621,
+          224.20000000000002
+        ],
+        [
+          229.83549813656208,
+          224.20000000000002
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        220.6354981365621,
+        230.6354981365621,
+        220.39999999999998,
+        238.9
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_12",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 300,
+      "side": 1,
+      "catalog_probe": "G8",
+      "footprint_probe_m": [
+        10.8,
+        13.2
+      ],
+      "center_upper_local": [
+        225.6354981365621,
+        209.2
+      ],
+      "yaw_upper_local_deg": 360.0,
+      "source_route_center": [
+        225.6354981365621,
+        220.0,
+        -46.1535383885669
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          219.6354981365621,
+          199.1
+        ],
+        [
+          231.6354981365621,
+          199.1
+        ],
+        [
+          231.6354981365621,
+          215.79999999999998
+        ],
+        [
+          219.6354981365621,
+          215.79999999999998
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        218.83549813656208,
+        232.4354981365621,
+        198.29999999999998,
+        219.60000000000002
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_13",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 320,
+      "side": -1,
+      "catalog_probe": "F7",
+      "footprint_probe_m": [
+        8.6,
+        12.8
+      ],
+      "center_upper_local": [
+        200.88296534935165,
+        220.87362911050644
+      ],
+      "yaw_upper_local_deg": -135.0,
+      "source_route_center": [
+        208.37829722992905,
+        213.37829722992905,
+        -42.88108599105052
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          197.3474314434189,
+          231.33880947206737
+        ],
+        [
+          190.41778498779072,
+          224.40916301643918
+        ],
+        [
+          201.94362552113145,
+          212.88332248309845
+        ],
+        [
+          208.87327197675964,
+          219.81296893872664
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        189.6177849877907,
+        209.67327197675965,
+        212.08332248309844,
+        232.13880947206738
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_14",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 330,
+      "side": 1,
+      "catalog_probe": "H9",
+      "footprint_probe_m": [
+        11.6,
+        11.6
+      ],
+      "center_upper_local": [
+        208.3782972299291,
+        199.23616160619815
+      ],
+      "yaw_upper_local_deg": 45.0,
+      "source_route_center": [
+        201.30722941806363,
+        206.30722941806363,
+        -41.08108599105052
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          210.42890689537012,
+          188.13458514156935
+        ],
+        [
+          219.4798736945579,
+          197.18555194075714
+        ],
+        [
+          208.80256129864102,
+          207.86286433667402
+        ],
+        [
+          199.75159449945323,
+          198.81189753748623
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        198.95159449945322,
+        220.27987369455792,
+        187.33458514156933,
+        208.66286433667403
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_15",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    },
+    {
+      "station_m": 345,
+      "side": -1,
+      "catalog_probe": "K11",
+      "footprint_probe_m": [
+        9.8,
+        11.0
+      ],
+      "center_upper_local": [
+        185.30000000000004,
+        193.91976938402433
+      ],
+      "yaw_upper_local_deg": -90.00000000000057,
+      "source_route_center": [
+        195.00000000000003,
+        193.91976938402425,
+        -38.73906355661332
+      ],
+      "front_setback_m": 3.0,
+      "prospective_whole_yard_polygon": [
+        [
+          176.3000000000001,
+          199.41976938402445
+        ],
+        [
+          176.29999999999998,
+          188.41976938402445
+        ],
+        [
+          190.79999999999998,
+          188.41976938402428
+        ],
+        [
+          190.8000000000001,
+          199.41976938402428
+        ]
+      ],
+      "dense_window_bounds_upper_local": [
+        175.49999999999997,
+        194.60000000000005,
+        187.61976938402427,
+        200.21976938402446
+      ],
+      "unknown_point_count": 5,
+      "status": "UNSURVEYED_DENSE_REPROBE_ONLY",
+      "id": "SpineRecon_16",
+      "dense_probe_pitch_m": 1.0,
+      "height_support": null,
+      "placement_not_approved": true
+    }
+  ],
+  "total_potential_homes_after_actual_reprobe": 24,
+  "scope": "Actual spine adjacency only; house site ground unavailable outside old Y185 broad survey. Whole candidate windows protect freight, planned roofs/yards, pads and main spine. NO ground datum, support or placement claim."
+}

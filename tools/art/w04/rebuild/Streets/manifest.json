@@ -1,0 +1,147 @@
+{
+  "zone": "Streets",
+  "meshes": {
+    "StreetsBase": {
+      "file": "StreetsBase.json.gz",
+      "collision": "complex",
+      "triangles": 4859
+    },
+    "StreetsPaving01": {
+      "file": "StreetsPaving01.json.gz",
+      "collision": "none",
+      "triangles": 23499
+    },
+    "StreetsPaving02": {
+      "file": "StreetsPaving02.json.gz",
+      "collision": "none",
+      "triangles": 23662
+    },
+    "StreetsPaving03": {
+      "file": "StreetsPaving03.json.gz",
+      "collision": "none",
+      "triangles": 23281
+    },
+    "StreetsPaving04": {
+      "file": "StreetsPaving04.json.gz",
+      "collision": "none",
+      "triangles": 22925
+    },
+    "StreetsPaving05": {
+      "file": "StreetsPaving05.json.gz",
+      "collision": "none",
+      "triangles": 22808
+    },
+    "StreetsGates": {
+      "file": "StreetsGates.json.gz",
+      "collision": "complex",
+      "triangles": 30630
+    }
+  },
+  "instances": [
+    {
+      "id": "StreetsBase",
+      "mesh": "StreetsBase",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "StreetsPaving01",
+      "mesh": "StreetsPaving01",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "StreetsPaving02",
+      "mesh": "StreetsPaving02",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "StreetsPaving03",
+      "mesh": "StreetsPaving03",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "StreetsPaving04",
+      "mesh": "StreetsPaving04",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "StreetsPaving05",
+      "mesh": "StreetsPaving05",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "StreetsGates",
+      "mesh": "StreetsGates",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

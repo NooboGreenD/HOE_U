@@ -39,8 +39,9 @@ public:
 	bool TryBuyOrReclaimLot(APawn* BuyerPawn, FString& OutMessage);
 	bool TryListPlayerItem(APawn* SellerPawn, FString& OutMessage);
 
-	// --- Серверные транзакции цеха (создание / вступление / общий склад / цеховая платформа VWS) ---
-	bool TryJoinOrFoundGuild(APawn* ActorPawn, FString& OutMessage);
+	// --- Серверные транзакции цеха (создание / общий склад / цеховая платформа VWS) ---
+	bool TryFoundGuild(APawn* ActorPawn, const FString& CandidateName, FString& OutMessage);
+	const FHoeGuildRecord* FindMemberGuild(const UHoeSocialEconomyComponent& Member) const;
 	bool TryGuildDeposit(APawn* MemberPawn, FString& OutMessage);
 	bool TryGuildWithdraw(APawn* MemberPawn, FString& OutMessage);
 	bool TryUpgradeGuildPlatform(APawn* MemberPawn, FString& OutMessage);
@@ -79,7 +80,7 @@ protected:
 
 private:
 	void SeedStationSupplyLots();
-	FHoeGuildRecord* FindGuildByIdMutable(int32 InGuildId);
+	FHoeGuildRecord* FindMemberGuildMutable(const UHoeSocialEconomyComponent& Member);
 	UHoeSocialEconomyComponent* FindPlayerByCallsign(const FString& TargetCallsign) const;
 	UHoeSocialEconomyComponent* FindAnotherPlayer(const UHoeSocialEconomyComponent* SenderEcon) const;
 	static FString ResolveItemDisplayName(FName ItemId);
@@ -95,6 +96,6 @@ private:
 	int32 NextMailId = 1;
 	int32 NextTransactionId = 1000;
 
-	/** Глубина вложенности экономической операции (TryGuildWithdraw -> TryJoinOrFoundGuild — одна операция). */
+	/** Глубина вложенности экономической операции. */
 	int32 EconOpDepth = 0;
 };

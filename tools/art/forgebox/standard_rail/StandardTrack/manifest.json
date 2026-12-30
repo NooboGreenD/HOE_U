@@ -1,0 +1,152 @@
+{
+  "role": "Independent standard rail visual profile/sleeper/single fastener",
+  "datum": "spline ground Z=0, head Z=0.28m",
+  "rail_top_z_m": 0.28,
+  "rail_head_width_m": 0.07,
+  "rail_min_z_m": 0.1,
+  "rail_height_m": 0.18,
+  "rail_length_m": 4,
+  "rail_longitudinal_intervals": 16,
+  "nominal_gauge_inner_m": 1.435,
+  "dynamic_offset_formula_m": "±(gauge_inner + head_width)/2",
+  "sleeper_dims_m": [
+    0.25,
+    2.6,
+    0.1
+  ],
+  "sleeper_interval_m": 0.65,
+  "fastener": "one side centered y=0, same component repeated twice using dynamic offsets",
+  "asset": "StandardTrack",
+  "units": "metres",
+  "axis": "X forward, Y left/right, Z up",
+  "gauge_inner_m": 1.435,
+  "railhead_tread_y_m": [
+    -0.7525,
+    0.7525
+  ],
+  "fbx_axis_forward": "X",
+  "fbx_axis_up": "Z",
+  "parts": [
+    {
+      "name": "SM_StdTrack_Rail4m",
+      "file": "StandardTrack/FBX/SM_StdTrack_Rail4m.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -2.0,
+          -0.075,
+          0.1
+        ],
+        [
+          2.0,
+          0.075,
+          0.28
+        ]
+      ],
+      "vertices": 340,
+      "polygons": 322,
+      "material_slots": [
+        "BlackIron",
+        "IronOxide",
+        "Steel"
+      ]
+    },
+    {
+      "name": "SM_StdTrack_Sleeper65",
+      "file": "StandardTrack/FBX/SM_StdTrack_Sleeper65.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -0.125,
+          -1.3,
+          0.0
+        ],
+        [
+          0.125,
+          1.3,
+          0.1
+        ]
+      ],
+      "vertices": 16,
+      "polygons": 10,
+      "material_slots": [
+        "WoodDark"
+      ]
+    },
+    {
+      "name": "SM_StdTrack_FastenerSingle",
+      "file": "StandardTrack/FBX/SM_StdTrack_FastenerSingle.fbx",
+      "pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_world_m": [
+        [
+          -0.105,
+          -0.1275,
+          0.1
+        ],
+        [
+          0.105,
+          0.1275,
+          0.16241
+        ]
+      ],
+      "vertices": 472,
+      "polygons": 286,
+      "material_slots": [
+        "IronOxide",
+        "BlackIron",
+        "Steel"
+      ]
+    }
+  ],
+  "UV0": "repeat tiling in metres, not unique bake/lightmap",
+  "PBR": {
+    "BlackIron": {
+      "base_srgb": [
+        0.19,
+        0.2,
+        0.205
+      ],
+      "metallic": 0.87,
+      "roughness": 0.42
+    },
+    "Steel": {
+      "base_srgb": [
+        0.46,
+        0.48,
+        0.48
+      ],
+      "metallic": 0.98,
+      "roughness": 0.29
+    },
+    "IronOxide": {
+      "base_srgb": [
+        0.34,
+        0.235,
+        0.17
+      ],
+      "metallic": 0.82,
+      "roughness": 0.58
+    },
+    "WoodDark": {
+      "base_srgb": [
+        0.225,
+        0.145,
+        0.091
+      ],
+      "metallic": 0,
+      "roughness": 0.56
+    }
+  }
+}

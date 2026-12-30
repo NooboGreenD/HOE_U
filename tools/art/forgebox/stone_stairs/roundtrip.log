@@ -1,0 +1,78 @@
+00:03.672  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\stone_stairs\02_Final\StoneStairs_02.blend"
+Module penetrations []
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Step.fbx'
+export finished in 0.0130 sec.
+Step 220 36044
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_StepCurb.fbx'
+export finished in 0.0123 sec.
+StepCurb 44 23436
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Landing.fbx'
+export finished in 0.0129 sec.
+Landing 440 51260
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_LandingCurb.fbx'
+export finished in 0.0102 sec.
+LandingCurb 44 23516
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Riser.fbx'
+export finished in 0.0112 sec.
+Riser 220 35884
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Foundation.fbx'
+export finished in 0.0116 sec.
+Foundation 12 19708
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Post.fbx'
+export finished in 0.0127 sec.
+Post 440 59660
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Terminal.fbx'
+export finished in 0.0108 sec.
+Terminal 220 38956
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Rail.fbx'
+export finished in 0.0107 sec.
+Rail 88 29676
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Transition.fbx'
+export finished in 0.0121 sec.
+Transition 88 29468
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Entry.fbx'
+export finished in 0.0105 sec.
+Entry 88 29612
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stone_stairs\\02_Final\\FBX\\SM_Exit.fbx'
+export finished in 0.0102 sec.
+Exit 88 27996
+Roundtrip Step (0.4000000059604645, 2.9000000953674316, 0.07999999821186066) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip StepCurb (0.4000000059604645, 0.20000000298023224, 0.20000000298023224) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip Landing (1.0, 2.9000000953674316, 0.07999999821186066) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip LandingCurb (1.0, 0.20000000298023224, 0.20000000298023224) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip Riser (0.4000000059604645, 2.9000000953674316, 0.09000000357627869) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip Foundation (1.0, 2.9000000953674316, 1.0) (0.0, 0.0, 0.0) ['Wall']
+Roundtrip Post (0.15600000321865082, 0.15600000321865082, 0.8500000238418579) (0.0, 0.0, 0.0) ['Steel']
+Roundtrip Terminal (0.3400000035762787, 0.20000000298023224, 0.8600000143051147) (0.0, 0.0, 0.0) ['Stone']
+Roundtrip Rail (1.1399999856948853, 0.06800000369548798, 0.5567748546600342) (0.0, 0.0, 0.0) ['Steel']
+Roundtrip Transition (1.340000033378601, 0.06800000369548798, 0.21762242913246155) (0.0, 0.0, 0.0) ['Steel']
+Roundtrip Entry (0.8200000524520874, 0.06800000369548798, 0.2173909991979599) (0.0, 0.0, 0.0) ['Steel']
+Roundtrip Exit (0.8200000524520874, 0.06800000369548798, 0.04800000041723251) (0.0, 0.0, 0.0) ['Steel']
+OK
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Step.fbx' took 7.34 ms
+FBX import of 'SM_StepCurb.fbx' took 5.77 ms
+FBX import of 'SM_Landing.fbx' took 7.37 ms
+FBX import of 'SM_LandingCurb.fbx' took 5.99 ms
+FBX import of 'SM_Riser.fbx' took 6.37 ms
+FBX import of 'SM_Foundation.fbx' took 5.59 ms
+FBX import of 'SM_Post.fbx' took 7.79 ms
+FBX import of 'SM_Terminal.fbx' took 6.73 ms
+FBX import of 'SM_Rail.fbx' took 6.20 ms
+FBX import of 'SM_Transition.fbx' took 5.86 ms
+FBX import of 'SM_Entry.fbx' took 5.95 ms
+FBX import of 'SM_Exit.fbx' took 6.16 ms
+
+Blender quit

@@ -14,7 +14,7 @@ with (src.parent/'Sea/Landscape.raw').open('rb') as f:
 def ground(x,y):
     i,a=divmod((x-x0)/step,1);j,b=divmod((y-y0)/step,1)
     i=int(i);j=int(j)
-    return z0+dz*(field[j,i]*(1-max(a,b))+field[j+1,i+1]*min(a,b)+field[j,i+1]*max(0,b-a)+field[j+1,i]*max(0,a-b))
+    return z0+dz*(field[j,i]*(1-max(a,b))+field[j+1,i+1]*min(a,b)+field[j,i+1]*max(0,a-b)+field[j+1,i]*max(0,b-a))
 def inside(x,y):
     return zone[round(y/routes['cm'])+1442,round(x/routes['cm'])+1463]==2
 def corridor(kind,w):

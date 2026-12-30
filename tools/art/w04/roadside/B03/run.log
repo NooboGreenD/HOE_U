@@ -1,0 +1,25 @@
+E:\HOE_5\HOE_U\tools\art\w04\roadside\B03\build.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=b.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*rgb,1);m.metallic=metal;m.roughness= .282 if metal else .73
+Beam 696 344
+Pewter 288 144
+Oak 688 304
+Cut 432 204
+Flax 2808 1568
+Clay 1094 628
+Wine 466 240
+Lime 320 164
+Wool 464 240
+Counter 3836 [-119.999993  -64.999998    0.      ] [119.999993  64.999998 245.000005]
+Beam 1024 404
+Pewter 192 104
+Oak 288 132
+Cut 484 220
+Flax 980 416
+Wine 572 252
+Lime 288 132
+Rack 1660 [-64.999998 -37.5        0.      ] [ 64.999998  37.5      104.999995]
+00:26.937  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\w04\roadside\B03\preview.png'
+Info: Saved as "B03.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

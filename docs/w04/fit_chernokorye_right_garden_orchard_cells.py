@@ -1,0 +1,37 @@
+"""Three compact natural garden beds + supported access routes on actual survey. Detailed fit is offline screen only; fresh current collision readback required."""
+import pathlib,json,hashlib,math,itertools
+DOC=pathlib.Path(r'E:/HOE_5/HOE_U/docs/w04');R=DOC/'fit_chernokorye_right_garden_contour_link.py';P=DOC/'chernokorye-right-garden-primary-contour-v1.json';Q=DOC/'chernokorye-right-garden-orchard-reserves-v1.json';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper();assert sha(R)=='3CBF6BF9D94E36D72FAC732475132254871B7A52F2E0785878E2C80CBBFABC15'and sha(P)=='2C25307E01F0D6397B6C13B837ED968791F3ADA1107DBB434DA55DB7E105B9B8'and sha(Q)=='176F62B5CF3E0B3C6068FEAB69F8812AE1C94852F7EDA2EBA2982CF5EA7E0017';ns={};exec(compile(R.read_text(encoding='utf-8-sig').split('# At garden terminal')[0],str(R),'exec'),ns,ns);getz,clr,intersects,rect=map(ns.get,['getz','clr','intersects','rect']);p=json.load(open(P));plots=json.load(open(Q))['plots'];rows=p['rows'];vegetation=['/Game/HOE/World/West/Violet/SM_W06_Coppice0','/Game/HOE/World/West/Violet/SM_W06_Coppice1','/Game/HOE/World/West/Violet/SM_W06_Coppice2'];soil='/Game/HOE/Art/Environment/Ashwood/Materials/MI_Dress_Soil';root=pathlib.Path(r'E:/HOE_5/HOE_U/HOE/Content');assert all((root/(x.removeprefix('/Game/')+'.uasset')).is_file()for x in vegetation+[soil]);out=[]
+for ordinal,q in enumerate(plots):
+ i=next(i for i,v in enumerate(rows)if abs(v['station_m']-q['station_m'])<1e-8);r=rows[i];assert abs(r['width_m']-2.4)<1e-6 and r['miter_scale']<1.001;cx,cy=q['center'];px,py=q['path_center'];nv=q['side'];nx,ny=r['normal'];ux,uy=ny,-nx;vx,vy=nx*nv,ny*nv;W,L=q['width_length_m'];dist=math.dist((cx,cy),(px,py));# Local u along main route, v from road toward garden. Plot center v=dist; center aisle 1.4m wide. Outer beds never cross accepted walkway.
+ def at(u,v):return [px+ux*u+vx*v,py+uy*u+vy*v]
+ def z(u,v):return getz(*[round(k,6)for k in at(u,v)])
+ V0=dist-L/2;V1=dist+L/2;# Access spur starts exactly old side edge, spans 1.4m into garden axial center. Whole garden path ends 0.8m before far boundary.
+ vals=[];n=math.ceil((V1-.8-1.2)/1.)
+ for j in range(n+1):
+  v=1.2+(V1-.8-1.2)*j/n;xy=[at(u,v)for u in(-.70,0,.70)];g=[z(u,v)for u in(-.70,0,.70)];assert all(k is not None for k in g);vals.append(dict(v=v,row_xy=xy,ground_screen_z=g))
+ edge=-1 if nv>0 else 0;z0=r['top_screen_z'][edge];zm=z0+(rows[i-1]['top_screen_z'][edge]-z0)*.7/(r['station_m']-rows[i-1]['station_m']);zp=z0+(rows[i+1]['top_screen_z'][edge]-z0)*.7/(rows[i+1]['station_m']-r['station_m']);ss=[v['v']-1.2 for v in vals];cross=[[(z-z0)*max(0,1-s/4.)for z in(zm,z0,zp)]for s in ss];base=[max(g-v for g,v in zip(a['ground_screen_z'],cr))+.025 for a,cr in zip(vals,cross)];base[0]=z0;fit=[max(h-.18*abs(s-t)for h,t in zip(base,ss))for s in ss];assert fit[0]<=z0+1e-6,('planned side seam grade needs stairs',q['name'],fit[0],z0);fit[0]=z0;maxfill=max(h+dz-g for h,a,cr in zip(fit,vals,cross)for dz,g in zip(cr,a['ground_screen_z']));minfill=min(h+dz-g for h,a,cr in zip(fit,vals,cross)for dz,g in zip(cr,a['ground_screen_z']));assert maxfill<=.7 and minfill>=-.02,('localized supported aisle',q['name'],minfill,maxfill)
+ for h,a,cr in zip(fit,vals,cross):a['top_screen_z']=[h+v for v in cr]
+ route_cells=[];occupied=[];dense=[]
+ for a,b in zip(vals,vals[1:]):
+  poly=[a['row_xy'][0],b['row_xy'][0],b['row_xy'][2],a['row_xy'][2]];assert clr(poly);route_cells.append(poly);occupied.append(poly)
+  for U,VV in itertools.product((0,.25,.5,.75,1.),repeat=2):dense.append([round(sum(w*p[k]for w,p in zip(((1-U)*(1-VV),U*(1-VV),U*VV,(1-U)*VV),poly)),6)for k in(0,1)])
+ # Narrow raised kitchen beds running along main route contour, no global platform. Two rows each side, dry soil top follows ground 6cm. Gap .8m between rows and center aisle >1.4m.
+ beds=[];trees=[]
+ for side in(-1,1):
+  for j,bv in enumerate((V0+2.2,V0+4.4)):
+   # first two functionally coherent beds near plot entry, 0.8m wide, lengths limited to actual reserve. Remaining rear portion small coppice trees.
+   u0,u1=(1.5,W/2-.65)if side>0 else(-W/2+.65,-1.5);n2=math.ceil((u1-u0)/1.);cellrows=[]
+   for k in range(n2+1):
+    u=u0+(u1-u0)*k/n2;xy=[at(u,bv+off)for off in(-.40,.40)];gg=[z(u,bv+off)for off in(-.40,.40)];assert all(v is not None for v in gg);cellrows.append(dict(local_u=u,xy=xy,ground_screen_z=gg,soil_screen_z=[g+.06 for g in gg]))
+   poly=[cellrows[0]['xy'][0],cellrows[-1]['xy'][0],cellrows[-1]['xy'][1],cellrows[0]['xy'][1]];assert clr(poly)and not any(intersects(poly,v)for v in occupied);occupied.append(poly);beds.append(dict(id=f'Bed_{side}_{j}',rows=cellrows,polygon=poly,soil_material=soil,raised_m=.06))
+   for a,b in zip(cellrows,cellrows[1:]):
+    for U,VV in itertools.product((0,.5,1.),repeat=2):dense.append([round(sum(w*p[k]for w,p in zip(((1-U)*(1-VV),U*(1-VV),U*VV,(1-U)*VV),[a['xy'][0],b['xy'][0],b['xy'][1],a['xy'][1]])),6)for k in (0,1)])
+  # Compact garden coppice, not mistaken giant full-grown fruit trees. Actual existing W04 orchard used Hazel/Coppice meshes; asset bounds validated live and uniformly scale to 0.9m target radius and 1.8-3.5m height, reject if unsuitable. No collision/obstruction in public aisle.
+  for k,u in enumerate((side*(2.5),side*(W/2-1.5))):
+   v=V1-2.;X,Y=at(u,v);rad=1.05;poly=rect(X,Y,rad*2,rad*2,q['yaw_deg']);assert clr(poly)and not any(intersects(poly,v)for v in occupied);occupied.append(poly);trees.append(dict(id=f'Hazel_{side}_{k}',xy=[X,Y],existing_asset=vegetation[(ordinal+k+(1 if side>0 else 0))%3],maximum_crown_radius_m=rad,target_radius_m=.90,yaw_deg=(ordinal*73+k*67+(35 if side>0 else 0))%360,ground_screen_z=z(u,v),collision='NoCollision'))
+   for rr in (0,.5,rad):
+    for a0 in range(1 if rr==0 else 16):a=2*math.pi*a0/16;dense.append([round(X+rr*math.cos(a),6),round(Y+rr*math.sin(a),6)])
+ # Actual route source seam side at exact cross edge row, ±.7 along main tangent; old geometry stays unmodified, reject if live guard/obstacle blocks.
+ seamxy=[at(u,1.2)for u in(-.70,0,.70)];out.append(dict(name=q['name'],plot=q,source_right_path_station_m=r['station_m'],source_seam_xy=seamxy,source_toward_garden=[vx,vy],access_rows=vals,access_cells=route_cells,access_max_screen_grade_pct=max(abs(a-b)/(q-p)*100 for a,b,p,q in zip(fit,fit[1:],ss,ss[1:])),access_max_screen_fill_m=maxfill,beds=beds,trees=trees,survey_probe_points=sorted(set(map(tuple,dense)))))
+plan=dict(status='RIGHT_GARDEN_ORCHARD_CELLS_ACTUAL_DATA_SCREEN_NOT_PLACEMENT',orchard_reserve_sha256=sha(Q),primary_path_plan_sha256=sha(P),plots=out,all_plots_no_flatten=True,actual_current_survey_required=True,notes=['3 independent functional garden pockets, central 1.4m supported foot access, 4 low contour soil beds per pocket, 4 compact existing historical Hazel coppice trees each. No flattening or random scatter. Actual density/path source seam, whole root/crown and ground support required.','All soil beds follow actual terrain with 6cm raised surface, no giant fill or clipping accepted terrain. Existing plants are natural Hazel/coppice, not fabricated fruit species. No collision for vegetation, protected access corridor.','No automatic source edge clipping or removal; guarded right path seam must be free, if not reserve deferred.'])
+p=DOC/'chernokorye-right-garden-orchard-cells-v1.json';assert not p.exists();p.write_text(json.dumps(plan,indent=2),encoding='utf8');print(sha(p),[(q['name'],len(q['access_rows']),len(q['beds']),len(q['trees']),q['access_max_screen_grade_pct'],q['access_max_screen_fill_m'],len(q['survey_probe_points']))for q in out])

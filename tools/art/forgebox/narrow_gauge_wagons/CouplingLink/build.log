@@ -1,0 +1,15 @@
+00:05.281  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\Ore\Ore.blend"
+00:20.187  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\CouplingLink\nominal.png'
+00:34.328  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\CouplingLink\minimum.png'
+00:46.390  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\narrow_gauge_wagons\CouplingLink\maximum.png'
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\narrow_gauge_wagons\\CouplingLink\\SM_Forgebox_R479_CouplingLink.fbx'
+export finished in 0.0117 sec.
+Info: Saved as "R479_CouplingLink.blend"
+R479 LINK SOURCE PASS {'file': 'SM_Forgebox_R479_CouplingLink.fbx', 'pivot_ue_cm': [0, 0, 0], 'bounds_m': [[-0.16500000655651093, -0.01600000075995922, -0.3269999921321869], [0.16500000655651093, 0.01600000075995922, -0.19499999284744263]], 'material_slots': ['edge'], 'vertices': 960, 'polygons': 960, 'nominal_pin_span_m': 0.3, 'pin_z_m': 0.845, 'pin_gap_allowed_m': [0.25, 0.45], 'source_lower_bar_offset_m': [0.061, 0, -0.261], 'source_lower_bar_radius_m': 0.028, 'nominal_lower_bar_span_m': 0.178, 'oval_local_z_m': -0.261, 'eye_center_local_x_m': [-0.089, 0.089], 'tube_radius_m': 0.016, 'ellipse_centerline_radii_xz_m': [0.06, 0.05], 'mesh_calculate_scale_x': 'actual lower U bar center separation / 0.178; keep Y and Z scale1', 'pose': 'root at actual lower-bar midpoint plus 0.261m along local up, X points from one actual lower bar to other; derive actual bar endpoints via existing vehicle facing X and pivot transforms', 'visual_only_no_collision': True, 'source_unchanged': True, 'fbx_axis_forward': '-Y', 'fbx_axis_up': 'Z'}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+FBX import of 'SM_Forgebox_Wagon_Ore_Body.fbx' took 263.58 ms
+FBX import of 'SM_Forgebox_Wagon_Ore_LinkRear.fbx' took 15.52 ms
+FBX import of 'SM_Forgebox_Wagon_Ore_LinkFront.fbx' took 15.85 ms
+
+Blender quit

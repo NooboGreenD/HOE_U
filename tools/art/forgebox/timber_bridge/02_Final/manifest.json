@@ -1,0 +1,400 @@
+{
+  "Span": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Oak",
+      "End"
+    ],
+    "size_m": [
+      4.0,
+      2.4,
+      0.51
+    ],
+    "size_m_before_bevel": [
+      4.0,
+      2.4,
+      0.51
+    ],
+    "bounds_local_m": [
+      [
+        -2.0,
+        -1.2,
+        -0.51
+      ],
+      [
+        2.0,
+        1.2,
+        0.0
+      ]
+    ],
+    "fbx": "FBX/SM_Span.fbx",
+    "triangles": 2484,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      400.0,
+      240.0,
+      51.0
+    ]
+  },
+  "Panels": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "End"
+    ],
+    "size_m": [
+      3.82,
+      2.318,
+      0.616
+    ],
+    "size_m_before_bevel": [
+      3.82,
+      2.318,
+      0.616
+    ],
+    "bounds_local_m": [
+      [
+        -1.91,
+        -1.159,
+        0.4285
+      ],
+      [
+        1.91,
+        1.159,
+        1.0445
+      ]
+    ],
+    "fbx": "FBX/SM_Panels.fbx",
+    "triangles": 864,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      382.0,
+      231.8,
+      61.6
+    ]
+  },
+  "MidPost": {
+    "rule": "SpanCenter",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -2,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      0.18,
+      2.5,
+      1.225
+    ],
+    "size_m_before_bevel": [
+      0.18,
+      2.5,
+      1.225
+    ],
+    "bounds_local_m": [
+      [
+        -0.09,
+        -1.25,
+        -0.125
+      ],
+      [
+        0.09,
+        1.25,
+        1.1
+      ]
+    ],
+    "fbx": "FBX/SM_MidPost.fbx",
+    "triangles": 1744,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      18.0,
+      250.0,
+      122.5
+    ]
+  },
+  "JointPost": {
+    "rule": "AllBoundaries",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      0.18,
+      2.5,
+      1.225
+    ],
+    "size_m_before_bevel": [
+      0.18,
+      2.5,
+      1.225
+    ],
+    "bounds_local_m": [
+      [
+        -0.09,
+        -1.25,
+        -0.125
+      ],
+      [
+        0.09,
+        1.25,
+        1.1
+      ]
+    ],
+    "fbx": "FBX/SM_JointPost.fbx",
+    "triangles": 1744,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      18.0,
+      250.0,
+      122.5
+    ]
+  },
+  "Trestle": {
+    "rule": "InteriorBoundary",
+    "instances_xyz_m_yaw_deg": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Oak",
+      "Moss",
+      "Stone",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      2.584,
+      2.7,
+      2.14
+    ],
+    "size_m_before_bevel": [
+      2.59,
+      2.7,
+      2.14
+    ],
+    "bounds_local_m": [
+      [
+        -1.292,
+        -1.35,
+        -2.4
+      ],
+      [
+        1.292,
+        1.35,
+        -0.26
+      ]
+    ],
+    "fbx": "FBX/SM_Trestle.fbx",
+    "triangles": 6620,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      258.4,
+      270.0,
+      214.0
+    ]
+  },
+  "Bank": {
+    "rule": "Start + End",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        180
+      ]
+    ],
+    "materials": [
+      "Moss",
+      "Stone"
+    ],
+    "size_m": [
+      0.64,
+      2.6,
+      1.89
+    ],
+    "rules": [
+      "Start",
+      "End"
+    ],
+    "size_m_before_bevel": [
+      0.64,
+      2.6,
+      1.89
+    ],
+    "bounds_local_m": [
+      [
+        0.0,
+        -1.3,
+        -2.4
+      ],
+      [
+        0.64,
+        1.3,
+        -0.51
+      ]
+    ],
+    "fbx": "FBX/SM_Bank.fbx",
+    "triangles": 3348,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      64.0,
+      260.0,
+      189.0
+    ]
+  },
+  "Steps": {
+    "rule": "Start",
+    "instances_xyz_m_yaw_deg": [
+      [
+        -4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "materials": [
+      "Wood",
+      "Oak",
+      "Iron",
+      "End"
+    ],
+    "size_m": [
+      1.8,
+      2.504,
+      2.144307
+    ],
+    "size_m_before_bevel": [
+      1.8,
+      2.504,
+      2.149
+    ],
+    "bounds_local_m": [
+      [
+        -1.8,
+        -1.252,
+        -1.154653
+      ],
+      [
+        0.0,
+        1.252,
+        0.989653
+      ]
+    ],
+    "fbx": "FBX/SM_Steps.fbx",
+    "triangles": 3800,
+    "origin_local_m": [
+      0,
+      0,
+      0
+    ],
+    "units": "m",
+    "ue_size_cm": [
+      180.0,
+      250.4,
+      214.4307
+    ]
+  }
+}

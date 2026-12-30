@@ -1,0 +1,13 @@
+E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\bridge.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=mats[k]=b.data.materials.new(k);m.use_nodes=True;m.diffuse_color=color(h)
+view.py:17: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world=b.data.worlds.new('Overcast');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.68,.765,.9,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.59
+00:21.281  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\01_Form\three.png'
+00:30.593  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\01_Form\side.png'
+00:41.625  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\01_Form\top.png'
+00:52.953  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\01_Form\below.png'
+01:04.578  render           | Saved: 'E:\HOE_5\HOE_U\tools\art\forgebox\stone_bridge\01_Form\pier.png'
+Info: Saved as "StoneBridge_01.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,472 @@
+{
+  "threshold_simple_collision_boxes": {
+    "SM_W04_DenseResidence_A": [
+      {
+        "center_cm": [
+          -238.00000000000003,
+          542.0,
+          5.0
+        ],
+        "extent_cm": [
+          68.0,
+          16.5,
+          5.0
+        ]
+      },
+      {
+        "center_cm": [
+          238.00000000000003,
+          -542.0,
+          5.0
+        ],
+        "extent_cm": [
+          68.0,
+          16.5,
+          5.0
+        ]
+      }
+    ],
+    "SM_W04_DenseCraftHome_B": [
+      {
+        "center_cm": [
+          -266.0,
+          577.0,
+          5.0
+        ],
+        "extent_cm": [
+          68.0,
+          16.5,
+          5.0
+        ]
+      },
+      {
+        "center_cm": [
+          266.0,
+          -577.0,
+          5.0
+        ],
+        "extent_cm": [
+          68.0,
+          16.5,
+          5.0
+        ]
+      },
+      {
+        "center_cm": [
+          -142.5,
+          -577.0,
+          5.0
+        ],
+        "extent_cm": [
+          165.5,
+          16.5,
+          5.0
+        ]
+      }
+    ]
+  },
+  "status": "IMPORT PASS only; no scene placement or gameplay trace",
+  "asset_destination": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit",
+  "source_to_ue_axis": {
+    "x": 1,
+    "y": -1,
+    "z": 1,
+    "meters_to_cm": 100
+  },
+  "source_front_axis": "+Y",
+  "ue_front_axis_y_sign": -1,
+  "import_scale": 100,
+  "parts": {
+    "SM_W04_DenseResidence_A_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_Shell.SM_W04_DenseResidence_A_Shell",
+      "bounds_cm": [
+        -425.00006103515625,
+        -525.0000610351562,
+        0.0,
+        425.00006103515625,
+        525.0000610351562,
+        905.0
+      ],
+      "triangles": 712,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 6.103515625e-05,
+      "collision": "Static complex proxy",
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Collision/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_Shell_Collision.SM_W04_DenseResidence_A_Shell_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseResidence_A_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_Trim.SM_W04_DenseResidence_A_Trim",
+      "bounds_cm": [
+        -423.00006103515625,
+        -564.5,
+        0.0,
+        423.00006103515625,
+        558.5,
+        640.0
+      ],
+      "triangles": 4700,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 5.91278076171875e-05,
+      "collision": "None; set component NoCollision at manual placement",
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseResidence_A_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_Glass.SM_W04_DenseResidence_A_Glass",
+      "bounds_cm": [
+        -319.5000305175781,
+        -520.5,
+        76.5,
+        319.5000305175781,
+        520.5,
+        552.5
+      ],
+      "triangles": 96,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 3.719329833984375e-05,
+      "collision": "Static complex proxy",
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Collision/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_Glass_Collision.SM_W04_DenseResidence_A_Glass_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseResidence_A_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_Roof.SM_W04_DenseResidence_A_Roof",
+      "bounds_cm": [
+        -425.00006103515625,
+        -558.0,
+        624.0,
+        425.00006103515625,
+        558.0,
+        1007.0
+      ],
+      "triangles": 14648,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Ashlar"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 6.103515625e-05,
+      "collision": "None; set component NoCollision at manual placement",
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseResidence_A_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_FloorsStairs.SM_W04_DenseResidence_A_FloorsStairs",
+      "bounds_cm": [
+        -394.00006103515625,
+        -494.0000305175781,
+        -4.0,
+        394.00006103515625,
+        494.0000305175781,
+        429.0000305175781
+      ],
+      "triangles": 540,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 5.53131103515625e-05,
+      "collision": "Static complex proxy",
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Collision/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_FloorsStairs_Collision.SM_W04_DenseResidence_A_FloorsStairs_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseResidence_A_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_DoorRear.SM_W04_DenseResidence_A_DoorRear",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "triangles": 472,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "relative_pivot_cm": [
+        -290.49999713897705,
+        516.4999961853027,
+        20.000000298023224
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "collision": "Simple box",
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_DenseResidence_A_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseResidence_A/SM_W04_DenseResidence_A_DoorFront.SM_W04_DenseResidence_A_DoorFront",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "triangles": 472,
+      "family": "SM_W04_DenseResidence_A",
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "relative_pivot_cm": [
+        185.50000190734863,
+        -516.4999961853027,
+        20.000000298023224
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "collision": "Simple box",
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_DenseCraftHome_B_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_Shell.SM_W04_DenseCraftHome_B_Shell",
+      "bounds_cm": [
+        -475.00006103515625,
+        -560.0000610351562,
+        0.0,
+        475.00006103515625,
+        560.0000610351562,
+        1254.0
+      ],
+      "triangles": 880,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 7.05718994140625e-05,
+      "collision": "Static complex proxy",
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Collision/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_Shell_Collision.SM_W04_DenseCraftHome_B_Shell_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseCraftHome_B_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_Trim.SM_W04_DenseCraftHome_B_Trim",
+      "bounds_cm": [
+        -473.00006103515625,
+        -617.0,
+        0.0,
+        473.00006103515625,
+        593.5,
+        950.0
+      ],
+      "triangles": 7000,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 5.91278076171875e-05,
+      "collision": "None; set component NoCollision at manual placement",
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseCraftHome_B_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_Glass.SM_W04_DenseCraftHome_B_Glass",
+      "bounds_cm": [
+        -344.5000305175781,
+        -555.5,
+        76.5,
+        347.5000305175781,
+        555.5,
+        862.5
+      ],
+      "triangles": 156,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 4.00543212890625e-05,
+      "collision": "Static complex proxy",
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Collision/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_Glass_Collision.SM_W04_DenseCraftHome_B_Glass_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseCraftHome_B_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_Roof.SM_W04_DenseCraftHome_B_Roof",
+      "bounds_cm": [
+        -475.00006103515625,
+        -593.0,
+        934.0,
+        475.00006103515625,
+        593.0,
+        1356.0
+      ],
+      "triangles": 17684,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Tile",
+        "W04_Slate",
+        "W04_Ashlar"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 6.103515625e-05,
+      "collision": "None; set component NoCollision at manual placement",
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseCraftHome_B_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_FloorsStairs.SM_W04_DenseCraftHome_B_FloorsStairs",
+      "bounds_cm": [
+        -444.00006103515625,
+        -529.0000610351562,
+        -4.0,
+        444.00006103515625,
+        529.0000610351562,
+        739.0000610351562
+      ],
+      "triangles": 1068,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "bounds_error_cm": 6.4849853515625e-05,
+      "collision": "Static complex proxy",
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Collision/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_FloorsStairs_Collision.SM_W04_DenseCraftHome_B_FloorsStairs_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_DenseCraftHome_B_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_DoorRear.SM_W04_DenseCraftHome_B_DoorRear",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "triangles": 472,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "relative_pivot_cm": [
+        -318.4999942779541,
+        551.4999866485596,
+        20.000000298023224
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "collision": "Simple box",
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_DenseCraftHome_B_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/DenseRowKit/Meshes/SM_W04_DenseCraftHome_B/SM_W04_DenseCraftHome_B_DoorFront.SM_W04_DenseCraftHome_B_DoorFront",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "triangles": 472,
+      "family": "SM_W04_DenseCraftHome_B",
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "relative_pivot_cm": [
+        213.49999904632568,
+        -551.4999866485596,
+        20.000000298023224
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "collision": "Simple box",
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    }
+  },
+  "placement_requirements": [
+    "Use relative_pivot_cm for every part at common family root",
+    "Apply component collision profiles from report",
+    "Never place proxy as visual",
+    "Hinge transform own local pivot; check door sweep manually",
+    "No roof access until collision prototype validated",
+    "Attach invisible simple box collision for visual threshold steps from threshold_simple_collision_boxes, not entire decorative Trim"
+  ]
+}

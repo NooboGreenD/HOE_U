@@ -1,0 +1,344 @@
+{
+  "status": "IMPORT PASS only; needs actual visual and capsule QA",
+  "asset_destination": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit",
+  "source_to_ue_axis": {
+    "x": 1,
+    "y": -1,
+    "z": 1,
+    "meters_to_cm": 100
+  },
+  "front_axis_y_sign": -1,
+  "parts": {
+    "SM_W04_PosadCorner_C4_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_Shell.SM_W04_PosadCorner_C4_Shell",
+      "bounds_cm": [
+        -460.0000305175781,
+        -520.0,
+        0.0,
+        460.0000305175781,
+        520.0,
+        1262.0
+      ],
+      "bounds_error_cm": 4.00543212890625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 1924,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_Lime",
+        "W04_LimeWarm"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Collision/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_Shell_Collision.SM_W04_PosadCorner_C4_Shell_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadCorner_C4_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_Trim.SM_W04_PosadCorner_C4_Trim",
+      "bounds_cm": [
+        -458.0000305175781,
+        -571.5,
+        17.0,
+        477.5000305175781,
+        539.7999267578125,
+        1261.0506591796875
+      ],
+      "bounds_error_cm": 4.9591064453125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 5060,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadCorner_C4_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_Glass.SM_W04_PosadCorner_C4_Glass",
+      "bounds_cm": [
+        -315.49993896484375,
+        -515.5000610351562,
+        78.5,
+        455.5,
+        515.5000610351562,
+        854.5
+      ],
+      "bounds_error_cm": 5.817413330078125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 264,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Collision/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_Glass_Collision.SM_W04_PosadCorner_C4_Glass_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadCorner_C4_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_Roof.SM_W04_PosadCorner_C4_Roof",
+      "bounds_cm": [
+        -460.0000305175781,
+        -547.0,
+        950.0,
+        460.0000305175781,
+        547.0,
+        1376.5
+      ],
+      "bounds_error_cm": 4.00543212890625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 15024,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Slate",
+        "W04_Ashlar"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadCorner_C4_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_FloorsStairs.SM_W04_PosadCorner_C4_FloorsStairs",
+      "bounds_cm": [
+        -429.0000305175781,
+        -489.0000305175781,
+        -4.0,
+        429.0000305175781,
+        489.0000305175781,
+        738.9595947265625
+      ],
+      "bounds_error_cm": 4.38690185546875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 876,
+      "material_slots": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Collision/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_FloorsStairs_Collision.SM_W04_PosadCorner_C4_FloorsStairs_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadCorner_C4_DoorFront": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_DoorFront.SM_W04_PosadCorner_C4_DoorFront",
+      "bounds_cm": [
+        0.1999996304512024,
+        -8.000007629394531,
+        0.0,
+        104.79999542236328,
+        4.300000190734863,
+        219.5
+      ],
+      "bounds_error_cm": 7.808208465576172e-06,
+      "relative_pivot_cm": [
+        -272.49999046325684,
+        -511.4999771118164,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadCorner_C4_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadCorner_C4/SM_W04_PosadCorner_C4_DoorRear.SM_W04_PosadCorner_C4_DoorRear",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        147.5000023841858,
+        511.4999771118164,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    },
+    "SM_W04_PosadWorkshop_D5_Shell": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_Shell.SM_W04_PosadWorkshop_D5_Shell",
+      "bounds_cm": [
+        -500.0000305175781,
+        -500.0000305175781,
+        0.0,
+        500.0000305175781,
+        500.0000305175781,
+        575.0
+      ],
+      "bounds_error_cm": 3.0517578125e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 428,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Collision/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_Shell_Collision.SM_W04_PosadWorkshop_D5_Shell_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadWorkshop_D5_Trim": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_Trim.SM_W04_PosadWorkshop_D5_Trim",
+      "bounds_cm": [
+        -498.00006103515625,
+        -568.6143798828125,
+        16.0,
+        498.00006103515625,
+        517.5000610351562,
+        405.0000305175781
+      ],
+      "bounds_error_cm": 5.91278076171875e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 3512,
+      "material_slots": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak",
+        "W04_Iron",
+        "W04_Copper",
+        "W04_Lamp"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadWorkshop_D5_Glass": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_Glass.SM_W04_PosadWorkshop_D5_Glass",
+      "bounds_cm": [
+        -383.99993896484375,
+        -495.5000305175781,
+        98.5,
+        395.9999694824219,
+        495.5000305175781,
+        231.5
+      ],
+      "bounds_error_cm": 5.245208740234375e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 36,
+      "material_slots": [
+        "W04_Glass"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Collision/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_Glass_Collision.SM_W04_PosadWorkshop_D5_Glass_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadWorkshop_D5_Roof": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_Roof.SM_W04_PosadWorkshop_D5_Roof",
+      "bounds_cm": [
+        -500.00006103515625,
+        -576.0000610351562,
+        307.0,
+        500.00006103515625,
+        526.0000610351562,
+        656.0
+      ],
+      "bounds_error_cm": 6.103515625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 14738,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Tile",
+        "W04_Slate",
+        "W04_Ashlar"
+      ],
+      "component_profile": "NoCollision",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadWorkshop_D5_FloorsStairs": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_FloorsStairs.SM_W04_PosadWorkshop_D5_FloorsStairs",
+      "bounds_cm": [
+        -469.00006103515625,
+        -469.00006103515625,
+        -4.0,
+        469.5,
+        469.00006103515625,
+        428.9595947265625
+      ],
+      "bounds_error_cm": 5.53131103515625e-05,
+      "relative_pivot_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 480,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "collision_proxy": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Collision/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_FloorsStairs_Collision.SM_W04_PosadWorkshop_D5_FloorsStairs_Collision",
+      "component_profile": "BlockAll",
+      "mobility": "STATIC"
+    },
+    "SM_W04_PosadWorkshop_D5_DoorRear": {
+      "asset": "/Game/HOE/World/West/Chernokorye/RebuildPilot/VariedPosadKit/Meshes/SM_W04_PosadWorkshop_D5/SM_W04_PosadWorkshop_D5_DoorRear.SM_W04_PosadWorkshop_D5_DoorRear",
+      "bounds_cm": [
+        0.1999996304512024,
+        -4.300009250640869,
+        0.0,
+        104.79999542236328,
+        7.999992847442627,
+        219.5
+      ],
+      "bounds_error_cm": 9.104609489440918e-06,
+      "relative_pivot_cm": [
+        227.50000953674316,
+        491.49999618530273,
+        20.000000298023224
+      ],
+      "triangles": 472,
+      "material_slots": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "component_profile": "BlockAllDynamic",
+      "mobility": "MOVABLE"
+    }
+  }
+}

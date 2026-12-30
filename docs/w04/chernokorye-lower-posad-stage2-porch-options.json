@@ -1,0 +1,220 @@
+[
+  {
+    "method": "parallel stair along facade local -X, no road encroachment",
+    "steps": 10,
+    "rise_m": 1.629274120989213,
+    "per_step_rise_m": 0.1629274120989213,
+    "tread_m": 0.26,
+    "stair_width_m": 1.38,
+    "landing_length_m": 1.2,
+    "landing_width_m": 1.38,
+    "start_local_xy": [
+      43.16646508772273,
+      3.6617541014634742
+    ],
+    "start_z": -6.517381243973359,
+    "landing_local_xy": [
+      40.23259953349946,
+      4.939421080665095
+    ],
+    "shoulder_connection_xy": [
+      43.565736018723236,
+      4.578587087158246
+    ],
+    "shoulder_ground_z": -6.574678013866722,
+    "shoulder_delta_to_start": 0.05729676989336241,
+    "full_along_facade_run_m": 3.8,
+    "front_pocket_m": 1.7,
+    "stair_inner_edge_clearance_m": 0.01,
+    "stair_outer_edge_clearance_m": 0.31000000000000005,
+    "id": "K02E_N1_A",
+    "root_local_xyz": [
+      40.039,
+      -1.466,
+      -5.088107122984146
+    ],
+    "root_world_cm": [
+      -2335925.0068122484,
+      -852390.2749247907,
+      3162.4572877015853
+    ],
+    "yaw_world_deg": 231.082,
+    "whole_dimensions_m": [
+      8.5,
+      10.5
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "shift_back_m": 0.0,
+    "ground_relief_m": 1.634010523696296,
+    "threshold_z_m": -4.888107122984146,
+    "door_world_cm": [
+      -2336482.9942623572,
+      -852245.6408848121,
+      3182.4572877015853
+    ]
+  },
+  {
+    "method": "parallel stair along facade local -X, no road encroachment",
+    "steps": 10,
+    "rise_m": 1.5844806026409106,
+    "per_step_rise_m": 0.15844806026409106,
+    "tread_m": 0.26,
+    "stair_width_m": 1.38,
+    "landing_length_m": 1.2,
+    "landing_width_m": 1.38,
+    "start_local_xy": [
+      51.20749667757837,
+      0.1604415071367855
+    ],
+    "start_z": -7.267799141298905,
+    "landing_local_xy": [
+      48.2736311233551,
+      1.4381084863384057
+    ],
+    "shoulder_connection_xy": [
+      51.60676760857888,
+      1.077274492831557
+    ],
+    "shoulder_ground_z": -7.327654711110477,
+    "shoulder_delta_to_start": 0.05985556981157192,
+    "full_along_facade_run_m": 3.8,
+    "front_pocket_m": 1.7,
+    "stair_inner_edge_clearance_m": 0.01,
+    "stair_outer_edge_clearance_m": 0.31000000000000005,
+    "id": "K02E_N2_B",
+    "root_local_xyz": [
+      48.197,
+      -5.4,
+      -5.883318538657995
+    ],
+    "root_world_cm": [
+      -2335329.264919205,
+      -851708.0837515311,
+      3082.9361461342005
+    ],
+    "yaw_world_deg": 231.082,
+    "whole_dimensions_m": [
+      9.5,
+      11.2
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "shift_back_m": 0.0,
+    "ground_relief_m": 1.593090622694933,
+    "threshold_z_m": -5.6833185386579945,
+    "door_world_cm": [
+      -2335932.0737838848,
+      -851563.247731621,
+      3102.9361461342005
+    ]
+  },
+  {
+    "method": "straight stairs in frontage pocket",
+    "steps": 4,
+    "rise_m": 0.6661677271416968,
+    "per_step_rise_m": 0.1665419317854242,
+    "tread_m": 0.26,
+    "stair_width_m": 1.38,
+    "landing_length_m": 1.2,
+    "landing_width_m": 1.38,
+    "required_front_run_m": 2.24,
+    "front_pocket_m": 2.4,
+    "shoulder_xy": [
+      47.87063988379968,
+      10.556962843653796
+    ],
+    "shoulder_ground_z": -7.095488820514382,
+    "margin_m": 0.1599999999999997,
+    "door_local_xy": [
+      48.828890118200896,
+      12.757362009321248
+    ],
+    "id": "K02E_F1_A",
+    "root_local_xyz": [
+      48.743,
+      18.521,
+      -6.629321093372686
+    ],
+    "root_world_cm": [
+      -2337621.1534857266,
+      -851020.7916966906,
+      3008.3358906627313
+    ],
+    "yaw_world_deg": 51.082,
+    "whole_dimensions_m": [
+      8.5,
+      10.5
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "shift_back_m": 0.0,
+    "ground_relief_m": 1.2968120604064977,
+    "threshold_z_m": -6.429321093372685,
+    "door_world_cm": [
+      -2337063.1660356177,
+      -851165.4257366692,
+      3028.3358906627313
+    ]
+  },
+  {
+    "method": "straight stairs in frontage pocket",
+    "steps": 5,
+    "rise_m": 0.6860561960331744,
+    "per_step_rise_m": 0.13721123920663486,
+    "tread_m": 0.26,
+    "stair_width_m": 1.38,
+    "landing_length_m": 1.2,
+    "landing_width_m": 1.38,
+    "required_front_run_m": 2.5,
+    "front_pocket_m": 2.75,
+    "shoulder_xy": [
+      56.42460829394405,
+      6.832275437980482
+    ],
+    "shoulder_ground_z": -7.822230044551539,
+    "margin_m": 0.25,
+    "door_local_xy": [
+      57.52260335419544,
+      9.353566148641104
+    ],
+    "id": "K02E_F2_B",
+    "root_local_xyz": [
+      57.31974482585018,
+      15.54989154499317,
+      -7.3361738485183645
+    ],
+    "root_world_cm": [
+      -2337107.1403094297,
+      -850272.6801895043,
+      2937.6506151481635
+    ],
+    "yaw_world_deg": 51.082,
+    "whole_dimensions_m": [
+      9.5,
+      11.2
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "shift_back_m": 0.35,
+    "ground_relief_m": 1.2111248595780948,
+    "threshold_z_m": -7.136173848518364,
+    "door_world_cm": [
+      -2336504.3314447496,
+      -850417.5162094143,
+      2957.6506151481635
+    ]
+  }
+]

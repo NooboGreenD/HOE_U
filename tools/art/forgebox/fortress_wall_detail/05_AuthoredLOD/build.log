@@ -1,0 +1,38 @@
+00:04.719  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\fortress_wall_detail\03_WeatheredLookdev\Wall610_Weathered.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_StraightA_LOD1.fbx'
+export finished in 0.0319 sec.
+Parapet610_StraightA 1 3816 53.9
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_StraightA_LOD2.fbx'
+export finished in 0.0179 sec.
+Parapet610_StraightA 2 2184 30.85
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_StraightB_LOD1.fbx'
+export finished in 0.0289 sec.
+Parapet610_StraightB 1 3928 53.66
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_StraightB_LOD2.fbx'
+export finished in 0.0199 sec.
+Parapet610_StraightB 2 2232 30.49
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_CurveA_LOD1.fbx'
+export finished in 0.0431 sec.
+Parapet610_CurveA 1 6200 54.5
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_CurveA_LOD2.fbx'
+export finished in 0.0330 sec.
+Parapet610_CurveA 2 4568 40.15
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_CurveB_LOD1.fbx'
+export finished in 0.0414 sec.
+Parapet610_CurveB 1 6272 54.33
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\fortress_wall_detail\\05_AuthoredLOD\\FBX\\SM_Parapet610_CurveB_LOD2.fbx'
+export finished in 0.0340 sec.
+Parapet610_CurveB 2 4576 39.64
+Info: Saved as "Wall610_AuthoredLOD.blend"
+BUILD PASS
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

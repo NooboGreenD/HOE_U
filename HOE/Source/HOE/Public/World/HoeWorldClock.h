@@ -72,6 +72,7 @@ private:
 	static double GetHourOf(double WorldDays) { return FMath::Frac(WorldDays) * 24.0; }
 	double GetServerSeconds() const;
 	void WatchDayPart();
+    void UpdateStandardRailHeadlamps();
 
 	UPROPERTY(Replicated)
 	double AnchorDays = 0.0;
@@ -85,4 +86,5 @@ private:
 	EHoeDayPart ShownPart = EHoeDayPart::Day;
 	bool bPartKnown = false;
 	FTimerHandle PartTimer;
+    FTimerHandle RailLampTimer;
 };

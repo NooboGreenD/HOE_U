@@ -1,0 +1,273 @@
+{
+  "zone": "Keep",
+  "meshes": {
+    "KeepNorth3Stone": {
+      "file": "KeepNorth3Stone.json.gz",
+      "collision": "complex"
+    },
+    "KeepNorth3Trim": {
+      "file": "KeepNorth3Trim.json.gz",
+      "collision": "none"
+    },
+    "KeepNorth7Stone": {
+      "file": "KeepNorth7Stone.json.gz",
+      "collision": "complex"
+    },
+    "KeepNorth7Trim": {
+      "file": "KeepNorth7Trim.json.gz",
+      "collision": "none"
+    },
+    "KeepFlank0Stone": {
+      "file": "KeepFlank0Stone.json.gz",
+      "collision": "complex"
+    },
+    "KeepFlank0Trim": {
+      "file": "KeepFlank0Trim.json.gz",
+      "collision": "none"
+    },
+    "KeepFlank1Stone": {
+      "file": "KeepFlank1Stone.json.gz",
+      "collision": "complex"
+    },
+    "KeepFlank1Trim": {
+      "file": "KeepFlank1Trim.json.gz",
+      "collision": "none"
+    },
+    "KeepDonjonStone": {
+      "file": "KeepDonjonStone.json.gz",
+      "collision": "complex"
+    },
+    "KeepDonjonTrim": {
+      "file": "KeepDonjonTrim.json.gz",
+      "collision": "none"
+    },
+    "KeepPalaceStone": {
+      "file": "KeepPalaceStone.json.gz",
+      "collision": "complex"
+    },
+    "KeepPalaceTrim": {
+      "file": "KeepPalaceTrim.json.gz",
+      "collision": "none"
+    },
+    "KeepGateStone": {
+      "file": "KeepGateStone.json.gz",
+      "collision": "complex"
+    },
+    "KeepGateTrim": {
+      "file": "KeepGateTrim.json.gz",
+      "collision": "none"
+    }
+  },
+  "instances": [
+    {
+      "id": "KeepNorth3Stone",
+      "mesh": "KeepNorth3Stone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepNorth3Trim",
+      "mesh": "KeepNorth3Trim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepNorth7Stone",
+      "mesh": "KeepNorth7Stone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepNorth7Trim",
+      "mesh": "KeepNorth7Trim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepFlank0Stone",
+      "mesh": "KeepFlank0Stone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepFlank0Trim",
+      "mesh": "KeepFlank0Trim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepFlank1Stone",
+      "mesh": "KeepFlank1Stone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepFlank1Trim",
+      "mesh": "KeepFlank1Trim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepDonjonStone",
+      "mesh": "KeepDonjonStone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepDonjonTrim",
+      "mesh": "KeepDonjonTrim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepPalaceStone",
+      "mesh": "KeepPalaceStone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepPalaceTrim",
+      "mesh": "KeepPalaceTrim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepGateStone",
+      "mesh": "KeepGateStone",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "KeepGateTrim",
+      "mesh": "KeepGateTrim",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

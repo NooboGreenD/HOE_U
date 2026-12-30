@@ -1,0 +1,62 @@
+[
+  {
+    "id": "Barrel",
+    "mesh": "Barrel",
+    "xyz_cm": [
+      0,
+      0,
+      0
+    ],
+    "yaw_deg": 0,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "id": "Hoop",
+    "mesh": "Hoop",
+    "xyz_cm": [
+      -80,
+      0,
+      0
+    ],
+    "yaw_deg": -80,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "id": "Hoop.001",
+    "mesh": "Hoop",
+    "xyz_cm": [
+      -80,
+      0,
+      0
+    ],
+    "yaw_deg": -58,
+    "scale": [
+      1.067,
+      1.067,
+      1.0
+    ]
+  },
+  {
+    "id": "Block",
+    "mesh": "Block",
+    "xyz_cm": [
+      69,
+      0,
+      0
+    ],
+    "yaw_deg": 0,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+]

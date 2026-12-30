@@ -1,0 +1,658 @@
+{
+  "Deck": {
+    "size_m": [
+      6.0,
+      6.4,
+      0.25
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -0.125
+    ],
+    "materials": [
+      "Mortar",
+      "Coping",
+      "Setts",
+      "DarkSetts",
+      "BuffSetts",
+      "Walk",
+      "Curb"
+    ],
+    "triangles_before_bevel": 11868,
+    "instances": [
+      {
+        "name": "Deck",
+        "xyz_m": [
+          -6.0,
+          0.0,
+          -0.125
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Deck_01",
+        "xyz_m": [
+          0.0,
+          0.0,
+          -0.125
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Deck_02",
+        "xyz_m": [
+          6.0,
+          0.0,
+          -0.125
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "ArchSpan": {
+    "size_m": [
+      6.0,
+      6.4,
+      3.0
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -1.75
+    ],
+    "materials": [
+      "Coping",
+      "Ashlar",
+      "Warm",
+      "Umber",
+      "Voussoir",
+      "Dove"
+    ],
+    "triangles_before_bevel": 3696,
+    "instances": [
+      {
+        "name": "ArchSpan",
+        "xyz_m": [
+          -6.0,
+          0.0,
+          -1.75
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "ArchSpan_01",
+        "xyz_m": [
+          0.0,
+          0.0,
+          -1.75
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "ArchSpan_02",
+        "xyz_m": [
+          6.0,
+          0.0,
+          -1.75
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "Parapet": {
+    "size_m": [
+      6.0,
+      0.2,
+      1.1
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      0.550000011920929
+    ],
+    "materials": [
+      "Ashlar",
+      "Umber",
+      "Warm",
+      "Dove",
+      "Coping"
+    ],
+    "triangles_before_bevel": 684,
+    "instances": [
+      {
+        "name": "Parapet",
+        "xyz_m": [
+          -6.0,
+          -3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_01",
+        "xyz_m": [
+          -6.0,
+          3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_02",
+        "xyz_m": [
+          0.0,
+          -3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_03",
+        "xyz_m": [
+          0.0,
+          3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_04",
+        "xyz_m": [
+          6.0,
+          -3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Parapet_05",
+        "xyz_m": [
+          6.0,
+          3.1,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "LampPedestal": {
+    "size_m": [
+      0.476,
+      0.392,
+      0.454
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      0.22699999809265137
+    ],
+    "materials": [
+      "Coping",
+      "Ashlar"
+    ],
+    "triangles_before_bevel": 48,
+    "instances": [
+      {
+        "name": "LampPedestal",
+        "xyz_m": [
+          -9.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_01",
+        "xyz_m": [
+          -9.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_02",
+        "xyz_m": [
+          -3.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_03",
+        "xyz_m": [
+          -3.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_04",
+        "xyz_m": [
+          3.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_05",
+        "xyz_m": [
+          3.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_06",
+        "xyz_m": [
+          9.0,
+          -3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampPedestal_07",
+        "xyz_m": [
+          9.0,
+          3.196,
+          1.327
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "PierBase": {
+    "size_m": [
+      2.34,
+      9.554,
+      0.795
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -5.622499942779541
+    ],
+    "materials": [
+      "Footing",
+      "Dove",
+      "Umber"
+    ],
+    "triangles_before_bevel": 960,
+    "instances": [
+      {
+        "name": "PierBase",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -5.6225
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierBase_01",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -5.6225
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "PierShaft": {
+    "size_m": [
+      1.32,
+      6.32,
+      0.765
+    ],
+    "pivot_in_generator": [
+      0.0,
+      2.220446049250313e-16,
+      0.3824999928474426
+    ],
+    "materials": [
+      "Ashlar",
+      "Dove",
+      "Umber",
+      "Warm"
+    ],
+    "triangles_before_bevel": 408,
+    "instances": [
+      {
+        "name": "PierShaft",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -4.8425
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierShaft_01",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -4.0775
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierShaft_02",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -4.8425
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierShaft_03",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -4.0775
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "PierCap": {
+    "size_m": [
+      1.546,
+      6.579,
+      0.445
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.0,
+      -3.4725000858306885
+    ],
+    "materials": [
+      "Ashlar",
+      "Coping"
+    ],
+    "triangles_before_bevel": 36,
+    "instances": [
+      {
+        "name": "PierCap",
+        "xyz_m": [
+          -3.0,
+          0.0,
+          -3.4725
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "PierCap_01",
+        "xyz_m": [
+          3.0,
+          0.0,
+          -3.4725
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "Cutwater": {
+    "size_m": [
+      1.443,
+      1.104,
+      2.546
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.5519999861717224,
+      1.2730000019073486
+    ],
+    "materials": [
+      "Dove",
+      "Ashlar",
+      "Coping"
+    ],
+    "triangles_before_bevel": 144,
+    "instances": [
+      {
+        "name": "Cutwater",
+        "xyz_m": [
+          -3.0,
+          -3.712,
+          -3.952
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "Cutwater_01",
+        "xyz_m": [
+          -3.0,
+          3.712,
+          -3.952
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Cutwater_02",
+        "xyz_m": [
+          3.0,
+          -3.712,
+          -3.952
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "Cutwater_03",
+        "xyz_m": [
+          3.0,
+          3.712,
+          -3.952
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  },
+  "Abutment": {
+    "size_m": [
+      2.96,
+      7.128,
+      6.02
+    ],
+    "pivot_in_generator": [
+      0.5120000243186951,
+      0.0,
+      -3.009999990463257
+    ],
+    "materials": [
+      "Footing",
+      "Warm",
+      "Ashlar",
+      "Umber",
+      "Dove",
+      "Coping",
+      "Mortar",
+      "Setts",
+      "BuffSetts",
+      "DarkSetts",
+      "Walk",
+      "Curb"
+    ],
+    "triangles_before_bevel": 5316,
+    "instances": [
+      {
+        "name": "Abutment",
+        "xyz_m": [
+          9.512,
+          0.0,
+          -3.01
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "Abutment_01",
+        "xyz_m": [
+          -9.512,
+          0.0,
+          -3.01
+        ],
+        "yaw_deg": 180.0
+      }
+    ]
+  },
+  "Wing": {
+    "size_m": [
+      3.3,
+      0.698,
+      6.48
+    ],
+    "pivot_in_generator": [
+      1.649999976158142,
+      0.0,
+      -2.7799999713897705
+    ],
+    "materials": [
+      "Footing",
+      "Warm",
+      "Dove",
+      "Ashlar",
+      "Umber",
+      "Coping"
+    ],
+    "triangles_before_bevel": 1116,
+    "instances": [
+      {
+        "name": "Wing",
+        "xyz_m": [
+          -10.650249,
+          -4.083705,
+          -2.78
+        ],
+        "yaw_deg": 203.49126960036375
+      },
+      {
+        "name": "Wing_01",
+        "xyz_m": [
+          -10.650249,
+          4.083706,
+          -2.78
+        ],
+        "yaw_deg": 156.50873039963625
+      },
+      {
+        "name": "Wing_02",
+        "xyz_m": [
+          10.650249,
+          -4.083705,
+          -2.78
+        ],
+        "yaw_deg": -23.49126960036375
+      },
+      {
+        "name": "Wing_03",
+        "xyz_m": [
+          10.650249,
+          4.083705,
+          -2.78
+        ],
+        "yaw_deg": 23.49126960036375
+      }
+    ]
+  },
+  "LampCorbel": {
+    "size_m": [
+      0.41,
+      0.134,
+      1.1
+    ],
+    "pivot_in_generator": [
+      0.0,
+      0.06700000166893005,
+      0.550000011920929
+    ],
+    "materials": [
+      "Warm",
+      "Umber",
+      "Ashlar",
+      "Dove",
+      "Coping"
+    ],
+    "triangles_before_bevel": 72,
+    "instances": [
+      {
+        "name": "LampCorbel",
+        "xyz_m": [
+          -9.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_01",
+        "xyz_m": [
+          -3.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_02",
+        "xyz_m": [
+          3.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_03",
+        "xyz_m": [
+          9.0,
+          -3.267,
+          0.55
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "name": "LampCorbel_04",
+        "xyz_m": [
+          -9.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampCorbel_05",
+        "xyz_m": [
+          -3.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampCorbel_06",
+        "xyz_m": [
+          3.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "name": "LampCorbel_07",
+        "xyz_m": [
+          9.0,
+          3.267,
+          0.55
+        ],
+        "yaw_deg": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "SM_StdCoupling_LinkEye": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.0994415228802197e-09,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdCoupling_LinkStem": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 4.768371586472142e-09,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_KeeperHut_Body": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.2636566162349538e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTurnout_KeeperHut_Door": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 2.8610229518832853e-08,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdBoxcar_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.0112648010671705e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdBoxcar_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdBoxcar_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdBoxcar_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdBoxcar_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdCompartmentCoach_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.433227533378158e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdCompartmentCoach_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdCompartmentCoach_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdCompartmentCoach_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdCompartmentCoach_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdDayCoach_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.433227533378158e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdDayCoach_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdDayCoach_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdDayCoach_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdDayCoach_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdFlatcar_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.0112648010671705e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdFlatcar_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdFlatcar_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdFlatcar_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdFlatcar_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdGondola_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.0112648010671705e-06,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdGondola_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdGondola_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdGondola_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdGondola_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940609986557e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdLoco_232_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.433227533378158e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdLoco_232_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 9.042024640137925e-08,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdLoco_232_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 9.042024640137925e-08,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdLoco_232_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.7354230997266313e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdLoco_232_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.7354230997266313e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdMailCoach_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.433227533378158e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdMailCoach_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdMailCoach_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdMailCoach_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdMailCoach_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 3.3628940521168715e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTender_Body_BufferRig": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.0871887212715592e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTender_BufferHead_FrontLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.1074542971556411e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTender_BufferHead_FrontRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.1074542971556411e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTender_BufferHead_RearLeft": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.1074542971556411e-07,
+    "axis_identity": true,
+    "UV0": true
+  },
+  "SM_StdTender_BufferHead_RearRight": {
+    "roundtrip": "PASS",
+    "bounds_error_m": 1.1074542971556411e-07,
+    "axis_identity": true,
+    "UV0": true
+  }
+}

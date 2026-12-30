@@ -1,0 +1,124 @@
+{
+  "status": "WEAVERS_DISTRICT_BOUNDED_ACTUAL_HISTORIC_SCREEN_NO_PLACEMENT",
+  "frame_cm_yaw": [
+    -2314473.0435799686,
+    -905127.9978263649,
+    11962.567521171895,
+    102.35445404052739
+  ],
+  "current_controlled_rebaseline_sha256": "D573D4B304347B5FE29A00FC7FEC68E66FD22B732CEFAA7E9686B6637A5A830C",
+  "source_current_map_sha256": "EBC65D23707768ADA7E3C475FC7C03C9E7B21E4A859C1A13530773958E072C58",
+  "source_current_actor_count": 1012,
+  "source_actual_corridor_sha256": "0DAD392A706B19381E87DA596C97E645B5D9BA5867C932CDD4CB104283D8B3FC",
+  "source_branch_house_sha256": "540E71ED9A739AD46F6A8D20A97BD7C18DFCF973EF53EE51E0FE80516CD95DB1",
+  "source_dense_fit_sha256": "FAA6AD10ED81084C967CE4C2BC7728B8695D4F16AF04A79EA581CFB6F929D4AD",
+  "source_spine_readback_sha256": "3DF9B4ED64FF860C4310D009A6ED6433B7D93E295C22731F19AA00CCC5ABD4E5",
+  "candidate_spines": 0,
+  "candidate_pairs": 0,
+  "roads": [],
+  "lots": [],
+  "lot_counts": {},
+  "existing_catalog_source_hashes": {
+    "LowerPosadBlockoutCatalog": {
+      "manifest": "E115308E01A49525A6A1E44B8430B15B8FEEC767F61BAFF922564F9212C79B92",
+      "import": "6F820EEA635C71758B174E6CD5A56008DF655A0215E22366F79661D91A7F8663"
+    },
+    "DenseRowKit": {
+      "manifest": "FE023EBD6076A08872B62C011C00E0BA9C3EE39A16AFD7D247A2F002D1F2D59C",
+      "import": "D12848C34F592C80E86B6FC51A0E701B83AD9D355805F77B8F8BA44CDC5A89F9"
+    },
+    "VariedPosadKit": {
+      "manifest": "FE9F9832A90A9F3BDF4290A730BAD472F7C54C49C107CB9672B9E315B063F5C8",
+      "import": "BE91CD8577D665E638F738D4460FE90B5EB62FBF3C7A1182EBC9F3F9169CA534"
+    }
+  },
+  "catalog": {
+    "F7": {
+      "footprint_m": [
+        8.6,
+        12.8
+      ],
+      "storeys": 3,
+      "roof_bounds_m": [
+        -4.3000009155273435,
+        -6.6,
+        4.3000009155273435,
+        6.6
+      ],
+      "height_m": 13.15,
+      "asset_family": "SM_W04_PosadBlockout_F7_TallArtisanHome",
+      "import_folder": "LowerPosadBlockoutCatalog",
+      "existing_whole_asset": true
+    },
+    "B3": {
+      "footprint_m": [
+        9.5,
+        11.2
+      ],
+      "storeys": 3,
+      "roof_bounds_m": [
+        -4.750000610351562,
+        -6.17,
+        4.750000610351562,
+        5.935
+      ],
+      "height_m": 13.56,
+      "asset_family": "SM_W04_DenseCraftHome_B",
+      "import_folder": "DenseRowKit",
+      "existing_whole_asset": true
+    },
+    "C4": {
+      "footprint_m": [
+        9.2,
+        10.4
+      ],
+      "storeys": 3,
+      "roof_bounds_m": [
+        -4.600000305175781,
+        -5.715,
+        4.775000305175781,
+        5.47
+      ],
+      "height_m": 13.765,
+      "asset_family": "SM_W04_PosadCorner_C4",
+      "import_folder": "VariedPosadKit",
+      "existing_whole_asset": true
+    },
+    "E6": {
+      "footprint_m": [
+        7.2,
+        10.4
+      ],
+      "storeys": 2,
+      "roof_bounds_m": [
+        -3.600000305175781,
+        -5.4000006103515625,
+        3.600000305175781,
+        5.4000006103515625
+      ],
+      "height_m": 9.7,
+      "asset_family": "SM_W04_PosadBlockout_E6_NarrowGabledResidence",
+      "import_folder": "LowerPosadBlockoutCatalog",
+      "existing_whole_asset": true
+    },
+    "T4": {
+      "footprint_m": [
+        9.4,
+        11.0
+      ],
+      "storeys": 4,
+      "roof_bounds_m": [
+        -4.9,
+        -5.85,
+        4.9,
+        5.85
+      ],
+      "height_m": 16.0,
+      "asset_family": null,
+      "existing_whole_asset": false,
+      "source_requirement": "Create and verify independent 4-storey room-capable full-scale asset; 3.1m intervals, doors/stairs, party-wall eaves, exact pivot."
+    }
+  },
+  "dense_survey_windows": [],
+  "scope": "Two parallel hillside service/pedestrian streets tied to actual main spine with southern crosslink, optional middle; historic surveyed terrain only. Exact current 1012 actor/terrain dense survey and road seam/grade proof mandatory. 4-storey reserve requires new source asset, no scaling; no detached massing or placement claim."
+}

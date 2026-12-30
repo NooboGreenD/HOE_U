@@ -1,0 +1,347 @@
+{
+  "name": "SM_W04_PosadBlockout_G8_LongCoachHouse",
+  "catalog_code": "G8",
+  "status": "BLOCKOUT ONLY; room-capable structural envelope, no finished interior or interaction claim",
+  "footprint_m": [
+    10.8,
+    13.2
+  ],
+  "ground_pivot_m": [
+    0,
+    0,
+    0
+  ],
+  "street_front_source": "+Y",
+  "floor_levels_m": [
+    0.2,
+    3.3000000000000003
+  ],
+  "story_height_m": 3.1,
+  "expected_roof_top_m": 9.75,
+  "party_wall_contract": "Both X blind",
+  "window_and_door_voids": [
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -3.5740000000000007,
+        -2.474,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        1.5660000000000003,
+        3.1860000000000004,
+        0.8600000000000001,
+        2.24
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -3.762,
+        -2.5020000000000002,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        -0.63,
+        0.63,
+        4.130000000000001,
+        5.51
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": -1,
+      "box": [
+        2.5020000000000002,
+        3.762,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        2.6900000000000004,
+        3.79,
+        0.2,
+        2.4400000000000004
+      ],
+      "kind": "pedestrian door"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -3.1860000000000004,
+        -0.4860000000000002,
+        0.2,
+        2.68
+      ],
+      "kind": "open shop/service bay"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -3.978,
+        -2.7180000000000004,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        -0.306,
+        0.954,
+        4.130000000000001,
+        5.51
+      ],
+      "kind": "window"
+    },
+    {
+      "axis": "Y",
+      "side": 1,
+      "box": [
+        2.5020000000000002,
+        3.762,
+        4.055000000000001,
+        5.585
+      ],
+      "kind": "window"
+    }
+  ],
+  "stairs_reserve_m": [
+    [
+      -4.94,
+      -3.6600000000000006,
+      -5.96,
+      -0.9800000000000002
+    ]
+  ],
+  "stairs_nominal_width_m": 1.1,
+  "stairs_nominal_rise_m": 0.17222222222222222,
+  "stairs_nominal_tread_m": 0.26,
+  "entry_datum_m": 0.2,
+  "door_clear_m": [
+    1.1,
+    2.24
+  ],
+  "future_replacement": "same ground pivot/footprint/floor & entry/party side contract, no world scale",
+  "attic": "unoccupied and no access claim",
+  "roof_kind": "catslide",
+  "parts": [
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_Shell",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_Shell.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -5.400000095367432,
+          -6.599999904632568,
+          0.0
+        ],
+        [
+          5.400000095367432,
+          6.599999904632568,
+          9.399999618530273
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_LimeWarm"
+      ],
+      "vertices": 504,
+      "polygons": 378
+    },
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_Trim",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_Trim.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -5.380000114440918,
+          -6.775000095367432,
+          0.20000000298023224
+        ],
+        [
+          5.380000114440918,
+          6.775000095367432,
+          6.400000095367432
+        ]
+      ],
+      "materials": [
+        "W04_Ashlar",
+        "W04_OakDark",
+        "W04_Oak"
+      ],
+      "vertices": 640,
+      "polygons": 480
+    },
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_Glass",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_Glass.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -3.933000087738037,
+          -6.554999828338623,
+          0.9049999713897705
+        ],
+        [
+          3.7170000076293945,
+          6.554999828338623,
+          5.539999961853027
+        ]
+      ],
+      "materials": [
+        "W04_Glass"
+      ],
+      "vertices": 56,
+      "polygons": 42
+    },
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_Roof",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_Roof.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -5.400000095367432,
+          -6.800000190734863,
+          6.269999980926514
+        ],
+        [
+          5.400000095367432,
+          6.800000190734863,
+          9.75
+        ]
+      ],
+      "materials": [
+        "W04_Tile",
+        "W04_OakDark",
+        "W04_Ashlar"
+      ],
+      "vertices": 48,
+      "polygons": 36
+    },
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_FloorsStairs.fbx",
+      "pivot_source_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_local_m": [
+        [
+          -5.090000152587891,
+          -6.289999961853027,
+          -0.03999999910593033
+        ],
+        [
+          5.090000152587891,
+          6.289999961853027,
+          4.2900004386901855
+        ]
+      ],
+      "materials": [
+        "W04_Oak",
+        "W04_OakDark"
+      ],
+      "vertices": 360,
+      "polygons": 270
+    },
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorRear.fbx",
+      "pivot_source_m": [
+        -3.5490000247955322,
+        -6.514999866485596,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.07999999821186066,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.0430000014603138,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    },
+    {
+      "name": "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront",
+      "file": "SM_W04_PosadBlockout_G8_LongCoachHouse_DoorFront.fbx",
+      "pivot_source_m": [
+        2.7149999141693115,
+        6.514999866485596,
+        0.20000000298023224
+      ],
+      "bounds_local_m": [
+        [
+          0.0020000000949949026,
+          -0.0430000014603138,
+          -5.551115123125783e-17
+        ],
+        [
+          1.0479999780654907,
+          0.07999999821186066,
+          2.194999933242798
+        ]
+      ],
+      "materials": [
+        "W04_OakDark",
+        "W04_Iron",
+        "W04_Copper"
+      ],
+      "vertices": 256,
+      "polygons": 236
+    }
+  ]
+}

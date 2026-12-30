@@ -1,0 +1,1 @@
+Staged source only, not executed or imported. Three modular original two-sided plant types; ground-origin roots, UV V 0→1 bend mask, neutral green/brown slots. Intended no collision HISM, per-instance persisted current tangent/speed/phase; no surface foam under fully submerged plants. Need artist visual review and actual FBX roundtrip after generation before engine import.

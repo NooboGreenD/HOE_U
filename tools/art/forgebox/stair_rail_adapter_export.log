@@ -1,0 +1,8 @@
+00:03.500  blend            | Read blend: "E:\HOE_5\HOE_U\tools\art\forgebox\stone_stairs\02_Final\StoneStairs_02.blend"
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\forgebox\\stair_rail_adapter_export\\SM_StairRailStraightAdapter.fbx'
+export finished in 0.0112 sec.
+HOE STAIR RAIL ADAPTER PASS {'fbx': 'SM_StairRailStraightAdapter.fbx', 'size_m': [1.2662603259086609, 0.06800000369548798, 0.06758785247802734], 'bounds_local_m': ([-0.6331301331520081, -0.03400000184774399, -0.03379392623901367], [0.6331301927566528, 0.03400000184774399, 0.03379392623901367]), 'materials': ['Steel'], 'source': 'StoneStairs_02.blend:Rail, flattened by +atan2(0.17,0.40) around Y, centered', 'triangles': 88}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

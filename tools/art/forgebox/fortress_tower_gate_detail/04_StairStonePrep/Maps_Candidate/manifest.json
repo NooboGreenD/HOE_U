@@ -1,0 +1,21 @@
+{
+  "status": "candidate_maps_only",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "tile_m": [
+    6.1,
+    6.48
+  ],
+  "basecolor_srgb": true,
+  "normal_dx_linear": true,
+  "orm": "linear AO/Roughness/Metallic",
+  "metallic": 0,
+  "physical_block_rows": 4,
+  "sha256": {
+    "StairStone_BaseColor.png": "2ea7a2742a2b3878cd7229e6ef3b094da1a2cf3c58fc41a4705f0a786fc2188c",
+    "StairStone_NormalDX.png": "34f5f6175030c37d23d7c4173c91c65c090c2e35fcdf9b4a6f516a6b5a7a6d89",
+    "StairStone_ORM.png": "8ba441079b9abf6807925b042a37e8813b8e8ccabeb4ff44068172b489c7b296"
+  }
+}

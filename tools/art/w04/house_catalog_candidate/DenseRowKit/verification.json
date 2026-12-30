@@ -1,0 +1,92 @@
+{
+  "SM_W04_DenseResidence_A": {
+    "parts": {
+      "SM_W04_DenseResidence_A_Shell": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseResidence_A_Trim": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseResidence_A_Glass": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseResidence_A_Roof": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseResidence_A_FloorsStairs": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseResidence_A_DoorRear": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true
+      },
+      "SM_W04_DenseResidence_A_DoorFront": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true
+      }
+    },
+    "party_side_ray_count": 260,
+    "actual_door_window_voids": 8,
+    "max_abs_source_x_m": 4.250000476837158,
+    "stair_step_ray_count": 18,
+    "stairs_rise_m": 0.17222222222222222,
+    "scope": "geometry-only, no UE/PIE, no dynamic collision test"
+  },
+  "SM_W04_DenseCraftHome_B": {
+    "parts": {
+      "SM_W04_DenseCraftHome_B_Shell": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseCraftHome_B_Trim": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseCraftHome_B_Glass": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseCraftHome_B_Roof": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseCraftHome_B_FloorsStairs": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 4.76837158203125e-07,
+        "UV0": true
+      },
+      "SM_W04_DenseCraftHome_B_DoorRear": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 9.313225746154785e-08,
+        "UV0": true
+      },
+      "SM_W04_DenseCraftHome_B_DoorFront": {
+        "roundtrip": "PASS",
+        "bounds_error_m": 8.195638656616211e-08,
+        "UV0": true
+      }
+    },
+    "party_side_ray_count": 260,
+    "actual_door_window_voids": 14,
+    "max_abs_source_x_m": 4.750000476837158,
+    "stair_step_ray_count": 36,
+    "stairs_rise_m": 0.17222222222222222,
+    "scope": "geometry-only, no UE/PIE, no dynamic collision test"
+  }
+}

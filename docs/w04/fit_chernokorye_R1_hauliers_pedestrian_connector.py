@@ -1,0 +1,18 @@
+"""Future R1 pedestrian terminal connector exact source edges; no traffic claim/actual placement until both source actors saved and actual edge rays pass."""
+import json,pathlib,math,hashlib,bisect
+R=pathlib.Path(r'E:\HOE_5\HOE_U\docs\w04');D=pathlib.Path(r'D:\HOEForgeboxBuilds\Chernokorye_BeforeRebuild_20261229');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper();H=R/'chernokorye-hauliers-explicit-rows-v5.json';S=R/'chernokorye-lower-street-skeleton-cells-v3.json';A=D/'lower_integrated_urban_actual_ALL_20261230_034417.json';assert sha(H)=='3E388F3D9EBAD7C9B8D432885007D7D735CA789489D1A7328018CAA9067F68A1'and sha(S)=='739FFB070A03C3A62A3AC738A59C2DB9184E73DE212576B7CC9CEA49B2324A1B'and sha(A)=='1A7A279F75BEF957DFE629A8D9B165BA8ABCC7E3CB61E6FDF3DF01507B3E4D2D';h=json.load(open(H));s=json.load(open(S));a=json.load(open(A));target=s['routes']['R1_B055_Right'][0];assert abs(target[0]+18)<1e-8 and abs(target[1]+35.17847382583299)<1e-8
+edge=[q['paver_vertices_xyz'][0]for q in h['rows']];xs=sorted(set([-18.9,-18,-17.1]+[q[0]for q in edge if -18.9<q[0]<-17.1]));old=[];new=[]
+for x in xs:
+ l,r=next((l,r)for l,r in zip(edge,edge[1:])if l[0]<=x<=r[0]);t=(x-l[0])/(r[0]-l[0]);old.append([x,(1-t)*l[1]+t*r[1],(1-t)*l[2]+t*r[2]]);new.append([x,target[1],target[2]-.04*(x+18)])
+# Actual R1 surveyed cross sections, interpolation in local coordinate only, final real probes required.
+rows=a['roads']['R1_B055_Right'];yy=[q['center'][1]for q in rows];offsets=[p['x']+18 for p in rows[0]['cross']];assert all(b<a for a,b in zip(yy,yy[1:]));assert offsets==sorted(offsets)
+def ground(x,y):
+ i=next(i for i,(a,b)in enumerate(zip(yy,yy[1:]))if b<=y<=a);t=(y-yy[i])/(yy[i+1]-yy[i]);q=[(1-t)*a['terrain']['xyz'][2]+t*b['terrain']['xyz'][2]for a,b in zip(rows[i]['cross'],rows[i+1]['cross'])];dx=x+18;j=max(0,min(len(offsets)-2,bisect.bisect_right(offsets,dx)-1));u=(dx-offsets[j])/(offsets[j+1]-offsets[j]);return (1-u)*q[j]+u*q[j+1]
+# Shape exactly matches both seams. Straight pedestrian profile, slight variable lateral crossfall. 1.8m clear width.
+N=6;cells=[];fill=[];grades=[]
+for i in range(N):
+ for k in range(len(xs)-1):
+  A0=[(1-i/N)*x+i/N*y for x,y in zip(old[k],new[k])];A1=[(1-i/N)*x+i/N*y for x,y in zip(old[k+1],new[k+1])];B0=[(1-(i+1)/N)*x+(i+1)/N*y for x,y in zip(old[k],new[k])];B1=[(1-(i+1)/N)*x+(i+1)/N*y for x,y in zip(old[k+1],new[k+1])];P=[A0,B0,B1,A1];v=[q[2]-ground(*q[:2])for q in P];fill+=v;cells.append(dict(vertices=P,terrain_fill_screen_m=v))
+for a,b in zip(old,new):grades.append(abs(b[2]-a[2])/math.dist(a[:2],b[:2])*100)
+assert max(grades)<18 and min(fill)>-.04;out=dict(status='R1_HAULIERS_PEDESTRIAN_CONNECTOR_EXACT_SOURCE_SEAMS_PENDING_ACTUAL_ACTORS',source_hauliers_v5_sha256=sha(H),source_skeleton_v3_sha256=sha(S),actual_survey_sha256=sha(A),width_m=1.8,hauliers_visible_outer_edge_xyz=old,R1_north_edge_xyz=new,cells=cells,screen_fill_range_m=[min(fill),max(fill)],longitudinal_grade_range_pct=[min(grades),max(grades)],traffic_ready=False,required_actual_preflight=['Both named source actors saved/reloaded; native paver outer edge actual simple/complex inward/outward exact rays, R1 paver/cobble northern edge actual rays.','Check existing terminal guard: if intersects connector width, create supported connector and safety side rails first then strictly scoped guard opening in same transaction, never remove guard while unsupported.','Full actual terrain/probe supports, no positive overlap with existing accepted surfaces, route capsule across both seams.'])
+p=R/'chernokorye-R1-hauliers-pedestrian-connector-v1.json';assert not p.exists();p.write_text(json.dumps(out,indent=2),encoding='utf8');print(sha(p),'cells',len(cells),'grades',min(grades),max(grades),'fill',min(fill),max(fill))

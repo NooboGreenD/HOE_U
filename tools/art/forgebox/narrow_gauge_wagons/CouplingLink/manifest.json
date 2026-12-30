@@ -1,0 +1,54 @@
+{
+  "file": "SM_Forgebox_R479_CouplingLink.fbx",
+  "pivot_ue_cm": [
+    0,
+    0,
+    0
+  ],
+  "bounds_m": [
+    [
+      -0.16500000655651093,
+      -0.01600000075995922,
+      -0.3269999921321869
+    ],
+    [
+      0.16500000655651093,
+      0.01600000075995922,
+      -0.19499999284744263
+    ]
+  ],
+  "material_slots": [
+    "edge"
+  ],
+  "vertices": 960,
+  "polygons": 960,
+  "nominal_pin_span_m": 0.3,
+  "pin_z_m": 0.845,
+  "pin_gap_allowed_m": [
+    0.25,
+    0.45
+  ],
+  "source_lower_bar_offset_m": [
+    0.061,
+    0,
+    -0.261
+  ],
+  "source_lower_bar_radius_m": 0.028,
+  "nominal_lower_bar_span_m": 0.178,
+  "oval_local_z_m": -0.261,
+  "eye_center_local_x_m": [
+    -0.089,
+    0.089
+  ],
+  "tube_radius_m": 0.016,
+  "ellipse_centerline_radii_xz_m": [
+    0.06,
+    0.05
+  ],
+  "mesh_calculate_scale_x": "actual lower U bar center separation / 0.178; keep Y and Z scale1",
+  "pose": "root at actual lower-bar midpoint plus 0.261m along local up, X points from one actual lower bar to other; derive actual bar endpoints via existing vehicle facing X and pivot transforms",
+  "visual_only_no_collision": true,
+  "source_unchanged": true,
+  "fbx_axis_forward": "-Y",
+  "fbx_axis_up": "Z"
+}

@@ -1,0 +1,749 @@
+{
+  "survey_points": 7219,
+  "pilot_overlap_max_error_cm": 0.0,
+  "roads": [
+    {
+      "road": "E_Porters",
+      "segment": 0,
+      "A": [
+        33.0,
+        12.4
+      ],
+      "B": [
+        36.0,
+        11.8
+      ],
+      "length_m": 3.059411708155671,
+      "z_start": -5.589669565923883,
+      "z_end": -5.905433914765775,
+      "mean_grade_pct": -10.321080618216195,
+      "max_local_grade_pct": 10.39472522987271,
+      "max_crossfall_pct": 4.82738714110457,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "E_Porters",
+      "segment": 1,
+      "A": [
+        36.0,
+        11.8
+      ],
+      "B": [
+        67.0,
+        -1.7
+      ],
+      "length_m": 33.811980125393426,
+      "z_start": -5.905433914765775,
+      "z_end": -8.429849467012168,
+      "mean_grade_pct": -7.4660387912345625,
+      "max_local_grade_pct": 9.11091267732391,
+      "max_crossfall_pct": 6.6224751050489985,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "E_Porters",
+      "segment": 2,
+      "A": [
+        67.0,
+        -1.7
+      ],
+      "B": [
+        72.0,
+        -8.3
+      ],
+      "length_m": 8.280096617793781,
+      "z_start": -8.429849467012168,
+      "z_end": -8.487042993329178,
+      "mean_grade_pct": -0.690735011401938,
+      "max_local_grade_pct": 1.2660375412393827,
+      "max_crossfall_pct": 6.1291310819557365,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "I_Hauliers",
+      "segment": 0,
+      "A": [
+        -55.0,
+        -20.0
+      ],
+      "B": [
+        -38.0,
+        -26.0
+      ],
+      "length_m": 18.027756377319946,
+      "z_start": 6.85317226095267,
+      "z_end": 5.684945680707278,
+      "mean_grade_pct": -6.480155132976472,
+      "max_local_grade_pct": 7.640985788619979,
+      "max_crossfall_pct": 12.354676440614968,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "I_Hauliers",
+      "segment": 1,
+      "A": [
+        -38.0,
+        -26.0
+      ],
+      "B": [
+        -26.0,
+        -34.0
+      ],
+      "length_m": 14.422205101855956,
+      "z_start": 5.684945680707278,
+      "z_end": 5.060496517843785,
+      "mean_grade_pct": -4.3297759146632435,
+      "max_local_grade_pct": 4.380289457693447,
+      "max_crossfall_pct": 14.184918356231863,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "I_Hauliers",
+      "segment": 2,
+      "A": [
+        -26.0,
+        -34.0
+      ],
+      "B": [
+        21.0,
+        -29.0
+      ],
+      "length_m": 47.265209192385896,
+      "z_start": 5.060496517843785,
+      "z_end": -1.227321920239774,
+      "mean_grade_pct": -13.303270091305306,
+      "max_local_grade_pct": 16.220729118693562,
+      "max_crossfall_pct": 9.58277864857754,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "I_Hauliers",
+      "segment": 3,
+      "A": [
+        21.0,
+        -29.0
+      ],
+      "B": [
+        38.0,
+        -16.0
+      ],
+      "length_m": 21.400934559032695,
+      "z_start": -1.227321920239774,
+      "z_end": -5.006672256701604,
+      "mean_grade_pct": -17.659744372549746,
+      "max_local_grade_pct": 18.582430831233037,
+      "max_crossfall_pct": 2.901633159768522,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "I_Hauliers",
+      "segment": 4,
+      "A": [
+        38.0,
+        -16.0
+      ],
+      "B": [
+        55.0,
+        -10.0
+      ],
+      "length_m": 18.027756377319946,
+      "z_start": -5.006672256701604,
+      "z_end": -7.30044795471662,
+      "mean_grade_pct": -12.723578297855912,
+      "max_local_grade_pct": 15.690059289611982,
+      "max_crossfall_pct": 2.2198669643736695,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "I_Hauliers",
+      "segment": 5,
+      "A": [
+        55.0,
+        -10.0
+      ],
+      "B": [
+        72.0,
+        -8.3
+      ],
+      "length_m": 17.084788555905515,
+      "z_start": -7.30044795471662,
+      "z_end": -8.487042993329178,
+      "mean_grade_pct": -6.94533054787149,
+      "max_local_grade_pct": 8.10545197274861,
+      "max_crossfall_pct": 3.286138861855889,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "W_Market_Approach",
+      "segment": 0,
+      "A": [
+        -33.0,
+        12.4
+      ],
+      "B": [
+        -42.0,
+        7.0
+      ],
+      "length_m": 10.49571341072154,
+      "z_start": 2.2841244505399954,
+      "z_end": 3.5129587705635275,
+      "mean_grade_pct": 11.707963736588482,
+      "max_local_grade_pct": 12.40030604275715,
+      "max_crossfall_pct": 1.4034249537386114,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "W_Market_Approach",
+      "segment": 1,
+      "A": [
+        -42.0,
+        7.0
+      ],
+      "B": [
+        -55.0,
+        0.0
+      ],
+      "length_m": 14.7648230602334,
+      "z_start": 3.5129587705635275,
+      "z_end": 5.220747164350614,
+      "mean_grade_pct": 11.566602503938778,
+      "max_local_grade_pct": 12.125283837750548,
+      "max_crossfall_pct": 1.8982802011642264,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "W_Market_Approach",
+      "segment": 2,
+      "A": [
+        -55.0,
+        0.0
+      ],
+      "B": [
+        -65.0,
+        -10.0
+      ],
+      "length_m": 14.142135623730951,
+      "z_start": 5.220747164350614,
+      "z_end": 6.828291170612938,
+      "mean_grade_pct": 11.367052678838789,
+      "max_local_grade_pct": 12.178577074558211,
+      "max_crossfall_pct": 1.4312414479059867,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "W_Market_Approach",
+      "segment": 3,
+      "A": [
+        -65.0,
+        -10.0
+      ],
+      "B": [
+        -55.0,
+        -20.0
+      ],
+      "length_m": 14.142135623730951,
+      "z_start": 6.828291170612938,
+      "z_end": 6.85317226095267,
+      "mean_grade_pct": 0.1759358770253949,
+      "max_local_grade_pct": 0.5707088560765153,
+      "max_crossfall_pct": 13.504363654932042,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "Rear_Arch_Walk",
+      "segment": 0,
+      "A": [
+        10.0,
+        30.7
+      ],
+      "B": [
+        10.0,
+        32.0
+      ],
+      "length_m": 1.3000000000000007,
+      "z_start": -3.128477856266174,
+      "z_end": -3.151194971656587,
+      "mean_grade_pct": -1.7474704146471436,
+      "max_local_grade_pct": 1.7492561234558623,
+      "max_crossfall_pct": 13.927146348301395,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "Rear_Arch_Walk",
+      "segment": 1,
+      "A": [
+        10.0,
+        32.0
+      ],
+      "B": [
+        13.0,
+        35.0
+      ],
+      "length_m": 4.242640687119285,
+      "z_start": -3.151194971656587,
+      "z_end": -3.6366555634300677,
+      "mean_grade_pct": -11.442415881395416,
+      "max_local_grade_pct": 11.511706390220109,
+      "max_crossfall_pct": 8.300552102996646,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "Rear_Arch_Walk",
+      "segment": 2,
+      "A": [
+        13.0,
+        35.0
+      ],
+      "B": [
+        22.0,
+        35.0
+      ],
+      "length_m": 9.0,
+      "z_start": -3.6366555634300677,
+      "z_end": -4.897956324509796,
+      "mean_grade_pct": -14.014452900885866,
+      "max_local_grade_pct": 14.332492165711308,
+      "max_crossfall_pct": 2.825877666751698,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "Rear_Arch_Walk",
+      "segment": 3,
+      "A": [
+        22.0,
+        35.0
+      ],
+      "B": [
+        31.0,
+        34.0
+      ],
+      "length_m": 9.055385138137417,
+      "z_start": -4.897956324509796,
+      "z_end": -6.046379785758799,
+      "mean_grade_pct": -12.682215540588485,
+      "max_local_grade_pct": 13.55307779608069,
+      "max_crossfall_pct": 4.786120180689825,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "Rear_Arch_Walk",
+      "segment": 4,
+      "A": [
+        31.0,
+        34.0
+      ],
+      "B": [
+        36.0,
+        28.0
+      ],
+      "length_m": 7.810249675906654,
+      "z_start": -6.046379785758799,
+      "z_end": -6.441016674543461,
+      "mean_grade_pct": -5.05280759464134,
+      "max_local_grade_pct": 5.7408793306411505,
+      "max_crossfall_pct": 11.835404006533526,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    },
+    {
+      "road": "Rear_Arch_Walk",
+      "segment": 5,
+      "A": [
+        36.0,
+        28.0
+      ],
+      "B": [
+        36.0,
+        11.8
+      ],
+      "length_m": 16.2,
+      "z_start": -6.441016674543461,
+      "z_end": -5.905433914765775,
+      "mean_grade_pct": 3.306066418380783,
+      "max_local_grade_pct": 4.181162118802302,
+      "max_crossfall_pct": 11.123152392453514,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": []
+    }
+  ],
+  "lots": [
+    {
+      "id": "K02E_N1_A",
+      "root_xy": [
+        40.039,
+        -1.466
+      ],
+      "yaw_world_deg": 231.082,
+      "width_m": 8.5,
+      "depth_m": 10.5,
+      "terrain_min": -6.777117646680442,
+      "terrain_max": -5.143107122984146,
+      "ground_relief_m": 1.634010523696296,
+      "root_z_m": -5.088107122984146,
+      "threshold_z_m": -4.888107122984146,
+      "door_xy": [
+        39.919171852664064,
+        4.2197071868946985
+      ],
+      "door_ground_z": -6.163133399477784,
+      "shoulder_xy": [
+        40.63187046449997,
+        5.856254066359867
+      ],
+      "shoulder_ground_z": -6.2785950275705655,
+      "entry_rise_m": 1.3904879045864194,
+      "steps": 9,
+      "straight_tread_m": 0.17222222222222222,
+      "required_stair_run_with_landing_m": 3.54,
+      "available_front_run_m": 1.55,
+      "minimum_external_stair_add_m": 1.99,
+      "estimated_fill_m3": 82.27024072741094,
+      "courtyard_relief_m": 1.2140497518440405,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_Burgess_010"
+    },
+    {
+      "id": "K02E_N2_B",
+      "root_xy": [
+        48.197,
+        -5.4
+      ],
+      "yaw_world_deg": 231.082,
+      "width_m": 9.5,
+      "depth_m": 11.2,
+      "terrain_min": -7.5314091613529275,
+      "terrain_max": -5.938318538657994,
+      "ground_relief_m": 1.593090622694933,
+      "root_z_m": -5.883318538657995,
+      "threshold_z_m": -5.6833185386579945,
+      "door_xy": [
+        47.960203442519706,
+        0.7183945925680106
+      ],
+      "door_ground_z": -6.953806883265918,
+      "shoulder_xy": [
+        48.67290205435561,
+        2.354941472033177
+      ],
+      "shoulder_ground_z": -7.061673550799985,
+      "entry_rise_m": 1.3783550121419905,
+      "steps": 9,
+      "straight_tread_m": 0.17222222222222222,
+      "required_stair_run_with_landing_m": 3.54,
+      "available_front_run_m": 1.55,
+      "minimum_external_stair_add_m": 1.99,
+      "estimated_fill_m3": 96.9166542185527,
+      "courtyard_relief_m": 1.1486516578239225,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_Burgess_010"
+    },
+    {
+      "id": "K02E_F1_A",
+      "root_xy": [
+        48.743,
+        18.521
+      ],
+      "yaw_world_deg": 51.082,
+      "width_m": 8.5,
+      "depth_m": 10.5,
+      "terrain_min": -7.981133153779183,
+      "terrain_max": -6.684321093372685,
+      "ground_relief_m": 1.2968120604064977,
+      "root_z_m": -6.629321093372686,
+      "threshold_z_m": -6.429321093372685,
+      "door_xy": [
+        48.86282814733594,
+        12.835292813105303
+      ],
+      "door_ground_z": -7.236254211887336,
+      "shoulder_xy": [
+        47.87063988379968,
+        10.556962843653796
+      ],
+      "shoulder_ground_z": -7.095488820514382,
+      "entry_rise_m": 0.6661677271416968,
+      "steps": 4,
+      "straight_tread_m": 0.5625,
+      "required_stair_run_with_landing_m": 2.24,
+      "available_front_run_m": 2.25,
+      "minimum_external_stair_add_m": 0,
+      "estimated_fill_m3": 64.81239061694306,
+      "courtyard_relief_m": 0.7914569069039912,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_Burgess_024;W04_Burgess_025"
+    },
+    {
+      "id": "K02E_F2_B",
+      "root_xy": [
+        57.18,
+        15.229
+      ],
+      "yaw_world_deg": 51.082,
+      "width_m": 9.5,
+      "depth_m": 11.2,
+      "terrain_min": -8.585907582632581,
+      "terrain_max": -7.373059856909042,
+      "ground_relief_m": 1.212847725723539,
+      "root_z_m": -7.318059856909042,
+      "threshold_z_m": -7.118059856909042,
+      "door_xy": [
+        57.4167965574803,
+        9.11060540743199
+      ],
+      "door_ground_z": -7.936879709173744,
+      "shoulder_xy": [
+        56.42460829394404,
+        6.832275437980481
+      ],
+      "shoulder_ground_z": -7.822230044551538,
+      "entry_rise_m": 0.7041701876424957,
+      "steps": 5,
+      "straight_tread_m": 0.45,
+      "required_stair_run_with_landing_m": 2.5,
+      "available_front_run_m": 2.25,
+      "minimum_external_stair_add_m": 0.25,
+      "estimated_fill_m3": 73.07020515416885,
+      "courtyard_relief_m": 0.7172999138989837,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_Burgess_024;W04_Burgess_025"
+    },
+    {
+      "id": "K02I_N1_A",
+      "root_xy": [
+        -15.934,
+        -43.539
+      ],
+      "yaw_world_deg": 260.687,
+      "width_m": 8.5,
+      "depth_m": 10.5,
+      "terrain_min": 3.9368513333126316,
+      "terrain_max": 5.750411758964111,
+      "ground_relief_m": 1.8135604256514792,
+      "root_z_m": 5.8054117589641105,
+      "threshold_z_m": 6.005411758964111,
+      "door_xy": [
+        -18.847025029686357,
+        -38.65474875989975
+      ],
+      "door_ground_z": 4.697359006632749,
+      "shoulder_xy": [
+        -19.035851118155975,
+        -36.87976433509112
+      ],
+      "shoulder_ground_z": 4.55318191674275,
+      "entry_rise_m": 1.452229842221361,
+      "steps": 9,
+      "straight_tread_m": 0.17222222222222222,
+      "required_stair_run_with_landing_m": 3.54,
+      "available_front_run_m": 1.55,
+      "minimum_external_stair_add_m": 1.99,
+      "estimated_fill_m3": 86.3623190477703,
+      "courtyard_relief_m": 1.2403316328498581,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_Burgess_056;W04_C1B03_Bed;W04_C1B03_Walk;W04_C1B03_Stone;W04_Burgess_057"
+    },
+    {
+      "id": "K02I_N2_B",
+      "root_xy": [
+        -6.898,
+        -42.929
+      ],
+      "yaw_world_deg": 260.687,
+      "width_m": 9.5,
+      "depth_m": 11.2,
+      "terrain_min": 2.8658854122737853,
+      "terrain_max": 4.805209119662243,
+      "ground_relief_m": 1.939323707388458,
+      "root_z_m": 4.860209119662243,
+      "threshold_z_m": 5.060209119662243,
+      "door_xy": [
+        -10.126478682297442,
+        -37.72633237675604
+      ],
+      "door_ground_z": 3.7082331990929385,
+      "shoulder_xy": [
+        -10.315304770767062,
+        -35.9513479519474
+      ],
+      "shoulder_ground_z": 3.5595188402671143,
+      "entry_rise_m": 1.500690279395129,
+      "steps": 9,
+      "straight_tread_m": 0.17222222222222222,
+      "required_stair_run_with_landing_m": 3.54,
+      "available_front_run_m": 1.55,
+      "minimum_external_stair_add_m": 1.99,
+      "estimated_fill_m3": 106.46932327823238,
+      "courtyard_relief_m": 1.258519835162467,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_C1B03_Bed;W04_C1B03_Walk;W04_C1B03_Stone;W04_Burgess_057"
+    },
+    {
+      "id": "K02I_N3_A",
+      "root_xy": [
+        6.638,
+        -41.137
+      ],
+      "yaw_world_deg": 260.687,
+      "width_m": 8.5,
+      "depth_m": 10.5,
+      "terrain_min": 1.0758314738527324,
+      "terrain_max": 3.181931486961045,
+      "ground_relief_m": 2.1061000131083123,
+      "root_z_m": 3.236931486961045,
+      "threshold_z_m": 3.4369314869610452,
+      "door_xy": [
+        3.724974970313642,
+        -36.25274875989975
+      ],
+      "door_ground_z": 2.0639692880131357,
+      "shoulder_xy": [
+        3.5361488818440225,
+        -34.477764335091116
+      ],
+      "shoulder_ground_z": 1.8983260253654624,
+      "entry_rise_m": 1.5386054615955829,
+      "steps": 10,
+      "straight_tread_m": 0.155,
+      "required_stair_run_with_landing_m": 3.8,
+      "available_front_run_m": 1.55,
+      "minimum_external_stair_add_m": 2.25,
+      "estimated_fill_m3": 96.09348192561377,
+      "courtyard_relief_m": 1.4702890301532605,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_Burgess_058"
+    },
+    {
+      "id": "K02I_F1_A",
+      "root_xy": [
+        -18.241,
+        -21.861
+      ],
+      "yaw_world_deg": 80.687,
+      "width_m": 8.5,
+      "depth_m": 10.5,
+      "terrain_min": 2.1335724871180046,
+      "terrain_max": 4.002285825765668,
+      "ground_relief_m": 1.8687133386476633,
+      "root_z_m": 4.057285825765668,
+      "threshold_z_m": 4.257285825765668,
+      "door_xy": [
+        -15.327974970313642,
+        -26.745251240100245
+      ],
+      "door_ground_z": 3.210120315674358,
+      "shoulder_xy": [
+        -15.06509943538535,
+        -29.216307988363255
+      ],
+      "shoulder_ground_z": 3.412231261803458,
+      "entry_rise_m": 0.84505456396221,
+      "steps": 5,
+      "straight_tread_m": 0.45,
+      "required_stair_run_with_landing_m": 2.5,
+      "available_front_run_m": 2.25,
+      "minimum_external_stair_add_m": 0.25,
+      "estimated_fill_m3": 86.94232428414483,
+      "courtyard_relief_m": 1.3361414776685492,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_C1B02_Props;W04_C1B02_Flags;W04_C1B01_Row;W04_C1B03_Bed;W04_C1B03_Walk;W04_C1B01_Court;W04_C1B03_Stone;W04_C1B02_Shops;W04_Burgess_089;W04_C1B03_Fronts"
+    },
+    {
+      "id": "K02I_F2_B",
+      "root_xy": [
+        -9.278,
+        -20.556
+      ],
+      "yaw_world_deg": 80.687,
+      "width_m": 9.5,
+      "depth_m": 11.2,
+      "terrain_min": 0.856810028579753,
+      "terrain_max": 2.9963885964641723,
+      "ground_relief_m": 2.1395785678844192,
+      "root_z_m": 3.0513885964641725,
+      "threshold_z_m": 3.2513885964641727,
+      "door_xy": [
+        -6.049521317702557,
+        -25.75866762324396
+      ],
+      "door_ground_z": 2.1016919537739804,
+      "shoulder_xy": [
+        -5.786645782774264,
+        -28.229724371506972
+      ],
+      "shoulder_ground_z": 2.3232774537185383,
+      "entry_rise_m": 0.9281111427456343,
+      "steps": 6,
+      "straight_tread_m": 0.375,
+      "required_stair_run_with_landing_m": 2.76,
+      "available_front_run_m": 2.25,
+      "minimum_external_stair_add_m": 0.5099999999999998,
+      "estimated_fill_m3": 117.50229834609534,
+      "courtyard_relief_m": 1.5187480574913963,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_C1B01_Road;W04_C1B02_Props;W04_C1B02_Flags;W04_C1B02_Cobbles;W04_C1B01_Row;W04_Burgess_008;W04_C1B03_Bed;W04_C1B03_Walk;W04_Burgess_090;W04_C1B01_Court;W04_C1B03_Stone;W04_C1B02_Shops;W04_Burgess_089;W04_C1H07_Trim008"
+    },
+    {
+      "id": "K02I_F3_A",
+      "root_xy": [
+        4.332,
+        -19.46
+      ],
+      "yaw_world_deg": 80.687,
+      "width_m": 8.5,
+      "depth_m": 10.5,
+      "terrain_min": -0.8980226349364514,
+      "terrain_max": 1.2547101321164384,
+      "ground_relief_m": 2.15273276705289,
+      "root_z_m": 1.3097101321164384,
+      "threshold_z_m": 1.5097101321164383,
+      "door_xy": [
+        7.245025029686358,
+        -24.344251240100245
+      ],
+      "door_ground_z": 0.2909097510298869,
+      "shoulder_xy": [
+        7.507900564614651,
+        -26.81530798836326
+      ],
+      "shoulder_ground_z": 0.5192035922864727,
+      "entry_rise_m": 0.9905065398299656,
+      "steps": 6,
+      "straight_tread_m": 0.375,
+      "required_stair_run_with_landing_m": 2.76,
+      "available_front_run_m": 2.25,
+      "minimum_external_stair_add_m": 0.5099999999999998,
+      "estimated_fill_m3": 101.61665041782722,
+      "courtyard_relief_m": 1.4762224921255898,
+      "max_grid_pitch_m": 2,
+      "top_obstructions": [],
+      "historical_hits": "W04_C1B01_Road;W04_C1B02_Props;W04_C1B02_Flags;W04_C1B02_Cobbles;W04_C1B01_Row;W04_Burgess_008;W04_C1B03_Bed;W04_C1B03_Walk;W04_Burgess_090;W04_C1B01_Court;W04_C1B03_Stone;W04_C1B02_Shops;W04_Burgess_089;W04_C1H07_Trim008"
+    }
+  ],
+  "warning": "Interpolated actual grid only, not exact continuous surface; final actual UE traces required at placement. No Z data fabricated."
+}

@@ -1,0 +1,530 @@
+{
+  "Locomotive_232": {
+    "manifest": "Locomotive_232/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdLoco_232_BufferHead_FrontLeft",
+        "pivot_m": [
+          7.619999999999999,
+          -0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdLoco_232_BufferHead_FrontRight",
+        "pivot_m": [
+          7.619999999999999,
+          0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdLoco_232_BufferHead_RearLeft",
+        "pivot_m": [
+          -8.07,
+          -0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdLoco_232_BufferHead_RearRight",
+        "pivot_m": [
+          -8.07,
+          0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "Tender": {
+    "manifest": "Tender/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdTender_BufferHead_FrontLeft",
+        "pivot_m": [
+          3.83,
+          -0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdTender_BufferHead_FrontRight",
+        "pivot_m": [
+          3.83,
+          0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdTender_BufferHead_RearLeft",
+        "pivot_m": [
+          -3.83,
+          -0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdTender_BufferHead_RearRight",
+        "pivot_m": [
+          -3.83,
+          0.91,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "DayCoach": {
+    "manifest": "DayCoach/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdDayCoach_BufferHead_FrontLeft",
+        "pivot_m": [
+          10.36,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdDayCoach_BufferHead_FrontRight",
+        "pivot_m": [
+          10.36,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdDayCoach_BufferHead_RearLeft",
+        "pivot_m": [
+          -10.36,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdDayCoach_BufferHead_RearRight",
+        "pivot_m": [
+          -10.36,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "CompartmentCoach": {
+    "manifest": "CompartmentCoach/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdCompartmentCoach_BufferHead_FrontLeft",
+        "pivot_m": [
+          10.36,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdCompartmentCoach_BufferHead_FrontRight",
+        "pivot_m": [
+          10.36,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdCompartmentCoach_BufferHead_RearLeft",
+        "pivot_m": [
+          -10.36,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdCompartmentCoach_BufferHead_RearRight",
+        "pivot_m": [
+          -10.36,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "MailCoach": {
+    "manifest": "MailCoach/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdMailCoach_BufferHead_FrontLeft",
+        "pivot_m": [
+          8.86,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdMailCoach_BufferHead_FrontRight",
+        "pivot_m": [
+          8.86,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdMailCoach_BufferHead_RearLeft",
+        "pivot_m": [
+          -8.86,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdMailCoach_BufferHead_RearRight",
+        "pivot_m": [
+          -8.86,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "Boxcar": {
+    "manifest": "Boxcar/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdBoxcar_BufferHead_FrontLeft",
+        "pivot_m": [
+          7.359999999999999,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdBoxcar_BufferHead_FrontRight",
+        "pivot_m": [
+          7.359999999999999,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdBoxcar_BufferHead_RearLeft",
+        "pivot_m": [
+          -7.359999999999999,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdBoxcar_BufferHead_RearRight",
+        "pivot_m": [
+          -7.359999999999999,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "Flatcar": {
+    "manifest": "Flatcar/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdFlatcar_BufferHead_FrontLeft",
+        "pivot_m": [
+          7.859999999999999,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdFlatcar_BufferHead_FrontRight",
+        "pivot_m": [
+          7.859999999999999,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdFlatcar_BufferHead_RearLeft",
+        "pivot_m": [
+          -7.859999999999999,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdFlatcar_BufferHead_RearRight",
+        "pivot_m": [
+          -7.859999999999999,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  },
+  "Gondola": {
+    "manifest": "Gondola/manifest.json",
+    "heads": [
+      {
+        "name": "SM_StdGondola_BufferHead_FrontLeft",
+        "pivot_m": [
+          6.359999999999999,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdGondola_BufferHead_FrontRight",
+        "pivot_m": [
+          6.359999999999999,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": 1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdGondola_BufferHead_RearLeft",
+        "pivot_m": [
+          -6.359999999999999,
+          -0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      },
+      {
+        "name": "SM_StdGondola_BufferHead_RearRight",
+        "pivot_m": [
+          -6.359999999999999,
+          0.925,
+          1.03
+        ],
+        "travel_axis": "X",
+        "outward_sign": -1,
+        "min_travel_m": 0,
+        "max_travel_m": 0.08,
+        "nominal_demo_travel_m": 0.065,
+        "original_cap_vertices": 48,
+        "original_rivet_vertices": 24
+      }
+    ],
+    "removed_vertices": 288
+  }
+}

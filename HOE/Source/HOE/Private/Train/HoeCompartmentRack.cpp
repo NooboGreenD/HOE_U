@@ -219,7 +219,7 @@ AHoeGuildPlatformAnvil::AHoeGuildPlatformAnvil()
 	PrimaryActorTick.bCanEverTick = false;
 	bReplicates = true;
 	bAlwaysRelevant = true;
-	InteractableTag = TEXT("Цеховая платформа VWS [E — паёк/учредить · H — апгрейд]");
+	InteractableTag = TEXT("Цеховая платформа VWS [E — паёк · H — апгрейд]");
 
 	InteractSphere = CreateDefaultSubobject<USphereComponent>(TEXT("InteractSphere"));
 	InteractSphere->InitSphereRadius(240.0f);
@@ -335,16 +335,14 @@ void AHoeGuildPlatformAnvil::Interact(APawn* Interactor)
 		return;
 	}
 
-	// Если игрок ещё не в цехе — сразу учреждаем/принимаем на борту Вечного Состава.
-	if (EconComp->GetGuildId() <= 0)
+	const FHoeGuildRecord* GuildRec = RegionMgr->FindMemberGuild(*EconComp);
+	if (!GuildRec)
 	{
-		FString JoinMsg;
-		const bool bJoined = RegionMgr->TryJoinOrFoundGuild(Interactor, JoinMsg);
-		AHoeCharacter::NotifyActorToast(Interactor, 254, 5.5f, bJoined ? FColor::Green : FColor::Orange, JoinMsg);
+		AHoeCharacter::NotifyActorToast(Interactor, 254, 5.5f, FColor::Orange,
+			TEXT("Нет подтверждённого членства. В консоли: GuildCreate Латунь"));
 		return;
 	}
 
-	const FHoeGuildRecord* GuildRec = RegionMgr->FindGuildById(EconComp->GetGuildId());
 	const int32 CurTier = GuildRec ? FMath::Clamp(GuildRec->PlatformTier, 1, 3) : 1;
 	DisplayedPlatformTier = CurTier;
 

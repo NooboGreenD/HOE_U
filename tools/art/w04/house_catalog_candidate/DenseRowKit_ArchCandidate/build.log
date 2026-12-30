@@ -1,0 +1,17 @@
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit_ArchCandidate\\SM_W04_DensePassThroughArch_C_Shell.fbx'
+export finished in 0.0184 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit_ArchCandidate\\SM_W04_DensePassThroughArch_C_Trim.fbx'
+export finished in 0.0188 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit_ArchCandidate\\SM_W04_DensePassThroughArch_C_Glass.fbx'
+export finished in 0.0078 sec.
+
+FBX export starting... 'E:\\HOE_5\\HOE_U\\tools\\art\\w04\\house_catalog_candidate\\DenseRowKit_ArchCandidate\\SM_W04_DensePassThroughArch_C_Roof.fbx'
+export finished in 0.0273 sec.
+Info: Saved as "DensePassThroughArch_Candidate.blend"
+TRUE RECTANGULAR THROUGH RAYS PASS 8540 {'role': 'Independent dense-row covered arched passage, manual pilot only', 'units': 'm', 'source_pivot': [0, 0, 0], 'source_axis': 'X across, +Y front, Z up', 'fbx_axis_forward': '-Y', 'fbx_axis_up': 'Z', 'footprint_m': [6.4, 8.2], 'minimum_rectangular_clearance_m': [3.6, 4.2], 'actual_straight_opening_width_m': 4.1, 'spring_z_m': 4.25, 'actual_crown_z_m': 6.3, 'passage_depth_m': 8.2, 'upper_volume': 'decorative only, no access/stair', 'no_ground_pavement': True, 'materials_source': '../DenseRowKit/Maps + approved fortress Ashlar', 'party_walls_blind': True, 'full_ray_count': 8540, 'parts': [{'name': 'SM_W04_DensePassThroughArch_C_Shell', 'file': 'SM_W04_DensePassThroughArch_C_Shell.fbx', 'pivot_source_m': [0, 0, 0], 'bounds_local_m': [[-3.200000047683716, -4.099999904632568, 0.0], [3.200000047683716, 4.099999904632568, 12.0]], 'material_slots': ['W04_Ashlar', 'W04_Lime', 'W04_OakDark'], 'vertices': 948, 'polygons': 712}, {'name': 'SM_W04_DensePassThroughArch_C_Trim', 'file': 'SM_W04_DensePassThroughArch_C_Trim.fbx', 'pivot_source_m': [0, 0, 0], 'bounds_local_m': [[-3.180000066757202, -4.489999771118164, 0.006000000052154064], [3.180000066757202, 4.489999771118164, 9.720000267028809]], 'material_slots': ['W04_Ashlar', 'W04_Iron', 'W04_Lamp', 'W04_OakDark', 'W04_Oak', 'W04_Copper'], 'vertices': 1872, 'polygons': 1268}, {'name': 'SM_W04_DensePassThroughArch_C_Glass', 'file': 'SM_W04_DensePassThroughArch_C_Glass.fbx', 'pivot_source_m': [0, 0, 0], 'bounds_local_m': [[-1.9450000524520874, -4.059999942779541, 7.574999809265137], [1.9450000524520874, 4.059999942779541, 9.024999618530273]], 'material_slots': ['W04_Glass'], 'vertices': 32, 'polygons': 24}, {'name': 'SM_W04_DensePassThroughArch_C_Roof', 'file': 'SM_W04_DensePassThroughArch_C_Roof.fbx', 'pivot_source_m': [0, 0, 0], 'bounds_local_m': [[-3.200000047683716, -4.409999847412109, 9.574999809265137], [3.200000047683716, 4.409999847412109, 12.890000343322754]], 'material_slots': ['W04_OakDark', 'W04_Slate', 'W04_Tile', 'W04_Ashlar'], 'vertices': 5856, 'polygons': 4292}]}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

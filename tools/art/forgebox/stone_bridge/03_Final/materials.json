@@ -1,0 +1,119 @@
+{
+  "Ashlar": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.395531,
+      0.349499,
+      0.272177
+    ],
+    "texel_period_m": 1
+  },
+  "Warm": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.474189,
+      0.388765,
+      0.277752
+    ],
+    "texel_period_m": 1
+  },
+  "Dove": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.349499,
+      0.330719,
+      0.294848
+    ],
+    "texel_period_m": 1
+  },
+  "Umber": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.294848,
+      0.250491,
+      0.195876
+    ],
+    "texel_period_m": 1
+  },
+  "Mortar": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.080275,
+      0.066718,
+      0.047835
+    ],
+    "texel_period_m": 1
+  },
+  "Voussoir": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.700739,
+      0.602627,
+      0.451964
+    ],
+    "texel_period_m": 1
+  },
+  "Coping": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.619866,
+      0.528317,
+      0.402361
+    ],
+    "texel_period_m": 1
+  },
+  "Footing": {
+    "maps": "Masonry",
+    "linear_rgb_multiplier": [
+      0.21489,
+      0.195876,
+      0.156579
+    ],
+    "texel_period_m": 1
+  },
+  "Walk": {
+    "maps": "Road",
+    "linear_rgb_multiplier": [
+      0.585652,
+      0.504729,
+      0.375423
+    ],
+    "texel_period_m": 1
+  },
+  "Setts": {
+    "maps": "Road",
+    "linear_rgb_multiplier": [
+      0.330719,
+      0.277752,
+      0.229783
+    ],
+    "texel_period_m": 1
+  },
+  "DarkSetts": {
+    "maps": "Road",
+    "linear_rgb_multiplier": [
+      0.224758,
+      0.205263,
+      0.177818
+    ],
+    "texel_period_m": 1
+  },
+  "BuffSetts": {
+    "maps": "Road",
+    "linear_rgb_multiplier": [
+      0.459308,
+      0.349499,
+      0.250491
+    ],
+    "texel_period_m": 1
+  },
+  "Curb": {
+    "maps": "Road",
+    "linear_rgb_multiplier": [
+      0.568942,
+      0.481726,
+      0.355885
+    ],
+    "texel_period_m": 1
+  }
+}

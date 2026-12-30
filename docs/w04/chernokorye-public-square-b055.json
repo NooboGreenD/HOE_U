@@ -1,0 +1,102 @@
+{
+  "status": "PUBLIC_SQUARE_RESERVE_ONLY_NO_PLACEMENT",
+  "institution": "B055 future guild/public hall; existing historic actor must be preserved/reviewed",
+  "pilot_center": [
+    -34.0,
+    -39.3
+  ],
+  "world_center_cm": [
+    -2334241.523081999,
+    -860532.6169281695,
+    4377.881374984393
+  ],
+  "yaw_world_deg": 209.6146087646484,
+  "footprint_m": [
+    10.0,
+    6.0
+  ],
+  "corners_local": [
+    [
+      -28.34314575050762,
+      -40.71421356237309
+    ],
+    [
+      -35.41421356237309,
+      -33.643145750507614
+    ],
+    [
+      -39.65685424949238,
+      -37.885786437626905
+    ],
+    [
+      -32.58578643762691,
+      -44.95685424949238
+    ]
+  ],
+  "corners_world_cm": [
+    [
+      -2333955.08766578,
+      -860024.7244667807,
+      4377.881374984393
+    ],
+    [
+      -2334824.4566261508,
+      -860518.8880133358,
+      4377.881374984393
+    ],
+    [
+      -2334527.9584982176,
+      -861040.5093895582,
+      4377.881374984393
+    ],
+    [
+      -2333658.589537847,
+      -860546.3458430031,
+      4377.881374984393
+    ]
+  ],
+  "terrain_min": 5.982091764852671,
+  "terrain_max": 7.006133749843931,
+  "relief_m": 1.0240419849912605,
+  "provisional_paving_top": 7.066133749843931,
+  "estimated_platform_fill_m3": 33.70899093354481,
+  "clear_axis_width_m": 3.1,
+  "sidewalk_link_width_m": 1.8,
+  "props": [
+    {
+      "kind": "tree pocket",
+      "xy": [
+        -32.93933982822018,
+        -43.33050865276332
+      ],
+      "radius_m": 0.65
+    },
+    {
+      "kind": "tree pocket",
+      "xy": [
+        -38.030508652763324,
+        -38.239339828220174
+      ],
+      "radius_m": 0.65
+    },
+    {
+      "kind": "bench",
+      "xy": [
+        -30.323044737829953,
+        -40.00710678118654
+      ],
+      "length_m": 1.6,
+      "depth_m": 0.65
+    },
+    {
+      "kind": "bench",
+      "xy": [
+        -34.707106781186546,
+        -35.62304473782995
+      ],
+      "length_m": 1.6,
+      "depth_m": 0.65
+    }
+  ],
+  "notes": "Use two low terraces or independent stone retaining apron to avoid floating slab. Secure exposed edges over .45m, tree soil pockets not scattered props. Connect approved Hauliers and guild entry only when actual road exists. Exact no-building clearance, rail reserve and B055 program checked before authoring; Stage2A unaffected."
+}

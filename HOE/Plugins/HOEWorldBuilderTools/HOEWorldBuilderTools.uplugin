@@ -1,0 +1,31 @@
+{
+  "FileVersion": 3,
+  "Version": 30,
+  "VersionName": "0.30.0",
+  "FriendlyName": "HOE-Forgebox",
+  "Description": "Modular spline authoring and validation for the HOE open world.",
+  "Category": "HOE",
+  "CreatedBy": "HOE-Dev",
+  "CanContainContent": true,
+  "IsBetaVersion": true,
+  "EnabledByDefault": false,
+  "Plugins": [{ "Name": "EnhancedInput", "Enabled": true }, { "Name": "ProceduralMeshComponent", "Enabled": true }],
+  "Modules": [
+    {
+      "Name": "HOEWorldBuilderRuntime",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "HOEWorldBuilderTools",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ]
+}
+
+
+
+
+
+
